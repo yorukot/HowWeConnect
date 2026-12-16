@@ -1,0 +1,175 @@
+{
+	"about": "Decisions on the cable records that no rule can take, each with its reason. Read by scripts/data/merge_cables.py. 'same' and 'different' say whether two records are one cable; 'samePoint' and 'apart' whether two places are one; 'correct' changes a record, also with 'joins' (it ends at another cable at sea) and 'until' (month of its expected retirement), which the panel shows; 'drop' leaves a record out; 'countries' gives one name to a country that the files call differently.",
+	"same": [],
+	"different": [
+		{
+			"names": [
+				"Maldives Sri Lanka Cable (MSC)",
+				"Dhiraagu-SLT Submarine Cable Network"
+			],
+			"why": "The older private cable of Dhiraagu and Sri Lanka Telecom (2007) and the cable of Ooredoo and Dialog (2021) have different owners, makers and years."
+		},
+		{
+			"names": [
+				"Coral Bridge",
+				"Taba-Aqaba (1998)"
+			],
+			"why": "The power companies' cable of 1998 and the telecommunications cable of 2025 run on the same route."
+		}
+	],
+	"samePoint": [
+		{
+			"places": [
+				"Lagos (Victoria Island), Nigeria",
+				"Lagos, Nigeria"
+			],
+			"use": "Lagos (Victoria Island), Nigeria",
+			"why": "The cables that only name Lagos land on its ocean side, not on Lagos Island in the lagoon."
+		}
+	],
+	"apart": [
+		{
+			"places": [
+				"Westray, United Kingdom"
+			],
+			"why": "One cable comes from Eday in the east and one from Evie in the south; the second place is only known as the island."
+		},
+		{
+			"places": [
+				"Toucheng, Taiwan"
+			],
+			"why": "The Pacific Light Cable Network is shown from close by and is given by its town on purpose. It must not be moved to the station that other records name."
+		},
+		{
+			"places": [
+				"Čiovo, Trogir, Croatia",
+				"Čiovo, Trogir (new cable), Croatia"
+			],
+			"why": "Two cables from Trogir land about 25 m apart on Čiovo. With one point for both, their lines would be the same and only one could be clicked."
+		}
+	],
+	"correct": [
+		{
+			"name": "APCN-2",
+			"set": {
+				"until": "2026-12"
+			},
+			"why": "Taiwan's Ministry of Digital Affairs expects it to be retired on 31 December 2026 (https://moda.gov.tw/major-policies/subseacable/fault/1749). In service on 16 December 2026; take it out for 2027."
+		},
+		{
+			"name": "Timor-Leste South Submarine Cable (TLSSC)",
+			"set": {
+				"joins": true
+			},
+			"why": "It joins the North West Cable System at sea, at a point the sources do not give, and is drawn to Darwin."
+		},
+		{
+			"name": "SEA-ME-WE 5",
+			"remove": [
+				"Al Hudaydah, Yemen"
+			],
+			"why": "Only a branching unit is in place off Yemen, no landing. World Bank, prefeasibility study on Yemen's international connectivity, November 2023, http://documents.worldbank.org/curated/en/099111423034024895/text/P1798870d748a10a408116045c60ac455fa.txt"
+		},
+		{
+			"name": "Asia-Africa-Europe 1 (AAE-1)",
+			"remove": [
+				"Aden, Yemen"
+			],
+			"why": "The landing at Aden exists but is not in use. World Bank, prefeasibility study on Yemen's international connectivity, November 2023, http://documents.worldbank.org/curated/en/099111423034024895/text/P1798870d748a10a408116045c60ac455fa.txt"
+		},
+		{
+			"name": "FALCON",
+			"landings": {
+				"Doha, Qatar": {
+					"place": "Simaisma, Qatar",
+					"lat": 25.57823,
+					"lon": 51.48319,
+					"precision": "town",
+					"coordinateSource": "https://www.geonames.org/289625"
+				}
+			},
+			"why": "The Qatari landing is Sumaisma, north of Doha: https://en.wikipedia.org/wiki/Fibre-optic_Link_Around_the_Globe"
+		},
+		{
+			"name": "METISS",
+			"add": [
+				{
+					"place": "Tôlanaro (Fort-Dauphin), Madagascar",
+					"lat": -25.03249,
+					"lon": 46.98329,
+					"precision": "town",
+					"coordinateSource": "https://www.geonames.org/1055433",
+					"between": [
+						"Amanzimtoti, South Africa",
+						"Le Goulet, Mauritius"
+					]
+				}
+			],
+			"why": "The consortium names Fort-Dauphin as its landing in Madagascar: https://fibernet.ceb.mu/wp-content/uploads/2021/03/2021-03-17-MISE-EN-SERVICE-DU-CABLE-METISS.pdf"
+		},
+		{
+			"name": "EASSy (Eastern Africa Submarine System)",
+			"landings": {
+				"Moroni, Comoros": {
+					"lat": -11.67638,
+					"lon": 43.26466,
+					"precision": "town",
+					"coordinateSource": "https://www.geonames.org/921856",
+					"place": "Itsandra, Comoros"
+				}
+			},
+			"why": "The cable comes ashore on the beach of Itsandra, north of Moroni: World Bank, Comoros, Regional Communications Infrastructure Program, environmental assessment, 2013."
+		},
+		{
+			"name": "FLY-LION3",
+			"landings": {
+				"Moroni, Comoros": {
+					"lat": -11.67638,
+					"lon": 43.26466,
+					"precision": "town",
+					"coordinateSource": "https://www.geonames.org/921856",
+					"place": "Itsandra, Comoros"
+				}
+			},
+			"why": "It landed at Itsandra near Moroni in 2019: http://documents.worldbank.org/curated/en/099191503242311967/pdf/BOSIB096cafe3e0c0084f70822a76892f1a.pdf"
+		},
+		{
+			"name": "Topaz",
+			"set": {
+				"trunk": [
+					2,
+					1
+				],
+				"branches": [
+					{
+						"landing": 3,
+						"between": [
+							2,
+							1
+						]
+					}
+				],
+				"note": "The cable lies between Port Alberni and Japan. Google names Vancouver as its eastern end, but no source says how the traffic crosses Vancouver Island and the Strait of Georgia, so that part is not drawn. In Alberni Inlet and Trevor Channel the line follows the strip of seabed that British Columbia granted there. Another report dates the service to June 2024."
+			},
+			"landings": {
+				"Port Alberni, British Columbia, Canada": {
+					"lat": 49.2194,
+					"lon": -124.8168,
+					"precision": "beach",
+					"coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+				}
+			},
+			"remove": [
+				"Kitsilano, Vancouver, British Columbia, Canada"
+			],
+			"why": "The sea cable starts at Canal Beach in Port Alberni and runs through Alberni Inlet and Trevor Channel: https://subtelforum.com/topaz-submarine-fibre-optic-cable-update/ (15 July 2021). The record led it around Vancouver Island to Vancouver."
+		}
+	],
+	"drop": [],
+	"countries": {
+		"DR Congo": "Democratic Republic of the Congo",
+		"Cabo Verde": "Cape Verde",
+		"Bahamas": "The Bahamas",
+		"Korea": "South Korea"
+	}
+}

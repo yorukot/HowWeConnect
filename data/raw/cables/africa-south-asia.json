@@ -1,0 +1,4033 @@
+[
+ {
+  "name": "SEA-ME-WE 4",
+  "aliases": [
+   "SMW4",
+   "SeaMeWe-4"
+  ],
+  "status": "in service",
+  "readyForService": "2005-12",
+  "lengthKm": 18800,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SEA-ME-WE_4",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Marseille, France",
+    "lat": 43.2617,
+    "lon": 5.372,
+    "precision": "town",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Alexandria, Egypt",
+    "lat": 31.20176,
+    "lon": 29.91582,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/361058"
+   },
+   {
+    "place": "Suez, Egypt",
+    "lat": 29.97371,
+    "lon": 32.52627,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/359796"
+   },
+   {
+    "place": "Tuas, Singapore",
+    "lat": 1.32139,
+    "lon": 103.65667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880168"
+   },
+   {
+    "place": "Annaba, Algeria",
+    "lat": 36.9,
+    "lon": 7.76667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2506999"
+   },
+   {
+    "place": "Bizerte, Tunisia",
+    "lat": 37.27442,
+    "lon": 9.87391,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2472706"
+   },
+   {
+    "place": "Palermo, Italy",
+    "lat": 38.11111,
+    "lon": 13.35167,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Palermo"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Colombo, Sri Lanka",
+    "lat": 6.93548,
+    "lon": 79.84868,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1248991"
+   },
+   {
+    "place": "Chennai, India",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264527"
+   },
+   {
+    "place": "Cox's Bazar, Bangladesh",
+    "lat": 21.43523,
+    "lon": 91.99896,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/440310051"
+   },
+   {
+    "place": "Satun, Thailand",
+    "lat": 6.62314,
+    "lon": 100.06676,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1606376"
+   },
+   {
+    "place": "Malacca, Malaysia",
+    "lat": 2.196,
+    "lon": 102.2405,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1734759"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. Telecom Egypt's system map shows the same stations. The Cox's Bazar station stands about 4 km from the open sea, and Satun is a town on an estuary 9 km inland; the beach used there is not stated."
+ },
+ {
+  "name": "SEA-ME-WE 5",
+  "aliases": [
+   "SMW5",
+   "SeaMeWe-5"
+  ],
+  "status": "in service",
+  "readyForService": "2016-12",
+  "lengthKm": 20000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SEA-ME-WE_5",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Toulon, France",
+    "lat": 43.12442,
+    "lon": 5.92836,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2972328"
+   },
+   {
+    "place": "Abu Talat (Alexandria), Egypt",
+    "lat": 31.0724,
+    "lon": 29.699,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415528"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Tuas, Singapore",
+    "lat": 1.32139,
+    "lon": 103.65667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880168"
+   },
+   {
+    "place": "Catania, Italy",
+    "lat": 37.5,
+    "lon": 15.09028,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Catania"
+   },
+   {
+    "place": "Marmaris, Turkey",
+    "lat": 36.85333,
+    "lon": 28.27083,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Marmaris"
+   },
+   {
+    "place": "Yanbu, Saudi Arabia",
+    "lat": 24.08954,
+    "lon": 38.0618,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/100425"
+   },
+   {
+    "place": "Al Hudaydah, Yemen",
+    "lat": 14.79781,
+    "lon": 42.95452,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/79415"
+   },
+   {
+    "place": "Haramous (Djibouti City), Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Qalhat, Oman",
+    "lat": 22.69956,
+    "lon": 59.36938,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/286929"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   },
+   {
+    "place": "Matara, Sri Lanka",
+    "lat": 5.94851,
+    "lon": 80.53528,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1235846"
+   },
+   {
+    "place": "Ngwe Saung, Myanmar",
+    "lat": 16.85753,
+    "lon": 94.38809,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7302223"
+   },
+   {
+    "place": "Kuakata, Bangladesh",
+    "lat": 21.8548,
+    "lon": 90.15069,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/13375974401"
+   },
+   {
+    "place": "Medan (Belawan), Indonesia",
+    "lat": 3.78306,
+    "lon": 98.69056,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Port_of_Belawan"
+   },
+   {
+    "place": "Dumai, Indonesia",
+    "lat": 1.68704,
+    "lon": 101.45635,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11886631"
+   },
+   {
+    "place": "Malacca, Malaysia",
+    "lat": 2.196,
+    "lon": 102.2405,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1734759"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. Telecom Egypt's system map shows the same stations. The Kuakata station stands about 4 km inland, and Belawan is a river port 3 km from the mapped coast. Whether the Al Hudaydah landing carries traffic at present is not confirmed."
+ },
+ {
+  "name": "Asia-Africa-Europe 1 (AAE-1)",
+  "aliases": [
+   "AAE-1",
+   "AAE1"
+  ],
+  "status": "in service",
+  "readyForService": "2017-06",
+  "lengthKm": 25000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/AAE-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Marseille, France",
+    "lat": 43.2617,
+    "lon": 5.372,
+    "precision": "town",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Abu Talat (Alexandria), Egypt",
+    "lat": 31.0724,
+    "lon": 29.699,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415528"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Satun, Thailand",
+    "lat": 6.62314,
+    "lon": 100.06676,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1606376"
+   },
+   {
+    "place": "Songkhla, Thailand",
+    "lat": 7.19882,
+    "lon": 100.5951,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1606147"
+   },
+   {
+    "place": "Cape D'Aguilar, Hong Kong",
+    "lat": 22.20792,
+    "lon": 114.26121,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1819737"
+   },
+   {
+    "place": "Bari, Italy",
+    "lat": 41.12528,
+    "lon": 16.86667,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Bari"
+   },
+   {
+    "place": "Chania, Greece",
+    "lat": 35.51124,
+    "lon": 24.02921,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/260114"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Aden, Yemen",
+    "lat": 12.77957,
+    "lon": 45.03852,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415189"
+   },
+   {
+    "place": "Al Bustan, Oman",
+    "lat": 23.57282,
+    "lon": 58.60982,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/289311"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Doha, Qatar",
+    "lat": 25.28545,
+    "lon": 51.53096,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290030"
+   },
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Ngwe Saung, Myanmar",
+    "lat": 16.85753,
+    "lon": 94.38809,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7302223"
+   },
+   {
+    "place": "Butterworth, Malaysia",
+    "lat": 5.3991,
+    "lon": 100.36382,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1735076"
+   },
+   {
+    "place": "Sihanoukville, Cambodia",
+    "lat": 10.60932,
+    "lon": 103.52958,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1831142"
+   },
+   {
+    "place": "Vung Tau, Vietnam",
+    "lat": 10.34599,
+    "lon": 107.08426,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1562414"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 18,
+    "between": [
+     4,
+     5
+    ]
+   },
+   {
+    "landing": 19,
+    "between": [
+     4,
+     5
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. The Thai land crossing between Satun and Songkhla is not drawn either. Singapore is reached overland from Malaysia and has no sea landing. Satun is a town on an estuary 9 km inland; the beach used is not stated."
+ },
+ {
+  "name": "Europe India Gateway (EIG)",
+  "aliases": [
+   "EIG"
+  ],
+  "status": "in service",
+  "readyForService": "2011-02",
+  "lengthKm": 15000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Europe_India_Gateway",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Bude, United Kingdom",
+    "lat": 50.82435,
+    "lon": -4.5413,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2654380"
+   },
+   {
+    "place": "Abu Talat (Alexandria), Egypt",
+    "lat": 31.0724,
+    "lon": 29.699,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415528"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Monaco, Monaco",
+    "lat": 43.73718,
+    "lon": 7.42145,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2993458"
+   },
+   {
+    "place": "Marseille, France",
+    "lat": 43.2617,
+    "lon": 5.372,
+    "precision": "town",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Sesimbra, Portugal",
+    "lat": 38.44451,
+    "lon": -9.10149,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2262957"
+   },
+   {
+    "place": "Gibraltar, Gibraltar",
+    "lat": 36.14474,
+    "lon": -5.35257,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2411585"
+   },
+   {
+    "place": "Tripoli, Libya",
+    "lat": 32.89862,
+    "lon": 13.19032,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2210243"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Haramous (Djibouti City), Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Barka, Oman",
+    "lat": 23.69642,
+    "lon": 57.88778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Barka,_Oman"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. Wikipedia names Alexandria and Suez; Telecom Egypt's system map draws EIG to Abu Talat and Zafarana, which is used here. Wikipedia names Muscat; the operator's map puts the Omani landing at Barka, west of the city. Bude has several cable stations and the one used by EIG is not established, so the town is given."
+ },
+ {
+  "name": "IMEWE (India-Middle East-Western Europe)",
+  "aliases": [
+   "IMEWE",
+   "I-ME-WE"
+  ],
+  "status": "in service",
+  "readyForService": "2010-12",
+  "lengthKm": 12091,
+  "sourceUrl": "https://en.wikipedia.org/wiki/I-ME-WE",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Marseille, France",
+    "lat": 43.2617,
+    "lon": 5.372,
+    "precision": "town",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Alexandria, Egypt",
+    "lat": 31.20176,
+    "lon": 29.91582,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/361058"
+   },
+   {
+    "place": "Suez, Egypt",
+    "lat": 29.97371,
+    "lon": 32.52627,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/359796"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Catania, Italy",
+    "lat": 37.5,
+    "lon": 15.09028,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Catania"
+   },
+   {
+    "place": "Tripoli, Lebanon",
+    "lat": 34.43352,
+    "lon": 35.84415,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/266826"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. Telecom Egypt's system map shows the same stations."
+ },
+ {
+  "name": "MENA Cable",
+  "aliases": [
+   "Middle East North Africa Cable System"
+  ],
+  "status": "in service",
+  "readyForService": "2014-11",
+  "lengthKm": 9000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/MENA_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Mazara del Vallo, Italy",
+    "lat": 37.65,
+    "lon": 12.58333,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Mazara_del_Vallo"
+   },
+   {
+    "place": "Abu Talat (Alexandria), Egypt",
+    "lat": 31.0724,
+    "lon": 29.699,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415528"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Al Seeb, Oman",
+    "lat": 23.67027,
+    "lon": 58.18911,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/288967"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. Wikipedia also names a landing on Crete without a town, and gives Alexandria; Telecom Egypt's system map shows no landing on Crete and draws the cable to Abu Talat, which is used here. The length is approximate."
+ },
+ {
+  "name": "PEACE Cable",
+  "aliases": [
+   "PEACE",
+   "Pakistan and East Africa Connecting Europe",
+   "Arsinoe",
+   "LaValette",
+   "Ifriqiya",
+   "J2M"
+  ],
+  "status": "in service",
+  "readyForService": "2022-12",
+  "lengthKm": 15000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/PEACE_Cable",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Marseille, France",
+    "lat": 43.2617,
+    "lon": 5.372,
+    "precision": "town",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Abu Talat (Alexandria), Egypt",
+    "lat": 31.0724,
+    "lon": 29.699,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415528"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   },
+   {
+    "place": "Geroskipou, Cyprus",
+    "lat": 34.76091,
+    "lon": 32.44844,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11919534"
+   },
+   {
+    "place": "Mellieħa, Malta",
+    "lat": 35.95663,
+    "lon": 14.36259,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2562744"
+   },
+   {
+    "place": "Bizerte, Tunisia",
+    "lat": 37.27442,
+    "lon": 9.87391,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2472706"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Berbera, Somaliland, Somalia",
+    "lat": 10.43959,
+    "lon": 45.01432,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/64435"
+   },
+   {
+    "place": "Nyali (Mombasa), Kenya",
+    "lat": -4.05023,
+    "lon": 39.707,
+    "precision": "beach",
+    "coordinateSource": "https://nema.go.ke/wp-content/uploads/2025/08/EIA-2348-SR-3591_Daraja-Fibre-Optic-Cable-Project.pdf"
+   },
+   {
+    "place": "Victoria (Mahé), Seychelles",
+    "lat": -4.62001,
+    "lon": 55.45501,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/241131"
+   },
+   {
+    "place": "Kulhudhuffushi, Maldives",
+    "lat": 6.62207,
+    "lon": 73.06998,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337613"
+   },
+   {
+    "place": "Tuas, Singapore",
+    "lat": 1.32139,
+    "lon": 103.65667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880168"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The Egyptian land crossing is not drawn. The Singapore and East African legs both leave the main cable at units in the Arabian Sea, so their landings are drawn as long spurs. The Singapore leg has been active since 2024. Seychelles press places the landing at Perseverance, Mahé. Wikipedia also lists Mogadishu and Bosaso, but its references do not show a PEACE landing there and Telecom Egypt's system map leaves them out, so they are omitted. Geroskipou, Mellieħa, Bizerte and Jeddah are privately owned branches."
+ },
+ {
+  "name": "FALCON",
+  "aliases": [
+   "FLAG FALCON",
+   "FLAG Alcatel-Lucent Optical Network",
+   "WARF",
+   "FALCON-2"
+  ],
+  "status": "in service",
+  "readyForService": "2006-09",
+  "lengthKm": 10000,
+  "sourceUrl": "https://flagtel.com/capacity-services/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Suez, Egypt",
+    "lat": 29.97371,
+    "lon": 32.52627,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/359796"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Al Seeb, Oman",
+    "lat": 23.67027,
+    "lon": 58.18911,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/288967"
+   },
+   {
+    "place": "Khasab, Oman",
+    "lat": 26.20712,
+    "lon": 56.24959,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/287613"
+   },
+   {
+    "place": "Dubai, United Arab Emirates",
+    "lat": 25.26038,
+    "lon": 55.29891,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7289825"
+   },
+   {
+    "place": "Doha, Qatar",
+    "lat": 25.28545,
+    "lon": 51.53096,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290030"
+   },
+   {
+    "place": "Manama, Bahrain",
+    "lat": 26.22787,
+    "lon": 50.58565,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290340"
+   },
+   {
+    "place": "Al Khobar, Saudi Arabia",
+    "lat": 26.27944,
+    "lon": 50.20833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/109323"
+   },
+   {
+    "place": "Kuwait City, Kuwait",
+    "lat": 29.367,
+    "lon": 47.97429,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/285787"
+   },
+   {
+    "place": "Al Faw, Iraq",
+    "lat": 29.97421,
+    "lon": 48.47309,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/99446"
+   },
+   {
+    "place": "Thiruvananthapuram, India",
+    "lat": 8.50653,
+    "lon": 76.8962,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1253300"
+   },
+   {
+    "place": "Hulhumalé, Maldives",
+    "lat": 4.21169,
+    "lon": 73.54008,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6930996"
+   },
+   {
+    "place": "Colombo, Sri Lanka",
+    "lat": 6.93548,
+    "lon": 79.84868,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1248991"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Port Sudan, Sudan",
+    "lat": 19.61745,
+    "lon": 37.21644,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/377039"
+   },
+   {
+    "place": "Al Hudaydah, Yemen",
+    "lat": 14.79781,
+    "lon": 42.95452,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/79415"
+   },
+   {
+    "place": "Al Ghaydah, Yemen",
+    "lat": 16.20787,
+    "lon": 52.17605,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/79700"
+   },
+   {
+    "place": "Chabahar, Iran",
+    "lat": 25.29278,
+    "lon": 60.64972,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Chabahar"
+   },
+   {
+    "place": "Bandar Abbas, Iran",
+    "lat": 27.19611,
+    "lon": 56.28778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Bandar_Abbas"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 12,
+    "between": [
+     10,
+     11
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 18,
+    "between": [
+     9,
+     2
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The Gulf ring and the Suez, Jeddah, Al Seeb and Mumbai landings come from the owner's current map. That map leaves out Port Sudan, Al Hudaydah, Al Ghaydah, Bandar Abbas and Chabahar, which Wikipedia lists and Telecom Egypt's system map draws; a January 2022 report names Al Hudaydah as the Yemeni landing in use. Wikipedia also lists Aqaba, which neither map shows, so it is omitted. Al Faw and Al Ghaydah are towns 5 to 7 km from the mapped coast; their beaches are not stated. Trivandrum, Hulhumalé and Colombo form a separate segment (WARF) that does not touch the rest; its start date was not found, and its Indian beach is not named, so the shore at Veli beside the city is given. Press gives the length only as over 10,000 km."
+ },
+ {
+  "name": "Gulf Bridge International Cable System (GBI)",
+  "aliases": [
+   "GBI",
+   "GBICS"
+  ],
+  "status": "in service",
+  "readyForService": "2011",
+  "sourceUrl": "https://www.lightwaveonline.com/network-design/article/16664919/gbi-lands-submarine-cable-in-iraq",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Doha, Qatar",
+    "lat": 25.28545,
+    "lon": 51.53096,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290030"
+   },
+   {
+    "place": "Kuwait City, Kuwait",
+    "lat": 29.367,
+    "lon": 47.97429,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/285787"
+   },
+   {
+    "place": "Al Faw, Iraq",
+    "lat": 29.97421,
+    "lon": 48.47309,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/99446"
+   },
+   {
+    "place": "Al Seeb, Oman",
+    "lat": 23.67027,
+    "lon": 58.18911,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/288967"
+   },
+   {
+    "place": "Manama, Bahrain",
+    "lat": 26.22787,
+    "lon": 50.58565,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290340"
+   },
+   {
+    "place": "Al Khobar, Saudi Arabia",
+    "lat": 26.27944,
+    "lon": 50.20833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/109323"
+   },
+   {
+    "place": "Bushehr, Iran",
+    "lat": 28.92639,
+    "lon": 50.85139,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Bushehr"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     1,
+     4
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Press and the owner name the countries and Al Faw. The other towns are read from Telecom Egypt's system map, whose dots carry no names, so they are town-level readings. The map shows two landings in Qatar; one is given. Al Faw and Bushehr lie a few kilometres from the coastline used for checking."
+ },
+ {
+  "name": "2Africa (core system)",
+  "aliases": [
+   "2Africa"
+  ],
+  "status": "in service",
+  "readyForService": "2025-11",
+  "lengthKm": null,
+  "sourceUrl": "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Bude, United Kingdom",
+    "lat": 50.82435,
+    "lon": -4.5413,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2654380"
+   },
+   {
+    "place": "Duynefontein, South Africa",
+    "lat": -33.69485,
+    "lon": 18.44393,
+    "precision": "town",
+    "coordinateSource": "https://sahris.sahra.org.za/sites/default/files/additionaldocs/NID%20Cable%20Duynefontein%20(GC)_Oct%202016_Unsigned.pdf"
+   },
+   {
+    "place": "Amanzimtoti, South Africa",
+    "lat": -30.04015,
+    "lon": 30.89888,
+    "precision": "beach",
+    "coordinateSource": "https://sahris.sahra.org.za/sites/default/files/additionaldocs/2AFRICA%20Amanzimtoti%20FEIAR%20%28Rev%200%29.pdf"
+   },
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Sant Adrià de Besòs (Barcelona), Spain",
+    "lat": 41.43073,
+    "lon": 2.21855,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3110921"
+   },
+   {
+    "place": "Port Said, Egypt",
+    "lat": 31.26531,
+    "lon": 32.3019,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/358619"
+   },
+   {
+    "place": "Ras Ghareb, Egypt",
+    "lat": 28.35831,
+    "lon": 33.07829,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/350207"
+   },
+   {
+    "place": "Carcavelos, Portugal",
+    "lat": 38.69105,
+    "lon": -9.32215,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2270184"
+   },
+   {
+    "place": "Telde (Melenara), Gran Canaria, Spain",
+    "lat": 27.98569,
+    "lon": -15.37665,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2513952"
+   },
+   {
+    "place": "Dakar, Senegal",
+    "lat": 14.6937,
+    "lon": -17.44406,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2253354"
+   },
+   {
+    "place": "Abidjan, Côte d'Ivoire",
+    "lat": 5.26667,
+    "lon": -3.9,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Port-Bouët"
+   },
+   {
+    "place": "Accra, Ghana",
+    "lat": 5.55602,
+    "lon": -0.1969,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2306104"
+   },
+   {
+    "place": "Lagos, Nigeria",
+    "lat": 6.45407,
+    "lon": 3.39467,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2332459"
+   },
+   {
+    "place": "Qua Iboe, Akwa Ibom, Nigeria",
+    "lat": 4.5484,
+    "lon": 8.0127,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6915303"
+   },
+   {
+    "place": "Libreville, Gabon",
+    "lat": 0.39241,
+    "lon": 9.45356,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2399697",
+    "state": "planned"
+   },
+   {
+    "place": "Pointe-Noire, Republic of the Congo",
+    "lat": -4.77609,
+    "lon": 11.86352,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2255414"
+   },
+   {
+    "place": "Moanda, DR Congo",
+    "lat": -5.92753,
+    "lon": 12.37148,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2312393"
+   },
+   {
+    "place": "Luanda, Angola",
+    "lat": -8.80046,
+    "lon": 13.24442,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12196067"
+   },
+   {
+    "place": "Yzerfontein, South Africa",
+    "lat": -33.34438,
+    "lon": 18.16157,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3358975"
+   },
+   {
+    "place": "Pollok Beach (Gqeberha), South Africa",
+    "lat": -33.98563,
+    "lon": 25.67222,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/964605"
+   },
+   {
+    "place": "Maputo, Mozambique",
+    "lat": -25.96553,
+    "lon": 32.58322,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1040652"
+   },
+   {
+    "place": "Nacala, Mozambique",
+    "lat": -14.54278,
+    "lon": 40.67278,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Nacala"
+   },
+   {
+    "place": "Mahajanga, Madagascar",
+    "lat": -15.71667,
+    "lon": 46.31667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1062663"
+   },
+   {
+    "place": "Dar es Salaam, Tanzania",
+    "lat": -6.82349,
+    "lon": 39.26951,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/160263"
+   },
+   {
+    "place": "Nyali (Mombasa), Kenya",
+    "lat": -4.05023,
+    "lon": 39.707,
+    "precision": "beach",
+    "coordinateSource": "https://nema.go.ke/wp-content/uploads/2025/08/EIA-2348-SR-3591_Daraja-Fibre-Optic-Cable-Project.pdf"
+   },
+   {
+    "place": "Shanzu (Mombasa), Kenya",
+    "lat": -3.96667,
+    "lon": 39.75,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/180463"
+   },
+   {
+    "place": "Victoria (Mahé), Seychelles",
+    "lat": -4.62001,
+    "lon": 55.45501,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/241131"
+   },
+   {
+    "place": "Mogadishu, Somalia",
+    "lat": 2.03711,
+    "lon": 45.34375,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/53654"
+   },
+   {
+    "place": "Berbera, Somaliland, Somalia",
+    "lat": 10.43959,
+    "lon": 45.01432,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/64435"
+   },
+   {
+    "place": "Marseille, France",
+    "lat": 43.2617,
+    "lon": 5.372,
+    "precision": "town",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Genoa, Italy",
+    "lat": 44.40722,
+    "lon": 8.93389,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Genoa"
+   },
+   {
+    "place": "Tympaki, Greece",
+    "lat": 35.07286,
+    "lon": 24.76851,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/252862"
+   },
+   {
+    "place": "Suez, Egypt",
+    "lat": 29.97371,
+    "lon": 32.52627,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/359796"
+   },
+   {
+    "place": "Salalah, Oman",
+    "lat": 17.01505,
+    "lon": 54.09237,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/286621"
+   },
+   {
+    "place": "Comoros (town not named), Comoros",
+    "lat": -11.70216,
+    "lon": 43.25506,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921772"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    32
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 18,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 19,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 20,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 21,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 22,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 23,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 24,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 25,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 26,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 27,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 28,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 29,
+    "between": [
+     4,
+     5
+    ]
+   },
+   {
+    "landing": 30,
+    "between": [
+     4,
+     5
+    ]
+   },
+   {
+    "landing": 31,
+    "between": [
+     4,
+     5
+    ]
+   },
+   {
+    "landing": 33,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 34,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Only the core is in this record. Its owners declared it complete in November 2025, but nobody has published its length or which landings carry traffic: the 37,000 km in many texts are the plan of 2020, and the 45,000 km (projectLengthKm) are the complete project with the Pearls extension. Other sections have their own records with partOf: the Red Sea, which is not laid, and Pearls, on which work stopped in March 2026. Libreville is planned, according to the consortium's map of November 2025, although Meta names Gabon among the landings. Comoros and Salalah are marked as landed on that map only; it does not name the town in the Comoros, so the point is that of the capital and stands for the country. The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The land crossing in Egypt is not drawn; the sea link from Ras Ghareb to Suez was finished in October 2022. The towns come from Wikipedia and landing reports; the operator names the countries. Sources disagree on whether Pointe-Noire is in use. Mombasa has two landings. The Amanzimtoti point is the preferred beach manhole of the environmental report, seen only in a search extract; the Duynefontein point is the centre of the landing site in a heritage filing for an earlier cable there. Evidence: data/raw/ocean/records.json, research/submarine-cable-records/README.md.",
+  "projectLengthKm": 45000,
+  "sections": [
+   {
+    "id": "west",
+    "name": "United Kingdom to South Africa",
+    "status": "in service",
+    "between": [
+     [
+      "Bude, United Kingdom",
+      "Duynefontein, South Africa"
+     ]
+    ],
+    "source": "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/"
+   },
+   {
+    "id": "east",
+    "name": "South Africa to Djibouti",
+    "status": "in service",
+    "between": [
+     [
+      "Duynefontein, South Africa",
+      "Amanzimtoti, South Africa"
+     ],
+     [
+      "Amanzimtoti, South Africa",
+      "Djibouti City, Djibouti"
+     ]
+    ],
+    "source": "https://www.datacenterdynamics.com/en/news/2africa-cable-set-live-between-south-africa-and-kenya/"
+   },
+   {
+    "id": "mediterranean",
+    "name": "Mediterranean",
+    "status": "in service",
+    "between": [
+     [
+      "Sant Adrià de Besòs (Barcelona), Spain",
+      "Port Said, Egypt"
+     ]
+    ],
+    "source": "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/"
+   },
+   {
+    "id": "egypt",
+    "name": "Ras Ghareb to Suez",
+    "status": "in service",
+    "between": [
+     [
+      "Ras Ghareb, Egypt",
+      "Suez, Egypt"
+     ]
+    ],
+    "source": "https://ir.te.eg/en/CorporateNews/PressRelease/181/2Africa-Subsea-Cable-Segment-in-Egypt-Completed-with-Port-Said-Landing"
+   }
+  ]
+ },
+ {
+  "name": "2Africa, Red Sea section",
+  "aliases": [],
+  "partOf": "2Africa (core system)",
+  "section": "red-sea",
+  "status": "planned",
+  "readyForService": "unknown",
+  "lengthKm": null,
+  "sourceUrl": "https://www.datacenterdynamics.com/en/news/meta-completes-core-of-2africa-subsea-cable/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Ras Ghareb, Egypt",
+    "lat": 28.35831,
+    "lon": 33.07829,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/350207"
+   },
+   {
+    "place": "Port Sudan, Sudan",
+    "lat": 19.61745,
+    "lon": 37.21644,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/377039",
+    "state": "planned"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343",
+    "state": "planned"
+   },
+   {
+    "place": "Yanbu, Saudi Arabia",
+    "lat": 24.08954,
+    "lon": 38.0618,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/100425",
+    "state": "planned"
+   },
+   {
+    "place": "Duba, Saudi Arabia",
+    "lat": 27.35134,
+    "lon": 35.69014,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/106909",
+    "state": "planned"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Not laid and on hold: attacks on ships, and no permit for Yemeni waters. The consortium's map of November 2025 marks the four landings on this section as planned; a report of 2023 that the cable had reached Jeddah and Yanbu is older. Not drawn on the globe. Evidence: data/raw/ocean/records.json."
+ },
+ {
+  "name": "2Africa Pearls",
+  "aliases": [],
+  "partOf": "2Africa (core system)",
+  "section": "pearls",
+  "status": "under construction",
+  "readyForService": "unknown",
+  "lengthKm": null,
+  "sourceUrl": "https://engineering.fb.com/2021/09/28/connectivity/2africa-pearls/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Barka, Oman",
+    "lat": 23.69642,
+    "lon": 57.88778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Barka,_Oman"
+   },
+   {
+    "place": "Kalba, United Arab Emirates",
+    "lat": 25.0513,
+    "lon": 56.35422,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/291763"
+   },
+   {
+    "place": "Kuwait City, Kuwait",
+    "lat": 29.367,
+    "lon": 47.97429,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/285787"
+   },
+   {
+    "place": "Salalah, Oman",
+    "lat": 17.01505,
+    "lon": 54.09237,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/286621"
+   },
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   },
+   {
+    "place": "Abu Dhabi, United Arab Emirates",
+    "lat": 24.45118,
+    "lon": 54.39696,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292968"
+   },
+   {
+    "place": "Doha, Qatar",
+    "lat": 25.28545,
+    "lon": 51.53096,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290030"
+   },
+   {
+    "place": "Manama, Bahrain",
+    "lat": 26.22787,
+    "lon": 50.58565,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/290340"
+   },
+   {
+    "place": "Al Khobar, Saudi Arabia",
+    "lat": 26.27944,
+    "lon": 50.20833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/109323"
+   },
+   {
+    "place": "Al Faw, Iraq",
+    "lat": 29.97421,
+    "lon": 48.47309,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/99446",
+    "state": "planned"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Much of it lies on the seabed, but several stations are not connected, and work stopped in March 2026 (https://capacityglobal.com/news/meta-consortium-pauses-2africa-pearls-cable-work/). The UAE landing was activated in February 2026, Karachi was landed in December 2024 and Mumbai in March 2025; no report of service there was found. Oman, Qatar and Kuwait are marked as landed on the consortium's map only, and Al Faw as planned. The order of the landings follows that map. Where the extension leaves the core is not published; it is drawn from Salalah. Not drawn on the globe. Evidence: data/raw/ocean/records.json."
+ },
+ {
+  "name": "Oman Australia Cable (OAC)",
+  "aliases": [
+   "OAC"
+  ],
+  "status": "in service",
+  "readyForService": "2022-09",
+  "lengthKm": 9800,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Oman_Australia_Cable",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "City Beach (Perth), Australia",
+    "lat": -31.93806,
+    "lon": 115.7539,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/8310518"
+   },
+   {
+    "place": "Barka, Oman",
+    "lat": 23.69642,
+    "lon": 57.88778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Barka,_Oman"
+   },
+   {
+    "place": "West Island, Cocos (Keeling) Islands",
+    "lat": -12.15681,
+    "lon": 96.82251,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7304591"
+   },
+   {
+    "place": "Diego Garcia, British Indian Ocean Territory",
+    "lat": -7.26229,
+    "lon": 72.37676,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7503195"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Sources name Perth, which lies inland; the beach is not stated, so City Beach, the nearest shore, is given. A press release confirms the landing at Barka."
+ },
+ {
+  "name": "Bay of Bengal Gateway (BBG)",
+  "aliases": [
+   "BBG"
+  ],
+  "status": "in service",
+  "readyForService": "2014",
+  "lengthKm": 8040,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Bay_of_Bengal_Gateway",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Barka, Oman",
+    "lat": 23.69642,
+    "lon": 57.88778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Barka,_Oman"
+   },
+   {
+    "place": "Penang, Malaysia",
+    "lat": 5.41123,
+    "lon": 100.33543,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1735106"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Mount Lavinia, Sri Lanka",
+    "lat": 6.84019,
+    "lon": 79.87116,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1234569"
+   },
+   {
+    "place": "Chennai, India",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264527"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Wikipedia says Colombo; the Sri Lankan operator names its station at Mount Lavinia, just south of the city. Construction was completed at the end of 2014; the first day of service was not found."
+ },
+ {
+  "name": "i2i Cable Network",
+  "aliases": [
+   "i2i",
+   "i2icn",
+   "Network i2i"
+  ],
+  "status": "in service",
+  "readyForService": "2002-04",
+  "lengthKm": 3200,
+  "sourceUrl": "https://en.wikipedia.org/wiki/I2i",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Chennai, India",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264527"
+   },
+   {
+    "place": "Tuas, Singapore",
+    "lat": 1.32139,
+    "lon": 103.65667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880168"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high"
+ },
+ {
+  "name": "Tata Indicom India-Singapore Cable System (TIISCS)",
+  "aliases": [
+   "TIISCS",
+   "TIC",
+   "TIISC"
+  ],
+  "status": "in service",
+  "readyForService": "2004-09",
+  "lengthKm": 3175,
+  "sourceUrl": "https://en.wikipedia.org/wiki/TIISCS",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Chennai, India",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264527"
+   },
+   {
+    "place": "Changi, Singapore",
+    "lat": 1.38439,
+    "lon": 104.00167,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880720"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high"
+ },
+ {
+  "name": "SAFE (South Africa Far East)",
+  "aliases": [
+   "SAFE"
+  ],
+  "status": "in service",
+  "readyForService": "2002",
+  "lengthKm": 13104,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SAFE_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Melkbosstrand, South Africa",
+    "lat": -33.72614,
+    "lon": 18.44286,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3364208"
+   },
+   {
+    "place": "Saint-Paul, Réunion",
+    "lat": -20.9987,
+    "lon": 55.2782,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Baie du Jacotet, Mauritius",
+    "lat": -20.50085,
+    "lon": 57.44833,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/645066865"
+   },
+   {
+    "place": "Penang, Malaysia",
+    "lat": 5.41123,
+    "lon": 100.33543,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1735106"
+   },
+   {
+    "place": "Mtunzini, South Africa",
+    "lat": -28.95657,
+    "lon": 31.75431,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/972787"
+   },
+   {
+    "place": "Kochi, India",
+    "lat": 9.9653,
+    "lon": 76.24117,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7288503"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The Saint-Paul point is where the French hydrographic office (SHOM) charts the cable ashore; that layer carries no cable names, and the match rests on the line it follows to Baie du Jacotet."
+ },
+ {
+  "name": "SEACOM / TGN-Eurasia",
+  "aliases": [
+   "SEACOM",
+   "TGN-Eurasia",
+   "TGN-EA",
+   "SEACOM/Tata TGN-Eurasia"
+  ],
+  "status": "in service",
+  "readyForService": "2009-07",
+  "lengthKm": 17000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SEACOM_(African_cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Mtunzini, South Africa",
+    "lat": -28.95657,
+    "lon": 31.75431,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/972787"
+   },
+   {
+    "place": "Dar es Salaam, Tanzania",
+    "lat": -6.82349,
+    "lon": 39.26951,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/160263"
+   },
+   {
+    "place": "Mombasa, Kenya",
+    "lat": -4.05466,
+    "lon": 39.66359,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/186301"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Maputo, Mozambique",
+    "lat": -25.96553,
+    "lon": 32.58322,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1040652"
+   },
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "links": [
+   [
+    3,
+    4
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 2,
+    "between": [
+     3,
+     4
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     3,
+     4
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     3,
+     4
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The Egyptian land crossing is not drawn. The East African leg joins the Mumbai-Egypt cable, shared with Tata, in the Arabian Sea. The Zafarana and Jeddah landings and the joining point come from Telecom Egypt's system map. Marseille is reached from Egypt on another system (TE North), which is not repeated here."
+ },
+ {
+  "name": "EASSy (Eastern Africa Submarine System)",
+  "aliases": [
+   "EASSy",
+   "Eastern Africa Submarine Cable System"
+  ],
+  "status": "in service",
+  "readyForService": "2010-07",
+  "lengthKm": 10000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/EASSy",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Mtunzini, South Africa",
+    "lat": -28.95657,
+    "lon": 31.75431,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/972787"
+   },
+   {
+    "place": "Port Sudan, Sudan",
+    "lat": 19.61745,
+    "lon": 37.21644,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/377039"
+   },
+   {
+    "place": "Maputo, Mozambique",
+    "lat": -25.96553,
+    "lon": 32.58322,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1040652"
+   },
+   {
+    "place": "Toliara, Madagascar",
+    "lat": -23.35,
+    "lon": 43.66667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1055429"
+   },
+   {
+    "place": "Moroni, Comoros",
+    "lat": -11.70216,
+    "lon": 43.25506,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921772"
+   },
+   {
+    "place": "Dar es Salaam, Tanzania",
+    "lat": -6.82349,
+    "lon": 39.26951,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/160263"
+   },
+   {
+    "place": "Mombasa, Kenya",
+    "lat": -4.05466,
+    "lon": 39.66359,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/186301"
+   },
+   {
+    "place": "Mogadishu, Somalia",
+    "lat": 2.03711,
+    "lon": 45.34375,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/53654"
+   },
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur."
+ },
+ {
+  "name": "TEAMS (The East African Marine System)",
+  "aliases": [
+   "TEAMS"
+  ],
+  "status": "in service",
+  "readyForService": "2009",
+  "lengthKm": 5000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/TEAMS_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Mombasa, Kenya",
+    "lat": -4.05466,
+    "lon": 39.66359,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/186301"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high",
+  "note": "Wikipedia gives both 4,500 km and 5,000 km, and a start in April 2009 although the cable reached Mombasa on 12 June 2009, so only the year is given."
+ },
+ {
+  "name": "Transworld TW1",
+  "aliases": [
+   "TW1",
+   "TWA-1"
+  ],
+  "status": "in service",
+  "readyForService": "2006",
+  "lengthKm": 1272,
+  "sourceUrl": "https://en.wikipedia.org/wiki/TWA-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Karachi, Pakistan",
+    "lat": 24.82434,
+    "lon": 66.97797,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1173638"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Al Seeb, Oman",
+    "lat": 23.67027,
+    "lon": 58.18911,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/288967"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The cable was still being maintained in December 2026."
+ },
+ {
+  "name": "DARE1 (Djibouti Africa Regional Express 1)",
+  "aliases": [
+   "DARE1",
+   "DARE 1"
+  ],
+  "status": "in service",
+  "readyForService": "2020",
+  "lengthKm": 4747,
+  "sourceUrl": "https://subtelforum.com/dare1-marine-survey-complete-new-cls-added/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   },
+   {
+    "place": "Mogadishu, Somalia",
+    "lat": 2.03711,
+    "lon": 45.34375,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/53654"
+   },
+   {
+    "place": "Mombasa, Kenya",
+    "lat": -4.05466,
+    "lon": 39.66359,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/186301"
+   },
+   {
+    "place": "Bosaso, Somalia",
+    "lat": 11.28421,
+    "lon": 49.18158,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/64013"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Laying ended in March 2020 with service planned for June; a report of the first day of service was not found. Whether Mogadishu lies on the main cable or on a spur is not stated."
+ },
+ {
+  "name": "LION (Lower Indian Ocean Network)",
+  "aliases": [
+   "LION",
+   "LION1"
+  ],
+  "status": "in service",
+  "readyForService": "2009",
+  "lengthKm": 1000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/LION_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Toamasina, Madagascar",
+    "lat": -18.1492,
+    "lon": 49.40234,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1053384"
+   },
+   {
+    "place": "Sainte-Marie, Réunion",
+    "lat": -20.8957,
+    "lon": 55.5463,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Terre Rouge (Baie du Tombeau), Mauritius",
+    "lat": -20.10167,
+    "lon": 57.5025,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/933967"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high",
+  "note": "The Sainte-Marie point is where the French hydrographic office charts two unnamed cables ashore, one towards Toamasina and one towards north-west Mauritius. The Terre Rouge station is inland, so the bay in front of it is given."
+ },
+ {
+  "name": "LION2 (Lower Indian Ocean Network 2)",
+  "aliases": [
+   "LION2",
+   "LION 2"
+  ],
+  "status": "in service",
+  "readyForService": "2012-04",
+  "lengthKm": 2700,
+  "sourceUrl": "https://www.lightwaveonline.com/network-design/high-speed-networks/article/16665508/lion2-indian-ocean-submarine-cable-now-in-service",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Toamasina, Madagascar",
+    "lat": -18.1492,
+    "lon": 49.40234,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1053384"
+   },
+   {
+    "place": "Nyali (Mombasa), Kenya",
+    "lat": -4.05246,
+    "lon": 39.69541,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/182954"
+   },
+   {
+    "place": "Kawéni (Mamoudzou), Mayotte",
+    "lat": -12.7445,
+    "lon": 45.221,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:shomcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The source says that LION2 extends the LION network from Madagascar through Mayotte to Nyali near Mombasa; the point where it joins LION is not given, so it is drawn from Toamasina. The Kawéni point is where the French hydrographic office charts an unnamed cable ashore from the north."
+ },
+ {
+  "name": "FLY-LION3",
+  "aliases": [
+   "FLY LION 3",
+   "LION3"
+  ],
+  "status": "in service",
+  "readyForService": "2019",
+  "lengthKm": 400,
+  "sourceUrl": "https://marine.orange.com/en/news-en/high-speed-broadband-submarine-cable-fly-lion3-makes-landfall-in-mayotte",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Moroni, Comoros",
+    "lat": -11.70216,
+    "lon": 43.25506,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921772"
+   },
+   {
+    "place": "Kawéni (Mamoudzou), Mayotte",
+    "lat": -12.7722,
+    "lon": 45.2259,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/8298588"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The year is that of the landing in Mayotte (October 2019); the start of service and the exact beaches are not stated."
+ },
+ {
+  "name": "METISS",
+  "aliases": [
+   "Melting Pot Indianoceanic Submarine System"
+  ],
+  "status": "in service",
+  "readyForService": "2021-03",
+  "lengthKm": 3200,
+  "sourceUrl": "https://subtelforum.com/metiss-cable-system-is-commissioned-and-in-service/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Amanzimtoti, South Africa",
+    "lat": -30.05219,
+    "lon": 30.88527,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1022953"
+   },
+   {
+    "place": "Le Goulet, Mauritius",
+    "lat": -20.10083,
+    "lon": 57.51056,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/1106814"
+   },
+   {
+    "place": "Pointe des Galets, Réunion",
+    "lat": -20.92917,
+    "lon": 55.29028,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Pointe_des_Galets"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The cable also lands in Madagascar, but the sources read do not name the town, so that landing is missing. The Mauritian landing is at Le Goulet, with the station at Arsenal."
+ },
+ {
+  "name": "T3 (Mauritius Telecom)",
+  "aliases": [
+   "T3"
+  ],
+  "status": "in service",
+  "readyForService": "2023",
+  "lengthKm": 3200,
+  "sourceUrl": "https://www.datacenterdynamics.com/en/news/t3-subsea-fiber-cable-lands-in-mauritius/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Baie du Jacotet, Mauritius",
+    "lat": -20.50361,
+    "lon": 57.44,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/934427"
+   },
+   {
+    "place": "Amanzimtoti, South Africa",
+    "lat": -30.05219,
+    "lon": 30.88527,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1022953"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "Landings at Baie du Jacotet and Amanzimtoti were reported in 2023, with service planned for the end of that year. No report that service began was found, so the year is the planned one."
+ },
+ {
+  "name": "MARS (Mauritius and Rodrigues Submarine Cable)",
+  "aliases": [
+   "MARS",
+   "Mauritius–Rodrigues Submarine Cable"
+  ],
+  "status": "in service",
+  "readyForService": "2019-03",
+  "lengthKm": 720,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Mauritius–Rodrigues_Submarine_Cable",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "La Prairie, Mauritius",
+    "lat": -20.48306,
+    "lon": 57.34694,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/934586"
+   },
+   {
+    "place": "Grand Baie, Rodrigues, Mauritius",
+    "lat": -19.67778,
+    "lon": 63.44861,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1547476"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "Wikipedia names La Prairie; Data Center Dynamics says the cable landed in the Baie du Jacotet area, about 10 km further east. A press release of November 2019 reports 730 km and the landing on Rodrigues, so the start date given by Wikipedia may be too early."
+ },
+ {
+  "name": "SEAS (Seychelles East Africa System)",
+  "aliases": [
+   "SEAS"
+  ],
+  "status": "in service",
+  "readyForService": "2012",
+  "lengthKm": 1930,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Telecommunications_in_Seychelles",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Beau Vallon (Mahé), Seychelles",
+    "lat": -4.62091,
+    "lon": 55.43015,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/241427"
+   },
+   {
+    "place": "Dar es Salaam, Tanzania",
+    "lat": -6.82349,
+    "lon": 39.26951,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/160263"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high"
+ },
+ {
+  "name": "India Asia Xpress (IAX)",
+  "aliases": [
+   "IAX"
+  ],
+  "status": "in service",
+  "readyForService": "2025-05",
+  "sourceUrl": "https://www.developingtelecoms.com/telecom-technology/optical-fixed-networks/18461-iax-submarine-cable-now-launched-says-sri-lanka-s-dialog-axiata.html",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Mumbai, India",
+    "lat": 19.01667,
+    "lon": 72.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1252834"
+   },
+   {
+    "place": "Tuas, Singapore",
+    "lat": 1.32139,
+    "lon": 103.65667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880168"
+   },
+   {
+    "place": "Matara, Sri Lanka",
+    "lat": 5.94851,
+    "lon": 80.53528,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1235846"
+   },
+   {
+    "place": "Chennai, India",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264527"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "low",
+  "note": "The Sri Lankan landing was launched in May 2025, but no report that the whole system carries traffic was found. Mumbai, Chennai and Singapore are named only as cities. Planned landings in Thailand, Malaysia and the Maldives are not confirmed and are left out."
+ },
+ {
+  "name": "MIST (Myanmar/Malaysia India Singapore Transit)",
+  "aliases": [
+   "MIST"
+  ],
+  "status": "in service",
+  "readyForService": "2024",
+  "lengthKm": 8100,
+  "sourceUrl": "https://subtelforum.com/mist-to-land-in-santhome-beach-chennai/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Versova (Mumbai), India",
+    "lat": 19.12,
+    "lon": 72.82,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Versova,_Mumbai"
+   },
+   {
+    "place": "Tuas, Singapore",
+    "lat": 1.32139,
+    "lon": 103.65667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1880168"
+   },
+   {
+    "place": "Santhome (Chennai), India",
+    "lat": 13.03258,
+    "lon": 80.2733,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/1257330"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "In service since 2024 according to press reports. The landings in Malaysia, Myanmar and Thailand are not named by town in the sources read, so they are missing."
+ },
+ {
+  "name": "Maldives Sri Lanka Cable (MSC)",
+  "aliases": [
+   "MSC"
+  ],
+  "status": "in service",
+  "readyForService": "2021-02",
+  "lengthKm": 840,
+  "sourceUrl": "https://subtelforum.com/dialog-axiata-commissions-maldives-sri-lanka-cable/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Hulhumalé, Maldives",
+    "lat": 4.21169,
+    "lon": 73.54008,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6930996"
+   },
+   {
+    "place": "Mount Lavinia, Sri Lanka",
+    "lat": 6.84019,
+    "lon": 79.87116,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1234569"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high"
+ },
+ {
+  "name": "Chennai-Andaman and Nicobar Islands Cable (CANI)",
+  "aliases": [
+   "CANI"
+  ],
+  "status": "in service",
+  "readyForService": "2020-08",
+  "lengthKm": 2300,
+  "sourceUrl": "https://blog.apnic.net/2023/08/14/visiting-the-submarine-cable-connecting-andaman-and-nicobar-islands/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Chennai, India",
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264527"
+   },
+   {
+    "place": "Port Blair, India",
+    "lat": 11.66613,
+    "lon": 92.74635,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1259385"
+   },
+   {
+    "place": "Swaraj Dweep (Havelock), India",
+    "lat": 11.96667,
+    "lon": 93.0,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1270172"
+   },
+   {
+    "place": "Little Andaman (Hut Bay), India",
+    "lat": 10.63333,
+    "lon": 92.6,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1269851"
+   },
+   {
+    "place": "Car Nicobar, India",
+    "lat": 9.16667,
+    "lon": 92.81667,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264183"
+   },
+   {
+    "place": "Kamorta, India",
+    "lat": 8.13333,
+    "lon": 93.5,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1274998"
+   },
+   {
+    "place": "Great Nicobar (Campbell Bay), India",
+    "lat": 7.0,
+    "lon": 93.9,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1274996"
+   },
+   {
+    "place": "Long Island (Andaman), India",
+    "lat": 12.40037,
+    "lon": 92.93455,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1264786"
+   },
+   {
+    "place": "Rangat, India",
+    "lat": 12.50595,
+    "lon": 92.9155,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11184472"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The source gives the order of the islands on the northern and southern legs. Island points are villages, bays or the middle of small islands; Rangat village lies about 5 km inland, and Hut Bay and Campbell Bay are points in the water."
+ },
+ {
+  "name": "Kochi-Lakshadweep Islands Cable (KLI)",
+  "aliases": [
+   "KLI-SOFC",
+   "KLI"
+  ],
+  "status": "in service",
+  "readyForService": "2024-01",
+  "lengthKm": 1870,
+  "sourceUrl": "https://subtelforum.com/nec-completes-key-india-submarine-cable/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Kuzhuppilly (Kochi), India",
+    "lat": 10.14845,
+    "lon": 76.21424,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11463117"
+   },
+   {
+    "place": "Bitra, India",
+    "lat": 11.59855,
+    "lon": 72.18639,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/13645549"
+   },
+   {
+    "place": "Andrott, India",
+    "lat": 10.81186,
+    "lon": 73.67408,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12382219"
+   },
+   {
+    "place": "Amini, India",
+    "lat": 11.11408,
+    "lon": 72.71907,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12382220"
+   },
+   {
+    "place": "Kadmat, India",
+    "lat": 11.22467,
+    "lon": 72.77482,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12382222"
+   },
+   {
+    "place": "Kiltan, India",
+    "lat": 11.48577,
+    "lon": 73.00384,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12382223"
+   },
+   {
+    "place": "Chetlat, India",
+    "lat": 11.68828,
+    "lon": 72.70957,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12382224"
+   },
+   {
+    "place": "Kalpeni, India",
+    "lat": 10.0826,
+    "lon": 73.64316,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11185516"
+   },
+   {
+    "place": "Kavaratti, India",
+    "lat": 10.56688,
+    "lon": 72.64203,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1267390"
+   },
+   {
+    "place": "Agatti, India",
+    "lat": 10.83522,
+    "lon": 72.18217,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12382221"
+   },
+   {
+    "place": "Bangaram, India",
+    "lat": 10.94196,
+    "lon": 72.28811,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/13645548"
+   },
+   {
+    "place": "Minicoy, India",
+    "lat": 8.28899,
+    "lon": 73.0617,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11185845"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "low",
+  "note": "The source lists Kochi and eleven islands but not their order. A press report says the cable leaves Kochi, passes the islands and returns to Kochi, with the landing near Kuzhuppilly beach; as the order is unknown, the islands are drawn as spurs of one line and the return leg is missing. Bitra and Bangaram are atolls missing from the coastline used for checking. That report gives 1,944 km."
+ },
+ {
+  "name": "Coral Bridge",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2025-08",
+  "lengthKm": 15,
+  "sourceUrl": "https://subtelforum.com/egypt-jordan-coral-bridge-subsea-cable-completed/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Taba, Egypt",
+    "lat": 29.49199,
+    "lon": 34.89572,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/347702"
+   },
+   {
+    "place": "Aqaba, Jordan",
+    "lat": 29.52667,
+    "lon": 35.00778,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/250774"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "Laying was completed in August 2025; the date of first traffic is not stated."
+ },
+ {
+  "name": "Telecom Egypt Red Sea Festoon",
+  "aliases": [
+   "Red Sea Festoon"
+  ],
+  "status": "in service",
+  "readyForService": "2022-10",
+  "sourceUrl": "https://ir.te.eg/en/CorporateNews/PressRelease/181/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Suez, Egypt",
+    "lat": 29.97371,
+    "lon": 32.52627,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/359796"
+   },
+   {
+    "place": "Zafarana, Egypt",
+    "lat": 29.11007,
+    "lon": 32.66012,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/346201"
+   },
+   {
+    "place": "Ras Ghareb, Egypt",
+    "lat": 28.35831,
+    "lon": 33.07829,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/350207"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The date is that of the press release, which describes the festoon with the 2Africa crossing. Telecom Egypt's system map also draws it on towards Port Said, along the canal, which is not repeated here."
+ },
+ {
+  "name": "Saudi Vision Cable",
+  "aliases": [
+   "SVC"
+  ],
+  "status": "in service",
+  "readyForService": "2022-08",
+  "lengthKm": 1100,
+  "sourceUrl": "https://subtelforum.com/saudi-stc-launches-vision-submarine-cable/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Yanbu, Saudi Arabia",
+    "lat": 24.08954,
+    "lon": 38.0618,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/100425"
+   },
+   {
+    "place": "Duba, Saudi Arabia",
+    "lat": 27.35134,
+    "lon": 35.69014,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/106909"
+   },
+   {
+    "place": "Haql, Saudi Arabia",
+    "lat": 29.28627,
+    "lon": 34.94687,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/106102"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high"
+ }
+]

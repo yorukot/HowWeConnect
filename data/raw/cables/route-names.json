@@ -1,0 +1,307 @@
+{
+	"about": "Which cable a line of routes.geojson belongs to where the names differ. 'names' gives the ids of cables-merged.json, which may not all have a record yet; 'leftOut' says why a line is not used.",
+	"names": {
+		"ACE S1.1": [
+			"ace"
+		],
+		"APRICOT-S6": [
+			"apricot"
+		],
+		"Apricot Cable System": [
+			"apricot"
+		],
+		"ATLANTIS 2": [
+			"atlantis-2"
+		],
+		"AU Aleutian": [
+			"au-aleutian",
+			"alaska-united-east",
+			"alaska-united-west",
+			"alaska-united-southeast"
+		],
+		"Alaska United": [
+			"alaska-united-east"
+		],
+		"Alexandria-Sicily": [
+			"mena-cable"
+		],
+		"American-Canada 1": [
+			"american-1"
+		],
+		"Americas 1 North - Columbus II B": [
+			"americas-1-north",
+			"columbus-ii"
+		],
+		"Atlantic Crossing 1A (AC 1A)": [
+			"atlantic-crossing-1"
+		],
+		"Australian Japan Cable - Northern Branch": [
+			"australia-japan-cable"
+		],
+		"Australian Japan Cable - Southern Branch": [
+			"australia-japan-cable"
+		],
+		"BCS North - Phase 1": [
+			"bcs-north"
+		],
+		"BRUS": [
+			"brusa"
+		],
+		"Baltica Segment 3": [
+			"baltica"
+		],
+		"Baltika (Kingisepp - Kaliningrad)": [
+			"baltika"
+		],
+		"Boriken Submarine Cable System": [
+			"boriken"
+		],
+		"C-Lion 1": [
+			"c-lion1"
+		],
+		"CALVI-ST-FLORENT": [
+			"calvi-saint-florent"
+		],
+		"CORSE": [
+			"corse-calvi-lile-rousse"
+		],
+		"EAC-D": [
+			"eac-c2c"
+		],
+		"ECFS 1C": [
+			"eastern-caribbean-fiber-system"
+		],
+		"ECFS 2": [
+			"eastern-caribbean-fiber-system"
+		],
+		"ECFS 4/5": [
+			"eastern-caribbean-fiber-system"
+		],
+		"ECFS 6.3": [
+			"eastern-caribbean-fiber-system"
+		],
+		"ECFS 7": [
+			"eastern-caribbean-fiber-system"
+		],
+		"EXA Infrastructure Express": [
+			"exa-north-and-south",
+			"exa-express"
+		],
+		"Eastern Light Sweden-Finland I": [
+			"eastern-light-sweden-finland-i"
+		],
+		"FLAG Atlantic North": [
+			"flag-atlantic-1"
+		],
+		"FLAG Europe-Asia": [
+			"flag-europe-asia"
+		],
+		"Finland Estonia Connection (FEC)": [
+			"finland-estonia-connection-1",
+			"finland-estonia-connection-2"
+		],
+		"Finland-Estonia 2 (EESF-2)": [
+			"estonia-finland-2"
+		],
+		"Finland-Estonia 3 (EESF-3)": [
+			"estonia-finland-3"
+		],
+		"GCI South East Alaska Fiber Optic Cable": [
+			"alaska-united-southeast"
+		],
+		"Go-2": [
+			"go-1-st-georges-bay-catania"
+		],
+		"Gondwana Cable": [
+			"gondwana-1"
+		],
+		"Guam Okinawa Kyushu Incheon Cable": [
+			"guam-okinawa-kyushu-incheon"
+		],
+		"Guantanamo Bay to Dania Beach Submarine Fiber Optic Cable": [
+			"guantanamo-bay-florida"
+		],
+		"HYERES FESTOON 1": [
+			"hyeres-festoon"
+		],
+		"HYERES FESTOON 2": [
+			"hyeres-festoon"
+		],
+		"HYERES FESTOON 3": [
+			"hyeres-festoon"
+		],
+		"HYERES FESTOON 4": [
+			"hyeres-festoon"
+		],
+		"Havfrue/AEC-2": [
+			"havfrue-america-europe-connect-2"
+		],
+		"IMEWE Seg3.4": [
+			"imewe"
+		],
+		"Japan U.S. Cable Network": [
+			"japan-us-cable-network-segment-1"
+		],
+		"Japan-Guam-Australia Cable": [
+			"japan-guam-australia-south"
+		],
+		"LION S1": [
+			"lion"
+		],
+		"LION S2.1": [
+			"lion"
+		],
+		"LION2 Seg2.4": [
+			"lion2"
+		],
+		"Latvia-Sweden 1 (LV-SE 1)": [
+			"latvia-sweden-1"
+		],
+		"Longyearbyen - Ny Ålesund": [
+			"longyearbyen-ny-alesund"
+		],
+		"MONET 1": [
+			"monet"
+		],
+		"Marika": [
+			"marika"
+		],
+		"Melita": [
+			"melita-1"
+		],
+		"New T&T Domestic Cable 2001": [
+			"new-t-t-domestic-cable-2001"
+		],
+		"NorSeaCom (NSC) 1": [
+			"tampnet-north-sea"
+		],
+		"TAMPNET (BU4-BU5)": [
+			"tampnet-north-sea"
+		],
+		"TAMPNET 3": [
+			"tampnet-north-sea"
+		],
+		"Northstar Nedonna": [
+			"northstar"
+		],
+		"Northstar Valdez - Whittier": [
+			"northstar"
+		],
+		"PLCN S1.4": [
+			"pacific-light-cable-network"
+		],
+		"Pacific Caribbean Cable System 1": [
+			"pacific-caribbean-cable-system"
+		],
+		"Pacific Crossing": [
+			"pc-1"
+		],
+		"RUPPIONE - PROPRIANO": [
+			"ruppione-propriano"
+		],
+		"SAFE S4": [
+			"safe"
+		],
+		"SAFE S5": [
+			"safe"
+		],
+		"SAFE S6": [
+			"safe"
+		],
+		"SAFE S7": [
+			"safe"
+		],
+		"SEA ME WE4-S4.7": [
+			"sea-me-we-4"
+		],
+		"SJC S12": [
+			"south-east-asia-japan-cable"
+		],
+		"SJC2-HK": [
+			"southeast-asia-japan-cable-2"
+		],
+		"Saint Maarten Puerto Rico 1": [
+			"saint-maarten-puerto-rico-network-one"
+		],
+		"Saint Thomas - Saint Croix Cable System": [
+			"saint-thomas-saint-croix-system"
+		],
+		"San Fransico Bay Fiber Optic Cable": [
+			"san-francisco-bay-fiber"
+		],
+		"Southeast Asia U.S.": [
+			"sea-us"
+		],
+		"Southeast Asia U.S. Cable System": [
+			"sea-us"
+		],
+		"Southern Caribbean Fiber (Antillas Crossing)": [
+			"southern-caribbean-fiber"
+		],
+		"Southern Caribbean Fiber (Antilles Crossing)": [
+			"southern-caribbean-fiber"
+		],
+		"Southern Cross Cable - North": [
+			"southern-cross-cable-network"
+		],
+		"Southern Cross Cable - South": [
+			"southern-cross-cable-network"
+		],
+		"Sweden-Latvia": [
+			"latvia-gotland"
+		],
+		"Taiwan Philippines U.S.": [
+			"taiwan-philippines-us"
+		],
+		"Tata Global Networks Pacific": [
+			"tgn-pacific"
+		],
+		"Telstra Endeavor": [
+			"telstra-endeavour"
+		],
+		"Vector Waiheke Island Submarine Cable": [
+			"vector-waiheke-island-submarine-cable"
+		],
+		"Vodafone": [
+			"vodafone-malta-sicily"
+		],
+		"臺金二號海纜": [
+			"taiwan-kinmen-no-2"
+		],
+		"Chorus Maraetai-Woodside Bay cable": [
+			"chorus-maraetai-waiheke-cable"
+		]
+	},
+	"leftOut": {
+		"Australia Papua New Guinea Cable": "APNG-2. Not confirmed in service since the Coral Sea Cable System replaced it.",
+		"APNG-2": "Not confirmed in service since the Coral Sea Cable System replaced it.",
+		"BRACAN": "No source names this system or its ends; it stops at sea.",
+		"Brazilian Festoon": "A fragment that stops at sea; which parts still work is not documented.",
+		"Breagh fibre optic cable": "Serves a gas platform, not a second coast.",
+		"BtoBE-HK": "A fragment off Hong Kong of a system that was not completed.",
+		"HKA": "A fragment off Hong Kong of a system that was not completed.",
+		"California Philippines": "CAP-1, not completed.",
+		"Challenger Bermuda": "Retired in 2024, as the collector of the Americas found.",
+		"Gemini Bermuda": "Stops at sea; a record of Bermuda's cables is needed first.",
+		"DK-G 3": "The German half of a cable to Denmark; its Danish landing is not named.",
+		"Electra-GC1": "The German half of a cable to Denmark; its Danish landing is not named.",
+		"KPN/QWest": "The German half of a cable to Denmark; its Danish landing is not named.",
+		"EURAFRICA E1": "A cable of 1992 whose present use is not confirmed.",
+		"FinerWeb": "A network between gas and oil platforms in the Gulf of Mexico.",
+		"Hawaii 1 West East": "A fragment of a cable whose present use is not confirmed.",
+		"Sleipnir-Grane FOC": "Joins two platforms.",
+		"S1.4": "A section number, not the name of a cable.",
+		"S5": "A section number, not the name of a cable.",
+		"S5A": "A section number, not the name of a cable.",
+		"Trans-Pacific Cable": "TPC-5, present use not confirmed.",
+		"Trans-Pacific Cable 5 Network": "TPC-5, present use not confirmed.",
+		"UK-FR3": "Three kilometres of a cable whose present use is not confirmed.",
+		"FLAG Europe-Asia": "Deliberately not drawn: a directory marks it retired and the owner no longer shows it.",
+		"APRICOT-S6": "No record: not confirmed in service.",
+		"Apricot Cable System": "No record: not confirmed in service.",
+		"ATLANTIS 2": "No record: its present state is not confirmed.",
+		"Boriken Submarine Cable System": "No record: its present state is not confirmed.",
+		"Guam Okinawa Kyushu Incheon Cable": "No record: the place where it lands in Okinawa is not named by a source.",
+		"Taiwan Philippines U.S.": "No record: not confirmed in service."
+	}
+}

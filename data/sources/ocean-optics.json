@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pope-fry-1997",
+    "title": "Absorption spectrum (380-700 nm) of pure water. II. Integrating cavity measurements (table)",
+    "publisher": "R. M. Pope and E. S. Fry, Applied Optics 36, 8710-8723 (1997); table hosted by the Oregon Medical Laser Center",
+    "url": "https://omlc.org/spectra/water/data/pope97.txt",
+    "published": "1997",
+    "retrieved": "2026-12-16",
+    "locator": "whole table, 380 to 727.5 nm",
+    "values": [
+      { "quantity": "Absorption of pure water at 475 nm", "value": 0.000114, "unit": "1/cm", "note": "0.0114 per meter" },
+      { "quantity": "Absorption of pure water at 550 nm", "value": 0.000565, "unit": "1/cm", "note": "0.0565 per meter" },
+      { "quantity": "Absorption of pure water at 650 nm", "value": 0.0034, "unit": "1/cm", "note": "0.34 per meter" }
+    ],
+    "definition": "Absorption only, without scattering, of pure water.",
+    "license": "No license stated. Only single values are repeated; the table is fetched by the script and not committed.",
+    "redistributable": false,
+    "limitations": ["Pure water in a laboratory, not sea water."],
+    "verifiedBy": "opened and read by script"
+  },
+  {
+    "id": "oob-case-1",
+    "title": "Ocean Optics Web Book: New IOP model for Case 1 water",
+    "publisher": "Ocean Optics Web Book",
+    "url": "https://www.oceanopticsbook.info/view/optical-constituents-of-the-ocean/level-2/new-iop-model-case-1-water",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "equation 5 and the text after it; table AEmidUVabs.txt linked there",
+    "values": [
+      { "quantity": "Scattering by particles at 550 nm", "value": "0.416 x Chl^0.766", "unit": "1/m", "note": "\"for near-surface waters, Morel et al. (2002) use b o = 0.416 and n = 0.766\"" },
+      { "quantity": "Absorption by particles", "value": "A(wavelength) x Chl^E(wavelength)", "unit": "1/m", "note": "coefficients in https://www.oceanopticsbook.info/packages/iws_l2h/conversion/files/AEmidUVabs.txt" }
+    ],
+    "definition": "Case 1 water: open ocean, whose color is given by plankton and what comes from it.",
+    "license": "Not checked for redistribution. The table is fetched by the script and not committed.",
+    "redistributable": false,
+    "limitations": ["A model for the average of many waters, not a measurement on the way of the cable."],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "cvrl-cie-1931",
+    "title": "CIE 1931 2-degree color-matching functions, 1 nm",
+    "publisher": "Colour & Vision Research Laboratory, University College London",
+    "url": "http://cvrl.ucl.ac.uk/database/data/cmfs/ciexyz31_1.csv",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "whole table",
+    "values": [],
+    "definition": "Weights with which a spectrum becomes a color.",
+    "license": "Not checked for redistribution. The table is fetched by the script and not committed.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "opened and read by script"
+  }
+]

@@ -1,0 +1,220 @@
+[
+ {
+  "name": "FLAG Europe-Asia (FEA)",
+  "verdict": "probably retired",
+  "openQuestion": "status",
+  "known": "A directory marks it retired, the owner's 2026 site no longer shows it, and a recycler offered recovered sections in July 2026. Trade press of late 2024 and a Telecom Egypt leaflet of January 2025 still list it. Wikipedia landings: Porthcurno, Estepona, Palermo, Alexandria, Suez, Aqaba, Jeddah, Fujairah, Mumbai, Penang, Satun, Songkhla, Lantau, Nanhui, Keoje, Ninomiya, Miura.",
+  "sources": [
+   "submarinenetworks.com (search extract)",
+   "Data Center Dynamics, December 2024",
+   "Telecom Egypt leaflet, January 2025",
+   "oecops.com, July 2026",
+   "Wikipedia: Fibre-optic Link Around the Globe"
+  ]
+ },
+ {
+  "name": "FOG (Fiber Optic Gulf)",
+  "verdict": "unknown",
+  "openQuestion": "status",
+  "known": "1998, 1,300 km, Kuwait, Bahrain, Qatar and the UAE. No source on its present state was found.",
+  "sources": [
+   "submarinenetworks.com (search extract)",
+   "https://en.wikipedia.org/wiki/FOG_(cable_system)"
+  ]
+ },
+ {
+  "name": "UAE-Iran",
+  "verdict": "unknown",
+  "openQuestion": "status and landings",
+  "known": "170 km, 1992, built with Etisalat. The study of 2014 is the latest source. It is past a normal 25-year life, and the towns are not named.",
+  "sources": [
+   "https://www.unescap.org/sites/default/files/Broadband%20Infrastructure%20in%20South%20and%20West%20Asia%20(draft)_0.pdf"
+  ]
+ },
+ {
+  "name": "Farasan (Saudi Arabia)",
+  "verdict": "unknown",
+  "openQuestion": "status and type",
+  "known": "Laying was reported finished in May 2026. The reports seen do not state the type of cable or the start of service.",
+  "sources": [
+   "press, found by search"
+  ]
+ },
+ {
+  "name": "Africa-1, Blue-Raman, India Europe Xpress",
+  "verdict": "unknown",
+  "openQuestion": "status",
+  "known": "No source stating that the sections in these regions carry traffic was found; not searched to the end.",
+  "sources": []
+ },
+ {
+  "name": "2Africa, Red Sea and Gulf (Pearls) sections",
+  "verdict": "not finished as far as known",
+  "openQuestion": "status",
+  "known": "The Red Sea section was delayed by attacks on shipping and the Gulf section by the war of 2026. A press report of September 2024 counts 2Africa among the cables landing at Port Sudan.",
+  "sources": [
+   "https://developingtelecoms.com/telecom-business/humanitarian-communications/17265-etc-gets-gigabit-subsea-connection-in-sudan-for-humanitarian-ops.html"
+  ]
+ },
+ {
+  "name": "PEACE, landings at Mogadishu and Bosaso",
+  "verdict": "no evidence",
+  "openQuestion": "landings",
+  "known": "No operator, maker or press page that shows these landings as built was found.",
+  "sources": []
+ },
+ {
+  "name": "Gulf Gateway Cable (GGC1)",
+  "verdict": "in service per press of March 2024",
+  "openQuestion": "landings",
+  "known": "Ooredoo and e& deployed it between Abu Dhabi and Doha, up to 28 Tbps. No landing is named. OpenStreetMap has an unnamed fibre line between the two cities, but it was drawn in 2013 and therefore shows an older cable or route.",
+  "sources": [
+   "https://subtelforum.com/ooredoo-and-e-boost-uae-qatar-data-center-link/",
+   "https://www.openstreetmap.org/way/220018355"
+  ]
+ },
+ {
+  "name": "Qatar-UAE submarine cables 1 and 2",
+  "verdict": "unknown",
+  "openQuestion": "status and landings",
+  "known": "Known by name; an installer lists a UAE-Qatar project. GGC1 may reuse one of them, which no source says.",
+  "sources": [
+   "E-Marine project list"
+  ]
+ },
+ {
+  "name": "Oman Emirates Gateway (OEG)",
+  "verdict": "in service since July 2025 per press",
+  "openQuestion": "landing in the UAE",
+  "known": "275 km, Barka in Oman. The UAE landing is not named; the cable connects to a data centre in Dubai.",
+  "sources": [
+   "https://w.media/du-and-omantel-announce-activation-of-the-oman-emirates-gateway-submarine-cable/",
+   "https://www.datacenterdynamics.com/en/news/omantel-and-du-announce-oman-emirates-gateway-subsea-cable/"
+  ]
+ },
+ {
+  "name": "Sinaw-Masirah Island (Oman)",
+  "verdict": "unknown",
+  "openQuestion": "mainland landing",
+  "known": "37 km, 2005, in a consultant's cable database. The mainland landing is not named.",
+  "sources": [
+   "kidorf.com"
+  ]
+ },
+ {
+  "name": "UAE island networks and Kuwait offshore network",
+  "verdict": "unknown",
+  "openQuestion": "landings and status",
+  "known": "The installer lists the projects without landings. Some may serve only oil facilities.",
+  "sources": [
+   "E-Marine project list"
+  ]
+ },
+ {
+  "name": "NDTN (Telicphil)",
+  "verdict": "unknown",
+  "openQuestion": "status and landings",
+  "known": "1,300 km, 1999, mostly owned by Globe, with seven landing stations. A staff profile names the nodes Lucena, Iloilo, Dumaguete, Cebu, Cagayan de Oro and Iligan, not the landings.",
+  "sources": [
+   "UNESCAP study on ASEAN broadband, 2013"
+  ]
+ },
+ {
+  "name": "PLDT domestic fibre network (DFON), main loops",
+  "verdict": "in service",
+  "openQuestion": "landings",
+  "known": "The operator describes loops over the whole country, but no list of landings or sea sections was found. gaps.json holds only the links that the press names.",
+  "sources": [
+   "https://www.philstar.com/the-freeman/cebu-business/2022/07/07/2193690/pldt-installs-fiber-cable-links-cebu"
+  ]
+ },
+ {
+  "name": "PLDT links to Siargao, Socorro, Dinagat and Dipolog",
+  "verdict": "laid in 2022 per press",
+  "openQuestion": "far ends",
+  "known": "Santa Monica is named on Siargao; the other ends are not named.",
+  "sources": [
+   "PLDT press reports, 2022"
+  ]
+ },
+ {
+  "name": "PLDT Cebu-Bohol-Misamis Oriental",
+  "verdict": "reported in 2013",
+  "openQuestion": "landings",
+  "known": "The landings are not named in the sources seen.",
+  "sources": [
+   "press, found by search"
+  ]
+ },
+ {
+  "name": "Sorsogon-Samar interconnection (Philippines)",
+  "verdict": "unknown",
+  "openQuestion": "status and landings",
+  "known": "Known only from a government plan that uses data we may not use, so it is a lead and not evidence.",
+  "sources": []
+ },
+ {
+  "name": "Converge network (CDSCN), remaining landings",
+  "verdict": "in service; partly in gaps.json",
+  "openQuestion": "landings",
+  "known": "Six of about 20 stations are named in public. Buenavista in Agusan del Norte is one of them, but nothing shows what it joins.",
+  "sources": [
+   "https://www.philstar.com/business/2021/10/30/2137607/converge-make-final-landing-p6-billion-domestic-submarine-cable"
+  ]
+ },
+ {
+  "name": "DSCoM, remaining landings (Maldives)",
+  "verdict": "in service; partly in gaps.json",
+  "openQuestion": "landings",
+  "known": "Four of eight islands are named.",
+  "sources": [
+   "https://subtelforum.com/subsea-cable-boosts-connectivity-in-maldives/"
+  ]
+ },
+ {
+  "name": "Zanzibar links (Tanzania)",
+  "verdict": "not established",
+  "openQuestion": "existence and landings",
+  "known": "Three World Bank papers on Tanzania (2009 and 2021) do not mention a telecom cable to Zanzibar. Web search was refused, so this is not evidence of absence.",
+  "sources": []
+ },
+ {
+  "name": "Mozambique domestic coastal cable",
+  "verdict": "not established",
+  "openQuestion": "existence and landings",
+  "known": "Four World Bank papers on Mozambique (2009 to 2022) do not describe one. Web search was refused, so this is not evidence of absence.",
+  "sources": []
+ },
+ {
+  "name": "Seychelles inter-island (Mahé-Praslin-La Digue)",
+  "verdict": "planned",
+  "openQuestion": "none: not in service",
+  "known": "About 200 km, to be paid for by a World Bank project prepared in October 2026.",
+  "sources": [
+   "https://documents.worldbank.org/curated/en/099100726053516725/pdf/P519389-3d6fa5cc-4d36-4ac0-a152-4994b295a738.pdf"
+  ]
+ },
+ {
+  "name": "Telecom Egypt Sharm El Sheikh-Ras Ghareb",
+  "verdict": "under construction",
+  "openQuestion": "none: landed, service not reported",
+  "known": "About 200 km without repeaters. Both ends were landed by 7 December 2026.",
+  "sources": [
+   "https://developingtelecoms.com/telecom-technology/optical-fixed-networks/21241-telecom-egypt-announces-two-subsea-cable-landings.html"
+  ]
+ },
+ {
+  "name": "Telecom Egypt-Mobily link",
+  "verdict": "unknown",
+  "openQuestion": "status",
+  "known": "Agreed between the two operators; no report of service was found.",
+  "sources": []
+ },
+ {
+  "name": "Labuan Bajo-Raba (Indonesia)",
+  "verdict": "unknown",
+  "openQuestion": "status",
+  "known": "Not settled in the sources seen.",
+  "sources": []
+ }
+]

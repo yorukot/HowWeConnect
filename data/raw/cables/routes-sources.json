@@ -1,0 +1,1227 @@
+{
+ "retrieved": "2026-12-16",
+ "sources": [
+  {
+   "id": "osm",
+   "title": "OpenStreetMap ways tagged as submarine communication cables",
+   "publisher": "OpenStreetMap contributors / OpenStreetMap Foundation",
+   "url": "https://www.openstreetmap.org/copyright",
+   "serviceUrl": "VK Maps Overpass instance (state of 2026-12-16T12:45:46Z) and QLever (https://qlever.dev/api/osm-planet). overpass-api.de was not used: its policy keeps it for the OSM community.",
+   "licenceName": "ODbL 1.0",
+   "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "© OpenStreetMap contributors, available under the Open Database License (https://www.openstreetmap.org/copyright)",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "The OSM lines in this file are a Derivative Database. They must stay under ODbL 1.0, with the notice, and the derived file must be offered free of charge in machine-readable form. Lines from other sources kept as separate features form a Collective Database and keep their own licences. A globe drawn from the data is a Produced Work: it needs only the visible credit and the ODbL notice.",
+   "licenceClauses": [
+    {
+     "clause": "4.2 Notices",
+     "text": "If You Publicly Convey this Database, any Derivative Database, or the Database as part of a Collective Database, then You must: a. Do so only under the terms of this License or another license permitted under Section 4.4; b. Include a copy of this License (or, as applicable, a license permitted under Section 4.4) or its Uniform Resource Identifier (URI) with the Database or Derivative Database [...]; and c. Keep intact any copyright or Database Right notices and notices that refer to this License."
+    },
+    {
+     "clause": "4.3 Notice for using output (Contents)",
+     "text": "[...] if you Publicly Use a Produced Work, You must include a notice associated with the Produced Work reasonably calculated to make any Person that uses, views, accesses, interacts with, or is otherwise exposed to the Produced Work aware that Content was obtained from the Database, Derivative Database, or the Database as part of a Collective Database, and that it is available under this License."
+    },
+    {
+     "clause": "4.4 Share alike, a and c",
+     "text": "Any Derivative Database that You Publicly Use must be only under the terms of: i. This License; ii. A later version of this License similar in spirit to this License; or iii. A compatible license. [...] A Derivative Database is Publicly Used and so must comply with Section 4.4. if a Produced Work created from the Derivative Database is Publicly Used."
+    },
+    {
+     "clause": "4.5 Limits of Share Alike, a and b",
+     "text": "You are not required to license Collective Databases under this License if You incorporate this Database or a Derivative Database in the collection, but this License still applies to this Database or a Derivative Database as a part of the Collective Database; [...] Using this Database, a Derivative Database, or this Database as part of a Collective Database to create a Produced Work does not create a Derivative Database for purposes of Section 4.4"
+    },
+    {
+     "clause": "4.6 Access to Derivative Databases",
+     "text": "If You Publicly Use a Derivative Database or a Produced Work from a Derivative Database, You must also offer to recipients of the Derivative Database or Produced Work a copy in a machine readable form of: a. The entire Derivative Database; or b. A file containing all of the alterations made to the Database or the method of making the alterations to the Database [...]"
+    },
+    {
+     "clause": "OpenStreetMap copyright page",
+     "text": "If you alter or build upon our data, you may distribute the result only under the same license. [...] If you are distributing OSM in data form, please name and link directly to the license(s)."
+    }
+   ],
+   "limitations": "Volunteer mapping of mixed accuracy. Removed here: guessed or approximate ways, sketches, power cables, disused or planned cables, and ways whose tags or changesets name a source that is not open. The KIS-ORCA import (106 ways, 39,377 km) is held back in .work/cables/routes/held-back-kis.geojson, because the only recorded permission covers one company and the KIS-ORCA terms forbid redistribution. The SIGCables import (51 ways) is left out because permission is recorded as pending. Provenance is known only as far as mappers stated it.",
+   "retrieved": "2026-12-16",
+   "features": 243,
+   "lengthKm": 72798,
+   "namedFeatures": 95
+  },
+  {
+   "id": "noaa-marine-cadastre",
+   "title": "Submarine Cables",
+   "publisher": "NOAA Office for Coastal Management, with BOEM (MarineCadastre.gov)",
+   "url": "https://www.fisheries.noaa.gov/inport/item/66190",
+   "downloadUrl": "https://marinecadastre.gov/downloads/data/mc/SubmarineCable.zip",
+   "version": "published 2025-02-19; source material through 2024-09-30",
+   "licenceName": "US Government public domain",
+   "licenceUrl": "https://hub.marinecadastre.gov/pages/disclaimer",
+   "licenceText": "The information on government servers is in the public domain, unless specifically annotated otherwise, and may be used freely by the user so long as the user does not 1) claim the information is the user's own, 2) use the information in a manner that implies an endorsement by or affiliation with the government, or 3) modify the information in content and then present it as official government material. (shortened)",
+   "attribution": "Office for Coastal Management, 2026: Submarine Cables, https://www.fisheries.noaa.gov/inport/item/66190. Modified; not official government material.",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Do not claim the data as your own, imply endorsement, or present the changed lines as official government material. The citation is requested, not required. The InPort record gives its use as \"For coastal and ocean planning\".",
+   "limitations": "US waters only, so nearly all international cables stop near the edge of the exclusive economic zone. The source gives 61 m wide corridors; the lines here are centrelines recovered from them. Some routes are incomplete (the metadata names AMX-1, GCN, HANTRU1 and PIPE). \"AU Aleutian\" groups several Alaskan cables under one name. The published status is sometimes old.",
+   "retrieved": "2026-12-16",
+   "features": 286,
+   "lengthKm": 72777,
+   "namedFeatures": 286
+  },
+  {
+   "id": "acma-ga-2021",
+   "title": "Australia's Submarine Telecommunication Cable locations 2021",
+   "publisher": "Australian Communications and Media Authority, with Geoscience Australia",
+   "url": "https://www.arcgis.com/home/item.html?id=bc1e7fb37fca40faa5dafbc8a5a4dc3c",
+   "serviceUrl": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/Australias_Submarine_Telecommunication_Cable_locations_2021/FeatureServer",
+   "version": "2021",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Australian Communications and Media Authority © Commonwealth of Australia. Modified.",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "Current as of 2021: newer cables are missing. Several cables stop at the edge of the mapped area (Coral Sea, Australia-Japan, Southern Cross, Hawaiki).",
+   "retrieved": "2026-12-16",
+   "features": 16,
+   "lengthKm": 35039,
+   "namedFeatures": 16
+  },
+  {
+   "id": "linz-hydro",
+   "title": "Submarine cable lines from New Zealand charts (layers 50546 and 51091)",
+   "publisher": "Toitū Te Whenua Land Information New Zealand",
+   "url": "https://data.linz.govt.nz/layer/50546/",
+   "serviceUrl": "https://services3.arcgis.com/fp1tibNcN9mbExhG/ArcGIS/rest/services/Submarine_cables/FeatureServer/401 (copy published by NIWA and credited to LINZ; the LINZ export needs an account)",
+   "version": "2023-04-13",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "This work is based on/includes Toitū Te Whenua Land Information New Zealand data which are licensed by Toitū Te Whenua Land Information New Zealand for re-use under the Creative Commons Attribution 4.0 International licence.",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "No cable names. Small-scale chart lines are generalised. Not for navigation.",
+   "retrieved": "2026-12-16",
+   "features": 30,
+   "lengthKm": 14556,
+   "namedFeatures": 0
+  },
+  {
+   "id": "khoa-enc",
+   "title": "해양수산부 국립해양조사원_해저케이블 (submarine cables from electronic charts)",
+   "publisher": "Korea Hydrographic and Oceanographic Agency (KHOA)",
+   "url": "https://www.data.go.kr/data/15130167/fileData.do",
+   "version": "file 20250828",
+   "licenceName": "이용허락범위 제한 없음 (no restriction on use)",
+   "licenceUrl": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+   "attribution": "None required. Suggested: Korea Hydrographic and Oceanographic Agency, data.go.kr",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "None stated; commercial and non-commercial use allowed.",
+   "limitations": "No cable names, so lines cannot be matched to a system by name. Charted lines are coarse: near Singapore and Java they lie up to about 5 km from better surveyed routes, and nearly parallel lines can be the same cable on two chart scales. They stop at chart edges. Cable age and status are mostly not given. Converted from the Korean unified grid (KGD2002).",
+   "retrieved": "2026-12-16",
+   "features": 184,
+   "lengthKm": 80066,
+   "namedFeatures": 0
+  },
+  {
+   "id": "emodnet-sigcables",
+   "title": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes: SIGCables",
+   "publisher": "EMODnet Human Activities (European Union); provider SIGCables (Orange ©)",
+   "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/39ebe289-410b-4a5d-88a4-51bfcde538de",
+   "serviceUrl": "https://ows.emodnet-humanactivities.eu/wfs",
+   "version": "20261102",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl. Primary provider: SIGCables (Orange ©).",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "French cables, mostly inside French and neighbouring waters. Status codes are old, so some cables may have been retired since. LION S1 and LION S2.1 have the wrong latitude sign in the source and were corrected from north to south; ECFS 6.1 is misplaced and was removed. Licence less certain than the others: EMODnet publishes the whole layer as CC BY 4.0, but the SIGCables site itself states no licence.",
+   "retrieved": "2026-12-16",
+   "features": 28,
+   "lengthKm": 3516,
+   "namedFeatures": 28
+  },
+  {
+   "id": "emodnet-bsh",
+   "title": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes: CONTIS cables",
+   "publisher": "EMODnet Human Activities (European Union); provider Bundesamt für Seeschifffahrt und Hydrographie (BSH)",
+   "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/39ebe289-410b-4a5d-88a4-51bfcde538de",
+   "serviceUrl": "https://ows.emodnet-humanactivities.eu/wfs",
+   "version": "20261102",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl. Primary provider: Bundesamt für Seeschifffahrt und Hydrographie (BSH).",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "German exclusive economic zone only. Cables stop at its border.",
+   "retrieved": "2026-12-16",
+   "features": 7,
+   "lengthKm": 577,
+   "namedFeatures": 7
+  },
+  {
+   "id": "emodnet-malta",
+   "title": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes: Malta",
+   "publisher": "EMODnet Human Activities (European Union); provider IOI-MOC, University of Malta",
+   "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/39ebe289-410b-4a5d-88a4-51bfcde538de",
+   "serviceUrl": "https://ows.emodnet-humanactivities.eu/wfs",
+   "version": "20261102",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl. Primary provider: IOI-MOC, University of Malta.",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "Few vertices on long lines. The Malta-Sicily power interconnector was removed.",
+   "retrieved": "2026-12-16",
+   "features": 5,
+   "lengthKm": 2581,
+   "namedFeatures": 5
+  },
+  {
+   "id": "emodnet-cica",
+   "title": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes: Strait of Gibraltar and Alboran Sea",
+   "publisher": "EMODnet Human Activities (European Union); provider CICA",
+   "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/39ebe289-410b-4a5d-88a4-51bfcde538de",
+   "serviceUrl": "https://ows.emodnet-humanactivities.eu/wfs",
+   "version": "20261102",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl. Primary provider: CICA.",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "No names.",
+   "retrieved": "2026-12-16",
+   "features": 12,
+   "lengthKm": 2145,
+   "namedFeatures": 0
+  },
+  {
+   "id": "emodnet-nsta",
+   "title": "EMODnet Human Activities, Cables, Telecommunication, Actual Routes: United Kingdom",
+   "publisher": "EMODnet Human Activities (European Union); provider Oil and Gas Authority (now North Sea Transition Authority)",
+   "url": "https://emodnet.ec.europa.eu/geonetwork/srv/eng/catalog.search#/metadata/39ebe289-410b-4a5d-88a4-51bfcde538de",
+   "serviceUrl": "https://ows.emodnet-humanactivities.eu/wfs",
+   "version": "20261102",
+   "licenceName": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "This data was downloaded from the EMODnet Portal (https://emodnet.ec.europa.eu/en/). The data originator is Cogea Srl. Primary provider: Oil and Gas Authority (now North Sea Transition Authority).",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution, link the licence, and say that the data were changed (joined, filtered, simplified to about 100 m). No share-alike.",
+   "limitations": "One offshore gas platform cable (Breagh). Umbilicals and power cables were removed.",
+   "retrieved": "2026-12-16",
+   "features": 1,
+   "lengthKm": 95,
+   "namedFeatures": 1
+  },
+  {
+   "id": "bc-tenures",
+   "title": "TANTALIS - Crown Tenures: rights of way and licences for telecommunication lines",
+   "publisher": "Province of British Columbia",
+   "url": "https://catalogue.data.gov.bc.ca/dataset/3544ad91-0cf2-4926-a08a-bfe42d9a031d",
+   "serviceUrl": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows",
+   "licenceName": "Open Government Licence - British Columbia",
+   "licenceUrl": "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61",
+   "attribution": "Contains information licensed under the Open Government Licence - British Columbia.",
+   "derivedDataMayBeRedistributed": true,
+   "conditions": "Give the attribution. No share-alike.",
+   "limitations": "Strips of seabed granted for a cable, some metres wide, not the surveyed cable. They name a place and not the cable; which cable it is follows from its landings.",
+   "retrieved": "2026-12-16",
+   "features": 177,
+   "file": "data/raw/cables/routes-bc.geojson, made by scripts/data/fetch_bc_strips.py"
+  }
+ ],
+ "notUsed": [
+  {
+   "title": "EMODnet schematic telecommunication cables and landing stations",
+   "url": "https://emodnet.ec.europa.eu/",
+   "reason": "Derived from TeleGeography."
+  },
+  {
+   "title": "KIS-ORCA",
+   "url": "https://kis-orca.org/",
+   "reason": "Terms forbid redistribution."
+  },
+  {
+   "title": "EMODnet Shom cable layer",
+   "url": "https://emodnet.ec.europa.eu/",
+   "reason": "Shom states CC BY-SA 4.0 and EMODnet states CC BY; no names and mostly no status."
+  },
+  {
+   "title": "Rijkswaterstaat cables (Netherlands)",
+   "url": "https://emodnet.ec.europa.eu/",
+   "reason": "Withdrawn by the publisher for security reasons."
+  },
+  {
+   "title": "HELCOM cables",
+   "url": "https://metadata.helcom.fi/",
+   "reason": "Records are no longer public, and the Danish part was not open for reuse."
+  },
+  {
+   "title": "CSIRO Maritime Cables",
+   "url": "https://data.csiro.au/",
+   "reason": "Contradictory licence statements."
+  },
+  {
+   "title": "Geoscience Australia AMSIS submarine cables (older layer)",
+   "url": "https://amsis-geoscience-au.hub.arcgis.com/",
+   "reason": "View service only, at the request of the data holders."
+  },
+  {
+   "title": "Ireland Submarine Cables",
+   "url": "https://data.gov.ie/",
+   "reason": "Permission must be asked for."
+  },
+  {
+   "title": "Japan MSIL",
+   "url": "https://www.msil.go.jp/",
+   "reason": "Terms depend on each data provider and could not be confirmed."
+  },
+  {
+   "title": "Kartverket maritime infrastructure (Norway)",
+   "url": "https://kartkatalog.geonorge.no/",
+   "reason": "CC BY 4.0, but no working download endpoint was found."
+  },
+  {
+   "title": "Denmark, Hong Kong, Taiwan, Canada, Brazil, Colombia",
+   "url": null,
+   "reason": "No open dataset of cable routes was found."
+  }
+ ],
+ "removedAsRetired": [
+  {
+   "system": "SEA-ME-WE 3",
+   "evidence": "Retired in December 2024",
+   "url": "https://subtelforum.com/seamewe-3-cable-retired-after-25-years-in-service/"
+  },
+  {
+   "system": "Americas-II, all but the Virgin Islands to Puerto Rico segment",
+   "evidence": "Retired by 2025-08-30 (FCC public notice DA 26-534)",
+   "url": "https://docs.fcc.gov/public/attachments/DA-26-534A1.pdf"
+  },
+  {
+   "system": "TAT-14",
+   "evidence": "Listed as decommissioned",
+   "url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables"
+  },
+  {
+   "system": "TAT-12/13",
+   "evidence": "Listed as decommissioned",
+   "url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables"
+  },
+  {
+   "system": "TAT-10",
+   "evidence": "Listed as decommissioned",
+   "url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables"
+  },
+  {
+   "system": "CANTAT-3",
+   "evidence": "Listed as decommissioned",
+   "url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables"
+  },
+  {
+   "system": "ATLANTIS (the first, not ATLANTIS-2)",
+   "evidence": "Listed as decommissioned",
+   "url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables"
+  }
+ ],
+ "inServiceNotConfirmed": [
+  "APNG-2",
+  "CC4",
+  "CC5",
+  "Columbus-II",
+  "EURAFRICA E1",
+  "Gemini Bermuda",
+  "Hawaii 1 West East",
+  "Japan-US",
+  "TPC-5",
+  "UK-FR3"
+ ],
+ "removed": [
+  {
+   "reason": "duplicate (emodnet-bsh of osm)",
+   "runs": 2,
+   "km": 95
+  },
+  {
+   "reason": "duplicate (khoa-enc of khoa-enc)",
+   "runs": 9,
+   "km": 318
+  },
+  {
+   "reason": "duplicate (khoa-enc of osm)",
+   "runs": 1,
+   "km": 250
+  },
+  {
+   "reason": "duplicate (linz-hydro of osm)",
+   "runs": 13,
+   "km": 1013
+  },
+  {
+   "reason": "duplicate (noaa-marine-cadastre of noaa-marine-cadastre)",
+   "runs": 10,
+   "km": 489
+  },
+  {
+   "reason": "duplicate (osm of acma-ga-2021)",
+   "runs": 1,
+   "km": 205
+  },
+  {
+   "reason": "duplicate (osm of linz-hydro)",
+   "runs": 3,
+   "km": 472
+  },
+  {
+   "reason": "duplicate (osm of noaa-marine-cadastre)",
+   "runs": 2,
+   "km": 201
+  },
+  {
+   "reason": "duplicate (osm of osm)",
+   "runs": 17,
+   "km": 887
+  },
+  {
+   "reason": "emodnet: Malta-Sicily power interconnector",
+   "runs": 1,
+   "km": 97
+  },
+  {
+   "reason": "emodnet: UK oilfield umbilical, power or not commissioned",
+   "runs": 29,
+   "km": 185
+  },
+  {
+   "reason": "emodnet: not marked in use",
+   "runs": 62,
+   "km": 21343
+  },
+  {
+   "reason": "emodnet: position wrong in the source",
+   "runs": 1,
+   "km": 103
+  },
+  {
+   "reason": "khoa: not in use",
+   "runs": 4,
+   "km": 5
+  },
+  {
+   "reason": "khoa: power cable",
+   "runs": 119,
+   "km": 572
+  },
+  {
+   "reason": "linz: not in use",
+   "runs": 12,
+   "km": 66
+  },
+  {
+   "reason": "linz: power cable",
+   "runs": 21,
+   "km": 236
+  },
+  {
+   "reason": "named scrap shorter than 1 km",
+   "runs": 19,
+   "km": 11
+  },
+  {
+   "reason": "noaa: out of service, abandoned or under construction",
+   "runs": 55,
+   "km": 15176
+  },
+  {
+   "reason": "noaa: power, military range or not one cable",
+   "runs": 127,
+   "km": 3031
+  },
+  {
+   "reason": "noaa: scientific observatory cable",
+   "runs": 22,
+   "km": 930
+  },
+  {
+   "reason": "on land, in a lake or in a river",
+   "runs": 759,
+   "km": 482
+  },
+  {
+   "reason": "osm: KIS-ORCA import, terms unclear",
+   "runs": 106,
+   "km": 39377
+  },
+  {
+   "reason": "osm: SIGCables import, permission never recorded (EMODnet copy used instead)",
+   "runs": 51,
+   "km": 23810
+  },
+  {
+   "reason": "osm: area, pipeline or closed ring",
+   "runs": 66,
+   "km": 2918
+  },
+  {
+   "reason": "osm: disused, removed or planned",
+   "runs": 129,
+   "km": 23903
+  },
+  {
+   "reason": "osm: mooring, ferry, sensor, tunnel, telegraph",
+   "runs": 45,
+   "km": 11
+  },
+  {
+   "reason": "osm: power cable or umbilical",
+   "runs": 1690,
+   "km": 20726
+  },
+  {
+   "reason": "osm: sketch, vertices too far apart to be a charted route",
+   "runs": 14,
+   "km": 14858
+  },
+  {
+   "reason": "osm: tagged as guessed or approximate",
+   "runs": 108,
+   "km": 60598
+  },
+  {
+   "reason": "osm: traced from a source that is not open (ITU map, Admiralty, C-MAP, Navionics, Google)",
+   "runs": 67,
+   "km": 29840
+  },
+  {
+   "reason": "retired cable that the source still shows as in use",
+   "runs": 18,
+   "km": 10835
+  },
+  {
+   "reason": "unnamed run shorter than 20 km (khoa-enc)",
+   "runs": 55,
+   "km": 279
+  },
+  {
+   "reason": "unnamed run shorter than 20 km (linz-hydro)",
+   "runs": 128,
+   "km": 200
+  },
+  {
+   "reason": "unnamed run shorter than 20 km (osm)",
+   "runs": 4291,
+   "km": 6364
+  }
+ ],
+ "coverage": {
+  "method": "Runs of one system are treated as connected where an end lies within 4 km of another run. A landing is an end within 6 km of the Natural Earth 10m coast; two landings count if they are more than 15 km apart. Doubtful systems were then checked by hand.",
+  "landingToLanding": [
+   {
+    "name": "APNG-2",
+    "km": 3273
+   },
+   {
+    "name": "AU-Aleutian",
+    "km": 1281
+   },
+   {
+    "name": "Alexandria-Sicily",
+    "km": 1833
+   },
+   {
+    "name": "Atisa System",
+    "km": 268
+   },
+   {
+    "name": "Baltic Sea Submarine Cable",
+    "km": 427
+   },
+   {
+    "name": "Baltika",
+    "km": 1056
+   },
+   {
+    "name": "C-Lion1",
+    "km": 1209
+   },
+   {
+    "name": "CALVI-ST-FLORENT",
+    "km": 64
+   },
+   {
+    "name": "CC4",
+    "km": 186
+   },
+   {
+    "name": "CC5",
+    "km": 294
+   },
+   {
+    "name": "CORSE",
+    "km": 19
+   },
+   {
+    "name": "CORSICA HD",
+    "km": 59
+   },
+   {
+    "name": "CeltixConnect-1",
+    "km": 125
+   },
+   {
+    "name": "Cook Strait Fibre Cable",
+    "km": 41
+   },
+   {
+    "name": "FEC",
+    "km": 164
+   },
+   {
+    "name": "Finland-Estonia 2 (EESF-2)",
+    "km": 72
+   },
+   {
+    "name": "Finland-Estonia 3 (EESF-3)",
+    "km": 76
+   },
+   {
+    "name": "GCI South East Alaska Fiber Optic Cable",
+    "km": 62
+   },
+   {
+    "name": "GO-1",
+    "km": 287
+   },
+   {
+    "name": "Global West",
+    "km": 562
+   },
+   {
+    "name": "Gondwana-1",
+    "km": 2101
+   },
+   {
+    "name": "Gulf of Mexico Fiber Optic Network",
+    "km": 1164
+   },
+   {
+    "name": "H2HE",
+    "km": 676
+   },
+   {
+    "name": "HAVSIL Fiber Cable System",
+    "km": 119
+   },
+   {
+    "name": "HICS",
+    "km": 264
+   },
+   {
+    "name": "HIFN",
+    "km": 300
+   },
+   {
+    "name": "Hyeres festoon",
+    "km": 46
+   },
+   {
+    "name": "Latvia-Sweden 1 (LV-SE 1)",
+    "km": 281
+   },
+   {
+    "name": "Longyearbyen-Ny Alesund",
+    "km": 489
+   },
+   {
+    "name": "MTC Interisland",
+    "km": 227
+   },
+   {
+    "name": "Marika",
+    "km": 102
+   },
+   {
+    "name": "Melita",
+    "km": 93
+   },
+   {
+    "name": "New T&T Domestic Cable 2001",
+    "km": 37
+   },
+   {
+    "name": "Paniolo Cable System",
+    "km": 193
+   },
+   {
+    "name": "Quintillion Subsea Cable Network",
+    "km": 1875
+   },
+   {
+    "name": "RUPPIONE - PROPRIANO",
+    "km": 55
+   },
+   {
+    "name": "San Fransico Bay Fiber Optic Cable",
+    "km": 27
+   },
+   {
+    "name": "Skagen Fiber West",
+    "km": 168
+   },
+   {
+    "name": "Spark Nelson - Levin inter-island cable",
+    "km": 198
+   },
+   {
+    "name": "St Thomas-St Croix",
+    "km": 82
+   },
+   {
+    "name": "Svalbard",
+    "km": 2717
+   },
+   {
+    "name": "Sweden-Latvia",
+    "km": 162
+   },
+   {
+    "name": "Taino-Carib Cable System",
+    "km": 127
+   },
+   {
+    "name": "Tasman Global Access",
+    "km": 2208
+   },
+   {
+    "name": "Telstra Bass Strait 1 Fibre Cable",
+    "km": 240
+   },
+   {
+    "name": "Telstra Bass Strait 2 Fibre Cable",
+    "km": 235
+   },
+   {
+    "name": "Telstra Endeavour",
+    "km": 9258
+   },
+   {
+    "name": "Vodafone",
+    "km": 245
+   },
+   {
+    "name": "i2i",
+    "km": 3030
+   }
+  ],
+  "onlySomeLegs": [
+   {
+    "name": "AKORN",
+    "km": 92,
+    "legs": "Anchorage-Nikiski"
+   },
+   {
+    "name": "Alaska United / GCI (grouped by NOAA)",
+    "km": 3455,
+    "legs": "several Alaskan legs; NOAA groups several cables under one name"
+   },
+   {
+    "name": "Aqualink",
+    "km": 166,
+    "legs": "four separate New Zealand legs"
+   },
+   {
+    "name": "Atlantis-2",
+    "km": 6094,
+    "legs": "Fortaleza-Rio de Janeiro, and on to about 17 km off Argentina"
+   },
+   {
+    "name": "Aurora",
+    "km": 162,
+    "legs": "several separate Baltic legs"
+   },
+   {
+    "name": "BCS",
+    "km": 354,
+    "legs": "Helsinki-Hanko-Aland"
+   },
+   {
+    "name": "EURAFRICA E1",
+    "km": 1541,
+    "legs": "France-Portugal"
+   },
+   {
+    "name": "Eastern Light",
+    "km": 126,
+    "legs": "Finnish coastal leg; the leg to Sweden stops 27 km out"
+   },
+   {
+    "name": "INDIGO",
+    "km": 7955,
+    "legs": "INDIGO Central Perth-Sydney; INDIGO West stops about 25 km off Java"
+   },
+   {
+    "name": "Northstar",
+    "km": 1587,
+    "legs": "Whittier-Juneau and Valdez-Whittier"
+   },
+   {
+    "name": "SAFE",
+    "km": 689,
+    "legs": "Reunion-Mauritius"
+   },
+   {
+    "name": "SAm-1",
+    "km": 9396,
+    "legs": "Salvador-Rio de Janeiro"
+   },
+   {
+    "name": "Southern Caribbean Fiber",
+    "km": 350,
+    "legs": "St Croix-Puerto Rico"
+   },
+   {
+    "name": "Southern Cross",
+    "km": 2125,
+    "legs": "Oahu-Hawaii island"
+   },
+   {
+    "name": "TGN-Pacific",
+    "km": 2829,
+    "legs": "Oregon-Los Angeles"
+   },
+   {
+    "name": "Tampnet",
+    "km": 1314,
+    "legs": "Lowestoft-Norway through the North Sea platforms"
+   }
+  ],
+  "fragmentsOnly": [
+   {
+    "name": "AAE-1",
+    "km": 134
+   },
+   {
+    "name": "ACE",
+    "km": 54
+   },
+   {
+    "name": "AEConnect-1",
+    "km": 350
+   },
+   {
+    "name": "AmeriCan-1",
+    "km": 89
+   },
+   {
+    "name": "Americas-I North",
+    "km": 173
+   },
+   {
+    "name": "Americas-II",
+    "km": 246
+   },
+   {
+    "name": "Amitié",
+    "km": 344
+   },
+   {
+    "name": "AMX-1",
+    "km": 552
+   },
+   {
+    "name": "Anjana System",
+    "km": 297
+   },
+   {
+    "name": "Antillas 1",
+    "km": 273
+   },
+   {
+    "name": "Apollo",
+    "km": 997
+   },
+   {
+    "name": "Apricot",
+    "km": 1014
+   },
+   {
+    "name": "ARCOS",
+    "km": 762
+   },
+   {
+    "name": "Asia-America Gateway",
+    "km": 3005
+   },
+   {
+    "name": "Atlantic Crossing-1",
+    "km": 1435
+   },
+   {
+    "name": "Atlantic Crossing-2",
+    "km": 171
+   },
+   {
+    "name": "Australia-Japan Cable",
+    "km": 517
+   },
+   {
+    "name": "Australia-Singapore Cable",
+    "km": 3512
+   },
+   {
+    "name": "Bahamas II Cable System",
+    "km": 94
+   },
+   {
+    "name": "Bahamas Internet Cable System",
+    "km": 58
+   },
+   {
+    "name": "Baltica",
+    "km": 139
+   },
+   {
+    "name": "Bifrost",
+    "km": 1199
+   },
+   {
+    "name": "Boriken Submarine Cable System",
+    "km": 81
+   },
+   {
+    "name": "BRACAN",
+    "km": 1452
+   },
+   {
+    "name": "Brazilian Festoon",
+    "km": 281
+   },
+   {
+    "name": "Breagh fibre optic cable",
+    "km": 95
+   },
+   {
+    "name": "BRUSA",
+    "km": 3848
+   },
+   {
+    "name": "BtoBE-HK",
+    "km": 36
+   },
+   {
+    "name": "CAP-1",
+    "km": 705
+   },
+   {
+    "name": "CFX-1",
+    "km": 58
+   },
+   {
+    "name": "Challenger Bermuda",
+    "km": 471
+   },
+   {
+    "name": "Chorus Maraetai-Woodside Bay cable",
+    "km": 6
+   },
+   {
+    "name": "Columbus-II",
+    "km": 415
+   },
+   {
+    "name": "Coral Sea Cable System",
+    "km": 2638
+   },
+   {
+    "name": "Curie",
+    "km": 536
+   },
+   {
+    "name": "DK-G 3",
+    "km": 26
+   },
+   {
+    "name": "Dunant",
+    "km": 415
+   },
+   {
+    "name": "EAC-C2C",
+    "km": 602
+   },
+   {
+    "name": "ECFS",
+    "km": 293
+   },
+   {
+    "name": "Echo",
+    "km": 608
+   },
+   {
+    "name": "Electra-GC1",
+    "km": 25
+   },
+   {
+    "name": "EllaLink",
+    "km": 1135
+   },
+   {
+    "name": "EXA Infrastructure Express",
+    "km": 312
+   },
+   {
+    "name": "FASTER",
+    "km": 415
+   },
+   {
+    "name": "FinerWeb",
+    "km": 634
+   },
+   {
+    "name": "Firmina",
+    "km": 423
+   },
+   {
+    "name": "FLAG",
+    "km": 856
+   },
+   {
+    "name": "FLAG Atlantic-1",
+    "km": 1473
+   },
+   {
+    "name": "Gemini Bermuda",
+    "km": 612
+   },
+   {
+    "name": "Global Caribbean Network",
+    "km": 183
+   },
+   {
+    "name": "GlobeNet",
+    "km": 3186
+   },
+   {
+    "name": "GO-2",
+    "km": 124
+   },
+   {
+    "name": "Grace Hopper",
+    "km": 575
+   },
+   {
+    "name": "GTMO 1",
+    "km": 716
+   },
+   {
+    "name": "GTMO PR",
+    "km": 392
+   },
+   {
+    "name": "Guam Okinawa Kyushu Incheon Cable",
+    "km": 52
+   },
+   {
+    "name": "Guantanamo Bay to Dania Beach Submarine Fiber Optic Cable",
+    "km": 54
+   },
+   {
+    "name": "Havfrue/AEC-2",
+    "km": 1949
+   },
+   {
+    "name": "Hawaii 1 West East",
+    "km": 92
+   },
+   {
+    "name": "Hawaiki",
+    "km": 3412
+   },
+   {
+    "name": "HKA",
+    "km": 34
+   },
+   {
+    "name": "Honotua",
+    "km": 608
+   },
+   {
+    "name": "IMEWE",
+    "km": 50
+   },
+   {
+    "name": "Japan-US",
+    "km": 4273
+   },
+   {
+    "name": "JGA",
+    "km": 1613
+   },
+   {
+    "name": "JUNO",
+    "km": 623
+   },
+   {
+    "name": "JUPITER",
+    "km": 1472
+   },
+   {
+    "name": "KetchCan1 Submarine Fiber Cable System",
+    "km": 73
+   },
+   {
+    "name": "KPN/QWest",
+    "km": 25
+   },
+   {
+    "name": "LION",
+    "km": 57
+   },
+   {
+    "name": "LION2",
+    "km": 53
+   },
+   {
+    "name": "MAC",
+    "km": 1615
+   },
+   {
+    "name": "MAREA Cable System",
+    "km": 415
+   },
+   {
+    "name": "MAYA-1",
+    "km": 202
+   },
+   {
+    "name": "MONET",
+    "km": 113
+   },
+   {
+    "name": "NCP",
+    "km": 404
+   },
+   {
+    "name": "NO-UK Cable System",
+    "km": 586
+   },
+   {
+    "name": "NorSeaCom (NSC) 1",
+    "km": 22
+   },
+   {
+    "name": "OLERON",
+    "km": 3
+   },
+   {
+    "name": "PAC",
+    "km": 315
+   },
+   {
+    "name": "Pacific Crossing-1",
+    "km": 2606
+   },
+   {
+    "name": "PCCS",
+    "km": 793
+   },
+   {
+    "name": "PLCN",
+    "km": 1374
+   },
+   {
+    "name": "PPC-1",
+    "km": 151
+   },
+   {
+    "name": "SAC",
+    "km": 93
+   },
+   {
+    "name": "SEA-ME-WE 4",
+    "km": 49
+   },
+   {
+    "name": "SEA-US",
+    "km": 1589
+   },
+   {
+    "name": "Seabras-1",
+    "km": 439
+   },
+   {
+    "name": "SJC",
+    "km": 573
+   },
+   {
+    "name": "SJC2",
+    "km": 37
+   },
+   {
+    "name": "Sleipnir-Grane FOC",
+    "km": 90
+   },
+   {
+    "name": "SMPR-1",
+    "km": 18
+   },
+   {
+    "name": "Southern Cross NEXT",
+    "km": 557
+   },
+   {
+    "name": "TAMPNET (BU4-BU5)",
+    "km": 24
+   },
+   {
+    "name": "TAMPNET 3",
+    "km": 88
+   },
+   {
+    "name": "TGN-Atlantic",
+    "km": 1077
+   },
+   {
+    "name": "TGN-Intra Asia",
+    "km": 100
+   },
+   {
+    "name": "TKO Express",
+    "km": 3
+   },
+   {
+    "name": "TPC-5",
+    "km": 2373
+   },
+   {
+    "name": "TPE",
+    "km": 173
+   },
+   {
+    "name": "TPU",
+    "km": 405
+   },
+   {
+    "name": "UK-FR3",
+    "km": 3
+   },
+   {
+    "name": "Ultra Express Link",
+    "km": 3
+   },
+   {
+    "name": "Unity",
+    "km": 872
+   },
+   {
+    "name": "Vector Waiheke Island Submarine Cable",
+    "km": 20
+   },
+   {
+    "name": "Yellow",
+    "km": 597
+   },
+   {
+    "name": "臺金二號海纜",
+    "km": 47
+   }
+  ],
+  "segmentLabelsWithoutASystem": [
+   "S1.4",
+   "S5",
+   "S5A"
+  ]
+ }
+}

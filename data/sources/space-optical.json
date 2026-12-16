@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "spacex-fcc-2022-10",
+    "title": "Letter to the FCC with the sizes of the second-generation satellites (files SAT-LOA-20200526-00055 and SAT-AMD-20210818-00105), Exhibit B",
+    "publisher": "SpaceX; copy hosted by Jonathan McDowell",
+    "url": "https://planet4589.org/sci/starsim/papers/StarGen2.pdf",
+    "published": "2022-10-04",
+    "retrieved": "2026-12-16",
+    "locator": "Exhibit B, page B-1 (page 9 of the PDF), table of satellite models, column F9-2",
+    "values": [
+      {
+        "quantity": "Body, long side",
+        "value": 4.1,
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": "Model F9-2"
+      },
+      {
+        "quantity": "Body, short side",
+        "value": 2.7,
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "One solar wing, length",
+        "value": 12.8,
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": "Two wings"
+      },
+      {
+        "quantity": "One solar wing, width",
+        "value": 4.1,
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Area of both wings",
+        "value": 104.96,
+        "unit": "m2",
+        "kind": "published hardware specification",
+        "note": "The operator counts 2 x 12.8 x 4.1"
+      },
+      {
+        "quantity": "Mass used in the debris model",
+        "value": 800,
+        "unit": "kg",
+        "kind": "published hardware specification",
+        "note": "Input of the debris calculation, not a weighed mass"
+      },
+      {
+        "quantity": "Body of model F9-1",
+        "value": "2.8 x 1.3",
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": "Another model. Do not mix"
+      },
+      {
+        "quantity": "Body of the Starship model",
+        "value": "6.4 x 2.7",
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": "Another model. Do not mix"
+      },
+      {
+        "quantity": "Satellites per Falcon 9 launch",
+        "value": "about 20 to 60",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "For both Falcon 9 models together"
+      }
+    ],
+    "definition": "Sizes given by the operator to the regulator for the calculation of re-entry and collision risk.",
+    "license": "Public record of the FCC",
+    "redistributable": true,
+    "limitations": [
+      "No thickness, no arrangement, no materials.",
+      "The filing calls the model F9-2. That it is the one now called V2 Mini follows from the equal sizes in mcdowell-starlink-table."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "starlink-technology",
+    "title": "Technology",
+    "publisher": "Starlink (SpaceX)",
+    "url": "https://starlink.com/technology",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Sections Optical Space Lasers, Antennas, Ion Propulsion Systems, Power System, Star Tracker, Reaction Wheels, Starlink mini lasers; drawings whose file names begin with technology_v2mini_",
+    "values": [
+      {
+        "quantity": "Laser terminals per satellite",
+        "value": 3,
+        "unit": "terminals",
+        "kind": "claim of an operator",
+        "note": "\"Each Starlink satellite contains 3 space lasers (Optical Intersatellite Links or ISLs) operating at up to 200 Gbps\""
+      },
+      {
+        "quantity": "Highest rate of one laser terminal",
+        "value": 200,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "\"up to\""
+      },
+      {
+        "quantity": "Antennas to users (Ku band, phased array)",
+        "value": 5,
+        "unit": "antennas",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Antennas to gateways (Ka and E band)",
+        "value": 3,
+        "unit": "antennas",
+        "kind": "claim of an operator",
+        "note": "\"dual-band\""
+      },
+      {
+        "quantity": "Solar wings",
+        "value": 2,
+        "unit": "wings",
+        "kind": "claim of an operator",
+        "note": "\"dual solar array\""
+      },
+      {
+        "quantity": "Reaction wheels",
+        "value": 4,
+        "unit": "wheels",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Rate of the separate \"mini laser\"",
+        "value": 25,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "A different product, for satellites of other makers"
+      }
+    ],
+    "definition": "Page of the operator about the satellite in general. The file names of the drawings name the generation: V2 Mini.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "The page says \"each Starlink satellite\". That is not right for the first generation (mohan-2024) and not for V3 (starlink-v3).",
+      "\"Up to\" is a highest value. Nobody outside the operator has confirmed it.",
+      "The drawings have no scale and no date."
+    ],
+    "verifiedBy": "page rendered in a browser and read"
+  },
+  {
+    "id": "starlink-progress-2024",
+    "title": "Starlink Progress Report 2024",
+    "publisher": "Starlink (SpaceX)",
+    "url": "https://starlink.com/public-files/starlinkProgressReport_2024.pdf",
+    "published": "2025-05-28",
+    "retrieved": "2026-12-17",
+    "locator": "PDF pages 26, 27, 30, 32 to 34, 62",
+    "values": [
+      {
+        "quantity": "Capacity to users of one V2 Mini",
+        "value": 96,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "p. 26 and 27: \"quadrupled bandwidth capacity (96 Gbps per satellite)\""
+      },
+      {
+        "quantity": "Capacity to users of one V1.5",
+        "value": 24,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "p. 27"
+      },
+      {
+        "quantity": "Laser terminals per satellite",
+        "value": 3,
+        "unit": "terminals",
+        "kind": "claim of an operator",
+        "note": "p. 32"
+      },
+      {
+        "quantity": "Highest rate of one laser terminal",
+        "value": 200,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "p. 32, \"at up to 200 Gbps\""
+      },
+      {
+        "quantity": "Lasers in the network",
+        "value": "more than 13,000",
+        "unit": "lasers or links",
+        "kind": "claim of an operator",
+        "note": "The report contradicts itself: p. 30 \"bidirectional laser links\", p. 32 \"lasers\". Two lasers make one link"
+      },
+      {
+        "quantity": "Thrust of the argon Hall thruster",
+        "value": 0.17,
+        "unit": "N",
+        "kind": "claim of an operator",
+        "note": "p. 27"
+      },
+      {
+        "quantity": "Mass of the optimized V2 Mini (2024)",
+        "value": 575,
+        "unit": "kg",
+        "kind": "claim of an operator",
+        "note": "p. 27, \"nearly 22% lighter than the original\""
+      },
+      {
+        "quantity": "Optimized V2 Mini per launch",
+        "value": "up to 29",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "V3, lasers and radio backhaul together",
+        "value": "nearly 4",
+        "unit": "Tbit/s",
+        "kind": "claim of an operator",
+        "note": "p. 62. Another generation"
+      }
+    ],
+    "definition": "Yearly report of the operator. Date of publication taken from the PDF file.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "All numbers are the operator's own.",
+      "It does not say where the terminals sit, how far they reach or which satellites they point at."
+    ],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "starlink-network-update-2025",
+    "title": "Network update",
+    "publisher": "Starlink (SpaceX)",
+    "url": "https://starlink.com/updates/network-update",
+    "published": "2025-07-14",
+    "retrieved": "2026-12-16",
+    "locator": "Text of the article",
+    "values": [
+      {
+        "quantity": "Median download speed at peak hours, United States",
+        "value": "about 200",
+        "unit": "Mbit/s",
+        "kind": "claim of an operator",
+        "note": "User throughput, not a link rate"
+      },
+      {
+        "quantity": "Median latency at peak hours, United States",
+        "value": 25.7,
+        "unit": "ms",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Gateway sites in the United States",
+        "value": "more than 100",
+        "unit": "sites",
+        "kind": "claim of an operator",
+        "note": "With more than 1,500 antennas"
+      },
+      {
+        "quantity": "Satellites",
+        "value": "more than 7,800",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "July 2025"
+      },
+      {
+        "quantity": "Capacity added per week",
+        "value": "more than 5",
+        "unit": "Tbit/s",
+        "kind": "claim of an operator",
+        "note": "Capacity, not traffic"
+      }
+    ],
+    "definition": "Article of the operator.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Operator's own measurement, United States only."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "starlink-v3",
+    "title": "Starlink Version 3 satellites",
+    "publisher": "Starlink (SpaceX)",
+    "url": "https://starlink.com/updates/starlink-version-3-satellites",
+    "published": "2026",
+    "retrieved": "2026-12-17",
+    "locator": "Text of the article",
+    "values": [
+      {
+        "quantity": "Laser terminals per V3 satellite",
+        "value": 6,
+        "unit": "terminals",
+        "kind": "claim of an operator",
+        "note": "\"six high-capacity 400 gigabit space lasers\""
+      },
+      {
+        "quantity": "Rate of one V3 laser terminal",
+        "value": 400,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Capacity to users of one V3",
+        "value": 1,
+        "unit": "Tbit/s",
+        "kind": "claim of an operator",
+        "note": "\"designed to support\""
+      },
+      {
+        "quantity": "Radio backhaul of one V3",
+        "value": 1.2,
+        "unit": "Tbit/s",
+        "kind": "claim of an operator",
+        "note": "\"more than 8 times\" V2"
+      },
+      {
+        "quantity": "User beams of one V2",
+        "value": "192 down, 144 up",
+        "unit": "beams",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "Article of the operator about the next generation. Says that V2 is the version launched on Falcon 9 since 2023.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Another generation: six lasers, other wings, other antennas. Never mix with V2 Mini.",
+      "Day of publication not seen on the page."
+    ],
+    "verifiedBy": "page rendered in a browser and read"
+  },
+  {
+    "id": "starlink-updates-2026-10",
+    "title": "Space Safety: The Need for Improved Data Sharing Between Operators in Low-Earth Orbit",
+    "publisher": "Starlink (SpaceX)",
+    "url": "https://starlink.com/updates",
+    "published": "2026-10-06",
+    "retrieved": "2026-12-17",
+    "locator": "First paragraph",
+    "values": [
+      {
+        "quantity": "Starlink satellites in low orbit",
+        "value": "more than 11,000",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "October 2026"
+      },
+      {
+        "quantity": "First V3 satellites deployed",
+        "value": 26,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "End of September 2026"
+      }
+    ],
+    "definition": "Article of the operator.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "For counts use the catalogue of Part 07, not this page."
+    ],
+    "verifiedBy": "page rendered in a browser and read"
+  },
+  {
+    "id": "starlink-gen2-paper-2023",
+    "title": "Second generation Starlink satellites (brightness)",
+    "publisher": "SpaceX",
+    "url": "https://starlink.com/public-files/Gen2StarlinkSatellites.pdf",
+    "published": "2023-02",
+    "retrieved": "2026-12-16",
+    "locator": "Text and photograph of the stack before launch",
+    "values": [
+      {
+        "quantity": "Surface of the Earth side",
+        "value": "dielectric mirror film",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "Reflects sunlight away from the Earth"
+      },
+      {
+        "quantity": "Other surfaces",
+        "value": "black paint of low reflectivity",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "Paper of the operator about the first V2 Mini satellites.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "The photograph shows folded satellites only."
+    ],
+    "verifiedBy": "PDF read, photograph viewed"
+  },
+  {
+    "id": "spacex-brightness-guide",
+    "title": "Brightness mitigation best practices for satellite operators",
+    "publisher": "SpaceX",
+    "url": "https://api.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf",
+    "published": "2023-01-31",
+    "retrieved": "2026-12-16",
+    "locator": "Whole document",
+    "values": [
+      {
+        "quantity": "Place of the user antennas",
+        "value": "underside",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "Flat phased arrays"
+      },
+      {
+        "quantity": "Place of the gateway dishes and laser terminals",
+        "value": "edge of the body",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "\"on the perimeter\""
+      },
+      {
+        "quantity": "Solar wings near the day-night line",
+        "value": "turned edge-on",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "Costs 25 percent of the power"
+      },
+      {
+        "quantity": "Back of the solar wings",
+        "value": "opaque, pigmented sheet",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "Colour not stated"
+      },
+      {
+        "quantity": "Between the cells",
+        "value": "dark red",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "Stated for the first generation only"
+      }
+    ],
+    "definition": "Guide of the operator for other operators.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Covers several generations. Only the general arrangement is used here."
+    ],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "mcdowell-starlink-table",
+    "title": "Starlink statistics, table of satellite types",
+    "publisher": "Jonathan McDowell",
+    "url": "https://planet4589.org/sci/starsim/index.html",
+    "published": "updated often",
+    "retrieved": "2026-12-16",
+    "locator": "Table of satellite types",
+    "values": [
+      {
+        "quantity": "V2 Mini, body",
+        "value": "4.1 x 2.7",
+        "unit": "m",
+        "kind": "observed",
+        "note": "Compiled from the filings"
+      },
+      {
+        "quantity": "V2 Mini, one wing",
+        "value": "12.8 x 4.1",
+        "unit": "m",
+        "kind": "observed",
+        "note": "Compiled from the filings"
+      }
+    ],
+    "definition": "Joins the trade name V2 Mini to the sizes in the filing.",
+    "license": "CC BY 4.0 (his data)",
+    "redistributable": true,
+    "limitations": [
+      "Says that the masses in the debris model are too high."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "spaceflightnow-v2mini-2023",
+    "title": "SpaceX unveils first batch of larger, upgraded Starlink satellites",
+    "publisher": "Spaceflight Now",
+    "url": "https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/",
+    "published": "2023-02-26",
+    "retrieved": "2026-12-16",
+    "locator": "Text",
+    "values": [
+      {
+        "quantity": "Span",
+        "value": "about 30",
+        "unit": "m",
+        "kind": "claim of an operator",
+        "note": "Press. Equals 4.1 + 2 x 12.8 = 29.7 and so leaves out the free lattice (our reading)"
+      },
+      {
+        "quantity": "Satellites on the first launch",
+        "value": 21,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "Press report.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "The span is not a measured value."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "heo-v2mini-2023",
+    "title": "New image is our first look at SpaceX's \"Mini\" Starlink in orbit (picture by HEO Robotics)",
+    "publisher": "Gizmodo; picture HEO Robotics",
+    "url": "https://gizmodo.com/new-image-first-look-spacex-mini-starlink-orbit-1850209123",
+    "published": "2023-03-09",
+    "retrieved": "2026-12-17",
+    "locator": "First picture",
+    "values": [
+      {
+        "quantity": "Free space between the wings, as a share of the length of one wing",
+        "value": 0.74,
+        "unit": "ratio",
+        "kind": "derived by us",
+        "note": "Measured by us on the picture; with a wing of 12.8 m this is 9.4 m"
+      }
+    ],
+    "definition": "Picture of a V2 Mini in orbit, taken from another satellite.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Few pixels. The edges are blurred."
+    ],
+    "verifiedBy": "picture viewed and measured, not kept"
+  },
+  {
+    "id": "vantor-v2mini-2025",
+    "title": "Doomed SpaceX Starlink satellite photographed from orbit (picture by Vantor, WorldView-3)",
+    "publisher": "Space.com on Yahoo; picture Vantor",
+    "url": "https://tech.yahoo.com/science/articles/doomed-spacex-starlink-satellite-photographed-110000994.html",
+    "published": "2025-12-23",
+    "retrieved": "2026-12-17",
+    "locator": "Picture of 18 December 2025",
+    "values": [
+      {
+        "quantity": "Distance of the camera",
+        "value": 241,
+        "unit": "km",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Resolution",
+        "value": 0.12,
+        "unit": "m",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Free space between the wings, as a share of the length of one wing",
+        "value": 0.766,
+        "unit": "ratio",
+        "kind": "derived by us",
+        "note": "Measured by us on the picture; with a wing of 12.8 m this is 9.8 m"
+      }
+    ],
+    "definition": "Picture of a damaged Starlink satellite in orbit.",
+    "license": "Picture (c) 2025 Vantor, all rights reserved",
+    "redistributable": false,
+    "limitations": [
+      "The satellite had lost gas the day before and was tumbling. It was \"mostly intact\".",
+      "The article does not name the generation. Shape and proportions agree with V2 Mini."
+    ],
+    "verifiedBy": "picture viewed and measured, not kept"
+  },
+  {
+    "id": "advtv-lasers-2024",
+    "title": "SpaceX reveals Starlink laser capacity",
+    "publisher": "Advanced Television",
+    "url": "https://www.advanced-television.com/2024/02/02/spacex-reveals-starlink-laser-capacity/",
+    "published": "2024-02-02",
+    "retrieved": "2026-12-17",
+    "locator": "Report of a talk by Travis Brashears, engineer at SpaceX",
+    "values": [
+      {
+        "quantity": "Lasers installed",
+        "value": "more than 9,000",
+        "unit": "lasers",
+        "kind": "claim of an operator",
+        "note": "The article writes \"laser links\""
+      },
+      {
+        "quantity": "Data over all lasers",
+        "value": 42,
+        "unit": "petabytes per day",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Longest link",
+        "value": 5400,
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": "It passed 30 km above the ground, then broke"
+      },
+      {
+        "quantity": "Lowest height at which a link was held",
+        "value": 122,
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": "While one satellite came down"
+      }
+    ],
+    "definition": "Trade press about a talk of the operator.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Second hand. The talk itself was not seen.",
+      "The same data may be counted more than once, when it passes several links in a row."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "ieee-spectrum-2025",
+    "title": "China Pioneers High-Speed Laser Links in Orbit",
+    "publisher": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/satellite-internet-china-crosslink",
+    "published": "2025-05-12",
+    "retrieved": "2026-12-17",
+    "locator": "Text",
+    "values": [
+      {
+        "quantity": "Laser Starcom, rate in a test",
+        "value": 400,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "18 March 2025, over 640 km; 14.4 TB in 6 min 44 s"
+      },
+      {
+        "quantity": "Starlink, rate of one link in use",
+        "value": "around 100",
+        "unit": "Gbit/s",
+        "kind": "observed",
+        "note": "\"uses laser crosslinks of around 100 Gb/s\". No source given there"
+      },
+      {
+        "quantity": "HydRON, aim of ESA",
+        "value": "100 and higher",
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "Plan"
+      }
+    ],
+    "definition": "Magazine of the IEEE.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "The magazine computes less than 300 Gbit/s from the data sent."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "amazon-oisl-2023",
+    "title": "Amazon’s Project Kuiper completes successful test of space lasers",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update",
+    "published": "2023-12-14",
+    "retrieved": "2026-12-17",
+    "locator": "Text",
+    "values": [
+      {
+        "quantity": "Rate between two prototypes",
+        "value": 100,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": "For windows of an hour or more"
+      },
+      {
+        "quantity": "Distance in the test",
+        "value": "nearly 1,000",
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Design distance",
+        "value": "up to 2,600",
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Terminals per satellite",
+        "value": "\"multiple\"",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "No number given"
+      }
+    ],
+    "definition": "News of the operator. The network is now called Amazon Leo.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Says that every production satellite will have laser links. Whether they carry customer traffic in December 2026 was not checked."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "esa-edrs",
+    "title": "European Data Relay System: overview",
+    "publisher": "European Space Agency",
+    "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/EDRS/Overview",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Text",
+    "values": [
+      {
+        "quantity": "Relay payloads in geostationary orbit",
+        "value": 2,
+        "unit": "payloads",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Highest rate of the optical link",
+        "value": 1.8,
+        "unit": "Gbit/s",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "Page of the agency.",
+    "license": "ESA standard terms; text not copied",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "eoportal-edrs",
+    "title": "EDRS (European Data Relay Satellite System)",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/edrs",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Section on the Laser Communication Terminal, table of three terminal generations",
+    "values": [
+      {
+        "quantity": "Longest distance, low orbit to geostationary",
+        "value": "up to 45,000",
+        "unit": "km",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Wavelength",
+        "value": 1064,
+        "unit": "nm",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "User data rate",
+        "value": 1.8,
+        "unit": "Gbit/s",
+        "kind": "published hardware specification",
+        "note": "600 Mbit/s in the mode of the Sentinel satellites"
+      },
+      {
+        "quantity": "First laser link generation (SILEX), wavelength",
+        "value": "810 to 850",
+        "unit": "nm",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "Encyclopedia of missions, fed by project papers.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "esa-silex-2001",
+    "title": "A world first: data transmission between European satellites using laser light",
+    "publisher": "European Space Agency",
+    "url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/A_world_first_Data_transmission_between_European_satellites_using_laser_light",
+    "published": "2001-11-22",
+    "retrieved": "2026-12-17",
+    "locator": "Text",
+    "values": [
+      {
+        "quantity": "First laser data link between satellites",
+        "value": "Artemis and SPOT 4",
+        "unit": "",
+        "kind": "observed",
+        "note": "Announced 22 November 2001"
+      },
+      {
+        "quantity": "Rate",
+        "value": 50,
+        "unit": "Mbit/s",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "News of the agency.",
+    "license": "ESA standard terms; text not copied",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "eoportal-terrasar",
+    "title": "TerraSAR-X",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/terrasar-x",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Entry January/February 2008, link to the satellite NFIRE",
+    "values": [
+      {
+        "quantity": "Rate in both directions",
+        "value": 5.625,
+        "unit": "Gbit/s",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Distance",
+        "value": "3,700 to 4,700",
+        "unit": "km",
+        "kind": "observed",
+        "note": "Both satellites in low orbits"
+      },
+      {
+        "quantity": "Time to lock on",
+        "value": "less than 25",
+        "unit": "s",
+        "kind": "observed",
+        "note": "On average"
+      },
+      {
+        "quantity": "Length of one contact",
+        "value": "about 20",
+        "unit": "min",
+        "kind": "observed",
+        "note": "On an average pass"
+      }
+    ],
+    "definition": "Encyclopedia of missions, fed by project papers.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "An experiment between two research satellites, not a network."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "eoportal-iridium-next",
+    "title": "Iridium NEXT",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/iridium-next",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Section on the payload",
+    "values": [
+      {
+        "quantity": "Links from one satellite to its neighbours",
+        "value": 4,
+        "unit": "links",
+        "kind": "published hardware specification",
+        "note": "By radio, Ka band, about 23 GHz"
+      },
+      {
+        "quantity": "Satellites",
+        "value": 66,
+        "unit": "satellites",
+        "kind": "published hardware specification",
+        "note": "Six planes"
+      }
+    ],
+    "definition": "Encyclopedia of missions.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "eoportal-oneweb",
+    "title": "OneWeb",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/oneweb",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Description of the payload",
+    "values": [
+      {
+        "quantity": "Kind of payload",
+        "value": "\"bent-pipe\"",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "Signals go straight down to a gateway"
+      }
+    ],
+    "definition": "Encyclopedia of missions.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "The page names no link between satellites. A missing mention is not a proof."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "nasa-lcrd-2024",
+    "title": "Completion of NASA’s Two-Year Laser Communications Relay Demonstration (LCRD) Experiment Program",
+    "publisher": "NASA, NTRS 20240011470",
+    "url": "https://ntrs.nasa.gov/citations/20240011470",
+    "published": "2024",
+    "retrieved": "2026-12-17",
+    "locator": "Introduction and results",
+    "values": [
+      {
+        "quantity": "Laser terminals of the relay in geosynchronous orbit",
+        "value": 2,
+        "unit": "terminals",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Space station to relay",
+        "value": 1.244,
+        "unit": "Gbit/s",
+        "kind": "observed",
+        "note": "ILLUMA-T"
+      },
+      {
+        "quantity": "Relay to space station",
+        "value": 155,
+        "unit": "Mbit/s",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "Conference paper.",
+    "license": "Work of the US government and contractors; see NTRS record",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "nasa-tbird-2023",
+    "title": "On-orbit demonstration of 200-Gbps laser communication downlink from the TBIRD CubeSat",
+    "publisher": "MIT Lincoln Laboratory, JPL, NASA; NTRS 20230000434",
+    "url": "https://ntrs.nasa.gov/citations/20230000434",
+    "published": "2023-01",
+    "retrieved": "2026-12-17",
+    "locator": "Abstract and introduction",
+    "values": [
+      {
+        "quantity": "Rate from low orbit to the ground",
+        "value": 200,
+        "unit": "Gbit/s",
+        "kind": "observed",
+        "note": "Not a link between satellites"
+      },
+      {
+        "quantity": "Data in one pass",
+        "value": "more than 1",
+        "unit": "TB",
+        "kind": "observed",
+        "note": "Pass of 5 minutes"
+      }
+    ],
+    "definition": "Conference paper.",
+    "license": "Distribution Statement A, approved for public release",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "nasa-mascot-2021",
+    "title": "Demonstration of a modular, scalable, laser communication terminal for manned spaceflight missions",
+    "publisher": "S. R. Gillmer and others, MIT Lincoln Laboratory; NASA NTRS 20210017961",
+    "url": "https://ntrs.nasa.gov/citations/20210017961",
+    "published": "2021",
+    "retrieved": "2026-12-17",
+    "locator": "Sections 1 and 2, figures 1 to 4",
+    "values": [
+      {
+        "quantity": "Turning range, around the vertical axis",
+        "value": "±175",
+        "unit": "degree",
+        "kind": "published hardware specification",
+        "note": "Azimuth"
+      },
+      {
+        "quantity": "Turning range, up and down",
+        "value": "±120",
+        "unit": "degree",
+        "kind": "published hardware specification",
+        "note": "Elevation"
+      },
+      {
+        "quantity": "Accuracy of the beam",
+        "value": "better than 4",
+        "unit": "microradian",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Magnification of the telescope",
+        "value": 25,
+        "unit": "x",
+        "kind": "published hardware specification",
+        "note": "Off-axis, with solar window"
+      }
+    ],
+    "definition": "Paper about the modular terminal used on the space station (ILLUMA-T) and for Artemis II (O2O).",
+    "license": "Distribution Statement A, approved for public release. (c) 2021 MIT, US government rights",
+    "redistributable": false,
+    "limitations": [
+      "A NASA terminal, not the one of the satellite shown. Used for the order of the parts only."
+    ],
+    "verifiedBy": "PDF read, figures viewed"
+  },
+  {
+    "id": "chaudhry-2021",
+    "title": "Laser Intersatellite Links in a Starlink Constellation",
+    "publisher": "A. U. Chaudhry and H. Yanikomeroglu, arXiv:2103.00056",
+    "url": "https://arxiv.org/abs/2103.00056",
+    "published": "2021-03",
+    "retrieved": "2026-12-17",
+    "locator": "Sections on types of links and on range",
+    "values": [
+      {
+        "quantity": "Longest line of sight at 550 km, 80 km above the ground",
+        "value": 5016,
+        "unit": "km",
+        "kind": "physical calculation",
+        "note": "Earth radius 6,378 km"
+      },
+      {
+        "quantity": "Links per satellite usually assumed in papers",
+        "value": 4,
+        "unit": "links",
+        "kind": "teaching model",
+        "note": "Two in the own plane, two to other planes"
+      },
+      {
+        "quantity": "Time to set up a new link",
+        "value": "some seconds to tens of seconds",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "State of the art cited there"
+      }
+    ],
+    "definition": "Peer-reviewed study of a model of the first-generation network.",
+    "license": "arXiv licence; figures not copied",
+    "redistributable": false,
+    "limitations": [
+      "A model. It does not describe how the operator connects its satellites."
+    ],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "mohan-2024",
+    "title": "A Multifaceted Look at Starlink Performance",
+    "publisher": "N. Mohan and others, WWW 2024, arXiv:2310.09242",
+    "url": "https://arxiv.org/abs/2310.09242",
+    "published": "2024-05",
+    "retrieved": "2026-12-17",
+    "locator": "Section 2 and case study Reunion Island",
+    "values": [
+      {
+        "quantity": "Satellites without laser terminals",
+        "value": "exist",
+        "unit": "",
+        "kind": "observed",
+        "note": "\"not all Starlink satellites are ISL-capable\""
+      },
+      {
+        "quantity": "First generation with laser terminals",
+        "value": "V1.5, 2021",
+        "unit": "",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Visibility of the satellites for a traceroute",
+        "value": "none",
+        "unit": "",
+        "kind": "observed",
+        "note": "Therefore the use of the links is \"difficult to effectively estimate\""
+      }
+    ],
+    "definition": "Measurement study.",
+    "license": "arXiv licence; figures not copied",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "carrasco-casado-2020",
+    "title": "Free-space optical links for space communication networks",
+    "publisher": "A. Carrasco-Casado and R. Mata-Calvo, arXiv:2012.13166",
+    "url": "https://arxiv.org/abs/2012.13166",
+    "published": "2020-12",
+    "retrieved": "2026-12-17",
+    "locator": "Sections on terminals, pointing and link budget",
+    "values": [
+      {
+        "quantity": "Point-ahead angle for an orbit at 500 km",
+        "value": "about 51",
+        "unit": "microradian",
+        "kind": "physical calculation",
+        "note": "2 v / c"
+      },
+      {
+        "quantity": "Parts of a terminal",
+        "value": "telescope, steering mirrors, tracking detector, laser with fibre amplifier, two-axis pointing",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Wavelengths in use",
+        "value": "about 1064 and 1550",
+        "unit": "nm",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "Chapter of the Springer Handbook of Optical Networks.",
+    "license": "arXiv licence; figures not copied",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "ccsds-141",
+    "title": "Optical Communications Physical Layer, CCSDS 141.0-B-1",
+    "publisher": "Consultative Committee for Space Data Systems",
+    "url": "https://public.ccsds.org/Pubs/141x0b1.pdf",
+    "published": "2019-08",
+    "retrieved": "2026-12-17",
+    "locator": "Wavelength tables",
+    "values": [
+      {
+        "quantity": "Band near 1550 nm",
+        "value": "1530.33 to 1567.13",
+        "unit": "nm",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Band near 1064 nm",
+        "value": "1030, 1064.15, 1070",
+        "unit": "nm",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "International standard.",
+    "license": "Free to read; not copied",
+    "redistributable": false,
+    "limitations": [
+      "The operator of the satellite shown does not say which standard or wavelength it uses."
+    ],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "mynaric-condor-mk3",
+    "title": "CONDOR Mk3",
+    "publisher": "Mynaric",
+    "url": "https://mynaric.com/products/space/condor-mk3/",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Open product page",
+    "values": [
+      {
+        "quantity": "Aperture",
+        "value": 0.08,
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Optical head",
+        "value": "0.372 x 0.282 x 0.257",
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Electronics",
+        "value": "0.158 x 0.170 x 0.207",
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Turning range",
+        "value": "±175; -60 to +85",
+        "unit": "degree",
+        "kind": "published hardware specification",
+        "note": "Azimuth; elevation"
+      },
+      {
+        "quantity": "Wavelengths",
+        "value": "1553 and 1536",
+        "unit": "nm",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Distance",
+        "value": "more than 6,500",
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Rate",
+        "value": "0.313 to 2.5",
+        "unit": "Gbit/s",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "A terminal sold to other satellite makers.",
+    "license": "No licence for reuse stated; address and short quotation only",
+    "redistributable": false,
+    "limitations": [
+      "Not the terminal of the satellite shown. The data sheet behind a form was not asked for."
+    ],
+    "verifiedBy": "read on the page"
+  },
+  {
+    "id": "tesat-scot",
+    "title": "SCOT80 and SCOT135 data sheets",
+    "publisher": "Tesat-Spacecom",
+    "url": "https://www.tesat.de/products",
+    "published": "2025-08",
+    "retrieved": "2026-12-17",
+    "locator": "Open data sheets 250820",
+    "values": [
+      {
+        "quantity": "SCOT80, head",
+        "value": "0.31 x 0.29 x 0.47",
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "SCOT80, electronics",
+        "value": "0.26 x 0.19 x 0.24",
+        "unit": "m",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "SCOT80, mass",
+        "value": 11.9,
+        "unit": "kg",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "SCOT80, rate",
+        "value": "2.5 and 10",
+        "unit": "Gbit/s",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "SCOT80, distance",
+        "value": 8000,
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "SCOT135, rate",
+        "value": "up to 100",
+        "unit": "Gbit/s",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "SCOT135, distance",
+        "value": "up to 80,000",
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "Terminals sold to other satellite makers.",
+    "license": "(c) Tesat, all rights reserved",
+    "redistributable": false,
+    "limitations": [
+      "Not the terminal of the satellite shown."
+    ],
+    "verifiedBy": "PDF read"
+  },
+  {
+    "id": "nasa-image-rules",
+    "title": "Images and Media Usage Guidelines",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "published": "not stated",
+    "retrieved": "2026-12-17",
+    "locator": "Rules for photographs",
+    "values": [],
+    "definition": "\"NASA content … generally are not subject to copyright in the United States.\" \"NASA should be acknowledged as the source of the material.\" No use of the insignia, nothing that implies endorsement, care with people who can be recognised.",
+    "license": "Public",
+    "redistributable": true,
+    "limitations": [
+      "Pictures of other owners on NASA pages are not covered."
+    ],
+    "verifiedBy": "read on the page"
+  }
+]

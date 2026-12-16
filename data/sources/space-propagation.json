@@ -1,0 +1,489 @@
+[
+  {
+    "id": "lightera-allwave-ocean",
+    "title": "AllWave Ocean Zero Water Peak (ZWP) Optical Fiber",
+    "publisher": "Lightera (formerly OFS)",
+    "url": "https://lightera.com/p/allwave-ocean-zero-water-peak-zwp-optical-fiber/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "specification table",
+    "values": [
+      {
+        "quantity": "Effective group index",
+        "value": 1.468,
+        "unit": "1",
+        "kind": "specification",
+        "note": "The page gives no wavelength for it"
+      }
+    ],
+    "definition": "Data sheet of a standard fiber for submarine cables.",
+    "license": "© Lightera. All rights reserved. Only figures are quoted.",
+    "redistributable": false,
+    "limitations": [
+      "One maker.",
+      "Nominal value.",
+      "Not dated."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "lightera-allwave-zwp",
+    "title": "AllWave Zero Water Peak (ZWP) Optical Fiber",
+    "publisher": "Lightera (formerly OFS)",
+    "url": "https://lightera.com/p/allwave-zero-water-peak-zwp-optical-fiber/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "specification table",
+    "values": [
+      {
+        "quantity": "Group refractive index at 1550 nm",
+        "value": 1.468,
+        "unit": "1",
+        "kind": "specification",
+        "note": ""
+      },
+      {
+        "quantity": "Group refractive index at 1310 nm",
+        "value": 1.467,
+        "unit": "1",
+        "kind": "specification",
+        "note": ""
+      }
+    ],
+    "definition": "Data sheet of a common fiber for cables on land.",
+    "license": "© Lightera. All rights reserved. Only figures are quoted.",
+    "redistributable": false,
+    "limitations": [
+      "One maker.",
+      "Nominal value.",
+      "Not dated."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "lightera-truewave-xl-ocean",
+    "title": "TrueWave XL Ocean Optical Fiber",
+    "publisher": "Lightera (formerly OFS)",
+    "url": "https://lightera.com/p/truewave-xl-ocean-optical-fiber/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "specification table",
+    "values": [
+      {
+        "quantity": "Effective group index at 1550 nm",
+        "value": 1.471,
+        "unit": "1",
+        "kind": "specification",
+        "note": "The highest value that we found"
+      }
+    ],
+    "definition": "Data sheet of an older kind of fiber for submarine cables.",
+    "license": "© Lightera. All rights reserved. Only figures are quoted.",
+    "redistributable": false,
+    "limitations": [
+      "One maker.",
+      "Nominal value.",
+      "Not dated."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-t-g826-2002",
+    "title": "Recommendation ITU-T G.826: End-to-end error performance parameters and objectives for international, constant bit-rate digital paths and connections",
+    "publisher": "ITU-T",
+    "url": "https://www.itu.int/rec/T-REC-G.826-200212-I/en",
+    "published": "2002-12",
+    "retrieved": "2026-12-17",
+    "locator": "Clauses 7.2.1 (PDF p. 16) and 7.2.2",
+    "values": [
+      {
+        "quantity": "Routing factor, air route distance below 1,000 km",
+        "value": 1.5,
+        "unit": "1",
+        "kind": "planning value",
+        "note": ""
+      },
+      {
+        "quantity": "Calculated route length, 1,000 km to below 1,200 km",
+        "value": 1500,
+        "unit": "km",
+        "kind": "planning value",
+        "note": ""
+      },
+      {
+        "quantity": "Routing factor, air route distance from 1,200 km on",
+        "value": 1.25,
+        "unit": "1",
+        "kind": "planning value",
+        "note": ""
+      }
+    ],
+    "definition": "How long a route is assumed to be if its actual length is not known. \"The actual route length ... should first be calculated if known.\"",
+    "license": "ITU; facts and a short quotation",
+    "redistributable": false,
+    "limitations": [
+      "A rule for planning, made for error objectives. Not a measurement of cables."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "2f735edefd9e18ba4d81f54c3f6d71fc48a8877969713c1a8ad4d0a09821160c"
+  },
+  {
+    "id": "itu-t-y1541-2011",
+    "title": "Recommendation ITU-T Y.1541: Network performance objectives for IP-based services",
+    "publisher": "ITU-T",
+    "url": "https://www.itu.int/rec/T-REC-Y.1541-201112-I/en",
+    "published": "2011-12",
+    "retrieved": "2026-12-16",
+    "locator": "Appendix III, Table III.1 and clause III.2 (PDF pp. 28 and 29)",
+    "values": [
+      {
+        "quantity": "Route length for more than 1,200 km",
+        "value": 1.25,
+        "unit": "times the air route distance",
+        "kind": "planning value",
+        "note": ""
+      },
+      {
+        "quantity": "Delay of optical transport",
+        "value": 5,
+        "unit": "microseconds per km",
+        "kind": "planning value",
+        "note": "After G.114"
+      },
+      {
+        "quantity": "Average delay of a router, access gateway / core",
+        "value": [
+          10,
+          2
+        ],
+        "unit": "ms",
+        "kind": "example",
+        "note": "Queueing and processing together"
+      }
+    ],
+    "definition": "Example of a calculation of the delay of a network from distance and equipment.",
+    "license": "ITU; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Examples for planning.",
+      "\"The above does not apply when the portion contains a satellite hop.\""
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "fc4d3ef07fa6a34034dc3a5d85ad5f39ed8fc0d32266baa89c4b35e13991cf3a"
+  },
+  {
+    "id": "handley-2018",
+    "title": "Delay is Not an Option: Low Latency Routing in Space",
+    "publisher": "ACM HotNets 2018; Mark Handley, University College London",
+    "url": "https://discovery.ucl.ac.uk/id/eprint/10062262/",
+    "published": "2018-11-15",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract; section 1; sections 3 and 4; figures 7 to 9. DOI 10.1145/3286062.3286075",
+    "values": [
+      {
+        "quantity": "Distance from which the modelled network is quicker than any possible fiber on land",
+        "value": 3000,
+        "unit": "km",
+        "kind": "simulation",
+        "note": "\"greater than about 3000 km\""
+      },
+      {
+        "quantity": "New York to London and back, fiber along the great circle",
+        "value": 55,
+        "unit": "ms",
+        "kind": "calculation",
+        "note": ""
+      },
+      {
+        "quantity": "New York to London and back, Internet",
+        "value": 76,
+        "unit": "ms",
+        "kind": "measurement",
+        "note": "between two well connected sites"
+      },
+      {
+        "quantity": "Light in vacuum against light in glass",
+        "value": 47,
+        "unit": "percent faster",
+        "kind": "published",
+        "note": ""
+      }
+    ],
+    "definition": "Peer-reviewed simulation of 1,600 satellites at 1,150 km in 32 planes of 50 (first plans of one operator), five laser links each, reachable within 40 degrees of the vertical, shortest path by delay. Propagation only: \"All the simulations above assume that no significant queuing happens in the satellites themselves.\"",
+    "license": "© the author, licensed to ACM. Facts and short quotations",
+    "redistributable": false,
+    "limitations": [
+      "Plans of 2018 that were changed later: lower orbits, other planes.",
+      "Links, phasing and routing are assumptions of the author.",
+      "Read as the copy in the repository of the university."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "3dfa8ac306ea45001dad7dcee257d2fea1c07a2f1bffdb730cbbb3c2f6ee5163"
+  },
+  {
+    "id": "handley-2019-abstract",
+    "title": "Using ground relays for low-latency wide-area routing in megaconstellations",
+    "publisher": "ACM HotNets 2019; Mark Handley, University College London",
+    "url": "https://doi.org/10.1145/3365609.3365859",
+    "published": "2019-11-14",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract only, as given by OpenAlex (api.openalex.org, by DOI)",
+    "values": [
+      {
+        "quantity": "Statement",
+        "value": "even without ISLs, such networks can still beat optical fiber networks for latency",
+        "unit": "quotation",
+        "kind": "simulation",
+        "note": ""
+      }
+    ],
+    "definition": "Peer-reviewed simulation in which relays on the ground stand in for links between satellites.",
+    "license": "© the author, licensed to ACM. Short quotation",
+    "redistributable": false,
+    "limitations": [
+      "Only the abstract was read: the copy of the university could not be opened without going around a refusal."
+    ],
+    "verifiedBy": "abstract read"
+  },
+  {
+    "id": "bhattacherjee-2019-page",
+    "title": "Network topology design at 27,000 km/hour (page of the authors with results and code)",
+    "publisher": "ACM CoNEXT 2019; Debopam Bhattacherjee and Ankit Singla, ETH Zürich",
+    "url": "https://satnetwork.github.io/",
+    "published": "2019-12",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract, \"Traditional +Grid connectivity\", \"Motifs\"",
+    "values": [
+      {
+        "quantity": "Average stretch of +Grid, 40 x 40 satellites at 550 km, 53 degrees",
+        "value": 1.25,
+        "unit": "times the geodesic",
+        "kind": "simulation",
+        "note": ""
+      },
+      {
+        "quantity": "Average hops of +Grid, same constellation",
+        "value": 10.57,
+        "unit": "hops",
+        "kind": "simulation",
+        "note": ""
+      },
+      {
+        "quantity": "Longest possible link at 550 km",
+        "value": 5014,
+        "unit": "km",
+        "kind": "calculation",
+        "note": ""
+      }
+    ],
+    "definition": "Peer-reviewed study of which satellites should be linked. \"+Grid\" is the pattern with two links in the plane and one to each neighbouring plane.",
+    "license": "Page without a licence. Facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "The paper itself is closed and was not read."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "hypatia-2020-page",
+    "title": "LEO constellation simulations; Hypatia, a framework for simulating LEO satellite networks (page and code of the authors)",
+    "publisher": "ACM IMC 2020; Simon Kassing, Debopam Bhattacherjee and others, ETH Zürich",
+    "url": "https://leosatsim.github.io/",
+    "published": "2020",
+    "retrieved": "2026-12-17",
+    "locator": "Page: table of shells, \"RTT changes over time between Paris and Luanda\". Code: github.com/snkas/hypatia, paper/satellite_networks_state/main_starlink_550.py and satgenpy",
+    "values": [
+      {
+        "quantity": "Shell at 550 km, 53 degrees",
+        "value": [
+          72,
+          22
+        ],
+        "unit": "planes, satellites in each",
+        "kind": "from filings",
+        "note": ""
+      },
+      {
+        "quantity": "Lowest elevation",
+        "value": 25,
+        "unit": "degrees",
+        "kind": "from filings",
+        "note": ""
+      },
+      {
+        "quantity": "Paris to Luanda and back, least and most shown",
+        "value": [
+          85,
+          117
+        ],
+        "unit": "ms",
+        "kind": "simulation",
+        "note": ""
+      }
+    ],
+    "definition": "Peer-reviewed simulator. The delay between the same two cities changes by a third while the satellites move.",
+    "license": "Code: MIT licence. Page: facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "The paper itself is closed and was not read.",
+      "Phasing of the planes and links are assumptions of the authors."
+    ],
+    "verifiedBy": "read on page, configuration read in the code"
+  },
+  {
+    "id": "chaudhry-2021",
+    "title": "Laser Inter-Satellite Links in a Starlink Constellation",
+    "publisher": "Aizaz U. Chaudhry and Halim Yanikomeroglu, Carleton University (arXiv; IEEE Vehicular Technology Magazine)",
+    "url": "https://arxiv.org/abs/2103.00056",
+    "published": "2021-02-26",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 2 to 4",
+    "values": [
+      {
+        "quantity": "Laser links of one satellite",
+        "value": 4,
+        "unit": "links",
+        "kind": "taken from filings by the authors",
+        "note": "Two in the plane, two to neighbours in two other planes"
+      }
+    ],
+    "definition": "Which satellites can stay linked. \"Permanent\" are links in the plane and to the nearest satellites left and right in the planes beside it.",
+    "license": "arXiv non-exclusive licence; facts and short quotations",
+    "redistributable": false,
+    "limitations": [
+      "The constellation in the study has 24 planes of 66, an older plan."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "f8e2fe1bebb3a3c28df479b18446a7b058fb16db739c7b8605ecb8502d008b5f"
+  },
+  {
+    "id": "bozkurt-2018",
+    "title": "Dissecting Latency in the Internet's Fiber Infrastructure",
+    "publisher": "Ilker Nadi Bozkurt, Waqar Aqeel, Debopam Bhattacherjee and others (arXiv)",
+    "url": "https://arxiv.org/abs/1811.10737",
+    "published": "2018-11-26",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract; sections 2 and 3.1",
+    "values": [
+      {
+        "quantity": "Length of a conduit against the geodesic, median and 95th percentile",
+        "value": [
+          1.2,
+          1.28
+        ],
+        "unit": "times",
+        "kind": "measured on a map",
+        "note": "Long-haul conduits in the United States"
+      },
+      {
+        "quantity": "Shortest way through all conduits between two of their ends, median and 95th percentile",
+        "value": [
+          1.32,
+          1.86
+        ],
+        "unit": "times the geodesic",
+        "kind": "calculation",
+        "note": ""
+      },
+      {
+        "quantity": "Rule of thumb from earlier measurements",
+        "value": 2.1,
+        "unit": "times line of sight",
+        "kind": "measurement",
+        "note": "Includes the way that routing takes"
+      }
+    ],
+    "definition": "How much longer fiber on land is than the shortest line.",
+    "license": "arXiv non-exclusive licence; facts and short quotations",
+    "redistributable": false,
+    "limitations": [
+      "Contiguous United States only, no submarine cables."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "f6475312416e0d51ce0ac0fefbd374ae46333048105dc54f7ce3e4d1c643c671"
+  },
+  {
+    "id": "mohan-2024-reunion",
+    "title": "A Multifaceted Look at Starlink Performance",
+    "publisher": "ACM Web Conference 2024; Nitinder Mohan and others",
+    "url": "https://arxiv.org/abs/2310.09242",
+    "published": "2024-02-22",
+    "retrieved": "2026-12-16",
+    "locator": "Section 6.1, \"Case Study: Reunion Island\" (p. 7) and takeaway 3",
+    "values": [
+      {
+        "quantity": "Delay of the link between terminal and ground station, worldwide",
+        "value": 40,
+        "unit": "ms, there and back",
+        "kind": "measurement",
+        "note": "\"accounts for ≈ 40 ms latency globally\""
+      },
+      {
+        "quantity": "Réunion to Frankfurt, advantage over fiber",
+        "value": 60,
+        "unit": "ms",
+        "kind": "measurement",
+        "note": "\"This is because the island has limited connectivity\""
+      },
+      {
+        "quantity": "Share of that link in the best case",
+        "value": [
+          30,
+          40
+        ],
+        "unit": "ms",
+        "kind": "measurement",
+        "note": ""
+      }
+    ],
+    "definition": "Peer-reviewed measurements with probes and speed tests. One operator.",
+    "license": "CC BY 4.0",
+    "redistributable": true,
+    "limitations": [
+      "State of 2021 to 2023.",
+      "The advantage on Réunion comes from a long detour of the fiber (10,000 km away), not from the speed of light alone."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "c27c123b7e11633302f3deeeb16b345dfce4b719b40ea5d69152188f6237c55b"
+  },
+  {
+    "id": "wondernetwork-taipei-los-angeles",
+    "title": "Global Ping Statistics: Taipei and Los Angeles",
+    "publisher": "WonderNetwork",
+    "url": "https://wondernetwork.com/pings/Taipei/Los%20Angeles",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Table \"Detailed Ping data\", 318 hourly runs of 30 pings from 2026-12-02 to 2026-12-16",
+    "values": [
+      {
+        "quantity": "Taipei to Los Angeles and back, median of the hourly averages",
+        "value": 133.3,
+        "unit": "ms",
+        "kind": "measurement",
+        "note": "our median of the 318 rows"
+      },
+      {
+        "quantity": "Lowest of the hourly averages",
+        "value": 132.6,
+        "unit": "ms",
+        "kind": "measurement",
+        "note": ""
+      },
+      {
+        "quantity": "Lowest single value",
+        "value": 132.3,
+        "unit": "ms",
+        "kind": "measurement",
+        "note": ""
+      }
+    ],
+    "definition": "Ping between two servers of one company. Which cables the packets take is not known.",
+    "license": "© WonderNetwork. Figures quoted",
+    "redistributable": false,
+    "limitations": [
+      "Two servers, two weeks.",
+      "The way on land and the cable are unknown."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

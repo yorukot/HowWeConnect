@@ -1,0 +1,569 @@
+[
+  {
+    "id": "celestrak-gp-active-2026-12-16",
+    "title": "NORAD GP Element Sets, Current Data: Active Satellites (CSV)",
+    "publisher": "CelesTrak (T.S. Kelso), from data of the US Space Force",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv",
+    "published": "2026-12-16, 14:13 UTC",
+    "retrieved": "2026-12-16",
+    "locator": "whole file",
+    "values": [
+      {
+        "quantity": "Active satellites with public elements",
+        "value": 16963,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "of these Starlink, by name",
+        "value": 11149,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "with a catalogue number of six digits",
+        "value": 1202,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "Orbital elements for SGP4 (OMM fields) of every object that CelesTrak holds for active and for which public elements exist.",
+    "license": "US Space Command: 'express blanket approval for transfer/redistribution of basic SSA data' (TLE and OMM elements, SATCAT, decay data), 'conditioned on appropriate citation' (space-track.org/documentation). CelesTrak itself states no licence; it wants its data 'freely available'.",
+    "redistributable": true,
+    "limitations": [
+      "Active follows CelesTrak's status: operational, partly operational, standby, spare, extended mission. 'Active status does not require power or communications.'",
+      "Secret satellites (670 at this time) and spacecraft beyond the Earth are not in it.",
+      "Two entries are rocket stages with a working payload attached.",
+      "Docked spacecraft and station modules have an entry each, with the same orbit."
+    ],
+    "verifiedBy": "downloaded once; parsed; counted by scripts/part-07/classify_satellites.py"
+  },
+  {
+    "id": "celestrak-satcat-2026-12-15",
+    "title": "Satellite Catalog (SATCAT), CSV, and SATCAT page",
+    "publisher": "CelesTrak (T.S. Kelso), from data of the US Space Force",
+    "url": "https://celestrak.org/pub/satcat.csv",
+    "published": "2026-12-15, 23:30 UTC",
+    "retrieved": "2026-12-16",
+    "locator": "whole file; totals also on https://celestrak.org/satcat/",
+    "values": [
+      {
+        "quantity": "Active satellites around the Earth, with secret and lost ones",
+        "value": 17625,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Active satellites, also beyond the Earth",
+        "value": 17691,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "counted in the file; the SATCAT Boxscore gives 17,689, without two rocket stages"
+      },
+      {
+        "quantity": "Payloads around the Earth, working or not",
+        "value": 20582,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Rocket stages around the Earth",
+        "value": 2310,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Debris around the Earth",
+        "value": 12528,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "All catalogued objects around the Earth",
+        "value": 35428,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "All catalogued objects since 1957 with type, operational status, launch and decay.",
+    "license": "Basic data: approved for redistribution by US Space Command with citation. The status codes are CelesTrak's own work, without stated terms, so the file is not kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "The pages read do not say how CelesTrak decides on the status.",
+      "Population around the Earth: without objects in orbit around the Sun, Moon and other bodies."
+    ],
+    "verifiedBy": "downloaded once; our totals equal those on CelesTrak's page (35,428 objects around the Earth)"
+  },
+  {
+    "id": "celestrak-groups-2026-12-16",
+    "title": "NORAD GP Element Sets, Current Data: GNSS, Weather, Earth Resources, Space & Earth Science, OneWeb, Kuiper, Qianfan, Hulianwang Digui",
+    "publisher": "CelesTrak (T.S. Kelso)",
+    "url": "https://celestrak.org/NORAD/elements/",
+    "published": "2026-12-16, 14:13 UTC",
+    "retrieved": "2026-12-16",
+    "locator": "eight groups as CSV",
+    "values": [
+      {
+        "quantity": "GNSS",
+        "value": 155,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Weather",
+        "value": 75,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Earth Resources",
+        "value": 166,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Space & Earth Science",
+        "value": 44,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "OneWeb",
+        "value": 683,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Kuiper",
+        "value": 427,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Qianfan",
+        "value": 275,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Hulianwang Digui",
+        "value": 257,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "Lists that CelesTrak keeps. Used only to check our classes and networks.",
+    "license": "Not stated for the selection; not kept in the repository",
+    "redistributable": false,
+    "limitations": [
+      "Groups overlap and are not complete: 'Weather' has 75 satellites, GCAT counts 233 with a weather purpose.",
+      "The Starlink group was not downloaded, because CelesTrak asks not to fetch it next to the active list."
+    ],
+    "verifiedBy": "downloaded once each; compared by scripts/part-07/classify_satellites.py"
+  },
+  {
+    "id": "gcat-2026-12-15",
+    "title": "General Catalog of Artificial Space Objects, release 1.8.9: active, currentcat, psatcat, psatcat100k, orgs",
+    "publisher": "Jonathan C. McDowell",
+    "url": "https://planet4589.org/space/gcat/",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-16",
+    "locator": "tsv/derived/active.tsv, tsv/derived/currentcat.tsv, tsv/cat/psatcat.tsv, tsv/cat/psatcat100k.tsv, tsv/tables/orgs.tsv",
+    "values": [
+      {
+        "quantity": "Operating payloads, secret and distant ones included",
+        "value": 17455,
+        "unit": "payloads",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "of these Starlink",
+        "value": 11139,
+        "unit": "payloads",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "also in CelesTrak's list of active satellites",
+        "value": 16560,
+        "unit": "payloads",
+        "kind": "calculated",
+        "note": ""
+      }
+    ],
+    "definition": "Independent catalogue by one astronomer. The active catalogue is 'a subset of GCAT containing only currently operating payloads'.",
+    "license": "CC BY 4.0. Credit: Data from GCAT (J. McDowell, planet4589.org/space/gcat)",
+    "redistributable": true,
+    "limitations": [
+      "Activity is judged by one person: 'I only infrequently update the active/not-active status of satellites and in any case the status is often a guess'.",
+      "Each payload has one or two categories (NAV, MET, IMG, COM and so on); broadband is none of them.",
+      "It builds on the same US tracking data, so it is independent in judgement, not in measurement."
+    ],
+    "verifiedBy": "downloaded once; parsed; counted"
+  },
+  {
+    "id": "mcdowell-constellation-totals-2026-12-14",
+    "title": "Enormous ('Mega') Satellite Constellations: constellation list",
+    "publisher": "Jonathan C. McDowell",
+    "url": "https://planet4589.org/space/con/conlist.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "rows 'Group Total' and 'TOTAL'",
+    "values": [
+      {
+        "quantity": "Starlink: on station",
+        "value": 9284,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink: in orbit, off station",
+        "value": 1869,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink: come down",
+        "value": 2029,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "OneWeb: on station / off",
+        "value": "637 / 49",
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Kuiper: on station / off",
+        "value": "384 / 44",
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Guowang ('Xingwang', with test satellites): on station / off",
+        "value": "259 / 33",
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Qianfan: on station / off",
+        "value": "197 / 79",
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "Satellites on station (at working height), off station, and come down, for each network.",
+    "license": "CC BY 4.0. Credit: Data from GCAT (J. McDowell, planet4589.org/space/gcat)",
+    "redistributable": true,
+    "limitations": [
+      "'On station' is judged from the orbit, not from service."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "esa-environment-statistics-2026-11",
+    "title": "Space Environment Statistics",
+    "publisher": "European Space Agency, Space Debris Office",
+    "url": "https://sdup.esoc.esa.int/discosweb/statistics/",
+    "published": "2026-11-17",
+    "retrieved": "2026-12-16",
+    "locator": "first table",
+    "values": [
+      {
+        "quantity": "Satellites placed into Earth orbit",
+        "value": 28840,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "'about'"
+      },
+      {
+        "quantity": "still in space",
+        "value": 19770,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "'about'"
+      },
+      {
+        "quantity": "still functioning",
+        "value": 15700,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "'about'"
+      }
+    ],
+    "definition": "Rounded totals from ESA's DISCOS database.",
+    "license": "Not stated on the page; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Read through a tool that summarizes pages.",
+      "A month older than our catalogue.",
+      "The page does not say how 'functioning' is decided. The number is about a tenth lower than in the two catalogues."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "space-track-redistribution",
+    "title": "Space-Track.org documentation: Redistribution of Basic SSA Information; User Agreement",
+    "publisher": "US Space Command / US Space Force",
+    "url": "https://www.space-track.org/documentation",
+    "published": "not stated",
+    "retrieved": "2026-12-16",
+    "locator": "SSA Sharing, 'Redistribution of Basic SSA Information'",
+    "values": [
+      {
+        "quantity": "Approval",
+        "value": "USSPACECOM has provided express blanket approval for transfer/redistribution of basic SSA data and services accessed via www.Space-Track.org conditioned on appropriate citation.",
+        "unit": "",
+        "kind": "quotation",
+        "note": ""
+      }
+    ],
+    "definition": "Approval for passing on elements, catalogue and decay data.",
+    "license": "US government; quoted",
+    "redistributable": false,
+    "limitations": [
+      "The User Agreement on the same page, as of 2019, forbids transfer 'without prior express approval'; the blanket approval is that approval.",
+      "Only the public documentation was read. No account, no data from this site."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "celestrak-usage-policy",
+    "title": "CelesTrak Usage Policy",
+    "publisher": "CelesTrak (T.S. Kelso)",
+    "url": "https://celestrak.org/usage-policy.php",
+    "published": "2026-05-15, updated 2026-11-16",
+    "retrieved": "2026-12-16",
+    "locator": "whole page",
+    "values": [
+      {
+        "quantity": "Rule",
+        "value": "Only download the data you need, when you are going to use it, and only download data once per update.",
+        "unit": "",
+        "kind": "quotation",
+        "note": ""
+      },
+      {
+        "quantity": "Updates of GP data",
+        "value": 2,
+        "unit": "hours",
+        "kind": "published",
+        "note": "'once every 2 hours'"
+      }
+    ],
+    "definition": "Rules for automatic downloads.",
+    "license": "Not stated; quoted",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "celestrak-gp-formats",
+    "title": "A New Way to Obtain GP Data (aka TLEs)",
+    "publisher": "CelesTrak (T.S. Kelso)",
+    "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+    "published": "2020-05-27, updated 2026-12-06",
+    "retrieved": "2026-12-16",
+    "locator": "whole page, with the notice at the top",
+    "values": [
+      {
+        "quantity": "Notice",
+        "value": "We ran out of 5-digit catalog numbers on 2026-07-11. [...] All newly cataloged objects have 6-digit catalog numbers of 100000+ and GP data will not be available for them using the TLE format.",
+        "unit": "",
+        "kind": "quotation",
+        "note": ""
+      }
+    ],
+    "definition": "Why elements come as Orbit Mean-Elements Messages and no longer as two-line elements.",
+    "license": "Not stated; quoted",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "celestrak-satcat-status",
+    "title": "SATCAT Operational Status",
+    "publisher": "CelesTrak (T.S. Kelso)",
+    "url": "https://celestrak.org/satcat/status.php",
+    "published": "2026-10-12",
+    "retrieved": "2026-12-16",
+    "locator": "table and footnote",
+    "values": [
+      {
+        "quantity": "Definition",
+        "value": "Active is any satellite with an operational status of +, P, B, S, or X. Active status does not require power or communications (e.g., geodetic satellites)",
+        "unit": "",
+        "kind": "quotation",
+        "note": ""
+      }
+    ],
+    "definition": "Meaning of the status codes.",
+    "license": "Not stated; quoted",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "vallado-2006",
+    "title": "Revisiting Spacetrack Report #3 (AIAA 2006-6753, Rev 3)",
+    "publisher": "Vallado, Crawford, Hujsak, Kelso; AIAA/AAS",
+    "url": "https://celestrak.org/publications/AIAA/2006-6753/",
+    "published": "2006",
+    "retrieved": "2026-12-16",
+    "locator": "appendices B, C, E; test cases",
+    "values": [
+      {
+        "quantity": "Accuracy",
+        "value": "In general, TLE data is accurate to about a kilometer or so at epoch and it quickly degrades (Hartman, 1993).",
+        "unit": "",
+        "kind": "quotation",
+        "note": ""
+      }
+    ],
+    "definition": "The published form of SGP4 with test cases and the turn from the frame of the elements (TEME) to the Earth.",
+    "license": "AIAA paper; facts quoted. Test cases come with the Python package sgp4 (MIT)",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "33 test cases and the example in appendix C are unit tests"
+  },
+  {
+    "id": "python-sgp4",
+    "title": "sgp4 2.27",
+    "publisher": "Brandon Rhodes; David Vallado's C++ code",
+    "url": "https://pypi.org/project/sgp4/",
+    "published": "2.27",
+    "retrieved": "2026-12-16",
+    "locator": "propagation.py, SGP4-VER.TLE, tcppver.out",
+    "values": [],
+    "definition": "Reference implementation for the fit and the tests; src/lib/space/sgp4.ts is a port of its Python code.",
+    "license": "MIT. The licence text must stand in static/licenses.txt, because the port is part of the site.",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "installed in .venv; run"
+  },
+  {
+    "id": "wikipedia-hts",
+    "title": "High-throughput satellite",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/High-throughput_satellite",
+    "published": "revision not noted",
+    "retrieved": "2026-12-16",
+    "locator": "list of satellites",
+    "values": [
+      {
+        "quantity": "Purpose",
+        "value": "primarily deployed to provide broadband Internet access service (point-to-point)",
+        "unit": "",
+        "kind": "quotation",
+        "note": ""
+      }
+    ],
+    "definition": "Names KA-SAT, ViaSat-1, EchoStar XVII, Inmarsat Global Xpress, Sky Muster 1 and 2, ViaSat-2, Eutelsat Konnect and Konnect VHTS, O3b and O3b mPOWER.",
+    "license": "CC BY-SA 4.0; facts used",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source, read through a tool that summarizes pages.",
+      "The list is not complete: EchoStar XIX and Jupiter 3 are missing, and so in our selection."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-viasat-3",
+    "title": "ViaSat-3",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/ViaSat-3",
+    "published": "revision not noted",
+    "retrieved": "2026-12-16",
+    "locator": "introduction and launches",
+    "values": [
+      {
+        "quantity": "Launches",
+        "value": "2023-05-01, 2025-11-14, 2026-04-29",
+        "unit": "",
+        "kind": "published",
+        "note": ""
+      }
+    ],
+    "definition": "Three geostationary satellites for broadband.",
+    "license": "CC BY-SA 4.0; facts used",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-satellite-internet-constellation",
+    "title": "Satellite internet constellation",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Satellite_internet_constellation",
+    "published": "revision not noted",
+    "retrieved": "2026-12-16",
+    "locator": "table of constellations",
+    "values": [],
+    "definition": "Says which networks are for Internet access: Starlink, OneWeb, Amazon Leo, Qianfan, Guowang, O3b mPOWER, Rassvet.",
+    "license": "CC BY-SA 4.0; facts used",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source; operators are the subject of research/part-07/constellation-operators.md."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "space-catalog-calculation",
+    "title": "Classes, counts, fitted orbits and their error",
+    "publisher": "This project",
+    "url": "scripts/part-07/",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "classify_satellites.py, prepare_orbits.py; results in data/processed/space/counts.json and orbits.json",
+    "values": [
+      {
+        "quantity": "Share of Starlink among active satellites with public elements",
+        "value": 65.7,
+        "unit": "%",
+        "kind": "calculated",
+        "note": "11,149 of 16,963"
+      },
+      {
+        "quantity": "Distance of the short form from SGP4 within 6 hours, median / largest",
+        "value": "0.19 / 5.4",
+        "unit": "km",
+        "kind": "calculated",
+        "note": ""
+      }
+    ],
+    "definition": "Shares, medians of height, the fitted short form of the orbits, and its distance from SGP4.",
+    "license": "Project code",
+    "redistributable": true,
+    "limitations": [
+      "Positions are calculated for the time shown, not observed."
+    ],
+    "verifiedBy": "run twice with the same result; unit tests"
+  }
+]

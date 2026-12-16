@@ -1,0 +1,464 @@
+{
+	"about": "Results of scripts/part-07/calculate_coverage.py. Physical calculations and a teaching model; nothing here is a measurement or describes a network.",
+	"constants": {
+		"gm_km3_s2": 398600.4418,
+		"spin_rad_s": 7.2921159e-05,
+		"mean_radius_km": 6371.0,
+		"equatorial_radius_km": 6378.137
+	},
+	"orbits": {
+		"station": {
+			"radius_km": 6795.2,
+			"above_mean_sphere_km": 424.2,
+			"above_equator_km": 417.1,
+			"period_min": 92.91,
+			"speed_km_s": 7.659
+		},
+		"starlink": {
+			"radius_km": 6843.6,
+			"above_mean_sphere_km": 472.6,
+			"above_equator_km": 465.5,
+			"period_min": 93.9,
+			"speed_km_s": 7.632
+		},
+		"oneweb": {
+			"radius_km": 7575.9,
+			"above_mean_sphere_km": 1204.9,
+			"above_equator_km": 1197.8,
+			"period_min": 109.37,
+			"speed_km_s": 7.254
+		},
+		"gps": {
+			"radius_km": 26560.4,
+			"above_mean_sphere_km": 20189.4,
+			"above_equator_km": 20182.3,
+			"period_min": 717.98,
+			"speed_km_s": 3.874
+		},
+		"geostationary": {
+			"radius_km": 42164.2,
+			"above_mean_sphere_km": 35793.2,
+			"above_equator_km": 35786.0,
+			"period_min": 1436.07,
+			"speed_km_s": 3.075
+		},
+		"model": {
+			"radius_km": 6851.0,
+			"above_mean_sphere_km": 480.0,
+			"above_equator_km": 472.9,
+			"period_min": 94.06,
+			"speed_km_s": 7.628
+		}
+	},
+	"footprints": [
+		{
+			"altitude_km": 480,
+			"limit_deg": 25,
+			"angle_deg": 7.562,
+			"radius_km": 840.9,
+			"share_of_earth_percent": 0.435
+		},
+		{
+			"altitude_km": 480,
+			"limit_deg": 0,
+			"angle_deg": 21.575,
+			"radius_km": 2399.0,
+			"share_of_earth_percent": 3.503
+		},
+		{
+			"altitude_km": 480,
+			"limit_deg": 10,
+			"angle_deg": 13.679,
+			"radius_km": 1521.0,
+			"share_of_earth_percent": 1.418
+		},
+		{
+			"altitude_km": 480,
+			"limit_deg": 40,
+			"angle_deg": 4.572,
+			"radius_km": 508.3,
+			"share_of_earth_percent": 0.159
+		},
+		{
+			"altitude_km": 550,
+			"limit_deg": 25,
+			"angle_deg": 8.459,
+			"radius_km": 940.5,
+			"share_of_earth_percent": 0.544
+		},
+		{
+			"altitude_km": 1200,
+			"limit_deg": 25,
+			"angle_deg": 15.301,
+			"radius_km": 1701.4,
+			"share_of_earth_percent": 1.772
+		},
+		{
+			"altitude_km": 20200,
+			"limit_deg": 25,
+			"angle_deg": 52.449,
+			"radius_km": 5832.1,
+			"share_of_earth_percent": 19.527
+		},
+		{
+			"altitude_km": 35786,
+			"limit_deg": 0,
+			"angle_deg": 81.308,
+			"radius_km": 9041.0,
+			"share_of_earth_percent": 42.444
+		},
+		{
+			"altitude_km": 35786,
+			"limit_deg": 10,
+			"angle_deg": 71.441,
+			"radius_km": 7943.9,
+			"share_of_earth_percent": 34.086
+		}
+	],
+	"strip": [
+		{
+			"per_plane": 23,
+			"half_width_deg": 0
+		},
+		{
+			"per_plane": 24,
+			"half_width_deg": 0.969
+		},
+		{
+			"per_plane": 25,
+			"half_width_deg": 2.318
+		},
+		{
+			"per_plane": 26,
+			"half_width_deg": 3.05
+		},
+		{
+			"per_plane": 27,
+			"half_width_deg": 3.577
+		},
+		{
+			"per_plane": 28,
+			"half_width_deg": 3.991
+		},
+		{
+			"per_plane": 29,
+			"half_width_deg": 4.328
+		},
+		{
+			"per_plane": 30,
+			"half_width_deg": 4.611
+		},
+		{
+			"per_plane": 31,
+			"half_width_deg": 4.853
+		},
+		{
+			"per_plane": 32,
+			"half_width_deg": 5.062
+		}
+	],
+	"belt": {
+		"degrees": 58.0,
+		"per_plane": 28,
+		"closed": [
+			{
+				"planes": 22,
+				"step": 1,
+				"nearest_approach_km": 29.3
+			},
+			{
+				"planes": 22,
+				"step": 17,
+				"nearest_approach_km": 57.3
+			},
+			{
+				"planes": 22,
+				"step": 19,
+				"nearest_approach_km": 26.9
+			},
+			{
+				"planes": 22,
+				"step": 21,
+				"nearest_approach_km": 74.5
+			}
+		],
+		"gaps_with_21_planes": [
+			{
+				"step": 0,
+				"lat": -5.0,
+				"lon": 3.0,
+				"phase": 3.4615384615384617
+			},
+			{
+				"step": 1,
+				"lat": -17.0,
+				"lon": 29.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 2,
+				"lat": -5.0,
+				"lon": 279.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 3,
+				"lat": -17.0,
+				"lon": 271.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 4,
+				"lat": -5.0,
+				"lon": 313.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 5,
+				"lat": 7.0,
+				"lon": 47.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 6,
+				"lat": -5.0,
+				"lon": 211.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 7,
+				"lat": -15.0,
+				"lon": 321.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 8,
+				"lat": 17.0,
+				"lon": 313.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 9,
+				"lat": -15.0,
+				"lon": 47.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 10,
+				"lat": -5.0,
+				"lon": 159.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 11,
+				"lat": -7.0,
+				"lon": 195.0,
+				"phase": 3.4615384615384617
+			},
+			{
+				"step": 12,
+				"lat": -7.0,
+				"lon": 107.0,
+				"phase": 5.43956043956044
+			},
+			{
+				"step": 13,
+				"lat": -5.0,
+				"lon": 37.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 14,
+				"lat": -7.0,
+				"lon": 73.0,
+				"phase": 1.4835164835164836
+			},
+			{
+				"step": 15,
+				"lat": 5.0,
+				"lon": 83.0,
+				"phase": 1.4835164835164836
+			},
+			{
+				"step": 16,
+				"lat": -4.25,
+				"lon": 55.75,
+				"phase": 0.3708791208791209
+			},
+			{
+				"step": 17,
+				"lat": -5.0,
+				"lon": 157.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 18,
+				"lat": -4.3515625,
+				"lon": 261.4296875,
+				"phase": 5.505236950549451
+			},
+			{
+				"step": 19,
+				"lat": 7.0,
+				"lon": 287.0,
+				"phase": 0.4945054945054945
+			},
+			{
+				"step": 20,
+				"lat": 4.53515625,
+				"lon": 115.71484375,
+				"phase": 0.9175394917582418
+			}
+		],
+		"closed_to_59": true,
+		"closed_to_60": false,
+		"to_spare_deg": 0.37
+	},
+	"polar": {
+		"altitude": 490.0,
+		"inclination": 87.9,
+		"planes": 9,
+		"perPlane": 28,
+		"step": 4.5,
+		"spread": 194.4,
+		"satellites": 252,
+		"closed_north_of_57_5": true,
+		"closed_south_of_57_5": true,
+		"nearest_approach_km": 33.5
+	},
+	"stages": [
+		{
+			"id": "one",
+			"count": 1,
+			"globe": 0.0043,
+			"belt": 0.0051,
+			"belt_two": 0.0
+		},
+		{
+			"id": "plane",
+			"count": 28,
+			"globe": 0.1135,
+			"belt": 0.1324,
+			"belt_two": 0.0098
+		},
+		{
+			"id": "seven",
+			"count": 196,
+			"globe": 0.5266,
+			"belt": 0.6136,
+			"belt_two": 0.2234
+		},
+		{
+			"id": "band",
+			"count": 616,
+			"globe": 0.8662,
+			"belt": 1.0,
+			"belt_two": 0.9799
+		},
+		{
+			"id": "double",
+			"count": 1232,
+			"globe": 0.8685,
+			"belt": 1.0,
+			"belt_two": 1.0
+		}
+	],
+	"delhi": {
+		"first_satellite_s": [
+			-123,
+			123
+		],
+		"plane_without_gap_s": [
+			-1568,
+			1574
+		],
+		"plane_handovers_s": [
+			-1362,
+			-1153,
+			-943,
+			-733,
+			-524,
+			-314,
+			-104,
+			105,
+			315,
+			525,
+			735,
+			945,
+			1156,
+			1366
+		],
+		"share_of_time": {
+			"1": 0.0043,
+			"28": 0.1141,
+			"196": 0.6594,
+			"616": 1.0
+		},
+		"in_view": {
+			"616": {
+				"least": 2,
+				"most": 5,
+				"mean": 2.69
+			},
+			"1232": {
+				"least": 4,
+				"most": 8,
+				"mean": 5.38
+			}
+		}
+	},
+	"capacity": [
+		{
+			"satellites": 0,
+			"mbit_s": 0
+		},
+		{
+			"satellites": 1,
+			"mbit_s": 6000.0
+		},
+		{
+			"satellites": 2,
+			"mbit_s": 11250.0
+		},
+		{
+			"satellites": 3,
+			"mbit_s": 15843.8
+		},
+		{
+			"satellites": 4,
+			"mbit_s": 19863.3
+		},
+		{
+			"satellites": 5,
+			"mbit_s": 23380.4
+		},
+		{
+			"satellites": 6,
+			"mbit_s": 26457.8
+		},
+		{
+			"satellites": 7,
+			"mbit_s": 29150.6
+		},
+		{
+			"satellites": 8,
+			"mbit_s": 31506.8
+		},
+		{
+			"satellites": 9,
+			"mbit_s": 33568.4
+		},
+		{
+			"satellites": 10,
+			"mbit_s": 35372.4
+		},
+		{
+			"satellites": 11,
+			"mbit_s": 36950.8
+		},
+		{
+			"satellites": 12,
+			"mbit_s": 38332.0
+		}
+	]
+}

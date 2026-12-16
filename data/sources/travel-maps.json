@@ -1,0 +1,77 @@
+[
+  {
+    "id": "osm-taiwan-shapes-2026-12-09",
+    "title": "OpenStreetMap, extract of Taiwan as shapefiles",
+    "publisher": "OpenStreetMap contributors. Extract by Geofabrik GmbH",
+    "url": "https://download.geofabrik.de/asia/taiwan/taiwan-261209-free.shp.zip",
+    "published": "2026-12-09",
+    "retrieved": "2026-12-16",
+    "locator": "README in the archive: data as of 2026-12-09T21:20:55Z. Layers used: roads, water, waterways, buildings, landuse, places",
+    "values": [
+      {
+        "quantity": "Links of the drawn metropolitan network",
+        "value": "33",
+        "unit": "links",
+        "note": "own drawing along main roads, not part of the source"
+      },
+      {
+        "quantity": "Districts that it reaches",
+        "value": "30",
+        "unit": "districts",
+        "note": "points of the layer places"
+      }
+    ],
+    "definition": "Shapes of roads, rivers, lakes, built-up areas, houses near the shore and the points of districts. Simplified and quantised for the maps of Part 04.",
+    "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+    "redistributable": true,
+    "limitations": [
+      "State of one day.",
+      "Small streets and houses are left out or simplified.",
+      "Around the invented neighbourhood the real streets are removed."
+    ],
+    "verifiedBy": "computed from the file"
+  },
+  {
+    "id": "copernicus-dem-glo30",
+    "title": "Copernicus Digital Elevation Model, GLO-30 Public",
+    "publisher": "European Union and ESA. Data by DLR e.V. and Airbus Defence and Space GmbH",
+    "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Section User Obligations. Data: cell N24 E121 from the bucket copernicus-dem-30m of the AWS Open Data registry",
+    "values": [
+      {
+        "quantity": "Grid spacing",
+        "value": "1.0",
+        "unit": "arc second",
+        "note": "GLO-30, in the direction of latitude"
+      }
+    ],
+    "definition": "Heights of the surface, houses and trees included. Used for the land around the beach at Toucheng and for Turtle Island. On flat land it is smoothed, because houses and trees would look like dunes.",
+    "license": "Free for the general public under the Copernicus licence, with notice: produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "redistributable": true,
+    "limitations": [
+      "A surface model, not the bare ground.",
+      "The profile of the beach is drawn, not measured.",
+      "The text of the licence was read on the page of the data space, not in its PDF."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "aws-terrain-tiles-taiwan",
+    "title": "Terrain Tiles (terrarium encoding), Taiwan",
+    "publisher": "Mapzen / AWS Open Data",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Tiles at zoom 10 around Taiwan",
+    "values": [],
+    "definition": "Heights for the relief of the island. The same data set as aws-terrain-tiles in geographic-data.json.",
+    "license": "Composite of open data sets; attribution to the contributing sources requested",
+    "redistributable": true,
+    "limitations": [
+      "Elevation quality differs between contributing data sets"
+    ],
+    "verifiedBy": "secondary source"
+  }
+]

@@ -1,0 +1,1556 @@
+{
+	"itu-ff2026-internet-traffic-page": {
+		"title": "Facts and Figures 2026: Internet traffic (online chapter)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-traffic/",
+		"published": "2026-11-03",
+		"retrieved": "2026-12-16"
+	},
+	"itu-ff2026-pdf": {
+		"title": "Measuring digital development: Facts and Figures 2026 (PDF, ISBN 978-92-61-43571-4)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+		"published": "2026-11-03",
+		"retrieved": "2026-12-16"
+	},
+	"itu-aggregates-nov-2026": {
+		"title": "Key ICT indicators for the world and special regions (aggregates workbook, version November 2026)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"itu-handbook-2026": {
+		"title": "Handbook for the collection of administrative data on telecommunications/ICT, 2026 edition",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-HCADTI-2026-PDF-E.pdf",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"seagate-barracuda-datasheet-ds2131-2": {
+		"title": "BarraCuda 3.5 data sheet, DS2131.2-US2411",
+		"publisher": "Seagate Technology LLC",
+		"url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-2-US2411-en_US.pdf",
+		"published": "2024-11",
+		"retrieved": "2026-12-16"
+	},
+	"seagate-barracuda-manual-100804187-rev-h": {
+		"title": "BarraCuda product manual 100804187, Rev. H",
+		"publisher": "Seagate Technology LLC",
+		"url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100804187h.pdf",
+		"published": "2019-05",
+		"retrieved": "2026-12-16"
+	},
+	"sata-revision-3-0-gold": {
+		"title": "Serial ATA Revision 3.0 (Gold)",
+		"publisher": "Serial ATA International Organization",
+		"url": "https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf",
+		"published": "2009-06-02",
+		"retrieved": "2026-12-16"
+	},
+	"kingston-dtx-datasheet": {
+		"title": "DataTraveler Exodia USB Flash Drive data sheet (DTX), MKD-07282025",
+		"publisher": "Kingston Technology",
+		"url": "https://www.kingston.com/datasheets/DTX_en.pdf",
+		"published": "2026-02-11",
+		"retrieved": "2026-12-16"
+	},
+	"kingston-flash-memory-guide": {
+		"title": "Flash Memory Guide, MKF-283.3US",
+		"publisher": "Kingston Technology",
+		"url": "https://media.kingston.com/pdfs/MKF-283.3-Flash-Memory-Guide_US.pdf",
+		"published": "2024-08-21",
+		"retrieved": "2026-12-16"
+	},
+	"usb-3-1-legacy-cable-connector-rev-1-0": {
+		"title": "USB 3.1 Legacy Cable and Connector Specification, Revision 1.0, with ECN for Figure 5-4",
+		"publisher": "USB 3.0 Promoter Group / USB-IF",
+		"url": "https://www.usb.org/document-library/usb-31-legacy-cable-and-connector-revision-10",
+		"published": "2017-09-22",
+		"retrieved": "2026-12-16"
+	},
+	"cdc-nchs-body-measurements": {
+		"title": "FastStats: Body Measurements",
+		"publisher": "US National Center for Health Statistics (CDC)",
+		"url": "https://www.cdc.gov/nchs/fastats/body-measurements.htm",
+		"published": "2025-06-26",
+		"retrieved": "2026-12-16"
+	},
+	"nsw-apartment-design-guide-part-4": {
+		"title": "Apartment Design Guide, Part 4: Designing the building",
+		"publisher": "NSW Department of Planning",
+		"url": "https://www.planning.nsw.gov.au/sites/default/files/2023-03/apartment-design-guide-part-4-designing-the-building.pdf",
+		"published": "2015-07",
+		"retrieved": "2026-12-16"
+	},
+	"cvu-taipei-101": {
+		"title": "TAIPEI 101, The Skyscraper Center",
+		"publisher": "Council on Vertical Urbanism (formerly CTBUH)",
+		"url": "https://www.skyscrapercenter.com/building/taipei-101/117",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"chang-taipei-101-structural-slides": {
+		"title": "Structural Design of Taipei 101 Tower (slides)",
+		"publisher": "Evergreen Consulting Engineering, hosted by NCREE",
+		"url": "https://conf.ncree.org.tw/download/i0981026-structural%20design%20of%20taipei%20101%20tower.pdf",
+		"published": "2007-10-25",
+		"retrieved": "2026-12-16"
+	},
+	"nasa-descent-fuel-cruise-altitude": {
+		"title": "Comparison of Fuel Consumption of Descent Trajectories under Arrival Metering",
+		"publisher": "NASA Ames / AIAA",
+		"url": "https://ntrs.nasa.gov/api/citations/20190025458/downloads/20190025458.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"airbus-a320neo": {
+		"title": "A320neo",
+		"publisher": "Airbus",
+		"url": "https://www.aircraft.airbus.com/en/aircraft/a320-family/a320neo",
+		"published": "2024-07-03",
+		"retrieved": "2026-12-16"
+	},
+	"nasa-iss-facts-and-figures": {
+		"title": "Space Station Facts and Figures",
+		"publisher": "NASA",
+		"url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"nssdca-earth-fact-sheet": {
+		"title": "Earth Fact Sheet",
+		"publisher": "NASA NSSDCA",
+		"url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+		"published": "2024-11-15",
+		"retrieved": "2026-12-16"
+	},
+	"nssdca-moon-fact-sheet": {
+		"title": "Moon Fact Sheet",
+		"publisher": "NASA NSSDCA",
+		"url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"nasa-space-place-moon-distance": {
+		"title": "How Far Away Is the Moon?",
+		"publisher": "NASA Space Place",
+		"url": "https://spaceplace.nasa.gov/moon-distance/en/",
+		"published": "2026-07-31",
+		"retrieved": "2026-12-16"
+	},
+	"esa-types-of-orbits": {
+		"title": "Types of orbits",
+		"publisher": "European Space Agency",
+		"url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"space-com-starlink-lowering": {
+		"title": "SpaceX lowering orbits of 4,400 Starlink satellites",
+		"publisher": "Space.com",
+		"url": "https://www.space.com/space-exploration/satellites/spacex-lowering-orbits-of-4-400-starlink-satellites-for-safetys-sake",
+		"published": "2026-01-02",
+		"retrieved": "2026-12-16"
+	},
+	"newspaceeconomy-constellations-2026": {
+		"title": "Satellite mega-constellations market landscape 2026",
+		"publisher": "New Space Economy",
+		"url": "https://newspaceeconomy.ca/2026/11/09/satellite-mega-constellations-market-landscape-2026/",
+		"published": "2026-11-09",
+		"retrieved": "2026-12-16"
+	},
+	"ses-o3b-mpower-factsheet": {
+		"title": "O3b mPOWER press factsheet",
+		"publisher": "SES",
+		"url": "https://www.ses.com/sites/default/files/2025-07/SES_O3bmPOWER_PressFactsheet_EN_2025-1.pdf",
+		"published": "2025-07",
+		"retrieved": "2026-12-16"
+	},
+	"noaa-etopo-2022": {
+		"title": "ETOPO 2022 Global Relief Model",
+		"publisher": "NOAA National Centers for Environmental Information",
+		"url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+		"published": "2022",
+		"retrieved": "2026-12-16"
+	},
+	"natural-earth-vectors": {
+		"title": "Natural Earth 1:110m and 1:50m land and coastline",
+		"publisher": "Natural Earth",
+		"url": "https://www.naturalearthdata.com/about/terms-of-use/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"aws-terrain-tiles": {
+		"title": "Terrain Tiles (terrarium encoding)",
+		"publisher": "Mapzen / AWS Open Data",
+		"url": "https://registry.opendata.aws/terrain-tiles/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"nasa-svs-cgi-moon-kit": {
+		"title": "CGI Moon Kit",
+		"publisher": "NASA Scientific Visualization Studio",
+		"url": "https://svs.gsfc.nasa.gov/4720",
+		"published": "2019-09-06",
+		"retrieved": "2026-12-16"
+	},
+	"cables-openstreetmap": {
+		"title": "Submarine communication cables and their landing points",
+		"publisher": "OpenStreetMap contributors",
+		"url": "https://www.openstreetmap.org/copyright",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"cables-noaa": {
+		"title": "Submarine Cables",
+		"publisher": "NOAA Office for Coastal Management, with BOEM (MarineCadastre.gov)",
+		"url": "https://www.fisheries.noaa.gov/inport/item/66190",
+		"published": "2025",
+		"retrieved": "2026-12-16"
+	},
+	"cables-acma": {
+		"title": "Australia's Submarine Telecommunication Cable locations 2021",
+		"publisher": "Australian Communications and Media Authority, with Geoscience Australia",
+		"url": "https://www.arcgis.com/home/item.html?id=bc1e7fb37fca40faa5dafbc8a5a4dc3c",
+		"published": "2021",
+		"retrieved": "2026-12-16"
+	},
+	"cables-emodnet": {
+		"title": "Cables, Telecommunication, Actual Routes",
+		"publisher": "EMODnet Human Activities, European Union",
+		"url": "https://emodnet.ec.europa.eu/en/human-activities",
+		"published": "2026",
+		"retrieved": "2026-12-16"
+	},
+	"cables-british-columbia": {
+		"title": "TANTALIS - Crown Tenures, telecommunication lines",
+		"publisher": "Province of British Columbia",
+		"url": "https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"geonames": {
+		"title": "GeoNames geographical database",
+		"publisher": "GeoNames",
+		"url": "https://www.geonames.org/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-cable-systems": {
+		"title": "Articles on individual submarine cable systems",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"wikidata-place-coordinates": {
+		"title": "Coordinate location (P625) of landing places and hub cities",
+		"publisher": "Wikidata",
+		"url": "https://www.wikidata.org/wiki/Property:P625",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"sandvine-gipr-2024-traffic-mix": {
+		"title": "The Global Internet Phenomena Report, March 2024: Tables 1 to 7 and appendix",
+		"publisher": "Sandvine (now AppLogic Networks)",
+		"url": "https://www.sandvine.com/hubfs/Sandvine_Redesign_2019/Downloads/2024/GIPR/GIPR%202024.pdf",
+		"published": "2024-03",
+		"retrieved": "2026-12-16"
+	},
+	"applogic-gipr-via-satellite-2026": {
+		"title": "The Internet in Space: The Apps that Dominate Satellite Traffic and Why it Matters (table from the Global Internet Phenomena Report)",
+		"publisher": "Via Satellite; author Kris Kobernat, AppLogic Networks",
+		"url": "https://www.satellitetoday.com/opinion/2026/07/01/the-internet-in-space-the-apps-that-dominate-satellite-traffic-and-why-it-matters/",
+		"published": "2026-07-01",
+		"retrieved": "2026-12-16"
+	},
+	"ericsson-short-form-video-2025": {
+		"title": "Short-form dominates video traffic (Ericsson Mobility Report, November 2025)",
+		"publisher": "Ericsson",
+		"url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/articles/short-form-dominates-video-traffic",
+		"published": "2025-11-20",
+		"retrieved": "2026-12-16"
+	},
+	"arcep-interconnexion-2026": {
+		"title": "Baromètre de l'interconnexion de données en France, portant sur l'année 2025",
+		"publisher": "Arcep",
+		"url": "https://www.arcep.fr/fileadmin/user_upload/barometre_interconnexion/2025/arcep-barometre-interconnexion-ip-2026.pdf",
+		"published": "2026-07-16",
+		"retrieved": "2026-12-16"
+	},
+	"bipt-mobile-media-share-2026": {
+		"title": "Mededeling over de herziening van het rapport van Capgemini Invent van 2020 aangaande de evolutie van mobiele data en de impact ervan op het media-aandeel",
+		"publisher": "BIPT",
+		"url": "https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/5c26b9869ef37be0f65863bd20e457f41851b24d/mededeling-evolutie-mobiele-data-impact-media-aandeel.pdf",
+		"published": "2026-06-19",
+		"retrieved": "2026-12-16"
+	},
+	"meta-10k-2023": {
+		"title": "Form 10-K for the fiscal year ended December 31, 2023 (annual report to shareholders copy)",
+		"publisher": "Meta Platforms, Inc.",
+		"url": "https://s21.q4cdn.com/399680738/files/doc_financials/2023/ar/Meta-12-31-2023-10K-ARS.pdf",
+		"published": "2024-02-02",
+		"retrieved": "2026-12-16"
+	},
+	"alphabet-10k-2023": {
+		"title": "Form 10-K for the fiscal year ended December 31, 2023",
+		"publisher": "Alphabet Inc.",
+		"url": "https://abc.xyz/assets/43/44/675b83d7455885c4615d848d52a4/goog-10-k-2023.pdf",
+		"published": "2024-01-31",
+		"retrieved": "2026-12-16"
+	},
+	"tiktok-scotus-application-2024": {
+		"title": "TikTok Inc. v. Garland, No. 24A587: application for injunction",
+		"publisher": "TikTok Inc. and ByteDance Ltd. (filed with the Supreme Court of the United States)",
+		"url": "https://www.supremecourt.gov/DocketPDF/24/24A587/335257/20241216144658388_TikTok%20Inc.%20v.%20Garland%20-%20SCOTUS%20Application%20for%20Injunction.pdf",
+		"published": "2024-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"snap-10k-2022": {
+		"title": "Form 10-K for the fiscal year ended December 31, 2022",
+		"publisher": "Snap Inc.",
+		"url": "https://s25.q4cdn.com/442043304/files/doc_financials/2022/q4/SNAP-2022.12.31-10K.pdf",
+		"published": "2023-01-31",
+		"retrieved": "2026-12-16"
+	},
+	"netflix-10k-2023": {
+		"title": "Form 10-K for the fiscal year ended December 31, 2023",
+		"publisher": "Netflix, Inc.",
+		"url": "https://s22.q4cdn.com/959853165/files/doc_financials/2023/ar/Netflix-10-K-01262024.pdf",
+		"published": "2024-01-26",
+		"retrieved": "2026-12-16"
+	},
+	"disney-10k-2023": {
+		"title": "Form 10-K for the fiscal year ended September 30, 2023",
+		"publisher": "The Walt Disney Company",
+		"url": "https://s206.q4cdn.com/979796730/files/doc_financials/2023/q4/ce71b5ce-4ca0-4041-b1e1-03002b398c82.pdf",
+		"published": "2023-11-21",
+		"retrieved": "2026-12-16"
+	},
+	"telegram-privacy-2024": {
+		"title": "Telegram Privacy Policy, archived copy of January 31, 2024",
+		"publisher": "Telegram Messenger Inc.",
+		"url": "https://web.archive.org/web/20240131033302/https://telegram.org/privacy",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"x-corp-scotus-2024": {
+		"title": "X Corp. v. United States, No. 23-1264: petition for a writ of certiorari",
+		"publisher": "X Corp. (filed with the Supreme Court of the United States)",
+		"url": "https://www.supremecourt.gov/DocketPDF/23/23-1264/311993/20240530144316325_23-xxxx%20-%20X%20Corp.%20v.%20United%20States%20-%20cert.%20petition.pdf",
+		"published": "2024-05-30",
+		"retrieved": "2026-12-16"
+	},
+	"amazon-10k-2023": {
+		"title": "2023 Annual Report with Form 10-K for the fiscal year ended December 31, 2023",
+		"publisher": "Amazon.com, Inc.",
+		"url": "https://s2.q4cdn.com/299287126/files/doc_financials/2024/ar/Amazon-com-Inc-2023-Annual-Report.pdf",
+		"published": "2024",
+		"retrieved": "2026-12-16"
+	},
+	"microsoft-ar-2023": {
+		"title": "Annual Report 2023 (fiscal year ended June 30, 2023)",
+		"publisher": "Microsoft Corporation",
+		"url": "https://www.microsoft.com/investor/reports/ar23/index.html",
+		"published": "2023-10-16",
+		"retrieved": "2026-12-16"
+	},
+	"tiktok-usds-jv-2026": {
+		"title": "Announcement from the new TikTok USDS Joint Venture LLC",
+		"publisher": "TikTok",
+		"url": "https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc?lang=en",
+		"published": "2026-01-23",
+		"retrieved": "2026-12-16"
+	},
+	"xai-x-merger-2025": {
+		"title": "Elon Musk says xAI acquired X",
+		"publisher": "TechCrunch",
+		"url": "https://techcrunch.com/2025/03/28/elon-musk-says-xai-acquired-x",
+		"published": "2025-03-28",
+		"retrieved": "2026-12-16"
+	},
+	"xai-joins-spacex-2026": {
+		"title": "xAI joins SpaceX",
+		"publisher": "xAI (now SpaceX Super Intelligence LLC)",
+		"url": "https://x.ai/news/xai-joins-spacex",
+		"published": "2026-02-02",
+		"retrieved": "2026-12-16"
+	},
+	"disney-10k-2026": {
+		"title": "Form 10-K for the fiscal year ended October 3, 2026",
+		"publisher": "The Walt Disney Company",
+		"url": "https://s206.q4cdn.com/979796730/files/content_files/q4-fy26-10k.pdf",
+		"published": "2026-11-17",
+		"retrieved": "2026-12-16"
+	},
+	"itu-ff2026-internet-use": {
+		"title": "Measuring digital development: Facts and Figures 2026 (PDF): Internet use",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+		"published": "2026-11-03",
+		"retrieved": "2026-12-16"
+	},
+	"itu-aggregates-nov-2026-people": {
+		"title": "Key ICT indicators for the world and special regions (workbook, version November 2026): individuals and subscriptions",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"itu-hh-manual-2020": {
+		"title": "Manual for Measuring ICT Access and Use by Households and Individuals, 2020 edition",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/publications/manual/ITUManualHouseholds2020_E.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ericsson-mobility-report-nov-2026-devices": {
+		"title": "Ericsson Mobility Report, November 2026 (PDF): key figures, method and glossary",
+		"publisher": "Ericsson",
+		"url": "https://www.ericsson.com/4ae700/assets/local/reports-papers/mobility-report/documents/2026/ericsson-mobility-report-november-2026.pdf",
+		"published": "2026-11-30",
+		"retrieved": "2026-12-16"
+	},
+	"ericsson-iot-outlook-nov-2026": {
+		"title": "IoT connections outlook (Ericsson Mobility Report, November 2026)",
+		"publisher": "Ericsson",
+		"url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook",
+		"published": "2026-11-30",
+		"retrieved": "2026-12-16"
+	},
+	"bipt-market-2024": {
+		"title": "Communication du Conseil de l'IBPT du 10 juillet 2025 concernant la situation du marché des communications électroniques et de la télévision (2024)",
+		"publisher": "Belgian Institute for Postal Services and Telecommunications (BIPT/IBPT)",
+		"url": "https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/84f369d0e336dabc92907e4c66c63cf11c3623e3/communication-situation-marche-communications-electroniques-et-de-television-2024.pdf",
+		"published": "2025-07-10",
+		"retrieved": "2026-12-16"
+	},
+	"bipt-market-2025": {
+		"title": "Mededeling: status van de elektronische-communicatie- en tv-markt 2025",
+		"publisher": "Belgian Institute for Postal Services and Telecommunications (BIPT/IBPT)",
+		"url": "https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/0e56f103b2eff289e54f35848a8653edcff91f88/mededeling-status-elektronische-communicatie-en-tv-markt-2025.pdf",
+		"published": "2026-07-10",
+		"retrieved": "2026-12-16"
+	},
+	"bnetza-annual-report-2025": {
+		"title": "Jahresbericht Telekommunikation 2025 and its data workbook",
+		"publisher": "Bundesnetzagentur (Federal Network Agency), Germany",
+		"url": "https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Mediathek/Jahresberichte/JB2025TK.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"miit-monthly-2026-10": {
+		"title": "2026年前10个月通信业经济运行情况 (Telecommunications industry, January to October 2026)",
+		"publisher": "Ministry of Industry and Information Technology (MIIT), China; reprinted by IT Home on ifeng.com",
+		"url": "https://tech.ifeng.com/c/8yOCT3Obwxn",
+		"published": "2026-11-27",
+		"retrieved": "2026-12-16"
+	},
+	"iot-analytics-state-of-iot-2026": {
+		"title": "State of IoT 2026: 23.8 billion connected IoT devices",
+		"publisher": "IoT Analytics",
+		"url": "https://iot-analytics.com/number-connected-iot-devices/",
+		"published": "2026-12-09",
+		"retrieved": "2026-12-16"
+	},
+	"cloudflare-radar-2025-year-in-review-bots": {
+		"title": "The 2025 Cloudflare Radar Year in Review: the rise of AI, post-quantum, and record-breaking DDoS attacks",
+		"publisher": "Cloudflare",
+		"url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+		"published": "2025-12-15",
+		"retrieved": "2026-12-16"
+	},
+	"cloudflare-who-is-crawling-2025": {
+		"title": "From Googlebot to GPTBot: who's crawling your site in 2025",
+		"publisher": "Cloudflare",
+		"url": "https://blog.cloudflare.com/from-googlebot-to-gptbot-whos-crawling-your-site-in-2025/",
+		"published": "2025-07-01",
+		"retrieved": "2026-12-16"
+	},
+	"cloudflare-bot-score-docs": {
+		"title": "Cloudflare documentation: Bot classes (Radar), Bot scores, HTTP requests, release notes, Radar overview",
+		"publisher": "Cloudflare",
+		"url": "https://developers.cloudflare.com/radar/concepts/bot-classes/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"cloudflare-crawl-to-click-2025": {
+		"title": "The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals",
+		"publisher": "Cloudflare",
+		"url": "https://blog.cloudflare.com/crawlers-click-ai-bots-training/",
+		"published": "2025-08-29",
+		"retrieved": "2026-12-16"
+	},
+	"cloudflare-content-independence-2026": {
+		"title": "Content Independence Day, one year on: building the business model for the agentic Internet",
+		"publisher": "Cloudflare",
+		"url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
+		"published": "2026-07-01",
+		"retrieved": "2026-12-16"
+	},
+	"fastly-ai-traffic-2026-06": {
+		"title": "AI Traffic Grew 6.5x Faster Than Human Traffic This Year",
+		"publisher": "Fastly",
+		"url": "https://www.fastly.com/blog/ai-traffic-grew-6-5x-faster-than-human-traffic-this-year",
+		"published": "2026-06-09",
+		"retrieved": "2026-12-16"
+	},
+	"wikimedia-pageviews-api": {
+		"title": "Wikimedia Analytics API: aggregate page views by agent type",
+		"publisher": "Wikimedia Foundation",
+		"url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/all-projects/all-access/all-agents/monthly/2015070100/2026120100",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ieee-802-3": {
+		"title": "IEEE 802.3-2022, Standard for Ethernet (description)",
+		"publisher": "IEEE Standards Association",
+		"url": "https://standards.ieee.org/ieee/802.3/10422/",
+		"published": "2022",
+		"retrieved": "2026-12-16"
+	},
+	"ieee-802-11": {
+		"title": "IEEE 802.11-2024, wireless LAN (description)",
+		"publisher": "IEEE Standards Association",
+		"url": "https://standards.ieee.org/ieee/802.11/10548/",
+		"published": "2024",
+		"retrieved": "2026-12-16"
+	},
+	"rfc-1812": {
+		"title": "RFC 1812: Requirements for IP Version 4 Routers",
+		"publisher": "Internet Engineering Task Force (IETF)",
+		"url": "https://www.rfc-editor.org/rfc/rfc1812.txt",
+		"published": "1995-06",
+		"retrieved": "2026-12-16"
+	},
+	"microsoft-wifi-help": {
+		"title": "Fix Wi-Fi connection issues in Windows",
+		"publisher": "Microsoft",
+		"url": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"fcc-68-500": {
+		"title": "47 CFR 68.500 (edition of 1 October 2000), miniature 8-position plug and jack",
+		"publisher": "Federal Communications Commission; U.S. Government Publishing Office",
+		"url": "https://www.govinfo.gov/content/pkg/CFR-2000-title47-vol3/pdf/CFR-2000-title47-vol3-sec68-500.pdf",
+		"published": "2000-10-01",
+		"retrieved": "2026-12-16"
+	},
+	"tripplite-n201": {
+		"title": "N201-003-BL Cat 6 patch cable, data sheet",
+		"publisher": "Eaton (Tripp Lite)",
+		"url": "https://assets.tripplite.com/product-pdfs/en/n201003bl.pdf",
+		"published": "2026",
+		"retrieved": "2026-12-16"
+	},
+	"tplink-archer-ax55": {
+		"title": "Archer AX55, specifications (Taiwan)",
+		"publisher": "TP-Link",
+		"url": "https://www.tp-link.com/tw/home-networking/wifi-router/archer-ax55/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"cht-wx3400-manual": {
+		"title": "WX3400-T0 家用無線區域網路接取器, quick start guide",
+		"publisher": "Zyxel, published by Chunghwa Telecom",
+		"url": "https://www.cht.com.tw/home/campaign/broadbandHomeWi-Fi/download/Wi-Fi6_4T4R_WX3400-T0.pdf",
+		"published": "2026-04-17",
+		"retrieved": "2026-12-16"
+	},
+	"kbro-wifi-modem": {
+		"title": "上網加值服務 WIFI功能設定 (Wi-Fi settings)",
+		"publisher": "Kbro (cable operator, Taiwan)",
+		"url": "https://www.kbro.com.tw/K01/cm-plus-wifi_19_2690_3457.html",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"itu-t-g984-1": {
+		"title": "Recommendation ITU-T G.984.1 (03/2008): GPON, general characteristics",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/rec/T-REC-G.984.1",
+		"published": "2008-03",
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-fttx": {
+		"title": "Fiber to the x",
+		"publisher": "Wikipedia contributors",
+		"url": "https://en.wikipedia.org/wiki/Fiber_to_the_x",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ncc-broadband-accounts": {
+		"title": "寬頻上網帳號數 (broadband accounts by month), dataset 7164",
+		"publisher": "National Communications Commission (NCC), Taiwan",
+		"url": "https://data.gov.tw/dataset/7164",
+		"published": "2026-12-04",
+		"retrieved": "2026-12-16"
+	},
+	"cht-hinet-light": {
+		"title": "HiNet 光世代非固定制光纖上網費率 (terms of the fibre service)",
+		"publisher": "Chunghwa Telecom",
+		"url": "https://www.cht.com.tw/home/consumer/broadband/hinet/hinet-light",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"building-rule-2021": {
+		"title": "建築物電信設備及空間設置使用管理規則 (Regulations for Administration of the Establishment and Use of Telecommunications Equipment and Space in Buildings)",
+		"publisher": "National Communications Commission; Laws and Regulations Database, Ministry of Justice, Taiwan",
+		"url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=K0060159",
+		"published": "2021-02-22",
+		"retrieved": "2026-12-16"
+	},
+	"ncc-fibre-loop-study-2013": {
+		"title": "光纖用戶迴路及未來整體監理趨勢分析 (study of fibre access lines), dataset 10145",
+		"publisher": "台灣通訊學會, for the National Communications Commission",
+		"url": "https://data.gov.tw/dataset/10145",
+		"published": "2013-12",
+		"retrieved": "2026-12-16"
+	},
+	"ncc-base-stations": {
+		"title": "行動通信業務基地臺統計數(區分縣市業者) (mobile base stations by county and operator), dataset 22592",
+		"publisher": "National Communications Commission (NCC), Taiwan",
+		"url": "https://data.gov.tw/dataset/22592",
+		"published": "2026-12-07",
+		"retrieved": "2026-12-16"
+	},
+	"itu-r-m2412": {
+		"title": "Report ITU-R M.2412-0: Guidelines for evaluation of radio interface technologies for IMT-2020",
+		"publisher": "International Telecommunication Union (ITU-R)",
+		"url": "https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2412-2017-PDF-E.pdf",
+		"published": "2017-10",
+		"retrieved": "2026-12-16"
+	},
+	"itu-t-k97": {
+		"title": "Recommendation ITU-T K.97: Lightning protection of distributed base stations",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/rec/T-REC-K.97-201402-I",
+		"published": "2014-02",
+		"retrieved": "2026-12-16"
+	},
+	"itu-t-k112": {
+		"title": "Recommendation ITU-T K.112: Lightning protection, earthing and bonding: Practical procedures for radio base stations",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/rec/T-REC-K.112-202105-I",
+		"published": "2021-05",
+		"retrieved": "2026-12-16"
+	},
+	"ericsson-mwo-2025": {
+		"title": "Ericsson Microwave Outlook, October 2025: Backhaul media for 5G and beyond",
+		"publisher": "Ericsson",
+		"url": "https://www.ericsson.com/4a8a43/assets/local/reports-papers/microwave-outlook/2025/microwave-outlook-2025_report_backhaul-media-for-5g-and-beyond.pdf",
+		"published": "2025-10",
+		"retrieved": "2026-12-16"
+	},
+	"commons-zhulin-2021": {
+		"title": "Photograph: Antennas and electronic communications equipments on roof of NHPB Zhulin Branch 20210328",
+		"publisher": "Wikimedia Commons, Lokseng01",
+		"url": "https://commons.wikimedia.org/wiki/File:Antennas_and_electronic_communications_equipments_on_roof_of_NHPB_Zhulin_Branch_20210328.jpg",
+		"published": "2021-03-28",
+		"retrieved": "2026-12-16"
+	},
+	"cht-20f-2025": {
+		"title": "Form 20-F for the fiscal year ended December 31, 2025",
+		"publisher": "Chunghwa Telecom Co., Ltd.",
+		"url": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/annual-report-en/2025/cht-20f-2025_v.pdf?sc_lang=en",
+		"published": "2026-04",
+		"retrieved": "2026-12-16"
+	},
+	"itu-t-g984-1-networks": {
+		"title": "Recommendation ITU-T G.984.1 (03/2008): Gigabit-capable passive optical networks (GPON): General characteristics",
+		"publisher": "International Telecommunication Union",
+		"url": "https://www.itu.int/rec/T-REC-G.984.1-200803-I/en",
+		"published": "2008-03",
+		"retrieved": "2026-12-16"
+	},
+	"etsi-en-300-119-2": {
+		"title": "ETSI EN 300 119-2 V2.2.2: Engineering requirements for racks and cabinets",
+		"publisher": "ETSI",
+		"url": "https://www.etsi.org/deliver/etsi_en/300100_300199/30011902/02.02.02_60/en_30011902v020202p.pdf",
+		"published": "2009-12",
+		"retrieved": "2026-12-16"
+	},
+	"hubersuhner-ngr-900": {
+		"title": "NGR 900, 46U, optical distribution frame rack",
+		"publisher": "HUBER+SUHNER",
+		"url": "https://www.hubersuhner.com/en/shop/product/fiber-cable-management/optical-distribution-frames/racks/85076347/ngr-900-46u-cable-bottom-entry-with-lock-door-grey",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"huawei-ma5800": {
+		"title": "SmartAX MA5800 Series OLT, specifications",
+		"publisher": "Huawei",
+		"url": "https://e.huawei.com/en/products/optical-access/ma5800",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"arista-7800r3": {
+		"title": "7800R3 Series data sheet",
+		"publisher": "Arista Networks",
+		"url": "https://www.arista.com/assets/data/pdf/Datasheets/7800R3-Data-Sheet.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"intertubes-2015": {
+		"title": "InterTubes: A Study of the US Long-haul Fiber-optic Infrastructure",
+		"publisher": "Durairajan, Barford, Sommers, Willinger; ACM SIGCOMM 2015",
+		"url": "https://pages.cs.wisc.edu/~pb/tubes_final.pdf",
+		"published": "2015-08",
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-opgw": {
+		"title": "Optical ground wire",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Optical_ground_wire",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"nist-speed-of-light": {
+		"title": "CODATA value: speed of light in vacuum",
+		"publisher": "National Institute of Standards and Technology (NIST), United States",
+		"url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+		"published": "2022",
+		"retrieved": "2026-12-16"
+	},
+	"isoc-critical-properties-2020": {
+		"title": "Critical Properties of the Internet",
+		"publisher": "Internet Society",
+		"url": "https://www.internetsociety.org/resources/doc/2020/internet-impact-assessment-toolkit/critical-properties-of-the-internet/",
+		"published": "2020-09-09",
+		"retrieved": "2026-12-16"
+	},
+	"rfc4271": {
+		"title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+		"publisher": "Internet Engineering Task Force",
+		"url": "https://www.rfc-editor.org/rfc/rfc4271.txt",
+		"published": "2006-01",
+		"retrieved": "2026-12-16"
+	},
+	"rfc7311": {
+		"title": "RFC 7311: The Accumulated IGP Metric Attribute for BGP",
+		"publisher": "Internet Engineering Task Force",
+		"url": "https://www.rfc-editor.org/rfc/rfc7311.txt",
+		"published": "2014-08",
+		"retrieved": "2026-12-16"
+	},
+	"rfc9234": {
+		"title": "RFC 9234: Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages",
+		"publisher": "Internet Engineering Task Force",
+		"url": "https://www.rfc-editor.org/rfc/rfc9234.txt",
+		"published": "2022-05",
+		"retrieved": "2026-12-16"
+	},
+	"ripe-as-numbers": {
+		"title": "AS Numbers",
+		"publisher": "RIPE NCC",
+		"url": "https://www.ripe.net/manage-ips-and-asns/as-numbers/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"cidr-report-2026-12-16": {
+		"title": "CIDR Report for 16 Dec 26",
+		"publisher": "Geoff Huston (APNIC), after Tony Bates and Philip Smith",
+		"url": "https://www.cidr-report.org/as2.0/",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"potaroo-bgp-table-2026-12-16": {
+		"title": "AS65000 BGP Routing Table Analysis Report",
+		"publisher": "Geoff Huston (APNIC)",
+		"url": "https://bgp.potaroo.net/as2.0/bgp-active.html",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"huston-bgp-2025": {
+		"title": "BGP in 2025",
+		"publisher": "Geoff Huston, The ISP Column",
+		"url": "https://ispcol.potaroo.net/2026-01/bgp2025.html",
+		"published": "2026-01",
+		"retrieved": "2026-12-16"
+	},
+	"nro-delegated-stats-2026-12-16": {
+		"title": "NRO extended allocation and assignment report",
+		"publisher": "Number Resource Organization (five regional Internet registries), copy at RIPE NCC",
+		"url": "https://ftp.ripe.net/pub/stats/ripencc/nro-stats/latest/nro-delegated-stats",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"pch-survey-2021": {
+		"title": "2021 Survey of Internet Carrier Interconnection Agreements",
+		"publisher": "Packet Clearing House (Bill Woodcock, Marco Frigino)",
+		"url": "https://www.pch.net/resources/Papers/peering-survey/PCH-Peering-Survey-2021/PCH-Peering-Survey-2021.pdf",
+		"published": "2021-12-17",
+		"retrieved": "2026-12-16"
+	},
+	"linx-private-interconnect": {
+		"title": "Private Interconnect",
+		"publisher": "London Internet Exchange (LINX)",
+		"url": "https://www.linx.net/services/private-interconnect/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ixf-ixp-definition": {
+		"title": "Definition of an Internet Exchange Point",
+		"publisher": "Internet Exchange Federation (IX-F), site run by Euro-IX",
+		"url": "https://ix-f.net/ixp-definition/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"pch-ixp-directory": {
+		"title": "Internet Exchange Directory and Report on Internet Exchange Point Locations",
+		"publisher": "Packet Clearing House",
+		"url": "https://www.pch.net/ixp/summary",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"peeringdb-ix-2026-12-16": {
+		"title": "PeeringDB API, object ix",
+		"publisher": "PeeringDB",
+		"url": "https://www.peeringdb.com/api/ix?fields=id,name,country,net_count",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"tpix-site": {
+		"title": "TPIX, Taipei Internet eXchange: About, Network Structure, Principle of Internet Exchange Operation",
+		"publisher": "Chief Telecom (是方電訊)",
+		"url": "https://www.tpix.net.tw/about.html",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"cht-twix": {
+		"title": "TWIX (Taiwan Internet eXchange)",
+		"publisher": "Chunghwa Telecom",
+		"url": "https://www.cht.com.tw/home/enterprise/products-services/internet-voice/enterprise-line/451",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ncc-cositing": {
+		"title": "行動通信基地臺共站共構統計表 (shared sites and shared equipment), dataset 6877",
+		"publisher": "National Communications Commission (NCC), Taiwan",
+		"url": "https://data.gov.tw/dataset/6877",
+		"published": "2026-12-03",
+		"retrieved": "2026-12-16"
+	},
+	"itu-t-gstr-tn5g": {
+		"title": "Technical Report GSTR-TN5G: Transport network support of IMT-2020/5G",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/dms_pub/itu-t/opb/tut/T-TUT-HOME-2018-PDF-E.pdf",
+		"published": "2018-02",
+		"retrieved": "2026-12-16"
+	},
+	"whe-report-61": {
+		"title": "World Housing Encyclopedia, report 61: street-front building with arcade at the first floor (pre-1970s construction), Taiwan",
+		"publisher": "Earthquake Engineering Research Institute and International Association for Earthquake Engineering",
+		"url": "https://world-housing.net/wp-content/uploads/2024/09/record_61.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"whe-report-63": {
+		"title": "World Housing Encyclopedia, report 63: high-rise concrete building with open space at the ground floor, Taiwan",
+		"publisher": "Earthquake Engineering Research Institute and International Association for Earthquake Engineering",
+		"url": "https://world-housing.net/wp-content/uploads/2024/09/record_63.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"taipei-road-excavation-ordinance": {
+		"title": "臺北市道路挖掘管理自治條例 (ordinance on road excavation)",
+		"publisher": "Taipei City Government",
+		"url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL003974",
+		"published": "2022-02-23",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-da-22-141": {
+		"title": "Public Notice DA 22-141, Report No. SCL-00359: Actions Taken Under Cable Landing License Act (license SCL-LIC-20200827-00038)",
+		"publisher": "Federal Communications Commission (FCC), United States",
+		"url": "https://docs.fcc.gov/public/attachments/DA-22-141A1.pdf",
+		"published": "2022-02-11",
+		"retrieved": "2026-12-16"
+	},
+	"moda-plan-2022": {
+		"title": "海纜與網路之未來發展政策與安全防護計畫（核定本）, project 112-3001-09-20-04",
+		"publisher": "Ministry of Digital Affairs (moda), Taiwan",
+		"url": "https://moda.gov.tw/",
+		"published": "2022-09",
+		"retrieved": "2026-12-16"
+	},
+	"moda-damage-report-2025": {
+		"title": "114年度臺灣海底通訊電纜損害原因分析及策進報告 (report on cable damage in 2025)",
+		"publisher": "Ministry of Digital Affairs (moda), Taiwan",
+		"url": "https://www-api.moda.gov.tw/File/Get/moda/zh-tw/kj9vSvBw5wUeqla",
+		"published": "2026-03",
+		"retrieved": "2026-12-16"
+	},
+	"moda-cable-faults-2026-12-15": {
+		"title": "海纜障礙資訊一覽表 (table of current cable faults), state of 2026-12-15",
+		"publisher": "Ministry of Digital Affairs (moda), Taiwan",
+		"url": "https://moda.gov.tw/major-policies/subseacable/fault/1749",
+		"published": "2026-12-15",
+		"retrieved": "2026-12-16"
+	},
+	"pldc-landing-2018": {
+		"title": "PLCN (Pacific Light Cable Network) Landed in Hong Kong",
+		"publisher": "Pacific Light Data Communication Co., Ltd. (PLDC)",
+		"url": "https://pldcglobal.com/wp-content/uploads/2018/04/PLCN_Landing_20180323.pdf",
+		"published": "2018-03-23",
+		"retrieved": "2026-12-16"
+	},
+	"icpc-unep-2009": {
+		"title": "Submarine cables and the oceans: connecting the world (UNEP-WCMC Biodiversity Series No. 31)",
+		"publisher": "International Cable Protection Committee and United Nations Environment Programme (Carter et al.)",
+		"url": "https://www.iscpc.org/documents/?id=132",
+		"published": "2009",
+		"retrieved": "2026-12-16"
+	},
+	"icpc-glossary": {
+		"title": "Glossary & Abbreviations",
+		"publisher": "International Cable Protection Committee (ICPC)",
+		"url": "https://www.iscpc.org/information/glossary-and-abbreviations/",
+		"published": "2025-05-29 (updated)",
+		"retrieved": "2026-12-16"
+	},
+	"itu-t-g972-2024": {
+		"title": "Recommendation ITU-T G.972 (08/2024): Definition of terms relevant to optical fibre submarine cable systems",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/rec/T-REC-G.972-202408-I/en",
+		"published": "2024-08",
+		"retrieved": "2026-12-16"
+	},
+	"gebco-2026": {
+		"title": "The GEBCO_2026 Grid: a continuous terrain model for oceans and land at 15 arc-second intervals",
+		"publisher": "GEBCO Bathymetric Compilation Group 2026",
+		"url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid",
+		"published": "2026-04",
+		"retrieved": "2026-12-16"
+	},
+	"noaa-ocean-light": {
+		"title": "How far does light travel in the ocean?",
+		"publisher": "National Ocean Service, NOAA",
+		"url": "https://oceanservice.noaa.gov/facts/light_travel.html",
+		"published": "2026-09-23",
+		"retrieved": "2026-12-16"
+	},
+	"pope-fry-1997": {
+		"title": "Absorption spectrum (380–700 nm) of pure water. II. Integrating cavity measurements",
+		"publisher": "R. M. Pope and E. S. Fry, Applied Optics 36; table at the Oregon Medical Laser Center",
+		"url": "https://omlc.org/spectra/water/data/pope97.txt",
+		"published": "1997",
+		"retrieved": "2026-12-16"
+	},
+	"icpc-unep-2009-fig24": {
+		"title": "Submarine Cables and the Oceans: Connecting the World, figure 2.4, Modern fibre-optic cables (life-size)",
+		"publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
+		"url": "https://www.iscpc.org/documents/?id=132",
+		"published": "2009",
+		"retrieved": "2026-12-16"
+	},
+	"icpc-unep-2009-text": {
+		"title": "Submarine Cables and the Oceans: Connecting the World",
+		"publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
+		"url": "https://www.iscpc.org/documents/?id=132",
+		"published": "2009",
+		"retrieved": "2026-12-16"
+	},
+	"itu-g978-2025": {
+		"title": "Recommendation G.978: Characteristics of optical fibre submarine cables",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.978-202505-I!!PDF-E",
+		"published": "2025-05",
+		"retrieved": "2026-12-16"
+	},
+	"itu-gsup39-2025": {
+		"title": "G-series Supplement 39: Optical system design and engineering considerations",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/rec/T-REC-G.Sup39",
+		"published": "2025-10",
+		"retrieved": "2026-12-16"
+	},
+	"lightera-scuba-125": {
+		"title": "TeraWave SCUBA 125 Ocean Optical Fiber",
+		"publisher": "Lightera (formerly OFS)",
+		"url": "https://lightera.com/p/terawave-scuba-125-ocean-optical-fiber/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"hengtong-wo2021003805": {
+		"title": "Large-capacity low-resistance transoceanic relaying submarine optical fiber cable, WO 2021/003805 A1",
+		"publisher": "Jiangsu Hengtong Marine Cable Systems",
+		"url": "https://patents.google.com/patent/WO2021003805A1/en",
+		"published": "2021-01-14",
+		"retrieved": "2026-12-16"
+	},
+	"rp-fiber-communications": {
+		"title": "Optical fiber communications",
+		"publisher": "RP Photonics Encyclopedia",
+		"url": "https://www.rp-photonics.com/optical_fiber_communications.html",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"nasa-visible-light": {
+		"title": "Tour of the electromagnetic spectrum: visible light",
+		"publisher": "NASA",
+		"url": "https://science.nasa.gov/ems/09_visiblelight/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-submarine-cable": {
+		"title": "Submarine communications cable",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"tricoflex-tricogreen": {
+		"title": "TRICOGREEN watering hose, data sheet",
+		"publisher": "Tricoflex",
+		"url": "https://www.tricoflex.com/wp-content/uploads/2025/01/TRICOGREEN-UK.pdf",
+		"published": "2025-01",
+		"retrieved": "2026-12-16"
+	},
+	"cmc-ntd10-1981": {
+		"title": "新臺幣拾圓 (NT$10), coin of 1981",
+		"publisher": "Central Mint, Taiwan (中央造幣廠)",
+		"url": "https://www.cmc.gov.tw/Product/Detail/43A0C1A54D904D2E961C321A5745287F",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-pencil": {
+		"title": "Pencil",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Pencil",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"stf-report-15": {
+		"title": "Submarine Telecoms Industry Report, issue 15, 2026/2027",
+		"publisher": "Submarine Telecoms Forum, Inc.",
+		"url": "https://issuu.com/subtelforum/docs/submarine_telecoms_industry_report_issue_15",
+		"published": "2026-10-29",
+		"retrieved": "2026-12-16"
+	},
+	"stf-report-15-capacity": {
+		"title": "Submarine Telecoms Industry Report, issue 15, 2026/2027, section 2.2",
+		"publisher": "Submarine Telecoms Forum, Inc.",
+		"url": "https://issuu.com/subtelforum/docs/submarine_telecoms_industry_report_issue_15",
+		"published": "2026-10-29",
+		"retrieved": "2026-12-16"
+	},
+	"tg-how-many-2026": {
+		"title": "How Many Submarine Cables Are There, Anyway?",
+		"publisher": "TeleGeography (Lane Burdette)",
+		"url": "https://resources.telegeography.com/how-many-submarine-cables-are-there-anyway",
+		"published": "2026-09-23",
+		"retrieved": "2026-12-16"
+	},
+	"tg-faq": {
+		"title": "Submarine Cable Frequently Asked Questions",
+		"publisher": "TeleGeography",
+		"url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"tg-myth-99": {
+		"title": "Do Submarine Cables Account For Over 99% of Intercontinental Data Traffic?",
+		"publisher": "TeleGeography (Alan Mauldin)",
+		"url": "https://resources.telegeography.com/2023-mythbusting-part-3",
+		"published": "2023-05-04",
+		"retrieved": "2026-12-16"
+	},
+	"itu-iab-2026": {
+		"title": "International Advisory Body on Submarine Cable Resilience (final report)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/digital-resilience/submarine-cables/wp-content/uploads/sites/2/2026/07/IAB-Publication-2026.pdf",
+		"published": "2026-07",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-capacity-2025": {
+		"title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2025, DA-26-1338 tables",
+		"publisher": "Federal Communications Commission (FCC), United States",
+		"url": "https://docs.fcc.gov/public/attachments/DA-26-1338A2.xlsx",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"epsg-7030": {
+		"title": "EPSG:7030, ellipsoid WGS 84",
+		"publisher": "IOGP, shown by epsg.io",
+		"url": "https://epsg.io/7030-ellipsoid",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"meta-2020": {
+		"title": "Building a transformative subsea cable to better connect Africa",
+		"publisher": "Meta (Facebook), engineering blog",
+		"url": "https://engineering.fb.com/2020/05/13/connectivity/2africa/",
+		"published": "2020-05-13",
+		"retrieved": "2026-12-16"
+	},
+	"meta-2021": {
+		"title": "2Africa Pearls subsea cable connects Africa, Europe, and Asia to bring affordable, high-speed internet to 3 billion people",
+		"publisher": "Meta (Facebook), engineering blog",
+		"url": "https://engineering.fb.com/2021/09/28/connectivity/2africa-pearls/",
+		"published": "2021-09-28",
+		"retrieved": "2026-12-16"
+	},
+	"meta-2025": {
+		"title": "Announcing the Completion of the Core 2Africa System: Building the Future of Connectivity Together",
+		"publisher": "Meta, engineering blog",
+		"url": "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/",
+		"published": "2025-11-17",
+		"retrieved": "2026-12-16"
+	},
+	"2africa-site": {
+		"title": "2Africa, home page with map, updates and questions",
+		"publisher": "2Africa consortium",
+		"url": "https://www.2africacable.net/",
+		"published": "2025-11-20 (file name of the map)",
+		"retrieved": "2026-12-16"
+	},
+	"land-gr": {
+		"title": "Vodafone links Crete to the 2Africa subsea cable system",
+		"publisher": "Vodafone Group",
+		"url": "https://www.vodafone.com/news/newsroom/technology/vodafone-links-crete-to-the-2-africa-subsea-cable-system",
+		"published": "2025-02-14",
+		"retrieved": "2026-12-16"
+	},
+	"tg-redsea-2024": {
+		"title": "The Red Sea: A Key Subsea Cable Crossroads Under Siege",
+		"publisher": "TeleGeography",
+		"url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+		"published": "2024-01-17",
+		"retrieved": "2026-12-16"
+	},
+	"tg-hormuz-2026": {
+		"title": "Navigating Hostile Waters: Submarine Cable Infrastructure and the Strait of Hormuz",
+		"publisher": "TeleGeography",
+		"url": "https://resources.telegeography.com/submarine-cable-infrastructure-strait-hormuz",
+		"published": "2026-03-13",
+		"retrieved": "2026-12-16"
+	},
+	"capacity-pearls-2026": {
+		"title": "Meta consortium pauses 2Africa Pearls cable work amid Iran-linked conflict",
+		"publisher": "Capacity",
+		"url": "https://capacityglobal.com/news/meta-consortium-pauses-2africa-pearls-cable-work/",
+		"published": "2026-03-16",
+		"retrieved": "2026-12-16"
+	},
+	"smw3-operator": {
+		"title": "SEA-ME-WE 3, Background",
+		"publisher": "SEA-ME-WE 3 consortium, copy in the Internet Archive",
+		"url": "https://web.archive.org/web/20121026014206/http://www.smw3.com/smw3/SignIn/Background.aspx",
+		"published": "2012-10-26 (date of the copy)",
+		"retrieved": "2026-12-16"
+	},
+	"dcd-smw3-2024": {
+		"title": "SeaMeWe-3 cable retired after 25 years in service",
+		"publisher": "DatacenterDynamics",
+		"url": "https://www.datacenterdynamics.com/en/news/seamewe-3-cable-retired-after-25-years-in-service/",
+		"published": "2024-12-04",
+		"retrieved": "2026-12-16"
+	},
+	"meta-waterworth-2025": {
+		"title": "Unlocking global AI potential with next-generation subsea infrastructure",
+		"publisher": "Meta, engineering blog",
+		"url": "https://engineering.fb.com/2025/02/14/connectivity/project-waterworth-ai-subsea-infrastructure/",
+		"published": "2025-02-14",
+		"retrieved": "2026-12-16"
+	},
+	"boeing-787-planning": {
+		"title": "787 Airplane Characteristics for Airport Planning, D6-58333, Rev Q",
+		"publisher": "Boeing Commercial Airplanes",
+		"url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf",
+		"published": "2025-10",
+		"retrieved": "2026-12-16"
+	},
+	"airbus-a350-planning": {
+		"title": "A350 Aircraft Characteristics, Airport and Maintenance Planning",
+		"publisher": "Airbus S.A.S.",
+		"url": "https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf?fileName=a350-aircraft-characteristics-airport-and-maintenance-planning.pdf",
+		"published": "2026-07-01",
+		"retrieved": "2026-12-16"
+	},
+	"kontron-a201": {
+		"title": "Cab-n-Connect A201, data sheet",
+		"publisher": "Kontron",
+		"url": "https://www.kontron.com/downloads/datasheets/c/cab_n_connect_a201_datasheet.pdf",
+		"published": "2023-05-22",
+		"retrieved": "2026-12-16"
+	},
+	"kontron-4608": {
+		"title": "ACE Flight 4608, data sheet",
+		"publisher": "Kontron",
+		"url": "https://www.kontron.com/downloads/datasheets/a/ace_flight_4608_datasheet.pdf",
+		"published": "2023-05-22",
+		"retrieved": "2026-12-16"
+	},
+	"kontron-4780": {
+		"title": "ACE Flight 4780 MODMAN, data sheet",
+		"publisher": "Kontron",
+		"url": "https://www.kontron.com/downloads/datasheets/a/ace_flight_4780_datasheet.pdf",
+		"published": "2023-05-22",
+		"retrieved": "2026-12-16"
+	},
+	"viasat-gat-5520": {
+		"title": "Viasat Global Aero Terminal 5520, data sheet 600539-180425-008",
+		"publisher": "Viasat, Inc.",
+		"url": "https://www.viasat.com/content/dam/us-site/aviation/documents/600539_Global_Aero_Terminal_5520_008_aag.pdf",
+		"published": "2018-04-25",
+		"retrieved": "2026-12-16"
+	},
+	"satcom-guru-848": {
+		"title": "Security and Phased Arrays - PP848 and PP792",
+		"publisher": "Peter Lemme, Satcom Guru",
+		"url": "https://www.satcom.guru/2016/06/security-and-phased-arrays-pp848-and.html",
+		"published": "2016-06-24",
+		"retrieved": "2026-12-16"
+	},
+	"astronics-aeroshield": {
+		"title": "AeroShield Low Drag Radome System for Fuselage Mount Connectivity Systems, data sheet v3",
+		"publisher": "Astronics AeroSat",
+		"url": "https://www.astronics.com/docs/default-source/documents-aerosat/datasheets/atro-aeroshield-radome-datasheet-v3.pdf?sfvrsn=2",
+		"published": "2018-09-17",
+		"retrieved": "2026-12-16"
+	},
+	"astronics-f310": {
+		"title": "F-310, Fuselage Mount Internet SATCOM System, data sheet",
+		"publisher": "Astronics AeroSat",
+		"url": "https://www.astronics.com/docs/default-source/documents-aerosat/datasheets/atro-flitestream-f-310-v3.pdf?sfvrsn=2",
+		"published": "2019-05-23",
+		"retrieved": "2026-12-16"
+	},
+	"us-8760354": {
+		"title": "US 8,760,354 B2, Communication system with broadband antenna",
+		"publisher": "AeroSat Corporation (patent, read on Google Patents)",
+		"url": "https://patents.google.com/patent/US8760354B2/en",
+		"published": "2014-06-24",
+		"retrieved": "2026-12-16"
+	},
+	"hughes-fdx": {
+		"title": "Gogo Galileo Electronically Steered Antenna (ESA), product page",
+		"publisher": "Hughes Network Systems",
+		"url": "https://hughes.com/uk/solutions/network-security-services/defence-communication-network/gogo-galileo-esa",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ses-esa": {
+		"title": "Onboard Solutions, and interview on the electronically steered antenna",
+		"publisher": "SES (formerly Intelsat)",
+		"url": "https://www.ses.com/solutions/aviation/onboard-solutions",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"thinkom-ka2517": {
+		"title": "ThinAir Ka2517, data sheet TAKa2517Rev 10/24",
+		"publisher": "ThinKom Solutions, Inc.",
+		"url": "https://cdn.prod.website-files.com/659db6d1bab9d5f5fd782160/670d5e3e70b496905ad3fe0e_ThinAir%20Ka2517%20Datasheet_Oct%202024.pdf",
+		"published": "2024-10",
+		"retrieved": "2026-12-16"
+	},
+	"cfr-47-22-925": {
+		"title": "47 CFR 22.925, Prohibition on airborne operation of cellular telephones",
+		"publisher": "United States, Electronic Code of Federal Regulations",
+		"url": "https://www.ecfr.gov/current/title-47/section-22.925",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ecc-report-233": {
+		"title": "ECC Report 233, Adjacent band compatibility studies for aeronautical CGC systems operating in the bands 1980-2010 MHz and 2170-2200 MHz",
+		"publisher": "Electronic Communications Committee (ECC) of CEPT",
+		"url": "https://docdb.cept.org/download/1208",
+		"published": "2015-05",
+		"retrieved": "2026-12-16"
+	},
+	"gogo-atg": {
+		"title": "ATG Network, and AVANCE, product pages",
+		"publisher": "Gogo Inc.",
+		"url": "https://www.gogoair.com/solutions/atg-network",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"viasat-ean": {
+		"title": "European Aviation Network, product pages",
+		"publisher": "Viasat, Inc.",
+		"url": "https://www.viasat.com/aviation/commercial-aviation/in-flight-connectivity/ean/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"delta-wifi": {
+		"title": "Onboard Wi-Fi, help page",
+		"publisher": "Delta Air Lines",
+		"url": "https://www.delta.com/us/en/onboard/inflight-entertainment/onboard-wifi",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"qantas-wifi": {
+		"title": "Wi-Fi",
+		"publisher": "Qantas",
+		"url": "https://www.qantas.com/en-us/onboard/entertainment/wifi",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"qatar-press-2026-08": {
+		"title": "150 Starlink-Equipped Widebody Aircraft ...",
+		"publisher": "Qatar Airways, press release",
+		"url": "https://www.qatarairways.com/press-releases/en-WW/269475-qatar-airways-150-starlink-equipped-widebody-aircraft-now-include-world-s-first-starlink-equipped-boeing-787-9/",
+		"published": "2026-08-20",
+		"retrieved": "2026-12-16"
+	},
+	"tap-wifi": {
+		"title": "Wi-Fi on board",
+		"publisher": "TAP Air Portugal",
+		"url": "https://www.flytap.com/en-us/on-board/wi-fi",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"bipm-metre": {
+		"title": "SI base unit: metre",
+		"publisher": "BIPM",
+		"url": "https://www.bipm.org/en/si-base-units/metre",
+		"published": "2019",
+		"retrieved": "2026-12-16"
+	},
+	"mcdowell-constellations-2026-12-14": {
+		"title": "Satellite constellations: list of shells",
+		"publisher": "Jonathan McDowell, Jonathan's Space Pages",
+		"url": "https://planet4589.org/space/con/conlist.html",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"eoportal-alphasat": {
+		"title": "Inmarsat constellation (with Alphasat)",
+		"publisher": "eoPortal (ESA)",
+		"url": "https://www.eoportal.org/satellite-missions/alphasat",
+		"published": "2025-06-23",
+		"retrieved": "2026-12-16"
+	},
+	"ookla-inflight-2025q1": {
+		"title": "Starlink Elevates In-Flight Wi-Fi Performance",
+		"publisher": "Ookla, Speedtest data",
+		"url": "https://www.ookla.com/articles/starlink-elevates-in-flight-wi-fi",
+		"published": "2025-06-30",
+		"retrieved": "2026-12-16"
+	},
+	"raman-2023": {
+		"title": "Dissecting the Performance of Satellite Network Operators",
+		"publisher": "A. Raman and others, arXiv:2310.15808",
+		"url": "https://arxiv.org/abs/2310.15808",
+		"published": "2023-10",
+		"retrieved": "2026-12-16"
+	},
+	"asad-ullah-2025": {
+		"title": "A First Look at Starlink In-Flight Performance: An Intercontinental Empirical Study",
+		"publisher": "M. Asad Ullah and others (VTT, University of Pisa), arXiv:2508.09839",
+		"url": "https://arxiv.org/abs/2508.09839",
+		"published": "2025-08-13",
+		"retrieved": "2026-12-16"
+	},
+	"mohan-2024": {
+		"title": "A Multifaceted Look at Starlink Performance",
+		"publisher": "N. Mohan and others, Proceedings of the ACM Web Conference 2024",
+		"url": "https://arxiv.org/abs/2310.09242",
+		"published": "2024-05-13",
+		"retrieved": "2026-12-16"
+	},
+	"huston-starlink-2024": {
+		"title": "A transport protocol's view of Starlink",
+		"publisher": "Geoff Huston, APNIC",
+		"url": "https://blog.apnic.net/2024/05/17/a-transport-protocols-view-of-starlink/",
+		"published": "2024-05-17",
+		"retrieved": "2026-12-16"
+	},
+	"marinelink-hugo-2004": {
+		"title": "8,200 class containership (Maritime Reporter and Engineering News, December 2004, p. 25)",
+		"publisher": "New Wave Media",
+		"url": "https://magazines.marinelink.com/Magazines/MaritimeReporter/200412/content/8200-class-containership-208815",
+		"published": "2004-12",
+		"retrieved": "2026-12-16"
+	},
+	"maib-g-washington-2020": {
+		"title": "Loss of containers overboard from the container ship CMA CGM G. Washington, report 2/2020",
+		"publisher": "Marine Accident Investigation Branch, United Kingdom",
+		"url": "https://assets.publishing.service.gov.uk/media/5e1dc891ed915d7c7c397896/2020-2-CMACGMGWashington.pdf",
+		"published": "2020-01-16",
+		"retrieved": "2026-12-16"
+	},
+	"natural-earth-10m": {
+		"title": "Natural Earth 1:10m coastline and land",
+		"publisher": "Natural Earth",
+		"url": "https://www.naturalearthdata.com/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"sailor-900-manual": {
+		"title": "SAILOR 900 Viasat Ka, installation manual 98-164678-A",
+		"publisher": "Cobham SATCOM (Thrane & Thrane A/S)",
+		"url": "https://satellitephonestore.com/uploads/documentation/3840/sailor900viasatka-im-98-164678-a.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"intellian-v100nx": {
+		"title": "Maritime antenna with 1.05 m reflector",
+		"publisher": "Intellian Technologies",
+		"url": "https://intelliantech.com/en/products/nx-maritime-vsat/v100nx",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ilo-mlc-compendium-2026": {
+		"title": "Compendium of maritime labour instruments, fifth revised edition",
+		"publisher": "International Labour Organization",
+		"url": "https://www.ilo.org/sites/default/files/2026-06/Compendium%20of%20maritime%20labour%20instruments%20Fifth%20rev%20edition%202026-EN.pdf",
+		"published": "2026-06",
+		"retrieved": "2026-12-16"
+	},
+	"ilo-mlc-dates": {
+		"title": "Maritime Labour Convention, 2006: texts and preparatory reports",
+		"publisher": "International Labour Organization",
+		"url": "https://www.ilo.org/international-labour-standards/maritime-labour-convention-2006-0/text-and-preparatory-reports-maritime-labour-convention-2006",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"seafarers-happiness-q3-2026": {
+		"title": "Seafarers Happiness Index, third quarter of 2026",
+		"publisher": "The Mission to Seafarers",
+		"url": "https://www.seafarershappinessindex.org/wp-content/uploads/SHI_Q3_2026.pdf",
+		"published": "2026",
+		"retrieved": "2026-12-16"
+	},
+	"us-cfr-47-80-gmdss": {
+		"title": "47 CFR 80.1085 and 80.1091, equipment for distress and safety",
+		"publisher": "Federal Communications Commission; text at the Legal Information Institute",
+		"url": "https://www.law.cornell.edu/cfr/text/47/80.1085",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"terrain-tiles": {
+		"title": "Terrain Tiles (elevation as Terrarium PNG)",
+		"publisher": "Tilezen; hosted in the AWS open data programme",
+		"url": "https://registry.opendata.aws/terrain-tiles/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"bc-data-catalogue": {
+		"title": "Open map data of British Columbia: bedrock geology, biogeoclimatic zones, glaciers, lakes, roads, buildings, tenures",
+		"publisher": "Government of British Columbia",
+		"url": "https://openmaps.gov.bc.ca/geo/pub/ows",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"ised-national-broadband-data": {
+		"title": "National Broadband Data: service by hexagon of about 25 km²",
+		"publisher": "Innovation, Science and Economic Development Canada",
+		"url": "https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9",
+		"published": "2026-06-18",
+		"retrieved": "2026-12-16"
+	},
+	"ised-satellite-licences": {
+		"title": "Satellite services: authorizations",
+		"publisher": "Innovation, Science and Economic Development Canada",
+		"url": "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/satellite-services",
+		"published": "2024-11-22",
+		"retrieved": "2026-12-16"
+	},
+	"starlink-standard-spec": {
+		"title": "Specification sheet, standard terminal for homes",
+		"publisher": "Space Exploration Technologies Corp.",
+		"url": "https://starlink.com/public-files/specification_sheet_standard.pdf",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"awi-neumayer-iii": {
+		"title": "Neumayer Station III",
+		"publisher": "Alfred Wegener Institute",
+		"url": "https://www.awi.de/en/fleet-stations/stations/neumayer-station-iii.html",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"hba-halley-vi": {
+		"title": "Halley VI British Antarctic Research Station",
+		"publisher": "Hugh Broughton Architects",
+		"url": "https://hbarchitects.co.uk/projects/halley-vi-british-antarctic-research-station",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"antarctic-cable-workshop-2021": {
+		"title": "2021 Antarctic Subsea Cable Workshop, final report",
+		"publisher": "University of Minnesota, University of Hawaii; sponsored by the National Science Foundation",
+		"url": "https://www.pgc.umn.edu/workshops/antarctic-cable/",
+		"published": "2021",
+		"retrieved": "2026-12-16"
+	},
+	"nsf-morale-2023": {
+		"title": "Morale program initiatives for the U.S. Antarctic Program 2023-24 season",
+		"publisher": "National Science Foundation, United States",
+		"url": "https://www.nsf.gov/od/opp/updates/morale-program-initiatives-us-antarctic-program-2023-24",
+		"published": "2023-08-04",
+		"retrieved": "2026-12-16"
+	},
+	"antarctica-nz-2023": {
+		"title": "Starlink for Scott Base - but no phones during dinner!",
+		"publisher": "Antarctica New Zealand",
+		"url": "https://www.antarcticanz.govt.nz/media/news/starlink-for-scott-base-but-no-phones-during-dinner",
+		"published": "2023-04-28",
+		"retrieved": "2026-12-16"
+	},
+	"aad-satellite-history": {
+		"title": "Satellite communications",
+		"publisher": "Australian Antarctic Program",
+		"url": "https://www.antarctica.gov.au/about-antarctica/history/communications/satellite-communications/",
+		"published": "2017",
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-tristan": {
+		"title": "Tristan da Cunha",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Tristan_da_Cunha",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"itu-coverage-2025": {
+		"title": "Facts and Figures 2025: mobile network coverage",
+		"publisher": "International Telecommunication Union",
+		"url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-mobile-network-coverage/",
+		"published": "2025-10-15",
+		"retrieved": "2026-12-16"
+	},
+	"pldc-home": {
+		"title": "Pacific Light Data Communication: Overview",
+		"publisher": "Pacific Light Data Communication Co., Ltd.",
+		"url": "https://pldcglobal.com/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"itu-g654-2024": {
+		"title": "Recommendation G.654: Characteristics of a cut-off shifted single-mode optical fibre and cable",
+		"publisher": "International Telecommunication Union (ITU-T)",
+		"url": "https://www.itu.int/rec/T-REC-G.654",
+		"published": "2024-08",
+		"retrieved": "2026-12-16"
+	},
+	"subcom-us11977267": {
+		"title": "High fiber count undersea cable, US 11,977,267 B2",
+		"publisher": "SubCom, LLC",
+		"url": "https://patents.google.com/patent/US11977267B2/en",
+		"published": "2024-05-07",
+		"retrieved": "2026-12-16"
+	},
+	"cmc-ntd10-2011": {
+		"title": "新臺幣拾圓 (NT$10), coin of 2011",
+		"publisher": "Central Mint, Taiwan (中央造幣廠)",
+		"url": "https://www.cmc.gov.tw/Product/Detail/4AF6DAAAA620493E9065F5EB66BE20DB",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"soler-eisemann-1994": {
+		"title": "Determination of Look Angles to Geostationary Communication Satellites",
+		"publisher": "T. Soler and D. W. Eisemann, Journal of Surveying Engineering 120(3), ASCE; copy at NOAA National Geodetic Survey",
+		"url": "https://www.ngs.noaa.gov/CORS/Articles/SolerEisemannJSE.pdf",
+		"published": "1994-08",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-da-21-1128": {
+		"title": "Public Notice DA 21-1128, Report No. SCL-00333: special temporary authority SCL-STA-20210817-00033",
+		"publisher": "Federal Communications Commission (FCC), United States",
+		"url": "https://docs.fcc.gov/public/attachments/DA-21-1128A1.pdf",
+		"published": "2021-09-10",
+		"retrieved": "2026-12-16"
+	}
+}

@@ -1,0 +1,305 @@
+{
+	"measured": "2026-12-16",
+	"notes": [],
+	"load": {
+		"unlimited": {
+			"firstContentfulPaintMs": 688,
+			"interactiveMs": 1257,
+			"transferBeforeInteractive": 703560,
+			"requestsBeforeInteractive": 28,
+			"transferAfterIdle": 2608958,
+			"transferWholeTour": 2842109
+		},
+		"10 Mbit/s, 40 ms": {
+			"firstContentfulPaintMs": 256,
+			"interactiveMs": 1321,
+			"transferBeforeInteractive": 703560,
+			"requestsBeforeInteractive": 28
+		},
+		"1.6 Mbit/s, 150 ms": {
+			"firstContentfulPaintMs": 492,
+			"interactiveMs": 4700,
+			"transferBeforeInteractive": 703560,
+			"requestsBeforeInteractive": 28
+		},
+		"unlimited, low, phone": {
+			"transferBeforeInteractive": 810459,
+			"requestsBeforeInteractive": 29
+		},
+		"unlimited, medium, phone": {
+			"transferBeforeInteractive": 810459,
+			"requestsBeforeInteractive": 29
+		}
+	},
+	"scenes": {
+		"low": {
+			"opening": {
+				"calls": 8,
+				"triangles": 46970,
+				"geometries": 8,
+				"textures": 14,
+				"programs": 16
+			},
+			"traffic": {
+				"calls": 8,
+				"triangles": 46970,
+				"geometries": 8,
+				"textures": 14,
+				"programs": 16
+			},
+			"question": {
+				"calls": 7,
+				"triangles": 62190,
+				"geometries": 13,
+				"textures": 22,
+				"programs": 17
+			},
+			"stack": {
+				"calls": 14,
+				"triangles": 117246,
+				"geometries": 25,
+				"textures": 28,
+				"programs": 20
+			},
+			"chain": {
+				"calls": 9,
+				"triangles": 67424,
+				"geometries": 30,
+				"textures": 31,
+				"programs": 20
+			},
+			"multiply": {
+				"calls": 13,
+				"triangles": 41576,
+				"geometries": 39,
+				"textures": 31,
+				"programs": 20
+			},
+			"second": {
+				"calls": 9,
+				"triangles": 33412,
+				"geometries": 40,
+				"textures": 32,
+				"programs": 20
+			},
+			"return": {
+				"calls": 9,
+				"triangles": 46646,
+				"geometries": 40,
+				"textures": 32,
+				"programs": 20
+			}
+		},
+		"medium": {
+			"opening": {
+				"calls": 9,
+				"triangles": 75838,
+				"geometries": 8,
+				"textures": 16,
+				"programs": 17
+			},
+			"traffic": {
+				"calls": 9,
+				"triangles": 75838,
+				"geometries": 8,
+				"textures": 16,
+				"programs": 17
+			},
+			"question": {
+				"calls": 9,
+				"triangles": 126684,
+				"geometries": 14,
+				"textures": 24,
+				"programs": 19
+			},
+			"stack": {
+				"calls": 24,
+				"triangles": 375070,
+				"geometries": 25,
+				"textures": 30,
+				"programs": 24
+			},
+			"chain": {
+				"calls": 12,
+				"triangles": 113886,
+				"geometries": 30,
+				"textures": 33,
+				"programs": 25
+			},
+			"multiply": {
+				"calls": 23,
+				"triangles": 73360,
+				"geometries": 39,
+				"textures": 33,
+				"programs": 25
+			},
+			"second": {
+				"calls": 23,
+				"triangles": 73360,
+				"geometries": 40,
+				"textures": 34,
+				"programs": 26
+			},
+			"return": {
+				"calls": 17,
+				"triangles": 75190,
+				"geometries": 40,
+				"textures": 34,
+				"programs": 26
+			}
+		},
+		"high": {
+			"opening": {
+				"calls": 9,
+				"triangles": 75838,
+				"geometries": 8,
+				"textures": 16,
+				"programs": 17
+			},
+			"traffic": {
+				"calls": 9,
+				"triangles": 75838,
+				"geometries": 8,
+				"textures": 16,
+				"programs": 17
+			},
+			"question": {
+				"calls": 9,
+				"triangles": 126684,
+				"geometries": 14,
+				"textures": 24,
+				"programs": 19
+			},
+			"stack": {
+				"calls": 24,
+				"triangles": 375070,
+				"geometries": 25,
+				"textures": 29,
+				"programs": 24
+			},
+			"chain": {
+				"calls": 17,
+				"triangles": 77196,
+				"geometries": 26,
+				"textures": 30,
+				"programs": 25
+			},
+			"multiply": {
+				"calls": 23,
+				"triangles": 73360,
+				"geometries": 35,
+				"textures": 30,
+				"programs": 25
+			},
+			"second": {
+				"calls": 23,
+				"triangles": 73360,
+				"geometries": 36,
+				"textures": 31,
+				"programs": 26
+			},
+			"return": {
+				"calls": 17,
+				"triangles": 75190,
+				"geometries": 36,
+				"textures": 31,
+				"programs": 26
+			}
+		}
+	},
+	"frames": {
+		"desktop 1440×900, low": {
+			"resting": {
+				"limit": 24,
+				"reached": 3
+			},
+			"transition": {
+				"limit": 60,
+				"reached": 3.1
+			},
+			"stacking": {
+				"limit": 60,
+				"reached": 2.5
+			},
+			"still": {
+				"limit": 0,
+				"reached": 0
+			}
+		},
+		"desktop 1440×900, high": {
+			"resting": {
+				"limit": 24,
+				"reached": 2.5
+			},
+			"transition": {
+				"limit": 60,
+				"reached": 3.1
+			},
+			"stacking": {
+				"limit": 60,
+				"reached": 2.2
+			},
+			"still": {
+				"limit": 0,
+				"reached": 0
+			}
+		},
+		"phone 390×844, low": {
+			"resting": {
+				"limit": 20,
+				"reached": 5.2
+			},
+			"transition": {
+				"limit": 30,
+				"reached": 5
+			},
+			"stacking": {
+				"limit": 30,
+				"reached": 6.7
+			},
+			"still": {
+				"limit": 0,
+				"reached": 0
+			}
+		}
+	},
+	"cycles": [
+		{
+			"geometries": 7,
+			"textures": 12,
+			"programs": 16,
+			"heapMB": 15.8
+		},
+		{
+			"geometries": 13,
+			"textures": 23,
+			"programs": 18,
+			"heapMB": 12.8
+		},
+		{
+			"geometries": 26,
+			"textures": 27,
+			"programs": 21,
+			"heapMB": 13.2
+		},
+		{
+			"geometries": 26,
+			"textures": 27,
+			"programs": 21,
+			"heapMB": 13.2
+		},
+		{
+			"geometries": 27,
+			"textures": 27,
+			"programs": 22,
+			"heapMB": 13.3
+		},
+		{
+			"geometries": 27,
+			"textures": 27,
+			"programs": 22,
+			"heapMB": 13.4
+		}
+	],
+	"renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

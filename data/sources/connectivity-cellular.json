@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "ncc-base-stations",
+    "title": "行動通信業務基地臺統計數(區分縣市業者) (mobile base stations by county and operator), dataset 22592",
+    "publisher": "National Communications Commission (NCC), Taiwan",
+    "url": "https://data.gov.tw/dataset/22592",
+    "published": "2026-12-07",
+    "retrieved": "2026-12-16",
+    "locator": "CSV behind the dataset page, rows with 統計期 1151130",
+    "values": [
+      {
+        "quantity": "5G base station licences",
+        "value": 67966,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "4G base station licences",
+        "value": 60383,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "4G and 5G base station licences together",
+        "value": 128349,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "4G base station licences, Chunghwa Telecom",
+        "value": 24565,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "5G base station licences, Chunghwa Telecom",
+        "value": 27177,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "4G base station licences, Far EasTone",
+        "value": 17318,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "5G base station licences, Far EasTone",
+        "value": 20273,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "4G base station licences, Taiwan Mobile",
+        "value": 18500,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "5G base station licences, Taiwan Mobile",
+        "value": 20516,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "5G base station licences, Taipei City",
+        "value": 7444,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "4G base station licences, Taipei City",
+        "value": 6389,
+        "unit": "licences",
+        "note": "measured, our sum, 30 November 2026"
+      },
+      {
+        "quantity": "Mean distance between stations if every 5G licence of the largest operator were a separate site, spread evenly over Taipei City",
+        "value": 330.0,
+        "unit": "m",
+        "note": "our calculation, 30 November 2026"
+      }
+    ],
+    "definition": "Number of valid licences (執照數) of 4G and 5G base stations. Licences exist only for large base stations, more than 10 W (tw-base-station-rules, Art. 2 and 3).",
+    "license": "Open Government Data License, Taiwan, version 1.0 (https://data.gov.tw/license)",
+    "redistributable": true,
+    "limitations": [
+      "Licences, not sites, masts or antennas.",
+      "From 31 December 2025 former 3G stations are left out of the 4G count: 87,508 (end of 2024) and 58,905 (end of 2025) cannot be compared.",
+      "Only large base stations get a licence, so small ones should be missing from the count. This is our inference from the rules, not a statement by the NCC.",
+      "www.ncc.gov.tw refused automatic access. The open data address on data.gov.tw worked."
+    ],
+    "verifiedBy": "CSV opened, 15,344 rows, sums calculated",
+    "sha256": "fc009bd4a75719a9c89957da057c855b38f7e3e83855afc804fe3d68ad0c5f32"
+  },
+  {
+    "id": "ncc-cositing",
+    "title": "行動通信基地臺共站共構統計表 (shared sites and shared equipment), dataset 6877",
+    "publisher": "National Communications Commission (NCC), Taiwan",
+    "url": "https://data.gov.tw/dataset/6877",
+    "published": "2026-12-03",
+    "retrieved": "2026-12-16",
+    "locator": "CSV, two rows",
+    "values": [
+      {
+        "quantity": "5G licences whose station shares a building, place or structure with another station",
+        "value": 97.0,
+        "unit": "percent",
+        "note": "measured, Dataset updated 3 December 2026"
+      },
+      {
+        "quantity": "4G licences whose station shares a building, place or structure with another station",
+        "value": 84.0,
+        "unit": "percent",
+        "note": "measured, Dataset updated 3 December 2026"
+      },
+      {
+        "quantity": "Licences whose station shares antennas or radio equipment (4G and 5G)",
+        "value": "36.7 and 15.9",
+        "unit": "percent",
+        "note": "measured, Dataset updated 3 December 2026"
+      }
+    ],
+    "definition": "共站: base stations in the same building, place or structure. 共構: shared antennas, baseband or radio equipment.",
+    "license": "Open Government Data License, Taiwan, version 1.0 (https://data.gov.tw/license)",
+    "redistributable": true,
+    "limitations": [
+      "The file names no reference date."
+    ],
+    "verifiedBy": "CSV opened",
+    "sha256": "e7973f2cdff2a45d43a13a5ec64bbb27059942cf2419df9c585fe9a3c42143a8"
+  },
+  {
+    "id": "tw-base-station-rules",
+    "title": "公眾電信網路基地臺設置使用管理辦法 (rules for base stations of public telecom networks)",
+    "publisher": "Ministry of Justice, Laws and Regulations Database; issued by the NCC",
+    "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060113",
+    "published": "2024-08-21",
+    "retrieved": "2026-12-16",
+    "locator": "Art. 2, 3, 14, 16, 18, 22",
+    "values": [
+      {
+        "quantity": "Free distance in front of an outdoor antenna of a large base station, to any legal building higher than the antenna",
+        "value": 15,
+        "unit": "m",
+        "note": "rule, In force since 21 August 2024"
+      }
+    ],
+    "definition": "Base station: telecom equipment that sends and receives radio signals between mobile stations, or between them and the public network, with more than 1.26 W. Large: more than 10 W. Small: up to 10 W.",
+    "license": "Text of a law, free of copyright in Taiwan (Copyright Act, Art. 9)",
+    "redistributable": true,
+    "limitations": [
+      "Art. 16 asks for neat rows or screens, and for lightning rods shared with the building where possible.",
+      "Building law for masts on roofs was not checked."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ericsson-mwo-2025",
+    "title": "Ericsson Microwave Outlook, October 2025: Backhaul media for 5G and beyond",
+    "publisher": "Ericsson",
+    "url": "https://www.ericsson.com/4a8a43/assets/local/reports-papers/microwave-outlook/2025/microwave-outlook-2025_report_backhaul-media-for-5g-and-beyond.pdf",
+    "published": "2025-10",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pp. 2-3, Figures 1 to 3. Pictures: https://www.ericsson.com/4a8bfd/assets/local/reports-papers/microwave-outlook/2025/article-1-2025.zip",
+    "values": [
+      {
+        "quantity": "Microwave, share of mobile backhaul, China and North East Asia",
+        "value": 6,
+        "unit": "percent",
+        "note": "estimate, read from a chart, 2025"
+      },
+      {
+        "quantity": "Microwave and fibre, share of mobile backhaul, world without North East Asia",
+        "value": "49 and 51",
+        "unit": "percent",
+        "note": "forecast, 2030"
+      },
+      {
+        "quantity": "Microwave, fibre and copper, share of mobile backhaul, world without North East Asia",
+        "value": "52, 47 and 1",
+        "unit": "percent",
+        "note": "estimate, read from a chart, 2025"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, North America",
+        "value": "13 and 15",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, South East Asia and Oceania",
+        "value": "36 and 32",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, Western Europe",
+        "value": "43 and 41",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, South, Central and Latin America",
+        "value": "52 and 47",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, Eastern Europe and Central Asia",
+        "value": "61 and 58",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, Middle East",
+        "value": "63 and 58",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, India",
+        "value": "65 and 60",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Microwave, share of mobile backhaul, Africa",
+        "value": "76 and 71",
+        "unit": "percent",
+        "note": "estimate and forecast, read from a chart, 2025 and 2030"
+      },
+      {
+        "quantity": "Live 5G networks that use microwave for some of their backhaul",
+        "value": 75,
+        "unit": "percent",
+        "note": "estimate, 2025"
+      }
+    ],
+    "definition": "Share of mobile backhaul connections by medium. Method and base are not described.",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Ericsson sells microwave equipment.",
+      "The world figure excludes North East Asia (footnote 2).",
+      "Values for 2025 are read from the charts.",
+      "The 2026 edition (October 2026) has no new split; its text does not mention fibre at all."
+    ],
+    "verifiedBy": "PDF and pictures opened",
+    "sha256": "0b506f48602f683d4241b4ba926f0dc7389a9041caf52fe7a43684283d4756c0",
+    "quote": "In the Taiwanese market, recent regulatory changes that lower microwave spectrum fees have incentivized selective microwave deployments"
+  },
+  {
+    "id": "gsma-abi-2021",
+    "title": "Wireless Backhaul Evolution: Delivering next-generation connectivity",
+    "publisher": "GSMA, written by ABI Research",
+    "url": "https://www.gsma.com/spectrum/wp-content/uploads/2022/04/wireless-backhaul-spectrum.pdf",
+    "published": "2021-02",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 12, 29-31 (PDF 13, 30-32)",
+    "values": [
+      {
+        "quantity": "Backhaul links over fibre, macro and small cells",
+        "value": "about 3 million of about 9.7 million",
+        "unit": "links",
+        "note": "estimate, 2021"
+      }
+    ],
+    "definition": "Backhaul links by technology, macro and small cells, model built from 40 countries.",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Forecast from 2021, older than Ericsson.",
+      "Two different microwave shares in one report: about 65 and about 60 percent."
+    ],
+    "verifiedBy": "PDF opened",
+    "sha256": "f6ae4aeed061f63864f51f3a80ddf114cffc1510e8a842efa7c3b92b1358d9c5"
+  },
+  {
+    "id": "itu-t-gstr-tn5g",
+    "title": "Technical Report GSTR-TN5G: Transport network support of IMT-2020/5G",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/dms_pub/itu-t/opb/tut/T-TUT-HOME-2018-PDF-E.pdf",
+    "published": "2018-02",
+    "retrieved": "2026-12-16",
+    "locator": "Section 5, below Figure 5-1 (PDF p. 7)",
+    "values": [],
+    "definition": "Fronthaul: between remote radio unit and distributed unit. Midhaul: between distributed and central unit. Backhaul: between central unit and core network.",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Written before commercial 5G."
+    ],
+    "verifiedBy": "PDF opened",
+    "sha256": "e945a7aa15a8db4ce757bd1ae9984af36d8cac419e0596bb0acb6a47510bab63",
+    "quote": "RRU to gNB is fronthaul and gNB to 5G CN is backhaul"
+  },
+  {
+    "id": "itu-r-m2412",
+    "title": "Report ITU-R M.2412-0: Guidelines for evaluation of radio interface technologies for IMT-2020",
+    "publisher": "International Telecommunication Union (ITU-R)",
+    "url": "https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2412-2017-PDF-E.pdf",
+    "published": "2017-10",
+    "retrieved": "2026-12-16",
+    "locator": "Section 8.3 (PDF p. 19) and Table 5 (PDF pp. 22-30)",
+    "values": [
+      {
+        "quantity": "Distance between neighbouring macro sites in the ITU test layout \"Dense Urban\"",
+        "value": 200,
+        "unit": "m",
+        "note": "planning assumption, 2017"
+      },
+      {
+        "quantity": "Longest distance from a phone to the nearest site in that layout",
+        "value": 115,
+        "unit": "m",
+        "note": "our calculation, 2017"
+      },
+      {
+        "quantity": "Antenna height above ground in the ITU urban test layouts",
+        "value": 25,
+        "unit": "m",
+        "note": "planning assumption, 2017"
+      },
+      {
+        "quantity": "sector arrangement, number of sectors",
+        "value": 3,
+        "unit": "sectors",
+        "note": ""
+      }
+    ],
+    "definition": "Layouts for computer simulation of 5G systems.",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Assumptions for comparison, not measured networks."
+    ],
+    "verifiedBy": "PDF opened",
+    "sha256": "bbbe7f3cf352e168cb00df6b2365bc55583837c8e2bda2b148554eba92e07ff3"
+  },
+  {
+    "id": "itu-t-k97",
+    "title": "Recommendation ITU-T K.97: Lightning protection of distributed base stations",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/rec/T-REC-K.97-201402-I",
+    "published": "2014-02",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses 3 and 5, Figure 1 (PDF pp. 7-9)",
+    "values": [],
+    "definition": "Radio base station: \"Installation intended to provide access to the telecommunication system by means of radio waves.\"",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Describes a tower with a shelter, the same chain as on a roof."
+    ],
+    "verifiedBy": "PDF opened",
+    "sha256": "8625085caae3cc2cc5867e2031999d8fd82a2487856faffe6c96fa233f71e385",
+    "quote": "RRU is installed very close to the antenna and is, in general, connected to the antenna by a coaxial feeder cable and to BBU by an optical fibre cable."
+  },
+  {
+    "id": "itu-t-k112",
+    "title": "Recommendation ITU-T K.112: Lightning protection, earthing and bonding: Practical procedures for radio base stations",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/rec/T-REC-K.112-202105-I",
+    "published": "2021-05",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses 6.2 and 7, Figures 17 to 22 (PDF pp. 12-29)",
+    "values": [
+      {
+        "quantity": "lightning rod, diameter",
+        "value": 12,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "lightning rod, length above the pipe",
+        "value": 1000,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "cables, earth conductor, cross section",
+        "value": 16,
+        "unit": "mm2",
+        "note": ""
+      }
+    ],
+    "definition": "Section 7 covers base stations on the roof of a building.",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Good practice. Local installations differ."
+    ],
+    "verifiedBy": "PDF opened",
+    "sha256": "01e9cd9a7a5335b80f5aa75ebd6e9d3d8f610f93c28bbc5ec1e38aae088d0bef"
+  },
+  {
+    "id": "uk-code-wireless-2022",
+    "title": "Code of practice for wireless network development in England",
+    "publisher": "UK Department for Digital, Culture, Media and Sport",
+    "url": "https://www.gov.uk/government/publications/code-of-practice-for-wireless-network-development-in-england/code-of-practice-for-wireless-network-development-in-england",
+    "published": "2022-03-07",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs 26, 30, 44, 66",
+    "values": [],
+    "definition": "Plain descriptions of cabinets, rooftop antennas and backhaul.",
+    "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+    "redistributable": true,
+    "limitations": [
+      "England, not Taiwan."
+    ],
+    "verifiedBy": "read on page",
+    "quote": "Backhaul: the radio access network requires a connection to the core network. Backhaul is sometimes provided by a microwave link, which requires a clear line of sight between the two ends of the link."
+  },
+  {
+    "id": "huawei-aau5639w",
+    "title": "AAU5639w Description, issue 03, annex 3 to a submission by MTN",
+    "publisher": "Huawei Technologies; published by the South African regulator ICASA",
+    "url": "https://www.icasa.org.za/uploads/files/MTN-Supplementary-submission-annex-3-Draft-Consultation-Document-on-Spectrum-Outlook.pdf",
+    "published": "2020-06-30",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 3.1-3.3, 4.4, 5.4 and 8 (PDF pp. 9-15, 26-27, 49-56)",
+    "values": [
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, height",
+        "value": 730,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, width",
+        "value": 395,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, depth",
+        "value": 160,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, back to pipe surface, no tilt",
+        "value": 100,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, bracket spacing",
+        "value": 520,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, free space above, on both sides and behind",
+        "value": 300,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, free space below",
+        "value": 500,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, free of metal in front",
+        "value": 2000,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "5G active antenna unit, 3.5 GHz, ports in the bottom edge",
+        "value": "power, sensor, test, two optical",
+        "unit": "text",
+        "note": ""
+      },
+      {
+        "quantity": "mounting pipe, outer diameter",
+        "value": 89,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "5G active antenna unit with 64 transmitters and receivers, 3.5 GHz.",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Whether this model is used in Taiwan was not examined, and nothing may suggest it.",
+      "The sheet forbids closed camouflage boxes for this unit."
+    ],
+    "verifiedBy": "PDF opened, figures looked at",
+    "sha256": "ed38aa54e0f31c42e0ebdfd0f1ce9f66623d8b8feafd628e1568684b2e974a91"
+  },
+  {
+    "id": "wikipedia-taipei",
+    "title": "Taipei",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taipei",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Infobox, area",
+    "values": [
+      {
+        "quantity": "Area of Taipei City",
+        "value": 271.7997,
+        "unit": "km2",
+        "note": ""
+      }
+    ],
+    "definition": "Area of Taipei City, 271.7997 km2",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Used only for one orientation value that must not be shown."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "andrew-rvv-65a-r3",
+    "title": "RVV-65A-R3, 6-port sector antenna, 694-960 and 1695-2690 MHz",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/263401-p360-rvv-65a-r3-external.pdf",
+    "published": "2025-07-22",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "4G panel antenna, height",
+        "value": 1400,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "4G panel antenna, width",
+        "value": 350,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "4G panel antenna, depth",
+        "value": 208,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "4G panel antenna, connectors, number",
+        "value": 6,
+        "unit": "pieces",
+        "note": ""
+      },
+      {
+        "quantity": "4G panel antenna, colour",
+        "value": "light grey, RAL 7035",
+        "unit": "colour",
+        "note": ""
+      }
+    ],
+    "definition": "1400 x 350 x 208 mm, 19.3 kg, RAL 7035",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-nnh4-65b-r6h4",
+    "title": "NNH4-65B-R6H4, 12-port sector antenna, data sheet and line drawing",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/1033918-nnh4-65b-r6h4-line-drawing-638138816027568618.pdf",
+    "published": "2026-01-27",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "4G panel antenna, corner radius, vertical edges",
+        "value": 45,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "4G panel antenna, connector, length below the bottom cap",
+        "value": 25,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "1848 x 498 x 197 mm, 32.8 kg",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-rrzzvv-65b-r6",
+    "title": "RRZZVV-65B-R6, sector antenna",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/263294-p360-rrzzvv-65b-r6-external.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [],
+    "definition": "2100 x 498 x 197 mm, 41.4 kg",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-rv4px310r-v2",
+    "title": "RV4PX310R-V2, sector antenna",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/263377-p360-rv4px310r-v2-external.pdf",
+    "published": "2025-05-06",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [],
+    "definition": "2533 x 350 x 208 mm, 39 kg",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-t-029-gl-e",
+    "title": "T-029-GL-E, adjustable tilt pipe mounting kit",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/263754-p360-t-029-gl-e-external.pdf",
+    "published": "2025-03-12",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "4G panel antenna, antenna back to pipe surface, no tilt",
+        "value": 85,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "4G panel antenna, mechanical tilt",
+        "value": 3,
+        "unit": "degrees",
+        "note": ""
+      }
+    ],
+    "definition": "Pipes of 60 to 115 mm, antennas of 1500 to 2850 mm, 85 mm from antenna to pipe, tilt 0 to 8 degrees",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-hft206",
+    "title": "HFT206-4SNOK6, hybrid cable assembly, fibre and power",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/915806-p360-hft206-4snok6-external.pdf",
+    "published": "2025-03-12",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "cables, hybrid cable to one radio unit, fibre and power, outer diameter",
+        "value": 18.3,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Outer diameter 18.31 mm, single-mode fibre",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-hft1206",
+    "title": "HFT1206-24SV4-G, hybrid trunk cable",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/950585-p360-hft1206-24sv4-g-external.pdf",
+    "published": "2025-03-12",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "cables, hybrid trunk for a whole site, outer diameter",
+        "value": 38,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Outer diameter 35.81 to 39.4 mm",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-760221276",
+    "title": "760221276, hybrid cable, copper and fibre",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/915552-p360-760221276-external.pdf",
+    "published": "2025-03-13",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "cables, hybrid cable, smallest bend radius",
+        "value": 280,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Outer diameter 23.419 mm, bend radius 279.4 mm",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-mpt-a2h",
+    "title": "MPT-A2H, shielded power cable 2 x 4 mm2",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/1041054-p360-mpt-a2h-bb-nn-500m-external.pdf",
+    "published": "2026-05-21",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "cables, power cable alone, 2 x 4 mm2, shielded",
+        "value": 8.7,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Outer diameter 8.687 mm",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "andrew-entry-panel",
+    "title": "Entry panel series",
+    "publisher": "ANDREW, an Amphenol company",
+    "url": "https://www.andrew.com/globalassets/digizuite/977642-p360-entry-panel-series-external.pdf",
+    "published": "2025-04-07",
+    "retrieved": "2026-12-16",
+    "locator": "Dimensions table",
+    "values": [
+      {
+        "quantity": "entry into the building, cable port",
+        "value": 102,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Port 101.6 mm",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "cellmax-cma-12075",
+    "title": "CMA-12075X, product specification",
+    "publisher": "CellMax Technologies",
+    "url": "https://cellmax.com/wp-content/uploads/2026/02/product-specification-cma-12075xa12026-01-28.pdf",
+    "published": "2026-01-28",
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical data",
+    "values": [],
+    "definition": "Pole 45 to 120 mm, mechanical tilt 0 to 5 degrees, RAL 7035",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "The sheet gives a height of 1229 mm and a box of 2260 mm. The two do not fit together, so the height is not used."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "alpha-aw3874",
+    "title": "AW3874-E-F, 8-port panel antenna",
+    "publisher": "Alpha Wireless",
+    "url": "https://alphawireless.com/wp-content/uploads/AW3874-E-F.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical data",
+    "values": [],
+    "definition": "1000 x 480 x 115 mm. Mounting kit: pole 50 to 115 mm, +1 to -7 degrees",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Used for size only."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "alpha-aw3161",
+    "title": "AW3161-E-F-V2, 4-port panel antenna for 3.3 to 3.8 GHz",
+    "publisher": "Alpha Wireless",
+    "url": "https://alphawireless.com/wp-content/uploads/AW3161-E-F-V2.pdf",
+    "published": "2023-08-21",
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical data",
+    "values": [],
+    "definition": "783 x 280 x 85 mm. Mounting kit: pole 50 to 115 mm, +2 to -10 degrees",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Passive antenna, needs a separate radio unit."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "alpha-awc8060",
+    "title": "AWC8060, telecom cabinet with air conditioning",
+    "publisher": "Alpha Wireless",
+    "url": "https://alphawireless.com/product/awc8060/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product page",
+    "values": [
+      {
+        "quantity": "outdoor cabinet, height",
+        "value": 1750,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "outdoor cabinet, width",
+        "value": 700,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "outdoor cabinet, depth",
+        "value": 710,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Outdoor cabinet, 1750 x 700 x 710 mm",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Made for street sites, not for roofs."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "baicells-nova249",
+    "title": "Nova249, outdoor LTE base station, 2 x 40 W",
+    "publisher": "Baicells",
+    "url": "https://www.baicells.com/nova249",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Specifications",
+    "values": [
+      {
+        "quantity": "remote radio unit, height",
+        "value": 457,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "remote radio unit, width",
+        "value": 276,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "remote radio unit, depth",
+        "value": 123,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "457 x 276 x 123 mm with joint and handle, 11.45 kg without bracket, pole or wall",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "All-in-one unit. Used as a stand-in for the size of a remote radio unit."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "liteon-5g-brochure",
+    "title": "LITEON 5G products brochure 2026",
+    "publisher": "LITE-ON Technology, Taiwan",
+    "url": "https://www.liteon.com/upload/media/product/5G-total-solutions/2026_SLA_5GProducts_Brochure.pdf",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "p. 4",
+    "values": [
+      {
+        "quantity": "small base station (optional, street level), width x depth x height",
+        "value": "340 x 143 x 285",
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Outdoor small cell for a pole, 340*143*285 mm, 13.5 kg",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Order of the sides not stated."
+    ],
+    "verifiedBy": "PDF opened"
+  },
+  {
+    "id": "rfs-scf12-50j",
+    "title": "SCF12-50J, 1/2 inch superflexible coaxial cable (and LCF12-50J)",
+    "publisher": "RFS Radio Frequency Systems",
+    "url": "https://www.rfsworld.com/product/SCF12-50J",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product page",
+    "values": [
+      {
+        "quantity": "cables, coaxial jumper, 1/2 inch superflexible, outer diameter",
+        "value": 13.7,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "cables, coaxial jumper, smallest bend radius",
+        "value": 32,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Jacket diameter 13.7 mm (LCF12-50J: 15.8 mm)",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "Cable only, without connectors."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sitepro1-wcl4",
+    "title": "Cable ladders, 4 runs, 20 feet, WCL4 (and WCL12)",
+    "publisher": "Site Pro 1, Valmont Telecommunications",
+    "url": "https://www.sitepro1.com/p/cable-ladders-4-run-20-wcl4",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product page",
+    "values": [
+      {
+        "quantity": "cable ladder, width",
+        "value": 356,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Width 14 inches, length 20 feet, brackets every 40 inches",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "North American product. The maker marks its assembly drawings as proprietary: only figures from the product page are used."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sitepro1-tl24",
+    "title": "Rooftop cable run T-stand TL24-14",
+    "publisher": "Site Pro 1, Valmont Telecommunications",
+    "url": "https://www.sitepro1.com/p/rooftop-cable-run-t-stands-runs-4-tl24-14",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product page",
+    "values": [
+      {
+        "quantity": "cable ladder, support above a flat roof",
+        "value": 610,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": "Height 24 inches, width 14.5 inches",
+    "license": "All rights reserved. Facts quoted, no copy kept in the repository.",
+    "redistributable": false,
+    "limitations": [
+      "As above."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "commons-zhulin-2021",
+    "title": "Photograph: Antennas and electronic communications equipments on roof of NHPB Zhulin Branch 20210328",
+    "publisher": "Wikimedia Commons, Lokseng01",
+    "url": "https://commons.wikimedia.org/wiki/File:Antennas_and_electronic_communications_equipments_on_roof_of_NHPB_Zhulin_Branch_20210328.jpg",
+    "published": "2021-03-28",
+    "retrieved": "2026-12-16",
+    "locator": "Whole picture",
+    "values": [],
+    "definition": "Hsinchu. Roof towers with clusters of pipes, cable ladders, equipment rooms, one dish. Best reference",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "One place. Sizes read from it are +/- 20 percent."
+    ],
+    "verifiedBy": "picture looked at"
+  },
+  {
+    "id": "commons-zhulin-2023",
+    "title": "Photograph: NHPB Zhulin Branch 20231021",
+    "publisher": "Wikimedia Commons, Solomon203",
+    "url": "https://commons.wikimedia.org/wiki/File:NHPB_Zhulin_Branch_20231021.jpg",
+    "published": "2023-10-21",
+    "retrieved": "2026-12-16",
+    "locator": "Whole picture",
+    "values": [],
+    "definition": "The same roof from the street, with the whole building",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "One place. Sizes read from it are +/- 20 percent."
+    ],
+    "verifiedBy": "picture looked at"
+  },
+  {
+    "id": "commons-newtaipei-2025",
+    "title": "Photograph: Mobile phone base station in New Taipei",
+    "publisher": "Wikimedia Commons, RwysTC",
+    "url": "https://commons.wikimedia.org/wiki/File:Mobile_phone_base_station_in_New_Taipei.png",
+    "published": "2025",
+    "retrieved": "2026-12-16",
+    "locator": "Whole picture",
+    "values": [],
+    "definition": "New Taipei, near Banqiao and Shulin. Pipes, rails, stays, panels, radio units, rods, equipment room, water tanks",
+    "license": "CC0",
+    "redistributable": true,
+    "limitations": [
+      "One place. Sizes read from it are +/- 20 percent."
+    ],
+    "verifiedBy": "picture looked at"
+  },
+  {
+    "id": "commons-taichung-2021",
+    "title": "Photograph: Cell cabinets CHT 9560 Taichung",
+    "publisher": "Wikimedia Commons, Jidanni",
+    "url": "https://commons.wikimedia.org/wiki/File:Cell_cabinets_CHT_9560_Taichung.jpg",
+    "published": "2021-03-19",
+    "retrieved": "2026-12-16",
+    "locator": "Whole picture",
+    "values": [],
+    "definition": "Taichung. Boxes on slotted-angle frames along a parapet. One is broken open at the bottom",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "One place. Sizes read from it are +/- 20 percent."
+    ],
+    "verifiedBy": "picture looked at"
+  },
+  {
+    "id": "commons-cables-2025",
+    "title": "Photograph: Telltale cell tower cables",
+    "publisher": "Wikimedia Commons, Jidanni",
+    "url": "https://commons.wikimedia.org/wiki/File:Telltale_cell_tower_cables.jpg",
+    "published": "2025-11-17",
+    "retrieved": "2026-12-16",
+    "locator": "Whole picture",
+    "values": [],
+    "definition": "Central Taiwan. Antennas behind white boards, cables down the wall",
+    "license": "CC0",
+    "redistributable": true,
+    "limitations": [
+      "One place. Sizes read from it are +/- 20 percent."
+    ],
+    "verifiedBy": "picture looked at"
+  },
+  {
+    "id": "commons-tank-2020",
+    "title": "Photograph: Phony water tank real cell tower",
+    "publisher": "Wikimedia Commons, Jidanni",
+    "url": "https://commons.wikimedia.org/wiki/File:Phony_water_tank_real_cell_tower.jpg",
+    "published": "2020-06-04",
+    "retrieved": "2026-12-16",
+    "locator": "Whole picture",
+    "values": [],
+    "definition": "Dongshi, Taichung. Cell site shaped like a water tank on a four-storey house",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "One place. Sizes read from it are +/- 20 percent."
+    ],
+    "verifiedBy": "picture looked at"
+  }
+]

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#171918">
+<title>From a device in the cabin to the antenna on the fuselage: representative architecture</title>
+<rect width="1200" height="860" fill="#F6F5F1"/>
+<text x="40" y="40" font-size="22" fill="#171918" text-anchor="start" font-weight="bold">From a device in the cabin to the antenna on the fuselage</text>
+<text x="40" y="64" font-size="14" fill="#7C807E" text-anchor="start" font-weight="normal">Representative architecture of a wide-body, seen from the side. Not to scale. Real aircraft differ.</text>
+<rect x="40" y="246" width="1120" height="8" fill="#B9BDBB"/>
+<rect x="40" y="782" width="1120" height="8" fill="#B9BDBB"/>
+<text x="48" y="238" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Skin of the fuselage, crown</text>
+<text x="48" y="808" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Belly</text>
+<polyline points="40,392 1160,392" fill="none" stroke="#7C807E" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="48" y="385" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Cabin ceiling</text>
+<polyline points="40,574 1160,574" fill="none" stroke="#7C807E" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="48" y="592" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Cabin floor</text>
+<text x="48" y="272" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Crown: space above the ceiling</text>
+<text x="48" y="772" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Electronics bay below the floor</text>
+<path d="M 560 228 C 585 130 660 98 760 98 C 900 98 1010 170 1110 228 Z" fill="#FFFFFF" stroke="#171918" stroke-width="1.6"/>
+<text x="1010" y="128" font-size="15" fill="#171918" text-anchor="start" font-weight="bold">Radome</text>
+<text x="1010" y="147" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">protects, lets radio waves pass</text>
+<rect x="590" y="228" width="500" height="8" fill="#DDE2D6" stroke="#171918" stroke-width="1"/>
+<rect x="620" y="236" width="14" height="10" fill="#171918"/>
+<rect x="815" y="236" width="14" height="10" fill="#171918"/>
+<rect x="930" y="236" width="14" height="10" fill="#171918"/>
+<rect x="1060" y="236" width="14" height="10" fill="#171918"/>
+<text x="380" y="206" font-size="15" fill="#171918" text-anchor="start" font-weight="bold">Adapter plate on lugs</text>
+<polyline points="538,202 592,231" fill="none" stroke="#171918" stroke-width="1" stroke-linejoin="round"/>
+<rect x="655" y="134" width="190" height="52" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="750.0" y="157.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Antenna</text>
+<text x="750.0" y="176.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">turns and tilts</text>
+<rect x="735" y="186" width="30" height="42" fill="#FFFFFF" stroke="#171918" stroke-width="1.2"/>
+<text x="868" y="186" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Rotary joint</text>
+<polyline points="864,190 766,206" fill="none" stroke="#7C807E" stroke-width="1" stroke-linejoin="round"/>
+<rect x="850" y="296" width="220" height="62" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="960.0" y="324.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Antenna power unit</text>
+<text x="960.0" y="343.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">and control, beside the antenna</text>
+<rect x="70" y="470" width="170" height="62" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="155.0" y="498.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Phone or laptop</text>
+<text x="155.0" y="517.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">passenger device</text>
+<rect x="330" y="312" width="190" height="56" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="425.0" y="337.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Access point</text>
+<text x="425.0" y="356.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">above the ceiling panel</text>
+<path d="M 246 486 Q 345 480 372 376" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round"/>
+<text x="262" y="516" font-size="14" fill="#2454E6" text-anchor="start" font-weight="normal">Wi-Fi</text>
+<rect x="316" y="622" width="494" height="112" rx="4" fill="none" stroke="#7C807E" stroke-width="1.2"/>
+<text x="324" y="754" font-size="13" fill="#7C807E" text-anchor="start" font-weight="normal">Equipment rack</text>
+<rect x="336" y="644" width="200" height="70" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="436.0" y="676.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Onboard server</text>
+<text x="436.0" y="695.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">network and local services</text>
+<rect x="590" y="644" width="200" height="70" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="690.0" y="684.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Satellite modem</text>
+<rect x="900" y="624" width="200" height="50" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="1000.0" y="646.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Navigation</text>
+<text x="1000.0" y="665.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">position and attitude</text>
+<rect x="900" y="698" width="200" height="50" rx="3" fill="#FFFFFF" stroke="#171918" stroke-width="1.4"/>
+<text x="1000.0" y="720.0" font-size="15" fill="#171918" text-anchor="middle" font-weight="bold">Aircraft power</text>
+<text x="1000.0" y="739.0" font-size="13" fill="#7C807E" text-anchor="middle" font-weight="normal">115 V, also to server and Wi-Fi</text>
+<polyline points="425,368 425,644" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="434" y="560" font-size="14" fill="#2454E6" text-anchor="start" font-weight="normal">Ethernet</text>
+<polyline points="536,679 590,679" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="680,644 680,300 742,262 742,228" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="692,644 692,308 756,268 756,228" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="704" y="500" font-size="14" fill="#2454E6" text-anchor="start" font-weight="normal">Two coaxial cables:</text>
+<text x="704" y="519" font-size="14" fill="#2454E6" text-anchor="start" font-weight="normal">one to send, one to receive</text>
+<polyline points="742,228 742,186" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="756,228 756,186" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="900,649 845,649 845,665 790,665" fill="none" stroke="#7C807E" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1000,698 1000,690 820,690 790,690" fill="none" stroke="#171918" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="1100,723 1130,723 1130,327 1070,327" fill="none" stroke="#171918" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="850,318 800,318 770,262 770,228" fill="none" stroke="#171918" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="850,336 792,336 762,262 762,228" fill="none" stroke="#7C807E" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="48,836 84,836" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="92" y="841" font-size="13" fill="#171918" text-anchor="start" font-weight="normal">passenger data</text>
+<polyline points="220,836 256,836" fill="none" stroke="#171918" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="264" y="841" font-size="13" fill="#171918" text-anchor="start" font-weight="normal">power</text>
+<polyline points="340,836 376,836" fill="none" stroke="#7C807E" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="384" y="841" font-size="13" fill="#171918" text-anchor="start" font-weight="normal">control and navigation data</text>
+<text x="1160" y="841" font-size="13" fill="#7C807E" text-anchor="end" font-weight="normal">Some aircraft put server and modem in one box, or add a radio unit in the crown.</text>
+<polyline points="850,96 905,60" fill="none" stroke="#2454E6" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="914" y="62" font-size="14" fill="#2454E6" text-anchor="start" font-weight="normal">to and from the satellite</text>
+</svg>

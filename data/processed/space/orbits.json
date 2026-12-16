@@ -1,0 +1,116 @@
+{
+	"epoch": "2026-12-16T16:00:00Z",
+	"retrieved": "2026-12-16T15:54:44+00:00",
+	"count": 16962,
+	"leftOut": [
+		{
+			"id": 57414,
+			"name": "STARLINK-30193",
+			"elementsFrom": "2026-12-15T12:45:39.614400",
+			"sgp4Error": 1
+		}
+	],
+	"comesDownWithinWindow": [],
+	"windowSeconds": 21600,
+	"sgp4": "Python package sgp4 2.27",
+	"errorKm": {
+		"largest within the window, below 225 min": {
+			"median": 0.184,
+			"p99": 0.387,
+			"max": 4.916,
+			"over5km": 0
+		},
+		"largest within the window, 225 min and more": {
+			"median": 0.579,
+			"p99": 1.777,
+			"max": 5.401,
+			"over5km": 1
+		},
+		"largest within half the window, all": {
+			"median": 0.099,
+			"p99": 0.461,
+			"max": 5.401,
+			"over5km": 1
+		},
+		"12 h from the epoch, all": {
+			"median": 0.324,
+			"p99": 3.86,
+			"max": 115.205,
+			"over5km": 42
+		},
+		"24 h from the epoch, all": {
+			"median": 1.127,
+			"p99": 14.238,
+			"max": 1288.217,
+			"over5km": 967
+		}
+	},
+	"worst": [
+		{
+			"name": "SMILE",
+			"km": 5.4,
+			"periodMin": 3030
+		},
+		{
+			"name": "STARLINK-34052",
+			"km": 4.92,
+			"periodMin": 89
+		},
+		{
+			"name": "XMM-NEWTON",
+			"km": 3.7,
+			"periodMin": 2873
+		},
+		{
+			"name": "STARLINK-35245",
+			"km": 3.37,
+			"periodMin": 87
+		},
+		{
+			"name": "MMS 4",
+			"km": 2.6,
+			"periodMin": 5059
+		},
+		{
+			"name": "MMS 1",
+			"km": 2.59,
+			"periodMin": 5058
+		},
+		{
+			"name": "MMS 3",
+			"km": 2.59,
+			"periodMin": 5059
+		},
+		{
+			"name": "MMS 2",
+			"km": 2.55,
+			"periodMin": 5059
+		},
+		{
+			"name": "STARLINK-34344",
+			"km": 2.5,
+			"periodMin": 89
+		},
+		{
+			"name": "THEMIS A",
+			"km": 1.9,
+			"periodMin": 1640
+		}
+	],
+	"elementsAgeHours": {
+		"oldest": 660.7,
+		"p95": 26.8,
+		"median": 13.5,
+		"newest": -28.3,
+		"olderThan3Days": 50,
+		"epochAfterZero": 1
+	},
+	"bytes": {
+		"satellites.bin": 425312,
+		"details.bin": 1121147
+	},
+	"sha256": {
+		"satellites.bin": "b8bd6bfa7c9d01553fabc6c8485b704fe9ca4cab47329297dbc7bde8851c6450",
+		"details.bin": "818f304b5dee81cf643f2124a8e8a50473b4ffd4eaafbd609857db9c6f426339"
+	}
+}

@@ -1,0 +1,1105 @@
+[
+ {
+  "id": "modelling-decision",
+  "title": "Choices, averages and estimates for the models of Part 06",
+  "publisher": "This project",
+  "url": "research/part-06/visual-references.md",
+  "published": "2026-12-16",
+  "retrieved": "2026-12-16",
+  "locator": "Rows with this id in data/raw/remote/shapes.json",
+  "values": [],
+  "definition": "A value that we chose, averaged from several types, derived from other rows, or estimated from photographs.",
+  "license": "Own work",
+  "redistributable": true,
+  "limitations": [
+   "Not a published measurement. Never quote it as a fact about an existing aircraft, ship, satellite or building."
+  ],
+  "verifiedBy": "own work"
+ },
+ {
+  "id": "boeing-787-planning",
+  "title": "787 Airplane Characteristics for Airport Planning, D6-58333, Rev Q",
+  "publisher": "Boeing Commercial Airplanes",
+  "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_ACAP_Rev_Q.pdf",
+  "published": "2025-10",
+  "retrieved": "2026-12-16",
+  "locator": "Sections 2.2.2, 2.3.2, 2.5.1, 2.7.1, 2.7.2",
+  "values": [
+   {
+    "quantity": "Fuselage length, 787-9",
+    "value": 62.0,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Length over all, 787-9",
+    "value": 62.81,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Fuselage width",
+    "value": 5.77,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Fuselage height",
+    "value": 5.94,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Span",
+    "value": 60.12,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Span of the tailplane",
+    "value": 19.81,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Engine from the centre line",
+    "value": 9.91,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Nose to engine inlet",
+    "value": 20.8,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Height of the fin, parked",
+    "value": 17.02,
+    "unit": "m",
+    "note": "Section 2.2.2"
+   },
+   {
+    "quantity": "Door centres from the nose, 787-9",
+    "value": "6.30 / 18.36 / 35.43 / 49.66",
+    "unit": "m",
+    "note": "Section 2.7.1"
+   },
+   {
+    "quantity": "Triple seat, economy, nine across",
+    "value": 1.51,
+    "unit": "m",
+    "note": "Section 2.5.1, 59.6 in"
+   },
+   {
+    "quantity": "Aisle, economy",
+    "value": 0.46,
+    "unit": "m",
+    "note": "Section 2.5.1, 18 in"
+   },
+   {
+    "quantity": "Nacelle above the ground",
+    "value": "0.61 to 0.79",
+    "unit": "m",
+    "note": "Section 2.3.2, 787-9"
+   }
+  ],
+  "definition": "Dimensions for the planning of airports, for the parked aircraft. Outlines of fuselage, wing and tail were measured by us on the drawings.",
+  "license": "All rights reserved by the maker. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "Values measured on the drawings have an uncertainty of about 0.05 m.",
+   "The CAD files of the maker were not opened, because no reader for them was at hand."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "boeing-777x-planning",
+  "title": "777X Airplane Characteristics for Airport Planning, D6-86073, Revision G (preliminary)",
+  "publisher": "Boeing Commercial Airplanes",
+  "url": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf",
+  "published": "2025-09",
+  "retrieved": "2026-12-16",
+  "locator": "Figures 2-1 to 2-7",
+  "values": [
+   {
+    "quantity": "Fuselage length, 777-9",
+    "value": 75.21,
+    "unit": "m",
+    "note": "Figure 2-1"
+   },
+   {
+    "quantity": "Fuselage diameter",
+    "value": 6.2,
+    "unit": "m",
+    "note": "Figure 2-1"
+   },
+   {
+    "quantity": "Span, tips unfolded",
+    "value": 71.76,
+    "unit": "m",
+    "note": "Figure 2-1"
+   },
+   {
+    "quantity": "Engine from the centre line",
+    "value": 10.64,
+    "unit": "m",
+    "note": "Figure 2-1"
+   },
+   {
+    "quantity": "Nacelle width",
+    "value": 4.17,
+    "unit": "m",
+    "note": "Figure 2-1"
+   },
+   {
+    "quantity": "Nacelle above the ground",
+    "value": "0.84 to 0.86",
+    "unit": "m",
+    "note": "Table 2-2"
+   }
+  ],
+  "definition": "As above, preliminary. The drawings are vector drawings, so outlines can be measured to about 0.02 m.",
+  "license": "All rights reserved by the maker. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "The maker marks the document as preliminary."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "airbus-a350-planning",
+  "title": "A350 Aircraft Characteristics, Airport and Maintenance Planning",
+  "publisher": "Airbus S.A.S.",
+  "url": "https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf?fileName=a350-aircraft-characteristics-airport-and-maintenance-planning.pdf",
+  "published": "2026-07-01",
+  "retrieved": "2026-12-16",
+  "locator": "Sections 2-2-0, 2-3-0, 2-5-0, 2-7-0, 2-12-0",
+  "values": [
+   {
+    "quantity": "Fuselage length, A350-900",
+    "value": 65.26,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Length over all, A350-900",
+    "value": 66.8,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Fuselage width",
+    "value": 5.96,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Fuselage height",
+    "value": 6.09,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Span",
+    "value": 64.75,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Span of the tailplane",
+    "value": 18.79,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Engine from the centre line",
+    "value": 10.5,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Nacelle: width, length of cowl",
+    "value": "3.94 / 6.06",
+    "unit": "m",
+    "note": "2-12-0"
+   },
+   {
+    "quantity": "Height of the fin above the fuselage",
+    "value": 9.42,
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Flap track fairings from the centre line",
+    "value": "7.86 / 12.75 / 17.02",
+    "unit": "m",
+    "note": "2-2-0"
+   },
+   {
+    "quantity": "Door centres from the nose, A350-900",
+    "value": "6.82 / 18.86 / 37.93 / 52.55",
+    "unit": "m",
+    "note": "2-7-0"
+   }
+  ],
+  "definition": "Dimensions for the planning of airports, for the parked aircraft.",
+  "license": "All rights reserved by the maker. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "Approximate dimensions, depending on configuration, says the document for the nacelle.",
+   "Values measured on the drawings have an uncertainty of about 0.04 m."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "airbus-a330-planning",
+  "title": "A330 Aircraft Characteristics, Airport and Maintenance Planning",
+  "publisher": "Airbus S.A.S.",
+  "url": "https://mediaassets.airbus.com/pm_38_947_947445-4pkcw1ooov.pdf?fileName=ac-a330-dec-2026.pdf",
+  "published": "2026-12-01",
+  "retrieved": "2026-12-16",
+  "locator": "Section 2-12-0, figures of engines and nacelles",
+  "values": [
+   {
+    "quantity": "Fan case diameter, PW4000",
+    "value": 2.72,
+    "unit": "m",
+    "note": "Figure 2-12-0-991-001-A01, approximate"
+   }
+  ],
+  "definition": "Sections through engines with fan, compressor, turbine, exhaust and accessory parts.",
+  "license": "All rights reserved by the maker. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "Approximate dimensions, says the document."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-crm-geometry",
+  "title": "NASA Common Research Model: geometry page with thickness and twist of the wing",
+  "publisher": "NASA Langley Research Center",
+  "url": "https://commonresearchmodel.larc.nasa.gov/geometry/",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Figures CRM_thickdist.jpg and CRM_twistdist.jpg (\"NASA CRM-05a\"); page \"Model description\"",
+  "values": [
+   {
+    "quantity": "Thickness share at 0 / 0.1 / 0.2 / 0.3 / 0.5 / 0.7 / 1.0 of the half span",
+    "value": "0.154 / 0.138 / 0.120 / 0.109 / 0.100 / 0.096 / 0.095",
+    "unit": "share of chord",
+    "note": "Read by us from the curve"
+   },
+   {
+    "quantity": "Twist at 0 / 0.1 / 0.2 / 0.3 / 0.5 / 0.7 / 1.0",
+    "value": "6.7 / 4.5 / 3.0 / 1.6 / -0.7 / -1.6 / -3.75",
+    "unit": "degrees",
+    "note": "Read by us from the curve"
+   },
+   {
+    "quantity": "Aspect ratio",
+    "value": 9.0,
+    "unit": "",
+    "note": "Model description"
+   },
+   {
+    "quantity": "Sweep of the leading edge",
+    "value": 35,
+    "unit": "degrees",
+    "note": "Model description"
+   },
+   {
+    "quantity": "Cruise Mach number",
+    "value": 0.85,
+    "unit": "",
+    "note": "Model description"
+   }
+  ],
+  "definition": "Open research geometry of a wide-body transport.",
+  "license": "Work of the United States government. The page states no licence",
+  "redistributable": true,
+  "limitations": [
+   "A research model, not an aircraft that was built.",
+   "Read from small pictures: thickness within 0.001, twist within 0.1 degrees."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-crm-airfoil",
+  "title": "CRM.65-STE airfoil section (65 % of the half span, unswept by 31.5 degrees, sharp trailing edge)",
+  "publisher": "NASA Langley Research Center",
+  "url": "https://commonresearchmodel.larc.nasa.gov/crm-65-airfoil-sections/",
+  "published": "2014-03",
+  "retrieved": "2026-12-16",
+  "locator": "File crm.eta65.unswept31.5deg.sharp.te.txt, 129 points",
+  "values": [
+   {
+    "quantity": "Largest thickness of the section",
+    "value": 0.11375,
+    "unit": "share of chord",
+    "note": "Calculated from the points"
+   }
+  ],
+  "definition": "Coordinates of one wing section of the CRM.",
+  "license": "Work of the United States government. The page states no licence",
+  "redistributable": true,
+  "limitations": [
+   "Unswept by 31.5 degrees, so thicker in proportion than the section along the flight direction. We scale it."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "onera-crm-fin",
+  "title": "Design of a vertical tail for the CRM configuration, RT 1/21960",
+  "publisher": "ONERA",
+  "url": "https://commonresearchmodel.larc.nasa.gov/wp-content/uploads/sites/7/2017/06/ONERA-LRM-CRM-VTP-Design-Report_compliant.pdf",
+  "published": "2014-06",
+  "retrieved": "2026-12-16",
+  "locator": "Sections 2 and 3",
+  "values": [
+   {
+    "quantity": "Sweep of the leading edge",
+    "value": 44.5,
+    "unit": "degrees",
+    "note": ""
+   },
+   {
+    "quantity": "Sweep of the trailing edge",
+    "value": 22.2,
+    "unit": "degrees",
+    "note": ""
+   },
+   {
+    "quantity": "Root chord and tip chord",
+    "value": "7.935 / 5.104",
+    "unit": "m",
+    "note": "As printed. The tip chord does not fit the other values"
+   },
+   {
+    "quantity": "Section",
+    "value": "NACA 64A011 scaled to 13.42 %",
+    "unit": "",
+    "note": ""
+   }
+  ],
+  "definition": "Fin made for the NASA research model after the outline of a 777-200.",
+  "license": "Released by ONERA to the scientific community, no licence named",
+  "redistributable": false,
+  "limitations": [
+   "The printed tip chord of 5.104 m does not agree with the printed sweeps and the height of 10 m. We did not use it."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-crm-paper",
+  "title": "Development of a Common Research Model for Applied CFD Validation Studies (AIAA 2008-6919)",
+  "publisher": "NASA, by Vassberg, DeHaan, Rivers and Wahls",
+  "url": "https://ntrs.nasa.gov/api/citations/20080034653/downloads/20080034653.pdf",
+  "published": "2008-08-18",
+  "retrieved": "2026-12-16",
+  "locator": "Tables 1 and 2",
+  "values": [
+   {
+    "quantity": "Span",
+    "value": 58.76,
+    "unit": "m",
+    "note": "2,313.50 in"
+   },
+   {
+    "quantity": "Side of the body",
+    "value": 10,
+    "unit": "% of the half span",
+    "note": "Text of section 2"
+   },
+   {
+    "quantity": "Rise of the wing leading edge from the side of the body to the tip",
+    "value": 2.24,
+    "unit": "m",
+    "note": "Table 2: 175.7 to 263.8 in. Nominal 1 g cruise shape"
+   },
+   {
+    "quantity": "Average thickness of the exposed wing",
+    "value": 10.8,
+    "unit": "% of the chord",
+    "note": "Text of section 2"
+   }
+  ],
+  "definition": "Definition of the research model, with 21 sections of the wing: leading edge, twist, chord, thickness, camber.",
+  "license": "NASA technical report server. Paper copyright notice of AIAA to be checked before any copy",
+  "redistributable": false,
+  "limitations": [
+   "Our thickness and twist values were read from the curves; they differ from table 2 by at most 0.001 and 0.06 degrees."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-atcas-fuselage",
+  "title": "Advanced Technology Composite Fuselage: Program Overview (NASA CR-4734)",
+  "publisher": "NASA Langley Research Center, work by Boeing",
+  "url": "https://ntrs.nasa.gov/api/citations/19970016008/downloads/19970016008.pdf",
+  "published": "1997-04",
+  "retrieved": "2026-12-16",
+  "locator": "Section 5.1 and figure 5-1",
+  "values": [
+   {
+    "quantity": "Spacing of frames, nominal",
+    "value": 0.53,
+    "unit": "m",
+    "note": "21 in"
+   },
+   {
+    "quantity": "Spacing of stringers in the crown",
+    "value": 0.36,
+    "unit": "m",
+    "note": "14 in; 12 to 17 in during the development"
+   }
+  ],
+  "definition": "Study of a fuselage of carbon fibre for a wide-body aircraft: skin, hat stringers, frames with mouse holes.",
+  "license": "Work for the United States government. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "A study of the 1990s, not an aircraft in service."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-sdt-fan",
+  "title": "Fan Noise Source Diagnostic Test: Rotor Alone Aerodynamic Performance Results (NASA/TM-2005-211681)",
+  "publisher": "NASA Glenn Research Center",
+  "url": "https://ntrs.nasa.gov/api/citations/20050175875/downloads/20050175875.pdf",
+  "published": "2005-04",
+  "retrieved": "2026-12-16",
+  "locator": "Tables 1 and 2",
+  "values": [
+   {
+    "quantity": "Blades",
+    "value": 22,
+    "unit": "",
+    "note": ""
+   },
+   {
+    "quantity": "Hub to tip radius",
+    "value": 0.3,
+    "unit": "",
+    "note": ""
+   },
+   {
+    "quantity": "Stagger of the blade at mid height, from the axis",
+    "value": 37.1,
+    "unit": "degrees",
+    "note": ""
+   },
+   {
+    "quantity": "Solidity at mid height",
+    "value": 1.73,
+    "unit": "",
+    "note": "chord times blades divided by circumference"
+   },
+   {
+    "quantity": "Thickness of the blade at hub, middle, tip",
+    "value": "8.1 / 4.0 / 2.8",
+    "unit": "% of chord",
+    "note": ""
+   },
+   {
+    "quantity": "Stagger of the guide vanes",
+    "value": "10 to 15",
+    "unit": "degrees",
+    "note": ""
+   }
+  ],
+  "definition": "Measured model fan of 22 in, typical of engines with a high bypass ratio.",
+  "license": "Work of the United States government. The page states no licence",
+  "redistributable": true,
+  "limitations": [
+   "A model fan for tests with a bypass ratio of 8.85. Newer fans have fewer and wider blades."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "ge-genx-page",
+  "title": "GEnx commercial aircraft engine",
+  "publisher": "GE Aerospace",
+  "url": "https://www.geaerospace.com/commercial/aircraft-engines/genx",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Table and text",
+  "values": [
+   {
+    "quantity": "Fan diameter, type for the 787",
+    "value": 2.82,
+    "unit": "m",
+    "note": "111.1 in"
+   },
+   {
+    "quantity": "Fan blades",
+    "value": 18,
+    "unit": "",
+    "note": "\"a reduced blade count (from 22 to 18 fan blades)\""
+   }
+  ],
+  "definition": "Product page of the maker.",
+  "license": "All rights reserved by the maker. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "Advertising text of a maker. Read through a reading tool, not in the source of the page."
+  ],
+  "verifiedBy": "read on page, with a reading tool"
+ },
+ {
+  "id": "easa-e111",
+  "title": "Type-certificate data sheet E.111, Trent XWB series engines, issue 12",
+  "publisher": "European Union Aviation Safety Agency",
+  "url": "https://www.easa.europa.eu/sites/default/files/dfu/EASA%20E111%20TCDS%20issue%2012_Trent%20XWB.pdf",
+  "published": "2019-12-20",
+  "retrieved": "2026-12-16",
+  "locator": "Part III, 2 and 4; part IV, 2",
+  "values": [
+   {
+    "quantity": "Fan diameter",
+    "value": 3.0,
+    "unit": "m",
+    "note": "118 in"
+   },
+   {
+    "quantity": "Largest radius of the engine without nacelle",
+    "value": 2.001,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Length of the engine, fan case to rear flange",
+    "value": 4.483,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Reference speed of the fan shaft, 100 %",
+    "value": 2700,
+    "unit": "rpm",
+    "note": ""
+   },
+   {
+    "quantity": "Sense of rotation of the fan, seen from the rear",
+    "value": "counter clockwise",
+    "unit": "",
+    "note": ""
+   }
+  ],
+  "definition": "Certified data of an engine for a wide-body aircraft.",
+  "license": "(c) European Union Aviation Safety Agency. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "Limits for certification, not speeds in cruise."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "far-25-815-aisle",
+  "title": "14 CFR 25.815, Width of aisle",
+  "publisher": "United States, through the Legal Information Institute, Cornell",
+  "url": "https://www.law.cornell.edu/cfr/text/14/25.815",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Table",
+  "values": [
+   {
+    "quantity": "Least width of an aisle, more than 19 passengers, below 25 in from the floor",
+    "value": 0.381,
+    "unit": "m",
+    "note": "15 in"
+   },
+   {
+    "quantity": "The same, from 25 in up",
+    "value": 0.508,
+    "unit": "m",
+    "note": "20 in"
+   }
+  ],
+  "definition": "Minimum for certification of transport aircraft.",
+  "license": "Law of the United States, public domain",
+  "redistributable": true,
+  "limitations": [
+   "Minimum, not a usual width."
+  ],
+  "verifiedBy": "read on page, with a reading tool"
+ },
+ {
+  "id": "far-25-807-exits",
+  "title": "14 CFR 25.807, Emergency exits",
+  "publisher": "United States, through the Legal Information Institute, Cornell",
+  "url": "https://www.law.cornell.edu/cfr/text/14/25.807",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Type A, B, C",
+  "values": [
+   {
+    "quantity": "Type A: least width and height",
+    "value": "1.067 x 1.829",
+    "unit": "m",
+    "note": "42 x 72 in, corners at most 7 in"
+   },
+   {
+    "quantity": "Type B",
+    "value": "0.813 x 1.829",
+    "unit": "m",
+    "note": "32 x 72 in"
+   }
+  ],
+  "definition": "Minimum for certification of transport aircraft.",
+  "license": "Law of the United States, public domain",
+  "redistributable": true,
+  "limitations": [
+   "Minimum, not a measured door."
+  ],
+  "verifiedBy": "read on page, with a reading tool"
+ },
+ {
+  "id": "dtc-hull",
+  "title": "Duisburg Test Case (DTC), geometry of the hull",
+  "publisher": "University of Duisburg-Essen, Institute for Sustainable and Autonomous Maritime Systems",
+  "url": "https://www.uni-due.de/imperia/md/content/inam/igs_ordner.zip",
+  "published": "2012-01-10 (name of the folder)",
+  "retrieved": "2026-12-16",
+  "locator": "File DTC_hull.igs",
+  "values": [
+   {
+    "quantity": "Length over all",
+    "value": 372.8,
+    "unit": "m",
+    "note": "Measured by us in the file"
+   },
+   {
+    "quantity": "Beam",
+    "value": 51.0,
+    "unit": "m",
+    "note": "Measured by us in the file"
+   },
+   {
+    "quantity": "Depth, middle and bow",
+    "value": "30.15 and 31.75",
+    "unit": "m",
+    "note": "Measured by us in the file"
+   }
+  ],
+  "definition": "Surface model of a hull for 14,000 containers that is published for tests of computer programs. We read it with our own small reader for IGES surfaces.",
+  "license": "No licence stated with the download. The file is not kept in the repository. Our table is a changed hull: other length, beam, depth, bulb and bow",
+  "redistributable": false,
+  "limitations": [
+   "The paper that describes the hull was not found (404). Draught and displacement of the test case are therefore not stated here."
+  ],
+  "verifiedBy": "measured in the published file"
+ },
+ {
+  "id": "hapag-lloyd-containers",
+  "title": "Container Specification",
+  "publisher": "Hapag-Lloyd AG",
+  "url": "https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Page 5, table of ISO 668 dimensions",
+  "values": [
+   {
+    "quantity": "40 ft container, length",
+    "value": 12.192,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "20 ft container, length",
+    "value": 6.058,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Width",
+    "value": 2.438,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Height, standard and high cube",
+    "value": "2.591 and 2.896",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Dimensions after ISO 668 as given by a carrier.",
+  "license": "(c) Hapag-Lloyd. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "The standard itself is not free to read."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "rabaud-moisy-2013",
+  "title": "Ship wakes: Kelvin or Mach angle?",
+  "publisher": "Marc Rabaud and Frederic Moisy, Universite Paris-Sud",
+  "url": "https://arxiv.org/abs/1304.2653",
+  "published": "2013-04-09",
+  "retrieved": "2026-12-16",
+  "locator": "Abstract, page 1, figure 1",
+  "values": [
+   {
+    "quantity": "Half angle of the wake after Kelvin",
+    "value": 19.47,
+    "unit": "degrees",
+    "note": "arcsin(1/3)"
+   },
+   {
+    "quantity": "Froude number above which the angle gets smaller",
+    "value": 0.5,
+    "unit": "",
+    "note": "Fr = U / sqrt(g L)"
+   },
+   {
+    "quantity": "Cargo ship on an aerial image",
+    "value": "20 at Fr 0.15",
+    "unit": "degrees",
+    "note": "Figure 1a"
+   }
+  ],
+  "definition": "Analysis of wakes on aerial photographs, with the formula for the length of the waves behind a ship.",
+  "license": "arXiv licence: distribution by arXiv only",
+  "redistributable": false,
+  "limitations": [],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nws-beaufort",
+  "title": "Beaufort Wind Scale",
+  "publisher": "National Weather Service, Miami",
+  "url": "https://www.weather.gov/mfl/beaufort",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Table, force 4",
+  "values": [
+   {
+    "quantity": "Force 4, moderate breeze",
+    "value": "11 to 16",
+    "unit": "knots",
+    "note": "\"Small waves, becoming larger; fairly frequent white horses.\""
+   }
+  ],
+  "definition": "Wind forces with the look of the sea.",
+  "license": "Work of the United States government, public domain",
+  "redistributable": true,
+  "limitations": [],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "spc-beaufort",
+  "title": "Beaufort Wind Scale",
+  "publisher": "National Weather Service, Storm Prediction Center",
+  "url": "https://www.spc.noaa.gov/faq/tornado/beaufort.html",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Table, force 4",
+  "values": [
+   {
+    "quantity": "Force 4, height of the waves",
+    "value": "0.3 to 1.2",
+    "unit": "m",
+    "note": "1-4 ft"
+   }
+  ],
+  "definition": "Wind forces with the look of the sea.",
+  "license": "Work of the United States government, public domain",
+  "redistributable": true,
+  "limitations": [],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "stewart-ocean-waves",
+  "title": "Introduction to Physical Oceanography",
+  "publisher": "Robert H. Stewart, Texas A&M University",
+  "url": "https://www.colorado.edu/oclab/sites/default/files/attached-files/stewart_textbook.pdf",
+  "published": "2008-09",
+  "retrieved": "2026-12-16",
+  "locator": "Section 16.4, equations 16.29 to 16.33",
+  "values": [
+   {
+    "quantity": "Significant height of a fully grown sea",
+    "value": "0.22 U10^2 / g",
+    "unit": "m",
+    "note": "Equation 16.33"
+   },
+   {
+    "quantity": "Frequency of the peak",
+    "value": "0.877 g / U19.5, U19.5 = 1.026 U10",
+    "unit": "rad/s",
+    "note": "Equations 16.29 and 16.30"
+   }
+  ],
+  "definition": "Textbook, spectrum of Pierson and Moskowitz.",
+  "license": "(c) 2008 Robert H. Stewart. Only formulas are used",
+  "redistributable": false,
+  "limitations": [
+   "Holds only when the wind has blown for long over a long distance."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "ross-cardone-1972",
+  "title": "Observations of oceanic white caps for moderate to high wind speeds",
+  "publisher": "Duncan B. Ross (NOAA) and Vincent Cardone (New York University)",
+  "url": "https://ntrs.nasa.gov/api/citations/19720021730/downloads/19720021730.pdf",
+  "published": "1972",
+  "retrieved": "2026-12-16",
+  "locator": "Pages 85-1 to 85-6",
+  "values": [
+   {
+    "quantity": "Wind at which thin streaks of foam begin",
+    "value": "10 to 12.5",
+    "unit": "m/s",
+    "note": ""
+   }
+  ],
+  "definition": "Cover of foam measured on vertical aerial photographs.",
+  "license": "NASA technical report server. No licence stated",
+  "redistributable": false,
+  "limitations": [
+   "The title page prints the first name as Rose."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "wmo-cloud-levels",
+  "title": "International Cloud Atlas: Useful concepts, height, altitude, vertical extent and levels",
+  "publisher": "World Meteorological Organization",
+  "url": "https://cloudatlas.wmo.int/en/useful-concepts.html",
+  "published": "2017",
+  "retrieved": "2026-12-16",
+  "locator": "Table of levels",
+  "values": [
+   {
+    "quantity": "Low level",
+    "value": "0 to 2",
+    "unit": "km",
+    "note": "All regions"
+   },
+   {
+    "quantity": "Middle level, tropics and temperate region",
+    "value": "2 to 8 and 2 to 7",
+    "unit": "km",
+    "note": ""
+   },
+   {
+    "quantity": "High level, tropics and temperate region",
+    "value": "6 to 18 and 5 to 13",
+    "unit": "km",
+    "note": ""
+   }
+  ],
+  "definition": "Levels at which clouds of each kind usually occur.",
+  "license": "(c) WMO. Only numbers are kept here",
+  "redistributable": false,
+  "limitations": [
+   "Ranges for whole regions. Our heights for single layers are choices inside them."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "us-standard-atmosphere-1976",
+  "title": "U.S. Standard Atmosphere, 1976",
+  "publisher": "NOAA, NASA and United States Air Force",
+  "url": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
+  "published": "1976-10",
+  "retrieved": "2026-12-16",
+  "locator": "Table I, geometric altitude, page 57",
+  "values": [
+   {
+    "quantity": "10,650 m: temperature, pressure ratio, density ratio",
+    "value": "-54.109; 0.23662; 0.31128",
+    "unit": "degrees C; 1; 1",
+    "note": ""
+   },
+   {
+    "quantity": "10,700 m: temperature, pressure ratio, density ratio",
+    "value": "-54.433; 0.23479; 0.30933",
+    "unit": "degrees C; 1; 1",
+    "note": ""
+   }
+  ],
+  "definition": "Agreed mean state of the air at middle latitudes.",
+  "license": "Work of the United States government",
+  "redistributable": true,
+  "limitations": [
+   "Not the state on a given day."
+  ],
+  "verifiedBy": "read on the picture of the page"
+ },
+ {
+  "id": "nasa-mli-guidelines",
+  "title": "Multilayer Insulation Material Guidelines (NASA/TP-1999-209263)",
+  "publisher": "NASA Marshall Space Flight Center, M. M. Finckenor and D. Dooling",
+  "url": "https://ntrs.nasa.gov/api/citations/19990047691/downloads/19990047691.pdf",
+  "published": "1999-04",
+  "retrieved": "2026-12-16",
+  "locator": "Pages 9 to 11",
+  "values": [
+   {
+    "quantity": "Reflector layers, long flights in low orbit",
+    "value": "15 to 20",
+    "unit": "layers",
+    "note": ""
+   },
+   {
+    "quantity": "Outer cover of coated glass cloth, thickness",
+    "value": 0.2,
+    "unit": "mm",
+    "note": "Table 1, 0.020 cm"
+   }
+  ],
+  "definition": "How insulation blankets for spacecraft are built: layers, seams, tapes, vents.",
+  "license": "Work of the United States government",
+  "redistributable": true,
+  "limitations": [
+   "About low orbit. Blankets in high orbit differ in the outer film."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-goes-s-photo",
+  "title": "GOES-S Move to Workstand; Transition into Highbay, photograph KSC-20171206-PH_LCH01_0033",
+  "publisher": "NASA, photograph by Leif Heimbold",
+  "url": "https://images.nasa.gov/details/KSC-20171206-PH_LCH01_0033",
+  "published": "2017-12-06",
+  "retrieved": "2026-12-16",
+  "locator": "Whole picture",
+  "values": [],
+  "definition": "Geostationary weather satellite before launch: radiator with tiles, foil, struts, edge of the solar array.",
+  "license": "NASA media, not protected by copyright in the United States",
+  "redistributable": true,
+  "limitations": [
+   "A weather satellite, not one for communication."
+  ],
+  "verifiedBy": "looked at"
+ },
+ {
+  "id": "nasa-tdrs-k-photo",
+  "title": "TDRS-K before encapsulation, photograph KSC-2013-1053",
+  "publisher": "NASA, photograph by Jim Grossmann",
+  "url": "https://images.nasa.gov/details/KSC-2013-1053",
+  "published": "2013-01-11",
+  "retrieved": "2026-12-16",
+  "locator": "Whole picture",
+  "values": [],
+  "definition": "Communication satellite of NASA, folded for launch: solar panel with strings of cells, folded reflectors, dark struts.",
+  "license": "NASA media, not protected by copyright in the United States",
+  "redistributable": true,
+  "limitations": [
+   "The large reflectors are flexible and fold like a leaf. Ours are stiff shells."
+  ],
+  "verifiedBy": "looked at"
+ },
+ {
+  "id": "nps-brief-26",
+  "title": "Preservation Brief 26: The Preservation and Repair of Historic Log Buildings",
+  "publisher": "National Park Service, by Bruce D. Bomberger",
+  "url": "https://www.nps.gov/orgs/1739/upload/preservation-brief-26-log-buildings.pdf",
+  "published": "1991-09",
+  "retrieved": "2026-12-16",
+  "locator": "Pages 5 to 7, figures 10 to 15",
+  "values": [
+   {
+    "quantity": "Common corner notches",
+    "value": "saddle, V, full dovetail, half dovetail, square",
+    "unit": "",
+    "note": "Figure 10"
+   }
+  ],
+  "definition": "How log buildings are made: corners, filling between the logs, roofs, bases.",
+  "license": "Work of the United States government. Single pictures may belong to others",
+  "redistributable": true,
+  "limitations": [
+   "About the United States. No sizes of logs are given."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "osha-1910-25-stairs",
+  "title": "29 CFR 1910.25, Stairways",
+  "publisher": "United States, through the Legal Information Institute, Cornell",
+  "url": "https://www.law.cornell.edu/cfr/text/29/1910.25",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Paragraph (c)",
+  "values": [
+   {
+    "quantity": "Angle",
+    "value": "30 to 50",
+    "unit": "degrees",
+    "note": ""
+   },
+   {
+    "quantity": "Greatest height of a step",
+    "value": 0.24,
+    "unit": "m",
+    "note": "9.5 in"
+   },
+   {
+    "quantity": "Least depth of a step",
+    "value": 0.24,
+    "unit": "m",
+    "note": "9.5 in"
+   },
+   {
+    "quantity": "Least width",
+    "value": 0.56,
+    "unit": "m",
+    "note": "22 in"
+   }
+  ],
+  "definition": "Rules for standard stairs at places of work.",
+  "license": "Law of the United States, public domain",
+  "redistributable": true,
+  "limitations": [
+   "Limits, not a measured stair."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "osha-1910-29-rails",
+  "title": "29 CFR 1910.29, Fall protection systems",
+  "publisher": "United States, through the Legal Information Institute, Cornell",
+  "url": "https://www.law.cornell.edu/cfr/text/29/1910.29",
+  "published": "not stated",
+  "retrieved": "2026-12-16",
+  "locator": "Paragraph (b)(1)",
+  "values": [
+   {
+    "quantity": "Height of the top rail",
+    "value": "1.07 plus or minus 0.08",
+    "unit": "m",
+    "note": "42 in plus or minus 3 in"
+   }
+  ],
+  "definition": "Rules for railings at places of work.",
+  "license": "Law of the United States, public domain",
+  "redistributable": true,
+  "limitations": [
+   "Limits, not a measured railing."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "photo-measurements",
+  "title": "Our own reading of photographs for the shapes of Part 06",
+  "publisher": "This project",
+  "url": "research/part-06/visual-references.md",
+  "published": "2026-12-16",
+  "retrieved": "2026-12-16",
+  "locator": "List of photographs",
+  "values": [],
+  "definition": "Proportions and colours that we estimated on the photographs of that list, with a known size in the picture as scale.",
+  "license": "Project notes; each photograph has its own licence in the list",
+  "redistributable": true,
+  "limitations": [
+   "Estimates. Perspective was not corrected. Cameras were not calibrated, so colours are only relative."
+  ],
+  "verifiedBy": "looked at"
+ }
+]

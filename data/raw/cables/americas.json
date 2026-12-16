@@ -1,0 +1,6773 @@
+[
+ {
+  "name": "Atlantic Crossing 1 (AC-1)",
+  "aliases": [
+   "AC-1"
+  ],
+  "status": "in service",
+  "readyForService": "1998-05",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-23-945A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Shirley, New York, United States",
+    "lat": 40.73184,
+    "lon": -72.86621,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Whitesand Bay, Sennen, United Kingdom",
+    "lat": 50.08097,
+    "lon": -5.69465,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/2638203"
+   },
+   {
+    "place": "Castricum aan Zee (Beverwijk station), Netherlands",
+    "lat": 52.55691,
+    "lon": 4.60894,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/7170603802"
+   },
+   {
+    "place": "Westerland, Sylt, Germany",
+    "lat": 54.90649,
+    "lon": 8.30717,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/relation/11338919"
+   },
+   {
+    "place": "Shirley, New York, United States",
+    "lat": 40.7255,
+    "lon": -72.86298,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "confidence": "high",
+  "note": "The FCC names Beverwijk; the beach used is the nearest named shore north of it. Which of the two Shirley shore ends serves the United Kingdom and which serves Germany is not stated."
+ },
+ {
+  "name": "Yellow / Atlantic Crossing 2 (AC-2)",
+  "aliases": [
+   "AC-2",
+   "Yellow"
+  ],
+  "status": "in service",
+  "readyForService": "2000-11",
+  "lengthKm": 6400,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-692A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Brookhaven, New York, United States",
+    "lat": 40.73263,
+    "lon": -72.86364,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Bude, United Kingdom",
+    "lat": 50.8209,
+    "lon": -4.54116,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/458775803"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Runs under a temporary FCC authority that ends on 2027-01-04 while its licence renewal is open."
+ },
+ {
+  "name": "Apollo",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2003",
+  "lengthKm": 13000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Apollo_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Shirley, New York, United States",
+    "lat": 40.735,
+    "lon": -72.85648,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Widemouth Bay, Bude, United Kingdom",
+    "lat": 50.79777,
+    "lon": -4.53969,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/458773724"
+   },
+   {
+    "place": "Manasquan, New Jersey, United States",
+    "lat": 40.11529,
+    "lon": -74.0319,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Lannion, France",
+    "lat": 48.74631,
+    "lon": -3.54725,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "high",
+  "note": "Two separate transatlantic cables, North and South. The Bude point is the cable station at Widemouth Bay."
+ },
+ {
+  "name": "FLAG Atlantic-1 (FA-1)",
+  "aliases": [
+   "FA-1",
+   "FLAG Atlantic-1"
+  ],
+  "status": "in service",
+  "readyForService": "2001-06",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-422A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Northport, New York, United States",
+    "lat": 40.92925,
+    "lon": -73.32754,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Porthcurno (Skewjack station), United Kingdom",
+    "lat": 50.04393,
+    "lon": -5.65157,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Island Park, New York, United States",
+    "lat": 40.58289,
+    "lon": -73.6556,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Les Rosaires, Plérin, France",
+    "lat": 48.56408,
+    "lon": -2.75718,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "confidence": "high",
+  "note": "The FCC names Skewjack station; the point is the shore end that the French hydrographic office charts for the segment to France, and the New York segment is assumed to land with it."
+ },
+ {
+  "name": "TGN-Atlantic (TGN-A)",
+  "aliases": [
+   "TGN-A",
+   "VSNL Transatlantic",
+   "TGN Transatlantic"
+  ],
+  "status": "in service",
+  "readyForService": "2001",
+  "lengthKm": 12935,
+  "sourceUrl": "https://en.wikipedia.org/wiki/TGN_Atlantic",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Wall Township, New Jersey, United States",
+    "lat": 40.19218,
+    "lon": -74.00036,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Highbridge, United Kingdom",
+    "lat": 51.21947,
+    "lon": -2.97516,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/13812599870"
+   },
+   {
+    "place": "Wall Township, New Jersey, United States",
+    "lat": 40.11564,
+    "lon": -74.03198,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Two cables. The British end is placed in the town of Highbridge, about 2 km from the shore, because no source read gives the beach."
+ },
+ {
+  "name": "EXA North and South",
+  "aliases": [
+   "Hibernia Atlantic",
+   "EXA North & South"
+  ],
+  "status": "in service",
+  "readyForService": "2001-05",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-425A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Herring Cove, Halifax, Canada",
+    "lat": 44.56144,
+    "lon": -63.56114,
+    "precision": "station",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Hibernia_Atlantic"
+   },
+   {
+    "place": "Ainsdale Beach, Southport, United Kingdom",
+    "lat": 53.60763,
+    "lon": -3.06439,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/257439515"
+   },
+   {
+    "place": "Portrush, United Kingdom",
+    "lat": 55.20451,
+    "lon": -6.65286,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/267762976"
+   },
+   {
+    "place": "Baldoyle, Dublin, Ireland",
+    "lat": 53.39583,
+    "lon": -6.12855,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/656180806"
+   },
+   {
+    "place": "Sutton, Dublin, Ireland",
+    "lat": 53.38276,
+    "lon": -6.10157,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/229442464"
+   },
+   {
+    "place": "Lynn, Massachusetts, United States",
+    "lat": 42.45726,
+    "lon": -70.93563,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  "confidence": "high",
+  "note": "The Portrush spur joins the Halifax to Southport cable at sea; it is drawn to Southport because the FCC lists it so. Sutton and Baldoyle are the two Dublin landings."
+ },
+ {
+  "name": "EXA Express",
+  "aliases": [
+   "Hibernia Express",
+   "Project Express"
+  ],
+  "status": "in service",
+  "readyForService": "2015-09",
+  "lengthKm": 4600,
+  "sourceUrl": "https://en.wikipedia.org/wiki/EXA_Express",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Herring Cove, Halifax, Canada",
+    "lat": 44.56144,
+    "lon": -63.56114,
+    "precision": "station",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Hibernia_Atlantic"
+   },
+   {
+    "place": "Brean, United Kingdom",
+    "lat": 51.28614,
+    "lon": -3.00758,
+    "precision": "station",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Hibernia_Atlantic"
+   },
+   {
+    "place": "Garrettstown, County Cork, Ireland",
+    "lat": 51.64346,
+    "lon": -8.58015,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/165985431"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The source names only County Cork for the Irish landing; Garrettstown Strand is the beach used and is not confirmed."
+ },
+ {
+  "name": "AEConnect-1 (AEC-1)",
+  "aliases": [
+   "AEC-1",
+   "AEConnect"
+  ],
+  "status": "in service",
+  "readyForService": "2016-01",
+  "lengthKm": 5536,
+  "sourceUrl": "https://en.wikipedia.org/wiki/AEConnect",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Shirley, New York, United States",
+    "lat": 40.73216,
+    "lon": -72.8653,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Killala, Ireland",
+    "lat": 54.2139,
+    "lon": -9.22094,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/relation/14612479"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The Irish end is placed in Killala village; the beach is not known from the sources read."
+ },
+ {
+  "name": "MAREA",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2018-02",
+  "sourceUrl": "https://en.wikipedia.org/wiki/MAREA",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Virginia Beach, Virginia, United States",
+    "lat": 36.81759,
+    "lon": -75.96668,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Sopela, Spain",
+    "lat": 43.38817,
+    "lon": -2.99696,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/30107514"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The source names Sopela; the point is Arrietara, its main beach, and the exact beach is not confirmed."
+ },
+ {
+  "name": "Dunant",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2020",
+  "lengthKm": 6600,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Dunant_(submarine_communications_cable)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Virginia Beach, Virginia, United States",
+    "lat": 36.81748,
+    "lon": -75.96664,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Saint-Hilaire-de-Riez, France",
+    "lat": 46.72834,
+    "lon": -1.99107,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/96254367"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The source names Saint-Hilaire-de-Riez; the point is the Parée Préneau beach, where the French hydrographic office charts the older transatlantic cables ashore."
+ },
+ {
+  "name": "Grace Hopper",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2022-09",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-22-44A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Bellport, New York, United States",
+    "lat": 40.73518,
+    "lon": -72.86633,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Bude, United Kingdom",
+    "lat": 50.8209,
+    "lon": -4.54116,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/458775803"
+   },
+   {
+    "place": "Sopela, Spain",
+    "lat": 43.38817,
+    "lon": -2.99696,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/30107514"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The FCC notice gives the stations: the Lumen station at Bude, where AC-2 also ends, and the Telxius station for Bilbao. The exact beach at Sopela is not confirmed."
+ },
+ {
+  "name": "Amitié",
+  "aliases": [
+   "Amitie",
+   "AEC-3"
+  ],
+  "status": "in service",
+  "readyForService": "2023-07",
+  "lengthKm": 6783,
+  "sourceUrl": "https://www.mobileeurope.co.uk/amitie-cable-now-ready-for-service/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Lynn, Massachusetts, United States",
+    "lat": 42.45689,
+    "lon": -70.93592,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Le Porge Océan, France",
+    "lat": 44.89405,
+    "lon": -1.21802,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/5225013921"
+   },
+   {
+    "place": "Widemouth Bay, Bude, United Kingdom",
+    "lat": 50.79777,
+    "lon": -4.53969,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/458773724"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Havfrue / America Europe Connect-2 (AEC-2)",
+  "aliases": [
+   "Havfrue",
+   "AEC-2"
+  ],
+  "status": "in service",
+  "readyForService": "2020-12",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Havfrue",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Wall Township, New Jersey, United States",
+    "lat": 40.19437,
+    "lon": -74.00699,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Blaabjerg, Denmark",
+    "lat": 55.76847,
+    "lon": 8.17683,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/13920971205"
+   },
+   {
+    "place": "Old Head Beach, Leckanvy, Ireland",
+    "lat": 53.77621,
+    "lon": -9.76913,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/499548181"
+   },
+   {
+    "place": "Kristiansand, Norway",
+    "lat": 58.14615,
+    "lon": 7.99573,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/31264100"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Kristiansand is placed in the city and Blaabjerg on Houstrup Strand, the beach of the former municipality; neither exact beach is confirmed."
+ },
+ {
+  "name": "BRUSA",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2018",
+  "lengthKm": 11000,
+  "sourceUrl": "https://telxius.com/en/brusa-2/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Virginia Beach, Virginia, United States",
+    "lat": 36.81742,
+    "lon": -75.96662,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Recreio dos Bandeirantes, Rio de Janeiro, Brazil",
+    "lat": -23.02823,
+    "lon": -43.46418,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/372177028"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.44412,
+    "lon": -66.02163,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The Rio de Janeiro and Santos systems land at Recreio dos Bandeirantes and Praia Grande; the point on that coast is not specific to this cable."
+ },
+ {
+  "name": "Junior",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2018",
+  "lengthKm": 390,
+  "sourceUrl": "https://telxius.com/en/junior-2/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Praia da Macumba, Rio de Janeiro, Brazil",
+    "lat": -23.03394,
+    "lon": -43.48743,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/962414400"
+   },
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Praia Grande is placed in the town, close to the beach."
+ },
+ {
+  "name": "Tannat",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2018",
+  "lengthKm": 2000,
+  "sourceUrl": "https://telxius.com/en/tannat-2/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   },
+   {
+    "place": "Punta del Este, Uruguay",
+    "lat": -34.94747,
+    "lon": -54.93382,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3440939"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48624,
+    "lon": -56.69407,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/740993472"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "high",
+  "note": "The part from Praia Grande to Maldonado opened in 2018 and the part to Las Toninas was laid in December 2020. Praia Grande is placed in the town and the Maldonado landing in Punta del Este."
+ },
+ {
+  "name": "Mistral / South Pacific Submarine Cable (SPSC)",
+  "aliases": [
+   "Mistral",
+   "SPSC"
+  ],
+  "status": "in service",
+  "readyForService": "2021",
+  "lengthKm": 7300,
+  "sourceUrl": "https://telxius.com/en/mistral-2/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Puerto San José, Guatemala",
+    "lat": 13.92216,
+    "lon": -90.81906,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3591060"
+   },
+   {
+    "place": "Valparaíso, Chile",
+    "lat": -33.036,
+    "lon": -71.62963,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3868626"
+   },
+   {
+    "place": "Punta Carnero, Ecuador",
+    "lat": -2.29282,
+    "lon": -80.91576,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3659675"
+   },
+   {
+    "place": "Lurín, Peru",
+    "lat": -12.2847,
+    "lon": -76.84702,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1340879948"
+   },
+   {
+    "place": "Arica, Chile",
+    "lat": -18.45512,
+    "lon": -70.28909,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1487324807"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The operator names Salinas for Ecuador; the point is Punta Carnero, its SAm-1 landing near there. Puerto San José and Valparaíso are placed in the towns; Lurín and Arica are the cable stations of the same owner’s SAm-1 system."
+ },
+ {
+  "name": "Monet",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2017-12",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Monet_(submarine_cable)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Boca Raton, Florida, United States",
+    "lat": 26.37921,
+    "lon": -80.06725,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Praia Grande is placed in the town, close to the beach."
+ },
+ {
+  "name": "Seabras-1",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2017-09",
+  "lengthKm": 10800,
+  "sourceUrl": "https://pt.wikipedia.org/wiki/Seabras-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Wall Township, New Jersey, United States",
+    "lat": 40.19466,
+    "lon": -74.00758,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Praia Grande is placed in the town, close to the beach."
+ },
+ {
+  "name": "Curie",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2020",
+  "lengthKm": 10476,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Curie_(submarine_communications_cable)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "El Segundo, California, United States",
+    "lat": 33.94191,
+    "lon": -118.44124,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Valparaíso, Chile",
+    "lat": -33.036,
+    "lon": -71.62963,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3868626"
+   },
+   {
+    "place": "Balboa, Panama",
+    "lat": 8.94814,
+    "lon": -79.56672,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3714426"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Valparaíso and Balboa are placed in the towns; the beaches are not known from the sources read."
+ },
+ {
+  "name": "Pan-American Crossing (PAC)",
+  "aliases": [
+   "PAC"
+  ],
+  "status": "in service",
+  "readyForService": "2001-01",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-917A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Grover Beach, California, United States",
+    "lat": 35.12231,
+    "lon": -120.63544,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Playas de Tijuana, Mexico",
+    "lat": 32.51881,
+    "lon": -117.12414,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3979478"
+   },
+   {
+    "place": "Mazatlán, Mexico",
+    "lat": 23.22163,
+    "lon": -106.41885,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3996322"
+   },
+   {
+    "place": "Playa Esterillos, Costa Rica",
+    "lat": 9.52843,
+    "lon": -84.49545,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/11048915"
+   },
+   {
+    "place": "Fort Amador, Panama City, Panama",
+    "lat": 8.91083,
+    "lon": -79.5195,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/4300687589"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "links": [
+   [
+    0,
+    4
+   ]
+  ],
+  "confidence": "high",
+  "note": "The landings in Ambush Range (Panama), Puerto Viejo (Venezuela) and Saint Croix have been given up."
+ },
+ {
+  "name": "Mid-Atlantic Crossing (MAC)",
+  "aliases": [
+   "MAC"
+  ],
+  "status": "in service",
+  "readyForService": "2000-06",
+  "lengthKm": 7500,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-917A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Shirley, New York, United States",
+    "lat": 40.7316,
+    "lon": -72.86341,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Hollywood, Florida, United States",
+    "lat": 26.03943,
+    "lon": -80.11272,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Hollywood, Florida, United States",
+    "lat": 26.03958,
+    "lon": -80.11266,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.7619,
+    "lon": -64.88639,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.76167,
+    "lon": -64.88695,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Shirley, New York, United States",
+    "lat": 40.73143,
+    "lon": -72.86369,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "confidence": "high",
+  "note": "A ring of three cables; each has its own shore end."
+ },
+ {
+  "name": "South American Crossing (SAC)",
+  "aliases": [
+   "SAC"
+  ],
+  "status": "in service",
+  "readyForService": "2000-09",
+  "lengthKm": 20000,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-917A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.75833,
+    "lon": -64.88928,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.76132,
+    "lon": -38.4418,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Recreio dos Bandeirantes, Rio de Janeiro, Brazil",
+    "lat": -23.02823,
+    "lon": -43.46418,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/372177028"
+   },
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48727,
+    "lon": -56.71015,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1472876782"
+   },
+   {
+    "place": "Valparaíso, Chile",
+    "lat": -33.036,
+    "lon": -71.62963,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3868626"
+   },
+   {
+    "place": "Lurín, Peru",
+    "lat": -12.25831,
+    "lon": -76.82598,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1413526737"
+   },
+   {
+    "place": "Fort Amador, Panama City, Panama",
+    "lat": 8.91083,
+    "lon": -79.5195,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/4300687589"
+   },
+   {
+    "place": "Punta Bazán, Buenaventura, Colombia",
+    "lat": 3.83142,
+    "lon": -77.1825,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3689086"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "links": [
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    8,
+    7
+   ]
+  ],
+  "confidence": "high",
+  "note": "The east and west coast parts are joined over land between Las Toninas and Valparaíso, so they are two groups of sea links. The Lurín point is the cable station, about 6 km from the shore. The Rio de Janeiro and Santos systems land at Recreio dos Bandeirantes and Praia Grande; the point on that coast is not specific to this cable."
+ },
+ {
+  "name": "South America-1 (SAm-1)",
+  "aliases": [
+   "SAm-1",
+   "SAM-1"
+  ],
+  "status": "in service",
+  "readyForService": "2001-03",
+  "lengthKm": 25000,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-25-895A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Boca Raton, Florida, United States",
+    "lat": 26.37904,
+    "lon": -80.0671,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.44448,
+    "lon": -66.022,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   },
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48624,
+    "lon": -56.69407,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/740993472"
+   },
+   {
+    "place": "Valparaíso, Chile",
+    "lat": -33.036,
+    "lon": -71.62963,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3868626"
+   },
+   {
+    "place": "Arica, Chile",
+    "lat": -18.45512,
+    "lon": -70.28909,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1487324807"
+   },
+   {
+    "place": "Lurín, Peru",
+    "lat": -12.2847,
+    "lon": -76.84702,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1340879948"
+   },
+   {
+    "place": "Puerto San José, Guatemala",
+    "lat": 13.92216,
+    "lon": -90.81906,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3591060"
+   },
+   {
+    "place": "Puerto Barrios, Guatemala",
+    "lat": 15.72724,
+    "lon": -88.59787,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3591062"
+   },
+   {
+    "place": "Boca Raton, Florida, United States",
+    "lat": 26.37981,
+    "lon": -80.06618,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.45157,
+    "lon": -66.01846,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Salgar, Puerto Colombia (Barranquilla), Colombia",
+    "lat": 11.0231,
+    "lon": -74.92892,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/1574883904"
+   },
+   {
+    "place": "Praia do Flamengo, Salvador, Brazil",
+    "lat": -12.92881,
+    "lon": -38.31798,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/relation/20617871"
+   },
+   {
+    "place": "Recreio dos Bandeirantes, Rio de Janeiro, Brazil",
+    "lat": -23.02823,
+    "lon": -43.46418,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/372177028"
+   },
+   {
+    "place": "Punta Carnero, Ecuador",
+    "lat": -2.29282,
+    "lon": -80.91576,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3659675"
+   },
+   {
+    "place": "Máncora, Peru",
+    "lat": -4.10778,
+    "lon": -81.0475,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3695000"
+   },
+   {
+    "place": "Punta Cana, Dominican Republic",
+    "lat": 18.55655,
+    "lon": -68.36916,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/2613949295"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    12
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 13,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     7,
+     8
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     7,
+     8
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     11,
+     12
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The ring is closed over land between Las Toninas and Valparaíso and across Guatemala. The FCC text names Barranquilla; the point is the coast at Salgar, where the city’s cables come ashore. The Rio de Janeiro and Santos systems land at Recreio dos Bandeirantes and Praia Grande; the point on that coast is not specific to this cable."
+ },
+ {
+  "name": "GlobeNet",
+  "aliases": [
+   "Atlantica-1",
+   "BUS-1"
+  ],
+  "status": "in service",
+  "readyForService": "2000-09",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-117A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Tuckerton, New Jersey, United States",
+    "lat": 39.56648,
+    "lon": -74.2313,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Boca Raton, Florida, United States",
+    "lat": 26.34966,
+    "lon": -80.06879,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Maiquetía, Venezuela",
+    "lat": 10.59661,
+    "lon": -66.95975,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/922792875"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   },
+   {
+    "place": "Annie’s Bay, Saint David’s, Bermuda",
+    "lat": 32.36111,
+    "lon": -64.65882,
+    "precision": "beach",
+    "coordinateSource": "https://www.bermudalaws.bm/Laws/Consolidated%20Law/2020/Submarine%20Communications%20Cables%20Act%202020"
+   },
+   {
+    "place": "Tuckerton, New Jersey, United States",
+    "lat": 39.54821,
+    "lon": -74.24872,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Recreio dos Bandeirantes, Rio de Janeiro, Brazil",
+    "lat": -23.02823,
+    "lon": -43.46418,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/372177028"
+   },
+   {
+    "place": "Salgar, Puerto Colombia (Barranquilla), Colombia",
+    "lat": 11.0231,
+    "lon": -74.92892,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/1574883904"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 7,
+    "between": [
+     1,
+     2
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Two separate cables join Fortaleza and Rio de Janeiro; one line is drawn. The Bermuda point is the shore end of the cable protection zone at Annie’s Bay in the Submarine Communications Cables Act 2020. The Maiquetía and Barranquilla (Salgar) points are the named places, not confirmed beaches."
+ },
+ {
+  "name": "Firmina",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 13413,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-22-1357A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Myrtle Beach, South Carolina, United States",
+    "lat": 33.65092,
+    "lon": -78.92753,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48727,
+    "lon": -56.71015,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1472876782"
+   },
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   },
+   {
+    "place": "Punta del Este, Uruguay",
+    "lat": -34.94747,
+    "lon": -54.93382,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3440939"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The US federal cable layer lists it as in service. The FCC notice expected the first landing to start in December 2023; no source was found for the opening date. Punta del Este is placed in the town."
+ },
+ {
+  "name": "Greenland Connect",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2009-03",
+  "sourceUrl": "https://www.tusass.gl/en/infrastructure/submarine-cable/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Milton, Trinity Bay, Newfoundland, Canada",
+    "lat": 48.22225,
+    "lon": -53.95745,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Nuuk, Greenland",
+    "lat": 64.16783,
+    "lon": -51.7419,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Nuuk, Greenland",
+    "lat": 64.16782,
+    "lon": -51.74187,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Landeyjasandur, Iceland",
+    "lat": 63.61047,
+    "lon": -20.34608,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Qaqortoq, Greenland",
+    "lat": 60.71273,
+    "lon": -46.01114,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Beach manhole positions come from the operator’s route files for ships."
+ },
+ {
+  "name": "Greenland Connect North",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2017-12",
+  "sourceUrl": "https://www.tusass.gl/en/infrastructure/submarine-cable/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Nuuk, Greenland",
+    "lat": 64.16782,
+    "lon": -51.74187,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Saqqarliit (south shore), Greenland",
+    "lat": 68.62477,
+    "lon": -52.79547,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Saqqarliit (north shore), Greenland",
+    "lat": 68.68308,
+    "lon": -52.75297,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Aasiaat, Greenland",
+    "lat": 68.70187,
+    "lon": -52.81287,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Maniitsoq, Greenland",
+    "lat": 65.42687,
+    "lon": -52.88318,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Sisimiut, Greenland",
+    "lat": 66.9335,
+    "lon": -53.69863,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The checker’s coastline leaves out the island of Maniitsoq. The cable leaves Greenland Connect at a branching unit off Nuuk and crosses the island of Saqqarliit over land. Beach manhole positions come from the operator’s route files for ships."
+ },
+ {
+  "name": "DANICE",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2009-11",
+  "lengthKm": 2250,
+  "sourceUrl": "https://en.wikipedia.org/wiki/Danice",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Landeyjasandur, Iceland",
+    "lat": 63.61047,
+    "lon": -20.34608,
+    "precision": "beach",
+    "coordinateSource": "https://www.tusass.gl/assets/sokabel/InfoPackageGreenlandConnect2022-oct.zip"
+   },
+   {
+    "place": "Blaabjerg, Denmark",
+    "lat": 55.76847,
+    "lon": 8.17683,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/13920971205"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends in Iceland at the same shore as Greenland Connect; that cable’s beach manhole is used. The Danish point is Houstrup Strand in the former municipality of Blaabjerg and is not a confirmed beach."
+ },
+ {
+  "name": "SHEFA-2",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2008-03",
+  "lengthKm": 1000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SHEFA-2",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Tórshavn, Faroe Islands",
+    "lat": 62.00973,
+    "lon": -6.77164,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2611396"
+   },
+   {
+    "place": "Maywick, Shetland, United Kingdom",
+    "lat": 60.01667,
+    "lon": -1.31667,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/2642872"
+   },
+   {
+    "place": "Sandwick, Shetland, United Kingdom",
+    "lat": 59.98644,
+    "lon": -1.22399,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2638540"
+   },
+   {
+    "place": "Ayre of Cara, Orkney, United Kingdom",
+    "lat": 58.83333,
+    "lon": -2.9,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/2656702"
+   },
+   {
+    "place": "Manse Bay, Orkney, United Kingdom",
+    "lat": 58.8,
+    "lon": -2.9,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/2643100"
+   },
+   {
+    "place": "Banff, Scotland, United Kingdom",
+    "lat": 57.66477,
+    "lon": -2.52964,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2656402"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Three sea sections joined over land in Shetland and Orkney. Several points come from bays and headlands given to about 1 km. Tórshavn and Banff are placed in the towns."
+ },
+ {
+  "name": "FARICE-1",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2004-01",
+  "lengthKm": 1205,
+  "sourceUrl": "https://en.wikipedia.org/wiki/FARICE-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Seyðisfjörður, Iceland",
+    "lat": 65.26008,
+    "lon": -14.00577,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2627140"
+   },
+   {
+    "place": "Dunnet Bay, Scotland, United Kingdom",
+    "lat": 58.6,
+    "lon": -3.35,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/2650690"
+   },
+   {
+    "place": "Funningsfjørður, Faroe Islands",
+    "lat": 62.23656,
+    "lon": -6.92527,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2621767"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Seyðisfjörður and Funningsfjørður are placed in the villages, both on the shore."
+ },
+ {
+  "name": "Southern Caribbean Fiber (with GCN, MCN and Antilles Crossing)",
+  "aliases": [
+   "Southern Caribbean Fiber",
+   "SCF",
+   "Global Caribbean Network",
+   "GCN",
+   "Middle Caribbean Network",
+   "MCN",
+   "Antilles Crossing"
+  ],
+  "status": "in service",
+  "readyForService": "2007-12",
+  "lengthKm": 3000,
+  "sourceUrl": "https://lafibre.info/images/international/201102_reseau_fibre_global_caribbean_network.pdf",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Jarry, Baie-Mahault, Guadeloupe",
+    "lat": 16.23552,
+    "lon": -61.56078,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Baillif, Guadeloupe",
+    "lat": 16.01485,
+    "lon": -61.74876,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Galisbay, Saint Martin",
+    "lat": 18.09165,
+    "lon": -63.07848,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Shell Beach, Gustavia, Saint Barthélemy",
+    "lat": 17.89313,
+    "lon": -62.84877,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Condado, San Juan, Puerto Rico",
+    "lat": 18.45681,
+    "lon": -66.06883,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Le Lamentin, Martinique",
+    "lat": 14.59668,
+    "lon": -61.03765,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Dickenson Bay, Saint John’s, Antigua and Barbuda",
+    "lat": 17.15983,
+    "lon": -61.84717,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Vigie Beach, Castries, Saint Lucia",
+    "lat": 14.02373,
+    "lon": -60.98543,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Arnos Vale, Saint Vincent and the Grenadines",
+    "lat": 13.14186,
+    "lon": -61.20764,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577969"
+   },
+   {
+    "place": "Saint George’s, Grenada",
+    "lat": 12.05288,
+    "lon": -61.75226,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3579925"
+   },
+   {
+    "place": "Chaguaramas, Trinidad and Tobago",
+    "lat": 10.68251,
+    "lon": -61.64468,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3574806"
+   },
+   {
+    "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.75851,
+    "lon": -64.89241,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Needham’s Point, Bridgetown, Barbados",
+    "lat": 13.0786,
+    "lon": -59.61288,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3373664"
+   },
+   {
+    "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.75798,
+    "lon": -64.88954,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Roseau, Dominica",
+    "lat": 15.30174,
+    "lon": -61.38808,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3575635"
+   },
+   {
+    "place": "Basseterre, Saint Kitts and Nevis",
+    "lat": 17.2955,
+    "lon": -62.72499,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3575551"
+   },
+   {
+    "place": "Bunkum Bay, Montserrat",
+    "lat": 16.77592,
+    "lon": -62.22199,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3578220"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    7,
+    12
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 13,
+    "between": [
+     2,
+     4
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     1,
+     5
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     1,
+     6
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Four systems now run as one by Digicel. Roseau, Basseterre, Arnos Vale, Saint George’s and Chaguaramas are placed in the named or nearest towns; their beaches are not known. The order of the southern islands follows the operator’s description. The Montserrat spur, laid in 2020 from Bunkum Bay to a branching unit between Guadeloupe and Antigua, is described at https://subtelforum.com/montserrats-subsea-cable-connectivity-completed/ ; that it joins this system is inferred from that position."
+ },
+ {
+  "name": "Eastern Caribbean Fiber System (ECFS)",
+  "aliases": [
+   "ECFS",
+   "East Caribbean Fiber System"
+  ],
+  "status": "in service",
+  "readyForService": "1995-09",
+  "lengthKm": 1730,
+  "sourceUrl": "https://en.wikipedia.org/wiki/ECFS_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Road Town, Tortola, British Virgin Islands",
+    "lat": 18.42693,
+    "lon": -64.62079,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577430"
+   },
+   {
+    "place": "Sandy Ground, Anguilla",
+    "lat": 18.20118,
+    "lon": -63.08998,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3573407"
+   },
+   {
+    "place": "Baie Longue, Saint Martin",
+    "lat": 18.05983,
+    "lon": -63.1451,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Fort Thomas, Basseterre, Saint Kitts and Nevis",
+    "lat": 17.2915,
+    "lon": -62.73733,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Dickenson Bay, Saint John’s, Antigua and Barbuda",
+    "lat": 17.16035,
+    "lon": -61.84839,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Plage des Amandiers, Sainte-Rose, Guadeloupe",
+    "lat": 16.35197,
+    "lon": -61.72423,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Plage de Sainte-Claire, Goyave, Guadeloupe",
+    "lat": 16.1242,
+    "lon": -61.56795,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Schœlcher, Martinique",
+    "lat": 14.61512,
+    "lon": -61.10098,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Vigie Beach, Castries, Saint Lucia",
+    "lat": 14.02373,
+    "lon": -60.98543,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Bridgetown, Barbados",
+    "lat": 13.10732,
+    "lon": -59.62021,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3374036"
+   },
+   {
+    "place": "Kingstown, Saint Vincent and the Grenadines",
+    "lat": 13.15527,
+    "lon": -61.22742,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577887"
+   },
+   {
+    "place": "Saint George’s, Grenada",
+    "lat": 12.05288,
+    "lon": -61.75226,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3579925"
+   },
+   {
+    "place": "Chaguaramas, Trinidad and Tobago",
+    "lat": 10.68251,
+    "lon": -61.64468,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3574806"
+   },
+   {
+    "place": "Roseau, Dominica",
+    "lat": 15.30174,
+    "lon": -61.38808,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3575635"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "links": [
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 13,
+    "between": [
+     6,
+     7
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Landings in the French islands, Antigua, Saint Kitts and Saint Lucia are cable ends charted by the French hydrographic office; the others are placed in the towns. The order of the segments south of Saint Lucia and north of Saint Martin is inferred from the island list. The Montserrat landing was lost to the volcano in the 1990s and is left out."
+ },
+ {
+  "name": "Kanawa",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2019-01",
+  "lengthKm": 1694,
+  "sourceUrl": "https://www.guyane.developpement-durable.gouv.fr/IMG/pdf/kanawa_orange_concession_guyane_vf13072017.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Schœlcher, Martinique",
+    "lat": 14.6123,
+    "lon": -61.09838,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Plage de la Cocoteraie, Kourou, French Guiana",
+    "lat": 5.16713,
+    "lon": -52.6398,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "The permit file gives the beach manhole at Kourou, which agrees with the charted cable end. The start month is that of the inauguration, reported at https://subtelforum.com/orange-boosts-link-between-french-guiana-america-with-kanawa-cable/"
+ },
+ {
+  "name": "Deep Blue One",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2024-06",
+  "lengthKm": 2250,
+  "sourceUrl": "https://www.datacenterdynamics.com/en/news/digicels-deep-blue-one-cable-goes-live-in-the-caribbean-and-south-america/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Cayenne, French Guiana",
+    "lat": 4.9381,
+    "lon": -52.33455,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3382160"
+   },
+   {
+    "place": "Chaguaramas, Trinidad and Tobago",
+    "lat": 10.68251,
+    "lon": -61.64468,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3574806"
+   },
+   {
+    "place": "Paramaribo, Suriname",
+    "lat": 5.86638,
+    "lon": -55.16682,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3383330"
+   },
+   {
+    "place": "Georgetown, Guyana",
+    "lat": 6.80448,
+    "lon": -58.15527,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3378644"
+   },
+   {
+    "place": "Rockly Bay, Tobago, Trinidad and Tobago",
+    "lat": 11.18229,
+    "lon": -60.73525,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3573703"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "All five landings are placed in the named towns. Paramaribo lies about 10 km up the Suriname River, so the true landing is on the coast to the north."
+ },
+ {
+  "name": "Saint Maarten Puerto Rico Network One (SMPR-1)",
+  "aliases": [
+   "SMPR-1"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 375,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SMPR-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Philipsburg, Sint Maarten",
+    "lat": 18.0244,
+    "lon": -63.05423,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.44409,
+    "lon": -66.02137,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Baie Longue, Saint Martin",
+    "lat": 18.05983,
+    "lon": -63.1451,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "No source was found for the start date; the US licence was filed in December 2003."
+ },
+ {
+  "name": "Antillas I",
+  "aliases": [
+   "Antillas 1"
+  ],
+  "status": "in service",
+  "readyForService": "1997-06",
+  "sourceUrl": "https://en.wikipedia.org/wiki/ANTILLAS_I",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Punta Cana, Dominican Republic",
+    "lat": 18.58182,
+    "lon": -68.40431,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3494242"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.44409,
+    "lon": -66.02169,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Condado, San Juan, Puerto Rico",
+    "lat": 18.45703,
+    "lon": -66.0704,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The Dominican end is placed in Punta Cana town; the cable station there is called Cacique. The town point is about 6 km from the coastline used for checking."
+ },
+ {
+  "name": "Taino-Carib",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-21-113A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Condado, San Juan, Puerto Rico",
+    "lat": 18.45707,
+    "lon": -66.07081,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Magens Bay, Saint Thomas, U.S. Virgin Islands",
+    "lat": 18.37601,
+    "lon": -64.95179,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Road Town, Tortola, British Virgin Islands",
+    "lat": 18.42693,
+    "lon": -64.62079,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577430"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "medium",
+  "note": "The British Virgin Islands end is placed in Road Town; the landing there was not found. No source was found for the start date."
+ },
+ {
+  "name": "Americas-II (West Segment)",
+  "aliases": [
+   "Americas-II",
+   "Americas 2"
+  ],
+  "status": "in service",
+  "readyForService": "2000-08",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-451A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Condado, San Juan, Puerto Rico",
+    "lat": 18.45703,
+    "lon": -66.0704,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Magens Bay, Saint Thomas, U.S. Virgin Islands",
+    "lat": 18.3758,
+    "lon": -64.95129,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Only this segment still runs, under a temporary FCC authority. All others, to Martinique, Curaçao, Trinidad, Venezuela, French Guiana and Brazil, were retired by August 2025."
+ },
+ {
+  "name": "Columbus II (Florida to Saint Thomas)",
+  "aliases": [
+   "Columbus II",
+   "Columbus II-B"
+  ],
+  "status": "in service",
+  "readyForService": "1994",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Columbus_II",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "West Palm Beach, Florida, United States",
+    "lat": 26.70941,
+    "lon": -80.03255,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Magens Bay, Saint Thomas, U.S. Virgin Islands",
+    "lat": 18.37675,
+    "lon": -64.95255,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Only the Florida to Virgin Islands part is recorded; the parts to Mexico and Europe are closed. The US licence file still listed it in August 2025."
+ },
+ {
+  "name": "Americas-1 North",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-20-758A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Vero Beach, Florida, United States",
+    "lat": 27.63244,
+    "lon": -80.35063,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Magens Bay, Saint Thomas, U.S. Virgin Islands",
+    "lat": 18.37675,
+    "lon": -64.95255,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The Saint Thomas end is taken from the neighbouring Columbus II cable, whose shore end lies in the same bay. No source was found for the start date."
+ },
+ {
+  "name": "Bahamas II",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "1997-04",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-23-713A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Vero Beach, Florida, United States",
+    "lat": 27.63209,
+    "lon": -80.35046,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Nassau, The Bahamas",
+    "lat": 25.05823,
+    "lon": -77.34306,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3571824"
+   },
+   {
+    "place": "Eight Mile Rock, Grand Bahama, The Bahamas",
+    "lat": 26.51667,
+    "lon": -78.78333,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3572443"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Nassau is placed in the city and Eight Mile Rock in the village."
+ },
+ {
+  "name": "Bahamas Internet Cable System (BICS)",
+  "aliases": [
+   "BICS"
+  ],
+  "status": "in service",
+  "readyForService": "2001-08",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-661A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Boca Raton, Florida, United States",
+    "lat": 26.37919,
+    "lon": -80.06727,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Hawksbill, Freeport, Grand Bahama, The Bahamas",
+    "lat": 26.51667,
+    "lon": -78.78333,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3572443"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Two segments run from Boca Raton to Freeport Hub and Freeport Harbour, both at Hawksbill; one line is drawn. Hawksbill is placed at Eight Mile Rock next to it. Links to New Providence, Abaco and Eleuthera exist but their landings were not found."
+ },
+ {
+  "name": "Saint Thomas–Saint Croix System",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "1997-05",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-23-319A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Saint Thomas, U.S. Virgin Islands",
+    "lat": 18.34424,
+    "lon": -64.97739,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Frederiksted, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.70524,
+    "lon": -64.88407,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Saint Thomas, U.S. Virgin Islands",
+    "lat": 18.3233,
+    "lon": -64.84316,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Christiansted, Saint Croix, U.S. Virgin Islands",
+    "lat": 17.75275,
+    "lon": -64.69379,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "medium",
+  "note": "The FCC names Magens Bay and Butler Bay, where the stations are. The points are the shore ends of two lines in the US federal cable layer, which meet the coast elsewhere."
+ },
+ {
+  "name": "ALBA-1",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2013-01",
+  "sourceUrl": "https://en.wikipedia.org/wiki/ALBA-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "La Guaira, Venezuela",
+    "lat": 10.60004,
+    "lon": -66.92964,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/922792493"
+   },
+   {
+    "place": "Siboney, Santiago de Cuba, Cuba",
+    "lat": 19.96097,
+    "lon": -75.70876,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3536245"
+   },
+   {
+    "place": "Ocho Rios, Jamaica",
+    "lat": 18.4076,
+    "lon": -77.10312,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3489239"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "medium",
+  "note": "All three landings are placed in the named towns."
+ },
+ {
+  "name": "ARIMAO",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2023",
+  "lengthKm": 2470,
+  "sourceUrl": "https://en.wikipedia.org/wiki/ARIMAO_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Cienfuegos, Cuba",
+    "lat": 22.14681,
+    "lon": -80.4481,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3564124"
+   },
+   {
+    "place": "Schœlcher, Martinique",
+    "lat": 14.61512,
+    "lon": -61.10098,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The source names only Martinique; Schœlcher, the Orange landing, is assumed. Cienfuegos is placed in the city on its bay."
+ },
+ {
+  "name": "Guantánamo Bay–Florida (GTMO-1)",
+  "aliases": [
+   "GTMO-1"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Guantánamo Bay, Cuba",
+    "lat": 19.89129,
+    "lon": -75.18623,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Dania Beach, Florida, United States",
+    "lat": 26.05231,
+    "lon": -80.14393,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/4152772"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "US military cable. The charted line stops about 3 km off Dania Beach, so that end is placed in the town. No source was found for the start date."
+ },
+ {
+  "name": "Guantánamo Bay–Puerto Rico (GTMO-PR)",
+  "aliases": [
+   "GTMO-PR"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Guantánamo Bay, Cuba",
+    "lat": 19.89128,
+    "lon": -75.18633,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Punta Salinas, Toa Baja, Puerto Rico",
+    "lat": 18.47565,
+    "lon": -66.18384,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "US military cable. No source was found for the start date."
+ },
+ {
+  "name": "Colombia-Florida Express (CFX-1)",
+  "aliases": [
+   "CFX-1"
+  ],
+  "status": "in service",
+  "readyForService": "2008-08",
+  "lengthKm": 2400,
+  "sourceUrl": "https://www.lightwaveonline.com/home/article/16673135/columbus-networks-tyco-install-columbia-fl-subsea-network",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Boca Raton, Florida, United States",
+    "lat": 26.38,
+    "lon": -80.06632,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Bocagrande, Cartagena, Colombia",
+    "lat": 10.39915,
+    "lon": -75.56099,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3688732"
+   },
+   {
+    "place": "Prospect, Saint Thomas, Jamaica",
+    "lat": 17.86442,
+    "lon": -76.34083,
+    "precision": "beach",
+    "coordinateSource": "https://www.nepa.gov.jm/sites/default/files/2019-12/Fibralink_New_Cable_Lay-Marine_Assessment_Report-FINAL.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Cartagena is placed in the seafront district of Bocagrande; the beach is not known. The press calls the Jamaican landing Morant Point; the environmental assessment of 2007 shows that the landing of that name is at Ocean View Close in Prospect, its preferred site, and gives the position."
+ },
+ {
+  "name": "ARCOS-1",
+  "aliases": [
+   "ARCOS",
+   "Americas Region Caribbean Optical-ring System"
+  ],
+  "status": "in service",
+  "readyForService": "2001",
+  "lengthKm": 8400,
+  "sourceUrl": "https://en.wikipedia.org/wiki/ARCOS-1",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "North Miami Beach, Florida, United States",
+    "lat": 25.93141,
+    "lon": -80.12066,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Cancún, Mexico",
+    "lat": 21.17429,
+    "lon": -86.84656,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3531673"
+   },
+   {
+    "place": "Tulum, Mexico",
+    "lat": 20.21173,
+    "lon": -87.46325,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3515040"
+   },
+   {
+    "place": "Ladyville, Belize",
+    "lat": 17.55427,
+    "lon": -88.29,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3581851"
+   },
+   {
+    "place": "Puerto Barrios, Guatemala",
+    "lat": 15.72724,
+    "lon": -88.59787,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3591062"
+   },
+   {
+    "place": "Puerto Cortés, Honduras",
+    "lat": 15.82562,
+    "lon": -87.92968,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3600026"
+   },
+   {
+    "place": "Trujillo, Honduras",
+    "lat": 15.91741,
+    "lon": -85.95263,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3600591"
+   },
+   {
+    "place": "Puerto Lempira, Honduras",
+    "lat": 15.26566,
+    "lon": -83.77436,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3603157"
+   },
+   {
+    "place": "Puerto Cabezas, Nicaragua",
+    "lat": 14.03507,
+    "lon": -83.38882,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3617154"
+   },
+   {
+    "place": "El Bluff, Bluefields, Nicaragua",
+    "lat": 11.9947,
+    "lon": -83.69038,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3620051"
+   },
+   {
+    "place": "Puerto Limón, Costa Rica",
+    "lat": 9.99074,
+    "lon": -83.03596,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3622247"
+   },
+   {
+    "place": "María Chiquita, Panama",
+    "lat": 9.4423,
+    "lon": -79.75269,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/1291189687"
+   },
+   {
+    "place": "Ustupo, Panama",
+    "lat": 9.13112,
+    "lon": -77.9262,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3700269"
+   },
+   {
+    "place": "Bocagrande, Cartagena, Colombia",
+    "lat": 10.39915,
+    "lon": -75.56099,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3688732"
+   },
+   {
+    "place": "Riohacha, Colombia",
+    "lat": 11.54444,
+    "lon": -72.90722,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3670745"
+   },
+   {
+    "place": "Punto Fijo, Venezuela",
+    "lat": 11.61751,
+    "lon": -70.21169,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/792186766"
+   },
+   {
+    "place": "Willemstad, Curaçao",
+    "lat": 12.12246,
+    "lon": -68.88641,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3513090"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.44446,
+    "lon": -66.02119,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Punta Cana, Dominican Republic",
+    "lat": 18.55655,
+    "lon": -68.36916,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/2613949295"
+   },
+   {
+    "place": "Puerto Plata, Dominican Republic",
+    "lat": 19.79344,
+    "lon": -70.6884,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3493175"
+   },
+   {
+    "place": "Providenciales, Turks and Caicos Islands",
+    "lat": 21.78254,
+    "lon": -72.25206,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11703857"
+   },
+   {
+    "place": "Crooked Island, The Bahamas",
+    "lat": 22.80307,
+    "lon": -74.3408,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3572098"
+   },
+   {
+    "place": "The Bight, Cat Island, The Bahamas",
+    "lat": 24.28961,
+    "lon": -75.41522,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3571321"
+   },
+   {
+    "place": "Nassau, The Bahamas",
+    "lat": 25.05823,
+    "lon": -77.34306,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3571824"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   0
+  ],
+  "confidence": "medium",
+  "note": "A ring of 24 landings. The two US ends are charted shore ends; the other 22 are placed in the named towns, because the beaches are not published in an open source. Punto Fijo is placed at Punta Cardón on its coast. The Cancún and Willemstad points are city centres 3 to 5 km from the coastline used for checking."
+ },
+ {
+  "name": "Pacific Caribbean Cable System (PCCS)",
+  "aliases": [
+   "PCCS"
+  ],
+  "status": "in service",
+  "readyForService": "2015-09",
+  "lengthKm": 6000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/PCCS",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Jacksonville Beach, Florida, United States",
+    "lat": 30.29702,
+    "lon": -81.39058,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Road Town, Tortola, British Virgin Islands",
+    "lat": 18.42693,
+    "lon": -64.62079,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577430"
+   },
+   {
+    "place": "Isla Verde, San Juan, Puerto Rico",
+    "lat": 18.44433,
+    "lon": -66.02129,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Hudishibana, Aruba",
+    "lat": 12.61273,
+    "lon": -70.04897,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577198"
+   },
+   {
+    "place": "Tera Corá, Curaçao",
+    "lat": 12.21667,
+    "lon": -69.03333,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3513175"
+   },
+   {
+    "place": "Bocagrande, Cartagena, Colombia",
+    "lat": 10.39915,
+    "lon": -75.56099,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3688732"
+   },
+   {
+    "place": "María Chiquita, Panama",
+    "lat": 9.4423,
+    "lon": -79.75269,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/1291189687"
+   },
+   {
+    "place": "Balboa, Panama",
+    "lat": 8.94814,
+    "lon": -79.56672,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3714426"
+   },
+   {
+    "place": "Manta, Ecuador",
+    "lat": -0.94937,
+    "lon": -80.73137,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3654410"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "links": [
+   [
+    7,
+    8
+   ]
+  ],
+  "confidence": "medium",
+  "note": "The crossing of Panama is overland and is not drawn. Outside the United States the landings are placed in the named towns. Tortola is placed in Road Town."
+ },
+ {
+  "name": "América Móvil Submarine Cable System (AMX-1)",
+  "aliases": [
+   "AMX-1",
+   "AMX1",
+   "America Movil Submarine Cable System-1"
+  ],
+  "status": "in service",
+  "readyForService": "2014-06",
+  "lengthKm": 17500,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-25-525A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Miami Beach, Florida, United States",
+    "lat": 25.7752,
+    "lon": -80.12951,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   },
+   {
+    "place": "Praia do Flamengo, Salvador, Brazil",
+    "lat": -12.92881,
+    "lon": -38.31798,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/relation/20617871"
+   },
+   {
+    "place": "Recreio dos Bandeirantes, Rio de Janeiro, Brazil",
+    "lat": -23.02823,
+    "lon": -43.46418,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/372177028"
+   },
+   {
+    "place": "Cancún, Mexico",
+    "lat": 21.17429,
+    "lon": -86.84656,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3531673"
+   },
+   {
+    "place": "Puerto Barrios, Guatemala",
+    "lat": 15.72724,
+    "lon": -88.59787,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3591062"
+   },
+   {
+    "place": "Puerto Limón, Costa Rica",
+    "lat": 9.99074,
+    "lon": -83.03596,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3622247"
+   },
+   {
+    "place": "Spratt Bight, San Andrés, Colombia",
+    "lat": 12.58706,
+    "lon": -81.6986,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/28185601"
+   },
+   {
+    "place": "Bocagrande, Cartagena, Colombia",
+    "lat": 10.39915,
+    "lon": -75.56099,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3688732"
+   },
+   {
+    "place": "Salgar, Puerto Colombia (Barranquilla), Colombia",
+    "lat": 11.0231,
+    "lon": -74.92892,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/1574883904"
+   },
+   {
+    "place": "Jacksonville Beach, Florida, United States",
+    "lat": 30.30764,
+    "lon": -81.39265,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "San Juan, Puerto Rico",
+    "lat": 18.46633,
+    "lon": -66.10572,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/4568127"
+   },
+   {
+    "place": "Puerto Plata, Dominican Republic",
+    "lat": 19.79344,
+    "lon": -70.6884,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3493175"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 10,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The landings come from the US licence, but the order and the joins between them are inferred from the coastline and may differ from the real network. A newer segment from Ponce to Santo Domingo was approved in 2025; it is left out because its opening was not confirmed. The Cancún point is the city centre, about 4 km inland. Ends outside Florida are placed in the named towns or on the beach used by neighbouring cables."
+ },
+ {
+  "name": "MAYA-1",
+  "aliases": [
+   "MAYA-1.2",
+   "Maya-1"
+  ],
+  "status": "in service",
+  "readyForService": "2000-10",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-858A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Hollywood, Florida, United States",
+    "lat": 26.03951,
+    "lon": -80.11354,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Half Moon Bay, Grand Cayman, Cayman Islands",
+    "lat": 19.29666,
+    "lon": -81.15308,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/282125805"
+   },
+   {
+    "place": "Puerto Cortés, Honduras",
+    "lat": 15.82562,
+    "lon": -87.92968,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3600026"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "high",
+  "note": "Shortened: the parts to Mexico, Costa Rica, Panama and Colombia are retired. Puerto Cortés is placed in the town."
+ },
+ {
+  "name": "EllaLink",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2021-06",
+  "lengthKm": 5900,
+  "sourceUrl": "https://en.wikipedia.org/wiki/EllaLink",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Sines, Portugal",
+    "lat": 37.99482,
+    "lon": -8.83083,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/14013572680"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   },
+   {
+    "place": "Funchal, Madeira, Portugal",
+    "lat": 32.6444,
+    "lon": -16.94397,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1581983143"
+   },
+   {
+    "place": "Praia, Cape Verde",
+    "lat": 14.93152,
+    "lon": -23.51254,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3374333"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Sines and Funchal are the cable stations, a short way inland; Praia is placed in the city. An extension to French Guiana was inaugurated in December 2026 but was not yet carrying traffic, so it is left out."
+ },
+ {
+  "name": "South Atlantic Cable System (SACS)",
+  "aliases": [
+   "SACS"
+  ],
+  "status": "in service",
+  "readyForService": "2018-09",
+  "lengthKm": 6165,
+  "sourceUrl": "https://en.wikipedia.org/wiki/South_Atlantic_Cable_System",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Sangano, Angola",
+    "lat": -9.55709,
+    "lon": 13.21122,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/5365978310"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "One encyclopedia lists a branch to Fernando de Noronha; no source shows it was built, so it is left out."
+ },
+ {
+  "name": "South Atlantic Inter Link (SAIL)",
+  "aliases": [
+   "SAIL",
+   "Cameroon-Brazil Cable System",
+   "CBCS"
+  ],
+  "status": "in service",
+  "readyForService": "2018-08",
+  "lengthKm": 6000,
+  "sourceUrl": "https://en.wikipedia.org/wiki/SAIL_(cable_system)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Kribi, Cameroon",
+    "lat": 2.93725,
+    "lon": 9.90765,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2229761"
+   },
+   {
+    "place": "Praia do Futuro, Fortaleza, Brazil",
+    "lat": -3.73123,
+    "lon": -38.4564,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/node/9550067918"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Kribi is placed in the town. The Fortaleza point is the beach used by the other systems there."
+ },
+ {
+  "name": "Alaska United East (AU-East)",
+  "aliases": [
+   "AU-East",
+   "Alaska United Fiber Optic Cable System East"
+  ],
+  "status": "in service",
+  "readyForService": "1997-02",
+  "lengthKm": 3219,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-25-175A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Norma Beach, Washington, United States",
+    "lat": 47.86541,
+    "lon": -122.33276,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Whittier, Alaska, United States",
+    "lat": 60.7746,
+    "lon": -148.68585,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5878018"
+   },
+   {
+    "place": "Valdez, Alaska, United States",
+    "lat": 61.12484,
+    "lon": -146.34212,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Lena Point, Juneau, Alaska, United States",
+    "lat": 58.39306,
+    "lon": -134.74722,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5554982"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "branches": [
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The licence gives 1 February 1997 as the start; an encyclopedia gives 1999. Whittier is placed in the town because the charted line stops short of it, and the Juneau branch is placed at Lena Beach."
+ },
+ {
+  "name": "Alaska United West (AU-West)",
+  "aliases": [
+   "AU-West"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-194A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Warrenton, Oregon, United States",
+    "lat": 46.15009,
+    "lon": -123.96509,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Seward, Alaska, United States",
+    "lat": 60.10108,
+    "lon": -149.41138,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "No source was found for the start date; the licence was filed in 2002."
+ },
+ {
+  "name": "Alaska United Southeast (AU-SE)",
+  "aliases": [
+   "AU-SE",
+   "SEAFAST",
+   "GCI South East Alaska Fiber Optic Cable"
+  ],
+  "status": "in service",
+  "readyForService": "2008",
+  "sourceUrl": "https://www.juneauempire.com/2017/07/14/broken-cable-causes-problems-for-some-gci-customers/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Juneau, Alaska, United States",
+    "lat": 58.27701,
+    "lon": -134.3909,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Petersburg, Alaska, United States",
+    "lat": 56.81844,
+    "lon": -132.92871,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Wrangell, Alaska, United States",
+    "lat": 56.45361,
+    "lon": -132.38404,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Ketchikan, Alaska, United States",
+    "lat": 55.3418,
+    "lon": -131.64757,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5554428"
+   },
+   {
+    "place": "Outer Point, Douglas Island, Alaska, United States",
+    "lat": 58.30056,
+    "lon": -134.68528,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5556224"
+   },
+   {
+    "place": "Young Bay, Admiralty Island, Alaska, United States",
+    "lat": 58.18992,
+    "lon": -134.65843,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5558654"
+   },
+   {
+    "place": "Hawk Inlet, Admiralty Island, Alaska, United States",
+    "lat": 58.12583,
+    "lon": -134.75306,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5847014"
+   },
+   {
+    "place": "Angoon, Alaska, United States",
+    "lat": 57.50115,
+    "lon": -134.58538,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Sitka, Alaska, United States",
+    "lat": 57.09046,
+    "lon": -135.38927,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "confidence": "medium",
+  "note": "The Juneau, Petersburg, Wrangell, Angoon and Sitka points are charted shore ends in the US federal cable layer, which shows parts of this network under other GCI names. The press describes the way to Sitka: from the west side of Douglas Island just south of Outer Point to Young Bay, by land to Hawk Inlet, then by sea to Angoon. The landing between Petersburg and Wrangell on Mitkof Island and the Ketchikan end are not charted, so the towns are used. The year is the one in which the Sitka cable was laid (https://www.juneauempire.com/2016/02/14/gci-works-to-repair-damaged-undersea-fibers-in-sitka-angoon/)."
+ },
+ {
+  "name": "Northstar",
+  "aliases": [
+   "Northstar Cable System"
+  ],
+  "status": "in service",
+  "readyForService": "1999-10",
+  "lengthKm": 3376,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-25-745A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Nedonna Beach, Rockaway Beach, Oregon, United States",
+    "lat": 45.64268,
+    "lon": -123.94199,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Whittier, Alaska, United States",
+    "lat": 60.79593,
+    "lon": -148.6669,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Valdez, Alaska, United States",
+    "lat": 61.0828,
+    "lon": -146.33275,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Lena Point, Juneau, Alaska, United States",
+    "lat": 58.38982,
+    "lon": -134.77071,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "branches": [
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "AKORN",
+  "aliases": [
+   "Alaska Oregon Network"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Florence, Oregon, United States",
+    "lat": 44.03527,
+    "lon": -124.13394,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Homer, Alaska, United States",
+    "lat": 59.63811,
+    "lon": -151.5435,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Nikiski, Alaska, United States",
+    "lat": 60.73779,
+    "lon": -151.33673,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Anchorage, Alaska, United States",
+    "lat": 61.17805,
+    "lon": -150.04766,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "medium",
+  "note": "The part between Homer and Nikiski is overland and is not drawn. No source was found for the start date."
+ },
+ {
+  "name": "AU-Aleutian",
+  "aliases": [
+   "Alaska United Aleutians"
+  ],
+  "status": "in service",
+  "readyForService": "2022",
+  "lengthKm": 1491,
+  "sourceUrl": "https://www.gci.com/aleutians",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Kodiak, Alaska, United States",
+    "lat": 57.81989,
+    "lon": -152.35464,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Larsen Bay, Alaska, United States",
+    "lat": 57.53777,
+    "lon": -153.98388,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Chignik Bay, Alaska, United States",
+    "lat": 56.3071,
+    "lon": -158.37669,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Sand Point, Alaska, United States",
+    "lat": 55.34283,
+    "lon": -160.49974,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "King Cove, Alaska, United States",
+    "lat": 55.05932,
+    "lon": -162.31357,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Dutch Harbor, Unalaska, Alaska, United States",
+    "lat": 53.91549,
+    "lon": -166.5034,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Akutan, Alaska, United States",
+    "lat": 54.13331,
+    "lon": -165.77575,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "branches": [
+   {
+    "landing": 6,
+    "between": [
+     4,
+     5
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Opened in stages from 2022 to 2025. Cold Bay, False Pass, Perryville, Chignik Lagoon, Ouzinkie and Port Lions are licensed but their opening was not confirmed, so they are left out."
+ },
+ {
+  "name": "Kodiak-Kenai Fiber Link",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-194A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Homer, Alaska, United States",
+    "lat": 59.63864,
+    "lon": -151.54662,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Kodiak, Alaska, United States",
+    "lat": 57.82021,
+    "lon": -152.354,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Only the Homer to Kodiak part is recorded, from the US federal cable layer. Links towards Seward and Kenai may exist. No source was found for the start date."
+ },
+ {
+  "name": "Quintillion Subsea Cable Network",
+  "aliases": [
+   "Quintillion"
+  ],
+  "status": "in service",
+  "readyForService": "2017-12",
+  "lengthKm": 1900,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-632A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Nome, Alaska, United States",
+    "lat": 64.48563,
+    "lon": -165.32073,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Oliktok Point (Prudhoe Bay), Alaska, United States",
+    "lat": 70.51081,
+    "lon": -149.86904,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Kotzebue, Alaska, United States",
+    "lat": 66.898,
+    "lon": -162.59974,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Point Hope, Alaska, United States",
+    "lat": 68.34379,
+    "lon": -166.71938,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Wainwright, Alaska, United States",
+    "lat": 70.63788,
+    "lon": -160.03927,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Utqiaġvik, Alaska, United States",
+    "lat": 71.26782,
+    "lon": -156.84536,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The licence names Prudhoe Bay; the charted shore end is at Oliktok Point, about 60 km to the west. The start date is reported at https://subtelforum.com/quintillion-subsea-cable-system-launched/"
+ },
+ {
+  "name": "Hawaii Island Fibre Network (HIFN)",
+  "aliases": [
+   "HIFN",
+   "Hawaiian Islands Fiber Network"
+  ],
+  "status": "in service",
+  "readyForService": "1997-06",
+  "lengthKm": 640,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-22-648A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Wailua, Kauai, Hawaii, United States",
+    "lat": 22.02368,
+    "lon": -159.33897,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Makaha, Oahu, Hawaii, United States",
+    "lat": 21.47669,
+    "lon": -158.22198,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Sandy Beach, Oahu, Hawaii, United States",
+    "lat": 21.28507,
+    "lon": -157.66815,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Mokapu Beach, Kihei, Maui, Hawaii, United States",
+    "lat": 20.6929,
+    "lon": -156.44477,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Spencer Beach, Kawaihae, Hawaii, United States",
+    "lat": 20.02388,
+    "lon": -155.82246,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Kaunakakai, Molokai, Hawaii, United States",
+    "lat": 21.08578,
+    "lon": -157.02203,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Manele Bay, Lanai, Hawaii, United States",
+    "lat": 20.74152,
+    "lon": -156.90043,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/13237007"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 5,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Manele Bay is a place-name point; the rest are charted shore ends."
+ },
+ {
+  "name": "Paniolo Cable System",
+  "aliases": [
+   "Paniolo"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-21-993A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Kekaha, Kauai, Hawaii, United States",
+    "lat": 21.97001,
+    "lon": -159.72414,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Makaha, Oahu, Hawaii, United States",
+    "lat": 21.47677,
+    "lon": -158.22011,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Hawaii Kai, Oahu, Hawaii, United States",
+    "lat": 21.28793,
+    "lon": -157.66861,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Kaunakakai, Molokai, Hawaii, United States",
+    "lat": 21.08939,
+    "lon": -157.02255,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5848652"
+   },
+   {
+    "place": "Lahaina, Maui, Hawaii, United States",
+    "lat": 20.90111,
+    "lon": -156.68448,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Makena, Maui, Hawaii, United States",
+    "lat": 20.6638,
+    "lon": -156.44181,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Kawaihae, Hawaii, United States",
+    "lat": 20.03833,
+    "lon": -155.83651,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "confidence": "high",
+  "note": "Kaunakakai is placed in the town. No source was found for the start date."
+ },
+ {
+  "name": "Hawaii Inter-Island Cable System (HICS)",
+  "aliases": [
+   "HICS"
+  ],
+  "status": "in service",
+  "readyForService": "1994-07",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-24-821A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Wailua, Kauai, Hawaii, United States",
+    "lat": 22.0253,
+    "lon": -159.33909,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Ko Olina, Oahu, Hawaii, United States",
+    "lat": 21.35225,
+    "lon": -158.13056,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Sandy Beach, Oahu, Hawaii, United States",
+    "lat": 21.28861,
+    "lon": -157.66814,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Mokapu Beach, Kihei, Maui, Hawaii, United States",
+    "lat": 20.69236,
+    "lon": -156.44496,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Kawaihae, Hawaii, United States",
+    "lat": 20.02396,
+    "lon": -155.82266,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "confidence": "high"
+ },
+ {
+  "name": "Airraq",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2025-05",
+  "sourceUrl": "https://www.akbizmag.com/industry/telecom-tech/gci-declares-airraq-network-phase-one-complete/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Dillingham, Alaska, United States",
+    "lat": 59.03972,
+    "lon": -158.4575,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5860695"
+   },
+   {
+    "place": "Platinum, Alaska, United States",
+    "lat": 59.01306,
+    "lon": -161.81639,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5871730"
+   },
+   {
+    "place": "Eek, Alaska, United States",
+    "lat": 60.21889,
+    "lon": -162.02444,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5861393"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "medium",
+  "note": "The first phase, from Dillingham past Platinum to Eek and overland to Bethel, opened in May 2025 and was declared complete in February 2026. Quinhagak and Togiak are still being built. All three points are the towns; Eek lies up a river from the coast."
+ },
+ {
+  "name": "Prat",
+  "aliases": [
+   "Cable Prat"
+  ],
+  "status": "in service",
+  "readyForService": "2021-12",
+  "lengthKm": 3500,
+  "sourceUrl": "https://www.trendtic.cl/2021/12/inauguran-en-arica-cable-de-fibra-optica-submarino/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Arica, Chile",
+    "lat": -18.47552,
+    "lon": -70.30058,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3899361"
+   },
+   {
+    "place": "Iquique, Chile",
+    "lat": -20.21326,
+    "lon": -70.15027,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3887127"
+   },
+   {
+    "place": "Tocopilla, Chile",
+    "lat": -22.09198,
+    "lon": -70.19792,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3869716"
+   },
+   {
+    "place": "Antofagasta, Chile",
+    "lat": -23.65094,
+    "lon": -70.39752,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3899539"
+   },
+   {
+    "place": "Caldera, Chile",
+    "lat": -27.06812,
+    "lon": -70.81921,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3897322"
+   },
+   {
+    "place": "La Serena, Chile",
+    "lat": -29.90591,
+    "lon": -71.25014,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3884373"
+   },
+   {
+    "place": "Valparaíso, Chile",
+    "lat": -33.036,
+    "lon": -71.62963,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3868626"
+   },
+   {
+    "place": "San Antonio, Chile",
+    "lat": -33.59473,
+    "lon": -71.60746,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3872395"
+   },
+   {
+    "place": "Constitución, Chile",
+    "lat": -35.33321,
+    "lon": -72.41156,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3893726"
+   },
+   {
+    "place": "Talcahuano (Concepción), Chile",
+    "lat": -36.72494,
+    "lon": -73.11684,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3870282"
+   },
+   {
+    "place": "Puerto Saavedra, Chile",
+    "lat": -38.78702,
+    "lon": -73.39713,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3874937"
+   },
+   {
+    "place": "Puerto Montt, Chile",
+    "lat": -41.4693,
+    "lon": -72.94237,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3874960"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "confidence": "medium",
+  "note": "All twelve landings are placed in the named port towns; the beaches were not found. The La Serena and San Antonio points are city centres 3 to 4 km inland. The operator’s announcement names eleven of them, and Tocopilla comes from an encyclopedia."
+ },
+ {
+  "name": "Fibra Óptica Austral (FOA)",
+  "aliases": [
+   "FOA",
+   "Fibra Óptica Austral"
+  ],
+  "status": "in service",
+  "readyForService": "2020",
+  "sourceUrl": "https://es.wikipedia.org/wiki/Fibra_%C3%93ptica_Austral",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Puerto Montt, Chile",
+    "lat": -41.4693,
+    "lon": -72.94237,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3874960"
+   },
+   {
+    "place": "Puerto Williams, Chile",
+    "lat": -54.93355,
+    "lon": -67.60963,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3874926"
+   },
+   {
+    "place": "Caleta Tortel, Chile",
+    "lat": -47.79874,
+    "lon": -73.5363,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3869485"
+   },
+   {
+    "place": "Punta Arenas, Chile",
+    "lat": -53.16282,
+    "lon": -70.90922,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3874787"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "All four landings are placed in the named towns. Whether Punta Arenas and Caleta Tortel sit on spurs or on the main line was not confirmed."
+ },
+ {
+  "name": "Malbec",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2021-06",
+  "lengthKm": 2600,
+  "sourceUrl": "https://pt.wikipedia.org/wiki/Malbec_(cabo_submarino)",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Praia Grande (Santos), Brazil",
+    "lat": -24.00583,
+    "lon": -46.40278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3452465"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48727,
+    "lon": -56.71015,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1472876782"
+   },
+   {
+    "place": "Recreio dos Bandeirantes, Rio de Janeiro, Brazil",
+    "lat": -23.02823,
+    "lon": -43.46418,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/372177028"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The Las Toninas and Rio de Janeiro points are those of neighbouring cables on the same beaches; Praia Grande is placed in the town. The new branch to Balneário Pinhal in southern Brazil is due in 2027 and is left out."
+ },
+ {
+  "name": "Saint-Pierre-et-Miquelon Cable (SPM)",
+  "aliases": [
+   "Câble sous-marin SPM"
+  ],
+  "status": "in service",
+  "readyForService": "2018-05",
+  "sourceUrl": "https://fr.wikipedia.org/wiki/C%C3%A2ble_sous-marin_SPM",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Lamaline, Newfoundland, Canada",
+    "lat": 46.85355,
+    "lon": -55.80715,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Saint-Pierre, Saint Pierre and Miquelon",
+    "lat": 46.77185,
+    "lon": -56.16088,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Miquelon, Saint Pierre and Miquelon",
+    "lat": 47.10027,
+    "lon": -56.37542,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   },
+   {
+    "place": "Fortune, Newfoundland, Canada",
+    "lat": 47.07817,
+    "lon": -55.8123,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:shomcables&outputFormat=application/json"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "high",
+  "note": "All four points are cable ends charted by the French hydrographic office."
+ },
+ {
+  "name": "IRIS",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2023-03",
+  "lengthKm": 1700,
+  "sourceUrl": "https://www.subcom.com/documents/2022/Farice_IRIS_Marine_Installation_SubCom_23MAY2022.pdf",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Þorlákshöfn, Iceland",
+    "lat": 63.85591,
+    "lon": -21.38337,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3412589"
+   },
+   {
+    "place": "Ballyloughane, Galway, Ireland",
+    "lat": 53.27861,
+    "lon": -9.02417,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2961836"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The cable lands on the beach at Þorlákshöfn, placed here in the town, and at Ballyloughane east of Galway, placed at Renmore House beside it."
+ },
+ {
+  "name": "Anjana",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2025-12",
+  "lengthKm": 7121,
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-578A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Myrtle Beach, South Carolina, United States",
+    "lat": 33.68906,
+    "lon": -78.88669,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/4588718"
+   },
+   {
+    "place": "Santander, Spain",
+    "lat": 43.46589,
+    "lon": -3.80493,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3109718"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Runs under a temporary US authority granted in December 2025 and renewed in June 2026. Both ends are placed in the towns; the beaches were not found."
+ },
+ {
+  "name": "CANTAT-3 (Faroe Islands to Denmark)",
+  "aliases": [
+   "CANTAT-3"
+  ],
+  "status": "in service",
+  "readyForService": "1994",
+  "sourceUrl": "https://en.wikipedia.org/wiki/CANTAT-3",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Tjørnuvík, Faroe Islands",
+    "lat": 62.28896,
+    "lon": -7.14555,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2611614"
+   },
+   {
+    "place": "Blaabjerg, Denmark",
+    "lat": 55.76847,
+    "lon": 8.17683,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/13920971205"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "Only the remaining eastern part is recorded. It is run by the Faroese operator for North Sea oil platforms, and carries no normal international traffic; the branches to the platforms and to Sylt were not drawn. The Canadian, Icelandic and British ends are closed."
+ },
+ {
+  "name": "Saba, Statia Cable System (SSCS)",
+  "aliases": [
+   "SSCS"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.thedailyherald.sx/islands/completed-sea-cable-benefits-saba-statia",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Great Bay Beach, Philipsburg, Sint Maarten",
+    "lat": 18.026,
+    "lon": -63.04582,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3513392"
+   },
+   {
+    "place": "Fort Bay, Saba, Caribbean Netherlands",
+    "lat": 17.61623,
+    "lon": -63.25165,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3513739"
+   },
+   {
+    "place": "Oranjestad, Sint Eustatius, Caribbean Netherlands",
+    "lat": 17.48303,
+    "lon": -62.9864,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3513426"
+   },
+   {
+    "place": "Basseterre, Saint Kitts and Nevis",
+    "lat": 17.2955,
+    "lon": -62.72499,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3575551"
+   },
+   {
+    "place": "Gustavia, Saint Barthélemy",
+    "lat": 17.895,
+    "lon": -62.851,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3579132"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "confidence": "medium",
+  "note": "The islands come from a government statement; the order between them is inferred. A second press report gives the beach manhole on Great Bay Beach, landed in December 2013. All points are the island ports or towns. The links were being finished in 2014, but no opening date was found."
+ },
+ {
+  "name": "CARCIP Grenadines Cable",
+  "aliases": [
+   "CARCIP"
+  ],
+  "status": "in service",
+  "readyForService": "2019",
+  "sourceUrl": "https://www.searchlight.vc/press-release/2019/05/30/subsea-fiber-optic-cable-connecting-grenada-st-lucia-and-svg-arrives-at-kingstown/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Kingstown, Saint Vincent and the Grenadines",
+    "lat": 13.15527,
+    "lon": -61.22742,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577887"
+   },
+   {
+    "place": "Port Elizabeth, Bequia, Saint Vincent and the Grenadines",
+    "lat": 13.01102,
+    "lon": -61.23548,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577844"
+   },
+   {
+    "place": "Mustique, Saint Vincent and the Grenadines",
+    "lat": 12.87716,
+    "lon": -61.18308,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577867"
+   },
+   {
+    "place": "Canouan, Saint Vincent and the Grenadines",
+    "lat": 12.71608,
+    "lon": -61.32581,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577940"
+   },
+   {
+    "place": "Clifton, Union Island, Saint Vincent and the Grenadines",
+    "lat": 12.59706,
+    "lon": -61.41739,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577925"
+   },
+   {
+    "place": "Hillsborough, Carriacou, Grenada",
+    "lat": 12.48292,
+    "lon": -61.45597,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3580215"
+   },
+   {
+    "place": "Saint George’s, Grenada",
+    "lat": 12.05288,
+    "lon": -61.75226,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3579925"
+   },
+   {
+    "place": "Owia, Saint Vincent and the Grenadines",
+    "lat": 13.37599,
+    "lon": -61.14359,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/8287554122"
+   },
+   {
+    "place": "Chateaubelair, Saint Vincent and the Grenadines",
+    "lat": 13.29069,
+    "lon": -61.24043,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3577933"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "links": [
+   [
+    7,
+    8
+   ]
+  ],
+  "confidence": "low",
+  "note": "A government and Digicel network. The islands are named by the press and were reported connected in mid-2019; the order between them is inferred from the map and each point is the main village of its island. A link to Saint Lucia was planned; its landing was not found, so it is left out."
+ },
+ {
+  "name": "Global West",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "San Luis Obispo County coast, California, United States",
+    "lat": 35.40665,
+    "lon": -120.8728,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Santa Barbara, California, United States",
+    "lat": 34.38751,
+    "lon": -119.70615,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Santa Barbara, California, United States",
+    "lat": 34.40127,
+    "lon": -119.6967,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Manhattan Beach, California, United States",
+    "lat": 33.89421,
+    "lon": -118.41615,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Manhattan Beach, California, United States",
+    "lat": 33.89431,
+    "lon": -118.41613,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "San Diego, California, United States",
+    "lat": 32.80271,
+    "lon": -117.26433,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Place names are the nearest coastal places to the charted shore ends. A part north of San Luis Obispo is not in the source and is left out. No source was found for the start date."
+ },
+ {
+  "name": "San Francisco Bay Fiber",
+  "aliases": [
+   "San Francisco Bay Fiber Optic Cable",
+   "SFBFOC"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Brisbane, San Francisco Bay, California, United States",
+    "lat": 37.68747,
+    "lon": -122.38995,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "San Leandro, San Francisco Bay, California, United States",
+    "lat": 37.68729,
+    "lon": -122.18081,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Place names are the nearest coastal places to the charted shore ends. No source was found for the start date."
+ },
+ {
+  "name": "Gulf of Mexico Fiber Optic Network (Tampnet)",
+  "aliases": [
+   "Tampnet Gulf of Mexico"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Freeport, Texas, United States",
+    "lat": 28.91031,
+    "lon": -95.3372,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Pascagoula, Mississippi, United States",
+    "lat": 30.32035,
+    "lon": -88.49436,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Built to serve offshore oil platforms, which are not drawn. The two ends are charted shore ends. No source was found for the start date."
+ },
+ {
+  "name": "Connected Coast",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2022-06",
+  "sourceUrl": "https://www.connectedcoast.ca/2023-year-in-review/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Tlell, Haida Gwaii, British Columbia, Canada",
+    "lat": 53.55744,
+    "lon": -131.92883,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Bonilla Island Lighthouse, British Columbia, Canada",
+    "lat": 53.4955,
+    "lon": -130.63984,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Kitkatla (Lach Klan), Dolphin Island, British Columbia, Canada",
+    "lat": 53.7954,
+    "lon": -130.42493,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Oona River, Porcher Island, British Columbia, Canada",
+    "lat": 53.94127,
+    "lon": -130.2481,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Ridley Island, Prince Rupert, British Columbia, Canada",
+    "lat": 54.2223,
+    "lon": -130.31523,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6122248"
+   },
+   {
+    "place": "Lax Kw’alaams, British Columbia, Canada",
+    "lat": 54.55581,
+    "lon": -130.43655,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Hartley Bay, British Columbia, Canada",
+    "lat": 53.42319,
+    "lon": -129.24641,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Kitamaat Village, British Columbia, Canada",
+    "lat": 53.97436,
+    "lon": -128.64986,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5992983"
+   },
+   {
+    "place": "Butedale, Princess Royal Island, British Columbia, Canada",
+    "lat": 53.16189,
+    "lon": -128.69543,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Boat Bluff Lighthouse, British Columbia, Canada",
+    "lat": 52.64289,
+    "lon": -128.52386,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/9609819"
+   },
+   {
+    "place": "Klemtu, British Columbia, Canada",
+    "lat": 52.5885,
+    "lon": -128.52133,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5993349"
+   },
+   {
+    "place": "Ivory Island Lighthouse, British Columbia, Canada",
+    "lat": 52.26979,
+    "lon": -128.4063,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/9609813"
+   },
+   {
+    "place": "McInnes Island Lighthouse, British Columbia, Canada",
+    "lat": 52.26113,
+    "lon": -128.72226,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Dryad Point Lighthouse, British Columbia, Canada",
+    "lat": 52.18513,
+    "lon": -128.11208,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/9609810"
+   },
+   {
+    "place": "Denny Island, Coast Guard station, British Columbia, Canada",
+    "lat": 52.15385,
+    "lon": -128.12444,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Bella Bella, British Columbia, Canada",
+    "lat": 52.16179,
+    "lon": -128.14253,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Denny Island, ferry landing (Shearwater), British Columbia, Canada",
+    "lat": 52.15038,
+    "lon": -128.0918,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Kaiete Point, King Island, British Columbia, Canada",
+    "lat": 52.06339,
+    "lon": -127.95286,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Cousins Inlet (Boscowitz Point), British Columbia, Canada",
+    "lat": 52.26665,
+    "lon": -127.7901,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Martin Valley, British Columbia, Canada",
+    "lat": 52.35804,
+    "lon": -127.72151,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Ocean Falls, British Columbia, Canada",
+    "lat": 52.35232,
+    "lon": -127.69266,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Bella Coola, British Columbia, Canada",
+    "lat": 52.37639,
+    "lon": -126.78982,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Addenbroke Island Lighthouse, British Columbia, Canada",
+    "lat": 51.60341,
+    "lon": -127.86429,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Duncanby Landing, British Columbia, Canada",
+    "lat": 51.40428,
+    "lon": -127.64764,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Katit, Rivers Inlet, British Columbia, Canada",
+    "lat": 51.68178,
+    "lon": -127.25795,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Egg Island Lighthouse, British Columbia, Canada",
+    "lat": 51.24988,
+    "lon": -127.8322,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/9609804"
+   },
+   {
+    "place": "Pine Island Lighthouse, British Columbia, Canada",
+    "lat": 50.97521,
+    "lon": -127.72856,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Scarlett Point Lighthouse, Balaklava Island, British Columbia, Canada",
+    "lat": 50.85966,
+    "lon": -127.61407,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Port Hardy, British Columbia, Canada",
+    "lat": 50.72118,
+    "lon": -127.48819,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Cluxewe, British Columbia, Canada",
+    "lat": 50.61277,
+    "lon": -127.17135,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Pulteney Point Lighthouse, Malcolm Island, British Columbia, Canada",
+    "lat": 50.63041,
+    "lon": -127.15531,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Hyde Creek, British Columbia, Canada",
+    "lat": 50.58587,
+    "lon": -127.00968,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Port McNeill, British Columbia, Canada",
+    "lat": 50.587,
+    "lon": -127.06911,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Alert Bay, Cormorant Island, British Columbia, Canada",
+    "lat": 50.57699,
+    "lon": -126.91788,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Telegraph Cove, British Columbia, Canada",
+    "lat": 50.54961,
+    "lon": -126.82567,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Port Neville, British Columbia, Canada",
+    "lat": 50.49227,
+    "lon": -126.08655,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Sayward, British Columbia, Canada",
+    "lat": 50.39716,
+    "lon": -125.96093,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Chatham Point Lighthouse, British Columbia, Canada",
+    "lat": 50.33556,
+    "lon": -125.45282,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Blind Channel, West Thurlow Island, British Columbia, Canada",
+    "lat": 50.41393,
+    "lon": -125.5028,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Granite Bay, Quadra Island, British Columbia, Canada",
+    "lat": 50.23975,
+    "lon": -125.31002,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Elk Bay, British Columbia, Canada",
+    "lat": 50.24756,
+    "lon": -125.39879,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Sointula, Malcolm Island, British Columbia, Canada",
+    "lat": 50.62835,
+    "lon": -127.01799,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Mitchell Bay, Malcolm Island, British Columbia, Canada",
+    "lat": 50.6298,
+    "lon": -126.85056,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Echo Bay, Gilford Island, British Columbia, Canada",
+    "lat": 50.75197,
+    "lon": -126.50021,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Shawl Bay, British Columbia, Canada",
+    "lat": 50.84909,
+    "lon": -126.57464,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Kingcome Inlet, British Columbia, Canada",
+    "lat": 50.93749,
+    "lon": -126.21014,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Compton Island, British Columbia, Canada",
+    "lat": 50.5959,
+    "lon": -126.68874,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Harbledown Island, British Columbia, Canada",
+    "lat": 50.59758,
+    "lon": -126.59711,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Health Bay, Gilford Island, British Columbia, Canada",
+    "lat": 50.69552,
+    "lon": -126.60095,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Open Bay, Quadra Island, British Columbia, Canada",
+    "lat": 50.13537,
+    "lon": -125.19383,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Bold Point, Quadra Island, British Columbia, Canada",
+    "lat": 50.17193,
+    "lon": -125.16059,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Surge Narrows, Read Island, British Columbia, Canada",
+    "lat": 50.22686,
+    "lon": -125.11133,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Heriot Bay, Quadra Island, British Columbia, Canada",
+    "lat": 50.10298,
+    "lon": -125.21043,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Whaletown, Cortes Island, British Columbia, Canada",
+    "lat": 50.11053,
+    "lon": -125.05597,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Mansons Landing (Smelt Bay), Cortes Island, British Columbia, Canada",
+    "lat": 50.03357,
+    "lon": -124.99477,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Stories Beach, British Columbia, Canada",
+    "lat": 49.91594,
+    "lon": -125.18386,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Bliss Landing, British Columbia, Canada",
+    "lat": 50.03427,
+    "lon": -124.81882,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Lund, British Columbia, Canada",
+    "lat": 49.98233,
+    "lon": -124.76347,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Squirrel Cove, Cortes Island, British Columbia, Canada",
+    "lat": 50.12397,
+    "lon": -124.92074,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Seaford, Cortes Island, British Columbia, Canada",
+    "lat": 50.08829,
+    "lon": -124.89927,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Refuge Cove, West Redonda Island, British Columbia, Canada",
+    "lat": 50.12421,
+    "lon": -124.83871,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Campbell River, British Columbia, Canada",
+    "lat": 50.02585,
+    "lon": -125.24001,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Williams Beach, British Columbia, Canada",
+    "lat": 49.78664,
+    "lon": -124.99222,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Comox, British Columbia, Canada",
+    "lat": 49.68039,
+    "lon": -124.88259,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Hornby Island, British Columbia, Canada",
+    "lat": 49.51142,
+    "lon": -124.70288,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Denman Island, British Columbia, Canada",
+    "lat": 49.49611,
+    "lon": -124.71404,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Bowser, British Columbia, Canada",
+    "lat": 49.43478,
+    "lon": -124.66477,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Qualicum Beach, British Columbia, Canada",
+    "lat": 49.35762,
+    "lon": -124.43325,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Nanoose Bay, British Columbia, Canada",
+    "lat": 49.25451,
+    "lon": -124.12958,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Gabriola Island, British Columbia, Canada",
+    "lat": 49.17247,
+    "lon": -123.86441,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Vancouver, British Columbia, Canada",
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6173331"
+   },
+   {
+    "place": "Metlakatla, British Columbia, Canada",
+    "lat": 54.34058,
+    "lon": -130.43466,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Tom Island, Grenville Channel, British Columbia, Canada",
+    "lat": 53.54322,
+    "lon": -129.60573,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6167427"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    15,
+    17
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    18,
+    21
+   ],
+   [
+    17,
+    22
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    23,
+    25
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    29,
+    30
+   ],
+   [
+    29,
+    31
+   ],
+   [
+    30,
+    32
+   ],
+   [
+    32,
+    31
+   ],
+   [
+    31,
+    33
+   ],
+   [
+    33,
+    34
+   ],
+   [
+    34,
+    35
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    36,
+    37
+   ],
+   [
+    37,
+    38
+   ],
+   [
+    37,
+    39
+   ],
+   [
+    39,
+    40
+   ],
+   [
+    32,
+    41
+   ],
+   [
+    41,
+    42
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    43,
+    44
+   ],
+   [
+    44,
+    45
+   ],
+   [
+    42,
+    46
+   ],
+   [
+    46,
+    47
+   ],
+   [
+    47,
+    48
+   ],
+   [
+    49,
+    50
+   ],
+   [
+    50,
+    51
+   ],
+   [
+    49,
+    52
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    53,
+    54
+   ],
+   [
+    54,
+    55
+   ],
+   [
+    54,
+    56
+   ],
+   [
+    56,
+    57
+   ],
+   [
+    56,
+    58
+   ],
+   [
+    59,
+    60
+   ],
+   [
+    61,
+    55
+   ],
+   [
+    55,
+    62
+   ],
+   [
+    62,
+    63
+   ],
+   [
+    63,
+    64
+   ],
+   [
+    64,
+    65
+   ],
+   [
+    65,
+    66
+   ],
+   [
+    66,
+    67
+   ],
+   [
+    67,
+    68
+   ],
+   [
+    68,
+    69
+   ],
+   [
+    69,
+    70
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 71,
+    "between": [
+     4,
+     5
+    ]
+   },
+   {
+    "landing": 72,
+    "between": [
+     3,
+     6
+    ]
+   },
+   {
+    "landing": 59,
+    "between": [
+     56,
+     58
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Only the parts the operator reports as active are recorded: the north coast with Haida Gwaii, the central coast, Johnstone Strait, the Broughton and Discovery islands, and the Strait of Georgia to Vancouver. The west coast of Vancouver Island, the Sunshine Coast, the southern Gulf Islands and the Texada spur were laid later, and no statement was found that they are in service. The short hop from Digby Island to Prince Rupert is left out because its ends were not found. Landings with beach precision are the ends of the strips of seabed that the province granted for the cable; where a reserve or harbour interrupts the strip, the village, lighthouse or island is used. The first community was connected in June 2022."
+ },
+ {
+  "name": "KetchCan1",
+  "aliases": [
+   "KetchCan1 Submarine Fiber Cable System"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Ketchikan, Alaska, United States",
+    "lat": 55.29352,
+    "lon": -131.53894,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Ridley Island, Prince Rupert, British Columbia, Canada",
+    "lat": 54.23302,
+    "lon": -130.33363,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "The Canadian end is the shore end of the strip of seabed that British Columbia granted between Ketchikan and Ridley Island. No source was found for the start date."
+ },
+ {
+  "name": "AmeriCan-1",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "1999-12",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-882A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Seattle, Washington, United States",
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5809844"
+   },
+   {
+    "place": "Fleming Bay, Esquimalt, British Columbia, Canada",
+    "lat": 48.42088,
+    "lon": -123.41153,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Cordova Bay, Saanich, British Columbia, Canada",
+    "lat": 48.51954,
+    "lon": -123.36664,
+    "precision": "beach",
+    "coordinateSource": "https://openmaps.gov.bc.ca/geo/pub/WHSE_TANTALIS.TA_CROWN_TENURES_SVW/ows"
+   },
+   {
+    "place": "Vancouver, British Columbia, Canada",
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6173331"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "medium",
+  "note": "The US regulator names only Seattle and Vancouver, and both are placed in the cities because their shore ends were not found. The strip of seabed that British Columbia granted for Cordova Bay, Fleming Bay and Whidbey Island meets this cable in the US federal layer at the border, which gives two shore ends near Victoria; the part between them is on land. It runs under a temporary US authority while its licence is renewed."
+ },
+ {
+  "name": "TMX-5",
+  "aliases": [
+   "Telmex TMX-5"
+  ],
+  "status": "in service",
+  "readyForService": "2025-09",
+  "lengthKm": 383,
+  "sourceUrl": "https://dplnews.com/telmex-pone-en-operacion-cable-submarino-tmx-5-mexico/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "San José del Cabo, Mexico",
+    "lat": 23.05406,
+    "lon": -109.70367,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3986172"
+   },
+   {
+    "place": "Mazatlán, Mexico",
+    "lat": 23.22163,
+    "lon": -106.41885,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3996322"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Both landings are placed in the named cities; the beaches are not known."
+ },
+ {
+  "name": "TELUS North Shore Submarine Cable",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2026-02",
+  "lengthKm": 125,
+  "sourceUrl": "https://subtelforum.com/telus-north-shore-submarine-cable-commissioned/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Sept-Îles, Canada",
+    "lat": 50.20011,
+    "lon": -66.38208,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6144312"
+   },
+   {
+    "place": "Sainte-Anne-des-Monts, Canada",
+    "lat": 49.12402,
+    "lon": -66.49243,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6137749"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The operator announced that the cable was in service on 5 February 2026. Both landings are placed in the named towns."
+ },
+ {
+  "name": "Eastern Arctic Undersea Fibre Optic Network (EAUFON)",
+  "aliases": [
+   "EAUFON",
+   "Kativik cable",
+   "Nunavik fibre network"
+  ],
+  "status": "in service",
+  "readyForService": "2022-06",
+  "sourceUrl": "https://nunatsiaq.com/stories/article/nunavik-fibre-optic-project-entering-final-stage-krg/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Chisasibi, Canada",
+    "lat": 53.78333,
+    "lon": -78.9,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5921588"
+   },
+   {
+    "place": "Puvirnituq, Canada",
+    "lat": 60.03566,
+    "lon": -77.27406,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6114471"
+   },
+   {
+    "place": "Deception Bay, Canada",
+    "lat": 62.16737,
+    "lon": -74.6989,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5889821"
+   },
+   {
+    "place": "Kuujjuaraapik, Canada",
+    "lat": 55.2759,
+    "lon": -77.76243,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5994519"
+   },
+   {
+    "place": "Umiujaq, Canada",
+    "lat": 56.55305,
+    "lon": -76.54947,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6171824"
+   },
+   {
+    "place": "Inukjuak, Canada",
+    "lat": 58.45468,
+    "lon": -78.10139,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5983577"
+   },
+   {
+    "place": "Akulivik, Canada",
+    "lat": 60.80056,
+    "lon": -78.19935,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5882994"
+   },
+   {
+    "place": "Ivujivik, Canada",
+    "lat": 62.41737,
+    "lon": -77.91592,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5984875"
+   },
+   {
+    "place": "Salluit, Canada",
+    "lat": 62.20411,
+    "lon": -75.64344,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6139393"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     1,
+     2
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The year is that of the first phase, from Chisasibi to Puvirnituq (https://nunatsiaq.com/stories/article/nunaviks-hudson-coast-communities-get-fibre-optic-connection/); the part to Deception Bay followed and was described as mostly complete in August 2025. All landings are placed in the villages; Chisasibi lies on the La Grande river, some kilometres from the coast. The Ungava Bay part is not built yet and is left out."
+ },
+ {
+  "name": "Suriname-Guyana Submarine Cable System (SG-SCS)",
+  "aliases": [
+   "SG-SCS"
+  ],
+  "status": "in service",
+  "readyForService": "2010-07",
+  "lengthKm": 1240,
+  "sourceUrl": "https://kaieteurnewsonline.com/2010/07/30/as-gtt-launches-us30m-fiber-optic-cable/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Kingston, Georgetown, Guyana",
+    "lat": 6.82273,
+    "lon": -58.16319,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3377852"
+   },
+   {
+    "place": "Totness, Suriname",
+    "lat": 5.87618,
+    "lon": -56.32572,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3382867"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "The cable also runs to Trinidad, but no open source names the landing there, so that part is missing from this record. The installer describes the main line as Trinidad to Guyana with a branch to Suriname, and the length is that of the whole system. The shore end at the Kingston seawall is described at https://kaieteurnewsonline.com/2010/01/07/ ; the landing at Totness comes from the Dutch Wikipedia article on Suriname."
+ },
+ {
+  "name": "San Andrés Isla Tolú Submarine Cable (SAIT)",
+  "aliases": [
+   "SAIT",
+   "San Andrés–Tolú cable"
+  ],
+  "status": "in service",
+  "readyForService": "2010-12",
+  "lengthKm": 826,
+  "sourceUrl": "https://www.mintic.gov.co/portal/715/w3-article-1023.html",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Tolú, Colombia",
+    "lat": 9.52392,
+    "lon": -75.58139,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3666939"
+   },
+   {
+    "place": "Spratt Bight, San Andrés, Colombia",
+    "lat": 12.58706,
+    "lon": -81.6986,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/28185601"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The ministry names the two station towns, not the beaches; the San Andrés point is the beach used by a neighbouring cable. The ministry’s project page gives an operating contract up to December 2025; a later status was not found."
+ },
+ {
+  "name": "FibraLink",
+  "aliases": [
+   "Fibralink"
+  ],
+  "status": "in service",
+  "readyForService": "2006-04",
+  "sourceUrl": "https://www.lightwaveonline.com/network-design/article/16670375/alcatel-columbus-communications-inaugurate-jamaicas-fibralink-submarine-network",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Puerto Plata, Dominican Republic",
+    "lat": 19.79344,
+    "lon": -70.6884,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3493175"
+   },
+   {
+    "place": "Bull Bay, Jamaica",
+    "lat": 17.94822,
+    "lon": -76.70197,
+    "precision": "beach",
+    "coordinateSource": "https://websitearchive2020.nepa.gov.jm/new/services_products/applications/eias/docs/misc/FibraLink/FibraLink%20EIA%20for%20Cable%20Laying.pdf"
+   },
+   {
+    "place": "Tower Isle, Ocho Rios, Jamaica",
+    "lat": 18.42138,
+    "lon": -77.04207,
+    "precision": "beach",
+    "coordinateSource": "https://websitearchive2020.nepa.gov.jm/new/services_products/applications/eias/docs/misc/FibraLink/FibraLink%20EIA%20for%20Cable%20Laying.pdf"
+   },
+   {
+    "place": "Great River, Montego Bay, Jamaica",
+    "lat": 18.44998,
+    "lon": -77.98588,
+    "precision": "beach",
+    "coordinateSource": "https://websitearchive2020.nepa.gov.jm/new/services_products/applications/eias/docs/misc/FibraLink/FibraLink%20EIA%20for%20Cable%20Laying.pdf"
+   },
+   {
+    "place": "Kaliko Beach, Haiti",
+    "lat": 18.8687,
+    "lon": -72.6151,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/165293223"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The Jamaican points are the landing sites in the environmental assessment of 2005. It describes two separate cables into Jamaica and a coastal link to Montego Bay, with the far end in the Bahamas; the press names Puerto Plata as the far end when the network opened, so the two links from there are inferred. The Haitian extension was announced in 2012 as a 200 km cable to this system; that it is the cable reported at the Kaliko Beach hotel in 2024 (https://subtelforum.com/digicel-faces-submarine-cable-failure-amid-legal-dispute/), and the place where it joins, are inferred."
+ },
+ {
+  "name": "Lynn Canal Fiber",
+  "aliases": [
+   "AP&T Lynn Canal fiber-optic cable"
+  ],
+  "status": "in service",
+  "readyForService": "2017-01",
+  "lengthKm": 138,
+  "sourceUrl": "https://khns.org/apt-unveils-faster-internet-packages-following-fiber-optic-project/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Lena Point, Juneau, Alaska, United States",
+    "lat": 58.39553,
+    "lon": -134.77702,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5555018"
+   },
+   {
+    "place": "Lutak Inlet, Haines, Alaska, United States",
+    "lat": 59.30278,
+    "lon": -135.50083,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5555440"
+   },
+   {
+    "place": "Smugglers Cove, Skagway, Alaska, United States",
+    "lat": 59.45583,
+    "lon": -135.33361,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5557376"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "medium",
+  "note": "The three landing places are named at https://khns.org/fiber-optic-cable-aimed-at-improving-internet-to-be-installed-this-month/ ; the points are the named cape, inlet and cove, not the manholes. At Haines the cable came ashore near the ferry terminal on the Lutak Highway, some 3 km from the point used. The cable was laid in September 2016; the month given is when customers were first reported to be using it."
+ },
+ {
+  "name": "SEALink",
+  "aliases": [
+   "Southeast Alaska Link",
+   "AP&T SEALink"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 344,
+  "sourceUrl": "https://www.krbd.org/2022/11/07/apt-completes-214-mile-fiber-optic-cable-linking-prince-of-wales-island-with-mainland-networks/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Coffman Cove, Alaska, United States",
+    "lat": 56.00889,
+    "lon": -132.83389,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5845429"
+   },
+   {
+    "place": "Petersburg, Alaska, United States",
+    "lat": 56.8125,
+    "lon": -132.95556,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5556338"
+   },
+   {
+    "place": "Juneau, Alaska, United States",
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5554072"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "confidence": "low",
+  "note": "The cable was completed in November 2022 and homes were to be connected in 2023; no source was found for the day it opened. It has a short land section near Petersburg whose two ends are not named, so the town stands for both. The Juneau end is placed in the city; its beach is not known."
+ },
+ {
+  "name": "Cordova–Valdez Fiber Cable",
+  "aliases": [
+   "Cordova Telecom Cooperative fiber cable"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.juneauempire.com/2025/12/05/planned-fiber-optic-cable-will-add-backup-for-alaskas-phone-and-high-speed-internet-network/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Cordova, Alaska, United States",
+    "lat": 60.5432,
+    "lon": -145.75867,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5859888"
+   },
+   {
+    "place": "Valdez, Alaska, United States",
+    "lat": 61.13083,
+    "lon": -146.34833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5877389"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "A press report of December 2025 says that a single undersea line through Prince William Sound to Valdez serves Cordova. The landings are placed in the two towns; the beaches and the start date were not found."
+ },
+ {
+  "name": "COGIM-1",
+  "aliases": [
+   "Îles-de-la-Madeleine cable 1"
+  ],
+  "status": "in service",
+  "readyForService": "2004",
+  "sourceUrl": "https://cfim.ca/anomalies-detectees-sur-les-cables-cogim/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "L’Anse-à-Beaufils, Percé, Canada",
+    "lat": 48.47694,
+    "lon": -64.28556,
+    "precision": "town",
+    "coordinateSource": "https://www.wikidata.org/wiki/Q113210747"
+   },
+   {
+    "place": "Borgot lighthouse, L’Étang-du-Nord, Îles-de-la-Madeleine, Canada",
+    "lat": 47.38444,
+    "lon": -61.96028,
+    "precision": "beach",
+    "coordinateSource": "https://www.wikidata.org/wiki/Q3378440"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "One of two parallel cables between the Gaspé coast and the Îles-de-la-Madeleine, in place since 2004. Their island landing beside the Borgot lighthouse is described at https://cfim.ca/les-cables-cogim-proteges-par-une-nouvelle-dalle-de-beton/ and the mainland end at L’Anse-à-Beaufils at https://cfim.ca/travaux-dentretien-en-cours-sur-les-cogim-1-et-2/ ; the points are the lighthouse and the cove, not the manholes."
+ },
+ {
+  "name": "COGIM-2",
+  "aliases": [
+   "Îles-de-la-Madeleine cable 2"
+  ],
+  "status": "in service",
+  "readyForService": "2004",
+  "sourceUrl": "https://cfim.ca/anomalies-detectees-sur-les-cables-cogim/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "L’Anse-à-Beaufils, Percé, Canada",
+    "lat": 48.47694,
+    "lon": -64.28556,
+    "precision": "town",
+    "coordinateSource": "https://www.wikidata.org/wiki/Q113210747"
+   },
+   {
+    "place": "Borgot lighthouse, L’Étang-du-Nord, Îles-de-la-Madeleine, Canada",
+    "lat": 47.38444,
+    "lon": -61.96028,
+    "precision": "beach",
+    "coordinateSource": "https://www.wikidata.org/wiki/Q3378440"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "One of two parallel cables between the Gaspé coast and the Îles-de-la-Madeleine, in place since 2004. Their island landing beside the Borgot lighthouse is described at https://cfim.ca/les-cables-cogim-proteges-par-une-nouvelle-dalle-de-beton/ and the mainland end at L’Anse-à-Beaufils at https://cfim.ca/travaux-dentretien-en-cours-sur-les-cogim-1-et-2/ ; the points are the lighthouse and the cove, not the manholes."
+ },
+ {
+  "name": "Bell Aliant Cabot Strait Cable",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 140,
+  "sourceUrl": "https://www.ctvnews.ca/canada/newfoundland-and-labrador/article/bell-says-subsea-cable-from-cape-breton-to-newfoundland-was-deliberately-cut-twice/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Dingwall, Nova Scotia, Canada",
+    "lat": 46.90014,
+    "lon": -60.46516,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5939449"
+   },
+   {
+    "place": "Codroy, Newfoundland, Canada",
+    "lat": 47.88227,
+    "lon": -59.39362,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5924787"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Both ends are placed in the named villages. The cable was cut twice in 2024, repaired and buried deeper. No source was found for the start date."
+ },
+ {
+  "name": "TERRA-SW Cook Inlet Segment",
+  "aliases": [
+   "Cook Inlet Segment of TERRA-SW",
+   "TERRA-SW"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-26-296A1.txt",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Homer, Alaska, United States",
+    "lat": 59.63864,
+    "lon": -151.54662,
+    "precision": "beach",
+    "coordinateSource": "https://coast.noaa.gov/arcgis/rest/services/Hosted/SubmarineCables/FeatureServer/0"
+   },
+   {
+    "place": "Williamsport, Alaska, United States",
+    "lat": 59.68417,
+    "lon": -153.63194,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/5878093"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The US regulator lists the licence (SCL-LIC-20100914-00021) as held by GCI in 2026; the application gives Homer and Williamsport as the two ends. The Homer point is the charted shore end of another cable of the same owner; its own beach is not known. No source was found for the start date."
+ },
+ {
+  "name": "Cayman-Jamaica Fibre System (CJFS)",
+  "aliases": [
+   "CJFS",
+   "Cayman-Jamaica Fiber System"
+  ],
+  "status": "in service",
+  "readyForService": "1997",
+  "lengthKm": 870,
+  "sourceUrl": "https://cnslibrary.com/wp-content/uploads/CIG-Submarine-Cable-OBC-completed-Oct-2022-released-to-public-March-2024.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "George Town, Grand Cayman, Cayman Islands",
+    "lat": 19.2866,
+    "lon": -81.37436,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3580661"
+   },
+   {
+    "place": "Bull Bay, Jamaica",
+    "lat": 17.94822,
+    "lon": -76.70197,
+    "precision": "beach",
+    "coordinateSource": "https://websitearchive2020.nepa.gov.jm/new/services_products/applications/eias/docs/misc/FibraLink/FibraLink%20EIA%20for%20Cable%20Laying.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "The system also lands on Cayman Brac, but the place there was not found, so it is left out and the line is drawn straight. The station in George Town is named at https://www.radiocayman.gov.ky/news/c3-pure-fibre-ehnances-network-diversity ; the town is used for it. A 2022 press report, seen only as a search extract, names Bull Bay as the Jamaican end; the point is the cable landing site of Bull Bay described in an environmental assessment."
+ },
+ {
+  "name": "ARSAT Magellan Strait Cable",
+  "aliases": [
+   "Cruce del Estrecho de Magallanes",
+   "REFEFO Tierra del Fuego crossing"
+  ],
+  "status": "in service",
+  "readyForService": "2012",
+  "lengthKm": 40,
+  "sourceUrl": "https://www.telesemana.com/blog/2017/08/14/argentina-arsat-ilumino-la-fibra-submarina-que-cruza-el-estrecho-de-magallanes/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Cabo Vírgenes, Santa Cruz, Argentina",
+    "lat": -52.33413,
+    "lon": -68.35396,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3832537"
+   },
+   {
+    "place": "Cabo Espíritu Santo, Tierra del Fuego, Argentina",
+    "lat": -52.65831,
+    "lon": -68.6071,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/11344964"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Laid by April 2012 (https://www.econoblog.com.ar/16491/servicio-de-internet-en-el-sur-de-argentina-plan-nacional-argentina-conectada) and first used by one operator; ARSAT opened it to all in August 2017. The mainland end at Cabo Vírgenes is named at https://www.telesemana.com/blog/2023/07/06/el-portal-mas-extremo-del-mundo/ . The island end is close to boundary marker 1 on the Chilean border (https://www.tiempofueguino.com/se-realizo-el-empalme-de-la-red-provincial-a-la-red-federal-de-fibra-optica/), so that marker is used. Sources give 40 or 50 km."
+ },
+ {
+  "name": "Bicentenario",
+  "aliases": [
+   "Cable del Bicentenario"
+  ],
+  "status": "in service",
+  "readyForService": "2011",
+  "lengthKm": 250,
+  "sourceUrl": "https://medios.presidencia.gub.uy/legal/2022/resoluciones/12/miem_344.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Playa Mansa, Punta del Este, Uruguay",
+    "lat": -34.95284,
+    "lon": -54.94102,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3441066"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48624,
+    "lon": -56.69407,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/740993472"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "A ministry resolution of December 2022 lists it among the cables landing at Punta del Este. The beach and the year are given at https://www.itsitio.com/informes/blog-de-horacio-martinez-la-alianza-con-metrotel-y-silica-networks/ ; the Argentine end (Telecom Argentina) and the length at https://www.lightwaveonline.com/network-design/article/16666880/antel-uruguay-selects-alcatellucentit-telecom-consortium-for-submarine-network . Which station it uses at Las Toninas is not known."
+ },
+ {
+  "name": "UNISUR",
+  "aliases": [
+   "Unisur 2.0"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://medios.presidencia.gub.uy/legal/2022/resoluciones/12/miem_344.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Playa Mansa, Punta del Este, Uruguay",
+    "lat": -34.95284,
+    "lon": -54.94102,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/3441066"
+   },
+   {
+    "place": "Las Toninas, Argentina",
+    "lat": -36.48624,
+    "lon": -56.69407,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/740993472"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "A ministry resolution of December 2022 lists it among the cables landing at Punta del Este. The first system opened in November 1994 and also ran to Florianópolis, Brazil. A press article of 2024, seen only as a search extract, says that the section between Maldonado and Las Toninas was renewed as Unisur 2.0; no date was found. No proof was found that the Brazilian part still works, so it is left out."
+ },
+ {
+  "name": "Guadeloupe Southern Islands Cable System (GCIS)",
+  "aliases": [
+   "GCIS",
+   "Câble des îles du Sud"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 116,
+  "sourceUrl": "https://www.guadeloupe.gouv.fr/contenu/telechargement/18135/115934/file/EP%20cablage%20optique-ANNEXE%20au%20Rapport%20EP.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Capesterre-Belle-Eau, Guadeloupe",
+    "lat": 16.04495,
+    "lon": -61.56425,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3579585"
+   },
+   {
+    "place": "Saint-François, Guadeloupe",
+    "lat": 16.25236,
+    "lon": -61.27332,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3578441"
+   },
+   {
+    "place": "Terre-de-Haut, Les Saintes, Guadeloupe",
+    "lat": 15.86656,
+    "lon": -61.5826,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3578347"
+   },
+   {
+    "place": "Saint-Louis, Marie-Galante, Guadeloupe",
+    "lat": 15.95476,
+    "lon": -61.31759,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3578428"
+   },
+   {
+    "place": "Les Sables, La Désirade, Guadeloupe",
+    "lat": 16.297,
+    "lon": -61.084,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3579422"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The public inquiry of 2019 names the five landings but not the beach manholes, so the towns are used; on La Désirade the landing is at Les Sables, at the end of the runway, and the airfield is used. It describes a loop from Capesterre-Belle-Eau to Saint-François through the southern islands; that each island hangs on that line by a branch is inferred. The laying ended in December 2019 (https://outremers360.com/economie/guadeloupe-le-tres-haut-debit-et-la-fibre-optique-optimisent-la-telemedecine-dans-larchipel); the date of first service was not found. Scientists describe the network as in commercial use in 2022 (https://meetingorganizer.copernicus.org/EGU23/EGU23-8569.html)."
+ },
+ {
+  "name": "Bahamas Domestic Submarine Network International (BDSNi)",
+  "aliases": [
+   "BDSNi",
+   "Bahamas Domestic Submarine Network"
+  ],
+  "status": "in service",
+  "readyForService": "2006-12",
+  "lengthKm": 3500,
+  "sourceUrl": "https://bfsb-bahamas.com/blog/2006/12/new-fibre-optic-cable-network/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Fresh Creek, Andros, The Bahamas",
+    "lat": 24.7257,
+    "lon": -77.7842,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3572364"
+   },
+   {
+    "place": "Nassau, The Bahamas",
+    "lat": 25.05823,
+    "lon": -77.34306,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3571824"
+   },
+   {
+    "place": "Matthew Town, Inagua, The Bahamas",
+    "lat": 20.94982,
+    "lon": -73.67346,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3571898"
+   },
+   {
+    "place": "Port-au-Prince, Haiti",
+    "lat": 18.54349,
+    "lon": -72.33881,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3718426"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "low",
+  "note": "Incomplete: only two of its segments are drawn. The ring joins 14 islands (Abaco, Andros, Cat Island, Crooked Island, Eleuthera, Exuma, Grand Bahama, Inagua, Long Island, Mayaguana, New Providence, Ragged Island, Rum Cay and San Salvador), but no open source found names the other landings. The segment Fresh Creek to Nassau is named at https://subtelforum.com/btc-bids-to-seize-yacht-over-1-5m-cable-break/ (cut in April 2024), and the one from Matthew Town to Port-au-Prince at https://en.wikipedia.org/wiki/BTC_(Bahamas). Towns are used for all four ends. The length is that of the whole system."
+ }
+]

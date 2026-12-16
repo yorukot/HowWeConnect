@@ -1,0 +1,1646 @@
+[
+  {
+    "id": "ncc-broadband-accounts",
+    "title": "寬頻上網帳號數 (broadband accounts by month), dataset 7164",
+    "publisher": "National Communications Commission (NCC), Taiwan",
+    "url": "https://data.gov.tw/dataset/7164",
+    "published": "2026-12-04",
+    "retrieved": "2026-12-16",
+    "locator": "CSV, rows 115/10 (October 2026) and 114/10 (October 2025)",
+    "values": [
+      {
+        "quantity": "Fixed broadband accounts, October 2026",
+        "value": "7472601",
+        "unit": "accounts",
+        "note": "measured"
+      },
+      {
+        "quantity": "FTTx accounts, October 2026",
+        "value": "4773033",
+        "unit": "accounts",
+        "note": "measured"
+      },
+      {
+        "quantity": "Cable modem accounts, October 2026",
+        "value": "2503325",
+        "unit": "accounts",
+        "note": "measured"
+      },
+      {
+        "quantity": "ADSL accounts, October 2026",
+        "value": "195019",
+        "unit": "accounts",
+        "note": "measured"
+      },
+      {
+        "quantity": "Leased line accounts, October 2026",
+        "value": "1224",
+        "unit": "accounts",
+        "note": "measured"
+      },
+      {
+        "quantity": "FTTx, share of fixed broadband accounts, October 2026",
+        "value": "63.9",
+        "unit": "percent",
+        "note": "our calculation"
+      },
+      {
+        "quantity": "Cable modem, share of fixed broadband accounts, October 2026",
+        "value": "33.5",
+        "unit": "percent",
+        "note": "our calculation"
+      },
+      {
+        "quantity": "ADSL, share of fixed broadband accounts, October 2026",
+        "value": "2.6",
+        "unit": "percent",
+        "note": "our calculation"
+      },
+      {
+        "quantity": "FTTx, share of fixed broadband accounts, a year earlier, October 2025",
+        "value": "63.3",
+        "unit": "percent",
+        "note": "our calculation"
+      }
+    ],
+    "definition": "Accounts reported by operators at the end of the month, by kind of line: ADSL, FTTx, cable modem, leased line.",
+    "license": "Open Government Data License, version 1.0 (Taiwan), compatible with CC BY 4.0 (https://data.gov.tw/license)",
+    "redistributable": true,
+    "limitations": [
+      "The file does not define FTTx. It is not fibre to the home alone.",
+      "Homes and businesses together.",
+      "The website of the NCC answers automated clients with a challenge page and was not opened. The file comes from the download address in the open data catalogue, which asks for cookies."
+    ],
+    "verifiedBy": "computed from the file"
+  },
+  {
+    "id": "cht-annual-report-2025",
+    "title": "2025 Annual Report (English)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/annual-report-en/2025/2025_annual-report_en_v2.pdf?sc_lang=en",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "PDF p. 8 (subscribers), 131 (FTTx with Ethernet or VDSL), 137 (market share)",
+    "values": [
+      {
+        "quantity": "Broadband subscribers of Chunghwa Telecom, 31 December 2025",
+        "value": "4.45",
+        "unit": "million",
+        "note": "company statement"
+      },
+      {
+        "quantity": "FTTx subscribers of Chunghwa Telecom, 31 December 2025",
+        "value": "3.93",
+        "unit": "million",
+        "note": "company statement"
+      }
+    ],
+    "definition": "Subscribers of the company at the end of 2025.",
+    "license": "Copyright Chunghwa Telecom. Figures quoted.",
+    "redistributable": false,
+    "limitations": [
+      "Company statement. It does not split FTTx into FTTH and FTTB."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "cht-annual-report-2025-zh",
+    "title": "民國114年年報 (2025 Annual Report, Chinese)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/annual-report/2025/2025_annual-report_cn_v2.pdf?sc_lang=zh-tw",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "PDF p. 181, glossary",
+    "values": [],
+    "definition": "FTTB: 光纖到大樓. FTTH: 光纖到府.",
+    "license": "Copyright Chunghwa Telecom. Terms quoted.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "cht-hinet-light",
+    "title": "HiNet 光世代非固定制光纖上網費率 (terms of the fibre service)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/consumer/broadband/hinet/hinet-light",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Item 1 of the description of the service",
+    "values": [],
+    "definition": "The service uses fibre to a street cabinet, a community, a building or a home, then Ethernet or VDSL: 「由本公司機房或利用光纖迴路連接至光化交接箱、社區、大樓、家庭等，利用各式光網路設備，搭配乙太網路(Ethernet)或VDSL技術」.",
+    "license": "Copyright Chunghwa Telecom. Short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "cht-hinet-faq",
+    "title": "HiNet 常見問題 (frequently asked questions)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/consumer/customer-service/hinet-faq",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Sections 家用Wi-Fi and 無法升速",
+    "values": [],
+    "definition": "The first Wi-Fi access point must be wired to the modem; further ones need only power. Older buildings may have no fibre into the flat.",
+    "license": "Copyright Chunghwa Telecom. Short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "cht-home-guide",
+    "title": "家用網路故障自檢指南 (Home Network Troubleshooting Guide)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/campaign/broadbandHomeWi-Fi/download/Home_Network_Troubleshooting_Guide.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "One page, picture in step 1",
+    "values": [],
+    "definition": "Shows the modem (小烏龜) and the Wi-Fi access point as two devices. Lamps: POWER, PON, ALARM, LAN1 to LAN4, 2.4G, 5G.",
+    "license": "Copyright Chunghwa Telecom. Not copied.",
+    "redistributable": false,
+    "limitations": [
+      "The pictures are illustrations, not photographs of a known model. The lamps are drawn yellow although the text says green or blue. Do not use them as a drawing for the model.",
+      "No date, no dimensions."
+    ],
+    "verifiedBy": "read in the picture"
+  },
+  {
+    "id": "cht-wx3400-manual",
+    "title": "WX3400-T0 家用無線區域網路接取器, quick start guide",
+    "publisher": "Zyxel, published by Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/campaign/broadbandHomeWi-Fi/download/Wi-Fi6_4T4R_WX3400-T0.pdf",
+    "published": "2026-04-17",
+    "retrieved": "2026-12-16",
+    "locator": "p. 1, step 1, pictures and steps 4 and 5",
+    "values": [],
+    "definition": "WAN/LAN port (blue) of the access point to a LAN port (yellow) of the modem, PC to port LAN1 (yellow).",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "The access point has only two Ethernet ports. Routers sold in shops have four or five."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "cht-wg620443-manual",
+    "title": "WG620443-TC Wi-Fi 6 access point, manual",
+    "publisher": "Arcadyan, published by Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/campaign/broadbandHomeWi-Fi/download/Wi-Fi6_4T4R_WG620443-TC.pdf",
+    "published": "2026-10-22",
+    "retrieved": "2026-12-16",
+    "locator": "Printed p. 2 (PDF 3)",
+    "values": [],
+    "definition": "Where to put it: high and central, near open doors, 5 to 10 cm free behind it, dry, away from metal. Ports: blue WAN/LAN, yellow LAN.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "kbro-wifi-modem",
+    "title": "上網加值服務 WIFI功能設定 (Wi-Fi settings)",
+    "publisher": "Kbro (cable operator, Taiwan)",
+    "url": "https://www.kbro.com.tw/K01/cm-plus-wifi_19_2690_3457.html",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Description of the service",
+    "values": [],
+    "definition": "「提供WiFi數據機功能」: the operator's modem has Wi-Fi built in.",
+    "license": "Copyright Kbro. Short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "kbro-fibre-offer",
+    "title": "光纖上網方案與資費 (fibre Internet, plans and prices)",
+    "publisher": "Kbro (cable operator, Taiwan)",
+    "url": "https://www.kbro.com.tw/K01/content_18_2681_3419.html",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "產品說明",
+    "values": [],
+    "definition": "A service sold as \"fibre Internet\" that uses a mix of fibre and coaxial cable: 「採用光纖同軸混合網路技術（HFC）」. Fibre to the home is a second product.",
+    "license": "Copyright Kbro. Short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "building-rule-2021",
+    "title": "建築物電信設備及空間設置使用管理規則 (Regulations for Administration of the Establishment and Use of Telecommunications Equipment and Space in Buildings)",
+    "publisher": "National Communications Commission; Laws and Regulations Database, Ministry of Justice, Taiwan",
+    "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=K0060159",
+    "published": "2021-02-22",
+    "retrieved": "2026-12-16",
+    "locator": "Articles 3, 6, 8, 9, 12; Appendix 1. Chinese text: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0060159",
+    "values": [
+      {
+        "quantity": "A new building needs a telecommunications room above this number of fibre cores on the subscriber side, In force since 22 February 2021",
+        "value": "48",
+        "unit": "cores",
+        "note": "rule"
+      },
+      {
+        "quantity": "Smallest telecommunications room (49 to 96 fibre cores), In force since 22 February 2021",
+        "value": "3.6",
+        "unit": "square metres",
+        "note": "rule"
+      }
+    ],
+    "definition": "Parts that a builder must provide: entrance conduit, telecommunications room or main distribution box, risers, distribution boxes, in-flat wiring box, outlets, and fibre in new residential blocks.",
+    "license": "Official legal text. Conditions for copies not checked; articles are cited, not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Applies to new buildings. It does not say what older buildings have.",
+      "The technical specification with sizes of boxes is on the website of the NCC and was not opened."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "ncc-fibre-loop-study-2013",
+    "title": "光纖用戶迴路及未來整體監理趨勢分析 (study of fibre access lines), dataset 10145",
+    "publisher": "台灣通訊學會, for the National Communications Commission",
+    "url": "https://data.gov.tw/dataset/10145",
+    "published": "2013-12",
+    "retrieved": "2026-12-16",
+    "locator": "PDF p. 148 to 151",
+    "values": [],
+    "definition": "Most buildings then had copper only; conduits were full.",
+    "license": "Open Government Data License, version 1.0 (Taiwan), compatible with CC BY 4.0 (https://data.gov.tw/license)",
+    "redistributable": true,
+    "limitations": [
+      "Old: December 2013. Use it for the reason, not for a number of today.",
+      "The report says that it does not represent the view of the NCC."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "twnic-2026",
+    "title": "2026 台灣網路報告 (Taiwan Internet Report 2026)",
+    "publisher": "Taiwan Network Information Center (TWNIC)",
+    "url": "https://report.twnic.tw/2026/assets/download/TWNIC_TaiwanInternetReport_2026_CH_all.pdf",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "Table 4-7, PDF p. 64 (printed 41)",
+    "values": [
+      {
+        "quantity": "People who say they can use fixed broadband at home, 25 August to 10 September 2026",
+        "value": "74.56",
+        "unit": "percent",
+        "note": "survey"
+      }
+    ],
+    "definition": "Share of respondents who say that fixed broadband, including Wi-Fi at home, can be used in their home.",
+    "license": "Copyright TWNIC. Figure quoted.",
+    "redistributable": false,
+    "limitations": [
+      "Telephone survey, 2,152 people aged 18 or older, weighted."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "fcc-68-500",
+    "title": "47 CFR 68.500 (edition of 1 October 2000), miniature 8-position plug and jack",
+    "publisher": "Federal Communications Commission; U.S. Government Publishing Office",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2000-title47-vol3/pdf/CFR-2000-title47-vol3-sec68-500.pdf",
+    "published": "2000-10-01",
+    "retrieved": "2026-12-16",
+    "locator": "Plug: Figure 68.500(c)(2)(i), p. 402, notes p. 404. Jack: Figure 68.500(d)(2)(i), p. 409",
+    "values": [
+      {
+        "quantity": "8P8C plug (RJ45): Width",
+        "value": 11.684,
+        "unit": "mm",
+        "note": "reference value; the limits are set by gauges"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Height of the front part that enters the jack, without the latch",
+        "value": 6.604,
+        "unit": "mm",
+        "note": "reference value; the limits are set by gauges"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Height of the rear body, without the latch",
+        "value": 8.001,
+        "unit": "mm",
+        "note": "maximum"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Length of the body",
+        "value": 23.114,
+        "unit": "mm",
+        "note": "maximum for a standard plug"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Latch length from datum A",
+        "value": 14.605,
+        "unit": "mm",
+        "note": "minimum; at most 15.875 preferred"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Latch width, wide part at the front",
+        "value": 6.096,
+        "unit": "mm",
+        "note": "±0.0762"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Latch width, narrow lever",
+        "value": 3.2512,
+        "unit": "mm",
+        "note": "±0.127"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Distance from datum A to the latching step",
+        "value": 5.8928,
+        "unit": "mm",
+        "note": "±0.127"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Depth of the latching step below the body",
+        "value": 2.7686,
+        "unit": "mm",
+        "note": "±0.1016"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Contact slot width",
+        "value": 0.5588,
+        "unit": "mm",
+        "note": "reference value"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Edge radius at the sides",
+        "value": 0.508,
+        "unit": "mm",
+        "note": "±0.127"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Opening width",
+        "value": 11.9126,
+        "unit": "mm",
+        "note": "reference value; the limits are set by gauges"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Opening height, without the latch channel",
+        "value": 6.8326,
+        "unit": "mm",
+        "note": "reference value; the limits are set by gauges"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Opening height from the contact side to the latch step",
+        "value": "8.382 to 8.6614",
+        "unit": "mm",
+        "note": "range"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Latch channel width, wide part",
+        "value": 6.2992,
+        "unit": "mm",
+        "note": "±0.0762"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Latch channel width, narrow part",
+        "value": 4.064,
+        "unit": "mm",
+        "note": "±0.127"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Depth of the catch behind the front face",
+        "value": 1.397,
+        "unit": "mm",
+        "note": "minimum"
+      },
+      {
+        "quantity": "8P8C jack (RJ45): Distance from the catch to datum A",
+        "value": 6.7564,
+        "unit": "mm",
+        "note": "+0.1016 / −0.0762"
+      }
+    ],
+    "definition": "Drawings with tolerances of the plug and jack that Ethernet uses (8P8C, \"RJ45\").",
+    "license": "Public domain (work of the U.S. government)",
+    "redistributable": true,
+    "limitations": [
+      "Edition of 2000, used because its drawings are open. The current standard, IEC 60603-7, must be bought and was not opened."
+    ],
+    "verifiedBy": "read in the drawing"
+  },
+  {
+    "id": "molex-44915",
+    "title": "RJ-45 plug for Cat 6, drawing SD-44915-001",
+    "publisher": "Molex",
+    "url": "https://www.molex.com/pdm_docs/sd/449150021_sd.pdf",
+    "published": "2007-02-01",
+    "retrieved": "2026-12-16",
+    "locator": "Sheet 1",
+    "values": [
+      {
+        "quantity": "8P8C plug (RJ45): Length of a real Cat 6 plug, body only",
+        "value": 21.46,
+        "unit": "mm",
+        "note": "reference only"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Length of a real Cat 6 plug, with the nose of the latch",
+        "value": 22.48,
+        "unit": "mm",
+        "note": "reference only"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Length of the lower front part up to the step",
+        "value": 13.51,
+        "unit": "mm",
+        "note": "reference only"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Contact pitch",
+        "value": 1.02,
+        "unit": "mm",
+        "note": "reference only; FCC places the slots at 0.508, 1.524, 2.540 and 3.556 from the centre, each ±0.0508"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Cable opening at the rear, width",
+        "value": 10.01,
+        "unit": "mm",
+        "note": "reference only"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Cable opening at the rear, height",
+        "value": 3.96,
+        "unit": "mm",
+        "note": "reference only"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Latch, from the front of the body to its free end",
+        "value": 15.79,
+        "unit": "mm",
+        "note": "reference"
+      },
+      {
+        "quantity": "8P8C plug (RJ45): Height at the contacts",
+        "value": 7.26,
+        "unit": "mm",
+        "note": "reference"
+      }
+    ],
+    "definition": "Outline of a real plug. \"All untoleranced dimensions are for reference only\".",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the drawing"
+  },
+  {
+    "id": "ieee-802-3",
+    "title": "IEEE 802.3-2022, Standard for Ethernet (description)",
+    "publisher": "IEEE Standards Association",
+    "url": "https://standards.ieee.org/ieee/802.3/10422/",
+    "published": "2022",
+    "retrieved": "2026-12-16",
+    "locator": "Scope",
+    "values": [],
+    "definition": "\"This standard defines Ethernet local area, access, and metropolitan area networks.\"",
+    "license": "Copyright IEEE. Short quotation.",
+    "redistributable": false,
+    "limitations": [
+      "Description page, not the standard."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ieee-802-11",
+    "title": "IEEE 802.11-2024, wireless LAN (description)",
+    "publisher": "IEEE Standards Association",
+    "url": "https://standards.ieee.org/ieee/802.11/10548/",
+    "published": "2024",
+    "retrieved": "2026-12-16",
+    "locator": "Scope",
+    "values": [],
+    "definition": "\"wireless connectivity for fixed, portable, and moving stations (STAs) within a local area\"",
+    "license": "Copyright IEEE. Short quotation.",
+    "redistributable": false,
+    "limitations": [
+      "Description page, not the standard."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "rfc-1812",
+    "title": "RFC 1812: Requirements for IP Version 4 Routers",
+    "publisher": "Internet Engineering Task Force (IETF)",
+    "url": "https://www.rfc-editor.org/rfc/rfc1812.txt",
+    "published": "1995-06",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2.2.3",
+    "values": [],
+    "definition": "\"A router connects to two or more logical interfaces\"",
+    "license": "IETF Trust. Distribution unlimited.",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "microsoft-wifi-help",
+    "title": "Fix Wi-Fi connection issues in Windows",
+    "publisher": "Microsoft",
+    "url": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "You're connected to Wi-Fi, but no Internet connection is detected",
+    "values": [],
+    "definition": "\"Your Windows PC is connected to your local network but isn’t connected to the Internet.\"",
+    "license": "Copyright Microsoft. Short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-t-g984-1",
+    "title": "Recommendation ITU-T G.984.1 (03/2008): GPON, general characteristics",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/rec/T-REC-G.984.1",
+    "published": "2008-03",
+    "retrieved": "2026-12-16",
+    "locator": "Definitions 3.2.7 and 3.2.8 (PDF p. 8), Figure 1 (PDF p. 10)",
+    "values": [],
+    "definition": "Optical network termination: \"A single subscriber device that terminates any one of the distributed (leaf) endpoints of an ODN\".",
+    "license": "Copyright ITU. Free to download, short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "itu-t-g657",
+    "title": "Recommendation ITU-T G.657 (08/2024): bending-loss insensitive single-mode fibre",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/rec/T-REC-G.657",
+    "published": "2024-08",
+    "retrieved": "2026-12-16",
+    "locator": "Scope, PDF p. 7",
+    "values": [
+      {
+        "quantity": "Single-mode fibre for buildings (G.657): Minimum design radius, A1 / A2 / B3",
+        "value": "10 / 7.5 / 5",
+        "unit": "mm",
+        "note": "minimum"
+      }
+    ],
+    "definition": "Minimum design radius of the fibre categories.",
+    "license": "Copyright ITU. Free to download, short quotation.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "wikipedia-fttx",
+    "title": "Fiber to the x",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/Fiber_to_the_x",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Section on optical network terminals",
+    "values": [],
+    "definition": "\"converts the optical signal into an electrical signal\"",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source. Used for the conversion from light to electrical signals only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tplink-archer-ax55",
+    "title": "Archer AX55, specifications (Taiwan)",
+    "publisher": "TP-Link",
+    "url": "https://www.tp-link.com/tw/home-networking/wifi-router/archer-ax55/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "體積 (W×D×H)",
+    "values": [
+      {
+        "quantity": "Wi-Fi router A (four fixed antennas): Width",
+        "value": 260.2,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router A (four fixed antennas): Depth",
+        "value": 135.0,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router A (four fixed antennas): Height of the body",
+        "value": 38.6,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Outer size of the body.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tplink-archer-ax23",
+    "title": "Archer AX23, size and ports (Taiwan)",
+    "publisher": "TP-Link",
+    "url": "https://www.tp-link.com/tw/home-networking/wifi-router/archer-ax23/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "尺寸與連接埠",
+    "values": [
+      {
+        "quantity": "Wi-Fi router A (four fixed antennas): Antenna",
+        "value": 141.2,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Size, antenna and order of the parts at the rear.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "The page does not say how the antenna was measured."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "asus-rt-ax55",
+    "title": "RT-AX55, tech specs",
+    "publisher": "ASUS",
+    "url": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax55/techspec/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product Dimensions, I/O Ports, LED Indicator",
+    "values": [
+      {
+        "quantity": "Wi-Fi router B (four external antennas): Width",
+        "value": 230,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router B (four external antennas): Depth",
+        "value": 134,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router B (four external antennas): Height of the body",
+        "value": 56,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router B (four external antennas): Outer width",
+        "value": 235,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router B (four external antennas): Outer depth",
+        "value": 145,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router B (four external antennas): Outer height",
+        "value": 210,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "One WAN and four LAN ports, four external antennas. Lamps: power, 2.4G, 5G, LAN, WAN.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Two sizes are printed without labels."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "asus-rt-ax52",
+    "title": "RT-AX52, tech specs",
+    "publisher": "ASUS",
+    "url": "https://www.asus.com/networking-iot-servers/wifi-routers/asus-wifi-routers/rt-ax52/techspec/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product Dimensions, I/O Ports",
+    "values": [
+      {
+        "quantity": "Wi-Fi router C (external antennas): Width",
+        "value": 192,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router C (external antennas): Depth",
+        "value": 126.3,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Wi-Fi router C (external antennas): Height of the body",
+        "value": 47.5,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "One WAN and three LAN ports, four external antennas.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "zhone-2424gn",
+    "title": "2424GN GPON ONT, data sheet",
+    "publisher": "Zhone Technologies",
+    "url": "https://zhone.com/wp-content/uploads/2424GN_Datasheet.pdf",
+    "published": "2026-12",
+    "retrieved": "2026-12-16",
+    "locator": "p. 2, Hardware and Interfaces",
+    "values": [
+      {
+        "quantity": "ONT A (four LAN, two telephone ports): Width",
+        "value": 196,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT A (four LAN, two telephone ports): Depth",
+        "value": 130,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT A (four LAN, two telephone ports): Height",
+        "value": 35,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Optical network terminal without Wi-Fi.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Not known to be installed in Taiwan. Chosen because size and ports are stated."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "ubiquiti-uf-wifi6",
+    "title": "UFiber WiFi6 GPON CPE, data sheet",
+    "publisher": "Ubiquiti",
+    "url": "https://dl.ui.com/ds/uf-wifi6_ds.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "p. 2",
+    "values": [
+      {
+        "quantity": "ONT B (four LAN, Wi-Fi): Width",
+        "value": 140.8,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT B (four LAN, Wi-Fi): Depth",
+        "value": 141.5,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT B (four LAN, Wi-Fi): Height",
+        "value": 31.65,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Terminal with Wi-Fi built in: one SC/APC, four LAN.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Not known to be installed in Taiwan."
+    ],
+    "verifiedBy": "read in the picture of the page"
+  },
+  {
+    "id": "tplink-xz000-g3",
+    "title": "XZ000-G3 GPON terminal, specifications",
+    "publisher": "TP-Link",
+    "url": "https://service-provider.tp-link.com/gpon/xz000-g3/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Hardware features",
+    "values": [
+      {
+        "quantity": "ONT C (one LAN): Width",
+        "value": 95.0,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT C (one LAN): Depth",
+        "value": 75.0,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT C (one LAN): Height",
+        "value": 29.3,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Small terminal with one LAN port.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Not known to be installed in Taiwan."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tplink-tx-6610",
+    "title": "TX-6610 GPON terminal, specifications",
+    "publisher": "TP-Link",
+    "url": "https://service-provider.tp-link.com/gpon/tx-6610/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Hardware features",
+    "values": [
+      {
+        "quantity": "ONT D (one LAN, upright): Width",
+        "value": 102.7,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT D (one LAN, upright): Depth",
+        "value": 37.9,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "ONT D (one LAN, upright): Height",
+        "value": 106.9,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Small upright terminal with one LAN port.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Not known to be installed in Taiwan."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tripplite-n201",
+    "title": "N201-003-BL Cat 6 patch cable, data sheet",
+    "publisher": "Eaton (Tripp Lite)",
+    "url": "https://assets.tripplite.com/product-pdfs/en/n201003bl.pdf",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "Cable Outer Diameter, Cable Length",
+    "values": [
+      {
+        "quantity": "Cat 6 patch cable: Outer diameter",
+        "value": 6.0,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Cat 6 patch cable: Length of a short patch cable",
+        "value": 914,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Unshielded patch cable with moulded plugs.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "startech-n6patch3",
+    "title": "N6PATCH3BL Cat 6 patch cable, data sheet",
+    "publisher": "StarTech.com",
+    "url": "https://media.startech.com/cms/pdfs/n6patch3bl_datasheet.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product Width, Product Height",
+    "values": [
+      {
+        "quantity": "Cat 6 patch cable: Moulded plug with strain relief, width",
+        "value": 13.0,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Cat 6 patch cable: Moulded plug with strain relief, height",
+        "value": 16.0,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Size of the moulded plug with strain relief and latch guard.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "The sheet does not say which part is measured; we read it as the plug."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "belden-2412",
+    "title": "2412 Cat 6+ cable, technical data",
+    "publisher": "Belden",
+    "url": "https://catalog.belden.com/techdata/EN/2412_techdata.pdf",
+    "published": "2026-11-20",
+    "retrieved": "2026-12-16",
+    "locator": "Overall Cable Diameter, Bend Radius",
+    "values": [
+      {
+        "quantity": "Cat 6 installation cable: Outer diameter",
+        "value": 5.69,
+        "unit": "mm",
+        "note": "nominal"
+      },
+      {
+        "quantity": "Cat 6 installation cable: Minimum bend radius, at rest",
+        "value": 25,
+        "unit": "mm",
+        "note": "minimum"
+      },
+      {
+        "quantity": "Cat 6 installation cable: Minimum bend radius, while pulling",
+        "value": 57.2,
+        "unit": "mm",
+        "note": "minimum"
+      }
+    ],
+    "definition": "Cable with solid wires for fixed installation.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Not a patch cable. Patch cables bend more easily."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "ufoc-lfc",
+    "title": "Low Friction Flat Cable (微型低摩擦屋內扁平光纜), data sheet LFC_CH-03",
+    "publisher": "聯合光纖通信 (UFOC), Hsinchu, Taiwan",
+    "url": "https://www.ufoc.com.tw/products/detail/48",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Page and data sheet",
+    "values": [
+      {
+        "quantity": "Indoor fibre drop cable, flat, one fibre: Width",
+        "value": 2.0,
+        "unit": "mm",
+        "note": "±0.2"
+      },
+      {
+        "quantity": "Indoor fibre drop cable, flat, one fibre: Thickness",
+        "value": 1.6,
+        "unit": "mm",
+        "note": "±0.2"
+      },
+      {
+        "quantity": "Indoor fibre drop cable, flat, one fibre: Minimum bend radius, no load",
+        "value": 30,
+        "unit": "mm",
+        "note": "minimum; the sheet says 15 times the cable diameter"
+      },
+      {
+        "quantity": "Indoor fibre drop cable, flat, one fibre: Minimum bend radius, under load",
+        "value": 60,
+        "unit": "mm",
+        "note": "minimum; the sheet says 30 times the cable diameter"
+      }
+    ],
+    "definition": "Flat cable with one G.657A fibre for use inside buildings.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "One maker's product. Which cable an operator uses in a given flat is not published."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "senko-sc-premium",
+    "title": "SC Premium connector, data sheet",
+    "publisher": "Senko Advanced Components",
+    "url": "https://www.senko.com/wp-content/uploads/2024/05/Data-Sheet_SC-Premium-Connector.pdf",
+    "published": "2024-05",
+    "retrieved": "2026-12-16",
+    "locator": "p. 1 and 2",
+    "values": [
+      {
+        "quantity": "SC/APC plug: Ferrule diameter",
+        "value": 2.5,
+        "unit": "mm",
+        "note": "nominal"
+      },
+      {
+        "quantity": "SC/APC plug: Boot for a cable of",
+        "value": 3.0,
+        "unit": "mm",
+        "note": "nominal; also 0.9 and 2.0"
+      }
+    ],
+    "definition": "SC connector to IEC 61754-4 with a 2.5 mm ferrule.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "No outline drawing."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "occ-c112950",
+    "title": "Fiber connector kit, SC, drawing C112950",
+    "publisher": "Optical Cable Corporation (OCC)",
+    "url": "https://www.occfiber.com/wp-content/uploads/2018/01/C112950A.pdf",
+    "published": "2017-10-26",
+    "retrieved": "2026-12-16",
+    "locator": "Sheet 1",
+    "values": [],
+    "definition": "Parts of the plug in perspective: dust cap, shroud, housing, crimp ring, boot. APC housings are green.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "No dimensions in the drawing."
+    ],
+    "verifiedBy": "read in the drawing"
+  },
+  {
+    "id": "lcom-foa-017",
+    "title": "Simplex APC SC coupler, drawing FOA-017",
+    "publisher": "L-com Global Connectivity",
+    "url": "https://assets.rs-online.com/v1699036009/Datasheets/c4094154715e6d825739cb6582a37507.pdf",
+    "published": "2014-09-24",
+    "retrieved": "2026-12-16",
+    "locator": "Sheet 1",
+    "values": [
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Length",
+        "value": 27.4,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      },
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Height with both flanges",
+        "value": 22.3,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      },
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Width",
+        "value": 9.6,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      },
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Distance between the screw holes",
+        "value": 18,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      },
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Screw hole diameter",
+        "value": 2.3,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      },
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Panel opening, width",
+        "value": 9.5,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      },
+      {
+        "quantity": "SC/APC coupler (socket on both sides): Panel opening, height",
+        "value": 13,
+        "unit": "mm",
+        "note": "±0.51 (two-place decimals)"
+      }
+    ],
+    "definition": "Coupler that joins two SC/APC plugs, as found in wall boxes.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the drawing"
+  },
+  {
+    "id": "wikipedia-nema",
+    "title": "NEMA connector; AC power plugs and sockets",
+    "publisher": "Wikipedia contributors",
+    "url": "https://en.wikipedia.org/wiki/NEMA_connector",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Introduction (Taiwan), NEMA 1, NEMA 5. Taiwanese standard CNS 690: https://en.wikipedia.org/wiki/AC_power_plugs_and_sockets",
+    "values": [
+      {
+        "quantity": "Power socket, type B (NEMA 5-15R): Distance between the two blades",
+        "value": 12.7,
+        "unit": "mm",
+        "note": "nominal"
+      },
+      {
+        "quantity": "Power plug, type A (NEMA 1-15P): Blade width",
+        "value": 6.4,
+        "unit": "mm",
+        "note": "nominal; 7.9 for the wide blade of a polarised plug"
+      },
+      {
+        "quantity": "Power plug, type A (NEMA 1-15P): Blade thickness",
+        "value": 1.5,
+        "unit": "mm",
+        "note": "nominal"
+      },
+      {
+        "quantity": "Power plug, type A (NEMA 1-15P): Blade length",
+        "value": "15.9 to 18.3",
+        "unit": "mm",
+        "note": "range"
+      },
+      {
+        "quantity": "Power plug, type B (NEMA 5-15P): Ground pin diameter",
+        "value": 4.8,
+        "unit": "mm",
+        "note": "nominal"
+      },
+      {
+        "quantity": "Power plug, type B (NEMA 5-15P): Ground pin, distance centre to centre from the blades",
+        "value": 11.9,
+        "unit": "mm",
+        "note": "nominal"
+      }
+    ],
+    "definition": "Types A and B, used in Taiwan.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source. The standards (NEMA WD 6, CNS 690) were not opened.",
+      "No size of the wall plate used in Taiwan."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "lenovo-thinkpad-t14-gen5",
+    "title": "ThinkPad T14 Gen 5 (Intel), PSREF specification",
+    "publisher": "Lenovo",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_5_Intel/ThinkPad_T14_Gen_5_Intel_Spec.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical; Trackpad",
+    "values": [
+      {
+        "quantity": "Laptop, 14 inch, A: Width",
+        "value": 315.9,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Laptop, 14 inch, A: Depth",
+        "value": 223.7,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Laptop, 14 inch, A: Height, closed",
+        "value": 17.7,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Laptop, 14 inch, A: Trackpad, width",
+        "value": 115,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Laptop, 14 inch, A: Trackpad, depth",
+        "value": 60,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "14-inch laptop.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "lenovo-thinkvision-t27i-30",
+    "title": "ThinkVision T27i-30, PSREF specification",
+    "publisher": "Lenovo",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T27i_30/ThinkVision_T27i_30_Spec.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical; Display",
+    "values": [
+      {
+        "quantity": "Monitor, 27 inch: Width",
+        "value": 611.9,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Depth with stand",
+        "value": 204.5,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Height with stand, lowest",
+        "value": 389.3,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Height with stand, highest",
+        "value": 544.3,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Depth of the head",
+        "value": 50.0,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Height of the head",
+        "value": 362.5,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Visible area, width",
+        "value": 597.9,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Monitor, 27 inch: Visible area, height",
+        "value": 336.3,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "27-inch monitor with stand.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "lenovo-neo-50t-gen4",
+    "title": "ThinkCentre neo 50t Gen 4, PSREF specification",
+    "publisher": "Lenovo",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_neo_50t_Gen_4/ThinkCentre_neo_50t_Gen_4_Spec.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical",
+    "values": [
+      {
+        "quantity": "Desktop computer, tower: Width",
+        "value": 145,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Desktop computer, tower: Depth",
+        "value": 294,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Desktop computer, tower: Height",
+        "value": 340,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Small tower.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "lenovo-neo-50s-gen4",
+    "title": "ThinkCentre neo 50s Gen 4, PSREF specification",
+    "publisher": "Lenovo",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_neo_50s_Gen_4/ThinkCentre_neo_50s_Gen_4_Spec.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical",
+    "values": [
+      {
+        "quantity": "Desktop computer, small form factor: Width",
+        "value": 100,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Desktop computer, small form factor: Depth",
+        "value": 308,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Desktop computer, small form factor: Height",
+        "value": 274.8,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Small form factor computer.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "apple-macbook-pro-14",
+    "title": "MacBook Pro (14-inch), tech specs",
+    "publisher": "Apple",
+    "url": "https://support.apple.com/en-us/121553",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Size and Weight",
+    "values": [
+      {
+        "quantity": "Laptop, 14 inch, B: Width",
+        "value": 312.6,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Laptop, 14 inch, B: Depth",
+        "value": 221.2,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Laptop, 14 inch, B: Height, closed",
+        "value": 15.5,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "14-inch laptop.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Printed in cm; converted to mm."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "apple-iphone-16",
+    "title": "iPhone 16, tech specs",
+    "publisher": "Apple",
+    "url": "https://support.apple.com/en-us/121029",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Size and Weight",
+    "values": [
+      {
+        "quantity": "Smartphone, 6.1 inch: Height",
+        "value": 147.6,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Smartphone, 6.1 inch: Width",
+        "value": 71.6,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Smartphone, 6.1 inch: Thickness",
+        "value": 7.8,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Phone with a 6.1-inch display.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "logitech-k120",
+    "title": "K120 keyboard",
+    "publisher": "Logitech",
+    "url": "https://www.logitech.com/en-us/shop/p/k120-usb-standard-computer",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Specifications, Dimensions",
+    "values": [
+      {
+        "quantity": "Keyboard, full size, A: Width",
+        "value": 450,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Keyboard, full size, A: Depth",
+        "value": 155,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Keyboard, full size, A: Height",
+        "value": 23.5,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Full-size keyboard.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "The page calls the front-to-back size \"height\"."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "logitech-m185",
+    "title": "M185 mouse",
+    "publisher": "Logitech",
+    "url": "https://www.logitech.com/en-us/shop/p/m185-wireless-mouse",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Specifications, Dimensions",
+    "values": [
+      {
+        "quantity": "Mouse, B: Length",
+        "value": 99,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Mouse, B: Width",
+        "value": 60,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Mouse, B: Height",
+        "value": 39,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Small wireless mouse.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "The page calls the front-to-back size \"height\"."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cherry-kc-1000",
+    "title": "KC 1000 keyboard",
+    "publisher": "Cherry",
+    "url": "https://www.cherry.de/en-gb/product/kc-1000",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Technical data",
+    "values": [
+      {
+        "quantity": "Keyboard, full size, B: Width",
+        "value": 458,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Keyboard, full size, B: Depth",
+        "value": 170,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Keyboard, full size, B: Height",
+        "value": 20,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Full-size keyboard.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cherry-mc-1000",
+    "title": "MC 1000 mouse",
+    "publisher": "Cherry",
+    "url": "https://www.cherry.de/en-gb/product/mc-1000",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Technical data",
+    "values": [
+      {
+        "quantity": "Mouse, A: Length",
+        "value": 109,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Mouse, A: Width",
+        "value": 62,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Mouse, A: Height",
+        "value": 37,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Wired mouse.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "joifa-desk-height",
+    "title": "「事務机の高さ」について (on the height of office desks)",
+    "publisher": "Japan Office Institutional Furniture Association (JOIFA)",
+    "url": "https://www.joifa.or.jp/pdf/jimutukue_takasa.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Both pages; also https://www.joifa.or.jp/useful/choose_desk.html",
+    "values": [
+      {
+        "quantity": "Desk: Height, recommended for offices",
+        "value": 720,
+        "unit": "mm",
+        "note": "recommendation"
+      }
+    ],
+    "definition": "Recommended height of office desks: 720 mm, before that 700 mm.",
+    "license": "Copyright JOIFA. Figure quoted.",
+    "redistributable": false,
+    "limitations": [
+      "Japan, not Taiwan. No value for depth."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "ikea-micke",
+    "title": "MICKE desk, 105 × 50 cm",
+    "publisher": "IKEA",
+    "url": "https://www.ikea.com/gb/en/p/micke-desk-white-80213074/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Size",
+    "values": [
+      {
+        "quantity": "Desk: Width of a small home desk",
+        "value": 1050,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Desk: Depth of a small home desk",
+        "value": 500,
+        "unit": "mm",
+        "note": "not stated"
+      },
+      {
+        "quantity": "Desk: Height of a small home desk",
+        "value": 750,
+        "unit": "mm",
+        "note": "not stated"
+      }
+    ],
+    "definition": "Small desk for a home.",
+    "license": "Maker's copyright. Facts and dimensions are quoted, the document is not copied.",
+    "redistributable": false,
+    "limitations": [
+      "Printed in cm; converted to mm. British page."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

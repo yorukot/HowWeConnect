@@ -1,0 +1,364 @@
+{
+	"about": "Research station on a snow plain, invented and representative. Written by scripts/assets/build_ice.py --layout; do not edit by hand. Sizes: data/raw/remote/antarctica.json.",
+	"file": "static/assets/models/ice-1k.glb",
+	"position": {
+		"lat": -77.6,
+		"lon": -155.0,
+		"up": 270.0
+	},
+	"frame": {
+		"axes": "x east, y up, z south, metres, real size",
+		"origin": "on the undisturbed snow at the middle of the line of modules",
+		"turn": "Degrees about y as in Matrix4.makeRotationY.",
+		"curve": "`snow-plain`, `snow-far` and `peaks` contain the curve of the Earth: at distance d they lie d² / 12,742,000 lower."
+	},
+	"sun": {
+		"azimuth": 33.0,
+		"elevation": 17.4,
+		"toward": [0.5197, 0.299, -0.8003],
+		"rule": "Fixed. The snow near the station has the shadows of this sun in its picture, see `snow`."
+	},
+	"light": {
+		"sun": [2.2, 2.0, 1.72],
+		"sky": [0.27, 0.345, 0.45],
+		"ground": [0.6, 0.62, 0.65],
+		"rule": "Linear, for a camera without further exposure and the neutral tone mapping. sun: DirectionalLight of colour sun × π. sky and ground: radiance of the upper and the lower half of an environment map, or colours × π of a HemisphereLight. Flat snow then has about 0.69 and shade on it half of that in blue-grey. The light from below belongs to it: snow lights the undersides."
+	},
+	"wind": {
+		"from": "east",
+		"toward": [-1, 0, 0],
+		"rule": "Drifting snow, if any, moves along `toward`, close to the ground."
+	},
+	"buildings": {
+		"line": "five modules from north to south, across the wind",
+		"modules": [
+			{
+				"z": -48.0,
+				"storeys": 1,
+				"roof": 8.5,
+				"colour": "light grey"
+			},
+			{
+				"z": -24.0,
+				"storeys": 1,
+				"roof": 8.5,
+				"colour": "light grey"
+			},
+			{
+				"z": 0.0,
+				"storeys": 2,
+				"roof": 12.0,
+				"colour": "muted red"
+			},
+			{
+				"z": 24.0,
+				"storeys": 1,
+				"roof": 8.5,
+				"colour": "light grey"
+			},
+			{
+				"z": 48.0,
+				"storeys": 1,
+				"roof": 8.5,
+				"colour": "light grey"
+			}
+		],
+		"size": [10.0, 20.0],
+		"floor": 4.0,
+		"links": [-36.0, -12.0, 12.0, 36.0],
+		"box": [
+			[-5.0, 0, -58.0],
+			[5.0, 12.0, 58.0]
+		]
+	},
+	"parts": {
+		"rule": "A name in `places` is modelled once and drawn at each place [x, y, z, turn]. A name in `pivots` is modelled around its pivot. Everything else stays where it was modelled. All have -mid and -low.",
+		"pivots": {
+			"dome": {
+				"at": [18.0, 3.15, -92.0],
+				"lift": [0, 1, 0],
+				"distance": 7.0,
+				"rule": "comes off upwards"
+			},
+			"dish-azimuth": {
+				"at": [18.0, 3.15, -92.0],
+				"axis": [0, 1, 0],
+				"rule": "fork; turns about y. At rest it faces +x (east)."
+			},
+			"dish-elevation": {
+				"at": [0, 2.3000000000000003, 0],
+				"in": "dish-azimuth",
+				"axis": [0, 0, 1],
+				"range": [-5, 95],
+				"rule": "reflector, feed and counterweight; turns about z. 0 looks to the horizon, positive looks up."
+			}
+		},
+		"pointing": "For a target at azimuth A and elevation E (degrees): dish-azimuth.rotation.y = 90 − A, dish-elevation.rotation.z = E. The same rule as for the ground station in space.json."
+	},
+	"antennas": {
+		"dish": {
+			"axes": [18.0, 5.45, -92.0],
+			"diameter": 2.4,
+			"vertexLocal": [0.25, 0, 0],
+			"focusLocal": [1.15, 0, 0],
+			"dome": {
+				"foot": [18.0, 3.15, -92.0],
+				"height": 4.31,
+				"diameter": 3.91
+			},
+			"tower": {
+				"at": [18.0, 0, -92.0],
+				"platform": 3.0
+			},
+			"rule": "The signal leaves from `axes` + 1.2 m along the direction of the dish. `…Local` is in the axes of dish-elevation."
+		},
+		"flat": {
+			"at": [-2.3, 9.75, -54.0],
+			"second": [-2.3, 9.75, -51.6],
+			"size": [0.609, 0.396, 0.04],
+			"normal": [0.0, 1.0, 0.0],
+			"rule": "Middle of the upper face. On a frame on the roof of the northern module; looks straight up, the beam is steered without movement."
+		},
+		"which": "The dish can follow a satellite or look at a fixed one, which here would stand at most 3.7° high in the north. The flat terminal serves low satellites in orbits that pass near the poles."
+	},
+	"cable": {
+		"bend": 0.35,
+		"diameter": 0.028,
+		"rule": "Lines of points as in the layouts of src/lib/travel, corners rounded by `bend`. Outside, a cable is modelled along `dishToRoom` and `flatToRoom`. Inside the buildings nothing is modelled: there the line is only a course.",
+		"dishToRoom": [
+			[18.0, 5.45, -92.0],
+			[18.0, 3.15, -92.0],
+			[18.0, 2.75, -92.0],
+			[16.55, 2.75, -90.55],
+			[16.55, 1.15, -90.55],
+			[16.1, 1.15, -90.6],
+			[15.281, 1.211, -88.45],
+			[13.644, 1.189, -84.15],
+			[12.006, 1.18, -79.85],
+			[10.369, 1.19, -75.55],
+			[8.731, 1.217, -71.25],
+			[7.094, 1.231, -66.95],
+			[5.456, 1.233, -62.65],
+			[3.819, 1.194, -58.35],
+			[3.0, 1.15, -56.2],
+			[3.0, 4.1, -56.2],
+			[3.0, 4.9, -56.2],
+			[2.2, 4.9, -46.0],
+			[2.2, 5.5, -46.0]
+		],
+		"flatToRoom": [
+			[-2.3, 9.75, -54.0],
+			[-2.3, 8.62, -54.0],
+			[-0.6, 8.62, -54.0],
+			[-0.6, 8.62, -46.0],
+			[-0.6, 8.0, -46.0],
+			[2.2, 8.0, -46.0],
+			[2.2, 5.5, -46.0]
+		],
+		"roomToDevice": [
+			[2.2, 5.5, -46.0],
+			[2.2, 7.1, -46.0],
+			[0.9, 7.1, -46.0],
+			[0.9, 7.1, 1.0],
+			[0.9, 8.25, 1.0],
+			[-3.1, 8.25, 1.0],
+			[-3.1, 8.25, 2.4],
+			[-3.1, 8.95, 2.4]
+		]
+	},
+	"room": {
+		"at": [2.2, 5.5, -46.0],
+		"rule": "network equipment in the northern module; not modelled"
+	},
+	"device": {
+		"at": [-3.1, 8.95, 2.4],
+		"rule": "behind the large window in the upper storey of the middle module, west side; not modelled"
+	},
+	"snow": {
+		"near": {
+			"part": "snow-near",
+			"x": [-80.0, 48.0],
+			"z": [-128.0, 128.0]
+		},
+		"plain": {
+			"part": "snow-plain",
+			"reach": 620.0,
+			"rule": "from the border of snow-near to this distance from it"
+		},
+		"far": {
+			"part": "snow-far",
+			"reach": 9000.0,
+			"rule": "from there on; behind it lies the endless plain of the engine"
+		},
+		"baked": "The picture of snow-near holds the sunlight and the shadows of everything that stands still, bluish where only the sky shines. Let the ground receive real-time shadows only from what moves, or none."
+	},
+	"horizon": {
+		"part": "peaks",
+		"azimuth": 180,
+		"distance": 44000,
+		"elevation": 0.2,
+		"rule": "dark specks on the horizon in the south and nowhere else"
+	},
+	"camera": {
+		"lowest": [
+			{
+				"within": 130,
+				"y": 1.8,
+				"rule": "from the middle of the line"
+			},
+			{
+				"within": 600,
+				"y": 2.5
+			},
+			{
+				"within": 9000,
+				"y": 25
+			}
+		],
+		"rule": "Lowest height above y = 0 by distance from the origin. West of the line (x from −65 to −5) drifts reach 1.5 m: stay above 3 m there.",
+		"views": [
+			{
+				"name": "plain",
+				"target": [0, 0, 0],
+				"direction": [-0.55, 0.62, 0.56],
+				"distance": 3000
+			},
+			{
+				"name": "emptiness",
+				"target": [0, 14, 0],
+				"direction": [-0.7, 0.17, -0.69],
+				"distance": 330
+			},
+			{
+				"name": "station",
+				"target": [3, 5, -60],
+				"direction": [-0.72, 0.2, -0.66],
+				"distance": 74
+			},
+			{
+				"name": "dish",
+				"target": [18.0, 4.6, -92.0],
+				"direction": [-0.72, 0.12, -0.68],
+				"distance": 11
+			},
+			{
+				"name": "flat",
+				"target": [-2.3, 9.75, -54.0],
+				"direction": [-0.6, 0.35, -0.72],
+				"distance": 4
+			}
+		]
+	},
+	"places": {
+		"module": [
+			[0, 0, -48.0, 0],
+			[0, 0, -24.0, 180],
+			[0, 0, 24.0, 0],
+			[0, 0, 48.0, 180]
+		],
+		"leg": [
+			[3.7, 0, -41.4, 0],
+			[3.7, 0, -54.6, 0],
+			[-3.7, 0, -41.4, 180],
+			[-3.7, 0, -54.6, 180],
+			[3.7, 0, -17.4, 0],
+			[3.7, 0, -30.6, 0],
+			[-3.7, 0, -17.4, 180],
+			[-3.7, 0, -30.6, 180],
+			[3.7, 0, 6.6, 0],
+			[3.7, 0, -6.6, 0],
+			[-3.7, 0, 6.6, 180],
+			[-3.7, 0, -6.6, 180],
+			[3.7, 0, 30.6, 0],
+			[3.7, 0, 17.4, 0],
+			[-3.7, 0, 30.6, 180],
+			[-3.7, 0, 17.4, 180],
+			[3.7, 0, 54.6, 0],
+			[3.7, 0, 41.4, 0],
+			[-3.7, 0, 54.6, 180],
+			[-3.7, 0, 41.4, 180]
+		],
+		"link": [
+			[0, 0, -36.0, 0],
+			[0, 0, -12.0, 0],
+			[0, 0, 12.0, 0],
+			[0, 0, 36.0, 0]
+		],
+		"flat-terminal": [
+			[-2.3, 9.75, -54.0, 0],
+			[-2.3, 9.75, -51.6, 0]
+		],
+		"trestle": [
+			[15.281, 0.011, -88.45, -110.85],
+			[13.644, -0.011, -84.15, -110.85],
+			[12.006, -0.02, -79.85, -110.85],
+			[10.369, -0.01, -75.55, -110.85],
+			[8.731, 0.017, -71.25, -110.85],
+			[7.094, 0.031, -66.95, -110.85],
+			[5.456, 0.033, -62.65, -110.85],
+			[3.819, -0.006, -58.35, -110.85]
+		],
+		"stairs-end": [
+			[0, 0, -58.0, 0],
+			[0, 0, 58.0, 180]
+		],
+		"sledge-tank": [
+			[13.0, -0.167, 92.0, 3.0],
+			[14.5, -0.155, 101.0, -4.0]
+		],
+		"sledge-container": [
+			[-9.0, -0.123, 90.0, 2.0],
+			[-8.0, -0.169, 98.5, -3.0]
+		],
+		"sledge-drums": [
+			[-7.0, -0.078, 108.0, 5.0]
+		],
+		"vehicle": [
+			[24.0, -0.129, 17.0, 152.0]
+		],
+		"hut": [
+			[34.0, 0.031, -58.0, 0.0]
+		],
+		"person-a": [
+			[12.4, -0.037, -89.2, 152.0]
+		],
+		"person-b": [
+			[19.6, 0.075, 21.4, 38.0]
+		],
+		"person-c": [
+			[18.2, 0.185, 19.9, -18.0]
+		],
+		"flag": [
+			[-1.2, 0.02, -64.46, 5.0],
+			[0.46, -0.01, -68.34, 6.7],
+			[2.35, -0.01, -71.91, 5.3],
+			[4.04, -0.03, -75.8, -4.0],
+			[5.9, -0.03, -79.75, 0.1],
+			[7.74, -0.03, -83.59, 5.3],
+			[9.2, 0.0, -87.37, -5.1],
+			[11.17, 0.11, -91.15, -8.2],
+			[58.02, 0.0, 59.98, -0.6],
+			[93.94, -0.01, 77.44, 0.3],
+			[129.82, -0.02, 95.74, -5.5],
+			[165.9, -0.03, 115.18, -2.3],
+			[202.0, -0.05, 135.31, -6.2],
+			[237.99, -0.06, 156.26, 0.2],
+			[273.85, -0.06, 178.21, 4.4],
+			[309.81, -0.05, 201.15, 0.1],
+			[345.92, -0.05, 225.04, 1.8],
+			[381.86, -0.05, 249.46, -3.2],
+			[417.98, -0.05, 275.08, -2.2],
+			[454.08, -0.06, 301.62, 1.9],
+			[490.02, -0.06, 328.74, -6.3],
+			[525.86, -0.06, 356.98, -1.8],
+			[562.11, -0.05, 386.34, -5.1],
+			[597.9, -0.03, 416.33, 6.7],
+			[633.94, -0.01, 447.19, 6.2],
+			[670.08, -0.01, 479.01, 1.3],
+			[705.97, -0.04, 511.98, 7.7],
+			[741.96, -0.11, 545.49, 6.9],
+			[777.98, -0.2, 579.87, -2.2],
+			[813.95, -0.26, 615.59, -8.3]
+		]
+	}
+}

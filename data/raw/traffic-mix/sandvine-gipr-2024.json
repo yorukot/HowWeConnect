@@ -1,0 +1,279 @@
+{
+  "source": "sandvine-gipr-2024",
+  "published": "2024-03",
+  "observationPeriod": "2023: the appendix and regional tables are headed \"2023\". No months are given.",
+  "population": "Subscribers of \"dozens\" of Sandvine's network-operator customers, \"tens of millions\" in total, described as a representative global sample (p. 5). Operators, countries and weights are not named. Fixed: one subscriber is a household, with everything on its Wi-Fi. Mobile: one subscriber is one phone user on 3G, 4G or 5G.",
+  "notes": [
+    "Page numbers are those printed in the report; the PDF has two printed pages per sheet (pdfPage).",
+    "perSubscriberPrinted is the published value; perSubscriberMB converts it with 1 GB = 1,000 MB = 1,000,000 KB. The report does not define its units.",
+    "All volumes are daily averages over all subscribers, users and non-users (p. 5).",
+    "The cover says March 2024; the PDF file was created on 2024-04-10 and announced that day."
+  ],
+  "tables": [
+    {
+      "id": "category-fixed-downstream",
+      "reference": "Table 2",
+      "page": 11,
+      "pdfPage": 6,
+      "dimension": "category",
+      "network": "fixed",
+      "direction": "downstream",
+      "denominator": "All downstream traffic per subscriber per day in the sample. The 14 volumes add up to the printed total of 14.5 GB within rounding.",
+      "rows": [
+        {"label": "Video", "id": "video", "share": "39", "perSubscriberMB": 5700, "perSubscriberPrinted": "5.7 GB"},
+        {"label": "Social Media", "id": "social-media", "share": "18", "perSubscriberMB": 2600, "perSubscriberPrinted": "2.6 GB"},
+        {"label": "Television", "id": "television", "share": "11", "perSubscriberMB": 1600, "perSubscriberPrinted": "1.6 GB"},
+        {"label": "File Sharing", "id": "file-sharing", "share": "9", "perSubscriberMB": 1300, "perSubscriberPrinted": "1.3 GB"},
+        {"label": "Device Gaming", "id": "device-gaming", "share": "7", "perSubscriberMB": 1100, "perSubscriberPrinted": "1.1 GB"},
+        {"label": "General Web Apps", "id": "general-web-apps", "share": "6", "perSubscriberMB": 889, "perSubscriberPrinted": "889 MB"},
+        {"label": "Communication", "id": "communication", "share": "2", "perSubscriberMB": 249, "perSubscriberPrinted": "249 MB"},
+        {"label": "VPN", "id": "vpn", "share": "2", "perSubscriberMB": 234, "perSubscriberPrinted": "234 MB"},
+        {"label": "Audio", "id": "audio", "share": "0.7", "perSubscriberMB": 98, "perSubscriberPrinted": "98 MB"},
+        {"label": "Conferencing", "id": "conferencing", "share": "0.3", "perSubscriberMB": 47, "perSubscriberPrinted": "47 MB"},
+        {"label": "Cloud Gaming", "id": "cloud-gaming", "share": "0.07", "perSubscriberMB": 11, "perSubscriberPrinted": "11 MB"},
+        {"label": "IoT", "id": "iot", "share": "0.03", "perSubscriberMB": 4, "perSubscriberPrinted": "4 MB"},
+        {"label": "Peer To Peer", "id": "peer-to-peer", "share": "0.03", "perSubscriberMB": 4, "perSubscriberPrinted": "4 MB"},
+        {"label": "Other Apps", "id": "other", "share": "5", "perSubscriberMB": 753, "perSubscriberPrinted": "753 MB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": "14.5 GB",
+      "notes": [
+        "Printed shares add up to 100.13; volumes to 14.59 GB (1 GB taken as 1,000 MB). Both are within rounding.",
+        "The appendix prints the same rows and numbers (p. 24)."
+      ]
+    },
+    {
+      "id": "category-mobile-downstream",
+      "reference": "Table 3",
+      "page": 11,
+      "pdfPage": 6,
+      "dimension": "category",
+      "network": "mobile",
+      "direction": "downstream",
+      "denominator": "All downstream traffic per subscriber per day in the sample. The 14 volumes add up to 1,575 MB, printed as 1.6 GB.",
+      "rows": [
+        {"label": "Social Media", "id": "social-media", "share": "35", "perSubscriberMB": 558, "perSubscriberPrinted": "558 MB"},
+        {"label": "Video", "id": "video", "share": "31", "perSubscriberMB": 493, "perSubscriberPrinted": "493 MB"},
+        {"label": "Device Gaming", "id": "device-gaming", "share": "7", "perSubscriberMB": 117, "perSubscriberPrinted": "117 MB"},
+        {"label": "File Sharing", "id": "file-sharing", "share": "7", "perSubscriberMB": 112, "perSubscriberPrinted": "112 MB"},
+        {"label": "General Web Apps", "id": "general-web-apps", "share": "5", "perSubscriberMB": 72, "perSubscriberPrinted": "72 MB"},
+        {"label": "Communication", "id": "communication", "share": "4", "perSubscriberMB": 57, "perSubscriberPrinted": "57 MB"},
+        {"label": "VPN", "id": "vpn", "share": "2", "perSubscriberMB": 28, "perSubscriberPrinted": "28 MB"},
+        {"label": "Television", "id": "television", "share": "1", "perSubscriberMB": 22, "perSubscriberPrinted": "22 MB"},
+        {"label": "Audio", "id": "audio", "share": "0.9", "perSubscriberMB": 14, "perSubscriberPrinted": "14 MB"},
+        {"label": "Conferencing", "id": "conferencing", "share": "0.2", "perSubscriberMB": 3, "perSubscriberPrinted": "3 MB"},
+        {"label": "Cloud Gaming", "id": "cloud-gaming", "share": "0.06", "perSubscriberMB": 0.885, "perSubscriberPrinted": "885 KB"},
+        {"label": "IoT", "id": "iot", "share": "0.02", "perSubscriberMB": 0.238, "perSubscriberPrinted": "238 KB"},
+        {"label": "Peer To Peer", "id": "peer-to-peer", "share": "0.01", "perSubscriberMB": 0.132, "perSubscriberPrinted": "132 KB"},
+        {"label": "Other Apps", "id": "other", "share": "6", "perSubscriberMB": 98, "perSubscriberPrinted": "98 MB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": "1.6 GB",
+      "notes": [
+        "Printed shares add up to 99.19, within rounding.",
+        "The text on p. 10 gives mobile Video as 35%. The table and the executive summary (p. 4) say 31%; 35% is Social Media.",
+        "The appendix prints the same rows and numbers (p. 25)."
+      ]
+    },
+    {
+      "id": "content-fixed-downstream",
+      "reference": "Table 4",
+      "page": 11,
+      "pdfPage": 6,
+      "dimension": "content",
+      "network": "fixed",
+      "direction": "downstream",
+      "denominator": "All downstream traffic per subscriber per day in the sample. P. 4 calls the 54% a share of \"total downstream volume\".",
+      "rows": [
+        {"label": "On-Demand Streaming", "id": "on-demand-streaming", "share": "54", "perSubscriberMB": 7900, "perSubscriberPrinted": "7.9 GB"},
+        {"label": "Live Streaming", "id": "live-streaming", "share": "14", "perSubscriberMB": 2000, "perSubscriberPrinted": "2.0 GB"},
+        {"label": "File Delivery", "id": "file-delivery", "share": "13", "perSubscriberMB": 2000, "perSubscriberPrinted": "2.0 GB"},
+        {"label": "Browsing", "id": "web-browsing", "share": "3", "perSubscriberMB": 441, "perSubscriberPrinted": "441 MB"},
+        {"label": "Game Play", "id": "gaming", "share": "3", "perSubscriberMB": 398, "perSubscriberPrinted": "398 MB"},
+        {"label": "Video Call", "id": "video-calls", "share": "2", "perSubscriberMB": 300, "perSubscriberPrinted": "300 MB"},
+        {"label": "Messaging", "id": "messaging", "share": "0.6", "perSubscriberMB": 81, "perSubscriberPrinted": "81 MB"},
+        {"label": "Voice Call", "id": "voice-calls", "share": "0.5", "perSubscriberMB": 74, "perSubscriberPrinted": "74 MB"},
+        {"label": "Machine to Machine", "id": "machine-to-machine", "share": "0.01", "perSubscriberMB": 2, "perSubscriberPrinted": "2 MB"},
+        {"label": "AR/VR", "id": "ar-vr", "share": "0.00", "perSubscriberMB": 0.018, "perSubscriberPrinted": "18 KB"},
+        {"label": "Other", "id": "other", "share": "10", "perSubscriberMB": 1400, "perSubscriberPrinted": "1.4 GB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": null,
+      "notes": [
+        "Printed shares add up to 100.11; volumes to 14.60 GB, against 14.5 GB in Table 2. Both are within rounding.",
+        "The appendix prints the same rows and numbers (p. 24)."
+      ]
+    },
+    {
+      "id": "content-mobile-downstream",
+      "reference": "Table 5",
+      "page": 11,
+      "pdfPage": 6,
+      "dimension": "content",
+      "network": "mobile",
+      "direction": "downstream",
+      "denominator": "All downstream traffic per subscriber per day in the sample. The 11 volumes add up to 1,574 MB, against 1,575 MB in Table 3.",
+      "rows": [
+        {"label": "On-Demand Streaming", "id": "on-demand-streaming", "share": "57", "perSubscriberMB": 900, "perSubscriberPrinted": "900 MB"},
+        {"label": "File Delivery", "id": "file-delivery", "share": "11", "perSubscriberMB": 173, "perSubscriberPrinted": "173 MB"},
+        {"label": "Live Streaming", "id": "live-streaming", "share": "7", "perSubscriberMB": 107, "perSubscriberPrinted": "107 MB"},
+        {"label": "Game Play", "id": "gaming", "share": "5", "perSubscriberMB": 75, "perSubscriberPrinted": "75 MB"},
+        {"label": "Video Call", "id": "video-calls", "share": "5", "perSubscriberMB": 73, "perSubscriberPrinted": "73 MB"},
+        {"label": "Browsing", "id": "web-browsing", "share": "2", "perSubscriberMB": 38, "perSubscriberPrinted": "38 MB"},
+        {"label": "Messaging", "id": "messaging", "share": "2", "perSubscriberMB": 29, "perSubscriberPrinted": "29 MB"},
+        {"label": "Voice Call", "id": "voice-calls", "share": "1", "perSubscriberMB": 19, "perSubscriberPrinted": "19 MB"},
+        {"label": "Machine to Machine", "id": "machine-to-machine", "share": "0.00", "perSubscriberMB": 0.068, "perSubscriberPrinted": "68 KB"},
+        {"label": "AR/VR", "id": "ar-vr", "share": "0.00", "perSubscriberMB": 0.001, "perSubscriberPrinted": "1 KB"},
+        {"label": "Other", "id": "other", "share": "10", "perSubscriberMB": 160, "perSubscriberPrinted": "160 MB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": null,
+      "notes": [
+        "Printed shares add up to exactly 100.",
+        "CONTRADICTED BY THE APPENDIX: p. 25 prints the same numbers in the same order with different labels for rows 2 to 6. See content-mobile-downstream-appendix.",
+        "Machine to Machine and AR/VR are printed as 0.00% but have volumes of 68 KB and 1 KB. They are small, not zero."
+      ]
+    },
+    {
+      "id": "application-fixed-downstream",
+      "reference": "Table 6",
+      "page": 11,
+      "pdfPage": 6,
+      "dimension": "application",
+      "network": "fixed",
+      "direction": "downstream",
+      "denominator": "Not stated, and not all downstream traffic. The printed shares and volumes only agree with a base of about 11.4 to 12.4 GB, 79 to 85% of the 14.5 GB total.",
+      "rows": [
+        {"label": "YouTube", "id": "youtube", "share": "16", "perSubscriberMB": 1900, "perSubscriberPrinted": "1.9 GB"},
+        {"label": "Netflix", "id": "netflix", "share": "12", "perSubscriberMB": 1400, "perSubscriberPrinted": "1.4 GB"},
+        {"label": "Facebook", "id": "facebook", "share": "9", "perSubscriberMB": 1000, "perSubscriberPrinted": "1.0 GB"},
+        {"label": "Tik Tok", "id": "tiktok", "share": "7", "perSubscriberMB": 859, "perSubscriberPrinted": "859 MB"},
+        {"label": "Operator Content", "id": "operator-content", "share": "7", "perSubscriberMB": 850, "perSubscriberPrinted": "850 MB"},
+        {"label": "Amazon Prime", "id": "amazon-prime", "share": "6", "perSubscriberMB": 722, "perSubscriberPrinted": "722 MB"},
+        {"label": "Disney+", "id": "disney-plus", "share": "5", "perSubscriberMB": 610, "perSubscriberPrinted": "610 MB"},
+        {"label": "Xbox Live", "id": "xbox-live", "share": "5", "perSubscriberMB": 573, "perSubscriberPrinted": "573 MB"},
+        {"label": "Instagram", "id": "instagram", "share": "3", "perSubscriberMB": 370, "perSubscriberPrinted": "370 MB"},
+        {"label": "Snapchat", "id": "snapchat", "share": "2", "perSubscriberMB": 231, "perSubscriberPrinted": "231 MB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": null,
+      "notes": [
+        "Top ten only. Printed shares add up to 72; the report prints no total and no row for the rest.",
+        "The ten volumes add up to 8.5 GB, about 59% of all fixed downstream traffic (14.5 GB).",
+        "Do not read these shares as shares of all fixed downloads. Use the volumes against the 14.5 GB total instead.",
+        "Operator Content is a group of operators' own TV services (examples on pp. 5 and 12), not one application.",
+        "The appendix prints the same rows and numbers (p. 24)."
+      ]
+    },
+    {
+      "id": "application-mobile-downstream",
+      "reference": "Table 7",
+      "page": 11,
+      "pdfPage": 6,
+      "dimension": "application",
+      "network": "mobile",
+      "direction": "downstream",
+      "denominator": "Not stated, and not all downstream traffic. The printed shares and volumes only agree with a base of about 1,126 to 1,139 MB, 72% of the 1,575 MB total.",
+      "rows": [
+        {"label": "YouTube", "id": "youtube", "share": "21", "perSubscriberMB": 233, "perSubscriberPrinted": "233 MB"},
+        {"label": "Facebook", "id": "facebook", "share": "18", "perSubscriberMB": 199, "perSubscriberPrinted": "199 MB"},
+        {"label": "Tik Tok", "id": "tiktok", "share": "15", "perSubscriberMB": 175, "perSubscriberPrinted": "175 MB"},
+        {"label": "Instagram", "id": "instagram", "share": "7", "perSubscriberMB": 82, "perSubscriberPrinted": "82 MB"},
+        {"label": "Snapchat", "id": "snapchat", "share": "7", "perSubscriberMB": 76, "perSubscriberPrinted": "76 MB"},
+        {"label": "Netflix", "id": "netflix", "share": "6", "perSubscriberMB": 73, "perSubscriberPrinted": "73 MB"},
+        {"label": "Disney+", "id": "disney-plus", "share": "2", "perSubscriberMB": 25, "perSubscriberPrinted": "25 MB"},
+        {"label": "WhatsApp", "id": "whatsapp", "share": "2", "perSubscriberMB": 24, "perSubscriberPrinted": "24 MB"},
+        {"label": "Telegram", "id": "telegram", "share": "1", "perSubscriberMB": 15, "perSubscriberPrinted": "15 MB"},
+        {"label": "X (Twitter)", "id": "x", "share": "1", "perSubscriberMB": 14, "perSubscriberPrinted": "14 MB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": null,
+      "notes": [
+        "Top ten only. Printed shares add up to 80; the report prints no total and no row for the rest.",
+        "The ten volumes add up to 916 MB, about 58% of all mobile downstream traffic (1,575 MB).",
+        "Read as shares of all downloads, the five Social Media apps would reach 48%, above the 35% that Table 3 gives for the whole category. Their volumes fit (546 of 558 MB).",
+        "Do not read these shares as shares of all mobile downloads. Use the volumes against the 1,575 MB total instead.",
+        "The appendix prints the same rows and numbers (p. 25)."
+      ]
+    },
+    {
+      "id": "content-mobile-downstream-appendix",
+      "reference": "Appendix, unnumbered table",
+      "page": 25,
+      "pdfPage": 13,
+      "dimension": "content",
+      "network": "mobile",
+      "direction": "downstream",
+      "denominator": "As Table 5.",
+      "rows": [
+        {"label": "On-Demand Streaming", "id": "on-demand-streaming", "share": "57", "perSubscriberMB": 900, "perSubscriberPrinted": "900 MB"},
+        {"label": "Live Streaming", "id": "live-streaming", "share": "11", "perSubscriberMB": 173, "perSubscriberPrinted": "173 MB"},
+        {"label": "File Delivery", "id": "file-delivery", "share": "7", "perSubscriberMB": 107, "perSubscriberPrinted": "107 MB"},
+        {"label": "Browsing", "id": "web-browsing", "share": "5", "perSubscriberMB": 75, "perSubscriberPrinted": "75 MB"},
+        {"label": "Game Play", "id": "gaming", "share": "5", "perSubscriberMB": 73, "perSubscriberPrinted": "73 MB"},
+        {"label": "Video Call", "id": "video-calls", "share": "2", "perSubscriberMB": 38, "perSubscriberPrinted": "38 MB"},
+        {"label": "Messaging", "id": "messaging", "share": "2", "perSubscriberMB": 29, "perSubscriberPrinted": "29 MB"},
+        {"label": "Voice Call", "id": "voice-calls", "share": "1", "perSubscriberMB": 19, "perSubscriberPrinted": "19 MB"},
+        {"label": "Machine to Machine", "id": "machine-to-machine", "share": "0.00", "perSubscriberMB": 0.068, "perSubscriberPrinted": "68 KB"},
+        {"label": "AR/VR", "id": "ar-vr", "share": "0.00", "perSubscriberMB": 0.001, "perSubscriberPrinted": "1 KB"},
+        {"label": "Other", "id": "other", "share": "10", "perSubscriberMB": 160, "perSubscriberPrinted": "160 MB"}
+      ],
+      "printedTotal": null,
+      "printedVolumeTotal": null,
+      "notes": [
+        "Kept as evidence, not for display. Same numbers as Table 5, but rows 2 to 6 carry other labels: Live Streaming 11%, File Delivery 7%, Browsing 5%, Game Play 5%, Video Call 2%.",
+        "The label order is exactly that of the fixed table (Table 4), which suggests a copied label column. This is our inference; no correction by the publisher was found."
+      ]
+    },
+    {
+      "id": "brand-fixed-total",
+      "reference": "Table 1",
+      "page": 9,
+      "pdfPage": 5,
+      "dimension": "brand",
+      "network": "fixed",
+      "direction": "total",
+      "denominator": "Daily volume on fixed networks, all of a brand's services together. The heading says only \"Daily Volume\"; we read it as downstream plus upstream.",
+      "rows": [
+        {"label": "Alphabet", "id": "alphabet", "share": "18", "perSubscriberMB": null},
+        {"label": "Meta", "id": "meta", "share": "11", "perSubscriberMB": null},
+        {"label": "Netflix", "id": "netflix-inc", "share": "9", "perSubscriberMB": null},
+        {"label": "Microsoft", "id": "microsoft", "share": "7", "perSubscriberMB": null},
+        {"label": "Tik Tok", "id": "tiktok", "share": "6", "perSubscriberMB": null},
+        {"label": "Apple", "id": "apple", "share": "6", "perSubscriberMB": null},
+        {"label": "Amazon", "id": "amazon", "share": "5", "perSubscriberMB": null},
+        {"label": "Disney", "id": "disney", "share": "4", "perSubscriberMB": null}
+      ],
+      "printedTotal": "66",
+      "notes": [
+        "Covers everything the publisher assigns to a brand, unlike sums of the top ten apps. Tik Tok is listed as a brand, not as ByteDance.",
+        "The text on p. 8 and the chart give 65% for the eight on fixed networks; the company blog of 2024-04-10 gives 65% fixed and 68% mobile."
+      ]
+    },
+    {
+      "id": "brand-mobile-total",
+      "reference": "Table 1",
+      "page": 9,
+      "pdfPage": 5,
+      "dimension": "brand",
+      "network": "mobile",
+      "direction": "total",
+      "denominator": "Daily volume on mobile networks, all of a brand's services together. The heading says only \"Daily Volume\"; we read it as downstream plus upstream.",
+      "rows": [
+        {"label": "Alphabet", "id": "alphabet", "share": "20", "perSubscriberMB": null},
+        {"label": "Meta", "id": "meta", "share": "22", "perSubscriberMB": null},
+        {"label": "Netflix", "id": "netflix-inc", "share": "5", "perSubscriberMB": null},
+        {"label": "Microsoft", "id": "microsoft", "share": "2", "perSubscriberMB": null},
+        {"label": "Tik Tok", "id": "tiktok", "share": "12", "perSubscriberMB": null},
+        {"label": "Apple", "id": "apple", "share": "5", "perSubscriberMB": null},
+        {"label": "Amazon", "id": "amazon", "share": "1", "perSubscriberMB": null},
+        {"label": "Disney", "id": "disney", "share": "2", "perSubscriberMB": null}
+      ],
+      "printedTotal": "69",
+      "notes": [
+        "Covers everything the publisher assigns to a brand, unlike sums of the top ten apps. Tik Tok is listed as a brand, not as ByteDance.",
+        "The text on p. 8 and the chart give 65% for the eight on fixed networks; the company blog of 2024-04-10 gives 65% fixed and 68% mobile."
+      ]
+    }
+  ]
+}

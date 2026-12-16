@@ -1,0 +1,1276 @@
+[
+  {
+    "id": "icpc-unep-2009-fig24",
+    "title": "Submarine Cables and the Oceans: Connecting the World, figure 2.4, Modern fibre-optic cables (life-size)",
+    "publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
+    "url": "https://www.iscpc.org/documents/?id=132",
+    "published": "2009",
+    "retrieved": "2026-12-16",
+    "locator": "PDF p. 21, printed p. 19, figure 2.4, source given there: Lonnie Hagadorn",
+    "values": [
+      {
+        "quantity": "Insulating sheath, lightweight cable",
+        "value": "17",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Composite conductor",
+        "value": "7.8",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Steel tube",
+        "value": "2.3",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "LWP / SAL / SA / DA outer diameter",
+        "value": "22.5 / 28 / 31 / 46",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Wires of the strand",
+        "value": "8 x 1.40; 8 x 1.40 and 8 x 1.00",
+        "unit": "mm",
+        "note": "measured in the vector drawing, scale checked with the 17 mm circle"
+      },
+      {
+        "quantity": "Armor of SA",
+        "value": "14 x 4.6",
+        "unit": "mm",
+        "note": "measured in the vector drawing"
+      },
+      {
+        "quantity": "Outer armor of DA",
+        "value": "15 x 6.7",
+        "unit": "mm",
+        "note": "measured in the vector drawing"
+      }
+    ],
+    "definition": "Cross-sections of one family of cables, printed at full size with the main diameters.",
+    "license": "©ICPC Ltd/UNEP/UNEP-WCMC, 2009. The drawing is not copied: our drawing is made from the numbers.",
+    "redistributable": false,
+    "limitations": [
+      "The maker is not named.",
+      "The conductor is labelled 7.8 mm but drawn 9.0 mm wide.",
+      "Number and diameter of wires are not printed.",
+      "State of 2009."
+    ],
+    "verifiedBy": "opened; circles of the drawing measured with a script"
+  },
+  {
+    "id": "icpc-unep-2009-fig23",
+    "title": "Submarine Optical Cables (photograph), also figure 2.3 of the report of 2009",
+    "publisher": "Lonnie Hagadorn, Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Submarine_Optical_Cables.jpg",
+    "published": "2006-08-17",
+    "retrieved": "2026-12-16",
+    "locator": "whole photograph, 3887 x 2601 pixels",
+    "values": [
+      {
+        "quantity": "Direction of lay",
+        "value": "left (S), strand and armor",
+        "unit": "",
+        "note": "seen in the photograph"
+      },
+      {
+        "quantity": "Angle of the strand / of the armor",
+        "value": "about 8 / 13 to 15",
+        "unit": "degrees",
+        "note": "measured by eye in the photograph"
+      },
+      {
+        "quantity": "Ring of yarn and compound under the armor",
+        "value": "about 1.5 to 2.5",
+        "unit": "mm",
+        "note": "estimated with the ruler in the photograph"
+      }
+    ],
+    "definition": "Cut-back ends of armored and lightweight cables beside a US quarter and a ruler.",
+    "license": "CC BY-SA 4.0 (permission recorded by Wikimedia). Attribution: Lonnie Hagadorn.",
+    "redistributable": true,
+    "limitations": [
+      "The larger cables belong to the SL family of another maker, with a plastic fiber unit. Only surfaces, colors and lay are taken from it.",
+      "Not copied into the repository."
+    ],
+    "verifiedBy": "opened at full size"
+  },
+  {
+    "id": "icpc-unep-2009-text",
+    "title": "Submarine Cables and the Oceans: Connecting the World",
+    "publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
+    "url": "https://www.iscpc.org/documents/?id=132",
+    "published": "2009",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pp. 10, 21, 25, 26, 31",
+    "values": [
+      {
+        "quantity": "Deep-ocean cable",
+        "value": "17 to 21, also 17 to 20",
+        "unit": "mm",
+        "note": "both printed"
+      },
+      {
+        "quantity": "Armored cable, up to",
+        "value": "50",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Typical repeater spacing",
+        "value": "70",
+        "unit": "km",
+        "note": "published"
+      },
+      {
+        "quantity": "Commonly buried from the coast to",
+        "value": "1,000 to 1,500",
+        "unit": "m of water",
+        "note": "published"
+      }
+    ],
+    "definition": "\"Deep-ocean types are about the size of a garden hose (17–20 mm diameter)\". The text gives depth of water, not depth below the seabed.",
+    "license": "©ICPC Ltd/UNEP/UNEP-WCMC, 2009. All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "The spacing of repeaters has changed with the fibers since 2009."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "icpc-biodiversity-2025",
+    "title": "Submarine cables and marine biodiversity",
+    "publisher": "ICPC and UNEP-WCMC",
+    "url": "https://www.iscpc.org/documents/?id=4266",
+    "published": "2025",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pp. 4, 38, 40",
+    "values": [
+      {
+        "quantity": "Diameter of cables in the deep ocean",
+        "value": "17 to 21",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Trench of a plough",
+        "value": "0.5 to 2",
+        "unit": "m below the seabed",
+        "note": "published"
+      },
+      {
+        "quantity": "Jetting, up to",
+        "value": "3",
+        "unit": "m below the seabed",
+        "note": "published"
+      }
+    ],
+    "definition": "Review of the effects of cables on life on the seabed, with a description of laying.",
+    "license": "All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "Review of other work."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "southern-cross-section",
+    "title": "So-Cross-Cab-X-Section.png, and Southern Cross Cable cross section.svg",
+    "publisher": "J.P.Lon; Mysid, Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:So-Cross-Cab-X-Section.png",
+    "published": "not dated here",
+    "retrieved": "2026-12-16",
+    "locator": "labels in the drawing and description of the file",
+    "values": [
+      {
+        "quantity": "Polyethylene insulation",
+        "value": "17",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Copper tubing",
+        "value": "8.3",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Fibers in water-resistant jelly",
+        "value": "2.3",
+        "unit": "mm",
+        "note": "published"
+      }
+    ],
+    "definition": "Section of the lightweight cable of the Southern Cross system across the Pacific, drawn after the website of the operator.",
+    "license": "PNG: CC BY 2.5. SVG: public domain.",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source: the page of the operator is no longer online."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "itu-g978-2025",
+    "title": "Recommendation G.978: Characteristics of optical fibre submarine cables",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/rec/dologin_pub.asp?lang=e&type=items&id=T-REC-G.978-202505-I!!PDF-E",
+    "published": "2025-05",
+    "retrieved": "2026-12-16",
+    "locator": "clause 5.1, Table 1, Appendix I",
+    "values": [
+      {
+        "quantity": "LW and LWP",
+        "value": "more than 1,000",
+        "unit": "m of water",
+        "note": "published"
+      },
+      {
+        "quantity": "SA",
+        "value": "more than 20 to 1,500",
+        "unit": "m of water",
+        "note": "published"
+      },
+      {
+        "quantity": "DA",
+        "value": "0 to 100",
+        "unit": "m of water",
+        "note": "published"
+      },
+      {
+        "quantity": "RA",
+        "value": "0 to 20",
+        "unit": "m of water",
+        "note": "published"
+      }
+    ],
+    "definition": "Types of submarine cable and typical ranges of depth.",
+    "license": "© ITU. Free to read, no redistribution. Only figures and short quotations are used.",
+    "redistributable": false,
+    "limitations": [
+      "Typical values. Each route is planned on its own."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "itu-optical-manual-2009",
+    "title": "Optical fibres, cables and systems (ITU-T Manual)",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/dms_pub/itu-t/opb/hdb/T-HDB-OUT.10-2009-1-PDF-E.pdf",
+    "published": "2009",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pp. 24 and 77, figures 1-1c, 2-12 and 2-13",
+    "values": [
+      {
+        "quantity": "Modes in a single-mode fiber",
+        "value": "1",
+        "unit": "guided mode",
+        "note": "\"only one mode (the fundamental one) will propagate\""
+      },
+      {
+        "quantity": "Wires of a typical vault",
+        "value": "8 inner, 8 large and 8 small outer",
+        "unit": "wires",
+        "note": "counted in figure 2-12"
+      },
+      {
+        "quantity": "Core of a common single-mode fiber",
+        "value": "8 to 10",
+        "unit": "µm",
+        "note": "published"
+      }
+    ],
+    "definition": "Steel wires \"formed into a locked vault structure around the central optical unit and wrapped by an external, welded copper tube\".",
+    "license": "© ITU. Free to read, no redistribution. Only figures and short quotations are used.",
+    "redistributable": false,
+    "limitations": [
+      "State of 2009.",
+      "The figure has no dimensions."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "itu-g654-2024",
+    "title": "Recommendation G.654: Characteristics of a cut-off shifted single-mode optical fibre and cable",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/rec/T-REC-G.654",
+    "published": "2024-08",
+    "retrieved": "2026-12-16",
+    "locator": "Table 4, G.654.D attributes; clause 5",
+    "values": [
+      {
+        "quantity": "Mode field diameter at 1550 nm",
+        "value": "11.5 to 15.0",
+        "unit": "µm",
+        "note": "published"
+      },
+      {
+        "quantity": "Cladding diameter",
+        "value": "125 ± 1",
+        "unit": "µm",
+        "note": "published"
+      },
+      {
+        "quantity": "Attenuation at 1550 nm, at most",
+        "value": "0.2",
+        "unit": "dB/km",
+        "note": "published"
+      }
+    ],
+    "definition": "G.654.D is \"recommended for higher bit-rate submarine systems\".",
+    "license": "© ITU. Free to read, no redistribution. Only figures and short quotations are used.",
+    "redistributable": false,
+    "limitations": [
+      "Does not state the diameter of the coating or of the core."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "itu-gsup39-2025",
+    "title": "G-series Supplement 39: Optical system design and engineering considerations",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/rec/T-REC-G.Sup39",
+    "published": "2025-10",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pp. 16, 17, 25, 35",
+    "values": [
+      {
+        "quantity": "C band",
+        "value": "1530 to 1565",
+        "unit": "nm",
+        "note": "published"
+      },
+      {
+        "quantity": "L band",
+        "value": "1565 to 1625",
+        "unit": "nm",
+        "note": "published"
+      },
+      {
+        "quantity": "Symbol rate of DP-QPSK",
+        "value": "1/4",
+        "unit": "of the bit rate",
+        "note": "published"
+      }
+    ],
+    "definition": "Bands of optical transmission; formats with phase and two polarizations, received with a coherent receiver.",
+    "license": "© ITU. Free to read, no redistribution. Only figures and short quotations are used.",
+    "redistributable": false,
+    "limitations": [
+      "Does not say which format a given cable uses."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "lightera-scuba-125",
+    "title": "TeraWave SCUBA 125 Ocean Optical Fiber",
+    "publisher": "Lightera (formerly OFS)",
+    "url": "https://lightera.com/p/terawave-scuba-125-ocean-optical-fiber/",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "specification table",
+    "values": [
+      {
+        "quantity": "Effective group index at 1550 nm",
+        "value": "1.465",
+        "unit": "1",
+        "note": "published"
+      },
+      {
+        "quantity": "Mode field diameter",
+        "value": "12.3",
+        "unit": "µm",
+        "note": "published"
+      },
+      {
+        "quantity": "Effective area",
+        "value": "125",
+        "unit": "µm²",
+        "note": "published"
+      },
+      {
+        "quantity": "Attenuation at 1550 nm",
+        "value": "0.149 or less; enhanced 0.146 or less",
+        "unit": "dB/km",
+        "note": "published"
+      },
+      {
+        "quantity": "Cladding",
+        "value": "125.0 ± 0.7",
+        "unit": "µm",
+        "note": "published"
+      },
+      {
+        "quantity": "Coating, uncolored",
+        "value": "240 to 250",
+        "unit": "µm",
+        "note": "published"
+      },
+      {
+        "quantity": "Colors",
+        "value": "24",
+        "unit": "colors available",
+        "note": "published"
+      }
+    ],
+    "definition": "Data sheet of a fiber with a silica core for long submarine cables.",
+    "license": "© Lightera 2026. All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. We do not know in which cables it lies.",
+      "Nominal values."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "lightera-scuba-150",
+    "title": "TeraWave SCUBA 150 Ocean Optical Fiber",
+    "publisher": "Lightera (formerly OFS)",
+    "url": "https://lightera.com/p/terawave-scuba-150-ocean-optical-fiber/",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "specification table",
+    "values": [
+      {
+        "quantity": "Effective group index at 1550 nm",
+        "value": "1.465",
+        "unit": "1",
+        "note": "published"
+      },
+      {
+        "quantity": "Mode field diameter",
+        "value": "13.5",
+        "unit": "µm",
+        "note": "published"
+      },
+      {
+        "quantity": "Effective area",
+        "value": "153",
+        "unit": "µm²",
+        "note": "published"
+      },
+      {
+        "quantity": "Coating",
+        "value": "255",
+        "unit": "µm",
+        "note": "published"
+      }
+    ],
+    "definition": "Data sheet of a fiber with a pure silica core and a larger area.",
+    "license": "© Lightera 2026. All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "One maker."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "malitson-1965",
+    "title": "Fused silica: refractive index after I. H. Malitson, J. Opt. Soc. Am. 55, 1205 (1965)",
+    "publisher": "refractiveindex.info",
+    "url": "https://refractiveindex.info/?shelf=main&book=SiO2&page=Malitson",
+    "published": "1965",
+    "retrieved": "2026-12-16",
+    "locator": "dispersion formula, 0.21 to 6.7 µm",
+    "values": [
+      {
+        "quantity": "Refractive index at 1550 nm",
+        "value": "1.444",
+        "unit": "1",
+        "note": "our calculation with the formula"
+      },
+      {
+        "quantity": "Group index at 1550 nm",
+        "value": "1.4626",
+        "unit": "1",
+        "note": "our calculation with the formula"
+      }
+    ],
+    "definition": "Index of bulk fused silica at 20 °C. The group index is n minus wavelength times slope.",
+    "license": "Database: CC0.",
+    "redistributable": true,
+    "limitations": [
+      "Bulk glass, not a fiber. The original article was not opened."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "nasa-visible-light",
+    "title": "Tour of the electromagnetic spectrum: visible light",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/ems/09_visiblelight/",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "first paragraph",
+    "values": [
+      {
+        "quantity": "Light that the eye sees",
+        "value": "380 to 700",
+        "unit": "nm",
+        "note": "published"
+      }
+    ],
+    "definition": "Range of wavelengths of visible light.",
+    "license": "Public domain in the United States (NASA)",
+    "redistributable": true,
+    "limitations": [
+      "The limits differ a little from person to person."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "rp-single-mode",
+    "title": "Single-mode fibers",
+    "publisher": "RP Photonics Encyclopedia",
+    "url": "https://www.rp-photonics.com/single_mode_fibers.html",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "introduction",
+    "values": [
+      {
+        "quantity": "Guided modes",
+        "value": "1",
+        "unit": "per polarization",
+        "note": "published"
+      }
+    ],
+    "definition": "Why a fiber with a small core guides a single mode, and what its profile looks like.",
+    "license": "All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "Encyclopedia."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "rp-fiber-communications",
+    "title": "Optical fiber communications",
+    "publisher": "RP Photonics Encyclopedia",
+    "url": "https://www.rp-photonics.com/optical_fiber_communications.html",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "section on coherent transmission",
+    "values": [
+      {
+        "quantity": "Coherent transmission in commercial use",
+        "value": "from roughly 2008",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "\"For a long time, transmitted information was encoded only in the optical intensity\". Coherent formats also use the phase, and started with long links, also under the sea.",
+    "license": "All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "Encyclopedia."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "pldc-home",
+    "title": "Pacific Light Data Communication: Overview",
+    "publisher": "Pacific Light Data Communication Co., Ltd.",
+    "url": "https://pldcglobal.com/",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "system description",
+    "values": [
+      {
+        "quantity": "Fiber pairs",
+        "value": "6",
+        "unit": "pairs",
+        "note": "published"
+      },
+      {
+        "quantity": "Wavelengths per pair",
+        "value": "240",
+        "unit": "channels of 100 Gbit/s",
+        "note": "published"
+      },
+      {
+        "quantity": "Capacity per pair",
+        "value": "24",
+        "unit": "Tbit/s",
+        "note": "design"
+      }
+    ],
+    "definition": "Design of the original system in the C and L bands.",
+    "license": "All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "Plan of the operator. Only two of the six pairs are licensed to run. See data/raw/ocean/pacific-light.json."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "subcom-us11977267",
+    "title": "High fiber count undersea cable, US 11,977,267 B2",
+    "publisher": "SubCom, LLC",
+    "url": "https://patents.google.com/patent/US11977267B2/en",
+    "published": "2024-05-07",
+    "retrieved": "2026-12-16",
+    "locator": "background and description of figures 1 and 2",
+    "values": [
+      {
+        "quantity": "Strength members, inner / outer layer",
+        "value": "8 / 16",
+        "unit": "wires",
+        "note": "published"
+      },
+      {
+        "quantity": "Wall of the plastic tube",
+        "value": "0.38",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Tensile load of undersea cables",
+        "value": "20,000",
+        "unit": "lb",
+        "note": "published"
+      },
+      {
+        "quantity": "Smallest coated fibers",
+        "value": "250",
+        "unit": "µm",
+        "note": "published"
+      }
+    ],
+    "definition": "Describes conventional undersea cables before the new design.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "tycom-us6496629",
+    "title": "Undersea telecommunications cable, US 6,496,629 B2",
+    "publisher": "Tycom (US) Inc.",
+    "url": "https://patents.google.com/patent/US6496629B2/en",
+    "published": "2002-12-17",
+    "retrieved": "2026-12-16",
+    "locator": "description of figure 1",
+    "values": [
+      {
+        "quantity": "Layers of wires",
+        "value": "inner: one size; outer: two sizes in turn",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Copper strip \"welded longitudinally to constitute a tube and swaged onto the helical lay of strength members\".",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "alcatel-us5125062",
+    "title": "Undersea telecommunications cable having optical fibers, US 5,125,062",
+    "publisher": "Alcatel",
+    "url": "https://patents.google.com/patent/US5125062A/en",
+    "published": "1992-06-23",
+    "retrieved": "2026-12-16",
+    "locator": "description",
+    "values": [
+      {
+        "quantity": "Filling between the wires",
+        "value": "polyurethane resin",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Steel tube with jelly, helical wires, copper strip welded and drawn down, polyethylene.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "att-us5329605",
+    "title": "Undersea armored cable, US 5,329,605",
+    "publisher": "AT&T",
+    "url": "https://patents.google.com/patent/US5329605A/en",
+    "published": "1994-07-12",
+    "retrieved": "2026-12-16",
+    "locator": "description",
+    "values": [
+      {
+        "quantity": "Bedding and serving",
+        "value": "yarn, galvanized wires, natural asphalt with tar oil, two servings of yarn",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "How a lightweight cable is armored.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "bell-us4156104",
+    "title": "Submarine cable for optical communications, US 4,156,104",
+    "publisher": "Bell Telephone Laboratories",
+    "url": "https://patents.google.com/patent/US4156104A/en",
+    "published": "1979-05-22",
+    "retrieved": "2026-12-16",
+    "locator": "Table I",
+    "values": [
+      {
+        "quantity": "Strand",
+        "value": "8 and 16 steel wires of 1.105 to 1.554",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Sheath",
+        "value": "21.0 and 25.0",
+        "unit": "mm",
+        "note": "published"
+      }
+    ],
+    "definition": "Early design: the strand of 8 and 16 wires is older than the first optical cable across the Atlantic.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "occ-us4913516",
+    "title": "Submarine optical fiber cable, US 4,913,516",
+    "publisher": "Ocean Cable Co., Ltd.",
+    "url": "https://patents.google.com/patent/US4913516A/en",
+    "published": "1990-04-03",
+    "retrieved": "2026-12-16",
+    "locator": "background and example",
+    "values": [
+      {
+        "quantity": "Strength of conventional deep cables, more than",
+        "value": "10",
+        "unit": "tonne-force",
+        "note": "published"
+      },
+      {
+        "quantity": "Example: sheath / copper / unit",
+        "value": "17 / 8.4 / 3.3",
+        "unit": "mm",
+        "note": "published"
+      }
+    ],
+    "definition": "Compares the common design with three iron segments and a simpler one with one layer of wires.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "hengtong-wo2021003805",
+    "title": "Large-capacity low-resistance transoceanic relaying submarine optical fiber cable, WO 2021/003805 A1",
+    "publisher": "Jiangsu Hengtong Marine Cable Systems",
+    "url": "https://patents.google.com/patent/WO2021003805A1/en",
+    "published": "2021-01-14",
+    "retrieved": "2026-12-16",
+    "locator": "description and claims, machine translation",
+    "values": [
+      {
+        "quantity": "Lay length",
+        "value": "10 to 30",
+        "unit": "times the strand diameter",
+        "note": "published"
+      },
+      {
+        "quantity": "Copper strip",
+        "value": "0.2 to 0.8",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Excess length of fiber",
+        "value": "0.5 to 4",
+        "unit": "per mille",
+        "note": "published"
+      },
+      {
+        "quantity": "Wall of the steel tube",
+        "value": "0.2 to 0.3",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Repeater spacing, about",
+        "value": "100",
+        "unit": "km",
+        "note": "published"
+      },
+      {
+        "quantity": "Resistance of conventional cables, at most",
+        "value": "1.0",
+        "unit": "ohm/km",
+        "note": "published"
+      }
+    ],
+    "definition": "Materials and steps of manufacture of a deep-water cable.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid.",
+      "Read in machine translation."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "hengtong-wo2021184771",
+    "title": "Integrated arched inner armor structure ... with odd number of steel wires having unequal diameters and composite copper pipe, WO 2021/184771 A1",
+    "publisher": "Jiangsu Hengtong Marine Cable Systems",
+    "url": "https://patents.google.com/patent/WO2021184771A1/en",
+    "published": "2021-09-23",
+    "retrieved": "2026-12-16",
+    "locator": "example, machine translation",
+    "values": [
+      {
+        "quantity": "Cable / tube",
+        "value": "18 / 3.2",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Wires",
+        "value": "1.68, 1.50, 1.10",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Tensile strength",
+        "value": "95",
+        "unit": "kN",
+        "note": "published"
+      },
+      {
+        "quantity": "Depth, more than",
+        "value": "8,000",
+        "unit": "m",
+        "note": "published"
+      }
+    ],
+    "definition": "Example of a lightweight cable of 18 mm.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid.",
+      "Read in machine translation."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "hengtong-cn111897070",
+    "title": "Relay submarine optical cable structure capable of reducing direct current resistance, CN 111897070 A",
+    "publisher": "Jiangsu Hengtong Marine Cable Systems",
+    "url": "https://patents.google.com/patent/CN111897070A/en",
+    "published": "2020-11-06",
+    "retrieved": "2026-12-16",
+    "locator": "background, machine translation",
+    "values": [
+      {
+        "quantity": "Thickness of welded copper tubes",
+        "value": "0.4 to 0.7",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Resistance of cables, about",
+        "value": "1",
+        "unit": "ohm/km",
+        "note": "published"
+      }
+    ],
+    "definition": "Background of a proposal to lower the resistance.",
+    "license": "Patent publication, read at Google Patents. Figures are quoted; no drawing is copied.",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes what its applicant proposes or calls conventional. It does not prove what was laid.",
+      "Read in machine translation."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "antares-2011",
+    "title": "ANTARES: the first undersea neutrino telescope",
+    "publisher": "ANTARES Collaboration, arXiv 1104.1607",
+    "url": "https://arxiv.org/abs/1104.1607",
+    "published": "2011-04",
+    "retrieved": "2026-12-16",
+    "locator": "section on the main electro-optical cable, PDF pp. 54 and 55",
+    "values": [
+      {
+        "quantity": "LW / LWP / SA / DA",
+        "value": "more than 2,300 / 422 to 2,300 / 27 to 422 / less than 27",
+        "unit": "m of water",
+        "note": "published"
+      },
+      {
+        "quantity": "LW diameter",
+        "value": "21",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Resistance",
+        "value": "1",
+        "unit": "ohm/km",
+        "note": "published"
+      },
+      {
+        "quantity": "Length and mass",
+        "value": "41.3 km, 88 t",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "A standard telecommunications cable of Alcatel with 48 fibers, off Toulon.",
+    "license": "arXiv license. Only figures are used.",
+    "redistributable": false,
+    "limitations": [
+      "One cable, for a telescope, with its own depths."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "nexans-urc1",
+    "title": "URC-1 light submarine fiber cable",
+    "publisher": "Nexans Norway",
+    "url": "https://www.nexans.no/en/products/Fiberoptic-Cables-and-Components/Submarine-Fiber-Cables/URC-1-Ligh10763.html",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "product page",
+    "values": [
+      {
+        "quantity": "Diameter",
+        "value": "19.0",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass in air / in seawater",
+        "value": "650 / 400",
+        "unit": "kg/km",
+        "note": "published"
+      },
+      {
+        "quantity": "Breaking load",
+        "value": "60",
+        "unit": "kN",
+        "note": "published"
+      }
+    ],
+    "definition": "Lightweight cable for systems without amplifiers.",
+    "license": "All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "No copper conductor: not comparable with a cable across an ocean."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "hexatronic-sa",
+    "title": "Submarine cable 10-ton SA, single armored",
+    "publisher": "Hexatronic",
+    "url": "https://www.hexatronic.com/hubfs/datasheets/28701-10_ton_SA_en_Hexatronic.pdf",
+    "published": "2023",
+    "retrieved": "2026-12-16",
+    "locator": "p. 2, table",
+    "values": [
+      {
+        "quantity": "Diameter",
+        "value": "22",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass in air / in seawater",
+        "value": "1100 / 800",
+        "unit": "kg/km",
+        "note": "published"
+      },
+      {
+        "quantity": "Ultimate tensile strength",
+        "value": "130",
+        "unit": "kN",
+        "note": "published"
+      }
+    ],
+    "definition": "Cable for systems without amplifiers.",
+    "license": "©2023 Hexatronic Group. All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "Smaller core than a cable across an ocean."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "hexatronic-da",
+    "title": "Submarine cable 25-ton DA, double armored",
+    "publisher": "Hexatronic",
+    "url": "https://www.hexatronic.com/hubfs/datasheets/28701-25ton_DA_en_Hexatronic.pdf",
+    "published": "2023",
+    "retrieved": "2026-12-16",
+    "locator": "p. 2, table",
+    "values": [
+      {
+        "quantity": "Diameter",
+        "value": "28",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass in air / in seawater",
+        "value": "2300 / 1800",
+        "unit": "kg/km",
+        "note": "published"
+      },
+      {
+        "quantity": "Ultimate tensile strength",
+        "value": "320",
+        "unit": "kN",
+        "note": "published"
+      }
+    ],
+    "definition": "Cable for systems without amplifiers.",
+    "license": "©2023 Hexatronic Group. All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "Smaller core than a cable across an ocean."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "wikipedia-fiber-cable",
+    "title": "Optical fiber cable",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Optical_fiber_cable",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "table \"EIA598-A fiber color chart\"",
+    "values": [
+      {
+        "quantity": "Positions 1 to 12",
+        "value": "blue, orange, green, brown, slate, white, red, black, yellow, violet, rose, aqua",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Color code for fibers in cables.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source. The standard must be bought. It is made for cables on land."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "wikipedia-submarine-cable",
+    "title": "Submarine communications cable",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Submarine_communications_cable",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "section on optical cables",
+    "values": [
+      {
+        "quantity": "Fibers in a pair",
+        "value": "2",
+        "unit": "fibers, one for each direction",
+        "note": "published"
+      }
+    ],
+    "definition": "\"Each pair has one fiber in each direction.\"",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "wikipedia-pencil",
+    "title": "Pencil",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pencil",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "section \"Typical\"",
+    "values": [
+      {
+        "quantity": "Hexagonal height",
+        "value": "6",
+        "unit": "mm (1/4 inch)",
+        "note": "published"
+      },
+      {
+        "quantity": "Outer diameter, about",
+        "value": "7",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Length",
+        "value": "19",
+        "unit": "cm (7.5 inches)",
+        "note": "published"
+      }
+    ],
+    "definition": "Size of a standard hexagonal pencil.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source. No maker was found that publishes the diameter on a page we could open."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "cmc-ntd10-1981",
+    "title": "新臺幣拾圓 (NT$10), coin of 1981",
+    "publisher": "Central Mint, Taiwan (中央造幣廠)",
+    "url": "https://www.cmc.gov.tw/Product/Detail/43A0C1A54D904D2E961C321A5745287F",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "product information",
+    "values": [
+      {
+        "quantity": "Diameter",
+        "value": "26",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass",
+        "value": "7.5",
+        "unit": "g",
+        "note": "published"
+      }
+    ],
+    "definition": "Coin of cupronickel.",
+    "license": "No open license found. Only figures are used.",
+    "redistributable": false,
+    "limitations": [
+      "No thickness given."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "cmc-ntd10-2011",
+    "title": "新臺幣拾圓 (NT$10), coin of 2011",
+    "publisher": "Central Mint, Taiwan (中央造幣廠)",
+    "url": "https://www.cmc.gov.tw/Product/Detail/4AF6DAAAA620493E9065F5EB66BE20DB",
+    "published": "not dated",
+    "retrieved": "2026-12-16",
+    "locator": "product information",
+    "values": [
+      {
+        "quantity": "Diameter",
+        "value": "26",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass",
+        "value": "7.5",
+        "unit": "g",
+        "note": "published"
+      }
+    ],
+    "definition": "Coin of cupronickel.",
+    "license": "No open license found. Only figures are used.",
+    "redistributable": false,
+    "limitations": [
+      "No thickness given."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "usc-31-5112",
+    "title": "31 U.S. Code § 5112, Denominations, specifications, and design of coins",
+    "publisher": "Legal Information Institute, Cornell Law School",
+    "url": "https://www.law.cornell.edu/uscode/text/31/5112",
+    "published": "current text",
+    "retrieved": "2026-12-16",
+    "locator": "(a)(3)",
+    "values": [
+      {
+        "quantity": "Quarter dollar, diameter",
+        "value": "0.955",
+        "unit": "inch",
+        "note": "published"
+      },
+      {
+        "quantity": "Quarter dollar, mass",
+        "value": "5.67",
+        "unit": "g",
+        "note": "published"
+      }
+    ],
+    "definition": "The law fixes the size of the coin. 0.955 inch is 24.257 mm.",
+    "license": "Text of US law: public domain",
+    "redistributable": true,
+    "limitations": [
+      "The page of the US Mint refused our request."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "usc-18-489",
+    "title": "18 U.S. Code § 489, Making or possessing likeness of coins",
+    "publisher": "Legal Information Institute, Cornell Law School",
+    "url": "https://www.law.cornell.edu/uscode/text/18/489",
+    "published": "current text",
+    "retrieved": "2026-12-16",
+    "locator": "whole section",
+    "values": [],
+    "definition": "Forbids tokens, disks or devices \"in the likeness or similitude as to design, color, or the inscription thereon of any of the coins of the United States or of any foreign country\".",
+    "license": "Text of US law: public domain",
+    "redistributable": true,
+    "limitations": [
+      "Whether a picture on a screen is meant is a question for a lawyer. A plain disc avoids it."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "tricoflex-tricogreen",
+    "title": "TRICOGREEN watering hose, data sheet",
+    "publisher": "Tricoflex",
+    "url": "https://www.tricoflex.com/wp-content/uploads/2025/01/TRICOGREEN-UK.pdf",
+    "published": "2025-01",
+    "retrieved": "2026-12-16",
+    "locator": "table of dimensions",
+    "values": [
+      {
+        "quantity": "Inner / outer diameter",
+        "value": "12.5 / 17.6; 15 / 20.5; 19 / 25.3; 25 / 32.3",
+        "unit": "mm",
+        "note": "published"
+      }
+    ],
+    "definition": "Hose for \"watering, irrigation, water supply and delivery\".",
+    "license": "All rights reserved, no open license found. Only figures and a short quotation are used.",
+    "redistributable": false,
+    "limitations": [
+      "One maker. Walls of other hoses differ."
+    ],
+    "verifiedBy": "opened and read"
+  }
+]

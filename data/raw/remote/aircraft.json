@@ -1,0 +1,1295 @@
+{
+  "title": "Aircraft connectivity: facts and dimensions for modelling",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Open: number of access points in a wide-body, size of a flat antenna for airliners, size of belly antennas of airliners.",
+  "conventions": [
+    "Millimetres and kilograms unless the key or the unit says otherwise. Positions under placesM and cablesM are in metres.",
+    "source is an id in data/sources/remote-aircraft.json. \"decision\" marks our own choice: it must not be quoted as a fact.",
+    "status of a value: published, measured, rule, planning assumption, advertised, reported by the provider, calculated (by us), decision (ours).",
+    "Data sheets serve to get sizes right. The models are generic: no maker's shape, name or logo."
+  ],
+  "facts": [
+    {
+      "id": "chain",
+      "quantity": "Order of the units between a device and the satellite",
+      "value": "device, wireless access point, server, satellite modem, antenna",
+      "unit": "",
+      "status": "published",
+      "source": "viasat-gat-5520",
+      "reference": "System diagram",
+      "period": "2018",
+      "population": "one product",
+      "notes": "The representative architecture of this part. The antenna has its own power unit."
+    },
+    {
+      "id": "modem-and-server-joined",
+      "quantity": "Modem and server in one box",
+      "value": true,
+      "unit": "",
+      "status": "published",
+      "source": "kontron-4780",
+      "reference": "Title and first lines",
+      "period": "2023",
+      "population": "one product",
+      "notes": "Our story shows two boxes. Real aircraft may have one."
+    },
+    {
+      "id": "skin-passages",
+      "quantity": "Passages of cables through the skin below the radome",
+      "value": 4,
+      "unit": "passages",
+      "status": "published, read from a drawing",
+      "source": "satcom-guru-792",
+      "reference": "Figure \"ARINC 791 Part 1 Satcom Installation\"",
+      "period": "ARINC 791 Part 1",
+      "population": "standard installation",
+      "notes": "Receive, transmit, power, control. The newer ARINC 792 also has four, sorted otherwise."
+    },
+    {
+      "id": "wap-count",
+      "quantity": "Wireless access points in a wide-body",
+      "value": null,
+      "unit": "",
+      "status": "not found",
+      "source": null,
+      "reference": "",
+      "period": "",
+      "population": "",
+      "notes": "No opened source gives a number for a wide-body. The model uses 6; this is our decision."
+    },
+    {
+      "id": "mech-azimuth",
+      "quantity": "Turning range of a steered antenna, azimuth",
+      "value": "360, continuous",
+      "unit": "degree",
+      "status": "published",
+      "source": "astronics-f310",
+      "reference": "Page 2",
+      "period": "2019",
+      "population": "one product",
+      "notes": "Possible through a rotary joint and a slip ring (us-8760354)."
+    },
+    {
+      "id": "mech-elevation",
+      "quantity": "Turning range of a steered antenna, elevation",
+      "value": "-10 to +90",
+      "unit": "degree",
+      "status": "published",
+      "source": "astronics-f310",
+      "reference": "Page 2",
+      "period": "2019",
+      "population": "one product",
+      "notes": "Below zero because the aircraft rolls and pitches."
+    },
+    {
+      "id": "mech-rates",
+      "quantity": "Speed of a steered antenna",
+      "value": "40 in azimuth, 25 in elevation",
+      "unit": "degree per second",
+      "status": "published",
+      "source": "fcc-da-11-1480",
+      "reference": "Note 15",
+      "period": "2011",
+      "population": "one older product",
+      "notes": "In straight flight the visible motion is far slower."
+    },
+    {
+      "id": "flat-loss",
+      "quantity": "Effective area of a fixed flat antenna at 90, 45, 20 and 10 degrees of elevation",
+      "value": "100, 71, 34, 17",
+      "unit": "percent",
+      "status": "calculated",
+      "source": "satcom-guru-aperture",
+      "reference": "Sine of the elevation",
+      "period": "",
+      "population": "geometry",
+      "notes": "Simple geometry. Real antennas lose more at low angles."
+    },
+    {
+      "id": "flat-elements",
+      "quantity": "Elements on one flat antenna of 762 x 625 mm at half a wavelength of 12 GHz",
+      "value": 3000,
+      "unit": "elements",
+      "status": "calculated",
+      "source": "hughes-fdx",
+      "reference": "762/12.5 x 625/12.5 = 61 x 50",
+      "period": "",
+      "population": "geometry",
+      "notes": "Agrees with \"thousands of tiny antennas\" (ses-esa). Real numbers are not published in the sources opened."
+    },
+    {
+      "id": "atg-us-band",
+      "quantity": "Frequencies for towers and aircraft in the United States",
+      "value": "849-851 and 894-896",
+      "unit": "MHz",
+      "status": "rule",
+      "source": "cfr-47-22g",
+      "reference": "22.857",
+      "period": "1 December 2026",
+      "population": "United States",
+      "notes": ""
+    },
+    {
+      "id": "atg-eu-band",
+      "quantity": "Frequencies for towers and aircraft in the European network",
+      "value": "1980-2010 and 2170-2200",
+      "unit": "MHz",
+      "status": "published",
+      "source": "ecc-report-233",
+      "reference": "Title and Table 5",
+      "period": "2015",
+      "population": "Europe",
+      "notes": ""
+    },
+    {
+      "id": "atg-cell",
+      "quantity": "Cell radius of ground stations for aircraft",
+      "value": "70 to 150, typical 90",
+      "unit": "km",
+      "status": "planning assumption",
+      "source": "ecc-report-233",
+      "reference": "Table 5",
+      "period": "2015",
+      "population": "Europe",
+      "notes": "Not a universal radius."
+    },
+    {
+      "id": "atg-tilt",
+      "quantity": "Tilt of the antennas on the ground",
+      "value": "10, upwards",
+      "unit": "degree",
+      "status": "planning assumption",
+      "source": "ecc-report-233",
+      "reference": "Table 5",
+      "period": "2015",
+      "population": "Europe",
+      "notes": "Smaller cells need more."
+    },
+    {
+      "id": "atg-mast",
+      "quantity": "Height of the antennas on the ground",
+      "value": "25 to 50",
+      "unit": "m",
+      "status": "planning assumption",
+      "source": "ecc-report-233",
+      "reference": "Table 5",
+      "period": "2015",
+      "population": "Europe",
+      "notes": ""
+    },
+    {
+      "id": "atg-handover",
+      "quantity": "Handovers in a demonstration flight",
+      "value": 30,
+      "unit": "handovers",
+      "status": "measured",
+      "source": "ecc-report-214",
+      "reference": "PDF page 54",
+      "period": "October 2012",
+      "population": "one flight in Germany, two sites about 100 km apart",
+      "notes": "Between the sectors of the antennas."
+    },
+    {
+      "id": "atg-na-aircraft",
+      "quantity": "Business aircraft that used the North American towers",
+      "value": 5399,
+      "unit": "aircraft",
+      "status": "reported by the provider",
+      "source": "gogo-q3-2026",
+      "reference": "Table \"ATG aircraft online\"",
+      "period": "30 September 2026",
+      "population": "business aviation, one provider",
+      "notes": "6,529 a year before. Airliners are not counted."
+    },
+    {
+      "id": "atg-eu-aircraft",
+      "quantity": "Aircraft with the European network",
+      "value": "over 300",
+      "unit": "aircraft",
+      "status": "advertised by the provider",
+      "source": "viasat-ean",
+      "reference": "Page",
+      "period": "December 2026",
+      "population": "one provider",
+      "notes": ""
+    },
+    {
+      "id": "atg-horizon",
+      "quantity": "Farthest distance at which a mast of 50 m and an aircraft at 10,668 m can see each other",
+      "value": 394,
+      "unit": "km",
+      "status": "calculated",
+      "source": null,
+      "reference": "sqrt(2Rh+h²) for both heights, R = 6,371 km, no refraction",
+      "period": "",
+      "population": "geometry",
+      "notes": "With the usual 4/3 radius for radio: 455 km. A limit of geometry, not a coverage radius. The ship of this part is 2,035 km from the nearest coast."
+    },
+    {
+      "id": "atg-elevation",
+      "quantity": "Height of the aircraft above the horizon seen from a mast, at 10, 30, 90 and 150 km",
+      "value": "47, 19, 6, 3",
+      "unit": "degree",
+      "status": "calculated",
+      "source": null,
+      "reference": "R = 6,371 km, aircraft 10,668 m, mast 30 m",
+      "period": "",
+      "population": "geometry",
+      "notes": "So the antennas on the ground look only a little upwards."
+    },
+    {
+      "id": "mech-motor",
+      "quantity": "Drive of the flat round antennas with turning plates",
+      "value": "brushless DC motors",
+      "unit": "",
+      "status": "published",
+      "source": "thinkom-ifc",
+      "reference": "\"About VICTS\"",
+      "period": "December 2026",
+      "population": "one maker",
+      "notes": "An antenna can be flat and move. Flat does not mean electronic."
+    },
+    {
+      "id": "two-antennas",
+      "quantity": "Two electronically steered antennas in one installation",
+      "value": true,
+      "unit": "",
+      "status": "published",
+      "source": "hughes-dual-esa",
+      "reference": "First paragraph",
+      "period": "13 April 2026",
+      "population": "one maker",
+      "notes": "The number of antennas differs between aircraft."
+    },
+    {
+      "id": "phone-rule",
+      "quantity": "Use of mobile networks by phones on board in flight",
+      "value": "prohibited",
+      "unit": "",
+      "status": "rule",
+      "source": "cfr-47-22-925, faa-ac-91-21-1d",
+      "reference": "Whole section; AC sections 9.1, 9.2",
+      "period": "1 December 2026",
+      "population": "United States",
+      "notes": "So a phone in the aircraft does not use the towers. The antenna of the aircraft does."
+    },
+    {
+      "id": "atg-na-coverage",
+      "quantity": "Coverage of the North American towers for aircraft",
+      "value": "contiguous United States, parts of Canada and Alaska",
+      "unit": "",
+      "status": "advertised by the provider",
+      "source": "gogo-atg",
+      "reference": "Page",
+      "period": "December 2026",
+      "population": "one provider",
+      "notes": ""
+    },
+    {
+      "id": "atg-asia",
+      "quantity": "Plans for towers for aircraft in Asia",
+      "value": "Kazakhstan (memorandum), India (licence)",
+      "unit": "",
+      "status": "reported by the provider",
+      "source": "skyfive-kazakhstan",
+      "reference": "News",
+      "period": "2025 and later",
+      "population": "one provider",
+      "notes": "No proof of service found."
+    },
+    {
+      "id": "gaps",
+      "quantity": "Where one airline names gaps in its service",
+      "value": "over Alaska on some trans-Pacific flights; below 10,000 feet in five places; whole airspace of two countries",
+      "unit": "",
+      "status": "published",
+      "source": "delta-wifi",
+      "reference": "Help page",
+      "period": "December 2026",
+      "population": "one airline",
+      "notes": "An example that service depends on route, rules and phase of flight."
+    },
+    {
+      "id": "same-type-different-service",
+      "quantity": "Aircraft types listed by one airline under free and under paid Wi-Fi at once",
+      "value": "717, CRJ-700, CRJ-900, ERJ-170, ERJ-175",
+      "unit": "",
+      "status": "published",
+      "source": "delta-wifi",
+      "reference": "\"Wi-Fi Service by Aircraft\"",
+      "period": "December 2026",
+      "population": "one airline",
+      "notes": "Evidence for section 8.5: the same type can have different services."
+    },
+    {
+      "id": "not-guaranteed",
+      "quantity": "Advertised rates are highest values and fall when many use the network",
+      "value": true,
+      "unit": "",
+      "status": "published by a provider",
+      "source": "starlink-aviation",
+      "reference": "Note below the plans",
+      "period": "December 2026",
+      "population": "one provider",
+      "notes": ""
+    },
+    {
+      "id": "share",
+      "quantity": "Share of airliners with satellite, tower or no connection",
+      "value": null,
+      "unit": "",
+      "status": "not found",
+      "source": null,
+      "reference": "",
+      "period": "",
+      "population": "",
+      "notes": "Give no share on screen or in the panel."
+    }
+  ],
+  "model": {
+    "frame": {
+      "aircraft": "x forward, y up, z to starboard, METRES, origin on the axis of the fuselage halfway along its length",
+      "antenna": "x forward, y up, z to starboard, MILLIMETRES, origin on the skin at the crown, in the middle of the lug pattern. The skin falls away by 46 mm at z = ±520 (radius 2,950 mm)."
+    },
+    "aircraft": {
+      "lengthM": 63.0,
+      "fuselageWidthM": 5.9,
+      "crownY": 2.95,
+      "note": "Round fuselage of radius 2.95 m assumed. If the aircraft package has another crown height, move the units with the crown.",
+      "status": "decision"
+    },
+    "placesM": {
+      "radome-steered": {
+        "position": [
+          -12.4,
+          2.95,
+          0
+        ],
+        "status": "calculated",
+        "source": "airbus-a350-acap",
+        "note": "43.9 m behind the nose, 69.7 percent of the length, as in the drawing of a real wide-body. On the other aircraft with the flat antenna: the same place (decision)."
+      },
+      "antenna-power-unit": {
+        "position": [
+          -11.5,
+          2.5,
+          -0.75
+        ],
+        "status": "decision",
+        "note": "In the crown above the ceiling, beside the frames, close to the antenna. Nearness follows satcom-guru-848."
+      },
+      "equipment-rack": {
+        "position": [
+          -9.0,
+          -1.35,
+          0.0
+        ],
+        "size": [
+          0.75,
+          1.1,
+          1.5
+        ],
+        "status": "decision",
+        "source": "ntsb-air-14-01",
+        "note": "Electronics bay below the floor, behind the wing, near the third doors. Such a bay exists on one wide-body type. On many aircraft the modem stands in the front bay instead (satcom-guru-lugs). We choose the rear bay so that the whole path fits in one piece of the fuselage."
+      },
+      "modem": {
+        "position": [
+          -9.0,
+          -1.05,
+          -0.35
+        ],
+        "status": "decision"
+      },
+      "network-server": {
+        "position": [
+          -9.0,
+          -1.05,
+          -0.1
+        ],
+        "status": "decision"
+      },
+      "access-points": {
+        "positions": [
+          [
+            22.0,
+            1.95,
+            1.3
+          ],
+          [
+            15.0,
+            1.95,
+            -1.3
+          ],
+          [
+            7.5,
+            1.95,
+            1.3
+          ],
+          [
+            0.0,
+            1.95,
+            -1.3
+          ],
+          [
+            -8.0,
+            1.95,
+            1.3
+          ],
+          [
+            -16.0,
+            1.95,
+            -1.3
+          ]
+        ],
+        "status": "decision",
+        "note": "Above the ceiling panels of the two aisles, in turn left and right. The long side lies across the aircraft. No source with a number was found. The one at x = -8.0 is the one of the story."
+      },
+      "belly-antennas": {
+        "positions": [
+          [
+            15.0,
+            -2.95,
+            0
+          ],
+          [
+            -14.5,
+            -2.95,
+            0
+          ]
+        ],
+        "status": "decision",
+        "source": "gogo-l5",
+        "note": "One before and one behind the wing fairing and the landing gear, on the centre line. Only on the aircraft over land."
+      }
+    },
+    "cablesM": [
+      {
+        "id": "lan-access-point",
+        "from": "access-point",
+        "to": "network-server",
+        "kind": "Ethernet",
+        "diameterMm": 7,
+        "route": [
+          [
+            -8.0,
+            2.0,
+            1.3
+          ],
+          [
+            -8.0,
+            2.3,
+            2.0
+          ],
+          [
+            -8.6,
+            0.6,
+            2.78
+          ],
+          [
+            -8.8,
+            -0.6,
+            2.7
+          ],
+          [
+            -9.0,
+            -0.8,
+            0.2
+          ],
+          [
+            -9.16,
+            -1.05,
+            -0.1
+          ]
+        ],
+        "blue": true,
+        "note": "Above the ceiling, down behind the side wall between two frames, below the floor into the rack."
+      },
+      {
+        "id": "lan-server-modem",
+        "from": "network-server",
+        "to": "modem",
+        "kind": "Ethernet",
+        "diameterMm": 7,
+        "route": [
+          [
+            -9.17,
+            -1.05,
+            -0.1
+          ],
+          [
+            -9.24,
+            -1.05,
+            -0.22
+          ],
+          [
+            -9.17,
+            -1.05,
+            -0.35
+          ]
+        ],
+        "blue": true,
+        "note": "Short loop behind the rack."
+      },
+      {
+        "id": "coax-transmit",
+        "from": "modem",
+        "to": "antenna",
+        "kind": "coaxial",
+        "diameterMm": 9,
+        "route": [
+          [
+            -9.17,
+            -1.0,
+            -0.37
+          ],
+          [
+            -9.4,
+            -0.7,
+            -2.6
+          ],
+          [
+            -10.2,
+            0.6,
+            -2.78
+          ],
+          [
+            -11.6,
+            2.3,
+            -1.8
+          ],
+          [
+            -12.6,
+            2.72,
+            0.2
+          ],
+          [
+            -12.8,
+            2.93,
+            0.345
+          ]
+        ],
+        "blue": true
+      },
+      {
+        "id": "coax-receive",
+        "from": "antenna",
+        "to": "modem",
+        "kind": "coaxial",
+        "diameterMm": 9,
+        "route": [
+          [
+            -12.88,
+            2.93,
+            0.325
+          ],
+          [
+            -12.66,
+            2.7,
+            0.17
+          ],
+          [
+            -11.64,
+            2.27,
+            -1.83
+          ],
+          [
+            -10.24,
+            0.57,
+            -2.78
+          ],
+          [
+            -9.44,
+            -0.73,
+            -2.6
+          ],
+          [
+            -9.17,
+            -1.06,
+            -0.37
+          ]
+        ],
+        "blue": true
+      },
+      {
+        "id": "antenna-power",
+        "from": "antenna-power-unit",
+        "to": "antenna",
+        "kind": "power, 4 conductors",
+        "diameterMm": 10,
+        "route": [
+          [
+            -11.75,
+            2.55,
+            -0.75
+          ],
+          [
+            -12.3,
+            2.75,
+            -0.5
+          ],
+          [
+            -12.73,
+            2.93,
+            -0.35
+          ]
+        ],
+        "blue": false
+      },
+      {
+        "id": "antenna-control",
+        "from": "antenna-power-unit",
+        "to": "antenna",
+        "kind": "control",
+        "diameterMm": 13,
+        "route": [
+          [
+            -11.75,
+            2.5,
+            -0.7
+          ],
+          [
+            -12.35,
+            2.72,
+            -0.45
+          ],
+          [
+            -12.8,
+            2.93,
+            -0.33
+          ]
+        ],
+        "blue": false
+      },
+      {
+        "id": "position-data",
+        "from": "navigation",
+        "to": "modem",
+        "kind": "data pair (ARINC 429)",
+        "diameterMm": 4,
+        "blue": false,
+        "note": "From the front of the aircraft along the floor. Where the aircraft is and how it lies."
+      },
+      {
+        "id": "aircraft-power",
+        "from": "aircraft 115 V",
+        "to": "all units",
+        "kind": "power",
+        "diameterMm": 6,
+        "blue": false
+      }
+    ],
+    "placesInAircraftLayoutM": {
+      "why": "src/lib/remote/layout/aircraft.json was written while this sheet was a draft. It has a fuselage of 64 m, the crown at y = 3.01, the radome at x = -4.72 and the open stretch from x = -18.445 to -6.245. These places fit that file. Use them instead of placesM and cablesM where the two differ.",
+      "status": "decision",
+      "radome": [
+        -4.72,
+        3.01,
+        0
+      ],
+      "radomePlaceNote": "36.7 m behind the nose, 57 percent of the length. The only drawing of a wide-body that we opened has it at 69.7 percent (airbus-a350-acap). The place differs between aircraft, so this is a choice, not a published position.",
+      "radomeWidthNote": "The layout has a width of 1.03 m, the published width of one radome. Our steered antenna turns inside a circle of 947 mm. With 1.03 m the gap at the end plates is only about 8 mm in our section; with 1.12 m it is about 45 mm. Use 1.12 m in both packages, or the same width in both.",
+      "skin-passages": {
+        "coax-transmit": [
+          -5.12,
+          2.99,
+          0.345
+        ],
+        "coax-receive": [
+          -5.2,
+          2.99,
+          0.325
+        ],
+        "power": [
+          -5.05,
+          2.99,
+          -0.35
+        ],
+        "control": [
+          -5.12,
+          2.99,
+          -0.33
+        ],
+        "note": "The layout has one opening on the centre line at x = -5.44. ARINC 791 has separate places on the right and on the left (satcom-guru-lugs). One covered opening is a possible simplification; then lead all four cables through it."
+      },
+      "antenna-power-unit": [
+        -6.9,
+        2.55,
+        -0.75
+      ],
+      "equipment-rack": [
+        -9.0,
+        -1.35,
+        0.0
+      ],
+      "modem": [
+        -9.0,
+        -1.05,
+        -0.35
+      ],
+      "network-server": [
+        -9.0,
+        -1.05,
+        -0.1
+      ],
+      "access-point-of-the-story": [
+        -8.0,
+        2.05,
+        1.3
+      ],
+      "coax-route": [
+        [
+          -9.17,
+          -1.0,
+          -0.37
+        ],
+        [
+          -9.4,
+          -0.7,
+          -2.55
+        ],
+        [
+          -9.0,
+          0.6,
+          -2.76
+        ],
+        [
+          -8.0,
+          2.3,
+          -1.75
+        ],
+        [
+          -6.4,
+          2.72,
+          -0.6
+        ],
+        [
+          -5.4,
+          2.86,
+          0.2
+        ],
+        [
+          -5.12,
+          2.97,
+          0.345
+        ]
+      ],
+      "belly-antennas": [
+        [
+          17.6,
+          -3.01,
+          0
+        ],
+        [
+          -11.3,
+          -3.009,
+          0
+        ]
+      ]
+    },
+    "access-point": {
+      "size": {
+        "across": 254,
+        "along": 203,
+        "height": 74
+      },
+      "massKg": 2.0,
+      "body": "grey painted metal tray with a plastic cover, flange with four screws, one round or rectangular multi-pin connector at a short end",
+      "hidden": "Passengers do not see it. Take one ceiling panel away.",
+      "source": "kontron-a201",
+      "status": "published size; look is our decision"
+    },
+    "network-server": {
+      "size": {
+        "width": 124,
+        "height": 194,
+        "depth": 322
+      },
+      "massKg": 5.6,
+      "body": "bare metal box, rows of holes for cooling air, handle and two hold-down hooks in front, connector behind",
+      "source": "kontron-4608",
+      "status": "published"
+    },
+    "modem": {
+      "size": {
+        "width": 124,
+        "height": 194,
+        "depth": 322
+      },
+      "massKg": 7.3,
+      "body": "same form as the server, with a lower front edge where the hooks hold it; small connectors and a service socket in front",
+      "source": "viasat-gat-5520, kontron-4608",
+      "status": "published mass; size of a 4 MCU box"
+    },
+    "antenna-power-unit": {
+      "size": {
+        "length": 457,
+        "width": 229,
+        "height": 140
+      },
+      "massKg": 7.7,
+      "body": "finned aluminium box on a flat flange with screws along both long sides; three round connectors in front",
+      "source": "thinkom-ku3030, viasat-gat-5520",
+      "status": "published size; look after a photograph"
+    },
+    "radio-unit": {
+      "use": "Leave it out. In our representative antenna the amplifiers sit on the moving panel (viasat-gat-5520). Other aircraft have this box in the crown within 1 m of the passages (satcom-guru-848).",
+      "size": {
+        "length": 457,
+        "width": 229,
+        "height": 76
+      },
+      "massKg": 6.8,
+      "source": "thinkom-ku3030",
+      "status": "published"
+    },
+    "steered-antenna": {
+      "summary": {
+        "sweptDiameter": 947,
+        "height": 218,
+        "massKg": 34,
+        "centreX": 150,
+        "azimuth": "360 degrees without stop",
+        "elevationDeg": [
+          -10,
+          90
+        ],
+        "source": "viasat-gat-5520, astronics-f310",
+        "status": "published, centreX decision"
+      },
+      "heights": "plate top y = 35; fixed base 35 to 60; rotating beam 60 to 75; elevation axis y = 164; top of the panel y = 247 upright, at most 252; inside of the radome y = 330 on the centre line",
+      "check": "panel corner when tilting: sqrt(82.5² + 30²) = 88 mm, so it stays between y = 76 and 252. Widest point: sqrt(456² + 115²) = 470 mm, inside the published swept radius of 474 mm.",
+      "parts": [
+        {
+          "name": "doubler",
+          "size": [
+            2300,
+            2,
+            900
+          ],
+          "centre": [
+            0,
+            1,
+            0
+          ],
+          "note": "thin sheet riveted to the skin, rounded corners, rows of rivets; smaller ones around the passages",
+          "status": "decision; doublers named by the FAA",
+          "source": "faa-ad-2021-17-08",
+          "explodedLift": 0
+        },
+        {
+          "name": "lugs",
+          "size": "7 of [60,30,50]",
+          "centre": "see lugs.positions",
+          "note": "two-eared brackets that go through the skin to the frames. They stay on the aircraft.",
+          "status": "size decision",
+          "source": "satcom-guru-792",
+          "explodedLift": 0
+        },
+        {
+          "name": "fittings",
+          "size": "7 of [80,40,60]",
+          "centre": "on the lugs",
+          "note": "hold the plate; bolt of 9.5 mm through a spherical bearing. Some slide, so that the plate does not stretch with the fuselage.",
+          "status": "size decision; bolt published",
+          "source": "satcom-guru-792",
+          "explodedLift": 60
+        },
+        {
+          "name": "skin-passages",
+          "size": "2 coaxial of diameter 20, 1 power of diameter 33, 1 control of diameter 36, each 40 high",
+          "centre": [
+            [
+              -400,
+              20,
+              345
+            ],
+            [
+              -480,
+              20,
+              325
+            ],
+            [
+              -330,
+              20,
+              -350
+            ],
+            [
+              -400,
+              20,
+              -330
+            ]
+          ],
+          "note": "sealed plugs in the skin below cut-outs of the plate: transmit, receive, power, control",
+          "status": "places calculated from a drawing; sizes decision",
+          "source": "satcom-guru-lugs",
+          "explodedLift": 0
+        },
+        {
+          "name": "adapter-plate",
+          "size": [
+            2190,
+            81,
+            1040
+          ],
+          "centre": [
+            0,
+            -5,
+            0
+          ],
+          "note": "machined aluminium, pale green or bare; outer rim follows the fuselage (y from -46 to 35), web of 5 mm with ribs of 25 mm, about ten large cut-outs, pointed oval outline",
+          "status": "published 2189 x 1001 x 81; 1040 is our decision",
+          "source": "astronics-aeroshield",
+          "explodedLift": 140
+        },
+        {
+          "name": "antenna-base",
+          "size": [
+            340,
+            25,
+            340
+          ],
+          "centre": [
+            150,
+            47,
+            0
+          ],
+          "note": "fixed ring of diameter 300 on four feet that are screwed to the plate; carries the azimuth bearing and the fixed gear ring of diameter 280",
+          "status": "decision",
+          "source": "us-8760354",
+          "explodedLift": 300
+        },
+        {
+          "name": "rotary-joint",
+          "size": [
+            70,
+            62,
+            70
+          ],
+          "centre": [
+            150,
+            43,
+            0
+          ],
+          "note": "cylinder in the middle of the bearing; lower half fixed, upper half turns. Radio signals and, in slip rings, power and control pass through it.",
+          "status": "function published; size decision",
+          "source": "us-8760354",
+          "moves": "upper half turns in azimuth",
+          "explodedLift": 300
+        },
+        {
+          "name": "turning-frame",
+          "size": [
+            230,
+            130,
+            912
+          ],
+          "centre": [
+            150,
+            127,
+            0
+          ],
+          "note": "open girder: lower beam y 60 to 75, rear beam at x = -95 to -115 from the axis with triangular holes, two end plates 20 thick at z = ±436 to ±456. Dark anodised.",
+          "status": "look after a photograph; size decision within the swept diameter",
+          "source": "viasat-gat-5520",
+          "moves": "turns in azimuth about the vertical line x = 150, z = 0",
+          "explodedLift": 420
+        },
+        {
+          "name": "azimuth-drive",
+          "size": [
+            60,
+            90,
+            60
+          ],
+          "centre": [
+            0,
+            107,
+            140
+          ],
+          "note": "motor with gearbox and pinion behind the rear beam; the pinion runs on the fixed gear ring",
+          "status": "function published; size and place decision",
+          "source": "us-8760354",
+          "moves": "turns with the frame",
+          "explodedLift": 420
+        },
+        {
+          "name": "elevation-drive",
+          "size": [
+            50,
+            90,
+            50
+          ],
+          "centre": [
+            0,
+            125,
+            -300
+          ],
+          "note": "motor behind the rear beam; toothed belt or sector of radius 60 to the end plate at z = -436",
+          "status": "function published; size and place decision",
+          "source": "us-8760354",
+          "moves": "turns with the frame",
+          "explodedLift": 420
+        },
+        {
+          "name": "antenna-control-unit",
+          "size": [
+            60,
+            100,
+            220
+          ],
+          "centre": [
+            -5,
+            130,
+            0
+          ],
+          "note": "flat box behind the rear beam: computes the direction and drives the motors; a motion sensor is fixed near it",
+          "status": "place on the antenna published; size decision",
+          "source": "viasat-gat-5520, fcc-da-11-1480",
+          "moves": "turns with the frame",
+          "explodedLift": 420
+        },
+        {
+          "name": "panel",
+          "size": [
+            60,
+            165,
+            860
+          ],
+          "centre": [
+            150,
+            164,
+            0
+          ],
+          "note": "horn array: flat face with a fine square grid of openings (pitch about 8 mm), light metal or covered with a thin white sheet; corners bevelled by 45; amplifiers and waveguides on its back in a cover with small fins",
+          "status": "size decision within the published 762-914 x 152-203; kind published",
+          "source": "satcom-guru-aperture, viasat-gat-5520",
+          "moves": "tilts about the line y = 164 parallel to z, -10 to +90 degrees; turns with the frame",
+          "explodedLift": 560
+        },
+        {
+          "name": "cable-loop",
+          "size": "3 cables of 6, 6 and 8 mm",
+          "centre": "from the rotary joint to the back of the panel",
+          "note": "loop loose enough for the tilt",
+          "status": "decision",
+          "moves": "bends",
+          "explodedLift": 420
+        },
+        {
+          "name": "outer-cables",
+          "size": "4 cables of 9, 9, 10 and 13 mm",
+          "centre": "from the skin passages to the rotary joint",
+          "note": "lie on the plate in clamps, with a drip loop",
+          "status": "decision",
+          "explodedLift": 140
+        },
+        {
+          "name": "radome",
+          "size": [
+            2440,
+            391,
+            1120
+          ],
+          "centre": [
+            0,
+            142,
+            0
+          ],
+          "note": "shell of glass or quartz fibre with honeycomb core, 10 thick, off-white paint. Highest point y = 340 at x = +290. Blunt in front, long and thin behind. Cross-section full, not round: y = 340(1-(|z|/560)^3)^(1/3). Lower edge follows the fuselage down to y = -54.",
+          "status": "length and height published (2441, 391); width decision between 1031 and 1219",
+          "source": "astronics-aeroshield, us-8760354",
+          "moves": "lifted straight up after the edge screws are out",
+          "explodedLift": 900
+        },
+        {
+          "name": "radome-edge",
+          "size": "64 countersunk screws of 8 mm, rubber seal 12 wide",
+          "centre": "along the lower edge",
+          "note": "the screws hold the shell to the rim of the plate; a bead of sealant closes the joint",
+          "status": "look after a photograph; number decision; sealant published",
+          "source": "us-8760354, astronics-aeroshield",
+          "explodedLift": 900
+        },
+        {
+          "name": "breather-holes",
+          "size": "8 of diameter 25 on each side",
+          "centre": "low on the side, at x = -150 to -500",
+          "note": "closed by membranes that let air through",
+          "status": "look after a photograph; number and place decision",
+          "source": "astronics-aeroshield, satcom-guru-792",
+          "explodedLift": 900
+        },
+        {
+          "name": "diverter-strips",
+          "size": "6 strips, 8 wide, 2 high",
+          "centre": "fan out from the highest point to the edge, front and rear",
+          "note": "lead a lightning stroke to the metal of the plate",
+          "status": "that current must be diverted is a rule; number and form decision",
+          "source": "cfr-14-25-581, satcom-guru-848",
+          "explodedLift": 900
+        }
+      ],
+      "lugs": {
+        "positions_x_z": {
+          "1": [
+            760,
+            -287
+          ],
+          "2": [
+            760,
+            287
+          ],
+          "3": [
+            0,
+            -404
+          ],
+          "4": [
+            0,
+            404
+          ],
+          "5": [
+            -602,
+            -323
+          ],
+          "6": [
+            -602,
+            323
+          ],
+          "7": [
+            -1058,
+            0
+          ]
+        },
+        "status": "calculated from a drawing, about 5 percent",
+        "source": "satcom-guru-lugs",
+        "loads": "two take forces along the aircraft, two across it, all take the pull upwards"
+      },
+      "explodedView": "explodedLift is the height in mm by which a part rises. Order from above: radome, panel, frame with drives, base, plate with fittings; lugs, doubler and passages stay on the skin. Everything goes straight up, as in real work on the aircraft.",
+      "motion": "For a satellite 45 degrees above the horizon the panel stands tilted by 45 degrees. In level flight it moves by tenths of a degree. A turn of the aircraft of 1 degree per second turns the frame by the same amount the other way."
+    },
+    "flat-antenna": {
+      "summary": {
+        "apertures": 2,
+        "one": {
+          "length": 762,
+          "width": 625,
+          "thickness": 53,
+          "massKg": 20.4
+        },
+        "source": "hughes-fdx",
+        "status": "size published for one antenna on business aircraft; two behind each other on a wide-body is our decision. Antennas for airliners are advertised as less than 76 mm high (ses-esa)."
+      },
+      "parts": [
+        {
+          "name": "mounting-frame",
+          "size": [
+            1620,
+            30,
+            640
+          ],
+          "centre": [
+            0,
+            12,
+            0
+          ],
+          "note": "low frame on lugs at the same places as above, with rounded pads that follow the skin",
+          "status": "decision",
+          "source": "satcom-guru-792",
+          "explodedLift": 80
+        },
+        {
+          "name": "aperture-receive",
+          "size": [
+            762,
+            53,
+            625
+          ],
+          "centre": [
+            411,
+            54,
+            0
+          ],
+          "note": "flat sealed housing: face of 730 x 590 with a regular grid of small squares, pitch 12.5 mm, below a thin white cover; cooling fins below",
+          "status": "size published; pitch calculated as half a wavelength at 12 GHz",
+          "source": "hughes-fdx",
+          "explodedLift": 200
+        },
+        {
+          "name": "aperture-transmit",
+          "size": [
+            762,
+            53,
+            625
+          ],
+          "centre": [
+            -411,
+            54,
+            0
+          ],
+          "note": "the same, pitch 10.5 mm",
+          "status": "size published; pitch calculated for 14.25 GHz",
+          "source": "hughes-fdx",
+          "explodedLift": 200
+        },
+        {
+          "name": "fairing",
+          "size": [
+            2100,
+            96,
+            960
+          ],
+          "centre": [
+            0,
+            42,
+            0
+          ],
+          "note": "low ramp around the two housings, highest point y = 90, edge follows the skin",
+          "status": "decision; 89 mm above the aircraft was published for a test antenna",
+          "source": "ses-esa",
+          "explodedLift": 420
+        },
+        {
+          "name": "cables",
+          "size": "4 cables",
+          "centre": "to the same skin passages",
+          "note": "as above",
+          "status": "decision",
+          "explodedLift": 0
+        }
+      ],
+      "motion": "Nothing moves. Only the direction in which the waves add up changes. Show it as a direction that swings, never as a turning part.",
+      "limits": "Low satellites near the horizon see little of a lying panel: 34 percent of the area at 20 degrees, 17 percent at 10 degrees (calculated)."
+    },
+    "third-kind": {
+      "note": "Not in the story. Low round antennas, two behind each other, whose plates turn by motors: 907 x 907 x 107 mm each, both together 1880 mm long. They are flat and mechanical at once.",
+      "source": "thinkom-ku3030"
+    },
+    "belly-antenna": {
+      "count": 2,
+      "size": {
+        "length": 383,
+        "width": 115,
+        "height": 198
+      },
+      "massKg": 2.7,
+      "body": "white blade with a rounded lower edge, swept back, on an oval foot of 383 x 115 with 8 to 10 screws",
+      "source": "gogo-l5",
+      "status": "size published, form our decision"
+    },
+    "ground-antenna-for-aircraft": {
+      "mastHeightM": 30,
+      "sectors": 3,
+      "tiltUpDeg": 10,
+      "spacingKm": 150,
+      "source": "ecc-report-233",
+      "status": "30 m, 3 sectors, 10 degrees and a radius of 70 to 150 km are planning assumptions; a spacing of 150 km follows from a radius of about 87 km in a hexagonal grid (calculated)",
+      "note": "Panels look slightly upwards. An aircraft at 900 km/h needs 10 minutes from one to the next; the scene is faster. Connection lost about 150 km behind the last mast: upper end of the published radius, our decision."
+    },
+    "mass": {
+      "allPartsOfOurInstallationKg": 94,
+      "status": "calculated: 34 + 25.4 + 13.6 + 7.7 + 7.3 + 5.6",
+      "compare": "133 kg for another whole system without modem and server (thinkom-ka2517)"
+    }
+  }
+}

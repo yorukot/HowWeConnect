@@ -1,0 +1,526 @@
+[
+  {
+    "id": "natural-earth-vectors",
+    "title": "Natural Earth 1:110m and 1:50m land and coastline",
+    "publisher": "Natural Earth",
+    "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Terms of use; files downloaded in full except the 110m coastline files and 50m coastline GeoJSON (HEAD only)",
+    "values": [
+      {
+        "quantity": "110m land, shapefile zip",
+        "value": 69700,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/110m/physical/ne_110m_land.zip"
+      },
+      {
+        "quantity": "110m coastline, zip",
+        "value": 85352,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/110m/physical/ne_110m_coastline.zip"
+      },
+      {
+        "quantity": "50m land, zip",
+        "value": 457183,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip"
+      },
+      {
+        "quantity": "50m coastline, zip",
+        "value": 455936,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/50m/physical/ne_50m_coastline.zip"
+      },
+      {
+        "quantity": "110m land, GeoJSON",
+        "value": 138160,
+        "unit": "bytes",
+        "note": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
+      },
+      {
+        "quantity": "110m coastline, GeoJSON",
+        "value": 139907,
+        "unit": "bytes",
+        "note": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_coastline.geojson"
+      },
+      {
+        "quantity": "50m land, GeoJSON",
+        "value": 1636166,
+        "unit": "bytes",
+        "note": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson ; 1,420 features"
+      },
+      {
+        "quantity": "50m coastline, GeoJSON",
+        "value": 1640858,
+        "unit": "bytes",
+        "note": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_coastline.geojson"
+      }
+    ],
+    "definition": "\"All versions of Natural Earth raster + vector map data found on this website are in the public domain.\" \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+    "license": "Public domain",
+    "redistributable": true,
+    "limitations": [
+      "Generalized for small scales"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "natural-earth-rasters",
+    "title": "Natural Earth 1:50m shaded relief and ocean bottom",
+    "publisher": "Natural Earth",
+    "url": "https://www.naturalearthdata.com/downloads/50m-raster-data/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "SR_50M downloaded in full; OB_50M by 64 KiB range; the other two by HEAD",
+    "values": [
+      {
+        "quantity": "Shaded relief SR_50M",
+        "value": 11380369,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/50m/raster/SR_50M.zip ; contains a 58,401,016-byte TIFF"
+      },
+      {
+        "quantity": "Ocean bottom OB_50M",
+        "value": 50875258,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/50m/raster/OB_50M.zip"
+      },
+      {
+        "quantity": "Gray relief with ocean bottom",
+        "value": 24751015,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_OB.zip"
+      },
+      {
+        "quantity": "Natural Earth II with relief and water",
+        "value": 88903451,
+        "unit": "bytes",
+        "note": "https://naciscdn.org/naturalearth/50m/raster/NE2_50M_SR_W.zip"
+      }
+    ],
+    "definition": "\"All versions of Natural Earth raster + vector map data found on this website are in the public domain.\" \"No permission is needed to use Natural Earth. Crediting the authors is unnecessary.\"",
+    "license": "Public domain",
+    "redistributable": true,
+    "limitations": [
+      "Painted relief, not elevation values"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "noaa-etopo-2022",
+    "title": "ETOPO 2022 Global Relief Model",
+    "publisher": "NOAA National Centers for Environmental Information",
+    "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+    "published": "2022",
+    "retrieved": "2026-12-16",
+    "locator": "Download list; User Guide rev 1.2, section 4. DOI 10.25921/fd45-gt74",
+    "values": [
+      {
+        "quantity": "60 arc-second ice surface GeoTIFF",
+        "value": 465969062,
+        "unit": "bytes",
+        "note": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif ; 21600 x 10800, 32-bit; 64 KiB range tested"
+      },
+      {
+        "quantity": "60 arc-second bedrock GeoTIFF",
+        "value": 478386633,
+        "unit": "bytes",
+        "note": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_bed_elev_gtif/ETOPO_2022_v1_60s_N90W180_bed.tif ; HEAD only"
+      }
+    ],
+    "definition": "\"ETOPO tiles are freely available to use for all private, academic, or commercial purposes.\"",
+    "license": "Free for private, academic or commercial use; NOAA asks for a citation",
+    "redistributable": true,
+    "limitations": [
+      "Not for navigation",
+      "The smallest official global file is 466 MB",
+      "The guessed NetCDF path for 60 arc-seconds returned 404"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "erddap-etopo-2022-10min",
+    "title": "ETOPO_2022_v1_15s, every 40th sample",
+    "publisher": "NOAA CoastWatch ERDDAP",
+    "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ETOPO_2022_v1_15s.nc?z%5B(-90):40:(90)%5D%5B(-180):40:(180)%5D",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Downloaded in full (74 s) and opened",
+    "values": [
+      {
+        "quantity": "File size",
+        "value": 9360604,
+        "unit": "bytes",
+        "note": "NetCDF-3, 32-bit floats"
+      },
+      {
+        "quantity": "Grid columns",
+        "value": 2160,
+        "unit": "cells",
+        "note": "10 arc-minutes"
+      },
+      {
+        "quantity": "Grid rows",
+        "value": 1080,
+        "unit": "cells",
+        "note": ""
+      },
+      {
+        "quantity": "Lowest value",
+        "value": -10629.0,
+        "unit": "m",
+        "note": ""
+      },
+      {
+        "quantity": "Highest value",
+        "value": 6664.4,
+        "unit": "m",
+        "note": ""
+      }
+    ],
+    "definition": "Server-side subset of ETOPO 2022.",
+    "license": "\"The data may be used and redistributed for free but is not intended for legal use\"",
+    "redistributable": true,
+    "limitations": [
+      "Takes every 40th point without averaging, so peaks and trenches are missed; average the 60 arc-second file for better relief"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-svs-cgi-moon-kit",
+    "title": "CGI Moon Kit",
+    "publisher": "NASA Scientific Visualization Studio",
+    "url": "https://svs.gsfc.nasa.gov/4720",
+    "published": "2019-09-06",
+    "retrieved": "2026-12-16",
+    "locator": "Color and Displacement sections; last updated 2026-01-09",
+    "values": [
+      {
+        "quantity": "Color 2048 x 1024 JPEG",
+        "value": 457942,
+        "unit": "bytes",
+        "note": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg"
+      },
+      {
+        "quantity": "Color 2048 x 1024 TIFF, 2019 map",
+        "value": 3339438,
+        "unit": "bytes",
+        "note": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_2k.tif"
+      },
+      {
+        "quantity": "Color 4096 x 2048 TIFF, 2019 map",
+        "value": 13095388,
+        "unit": "bytes",
+        "note": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif ; HEAD only"
+      },
+      {
+        "quantity": "Displacement 1440 x 720, 16-bit",
+        "value": 2076866,
+        "unit": "bytes",
+        "note": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_4_uint.tif ; half-metres, offset +20,000"
+      },
+      {
+        "quantity": "Displacement 1440 x 720, float",
+        "value": 4153352,
+        "unit": "bytes",
+        "note": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_4.tif ; km relative to 1737.4 km; HEAD only"
+      },
+      {
+        "quantity": "Displacement 5760 x 2880, 16-bit",
+        "value": 33201026,
+        "unit": "bytes",
+        "note": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif ; 64 KiB range tested"
+      }
+    ],
+    "definition": "\"Please give credit for this item to: NASA's Scientific Visualization Studio\"",
+    "license": "NASA media guidelines; credit NASA's Scientific Visualization Studio",
+    "redistributable": true,
+    "limitations": [
+      "\"Optimized for aesthetics, not science\"",
+      "Color beyond 70 degrees latitude is filled from a lower-resolution albedo map"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-media-guidelines",
+    "title": "Images and Media Usage Guidelines",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Opening paragraphs",
+    "values": [],
+    "definition": "\"NASA content - images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format - generally are not subject to copyright in the United States.\"",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "No implied endorsement",
+      "NASA logos are not covered",
+      "Acknowledge NASA as the source"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "telegeography-submarine-cable-map",
+    "title": "Submarine Cable Map and licence pages",
+    "publisher": "TeleGeography",
+    "url": "https://www2.telegeography.com/license-telegeography-map",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "\"How to cite our maps\" and FAQs; also the FAQ page and the Geocoded Dataset License PDF",
+    "values": [
+      {
+        "quantity": "Public API file cable-geo.json",
+        "value": 756268,
+        "unit": "bytes",
+        "note": "https://www.submarinecablemap.com/api/v3/cable/cable-geo.json ; served without any licence statement"
+      }
+    ],
+    "definition": "\"Any reference to a TeleGeography map, URL, or any related screen capture is made available under the Creative Commons License: Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).\" \"Access to the underlying databases remains restricted to paying subscribers.\" \"The raw, geocoded data underlying TeleGeography's interactive maps is available via an annual license.\"",
+    "license": "Maps and screenshots: CC BY-SA 4.0. Geocoded data: paid annual licence",
+    "redistributable": false,
+    "limitations": [
+      "DISAGREES with the CC BY-NC-SA wording in the brief",
+      "REJECTED for this project: the route data may not be shipped",
+      "Not used for any file in this repository"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cables-openstreetmap",
+    "title": "Submarine communication cables and their landing points",
+    "publisher": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Ways tagged as submarine communication cables, state of 2026-12-16T12:45:46Z",
+    "values": [
+      {
+        "quantity": "Length of the lines kept",
+        "value": 72798,
+        "unit": "km",
+        "note": "data/raw/cables/routes.geojson; only lines of cables that are shown are used"
+      }
+    ],
+    "definition": "Routes of some cables, and landing points where a mapper has drawn the shore end.",
+    "license": "ODbL 1.0. The lines and points taken from it, as changed here, are offered in static/assets/cables/openstreetmap.geojson",
+    "redistributable": true,
+    "limitations": [
+      "Volunteer mapping of mixed accuracy",
+      "Ways that name a source which is not open were left out",
+      "Imports from KIS-ORCA were left out: its terms forbid redistribution"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cables-noaa",
+    "title": "Submarine Cables",
+    "publisher": "NOAA Office for Coastal Management, with BOEM (MarineCadastre.gov)",
+    "url": "https://www.fisheries.noaa.gov/inport/item/66190",
+    "published": "2025",
+    "retrieved": "2026-12-16",
+    "locator": "published 2025-02-19; source material through 2024-09-30",
+    "values": [
+      {
+        "quantity": "Length of the lines kept",
+        "value": 72777,
+        "unit": "km",
+        "note": "data/raw/cables/routes.geojson; only lines of cables that are shown are used"
+      }
+    ],
+    "definition": "Routes in waters of the United States, published as corridors; the lines used are their centre lines.",
+    "license": "US Government public domain. Citation: Office for Coastal Management, 2026: Submarine Cables, https://www.fisheries.noaa.gov/inport/item/66190. Modified; not official government material.",
+    "redistributable": true,
+    "limitations": [
+      "Waters of the United States only",
+      "Some routes are incomplete",
+      "The published status is sometimes old"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cables-acma",
+    "title": "Australia's Submarine Telecommunication Cable locations 2021",
+    "publisher": "Australian Communications and Media Authority, with Geoscience Australia",
+    "url": "https://www.arcgis.com/home/item.html?id=bc1e7fb37fca40faa5dafbc8a5a4dc3c",
+    "published": "2021",
+    "retrieved": "2026-12-16",
+    "locator": "2021 edition",
+    "values": [
+      {
+        "quantity": "Length of the lines kept",
+        "value": 35039,
+        "unit": "km",
+        "note": "data/raw/cables/routes.geojson; only lines of cables that are shown are used"
+      }
+    ],
+    "definition": "Routes in waters of Australia.",
+    "license": "CC BY 4.0. Australian Communications and Media Authority © Commonwealth of Australia. Modified.",
+    "redistributable": true,
+    "limitations": [
+      "As of 2021",
+      "Several cables stop at the edge of the mapped area"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cables-emodnet",
+    "title": "Cables, Telecommunication, Actual Routes",
+    "publisher": "EMODnet Human Activities, European Union",
+    "url": "https://emodnet.ec.europa.eu/en/human-activities",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "Layers sigcables, shomcables, maltacables, cicacables and bshcontiscables, version of 2026-11-02",
+    "values": [
+      {
+        "quantity": "Length of the lines kept",
+        "value": 8819,
+        "unit": "km",
+        "note": "data/raw/cables/routes.geojson; only lines of cables that are shown are used"
+      }
+    ],
+    "definition": "Routes and shore ends in waters of Europe and of French territories.",
+    "license": "CC BY 4.0. Originator: Cogea Srl. Providers: SIGCables (Orange ©), SHOM, University of Malta, CICA, BSH",
+    "redistributable": true,
+    "limitations": [
+      "Old status codes: some cables may have been retired since",
+      "The SIGCables site itself states no licence; EMODnet publishes the layer under CC BY 4.0"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cables-british-columbia",
+    "title": "TANTALIS - Crown Tenures, telecommunication lines",
+    "publisher": "Province of British Columbia",
+    "url": "https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Layer WHSE_TANTALIS.TA_CROWN_TENURES_SVW, purpose TELECOMMUNICATION LINE",
+    "values": [],
+    "definition": "Strips of seabed that the province granted for cables. They give the course and shore ends of Connected Coast, KetchCan1 and AmeriCan-1, and of Topaz near Port Alberni.",
+    "license": "Open Government Licence - British Columbia",
+    "redistributable": true,
+    "limitations": [
+      "A strip is the place granted for a cable, not the surveyed cable",
+      "The province names the place and not the cable; we matched them by their landings"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "geonames",
+    "title": "GeoNames geographical database",
+    "publisher": "GeoNames",
+    "url": "https://www.geonames.org/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "One page per place; see coordinateSource in data/raw/cables",
+    "values": [],
+    "definition": "Coordinates of towns where only the town of a landing is known.",
+    "license": "CC BY 4.0",
+    "redistributable": true,
+    "limitations": [
+      "A town, not a landing point: the real one can be kilometres away"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-cable-systems",
+    "title": "Articles on individual submarine cable systems",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_international_submarine_communications_cables",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "One article per system; see sourceUrl in data/raw/cables",
+    "values": [],
+    "definition": "Landing places and service dates only.",
+    "license": "CC BY-SA 4.0; only facts were taken, no text",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source; not checked against operators for every cable"
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "wikidata-place-coordinates",
+    "title": "Coordinate location (P625) of landing places and hub cities",
+    "publisher": "Wikidata",
+    "url": "https://www.wikidata.org/wiki/Property:P625",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "API queries on 2026-12-16",
+    "values": [
+      {
+        "quantity": "Cross-check tolerance",
+        "value": 15,
+        "unit": "km",
+        "note": "Compared with Wikipedia geotags; larger differences were reviewed"
+      }
+    ],
+    "definition": "Town or district centre, not the beach manhole.",
+    "license": "CC0 1.0",
+    "redistributable": true,
+    "limitations": [
+      "Kochi comes from Natural Earth and Cox's Bazar from its Wikipedia geotag"
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "wikipedia-internet-exchange-list",
+    "title": "List of Internet exchange points",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_Internet_exchange_points",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Rows matched by city and exchange name",
+    "values": [
+      {
+        "quantity": "Hub cities checked",
+        "value": 50,
+        "unit": "",
+        "note": "36 confirmed on the operator's own site, 14 from this list"
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0; only facts were taken, no text",
+    "redistributable": true,
+    "limitations": [
+      "A selection of well-known hubs, not a ranking"
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "peeringdb-acceptable-use",
+    "title": "PeeringDB Acceptable Use Policy",
+    "publisher": "PeeringDB",
+    "url": "https://www.peeringdb.com/aup",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Full policy text",
+    "values": [],
+    "definition": "\"Except for Internet operational purposes approved by PeeringDB, no part of the PeeringDB data may be reproduced ... without prior permission\"",
+    "license": "All rights reserved (PeeringDB)",
+    "redistributable": false,
+    "limitations": [
+      "REJECTED: no PeeringDB data is used in this repository"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "aws-terrain-tiles",
+    "title": "Terrain Tiles (terrarium encoding)",
+    "publisher": "Mapzen / AWS Open Data",
+    "url": "https://registry.opendata.aws/terrain-tiles/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Tiles at zoom 8 (East Asia) and zoom 12 (Taipei basin)",
+    "values": [],
+    "definition": "Global elevation and bathymetry mosaic built from ETOPO1, GMTED2010, SRTM, GMRT and national models",
+    "license": "Composite of open data sets; attribution to the contributing sources requested",
+    "redistributable": true,
+    "limitations": [
+      "Elevation quality differs between contributing data sets"
+    ],
+    "verifiedBy": "secondary source"
+  }
+]

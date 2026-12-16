@@ -1,0 +1,959 @@
+[
+  {
+    "id": "cloudflare-radar-2025-year-in-review-bots",
+    "title": "The 2025 Cloudflare Radar Year in Review: the rise of AI, post-quantum, and record-breaking DDoS attacks",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+    "published": "2025-12-15",
+    "retrieved": "2026-12-16",
+    "locator": "Sections on verified bots, user-action crawling, HTML request shares and origin of bot traffic; chart \"AI bot traffic share worldwide\"",
+    "values": [
+      {
+        "quantity": "Non-AI bots",
+        "value": "47.9",
+        "unit": "percent of HTML page requests",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-html-non-ai-bot"
+      },
+      {
+        "quantity": "Humans",
+        "value": "43.5",
+        "unit": "percent of HTML page requests",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-html-human"
+      },
+      {
+        "quantity": "Googlebot",
+        "value": "4.5",
+        "unit": "percent of HTML page requests",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-html-googlebot"
+      },
+      {
+        "quantity": "AI bots other than Googlebot",
+        "value": "4.2",
+        "unit": "percent of HTML page requests",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-html-ai-bot"
+      },
+      {
+        "quantity": "Humans, last day of the period",
+        "value": "47",
+        "unit": "percent of HTML page requests",
+        "note": "2025-12-02; record cf-2025-html-human-end"
+      },
+      {
+        "quantity": "Search engine crawlers",
+        "value": "40",
+        "unit": "percent of requests from verified bots",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-verified-search-engine"
+      },
+      {
+        "quantity": "AI crawlers",
+        "value": "20",
+        "unit": "percent of requests from verified bots",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-verified-ai-crawler"
+      },
+      {
+        "quantity": "Search engine optimization bots",
+        "value": "over 13",
+        "unit": "percent of requests from verified bots",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-verified-seo"
+      },
+      {
+        "quantity": "Growth of AI crawling on behalf of a user",
+        "value": "over 15x (section heading); over 21x from January through early December (text)",
+        "unit": "factor",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-user-action-growth"
+      },
+      {
+        "quantity": "Bot requests that come from the networks of Amazon Web Services, Google Cloud and Microsoft Azure",
+        "value": "14.4 + 9.7 + 5.5",
+        "unit": "percent of bot requests",
+        "note": "2025-01-01 to 2025-12-02; record cf-2025-cloud-origin"
+      }
+    ],
+    "definition": "A request is automated if its bot score is 1 to 29, and human if it is 30 to 99. The score comes from rules and a machine-learning model. This analysis counts only requests for HTML pages \"across Cloudflare's customer base\" from 1 January to 2 December 2025, and sorts them into human, AI bot, Googlebot and other (\"non-AI\") bot.",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "One company's customers, not the whole web. Cloudflare says that more than 20 percent of the web is behind its network.",
+      "The page itself says that shares of HTML requests differ from those on Radar, which covers all content types.",
+      "The largest automated group, \"non-AI bot\", is not explained.",
+      "Undetected bots count as human; unusual but real visitors can count as bots. No error rate is given.",
+      "The four shares add up to 100.1 because of rounding.",
+      "Does not say whether requests that Cloudflare blocked are included.",
+      "The interactive edition on radar.cloudflare.com refuses automated readers and was not read."
+    ],
+    "verifiedBy": "read on page; shares read on the chart image"
+  },
+  {
+    "id": "cloudflare-appsec-report-2023-03",
+    "title": "The state of application security in 2023",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/application-security-2023/",
+    "published": "2023-03-14",
+    "retrieved": "2026-12-16",
+    "locator": "\"Bot traffic insights\"",
+    "values": [
+      {
+        "quantity": "Automated requests",
+        "value": "30",
+        "unit": "percent of HTTP requests",
+        "note": "Last week of February 2023; record cf-2023-all-bots"
+      },
+      {
+        "quantity": "Verified bots among bots",
+        "value": "8",
+        "unit": "percent of bot requests",
+        "note": "Last week of February 2023; record cf-2023-verified"
+      }
+    ],
+    "definition": "A request is automated if its bot score is 1 to 29, and human if it is 30 to 99. The score comes from rules and a machine-learning model. Here: all HTTP requests.",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "One week of data for the bot share.",
+      "Says the share was 8 percentage points higher a year earlier, while the 2024 report calls the share stable at about 30 percent over three years."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cloudflare-appsec-report-2023-q2",
+    "title": "Application Security Report: Q2 2023",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/application-security-report-q2-2023/",
+    "published": "2023-08-21",
+    "retrieved": "2026-12-16",
+    "locator": "\"Bot traffic insights\"",
+    "values": [
+      {
+        "quantity": "Automated requests",
+        "value": "33; \"stable at 29%\" over longer periods",
+        "unit": "percent of HTTP requests",
+        "note": "2023-04 to 2023-06; record cf-2023q2-all-bots"
+      }
+    ],
+    "definition": "A request is automated if its bot score is 1 to 29, and human if it is 30 to 99. The score comes from rules and a machine-learning model. Here: all HTTP requests.",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "Two values: 33 percent for the quarter and 29 percent \"over longer time periods\"."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cloudflare-appsec-report-2024",
+    "title": "Application Security report: 2024 update",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/application-security-report-2024-update/",
+    "published": "2024-07-11",
+    "retrieved": "2026-12-16",
+    "locator": "\"Bot traffic insights\"",
+    "values": [
+      {
+        "quantity": "Automated requests",
+        "value": "31.2",
+        "unit": "percent of HTTP requests",
+        "note": "2023-04-01 to 2024-03-31; record cf-2024-all-bots"
+      },
+      {
+        "quantity": "Bots that are not on the list of verified bots",
+        "value": "93",
+        "unit": "percent of bot requests",
+        "note": "2023-04-01 to 2024-03-31; record cf-2024-verified"
+      }
+    ],
+    "definition": "A request is automated if its bot score is 1 to 29, and human if it is 30 to 99. The score comes from rules and a machine-learning model. Here: all application (HTTP) traffic. Verified bots are those on Cloudflare's list.",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "Calls unverified bots \"potentially malicious\". That is not a measurement of malice."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cloudflare-who-is-crawling-2025",
+    "title": "From Googlebot to GPTBot: who's crawling your site in 2025",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/from-googlebot-to-gptbot-whos-crawling-your-site-in-2025/",
+    "published": "2025-07-01",
+    "retrieved": "2026-12-16",
+    "locator": "Fifth paragraph",
+    "values": [
+      {
+        "quantity": "Automated requests",
+        "value": "around 30",
+        "unit": "percent of web requests",
+        "note": "About 2025-07-01 (\"today\"); record cf-2025-all-bots"
+      }
+    ],
+    "definition": "Share of \"global web traffic\" that comes from bots, taken from Cloudflare Radar (all content types).",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "A rounded value without a period."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cloudflare-crawl-to-click-2025",
+    "title": "The crawl-to-click gap: Cloudflare data on AI bots, training, and referrals",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/crawlers-click-ai-bots-training/",
+    "published": "2025-08-29",
+    "retrieved": "2026-12-16",
+    "locator": "\"Crawling by purpose: training dominates\"",
+    "values": [
+      {
+        "quantity": "Training",
+        "value": "80",
+        "unit": "percent of AI crawler requests",
+        "note": "12 months to July 2025; record cf-2025-purpose-training"
+      },
+      {
+        "quantity": "Search",
+        "value": "18",
+        "unit": "percent of AI crawler requests",
+        "note": "12 months to July 2025; record cf-2025-purpose-search"
+      },
+      {
+        "quantity": "User action: a page fetched because someone asked an assistant",
+        "value": "2",
+        "unit": "percent of AI crawler requests",
+        "note": "12 months to July 2025; record cf-2025-purpose-user-action"
+      }
+    ],
+    "definition": "Requests of AI crawlers, recognised by user agent and sorted by the purpose that the operator declares.",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "Googlebot and Bingbot, which also serve AI, are outside the denominator.",
+      "Only crawlers that name themselves.",
+      "A secondary source reports that Cloudflare later moved volume from search to training in this series."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cloudflare-content-independence-2026",
+    "title": "Content Independence Day, one year on: building the business model for the agentic Internet",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/agentic-internet-bot-report/",
+    "published": "2026-07-01",
+    "retrieved": "2026-12-16",
+    "locator": "Part I; chart \"Why the web is being crawled\"; methodology note at the end",
+    "values": [
+      {
+        "quantity": "Training",
+        "value": "51.8",
+        "unit": "percent of crawler requests",
+        "note": "June 2026 (\"as of June 2026\"; the chart says \"now\"); record cf-2026-purpose-training"
+      },
+      {
+        "quantity": "Mixed purpose: one crawler for search and AI (Googlebot, Bingbot)",
+        "value": "36.6",
+        "unit": "percent of crawler requests",
+        "note": "June 2026 (\"as of June 2026\"; the chart says \"now\"); record cf-2026-purpose-mixed"
+      },
+      {
+        "quantity": "Search only",
+        "value": "8.6",
+        "unit": "percent of crawler requests",
+        "note": "June 2026 (\"as of June 2026\"; the chart says \"now\"); record cf-2026-purpose-search"
+      },
+      {
+        "quantity": "User action and undeclared together",
+        "value": null,
+        "unit": "percent of crawler requests",
+        "note": "June 2026 (\"as of June 2026\"; the chart says \"now\"); record cf-2026-purpose-rest"
+      },
+      {
+        "quantity": "Non-human share",
+        "value": "more than 50",
+        "unit": "percent of \"traffic on the Internet\"",
+        "note": "\"This year\" (2026); record cf-2026-nonhuman-claim"
+      }
+    ],
+    "definition": "Crawler requests by stated purpose. \"Mixed purpose\" is one crawler used for search and AI, such as those of Google and Bing.",
+    "license": "No open licence seen on the blog; treat as all rights reserved. Cite figures only and redraw charts. Cloudflare licenses data from the Radar API under CC BY-NC 4.0 (record cloudflare-bot-score-docs), which would rule out commercial use of API data.",
+    "redistributable": false,
+    "limitations": [
+      "Written to promote a product and a policy.",
+      "Says that more than 50 percent of \"traffic on the Internet\" is non-human without naming the unit. Not used.",
+      "User action and undeclared are drawn without values.",
+      "Not comparable with the purposes in cloudflare-crawl-to-click-2025."
+    ],
+    "verifiedBy": "read on page; shares read on the chart image"
+  },
+  {
+    "id": "cloudflare-bot-score-docs",
+    "title": "Cloudflare documentation: Bot classes (Radar), Bot scores, HTTP requests, release notes, Radar overview",
+    "publisher": "Cloudflare",
+    "url": "https://developers.cloudflare.com/radar/concepts/bot-classes/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Bot classes; /bots/concepts/bot-score/ (engines); /radar/investigate/http-requests/; /radar/release-notes/ (2025-12-16: client types; mixed purpose); /radar/ (licence)",
+    "values": [
+      {
+        "quantity": "Bot score below which a request counts as automated",
+        "value": 30,
+        "unit": "score (1 to 99)",
+        "note": "Same limit for Radar and for the security reports"
+      }
+    ],
+    "definition": "Bot class: score 1 to 29 is likely automated, 30 to 99 likely human. The model \"retrains more frequently\", so \"bot scores can shift\". A request without a user agent gets a score of 1.",
+    "license": "Licence of the documentation not checked. The page /radar/ states that data from the Radar API is under CC BY-NC 4.0.",
+    "redistributable": false,
+    "limitations": [
+      "The pages are living documents. Last changed 2026-04-20 (bot classes) and 2026-08-26 (bot scores).",
+      "The API needs a token from a Cloudflare account. No account was created."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sunilpratapsingh-radar-2026-08",
+    "title": "AI Crawler Statistics: What Cloudflare Data Shows",
+    "publisher": "Sunil Pratap Singh (personal site)",
+    "url": "https://sunilpratapsingh.com/guides/geo/ai-crawler-statistics",
+    "published": "2026-08-15",
+    "retrieved": "2026-12-16",
+    "locator": "Section on HTML page requests; screenshot of the Radar chart",
+    "values": [
+      {
+        "quantity": "Non-AI bots",
+        "value": "48.8",
+        "unit": "percent of HTML page requests",
+        "note": "2026-08-09 to 2026-08-15; record cf-2026-08-html-non-ai-bot"
+      },
+      {
+        "quantity": "Humans",
+        "value": "39.9",
+        "unit": "percent of HTML page requests",
+        "note": "2026-08-09 to 2026-08-15; record cf-2026-08-html-human"
+      },
+      {
+        "quantity": "AI bots",
+        "value": "7.8",
+        "unit": "percent of HTML page requests",
+        "note": "2026-08-09 to 2026-08-15; record cf-2026-08-html-ai-bot"
+      },
+      {
+        "quantity": "Mixed purpose (Googlebot, Bingbot and similar)",
+        "value": "3.5",
+        "unit": "percent of HTML page requests",
+        "note": "2026-08-09 to 2026-08-15; record cf-2026-08-html-mixed"
+      }
+    ],
+    "definition": "Screenshot of Cloudflare Radar, \"HTML page requests by client type\".",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts.",
+    "redistributable": false,
+    "limitations": [
+      "Secondary, and one week only.",
+      "Cross-check for the 2025 distribution. Not for display."
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "technologychecker-radar-2026-11",
+    "title": "What Percentage of Internet Traffic Is Bots? 2026 Statistics (Nov 2026 Data)",
+    "publisher": "TechnologyChecker.io",
+    "url": "https://technologychecker.io/blog/bot-traffic-statistics",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-16",
+    "locator": "November 2026 tables: windows, content types, HTML shares, bot categories",
+    "values": [
+      {
+        "quantity": "Automated requests",
+        "value": "38.94",
+        "unit": "percent of HTTP requests",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-all-bots"
+      },
+      {
+        "quantity": "Humans",
+        "value": "36.99",
+        "unit": "percent of HTML page requests",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-html-human"
+      },
+      {
+        "quantity": "Requests that are for HTML pages",
+        "value": "9.20",
+        "unit": "percent of HTTP requests",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-html-share"
+      },
+      {
+        "quantity": "Search-engine crawlers (now with AI search)",
+        "value": "35.19",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-search-engine"
+      },
+      {
+        "quantity": "AI crawlers",
+        "value": "15.68",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-ai-crawler"
+      },
+      {
+        "quantity": "AI assistants",
+        "value": "11.05",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-ai-assistant"
+      },
+      {
+        "quantity": "Page previews",
+        "value": "10.36",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-page-preview"
+      },
+      {
+        "quantity": "Search-engine optimization",
+        "value": "9.22",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-seo"
+      },
+      {
+        "quantity": "Monitoring and analytics",
+        "value": "9.20",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-monitoring"
+      },
+      {
+        "quantity": "Advertising and marketing",
+        "value": "7.22",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-advertising"
+      },
+      {
+        "quantity": "Security",
+        "value": "1.13",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-security"
+      },
+      {
+        "quantity": "Academic research",
+        "value": "0.82",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-research"
+      },
+      {
+        "quantity": "Feed fetchers, commerce and other",
+        "value": "0.14",
+        "unit": "percent of requests from verified bots",
+        "note": "2026-11-01 to 2026-11-30; record cf-2026-11-verified-other"
+      }
+    ],
+    "definition": "Values that the author took from the Cloudflare Radar API on 2026-12-08, with the endpoints named.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts. The figures themselves are Cloudflare data under CC BY-NC 4.0.",
+    "redistributable": false,
+    "limitations": [
+      "Secondary: a commercial blog. We could not check the values at Radar without an account.",
+      "Consistent with Cloudflare's own statements where both exist (about 30 percent in 2025), and the tables agree with each other.",
+      "Reports several silent revisions by Cloudflare, and a jump on 24 September 2026 that Cloudflare has not explained."
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "imperva-bad-bot-report-2026",
+    "title": "2026 Thales Bad Bot Report: Bad Bots in the Agentic Age",
+    "publisher": "Thales (Imperva)",
+    "url": "https://www.imperva.com/bad-bot-report/",
+    "published": "2026-04",
+    "retrieved": "2026-12-16",
+    "locator": "Web page: three-year table and FAQ. PDF: pp. 4, 5, 7, 8, 14 and definitions on p. 39",
+    "values": [
+      {
+        "quantity": "Bad bots",
+        "value": "40",
+        "unit": "percent of \"web traffic\"",
+        "note": "2025; record imperva-2025-bad"
+      },
+      {
+        "quantity": "Good bots",
+        "value": "13",
+        "unit": "percent of \"web traffic\"",
+        "note": "2025; record imperva-2025-good"
+      },
+      {
+        "quantity": "Humans",
+        "value": "47",
+        "unit": "percent of \"web traffic\"",
+        "note": "2025; record imperva-2025-human"
+      },
+      {
+        "quantity": "Bad bots",
+        "value": "37",
+        "unit": "percent of \"web traffic\"",
+        "note": "2024; record imperva-2024-bad"
+      },
+      {
+        "quantity": "Good bots",
+        "value": "14",
+        "unit": "percent of \"web traffic\"",
+        "note": "2024; record imperva-2024-good"
+      },
+      {
+        "quantity": "Humans",
+        "value": "49",
+        "unit": "percent of \"web traffic\"",
+        "note": "2024; record imperva-2024-human"
+      },
+      {
+        "quantity": "Bad bots",
+        "value": "32 (web page); 33 (PDF chart)",
+        "unit": "percent of \"web traffic\"",
+        "note": "2023; record imperva-2023-bad"
+      },
+      {
+        "quantity": "Good bots",
+        "value": "17.5 (web page); 18 (PDF chart)",
+        "unit": "percent of \"web traffic\"",
+        "note": "2023; record imperva-2023-good"
+      },
+      {
+        "quantity": "Humans",
+        "value": "50.4 (web page); 50 (PDF chart)",
+        "unit": "percent of \"web traffic\"",
+        "note": "2023; record imperva-2023-human"
+      },
+      {
+        "quantity": "AI crawlers",
+        "value": "85",
+        "unit": "percent of detectable AI traffic",
+        "note": "2025; record imperva-2025-ai-crawlers"
+      },
+      {
+        "quantity": "AI fetchers, which act on a user prompt",
+        "value": "15",
+        "unit": "percent of detectable AI traffic",
+        "note": "2025; record imperva-2025-ai-fetchers"
+      }
+    ],
+    "definition": "\"Bad bots\" are \"malicious automated programs\"; \"good bots\" are benign automation such as search engines and AI crawlers. The report does not say what is counted (requests, sessions or bytes) or over which sites.",
+    "license": "PDF: \"© Thales - April 2026\". No open licence. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Population, unit and method are not stated in the PDF or on the page. The page offers \"methodology\" in \"the full report\"; the PDF has no such section.",
+      "The vendor sells bot protection, and its customers are sites that need it.",
+      "Two versions of the 2023 values. The areas in the chart on p. 8 do not match their labels.",
+      "The text says that human traffic declines year on year; the chart shows 54 percent in 2015 and 63 in 2019."
+    ],
+    "verifiedBy": "web page read; PDF read in the text and on an image of p. 8"
+  },
+  {
+    "id": "fastly-threat-insights-2025-q1",
+    "title": "AppSec in Q1 2025: Trends from Fastly's Latest Report",
+    "publisher": "Fastly",
+    "url": "https://www.fastly.com/blog/appsec-q1-2025-trends-fastlys-latest-report",
+    "published": "2025-06-03",
+    "retrieved": "2026-12-16",
+    "locator": "Key findings",
+    "values": [
+      {
+        "quantity": "Automation tools or bots",
+        "value": "37",
+        "unit": "percent of \"observed Internet traffic\"",
+        "note": "First quarter of 2025; record fastly-2025q1-bots"
+      }
+    ],
+    "definition": "Share of \"observed Internet traffic\" from automation tools or bots.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The full report is behind a registration form and was not read.",
+      "\"Observed Internet traffic\" is not defined in the article."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fastly-threat-insights-2025-q2",
+    "title": "AI Bots in Q2 2025: Trends from Fastly's Threat Insights Report",
+    "publisher": "Fastly",
+    "url": "https://www.fastly.com/blog/ai-bots-q2-2025-trends-fastlys-threat-insights-report",
+    "published": "2025-08-19",
+    "retrieved": "2026-12-16",
+    "locator": "\"80% Crawlers, 20% Fetchers\"; sample in the last section",
+    "values": [
+      {
+        "quantity": "AI crawlers",
+        "value": "almost 80",
+        "unit": "percent of AI bot requests",
+        "note": "April to July 2025; record fastly-2025q2-ai-crawlers"
+      },
+      {
+        "quantity": "AI fetchers",
+        "value": "20",
+        "unit": "percent of AI bot requests",
+        "note": "April to July 2025; record fastly-2025q2-ai-fetchers"
+      }
+    ],
+    "definition": "AI crawlers collect pages in bulk; AI fetchers get a page for a query of a user. Data from 6.5 trillion monthly requests and more than 130,000 apps and APIs.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The full report is behind a registration form and was not read.",
+      "The regional shares in the article are not used."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fastly-threat-insights-2026-04",
+    "title": "Nearly Half the Web Isn't Human: Inside Fastly's Threat Insight Report",
+    "publisher": "Fastly",
+    "url": "https://www.fastly.com/blog/nearly-half-the-web-isnt-human-inside-fastlys-threat-insight-report",
+    "published": "2026-04-16",
+    "retrieved": "2026-12-16",
+    "locator": "\"Nearly Half of Your Traffic Isn't Human...\"",
+    "values": [
+      {
+        "quantity": "Bots",
+        "value": "49",
+        "unit": "percent of requests",
+        "note": "January 2026; record fastly-2026-01-bots"
+      }
+    ],
+    "definition": "Share of requests from bots in January 2026.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The full report is behind a registration form and was not read.",
+      "Contradicted by the December 2026 report for the same month (45.1 percent)."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fastly-threat-insights-2026-12",
+    "title": "The Race From Disclosure to Exploit: Inside Fastly's Threat Insights Report",
+    "publisher": "Fastly",
+    "url": "https://www.fastly.com/blog/exploits-in-hours-fastly-threat-insights-report",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-16",
+    "locator": "\"Half the Web is Automated\"",
+    "values": [
+      {
+        "quantity": "Automated clients",
+        "value": "45.1 (January 2026); 51.3 (August 2026, the peak)",
+        "unit": "percent of requests",
+        "note": "January to September 2026; record fastly-2026-08-bots"
+      },
+      {
+        "quantity": "Bots whose identity is not verified",
+        "value": "99",
+        "unit": "percent of bot requests",
+        "note": "Third quarter of 2026; record fastly-2026q3-unverified"
+      }
+    ],
+    "definition": "\"Automated clients\" include API clients, mobile apps and search engines.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The full report is behind a registration form and was not read.",
+      "Wider definition than Cloudflare: an app on a person's phone can count as automated."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fastly-ai-traffic-2026-06",
+    "title": "AI Traffic Grew 6.5x Faster Than Human Traffic This Year",
+    "publisher": "Fastly",
+    "url": "https://www.fastly.com/blog/ai-traffic-grew-6-5x-faster-than-human-traffic-this-year",
+    "published": "2026-06-09",
+    "retrieved": "2026-12-16",
+    "locator": "First section; methodology at the end",
+    "values": [
+      {
+        "quantity": "AI crawlers",
+        "value": "85",
+        "unit": "percent of AI bot requests",
+        "note": "May 2026; record fastly-2026-05-ai-crawlers"
+      },
+      {
+        "quantity": "AI fetchers, tied to an immediate request by a user",
+        "value": "15",
+        "unit": "percent of AI bot requests",
+        "note": "May 2026; record fastly-2026-05-ai-fetchers"
+      },
+      {
+        "quantity": "Growth of AI requests",
+        "value": "approximately 30; \"roughly 6.5x faster than human traffic\"",
+        "unit": "percent",
+        "note": "2026-01-01 to 2026-05-31; record fastly-2026-ai-growth"
+      }
+    ],
+    "definition": "Daily AI requests of a fixed cohort of customers, as a 30-day trailing average, indexed to January 2026.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Five months. Selected customers are left out, without a list.",
+      "The size of the cohort is not given."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "akamai-bots-2024-06",
+    "title": "Bots Compose 42% of Overall Web Traffic; Nearly Two-Thirds Are Malicious",
+    "publisher": "Akamai",
+    "url": "https://www.akamai.com/newsroom/press-release/bots-compose-42-percent-of-web-traffic-nearly-two-thirds-are-malicious",
+    "published": "2024-06-25",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraphs",
+    "values": [
+      {
+        "quantity": "Bots",
+        "value": "42",
+        "unit": "percent of \"overall web traffic\"",
+        "note": "Not stated; record akamai-2024-bots"
+      }
+    ],
+    "definition": "Not defined in the release.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts.",
+    "redistributable": false,
+    "limitations": [
+      "Period, unit and definition are missing.",
+      "The report behind it was not read."
+    ],
+    "verifiedBy": "passages read through a fetch tool"
+  },
+  {
+    "id": "akamai-ai-bots-2025-11",
+    "title": "Akamai Research: AI Bots Threaten Foundation of Web-Based Business Models",
+    "publisher": "Akamai",
+    "url": "https://www.akamai.com/newsroom/press-release/2025/akamai-research-ai-bots-threaten-foundation-of-web-based-business-models",
+    "published": "2025-11-04",
+    "retrieved": "2026-12-16",
+    "locator": "Release text",
+    "values": [
+      {
+        "quantity": "AI bots among bots",
+        "value": "nearly 1",
+        "unit": "percent of bot traffic",
+        "note": "Not stated; record akamai-2025-ai"
+      }
+    ],
+    "definition": "AI bots as a share of all bot traffic on the platform.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts.",
+    "redistributable": false,
+    "limitations": [
+      "Period and definition are missing."
+    ],
+    "verifiedBy": "passages read through a fetch tool"
+  },
+  {
+    "id": "human-security-ai-traffic-2026",
+    "title": "HUMAN Security's 2026 State of AI Traffic & Cyberthreat Benchmark Report Signals a New Internet Era (press release)",
+    "publisher": "HUMAN Security, through GlobeNewswire",
+    "url": "https://lite.aol.com/tech/story/0022/20260326/9678593.htm",
+    "published": "2026-03-26",
+    "retrieved": "2026-12-16",
+    "locator": "Key findings",
+    "values": [
+      {
+        "quantity": "Growth of automated and of human traffic",
+        "value": "23.51 (automated); 3.10 (human)",
+        "unit": "percent, year over year",
+        "note": "2025 against 2024; record human-2025-growth"
+      }
+    ],
+    "definition": "Growth in the interactions that the vendor's platform analyses.",
+    "license": "\"© Copyright Globe Newswire, Inc. All rights reserved.\" Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Growth only; no share of all traffic.",
+      "The customer base is not held constant, as far as the release says.",
+      "The vendor's own site refuses automated readers, so the report was not read."
+    ],
+    "verifiedBy": "press release read on a syndication page"
+  },
+  {
+    "id": "tollbit-state-of-the-bots-2025-h2",
+    "title": "State of the Bots, 2025 Q3 & Q4: The Leaky Pipes",
+    "publisher": "TollBit",
+    "url": "https://tollbit.com/state-of-the-bots/q3-q4-2025/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Executive summary; sections 2.2 and 2.3",
+    "values": [
+      {
+        "quantity": "AI bot visits against human visits",
+        "value": "1 for every 200 (first quarter); 1 for every 31 (fourth quarter)",
+        "unit": "ratio",
+        "note": "2025; record tollbit-2025-ratio"
+      }
+    ],
+    "definition": "Visits of AI bots for every human visit, on sites of publishers that use TollBit.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts.",
+    "redistributable": false,
+    "limitations": [
+      "Number and names of the sites not found in the text.",
+      "TollBit sells access for AI bots.",
+      "Text taken from the source code of the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tollbit-state-of-the-bots-2026-h1",
+    "title": "State of the Bots, 2026 Q1 & Q2: The Bad Bots",
+    "publisher": "TollBit",
+    "url": "https://tollbit.com/state-of-the-bots/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Section 2.2, figure 2.2.4",
+    "values": [
+      {
+        "quantity": "AI bot visits against human visits, median site",
+        "value": "1 for every 33 (Europe); 1 for every 93 (North America)",
+        "unit": "ratio",
+        "note": "First half of 2026; record tollbit-2026-ratio"
+      }
+    ],
+    "definition": "Median site in Europe and in North America.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts.",
+    "redistributable": false,
+    "limitations": [
+      "Medians by region; not comparable with the averages of the previous edition.",
+      "Text taken from the source code of the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "vercel-ai-crawlers-2024",
+    "title": "The rise of the AI crawler",
+    "publisher": "Vercel",
+    "url": "https://vercel.com/blog/the-rise-of-the-ai-crawler",
+    "published": "2024-12-17",
+    "retrieved": "2026-12-16",
+    "locator": "Section on scale",
+    "values": [
+      {
+        "quantity": "Requests in one month",
+        "value": "Googlebot 4.5 billion; GPTBot 569 million; Claude 370 million; AppleBot 314 million; PerplexityBot 24.4 million",
+        "unit": "requests",
+        "note": "One month, late 2024 (\"the past month\"); record vercel-2024-crawlers"
+      }
+    ],
+    "definition": "Requests of named crawlers in one month.",
+    "license": "No open licence seen; treat as all rights reserved. Cite figures and quote briefly; do not republish text or charts.",
+    "redistributable": false,
+    "limitations": [
+      "No total and no human requests."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikimedia-crawlers-2025-04",
+    "title": "How crawlers impact the operations of the Wikimedia projects",
+    "publisher": "Wikimedia Foundation (Diff)",
+    "url": "https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/",
+    "published": "2025-04-01",
+    "retrieved": "2026-12-16",
+    "locator": "Second section; \"65% of our most expensive traffic comes from bots\"",
+    "values": [
+      {
+        "quantity": "Bots in requests that reach the core data centre (\"most expensive traffic\")",
+        "value": "at least 65",
+        "unit": "percent",
+        "note": "Not stated; published 2025-04-01; record wikimedia-2025-expensive"
+      },
+      {
+        "quantity": "Growth of bandwidth for multimedia downloads",
+        "value": "50",
+        "unit": "percent",
+        "note": "Since January 2024; published 2025-04-01; record wikimedia-2025-bandwidth"
+      }
+    ],
+    "definition": "\"Expensive\" traffic is what a regional cache cannot answer.",
+    "license": "CC BY-SA 4.0 (notice on the page).",
+    "redistributable": true,
+    "limitations": [
+      "No exact period for the 65 and 35 percent."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikimedia-pageviews-api",
+    "title": "Wikimedia Analytics API: aggregate page views by agent type",
+    "publisher": "Wikimedia Foundation",
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/all-projects/all-access/all-agents/monthly/2015070100/2026120100",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Four requests: all-agents, user, spider, automated",
+    "values": [
+      {
+        "quantity": "Views not identified as automated (\"user\")",
+        "value": 58703785822,
+        "unit": "page views",
+        "note": "2026-07-01 to 2026-11-30; record wikimedia-2026h2-user"
+      },
+      {
+        "quantity": "Bots that identify themselves (\"spider\")",
+        "value": 31123839069,
+        "unit": "page views",
+        "note": "2026-07-01 to 2026-11-30; record wikimedia-2026h2-spider"
+      },
+      {
+        "quantity": "Bots detected by their behaviour (\"automated\")",
+        "value": 47523564020,
+        "unit": "page views",
+        "note": "2026-07-01 to 2026-11-30; record wikimedia-2026h2-automated"
+      }
+    ],
+    "definition": "A page view is a successful request for the content of a page, by browser or Wikimedia mobile app. Agents: \"spider\" names itself in the user agent, \"automated\" is detected by rules, \"user\" is the rest.",
+    "license": "CC0 1.0 (access policy of the API).",
+    "redistributable": true,
+    "limitations": [
+      "One family of sites that bots like to collect. Not a sample of the web.",
+      "Undetected bots count as \"user\".",
+      "Three changes of the detection method since 2025, partly corrected backwards; see record wikimedia-bot-detection.",
+      "Values can be revised."
+    ],
+    "verifiedBy": "API response saved and summed by script; definitions read on page"
+  },
+  {
+    "id": "wikimedia-bot-detection",
+    "title": "KAPOW (bot detection system); data issue reports of May 2025, November 2025 and July 2026; task T442233",
+    "publisher": "Wikimedia Foundation (Wikitech, Phabricator)",
+    "url": "https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/BotDetection",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "KAPOW: launch and backfill timeline. Reports: /wiki/Data_Platform/Data_Lake/Data_Issues. Task: https://phabricator.wikimedia.org/T442233",
+    "values": [
+      {
+        "quantity": "Views by \"user\", May 2025, before and after the correction",
+        "value": "17.2 and 14.5",
+        "unit": "billion page views",
+        "note": "All Wikimedia projects. The API gives 14.5 billion today, which confirms that it serves corrected data"
+      },
+      {
+        "quantity": "Start of KAPOW in production; data corrected back to 20 June 2026",
+        "value": "2026-10-26",
+        "unit": "date",
+        "note": "Task marked as resolved"
+      }
+    ],
+    "definition": "Dates on which the detection changed, and the months that were corrected.",
+    "license": "CC BY-SA 4.0 (Wikitech).",
+    "redistributable": true,
+    "limitations": [
+      "The rules of KAPOW are kept private, so that bot operators cannot adapt to them."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cma-google-publisher-decision-2026",
+    "title": "Publisher conduct requirement: final decision",
+    "publisher": "Competition and Markets Authority (United Kingdom)",
+    "url": "https://assets.publishing.service.gov.uk/media/6a1f0098b95db968c8f3bdb9/Publisher_CR_final_decision.pdf",
+    "published": "2026-06",
+    "retrieved": "2026-12-16",
+    "locator": "Footnote 172",
+    "values": [
+      {
+        "quantity": "Googlebot in web crawls, as cited from Thunderbit",
+        "value": "c.50",
+        "unit": "percent",
+        "note": "May 2025; third-hand, not used"
+      }
+    ],
+    "definition": "Decision on how Google must let publishers control the use of their content in AI. It cites a commercial web page for the share of Googlebot in crawls.",
+    "license": "Open Government Licence (stated in the document).",
+    "redistributable": true,
+    "limitations": [
+      "No measurement by the regulator itself. The cited share is not used."
+    ],
+    "verifiedBy": "read in the PDF text (search for \"bot\" and \"crawl\")"
+  }
+]

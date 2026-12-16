@@ -1,0 +1,1841 @@
+[
+ {
+  "name": "Palapa Ring Barat",
+  "aliases": [
+   "Palapa Ring West"
+  ],
+  "status": "in service",
+  "readyForService": "2018-03",
+  "lengthKm": 1720,
+  "sourceUrl": "https://prb.net.id/layanan-area.html",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Bengkalis, Riau, Indonesia",
+    "lat": 1.56222,
+    "lon": 102.24494,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tebing Tinggi, Riau, Indonesia",
+    "lat": 0.99442,
+    "lon": 102.61917,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Karimun (west coast), Riau Islands, Indonesia",
+    "lat": 1.05114,
+    "lon": 103.31325,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tanjung Balai Karimun, Riau Islands, Indonesia",
+    "lat": 0.99758,
+    "lon": 103.44564,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tanjung Pinggir, Batam, Riau Islands, Indonesia",
+    "lat": 1.14283,
+    "lon": 103.92236,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tanjung Bemban, Batam, Riau Islands, Indonesia",
+    "lat": 1.16778,
+    "lon": 104.13894,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tarempa, Anambas, Riau Islands, Indonesia",
+    "lat": 3.23275,
+    "lon": 106.22086,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ranai (southern Natuna coast), Riau Islands, Indonesia",
+    "lat": 3.72642,
+    "lon": 108.30564,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Singkawang, West Kalimantan, Indonesia",
+    "lat": 0.84467,
+    "lon": 108.88072,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Daik Lingga, Riau Islands, Indonesia",
+    "lat": -0.01842,
+    "lon": 104.61331,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Serteh, Lingga, Riau Islands, Indonesia",
+    "lat": -0.24261,
+    "lon": 104.46667,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kuala Tungkal, Jambi, Indonesia",
+    "lat": -0.80689,
+    "lon": 103.50983,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "confidence": "high",
+  "note": "The operator's system diagrams name each sea section and the overland distance to its beach manhole. Separate manholes on Karimun and Lingga are joined overland, so they are separate landings. The short strait crossings Dumai-Bengkalis and Siak-Bengkalis (about 12 km each) are left out because the operator classes them as inland cable. Lingga, Ranai and Serteh manholes lie 29 to 52 km of land cable away from the towns they serve. The decree prints the Kuala Tungkal end (corridor 93) as north latitude; it is south. Operational since 2 March 2018 (inet.detik.com d-7046419), submarine length 1,718 to 1,720 km. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Palapa Ring Tengah",
+  "aliases": [
+   "Palapa Ring Central"
+  ],
+  "status": "in service",
+  "readyForService": "2018-12",
+  "lengthKm": 1798,
+  "sourceUrl": "https://inet.detik.com/telecommunication/d-7673734/mengenal-palapa-ring-tengah-yang-membentang-3-102-km-ini-manfaatnya",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Mokupa, Minahasa, North Sulawesi, Indonesia",
+    "lat": 1.41778,
+    "lon": 124.71659,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1967310"
+   },
+   {
+    "place": "Ondong Siau, North Sulawesi, Indonesia",
+    "lat": 2.73694,
+    "lon": 125.36011,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tahuna, Sangihe, North Sulawesi, Indonesia",
+    "lat": 3.61608,
+    "lon": 125.45542,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Melonguane, Talaud, North Sulawesi, Indonesia",
+    "lat": 4.00267,
+    "lon": 126.69528,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Morotai, North Maluku, Indonesia",
+    "lat": 2.02786,
+    "lon": 128.2865,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tobelo, Halmahera, North Maluku, Indonesia",
+    "lat": 1.74717,
+    "lon": 128.00075,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ternate, North Maluku, Indonesia",
+    "lat": 0.83178,
+    "lon": 127.39122,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tidore, North Maluku, Indonesia",
+    "lat": 0.72258,
+    "lon": 127.45497,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sofifi, Halmahera, North Maluku, Indonesia",
+    "lat": 0.73811,
+    "lon": 127.55556,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kendari, Southeast Sulawesi, Indonesia",
+    "lat": -3.87783,
+    "lon": 122.50389,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Langara, Wawonii, Southeast Sulawesi, Indonesia",
+    "lat": -4.0248,
+    "lon": 122.9906,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1638497"
+   },
+   {
+    "place": "Wawonii (south coast), Southeast Sulawesi, Indonesia",
+    "lat": -4.20336,
+    "lon": 123.00831,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Raha, Muna, Southeast Sulawesi, Indonesia",
+    "lat": -4.86433,
+    "lon": 122.73675,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Burangga (west coast of Buton), Southeast Sulawesi, Indonesia",
+    "lat": -4.75919,
+    "lon": 122.84806,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Luwuk, Central Sulawesi, Indonesia",
+    "lat": -0.99397,
+    "lon": 122.79644,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Salakan, Banggai Islands, Central Sulawesi, Indonesia",
+    "lat": -1.23247,
+    "lon": 123.39483,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Banggai, Central Sulawesi, Indonesia",
+    "lat": -1.60439,
+    "lon": 123.56583,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Taliabu, North Maluku, Indonesia",
+    "lat": -1.94181,
+    "lon": 124.37878,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sanana, North Maluku, Indonesia",
+    "lat": -2.07778,
+    "lon": 125.9775,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    17,
+    18
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Press pages name the towns served; which town joins which follows the decree's corridors 132 to 147, whose lengths fit. Triasmitra's cable map also draws this system through these towns. The decree misprints two ends: Manado (corridor 134), replaced by Mokupa, which press reports name as the Manado landing and which lies 0.6 km from a waypoint of that corridor; and northern Wawonii (corridor 141), replaced by the town of Langara, which fits the stated 50.6 km. In 2026 the Tahuna-Melonguane and Melonguane-Morotai sections were broken; full service was targeted for 11 August 2026 (inet.detik.com d-8589807) and the outcome was not checked. Kendari is 3 km from the generalised coastline because it stands by the bay. Submarine length is also given as 1,787 km. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Palapa Ring Timur",
+  "aliases": [
+   "Palapa Ring East"
+  ],
+  "status": "in service",
+  "readyForService": "2019-08",
+  "lengthKm": 4557,
+  "sourceUrl": "https://ptt.net.id/peta.php",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Waingapu, Sumba, East Nusa Tenggara, Indonesia",
+    "lat": -9.62578,
+    "lon": 120.43989,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sabu, East Nusa Tenggara, Indonesia",
+    "lat": -10.51519,
+    "lon": 121.79336,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Baa, Rote, East Nusa Tenggara, Indonesia",
+    "lat": -10.64969,
+    "lon": 123.16086,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kupang, East Nusa Tenggara, Indonesia",
+    "lat": -10.13325,
+    "lon": 123.66094,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Alor, East Nusa Tenggara, Indonesia",
+    "lat": -8.19586,
+    "lon": 124.61167,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Wetar, Maluku, Indonesia",
+    "lat": -7.93422,
+    "lon": 126.38433,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tiakur, Maluku, Indonesia",
+    "lat": -8.20692,
+    "lon": 127.85464,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Saumlaki, Maluku, Indonesia",
+    "lat": -8.01233,
+    "lon": 131.31142,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tual, Maluku, Indonesia",
+    "lat": -5.59892,
+    "lon": 132.80233,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Dobo, Aru Islands, Maluku, Indonesia",
+    "lat": -5.824944,
+    "lon": 134.247011,
+    "precision": "station",
+    "coordinateSource": "https://ptt.net.id/titik-lokasi.php"
+   },
+   {
+    "place": "Timika, Central Papua, Indonesia",
+    "lat": -4.7891,
+    "lon": 136.7703,
+    "precision": "station",
+    "coordinateSource": "https://ptt.net.id/titik-lokasi.php"
+   },
+   {
+    "place": "Agats, South Papua, Indonesia",
+    "lat": -5.52475,
+    "lon": 138.13969,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kepi beach manhole, South Papua, Indonesia",
+    "lat": -6.90898,
+    "lon": 139.21446,
+    "precision": "station",
+    "coordinateSource": "https://ptt.net.id/titik-lokasi.php"
+   },
+   {
+    "place": "Bintuni, West Papua, Indonesia",
+    "lat": -2.13322,
+    "lon": 133.54947,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tangguh, West Papua, Indonesia",
+    "lat": -2.46142,
+    "lon": 133.1025,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Teminabuan, Southwest Papua, Indonesia",
+    "lat": -1.44219,
+    "lon": 132.00536,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Manokwari, West Papua, Indonesia",
+    "lat": -0.817509,
+    "lon": 134.08303,
+    "precision": "station",
+    "coordinateSource": "https://ptt.net.id/titik-lokasi.php"
+   },
+   {
+    "place": "Numfor, Papua, Indonesia",
+    "lat": -0.93767,
+    "lon": 134.83622,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sorendiweri, Supiori, Papua, Indonesia",
+    "lat": -0.87158,
+    "lon": 135.65628,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Biak, Papua, Indonesia",
+    "lat": -1.19528,
+    "lon": 136.15414,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Serui, Yapen, Papua, Indonesia",
+    "lat": -1.89092,
+    "lon": 136.26544,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Botawa, Waropen, Papua, Indonesia",
+    "lat": -2.20644,
+    "lon": 136.44661,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Nabire, Central Papua, Indonesia",
+    "lat": -3.37417,
+    "lon": 135.4705,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Raisei, Teluk Wondama, West Papua, Indonesia",
+    "lat": -2.80883,
+    "lon": 134.52131,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ransiki, West Papua, Indonesia",
+    "lat": -1.42797,
+    "lon": 134.20664,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    17,
+    18
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    22,
+    23
+   ],
+   [
+    23,
+    24
+   ]
+  ],
+  "confidence": "high",
+  "note": "The operator publishes a map with every sea section and a table of coordinates (https://ptt.net.id/titik-lokasi.php), which agrees with the decree to within 200 m except at Dobo (1.9 km) and Kepi (1.4 km). Two table rows are wrong (Teminabuan repeats another town, Tangguh has latitude and longitude swapped), so the decree is used there. Timika, Agats, Kepi, Bintuni and Teminabuan are up tidal rivers or inlets, which is why they are 3 to 11 km from the generalised coastline; Dobo is on a small island 3 km from the mapped coast. The Dobo and Agats sections branch off just outside Tual and Timika and are drawn from the towns. The Ransiki-Manokwari, Papua highland and Merauke sections are overland cable or radio and are left out. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Sulawesi Maluku Papua Cable System (SMPCS)",
+  "aliases": [
+   "SMPCS"
+  ],
+  "status": "in service",
+  "readyForService": "2015-05",
+  "lengthKm": 8772,
+  "sourceUrl": "https://id.wikipedia.org/wiki/Sistem_Kabel_Sulawesi_Maluku_Papua",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Kema (Manado), North Sulawesi, Indonesia",
+    "lat": 1.36783,
+    "lon": 125.07881,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ambon (Tersili), Maluku, Indonesia",
+    "lat": -3.71825,
+    "lon": 128.27425,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Fakfak, West Papua, Indonesia",
+    "lat": -2.92481,
+    "lon": 132.29813,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1644833"
+   },
+   {
+    "place": "Timika, Central Papua, Indonesia",
+    "lat": -4.7891,
+    "lon": 136.7703,
+    "precision": "station",
+    "coordinateSource": "https://ptt.net.id/titik-lokasi.php"
+   },
+   {
+    "place": "Merauke, South Papua, Indonesia",
+    "lat": -8.50272,
+    "lon": 140.37269,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sofifi, Halmahera, North Maluku, Indonesia",
+    "lat": 0.74442,
+    "lon": 127.56356,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ternate, North Maluku, Indonesia",
+    "lat": 0.82986,
+    "lon": 127.38814,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Labuha, Bacan, North Maluku, Indonesia",
+    "lat": -0.64417,
+    "lon": 127.48225,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sanana, North Maluku, Indonesia",
+    "lat": -2.08061,
+    "lon": 125.974,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Namlea, Buru, Maluku, Indonesia",
+    "lat": -3.24519,
+    "lon": 127.11222,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Masohi, Seram, Maluku, Indonesia",
+    "lat": -3.35494,
+    "lon": 128.93525,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Banda Neira, Maluku, Indonesia",
+    "lat": -4.52883,
+    "lon": 129.90603,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kendari, Southeast Sulawesi, Indonesia",
+    "lat": -3.87783,
+    "lon": 122.50389,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sorong, Southwest Papua, Indonesia",
+    "lat": -0.79372,
+    "lon": 131.28633,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Jayapura, Papua, Indonesia",
+    "lat": -2.51928,
+    "lon": 140.74542,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Manokwari, West Papua, Indonesia",
+    "lat": -0.87933,
+    "lon": 134.10225,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Biak, Papua, Indonesia",
+    "lat": -1.22858,
+    "lon": 136.14708,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sarmi, Papua, Indonesia",
+    "lat": -1.84956,
+    "lon": 138.74847,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kaimana, West Papua, Indonesia",
+    "lat": -3.67083,
+    "lon": 133.76486,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "links": [
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    14
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 6,
+    "between": [
+     0,
+     5
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 18,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     13,
+     14
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     13,
+     14
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     13,
+     14
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Package 1 (5,617 km) and package 2 (3,155 km, Sorong-Fakfak-Timika-Merauke) are one record; the length is their sum. Inaugurated 10 May 2015, when package 2 was still being laid (due October 2015, industri.kontan.co.id). Wikipedia names the main routes and branches; the branching follows the decree, whose spur corridors end on the trunk corridors. Sofifi comes from Triasmitra's cable map. Jailolo, Mangole and Bula are named as branches in the 2013 plan but have no corridor in the decree, so they are left out; the list may be incomplete. The decree's Fakfak ends lie offshore, so the town is used. For Timika the point that Palapa Ring Timur publishes for its own station is used; it is 9 km up an estuary, and the SMPCS manhole may be elsewhere. Kendari is 3 km from the generalised coastline because it stands by the bay. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Java-Kalimantan-Sulawesi-Denpasar-Mataram (JaKa2LaDeMa)",
+  "aliases": [
+   "JaKa2LaDeMa"
+  ],
+  "status": "in service",
+  "readyForService": "2010",
+  "lengthKm": 1800,
+  "sourceUrl": "https://id.wikipedia.org/wiki/Sistem_kabel_Jawa-Kalimantan-Sulawesi-Denpasar-Makasar",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Sungai Kakap (Pontianak), West Kalimantan, Indonesia",
+    "lat": -0.0485,
+    "lon": 109.16392,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Takisung (Banjarmasin), South Kalimantan, Indonesia",
+    "lat": -3.87289,
+    "lon": 114.60986,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ketapang, West Kalimantan, Indonesia",
+    "lat": -1.88717,
+    "lon": 109.98125,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Pangkalan Bun, Central Kalimantan, Indonesia",
+    "lat": -2.98106,
+    "lon": 111.52797,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sangatta, East Kalimantan, Indonesia",
+    "lat": 0.48753,
+    "lon": 117.60544,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Donggala, Central Sulawesi, Indonesia",
+    "lat": -0.6525,
+    "lon": 119.72536,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Grajagan (Benculuk), East Java, Indonesia",
+    "lat": -8.60928,
+    "lon": 114.22653,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Jimbaran, Bali, Indonesia",
+    "lat": -8.76083,
+    "lon": 115.16906,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sanur, Bali, Indonesia",
+    "lat": -8.67333,
+    "lon": 115.2635,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Senggigi (Mataram), Lombok, West Nusa Tenggara, Indonesia",
+    "lat": -8.52206,
+    "lon": 116.06456,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Three separate sea sections. Wikipedia names Pontianak-Ketapang-Pangkalan Bun-Banjarmasin, Sangatta-Donggala and Benculuk-Denpasar-Mataram; Triasmitra's cable map shows Takisung as the Banjarmasin shore and two Bali landings joined overland. Ketapang and Pangkalan Bun are spurs in the decree. The decree labels the Sanur end Goa Lawah, but its coordinates are at Sanur. The Wikipedia article says Makassar in its title but lists no landing there. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Mataram-Kupang Cable System (MKCS)",
+  "aliases": [
+   "MKCS"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 1041,
+  "sourceUrl": "https://id.wikipedia.org/wiki/Sistem_kabel_Mataram-Kupang",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Senggigi (Mataram), Lombok, West Nusa Tenggara, Indonesia",
+    "lat": -8.49181,
+    "lon": 116.03964,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Bima (north coast), Sumbawa, West Nusa Tenggara, Indonesia",
+    "lat": -8.31919,
+    "lon": 118.76119,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sumbawa Besar, West Nusa Tenggara, Indonesia",
+    "lat": -8.45194,
+    "lon": 117.34519,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Bima (south coast), Sumbawa, West Nusa Tenggara, Indonesia",
+    "lat": -8.79667,
+    "lon": 118.71117,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ende (Nangakeo), Flores, East Nusa Tenggara, Indonesia",
+    "lat": -8.80025,
+    "lon": 121.56014,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Waingapu, Sumba, East Nusa Tenggara, Indonesia",
+    "lat": -9.62867,
+    "lon": 120.42767,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Ende (Nangamboa), Flores, East Nusa Tenggara, Indonesia",
+    "lat": -8.79494,
+    "lon": 121.43511,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kupang, East Nusa Tenggara, Indonesia",
+    "lat": -10.13325,
+    "lon": 123.66094,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     3,
+     4
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Complete and in use according to Wikipedia, which gives no date; 1,041 km at sea and 810 km on land. Wikipedia says there are six sea stations but names only Mataram, Sumbawa Besar, Raba (Bima), Waingapu and Kupang. Ende as a sea landing comes from Triasmitra's cable map and the decree. The Bima and Ende landings are each joined overland. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Java-Sumatra-Kalimantan (JaSuKa)",
+  "aliases": [
+   "JaSuKa",
+   "Jasuka"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://id.wikipedia.org/wiki/Sistem_kabel_Jawa-Sumatra-Kalimantan",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Ancol, Jakarta, Indonesia",
+    "lat": -6.12203,
+    "lon": 106.82228,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tanjung Pandan, Belitung, Bangka-Belitung Islands, Indonesia",
+    "lat": -2.74175,
+    "lon": 107.62419,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Sungai Kakap (Pontianak), West Kalimantan, Indonesia",
+    "lat": -0.04831,
+    "lon": 109.16361,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Batam (Nongsa), Riau Islands, Indonesia",
+    "lat": 1.16875,
+    "lon": 104.139,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "confidence": "low",
+  "note": "Wikipedia names the sections Jakarta-Tanjung Pandan, Batam-Pontianak and Batam-Bangka; Tanjung Pandan-Pontianak is from Triasmitra's cable map. No source names the exact beach at Jakarta or Batam: Ancol has a cable station (OpenStreetMap way 523652447), and the map draws the Batam end on the island's north-east coast. Batam-Bangka is left out because its Bangka landing is not named. In use in 2021, when a fault was reported. Wikipedia gives 354 km, which is too short for these sections, so no length is given; its 2009 to 2011 dates refer to an equipment upgrade. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Surabaya-Ujung Pandang-Banjarmasin (SUB)",
+  "aliases": [
+   "SUB",
+   "S-U-B"
+  ],
+  "status": "in service",
+  "readyForService": "1998",
+  "lengthKm": 2200,
+  "sourceUrl": "https://id.wikipedia.org/wiki/Sistem_kabel_Surabaya-Ujung_Pandang-Banjarmasin",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Banyuurip, Gresik (Surabaya), East Java, Indonesia",
+    "lat": -6.90717,
+    "lon": 112.50647,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Takalar (Makassar), South Sulawesi, Indonesia",
+    "lat": -5.39394,
+    "lon": 119.35992,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Takisung (Banjarmasin), South Kalimantan, Indonesia",
+    "lat": -3.87625,
+    "lon": 114.60986,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "confidence": "low",
+  "note": "Built 1996 to 1998 with a planned life of about 25 years; no source confirms that it still works in 2026, though Triasmitra's current cable map draws it. That map shows the shore ends at Banyuurip, Takisung and Makassar and all three sides of the ring; the map does not settle whether the sections meet at a branching unit. Whether the exact manholes are those of the decree corridors is not confirmed. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Jayabaya (Jakarta-Surabaya Cable System)",
+  "aliases": [
+   "Jayabaya"
+  ],
+  "status": "in service",
+  "readyForService": "2018-09",
+  "lengthKm": 881,
+  "sourceUrl": "https://triasmitra.com/services/developer",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Tanjung Pakis, Karawang, West Java, Indonesia",
+    "lat": -5.97078,
+    "lon": 107.12756,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kapetakan, Cirebon, West Java, Indonesia",
+    "lat": -6.59006,
+    "lon": 108.54467,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Pantai Cahaya, Kendal, Central Java, Indonesia",
+    "lat": -6.9025,
+    "lon": 110.06378,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Banyuurip, Gresik, East Java, Indonesia",
+    "lat": -6.90717,
+    "lon": 112.50647,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "confidence": "high",
+  "note": "The developer's route map names the four landings; its map of submarine cables lists the system as in service. Opened 18 September 2018; the length is the submarine part only. The decree calls the last end Ujung Pangkah, the district of Banyuurip. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Medan-Dumai Cable System (DAMAI)",
+  "aliases": [
+   "DAMAI"
+  ],
+  "status": "in service",
+  "readyForService": "2020",
+  "lengthKm": 572,
+  "sourceUrl": "https://triasmitra.com/services/developer",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Pantai Cermin (Medan), North Sumatra, Indonesia",
+    "lat": 3.64306,
+    "lon": 99.00442,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Panipahan, Riau, Indonesia",
+    "lat": 2.43333,
+    "lon": 100.35,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1632609"
+   },
+   {
+    "place": "Dumai, Riau, Indonesia",
+    "lat": 1.64494,
+    "lon": 101.53392,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "high",
+  "note": "The developer's route map names the three landings; its map of submarine cables lists the system as in service. Deployment ended in the first quarter of 2020; the length is the submarine part only. Panipahan is placed at the town because the decree has no corridor there. Which Dumai manhole is used is not stated. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Jawa-Bali Cable System (JBCS)",
+  "aliases": [
+   "JBCS",
+   "Surabaya-Denpasar Cable System (SDCS)"
+  ],
+  "status": "in service",
+  "readyForService": "2016",
+  "lengthKm": 28,
+  "sourceUrl": "https://triasmitra.com/services/developer",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Muncar, Banyuwangi, East Java, Indonesia",
+    "lat": -8.42219,
+    "lon": 114.34019,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Candi Kusuma, Jembrana, Bali, Indonesia",
+    "lat": -8.31206,
+    "lon": 114.51953,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Sea section of the Surabaya-Denpasar Cable System, deployed up to the second quarter of 2016; the developer names both beach manholes and lists the system as in service. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Anyer-Kalianda",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2023",
+  "lengthKm": 66.1,
+  "sourceUrl": "https://triasmitra.com/services/developer",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Anyer, Banten, Indonesia",
+    "lat": -6.06628,
+    "lon": 105.89122,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Kalianda, Lampung, Indonesia",
+    "lat": -5.73356,
+    "lon": 105.58944,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "In the developer's portfolio with 2023 as the deployment year, but missing from the in-service list on its cable map. Several cables cross here; that this one uses the manholes of the decree corridor is likely but not stated. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Sungsang-Muntok",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2023",
+  "lengthKm": 49.4,
+  "sourceUrl": "https://triasmitra.com/services/developer",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Sungsang, South Sumatra, Indonesia",
+    "lat": -2.34917,
+    "lon": 104.90678,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Muntok, Bangka, Bangka-Belitung Islands, Indonesia",
+    "lat": -2.08392,
+    "lon": 105.13014,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "In the developer's portfolio with 2023 as the deployment year, but missing from the in-service list on its cable map. The decree gives a 42 km corridor between the two towns. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Palembang-Sungai Liat (PASULI)",
+  "aliases": [
+   "PASULI"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://triasmitra.com/services/contractor",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Sungsang, South Sumatra, Indonesia",
+    "lat": -2.34917,
+    "lon": 104.90678,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Muntok, Bangka, Bangka-Belitung Islands, Indonesia",
+    "lat": -2.08392,
+    "lon": 105.13014,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "Listed by the contractor among delivered projects, with a route map from Sungsang to Muntok; owner, date and length are not given. It follows the same route as the Sungsang-Muntok cable of 2023 and could be the same cable, although the contractor lists them separately. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Jambi-Batam Cable System (JIBA)",
+  "aliases": [
+   "JIBA",
+   "JIBACS"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://triasmitra.com/services/contractor",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Kuala Tungkal, Jambi, Indonesia",
+    "lat": -0.799,
+    "lon": 103.50606,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tanjung Pinggir, Batam, Riau Islands, Indonesia",
+    "lat": 1.14283,
+    "lon": 103.92236,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The contractor's route map names both landings, and the owner Moratelindo shows the cable in its network at more than 300 km (including land), without a date. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Backup Route Panaran-Pemping (BRPP)",
+  "aliases": [
+   "BRPP"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://triasmitra.com/services/contractor",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Tanjung Pinggir, Batam, Riau Islands, Indonesia",
+    "lat": 1.14283,
+    "lon": 103.92236,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Pemping, Batam, Riau Islands, Indonesia",
+    "lat": 1.13931,
+    "lon": 103.80844,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "Listed by the contractor among delivered projects. Only the sea section is recorded; Tanjung Pinggir-Panaran is overland. Owner, date and length are not given. Pemping is a small island that the generalised coastline places 3 km away. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Luwuk-Tutuyan Cable System (LTCS)",
+  "aliases": [
+   "LTCS"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "lengthKm": 348,
+  "sourceUrl": "https://inet.detik.com/telecommunication/d-2904320/menkominfo-resmikan-proyek-kabel-laut-luwuk-tutuyan",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Luwuk, Central Sulawesi, Indonesia",
+    "lat": -0.99397,
+    "lon": 122.79644,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   },
+   {
+    "place": "Tutuyan, North Sulawesi, Indonesia",
+    "lat": 0.75247,
+    "lon": 124.62261,
+    "precision": "beach",
+    "coordinateSource": "https://jdih.kkp.go.id/peraturan/2021kepmenkp014.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "Work was launched on 3 May 2015 with completion due in June 2015. No source found confirms the opening; the cable is drawn on Triasmitra's current map and the route has a 336 km corridor in the decree. CNN Indonesia gives 345 km. Coordinates marked with the decree PDF are corridor ends in the annex to Indonesian Ministry of Marine Affairs and Fisheries Decree 14/2021 (https://jdih.kkp.go.id/Homedev/DetailPeraturan/3006). The annex names corridors, not cables; the cable and its landings come from the other sources. Reuse: Indonesian Copyright Law 28/2014, art. 42(b), gives no copyright in legislation, and art. 41(b) does not protect data (read at https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_28_Tahun_2014); that a ministerial decree counts as legislation is our reading."
+ },
+ {
+  "name": "Philippine Domestic Submarine Cable Network (PDSCN)",
+  "aliases": [
+   "PDSCN"
+  ],
+  "status": "in service",
+  "readyForService": "2023-12",
+  "lengthKm": 2500,
+  "sourceUrl": "https://ipsism.co.jp/en/global-telecom/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Lucena, Quezon, Philippines",
+    "lat": 13.93139,
+    "lon": 121.61722,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1705357"
+   },
+   {
+    "place": "Boac, Marinduque, Philippines",
+    "lat": 13.4463,
+    "lon": 121.84,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1724576"
+   },
+   {
+    "place": "Calatrava, Romblon, Philippines",
+    "lat": 12.6198,
+    "lon": 122.0714,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1720481"
+   },
+   {
+    "place": "Balatan, Camarines Sur, Philippines",
+    "lat": 13.32111,
+    "lon": 123.23333,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1728389"
+   },
+   {
+    "place": "Roxas City, Capiz, Philippines",
+    "lat": 11.58528,
+    "lon": 122.75111,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1691444"
+   },
+   {
+    "place": "Placer, Masbate, Philippines",
+    "lat": 11.8687,
+    "lon": 123.9184,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1693268"
+   },
+   {
+    "place": "Palompon, Leyte, Philippines",
+    "lat": 11.0508,
+    "lon": 124.3843,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1696017"
+   },
+   {
+    "place": "Talisay, Cebu, Philippines",
+    "lat": 10.24472,
+    "lon": 123.84944,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1683881"
+   },
+   {
+    "place": "Tagbilaran, Bohol, Philippines",
+    "lat": 9.65556,
+    "lon": 123.85219,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1684497"
+   },
+   {
+    "place": "Baclayon, Bohol, Philippines",
+    "lat": 9.62639,
+    "lon": 123.89417,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1729604"
+   },
+   {
+    "place": "Cagayan de Oro, Misamis Oriental, Philippines",
+    "lat": 8.48222,
+    "lon": 124.64722,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1721080"
+   },
+   {
+    "place": "Dipolog, Zamboanga del Norte, Philippines",
+    "lat": 8.56697,
+    "lon": 123.33471,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1714674"
+   },
+   {
+    "place": "Zamboanguita, Negros Oriental, Philippines",
+    "lat": 9.1025,
+    "lon": 123.1996,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1679423"
+   },
+   {
+    "place": "Liloy, Zamboanga del Norte, Philippines",
+    "lat": 8.11444,
+    "lon": 122.65944,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1706383"
+   },
+   {
+    "place": "Zamboanga City, Philippines",
+    "lat": 6.91028,
+    "lon": 122.07389,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1679432"
+   },
+   {
+    "place": "Bulan, Sorsogon, Philippines",
+    "lat": 12.67139,
+    "lon": 123.875,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1722985"
+   },
+   {
+    "place": "Palanas, Masbate, Philippines",
+    "lat": 12.1458,
+    "lon": 123.9216,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1696289"
+   },
+   {
+    "place": "Malajog, Calbayog, Samar, Philippines",
+    "lat": 12.1102,
+    "lon": 124.4793,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1703221"
+   },
+   {
+    "place": "Batangas City, Batangas, Philippines",
+    "lat": 13.7567,
+    "lon": 121.0584,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1726280"
+   },
+   {
+    "place": "Pinamalayan, Oriental Mindoro, Philippines",
+    "lat": 13.04603,
+    "lon": 121.46205,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1693618"
+   },
+   {
+    "place": "Boracay, Aklan, Philippines",
+    "lat": 11.98013,
+    "lon": 121.91932,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7302402"
+   },
+   {
+    "place": "Dumangas coast (Iloilo), Iloilo, Philippines",
+    "lat": 10.798,
+    "lon": 122.733,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1683700"
+   },
+   {
+    "place": "Bacolod, Negros Occidental, Philippines",
+    "lat": 10.66667,
+    "lon": 122.95,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1729564"
+   },
+   {
+    "place": "San Carlos, Negros Occidental, Philippines",
+    "lat": 10.484,
+    "lon": 123.4203,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1690219"
+   },
+   {
+    "place": "Toledo, Cebu, Philippines",
+    "lat": 10.3773,
+    "lon": 123.6386,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1681602"
+   },
+   {
+    "place": "Mactan, Cebu, Philippines",
+    "lat": 10.30571,
+    "lon": 124.00985,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1704251"
+   },
+   {
+    "place": "Maasin, Southern Leyte, Philippines",
+    "lat": 10.13272,
+    "lon": 124.84082,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1704758"
+   },
+   {
+    "place": "Surigao City, Surigao del Norte, Philippines",
+    "lat": 9.789,
+    "lon": 125.495,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1685218"
+   },
+   {
+    "place": "Claver, Surigao del Norte, Philippines",
+    "lat": 9.5725,
+    "lon": 125.73306,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1717356"
+   },
+   {
+    "place": "Dapa, Siargao, Surigao del Norte, Philippines",
+    "lat": 9.75606,
+    "lon": 126.05164,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1715617"
+   },
+   {
+    "place": "Guinsiliban, Camiguin, Philippines",
+    "lat": 9.09639,
+    "lon": 124.78278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1712297"
+   },
+   {
+    "place": "Kinoguitan, Misamis Oriental, Philippines",
+    "lat": 8.98556,
+    "lon": 124.79278,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1708662"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    16,
+    17
+   ],
+   [
+    18,
+    19
+   ],
+   [
+    19,
+    20
+   ],
+   [
+    21,
+    22
+   ],
+   [
+    23,
+    24
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    30,
+    31
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Sections are read from the network map of IPS, parent company of the owner InfiniVAN (with Globe and Eastern Communications). Landings are placed at the towns, not at the beach manholes, which no source gives. The map marks three landings without a town: near Iloilo its dot fits the Dumangas coast (press names only Iloilo City), on Siargao it lies 7 km from Dapa, and on Camiguin it fits Guinsiliban; these three are inferred from the dot's position, with an error of up to about 13 km. The map ends the Bicol section at Balatan, while a 2023 Inquirer article names Pasacao. Tagbilaran and Baclayon are joined overland. Placer has two dots, recorded as one. IPS dates completion to December 2023; other reports say about 90 % of stations were ready in February 2024. Sources give 32 or 33 landing points, so the list may lack one or two. The town centres of Lucena and Pinamalayan are 3 km inland. OpenStreetMap tags a Davao station with this system, but the map shows no sea section there."
+ }
+]

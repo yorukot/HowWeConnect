@@ -1,0 +1,194 @@
+{
+	"about": "The submarine cable of Part 05 at true size, in metres. Frame of the cable: x along its axis, towards the viewer out of the cut face; y up; z to the right of x. The origin is the middle of the cut face of the sheath. The cable goes on from there towards -x. Layers slide along x only. `front` is where the cut face of a layer stands.",
+	"source": {
+		"design": "Light-weight (LW) and double armor (DA) types in figure 2.4, 'Modern fibre-optic cables (life-size)', of Carter et al., Submarine Cables and the Oceans: Connecting the World, UNEP-WCMC Biodiversity Series 31, ICPC/UNEP/UNEP-WCMC, 2009, page 19",
+		"address": "https://www.iscpc.org/publications/icpc-unep_report.pdf",
+		"stated": "Insulating sheath 17 mm, composite conductor 7.8 mm, steel tube 2.3 mm, double armor 46 mm",
+		"table": "data/raw/ocean/cable.json says for every number whether it was published, measured in the drawing, calculated or decided by us",
+		"finish": "The finishes were judged from the photographs of cut samples in the same report"
+	},
+	"diameter": 0.017,
+	"layers": {
+		"sheath": {
+			"inner": 0.0039,
+			"outer": 0.0085,
+			"piece": 0.12,
+			"front": { "closed": 0, "stepped": 0, "apart": 0 },
+			"label": { "x": -0.012, "angle": 90 }
+		},
+		"conductor": {
+			"inner": 0.00353,
+			"outer": 0.0039,
+			"piece": 0.014,
+			"front": { "closed": 0, "stepped": 0.009, "apart": 0.02 },
+			"label": { "x": -0.005, "angle": 90 }
+		},
+		"wires-outer": {
+			"inner": 0.00221,
+			"outer": 0.00353,
+			"piece": 0.015,
+			"front": { "closed": 0, "stepped": 0.018, "apart": 0.041 },
+			"label": { "x": -0.005, "angle": 90 }
+		},
+		"wires-inner": {
+			"inner": 0.00115,
+			"outer": 0.00255,
+			"piece": 0.015,
+			"front": { "closed": 0, "stepped": 0.027, "apart": 0.062 },
+			"label": { "x": -0.005, "angle": 90 }
+		},
+		"tube": {
+			"inner": 0.00095,
+			"outer": 0.00115,
+			"piece": 0.016,
+			"front": { "closed": 0, "stepped": 0.035, "apart": 0.084 },
+			"label": { "x": -0.005, "angle": 90 }
+		},
+		"gel": {
+			"inner": 0,
+			"outer": 0.00095,
+			"piece": 0.008,
+			"front": { "closed": 0, "stepped": 0.038, "apart": 0.0885 },
+			"label": { "x": -0.003, "angle": 90 }
+		},
+		"fibers": {
+			"inner": 0,
+			"outer": 0.00095,
+			"piece": 0.036,
+			"front": { "closed": 0, "stepped": 0.052, "apart": 0.125 },
+			"label": { "x": -0.006, "angle": 90 }
+		}
+	},
+	"wires": {
+		"inner": { "count": 8, "radius": 0.0007, "at": 0.00185, "turn": 0 },
+		"outer": { "count": 8, "radius": 0.00066, "at": 0.00287, "turn": 22.5 },
+		"thin": { "count": 8, "radius": 0.00049, "at": 0.00304, "turn": 0 },
+		"lay": 0.12
+	},
+	"fibers": {
+		"count": 12,
+		"radius": 0.000125,
+		"magnified": "fiber-01",
+		"places": [
+			[0.0001889, 7.81e-5],
+			[-0.00017, 0.0001139],
+			[-1.37e-5, -0.0001807],
+			[0.000587, 8.35e-5],
+			[0.0004062, 0.000406],
+			[4.52e-5, 0.000599],
+			[-0.0003622, 0.0004817],
+			[-0.0005477, 0.0001705],
+			[-0.0005153, -0.0002526],
+			[-0.0002833, -0.0005849],
+			[0.0001958, -0.0005906],
+			[0.0004686, -0.0003565]
+		],
+		"tints": [
+			"#dec468",
+			"#d68e56",
+			"#689670",
+			"#8e7058",
+			"#8a9094",
+			"#e8e6de",
+			"#b85850",
+			"#3a3a3c",
+			"#5680a8",
+			"#8a709a",
+			"#daa4a8",
+			"#82b6b6"
+		]
+	},
+	"armored": {
+		"diameter": 0.046,
+		"layers": {
+			"armored-serving": {
+				"count": 20,
+				"lay": -0.0526,
+				"inner": 0.021,
+				"outer": 0.023,
+				"piece": 0.15,
+				"front": { "closed": 0, "stepped": 0 }
+			},
+			"armored-wires-outer": {
+				"count": 15,
+				"radius": 0.00335,
+				"at": 0.01767,
+				"lay": 0.445,
+				"piece": 0.03,
+				"front": { "closed": 0, "stepped": 0.016 }
+			},
+			"armored-bedding": {
+				"count": 12,
+				"lay": -0.0328,
+				"inner": 0.01325,
+				"outer": 0.01435,
+				"piece": 0.03,
+				"front": { "closed": 0, "stepped": 0.026 }
+			},
+			"armored-wires-inner": {
+				"count": 14,
+				"radius": 0.0023,
+				"at": 0.01085,
+				"lay": 0.27,
+				"piece": 0.03,
+				"front": { "closed": 0, "stepped": 0.041 }
+			},
+			"armored-core": {
+				"inner": 0,
+				"outer": 0.0085,
+				"piece": 0.034,
+				"front": { "closed": 0, "stepped": 0.058 }
+			}
+		},
+		"place": { "x": -0.03, "z": -0.056 }
+	},
+	"pencil": {
+		"about": "Six-sided: 6 mm between two flats, about 7 mm between two edges, 190 mm long.",
+		"across": 0.006,
+		"length": 0.19,
+		"place": { "x": 0.018, "z": 0.026 }
+	},
+	"coin": {
+		"about": "A disc of the size of the NT$10 coin with a raised rim, a milled edge and a quiet ornament of our own. No portrait, number or lettering.",
+		"diameter": 0.026,
+		"thickness": 0.0019,
+		"place": { "x": -0.018, "z": 0.052, "turn": 14 }
+	},
+	"fiber": {
+		"about": "One fiber, true diameters in metres. The model is 100 times larger. Lengths along it in micrometers: glass without coating at its end, and the whole piece. `factor` is how much it is enlarged when it stands under the magnifier (state `magnified` = 1). `pace` micrometers are covered in one beat; `slot` is the drawn length of one rise or fall. Both are our choice: one real symbol is about 8 millimeters long, ten times as long as the picture is wide, and crosses it in a few picoseconds.",
+		"coating": 0.00025,
+		"cladding": 0.000125,
+		"light": 0.0000123,
+		"core": 0.000012,
+		"model": 100,
+		"bare": 850,
+		"length": 15000,
+		"factor": 400,
+		"pace": 260,
+		"slot": 130
+	},
+	"ground": {
+		"about": "The deep place: x, y up, z in metres; y = 0 is the ground at the origin. The cable lies on it and sinks in a little. Course of its axis seen from above as [x, z].",
+		"rest": 0.0075,
+		"course": [
+			[-60, 6.4],
+			[-32, 2.1],
+			[-14, 0.42],
+			[-5, 0.05],
+			[-1.5, 0.004],
+			[0, 0],
+			[1.5, 0.004],
+			[5, 0.07],
+			[14, 0.62],
+			[32, 3.4],
+			[60, 10.5]
+		]
+	},
+	"exhibit": {
+		"about": "Where the end stands when it is raised: height of the axis above the ground, turn about the vertical towards +z and upward tilt in degrees, straight length behind the cut.",
+		"height": 0.024,
+		"turn": 0,
+		"tilt": 0,
+		"straight": 0.16
+	}
+}

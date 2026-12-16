@@ -1,0 +1,237 @@
+{
+  "title": "Capacity of aircraft connections and how it is shared",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16.",
+  "conventions": [
+    "source is an id in data/sources/remote-satellites.json.",
+    "kind: 'measured' by someone who does not sell the service (or, where the note says so, taken from tracking data); 'advertised' by a provider, owner, maker, airline or stated in a licence; 'calculated' from geometry or a formula; 'illustrative' chosen by us for teaching or modelling.",
+    "Never put an illustrative value on screen as a fact. Never mix measured and calculated delays in one figure without saying which is which.",
+    "No airline, maker or operator is named in the tour. Names stand only in the source records.",
+    "Speed tests show one device at a time. They are not the capacity of the aircraft."
+  ],
+  "facts": [
+    {
+      "id": "teaching-capacity",
+      "quantity": "Connection of the aircraft in our example",
+      "value": 200,
+      "unit": "Mbps",
+      "kind": "illustrative",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "Assumption: every active passenger asks for data all the time, and the 200 Mbps are divided equally."
+    },
+    {
+      "id": "teaching-shares",
+      "quantity": "Share of each at 1, 10, 50, 100 and 200 active passengers",
+      "value": [
+        200,
+        20,
+        4,
+        2,
+        1
+      ],
+      "unit": "Mbps",
+      "kind": "illustrative",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "200 / active passengers",
+      "notes": ""
+    },
+    {
+      "id": "low-one-device",
+      "quantity": "Median download of one device in the air, provider in low orbit",
+      "value": 152.37,
+      "unit": "Mbps",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "speed tests of passengers",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": "The whole aircraft therefore had at least this much. Slowest tenth: 65 Mbps or less."
+    },
+    {
+      "id": "geo-one-device",
+      "quantity": "Same, a geostationary provider",
+      "value": 50.38,
+      "unit": "Mbps",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": "Slowest tenth: 12.8 Mbps or less."
+    },
+    {
+      "id": "mixed-one-device",
+      "quantity": "Same, two providers with several orbits",
+      "value": [
+        84.55,
+        61.61
+      ],
+      "unit": "Mbps",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": ""
+    },
+    {
+      "id": "towers-one-device",
+      "quantity": "Same, a network of ground towers in Europe",
+      "value": 4.14,
+      "unit": "Mbps",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": "One network, not typical of all towers."
+    },
+    {
+      "id": "one-flight-device",
+      "quantity": "Median download of one device on one nearly full flight",
+      "value": 65,
+      "unit": "Mbps",
+      "kind": "measured",
+      "period": "2025-07-11",
+      "population": "86 tests, 148 seats",
+      "source": "asad-ullah-2025",
+      "reference": "section IV B",
+      "notes": "No effect of speed or height on the download was seen. It rose after landing."
+    },
+    {
+      "id": "one-flight-home",
+      "quantity": "Same test at a fixed terminal of the same system",
+      "value": 188,
+      "unit": "Mbps",
+      "kind": "measured",
+      "period": "2025-07-27",
+      "population": "60 tests",
+      "source": "asad-ullah-2025",
+      "reference": "section IV B",
+      "notes": ""
+    },
+    {
+      "id": "per-antenna",
+      "quantity": "Capacity per aircraft antenna as the operator states it",
+      "value": [
+        100,
+        250
+      ],
+      "unit": "Mbps",
+      "kind": "advertised",
+      "period": "2025",
+      "population": "download",
+      "source": "asad-ullah-2025",
+      "reference": "section II",
+      "notes": "Second hand: quoted in the paper."
+    },
+    {
+      "id": "airline-claim",
+      "quantity": "Highest speed an airline states",
+      "value": 500,
+      "unit": "Mbps",
+      "kind": "advertised",
+      "period": "2026-08",
+      "population": "",
+      "source": "qatar-press-2026-08",
+      "reference": "",
+      "notes": "'up to'. Never as a typical value."
+    },
+    {
+      "id": "tower-claim",
+      "quantity": "Per aircraft from ground towers in Europe",
+      "value": 75,
+      "unit": "Mbps",
+      "kind": "advertised",
+      "period": "",
+      "population": "",
+      "source": "wikipedia-ean",
+      "reference": "",
+      "notes": "'up to'"
+    },
+    {
+      "id": "geo-claim",
+      "quantity": "Geostationary service of an earlier generation",
+      "value": 50,
+      "unit": "Mbps",
+      "kind": "advertised",
+      "period": "",
+      "population": "",
+      "source": "wikipedia-inmarsat",
+      "reference": "",
+      "notes": "'up to'"
+    },
+    {
+      "id": "seats",
+      "quantity": "Seats of two aircraft used in measurements",
+      "value": [
+        278,
+        148
+      ],
+      "unit": "passengers",
+      "kind": "advertised",
+      "period": "2025",
+      "population": "",
+      "source": "asad-ullah-2025",
+      "reference": "section III",
+      "notes": "200 passengers is a normal number for a wide-body."
+    },
+    {
+      "id": "plan-example",
+      "quantity": "Service plans of one airline",
+      "value": "messages only; 1 hour; 3 hours; whole flight",
+      "unit": "",
+      "kind": "advertised",
+      "period": "2026-12-16",
+      "population": "one airline",
+      "source": "tap-wifi",
+      "reference": "",
+      "notes": "The plan for the whole flight notes 'Video streaming not supported.'"
+    },
+    {
+      "id": "low-delay-not-fast",
+      "quantity": "Delay and speed do not go together",
+      "value": "tower network: 4.14 Mbps; geostationary provider: 50.38 Mbps",
+      "unit": "",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": "The far satellite gave twelve times the download of the near towers."
+    }
+  ],
+  "simulation": {
+    "kind": "illustrative",
+    "totalMbps": 200,
+    "steps": [
+      {
+        "activePassengers": 1,
+        "shareMbps": 200.0
+      },
+      {
+        "activePassengers": 10,
+        "shareMbps": 20.0
+      },
+      {
+        "activePassengers": 50,
+        "shareMbps": 4.0
+      },
+      {
+        "activePassengers": 100,
+        "shareMbps": 2.0
+      },
+      {
+        "activePassengers": 200,
+        "shareMbps": 1.0
+      }
+    ],
+    "formula": "share = total / active passengers",
+    "assumption": "We assume that every active passenger asks for data all the time and that the connection is divided equally."
+  }
+}

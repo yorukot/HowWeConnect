@@ -1,0 +1,1768 @@
+[
+  {
+    "id": "meta-2020",
+    "title": "Building a transformative subsea cable to better connect Africa",
+    "publisher": "Meta (Facebook), engineering blog",
+    "url": "https://engineering.fb.com/2020/05/13/connectivity/2africa/",
+    "published": "2020-05-13",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "At 37,000 kilometers long, 2Africa will be nearly equal to the circumference of the Earth."
+      },
+      {
+        "reference": "page text",
+        "text": "will interconnect 23 countries in Africa, the Middle East, and Europe."
+      }
+    ],
+    "definition": "The core system as announced, before any branch was added.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A plan, not a measured length.",
+      "The branches of 2021 are not included."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "stf-branches-2021",
+    "title": "2Africa Consortium Announces New Cable Branches (press release of the consortium)",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/2africa-consortium-announces-new-cable-branches/",
+    "published": "2021-08-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "which will increase the number of 2Africa landings to 35 in 26 countries"
+      },
+      {
+        "reference": "page text",
+        "text": "The new branches join the recently announced extension to the Canary Islands."
+      }
+    ],
+    "definition": "The core system with the branches to the Seychelles, the Comoros, Angola, a second landing in Nigeria and the Canary Islands.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No new length is given."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "meta-2021",
+    "title": "2Africa Pearls subsea cable connects Africa, Europe, and Asia to bring affordable, high-speed internet to 3 billion people",
+    "publisher": "Meta (Facebook), engineering blog",
+    "url": "https://engineering.fb.com/2021/09/28/connectivity/2africa-pearls/",
+    "published": "2021-09-28",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "This extension will bring the total length of the 2Africa cable system to more than 45,000 kilometers, making it the longest subsea cable system ever deployed."
+      },
+      {
+        "reference": "page text",
+        "text": "it will ultimately interconnect 33 countries in Africa, the Middle East, and Europe"
+      }
+    ],
+    "definition": "Core system plus the Pearls extension: the complete announced project.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A plan. The wording \"ever deployed\" was written before the first landing."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "stf-pearls-2021",
+    "title": "2Africa Extended To The Arabian Gulf, Pakistan and India (press release of the consortium)",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/2africa-extended-to-the-arabian-gulf-pakistan-and-india/",
+    "published": "2021-09-28",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "This extension will bring the total length of the 2Africa cable system to over 45,000 kilometers"
+      },
+      {
+        "reference": "page text",
+        "text": "Oman (Barka), UAE (Abu Dhabi and Kalba), Qatar (Doha), Bahrain (Manamah), Kuwait (Kuwait), Iraq (Al-Faw), Pakistan (Karachi), India (Mumbai), and a fourth landing in Saudi Arabia (Al Khobar)"
+      }
+    ],
+    "definition": "Landings of the Pearls extension as announced.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A plan."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "meta-2025",
+    "title": "Announcing the Completion of the Core 2Africa System: Building the Future of Connectivity Together",
+    "publisher": "Meta, engineering blog",
+    "url": "https://engineering.fb.com/2025/11/17/connectivity/core-2africa-system-completion-future-connectivity/",
+    "published": "2025-11-17",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "We're excited to share the completion of the core 2Africa infrastructure, the world's longest open access subsea cable system."
+      },
+      {
+        "reference": "page text",
+        "text": "With the Pearls extension scheduled to go live in 2026, 2Africa's complete system length of 45,000 kilometers is longer than the equivalent of the Earth's circumference."
+      },
+      {
+        "reference": "page text",
+        "text": "With a current reach of 33 countries and still counting"
+      },
+      {
+        "reference": "page text",
+        "text": "the cable supports 21 terabits per second (Tbps) per fiber pair, with 8 fiber pairs on the trunk"
+      }
+    ],
+    "definition": "45,000 km is the complete system with Pearls. \"Core\" is not defined, and no length is given for it.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Written by an owner.",
+      "Does not mention the gap in the southern Red Sea.",
+      "Names Gabon among the landings of the West segment; the map of the consortium marks Libreville as planned.",
+      "\"33 countries\" is the total of the whole project; the same map shows fewer completed landings."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "te-2025",
+    "title": "The Completion of 2Africa: A Consortium Milestone for Global Connectivity",
+    "publisher": "Telecom Egypt, investor relations",
+    "url": "https://ir.te.eg/en/CorporateNews/PressRelease/232/The-Completion-of-2Africa-A-Consortium-Milestone-for-Global-Connectivity",
+    "published": "2025-11-19",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "With landings in more than 33 countries and counting"
+      }
+    ],
+    "definition": "Joint announcement of the consortium.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Written by an owner. Gives no list of countries."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "vodafone-2025",
+    "title": "2Africa: A milestone for Africa and for global connectivity",
+    "publisher": "Vodafone Group",
+    "url": "https://www.vodafone.com/news/newsroom/technology/2-africa-a-milestone-for-africa-and-for-global-connectivity",
+    "published": "2025-11-19",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "With landings in 33 countries and counting"
+      },
+      {
+        "reference": "page text",
+        "text": "With the Pearls extension, 2Africa will span 45,000 kilometers—more than the circumference of the earth."
+      }
+    ],
+    "definition": "Joint announcement of the consortium.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Written by an owner."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "2africa-site",
+    "title": "2Africa, home page with map, updates and questions",
+    "publisher": "2Africa consortium",
+    "url": "https://www.2africacable.net/",
+    "published": "2025-11-20 (file name of the map)",
+    "retrieved": "2026-12-16",
+    "locator": "home page and map of landings",
+    "quotations": [
+      {
+        "reference": "home page",
+        "text": "2Africa has landed and is now ready for service in most landing countries."
+      },
+      {
+        "reference": "home page",
+        "text": "The 2Africa consortium has completed landings in at least 17 countries. With a planned total of over 33 countries"
+      },
+      {
+        "reference": "map, legend",
+        "text": "Completed landing locations"
+      },
+      {
+        "reference": "map, legend",
+        "text": "Planned landing locations"
+      }
+    ],
+    "definition": "The map marks each landing as completed or planned. Completed means that the cable has come ashore. It does not say that the landing is in service.",
+    "license": "All rights reserved by the consortium. The state of each landing is quoted as a fact; the picture is not copied into the project",
+    "redistributable": false,
+    "limitations": [
+      "We read the marks on the picture by eye; the towns are not named on it.",
+      "Nearly 13 months old on the day of retrieval.",
+      "The line on the map also runs through sections that are not laid (southern Red Sea).",
+      "Greece is not on the map although Vodafone reported a landing there.",
+      "The text about 17 countries is older than the map."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "dcd-core-2025",
+    "title": "Meta completes core of 2Africa subsea cable",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/meta-completes-core-of-2africa-subsea-cable/",
+    "published": "2025-11",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Meta has completed the majority of its massive 2Africa subsea cable."
+      },
+      {
+        "reference": "page text",
+        "text": "2Africa is yet to land in Sudan and on the west coast of Saudi Arabia as a result."
+      }
+    ],
+    "definition": "Trade press; the part about the Red Sea follows Bloomberg.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Repeats 45,000 km as if it were built."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-redsea-2024",
+    "title": "The Red Sea: A Key Subsea Cable Crossroads Under Siege",
+    "publisher": "TeleGeography",
+    "url": "https://resources.telegeography.com/the-red-sea-a-key-subsea-cable-crossroads-under-siege",
+    "published": "2024-01-17",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "The massive 2Africa cable, which is largely laid, has yet to realize deployment of a large length of cable that would lie in Yemeni waters."
+      },
+      {
+        "reference": "page text",
+        "text": "over 90% of all Europe-Asia capacity is carried by cables in the Red Sea"
+      }
+    ],
+    "definition": "Published text of a market research firm.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The length of the missing section is not given."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-hormuz-2026",
+    "title": "Navigating Hostile Waters: Submarine Cable Infrastructure and the Strait of Hormuz",
+    "publisher": "TeleGeography",
+    "url": "https://resources.telegeography.com/submarine-cable-infrastructure-strait-hormuz",
+    "published": "2026-03-13",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "the issues in the Red Sea have led to delays in the installation of multiple cable systems such as 2Africa, India Europe Xpress (IEX), Raman, SeaMeWe-6, and Africa-1. Plans to complete these systems remain on hold."
+      }
+    ],
+    "definition": "Published text of a market research firm.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "State of March 2026."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-trends-2026",
+    "title": "The Key Trends Shaping Long-Haul Capacity Demand",
+    "publisher": "TeleGeography",
+    "url": "https://resources.telegeography.com/the-key-trends-shaping-long-haul-capacity-demand",
+    "published": "2026-05-04",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "the installation of the Gulf portions of 2Africa and SeaMeWe-6, in addition to the planned FIG cable, are delayed. When installation of these systems can resume is unclear."
+      },
+      {
+        "reference": "page text",
+        "text": "Project Waterworth, will consist of multiple cables spanning 50,000 kilometers"
+      }
+    ],
+    "definition": "Published text of a market research firm.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "State of May 2026; the newest statement on the status that we found."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "capacity-pearls-2026",
+    "title": "Meta consortium pauses 2Africa Pearls cable work amid Iran-linked conflict",
+    "publisher": "Capacity",
+    "url": "https://capacityglobal.com/news/meta-consortium-pauses-2africa-pearls-cable-work/",
+    "published": "2026-03-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "has declared force majeure and ceased operations in the Persian Gulf region"
+      },
+      {
+        "reference": "page text",
+        "text": "Although much of the submarine cable infrastructure has already been laid on the seafloor, several landing stations have yet to be connected due to the suspension of activity."
+      }
+    ],
+    "definition": "Trade press after a report of Bloomberg.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Based on unnamed sources."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "totaltele-2026",
+    "title": "War in Iran sees 2Africa's Pearls extension paused",
+    "publisher": "Total Telecom",
+    "url": "https://totaltele.com/war-in-iran-sees-2africas-pearls-extension-paused/",
+    "published": "2026-03-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Work on the 2Africa route through the Red Sea was previously paused in late 2025 amid a mix of permit hurdles and attacks on vessels"
+      }
+    ],
+    "definition": "Trade press after a report of Bloomberg.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "businessday-2026",
+    "title": "Middle East war delays Meta's 2Africa cable, threatening faster internet expansion across Africa",
+    "publisher": "BusinessDay (Nigeria)",
+    "url": "https://businessday.ng/technology/article/middle-east-war-delays-metas-2africa-cable-threatening-faster-internet-expansion-across-africa/",
+    "published": "2026-03-13",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "two sections remain unfinished, the “Pearls” segment in the Persian Gulf and another stretch in the Red Sea"
+      }
+    ],
+    "definition": "Daily press after a report of Bloomberg.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "dcd-east-2024",
+    "title": "2Africa cable goes live between South Africa and Kenya",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/2africa-cable-set-live-between-south-africa-and-kenya/",
+    "published": "2024-06-14",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "A large portion of the 2Africa cable, connecting Kenya, Tanzania, and South Africa, is now operational."
+      }
+    ],
+    "definition": "First section in use.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eand-2026",
+    "title": "e& Carrier & Wholesale activates 2Africa submarine cable landing at UAE SmartHub",
+    "publisher": "e&",
+    "url": "https://www.eand.com/en/news/9-feb-2026-eand-carrier-wholesale-activates-2africa-submarine-cable.html",
+    "published": "2026-02-09",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "activates 2Africa submarine cable landing at UAE SmartHub"
+      }
+    ],
+    "definition": "Operator of the landing in the United Arab Emirates.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Does not say to which other countries the landing is connected."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "dawn-2026",
+    "title": "Submarine cable to be repaired by Dec 6",
+    "publisher": "Dawn",
+    "url": "https://www.dawn.com/news/2046212",
+    "published": "2026-11-22",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Currently, seven submarine cables provide internet connectivity to Pakistan"
+      }
+    ],
+    "definition": "List of the cables in use in Pakistan. 2Africa is not among the seven.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The absence of 2Africa from the list is our reading."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-it",
+    "title": "2Africa subsea cable makes first landing in Genoa, Italy",
+    "publisher": "Meta",
+    "url": "https://about.fb.com/news/2022/04/2africa-subsea-cable-makes-first-landing-in-genoa-italy/",
+    "published": "2022-04-14",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "we are announcing the first landing of the 2Africa subsea cable – in Genoa, Italy"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-es",
+    "title": "AFR-IX Telecom's Barcelona cable landing station goes live, receives 2Africa cable",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/barcelona-cable-landing-station-goes-live-receives-2africa-cable/",
+    "published": "2022-10-26",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "AFR-IX Telecom's Barcelona cable landing station goes live, receives 2Africa cable"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-fr",
+    "title": "The Ile de Sein Has Landed 2Africa in Marseille",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/the-ile-de-sein-has-landed-2africa-in-marseille/",
+    "published": "2022-11-08",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "connected the 2Africa cable to the landing station built in the enclosure of the port"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Gives 47,000 km for the system. No other source does; rejected."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-pt",
+    "title": "World's largest subsea cable system lands in Carcavelos",
+    "publisher": "Portugal Resident",
+    "url": "https://www.portugalresident.com/worlds-largest-subsea-cable-system-lands-in-carcavelos/",
+    "published": "2024-03-12",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "2Africa submarine cable system was moored and connected today in Carcavelos, Cascais"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-gb",
+    "title": "Vodafone Lands 2Africa Cable in UK",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/vodafone-lands-2africa-cable-in-uk/",
+    "published": "2024-06-07",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Vodafone is the landing partner for the latest landing of the 2Africa subsea cable, in Bude, Cornwall."
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-eg",
+    "title": "2AFRICA Subsea Cable Segment in Egypt Completed with Port Said Landing",
+    "publisher": "Telecom Egypt, investor relations",
+    "url": "https://ir.te.eg/en/CorporateNews/PressRelease/181/2Africa-Subsea-Cable-Segment-in-Egypt-Completed-with-Port-Said-Landing",
+    "published": "2023-05-10",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "This milestone marks the second and final 2Africa landing in Egypt"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-gr",
+    "title": "Vodafone links Crete to the 2Africa subsea cable system",
+    "publisher": "Vodafone Group",
+    "url": "https://www.vodafone.com/news/newsroom/technology/vodafone-links-crete-to-the-2-africa-subsea-cable-system",
+    "published": "2025-02-14",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "2Africa, has arrived at Vodafone Greece's cable landing station at Tympaki"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The map of the consortium does not show Greece. Vodafone is a member of the consortium."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-dj",
+    "title": "Djibouti Telecom welcomes the new 2Africa submarine cable",
+    "publisher": "Djibouti Telecom",
+    "url": "https://international.djiboutitelecom.dj/djibouti-telecom-welcomes-the-new-2africa-submarine-cable/",
+    "published": "2022-05-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "the 2Africa cable has arrived in Djibouti"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-so",
+    "title": "2 Africa Cable Lands In Berbera with SOMCABLE submarine Network",
+    "publisher": "Somaliland Chronicle",
+    "url": "https://somalilandchronicle.com/2022/05/29/2-africa-cable-lands-in-berbera-with-somcable-submarine-network/",
+    "published": "2022-05-29",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "2 Africa Cable Lands In Berbera with SOMCABLE submarine Network"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Berbera lies in Somaliland and is counted under the code SO.",
+      "The map of the consortium shows a landing in the south of Somalia."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-sa",
+    "title": "2Africa Subsea Cable Lands in Jeddah and Yanbu",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/2africa-subsea-cable-lands-in-jeddah-and-yanbu/",
+    "published": "2023-05-03",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "2Africa Subsea Cable Lands in Jeddah and Yanbu"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The map of the consortium of November 2025 marks all three landings on the Red Sea coast as planned and Al Khobar as completed. The trade press of November 2025 agrees with the map."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-ke",
+    "title": "2Africa cable goes live between South Africa and Kenya",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/2africa-cable-set-live-between-south-africa-and-kenya/",
+    "published": "2024-06-14",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "connecting Kenya, Tanzania, and South Africa, is now operational"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Also the source for Tanzania and South Africa."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-za",
+    "title": "Meta's 2Africa cable lands in MTN's South African cable landing stations in Yzerfontein and Duynefontein",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/metas-2africa-cable-lands-in-mtns-south-african-cable-landing-stations-in-yzerfontein-and-duynefontein/",
+    "published": "2022-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "2Africa cable lands in MTN's South African cable landing stations"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-mz",
+    "title": "2Africa cable lands in Mozambique",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/2africa-cable-lands-in-mozambique/",
+    "published": "2023-02-17",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "The Meta-led 2Africa subsea cable has landed in Maputo, Mozambique."
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-mg",
+    "title": "2Africa reaches the shores of Madagascar",
+    "publisher": "Connecting Africa",
+    "url": "https://www.connectingafrica.com/connectivity/2africa-reaches-the-shores-of-madagascar",
+    "published": "2023-02-15",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "this time landing in the island nation of Madagascar"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-sc",
+    "title": "Intelvision's 2Africa cable system lands in Seychelles",
+    "publisher": "Seychelles Nation",
+    "url": "https://www.nation.sc/articles/17555/intelvisions-2africa-cable-system-lands-in-seychelles-",
+    "published": "2023-04-21",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Intelvision's 2Africa cable system lands in Seychelles"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-ao",
+    "title": "2Africa subsea cable lands in Luanda, Angola",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/2africa-subsea-cable-lands-in-luanda-angola/",
+    "published": "2023-08-03",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "The Meta-led 2Africa subsea cable has landed in Angola's capital city, Luanda."
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-cd",
+    "title": "Orange, Airtel Manage Meta's 2Africa Cable",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/orange-airtel-manage-metas-2africa-cable/",
+    "published": "2023-09-26",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "landed on a beach in Muanda, in the Kongo Central province"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-cg",
+    "title": "Republic of Congo launches data center in Pointe-Noire for 2Africa cable",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/republic-of-congo-launches-data-center-in-pointe-noire-for-2africa-cable/",
+    "published": "2024-03-11",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "activated Congo's connection to the 2Africa cable on February 28 in Pointe-Noire"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A report used elsewhere in the project says that the country was not yet connected in January 2026. The landing is not in doubt; the use is."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-ng",
+    "title": "2Africa Subsea Cable Lands in Akwa Ibom",
+    "publisher": "SubTel Forum",
+    "url": "https://subtelforum.com/2africa-subsea-cable-lands-in-akwa-ibom/",
+    "published": "2024-02-22",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "The Federal Government has announced the landing of the 2Africa Submarine Cable in Qua Iboe, Akwa Ibom."
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-gh",
+    "title": "Bayobab lands 2Africa subsea cable in Ghana and Nigeria to strengthen internet connectivity across West Africa",
+    "publisher": "Bayobab (MTN Group)",
+    "url": "https://bayobab.africa/bayobab-lands-2africa-subsea-cable-in-ghana-and-nigeria-to-strengthen-internet-connectivity-across-west-africa/",
+    "published": "2024-02-08",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Bayobab lands 2Africa subsea cable in Ghana and Nigeria"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-ci",
+    "title": "Côte d'Ivoire : MTN annonce sa connexion au câble 2Africa",
+    "publisher": "Agence Ecofin",
+    "url": "https://www.agenceecofin.com/operateur/2805-119021-cote-divoire-mtn-annonce-sa-connexion-au-cable-2africa",
+    "published": "2024-05-28",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "s'est connectée au câble sous-marin à fibre optique 2Africa"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-sn",
+    "title": "Senegal: Meta's 2Africa subsea cable lands in Dakar",
+    "publisher": "We Are Tech Africa",
+    "url": "https://www.wearetech.africa/en/fils-uk/news/tech/senegal-metas-2africa-subsea-cable-lands-in-dakar",
+    "published": "2023-10-31",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Meta's 2Africa subsea cable lands in Dakar"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-in",
+    "title": "Bharti Airtel lands 2Africa Pearls cable in India with Meta and center3",
+    "publisher": "Capacity",
+    "url": "https://capacityglobal.com/news/airtel-subsea-cable/",
+    "published": "2025-03-27",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Bharti Airtel lands 2Africa Pearls cable in India with Meta and center3"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-bh",
+    "title": "stc successfully lands the first Bahraini submarine cable system; 2Africa Pearls in Bahrain",
+    "publisher": "stc Bahrain",
+    "url": "https://www.stc.com.bh/media-center/template?id=4218",
+    "published": "2025-06-13",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "has successfully landed in Bahrain"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A landing does not prove that the cable is in use there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "land-pk",
+    "title": "Report on the landing of Africa-1 in Karachi",
+    "publisher": "Dawn",
+    "url": "https://www.dawn.com/news/1893510",
+    "published": "2025-02-22",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Earlier in December, Transworld Associates linked the Africa-2 cable to its landing station in Karachi."
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Writes \"Africa-2\" for 2Africa; the partner and the town agree with the agreement of July 2024."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "plan-iq",
+    "title": "Iraq enhances internet connectivity with new undersea cable agreement",
+    "publisher": "Iraq Business News",
+    "url": "https://www.iraq-businessnews.com/2024/07/01/iraq-enhances-internet-connectivity-with-new-undersea-cable-agreement/",
+    "published": "2024-07-01",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "announced the signing of a contract for the deployment of the 2Africa Pearls undersea cable"
+      }
+    ],
+    "definition": "Report of a landing: the cable was brought ashore.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "An agreement, not a landing."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "smw3-operator",
+    "title": "SEA-ME-WE 3, Background",
+    "publisher": "SEA-ME-WE 3 consortium, copy in the Internet Archive",
+    "url": "https://web.archive.org/web/20121026014206/http://www.smw3.com/smw3/SignIn/Background.aspx",
+    "published": "2012-10-26 (date of the copy)",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Sea-Me-We 3 includes 39 landing points in 33 countries and 4 continents"
+      },
+      {
+        "reference": "page text",
+        "text": "world with a total length of 39,000 km"
+      }
+    ],
+    "definition": "The operator counts Hong Kong and Macao as countries: the list of landings has 31 countries and these two.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The page itself no longer exists."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "dcd-smw3-2024",
+    "title": "SeaMeWe-3 cable retired after 25 years in service",
+    "publisher": "DatacenterDynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/seamewe-3-cable-retired-after-25-years-in-service/",
+    "published": "2024-12-04",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "It was formerly the longest subsea cable in the world, spanning 39,000km, prior to the launch of the 2Africa cable."
+      }
+    ],
+    "definition": "Trade press.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-2africa",
+    "title": "2Africa",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/2Africa",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "2Africa PEARLS has been delayed indefinitely due to geopolitical instability in the region."
+      }
+    ],
+    "definition": "List of the landing towns of the project; used for the names of towns only.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia. Does not separate landed from planned."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-smw3",
+    "title": "SEA-ME-WE 3",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SEA-ME-WE_3",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "It has 39 landing points which are in:"
+      }
+    ],
+    "definition": "List of the 39 landings by town.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia; agrees with the operator in the number of landings."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-aae1",
+    "title": "AAE-1",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/AAE-1",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "AAE-1 does not land directly in Singapore, instead it connects through a terrestrial exten"
+      }
+    ],
+    "definition": "List of the landings by town and partner.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "lightwave-aae1",
+    "title": "Asia-Africa-Europe-1 Consortium launches commercial services on AAE-1 submarine cable system",
+    "publisher": "Lightwave",
+    "url": "https://www.lightwaveonline.com/network-design/high-speed-networks/article/16673860/asiaafricaeurope1-consortium-launches-commercial-services-on-aae1-submarine-cable-system",
+    "published": "2017-07-03",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "has launched commercial services on the 25,000-km AAE-1 submarine cable system"
+      }
+    ],
+    "definition": "Trade press after the consortium.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-smw5",
+    "title": "SEA-ME-WE 5",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/SEA-ME-WE_5",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "The cable is approximately 20,000 kilometres long"
+      }
+    ],
+    "definition": "List of the landings by town and partner.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ace-operator",
+    "title": "Le câble sous-marin ACE",
+    "publisher": "ACE consortium",
+    "url": "https://ace-submarinecable.com/le-cable-sous-marin/",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [],
+    "definition": "Map and countries of the system, with two numbers on one page: 20 and 24 countries.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The higher number includes countries without a coast."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-eac-c2c",
+    "title": "EAC-C2C",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/EAC-C2C",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "merged the EAC cable system and the C2C cable system into a single EAC-C2C cable system, spanning 36,800 kilometers"
+      }
+    ],
+    "definition": "A network made in 2007 from two cable systems.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia. The same page gives 19,500 km for one of the two."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-southern-cross",
+    "title": "Southern Cross Cable",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Southern_Cross_Cable",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "The network has 28,900 km (18,000 mi) of submarine and 1,600 km (990 mi) of terrestrial fiber optic cables"
+      }
+    ],
+    "definition": "A network of two cables, in service since 2000.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wiki-flag",
+    "title": "Fibre-optic Link Around the Globe",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Fiber-Optic_Link_Around_the_Globe",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "is a 28,000-kilometre-long"
+      }
+    ],
+    "definition": "Sea cable with two land crossings, in service since 1997.",
+    "license": "Creative Commons Attribution-ShareAlike 4.0; used for facts only",
+    "redistributable": true,
+    "limitations": [
+      "Encyclopedia."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "meta-waterworth-2025",
+    "title": "Unlocking global AI potential with next-generation subsea infrastructure",
+    "publisher": "Meta, engineering blog",
+    "url": "https://engineering.fb.com/2025/02/14/connectivity/project-waterworth-ai-subsea-infrastructure/",
+    "published": "2025-02-14",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Once complete, the project will reach five major continents and span over 50,000 km (longer than the Earth's circumference), making it the world's longest subsea cable project"
+      }
+    ],
+    "definition": "A project of several cables [tg-trends-2026].",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A plan. No date for service found."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "project-cables",
+    "title": "Cable records of this project",
+    "publisher": "How We Connect, data/raw/cables",
+    "url": "data/raw/cables/",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "all files with records",
+    "quotations": [],
+    "definition": "587 system records from public sources, all in service, counted by country of landing.",
+    "license": "Own work; sources in each record",
+    "redistributable": true,
+    "limitations": [
+      "Not a complete list of the cables of the world: two industry databases count 523 and 607 systems in service, and they draw the line differently.",
+      "The number of records still changed on the day of counting."
+    ],
+    "verifiedBy": "counted by us"
+  },
+  {
+    "id": "epsg-7030-equator",
+    "title": "World Geodetic System 1984",
+    "publisher": "EPSG Geodetic Parameter Dataset; the same record as epsg-7030 in data/sources/ocean-statistics.json",
+    "url": "https://epsg.io/7030-ellipsoid",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [],
+    "definition": "Equatorial radius 6,378,137 m; circumference 40,075.017 km.",
+    "license": "Fact",
+    "redistributable": true,
+    "limitations": [
+      "Calculated from the radius."
+    ],
+    "verifiedBy": "calculated"
+  },
+  {
+    "id": "fcc-capacity-2020",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2020, DA-22-15 tables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-22-15A2.xlsx",
+    "published": "2022-01-06",
+    "retrieved": "2026-12-16",
+    "locator": "Table 2, Activated Capacity",
+    "quotations": [],
+    "definition": "Activated (lit) capacity held by licensees and common carriers on 31 December, by region, in Gbps. Lit capacity is not traffic.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the table",
+    "values": [
+      {
+        "quantity": "Activated capacity, Atlantic",
+        "value": 243706,
+        "unit": "Gbps",
+        "note": "2020-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Pacific",
+        "value": 210137,
+        "unit": "Gbps",
+        "note": "2020-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Americas",
+        "value": 86077,
+        "unit": "Gbps",
+        "note": "2020-12-31"
+      }
+    ]
+  },
+  {
+    "id": "fcc-capacity-2021",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2021, DA-22-1366 tables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-22-1366A2.xlsx",
+    "published": "2022-12-23",
+    "retrieved": "2026-12-16",
+    "locator": "Table 2, Activated Capacity",
+    "quotations": [],
+    "definition": "Activated (lit) capacity held by licensees and common carriers on 31 December, by region, in Gbps. Lit capacity is not traffic.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the table",
+    "values": [
+      {
+        "quantity": "Activated capacity, Atlantic",
+        "value": 256367,
+        "unit": "Gbps",
+        "note": "2021-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Pacific",
+        "value": 233516,
+        "unit": "Gbps",
+        "note": "2021-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Americas",
+        "value": 114567,
+        "unit": "Gbps",
+        "note": "2021-12-31"
+      }
+    ]
+  },
+  {
+    "id": "fcc-capacity-2022",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2022, DA-23-1085 tables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-23-1085A2.xlsx",
+    "published": "2023-11-16",
+    "retrieved": "2026-12-16",
+    "locator": "Table 2, Activated Capacity",
+    "quotations": [],
+    "definition": "Activated (lit) capacity held by licensees and common carriers on 31 December, by region, in Gbps. Lit capacity is not traffic.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the table",
+    "values": [
+      {
+        "quantity": "Activated capacity, Atlantic",
+        "value": 338203,
+        "unit": "Gbps",
+        "note": "2022-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Pacific",
+        "value": 283489,
+        "unit": "Gbps",
+        "note": "2022-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Americas",
+        "value": 159593,
+        "unit": "Gbps",
+        "note": "2022-12-31"
+      }
+    ]
+  },
+  {
+    "id": "fcc-capacity-2023",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2023, DA-24-1301 tables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-24-1301A2.xlsx",
+    "published": "2024-12-30",
+    "retrieved": "2026-12-16",
+    "locator": "Table 2, Activated Capacity",
+    "quotations": [],
+    "definition": "Activated (lit) capacity held by licensees and common carriers on 31 December, by region, in Gbps. Lit capacity is not traffic.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the table",
+    "values": [
+      {
+        "quantity": "Activated capacity, Atlantic",
+        "value": 479275,
+        "unit": "Gbps",
+        "note": "2023-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Pacific",
+        "value": 297550,
+        "unit": "Gbps",
+        "note": "2023-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Americas",
+        "value": 190937,
+        "unit": "Gbps",
+        "note": "2023-12-31"
+      }
+    ]
+  },
+  {
+    "id": "fcc-capacity-2024",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2024, DA-25-1072 tables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-25-1072A2.xlsx",
+    "published": "2025-12-17",
+    "retrieved": "2026-12-16",
+    "locator": "Table 2, Activated Capacity",
+    "quotations": [],
+    "definition": "Activated (lit) capacity held by licensees and common carriers on 31 December, by region, in Gbps. Lit capacity is not traffic.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [
+      "Table 3 of the same file lists available capacity per cable. Most cells are withheld at the request of the companies.",
+      "Table 3 has a figure of 178,000 Gbps for MAREA: capacity that could be made available, not traffic."
+    ],
+    "verifiedBy": "read in the table",
+    "values": [
+      {
+        "quantity": "Activated capacity, Atlantic",
+        "value": 696614,
+        "unit": "Gbps",
+        "note": "2024-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Pacific",
+        "value": 335758,
+        "unit": "Gbps",
+        "note": "2024-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Americas",
+        "value": 220755,
+        "unit": "Gbps",
+        "note": "2024-12-31"
+      }
+    ]
+  },
+  {
+    "id": "fcc-capacity-2025",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables, 2025, DA-26-1338 tables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-1338A2.xlsx",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table 2, Activated Capacity",
+    "quotations": [],
+    "definition": "Activated (lit) capacity held by licensees and common carriers on 31 December, by region, in Gbps. Lit capacity is not traffic.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [
+      "The rules for the reports changed in 2025; capacity held in the Pacific jumps from 652.9 to 1,599.8 Tbps. The last step of the series may partly come from that. Our reading.",
+      "No table per cable any more."
+    ],
+    "verifiedBy": "read in the table",
+    "values": [
+      {
+        "quantity": "Activated capacity, Atlantic",
+        "value": 666847.7,
+        "unit": "Gbps",
+        "note": "2025-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Pacific",
+        "value": 535116.1,
+        "unit": "Gbps",
+        "note": "2025-12-31"
+      },
+      {
+        "quantity": "Activated capacity, Americas",
+        "value": 322279.1,
+        "unit": "Gbps",
+        "note": "2025-12-31"
+      }
+    ]
+  },
+  {
+    "id": "fcc-manual-2026",
+    "title": "Filing Manual for the Circuit Capacity Reports, DA 26-197 (Attachment A4)",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-197A4.pdf",
+    "published": "2026-02-27",
+    "retrieved": "2026-12-16",
+    "locator": "paragraph 30",
+    "quotations": [
+      {
+        "reference": "paragraph 30",
+        "text": "Activated capacity consists of capacity used for providing services or facilities to customers"
+      },
+      {
+        "reference": "paragraph 30",
+        "text": "capacity reserved for internal company use; capacity reserved for restoration services; and unused capacity that is available for immediate use"
+      }
+    ],
+    "definition": "Definition of activated capacity.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-page",
+    "title": "Circuit Capacity Data for U.S.-International Submarine Cables",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://www.fcc.gov/circuit-capacity-data-us-international-submarine-cables",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "note to the data",
+    "quotations": [
+      {
+        "reference": "note to the data",
+        "text": "Individual cable data are withheld from public distribution for those filing entities that requested confidential treatment."
+      },
+      {
+        "reference": "note to the data",
+        "text": "In 2017, the Commission streamlined the international reporting requirements and eliminated the traffic and revenue reports"
+      }
+    ],
+    "definition": "Index of all releases.",
+    "license": "Work of the United States government, public domain",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "stf-report-15-capacity",
+    "title": "Submarine Telecoms Industry Report, issue 15, 2026/2027, section 2.2",
+    "publisher": "Submarine Telecoms Forum, Inc.",
+    "url": "https://issuu.com/subtelforum/docs/submarine_telecoms_industry_report_issue_15",
+    "published": "2026-10-29",
+    "retrieved": "2026-12-16",
+    "locator": "pages 52 to 60",
+    "quotations": [
+      {
+        "reference": "page 58",
+        "text": "Traffic is the data carried over time and answers a different question."
+      },
+      {
+        "reference": "page 59",
+        "text": "The FCC filing manual defines activated capacity broadly: it includes customer service, internal use, restoration reserve, and immediately usable spare. It is not sold capacity or measured traffic"
+      },
+      {
+        "reference": "page 57",
+        "text": "measures customer circuits rather than packet throughput"
+      }
+    ],
+    "definition": "Section on lit capacity: FCC data for the Atlantic and the Pacific, Hong Kong, Kenya, Bangladesh. No ranking of cables and no traffic.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Its values after 2024 for the FCC regions are a model, not data."
+    ],
+    "verifiedBy": "read on the page images of the public reader"
+  },
+  {
+    "id": "tg-faq-2026",
+    "title": "Submarine Cable Frequently Asked Questions",
+    "publisher": "TeleGeography",
+    "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+    "published": "2026",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "This capacity information is only available as part of our subscription-based research services"
+      }
+    ],
+    "definition": "About capacity per cable.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-used-2025",
+    "title": "International Bandwidth Demand Surpasses 6.4 Pbps",
+    "publisher": "TeleGeography",
+    "url": "https://resources.telegeography.com/used-international-bandwidth-reaches-new-heights",
+    "published": "2025-05-12",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "surpassing 6.4 Pbps"
+      }
+    ],
+    "definition": "Used international bandwidth: capacity that networks have put to use. World total, not by route.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Not traffic."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-content-2023",
+    "title": "Content Providers Are Still Hungry for Bandwidth",
+    "publisher": "TeleGeography",
+    "url": "https://resources.telegeography.com/content-providers-are-still-hungry-for-bandwidth",
+    "published": "2023-07-20",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "Trans-Pacific bandwidth grew 35% year-over-year in 2022 alone, reaching just over 250 Tbps of capacity."
+      }
+    ],
+    "definition": "The only public value for one route that we found at this publisher.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No value for another route in the same year on public pages, so no comparison."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-investment-2026",
+    "title": "Building Tomorrow's Internet: A 2026 Update on Cable Investment",
+    "publisher": "TeleGeography",
+    "url": "https://resources.telegeography.com/building-tomorrows-internet-an-update-on-new-cable-investment",
+    "published": "2026-04-28",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "capacity utilization has only recently exceeded 50%"
+      }
+    ],
+    "definition": "Share of the possible capacity in use on major routes.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No route is named."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "kenya-q4-2026",
+    "title": "Fourth Quarter Sector Statistics Report for the Financial Year 2025/2026 (1 April to 30 June 2026)",
+    "publisher": "Communications Authority of Kenya",
+    "url": "https://www.ca.go.ke/sites/default/files/2026-09/Sector%20Statistics%20Report%20Q4%202025-2026_0.pdf",
+    "published": "2026-09",
+    "retrieved": "2026-12-16",
+    "locator": "Tables 14 and 15, page 18",
+    "quotations": [],
+    "definition": "Available lit or equipped capacity in Kenya for each cable; capacity sold only as a total.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "One country. A cable that serves many countries has more capacity than its share in Kenya."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "nautilus-2023",
+    "title": "Nautilus: A Framework for Cross-Layer Cartography of Submarine Cables and IP Links",
+    "publisher": "Ramanathan and Abdu Jyothi, arXiv 2302.14201",
+    "url": "https://arxiv.org/abs/2302.14201",
+    "published": "2023-02-27",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "there are no public datasets available for ground truth validation of Nautilus"
+      }
+    ],
+    "definition": "Research that assigns internet links to cables. It gives no volumes.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Assignment is uncertain where cables run in parallel."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "comsoc-2026",
+    "title": "Hyperscalers' dominance of subsea cable capacity to increase in the AI era",
+    "publisher": "IEEE ComSoc Technology Blog, quoting Omdia",
+    "url": "https://techblog.comsoc.org/2026/06/01/hyperscalers-dominance-of-subsea-cable-capacity-to-increase-in-the-ai-era/",
+    "published": "2026-06-01",
+    "retrieved": "2026-12-16",
+    "locator": "page text",
+    "quotations": [
+      {
+        "reference": "page text",
+        "text": "remains entirely invisible to carrier networks"
+      }
+    ],
+    "definition": "On the private traffic of large companies.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Blog that quotes an analyst."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

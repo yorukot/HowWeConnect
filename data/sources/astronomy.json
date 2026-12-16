@@ -1,0 +1,589 @@
+[
+  {
+    "id": "nssdca-earth-fact-sheet",
+    "title": "Earth Fact Sheet",
+    "publisher": "NASA NSSDCA",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "published": "2024-11-15",
+    "retrieved": "2026-12-16",
+    "locator": "Bulk parameters",
+    "values": [
+      {
+        "quantity": "Volumetric mean radius",
+        "value": 6371.0,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Equatorial radius",
+        "value": 6378.137,
+        "unit": "km",
+        "note": "Same as WGS 84"
+      },
+      {
+        "quantity": "Polar radius",
+        "value": 6356.752,
+        "unit": "km",
+        "note": "Same as WGS 84, rounded"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "The Moon fact sheet rounds these to 6378.1 and 6356.8 km"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nssdca-moon-fact-sheet",
+    "title": "Moon Fact Sheet",
+    "publisher": "NASA NSSDCA",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Bulk parameters and Orbital parameters",
+    "values": [
+      {
+        "quantity": "Volumetric mean radius",
+        "value": 1737.4,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Semi-major axis",
+        "value": 384400,
+        "unit": "km",
+        "note": "Listed as 0.3844 million km"
+      },
+      {
+        "quantity": "Mean perigee",
+        "value": 363300,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Mean apogee",
+        "value": 405500,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Orbital eccentricity",
+        "value": 0.0549,
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "definition": "Perigee and apogee are mean values for the lunar orbit.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Extreme perigees and apogees go beyond the mean values"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-space-place-moon-distance",
+    "title": "How Far Away Is the Moon?",
+    "publisher": "NASA Space Place",
+    "url": "https://spaceplace.nasa.gov/moon-distance/en/",
+    "published": "2026-07-31",
+    "retrieved": "2026-12-16",
+    "locator": "The Short Answer and Average distance",
+    "values": [
+      {
+        "quantity": "Average distance",
+        "value": 384400,
+        "unit": "km",
+        "note": "238,855 mi"
+      },
+      {
+        "quantity": "Closest",
+        "value": 225309,
+        "unit": "mi",
+        "note": "362,600 km"
+      },
+      {
+        "quantity": "Farthest",
+        "value": 251903,
+        "unit": "mi",
+        "note": "405,399 km"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Calls the semi-major axis the average; the time average is about 384,979 km",
+      "Does not say whether the distance is centre to centre"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-science-moon-facts",
+    "title": "Moon Facts",
+    "publisher": "NASA Science",
+    "url": "https://science.nasa.gov/moon/facts/",
+    "published": "2026-02-12",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction and Orbit sections",
+    "values": [
+      {
+        "quantity": "Distance, introduction",
+        "value": 385000,
+        "unit": "km",
+        "note": "About 239,000 mi"
+      },
+      {
+        "quantity": "Distance, size and distance section",
+        "value": 384400,
+        "unit": "km",
+        "note": "238,855 mi"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "One page gives two rounded averages, 385,000 and 384,400 km"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-atmosphere-layers",
+    "title": "Earth's Atmosphere: A Multi-layered Cake",
+    "publisher": "NASA Science",
+    "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/",
+    "published": "2019-10-02",
+    "retrieved": "2026-12-16",
+    "locator": "The Edge of Outer Space; page modified 2024-10-22",
+    "values": [
+      {
+        "quantity": "Karman line",
+        "value": 100,
+        "unit": "km",
+        "note": "62 mi"
+      }
+    ],
+    "definition": "\"most scientists use a delineation known as the Karman line, located 100 kilometers (62 miles) above Earth's surface\"",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "A convention, not a physical edge",
+      "The FAI statement itself refused access (403) and was not read"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-2018-edge-of-space",
+    "title": "The edge of space: Revisiting the Karman Line",
+    "publisher": "J. C. McDowell, arXiv",
+    "url": "https://arxiv.org/abs/1807.07894",
+    "published": "2018-07",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract",
+    "values": [
+      {
+        "quantity": "Proposed boundary",
+        "value": 80,
+        "unit": "km",
+        "note": "Instead of 100 km"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved (the author); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Only the abstract was read",
+      "DISAGREES with the 100 km convention"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-iss-facts-and-figures",
+    "title": "Space Station Facts and Figures",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Facts list and Size and Mass",
+    "values": [
+      {
+        "quantity": "End-to-end width",
+        "value": 109,
+        "unit": "m",
+        "note": "356 ft; tip to tip across the solar arrays"
+      },
+      {
+        "quantity": "Truss length",
+        "value": 94,
+        "unit": "m",
+        "note": "310 ft; DISAGREES with \"truss width 109 m\""
+      },
+      {
+        "quantity": "Solar array length, across both aligned arrays",
+        "value": 73,
+        "unit": "m",
+        "note": "239 ft"
+      },
+      {
+        "quantity": "Pressurized module length",
+        "value": 67,
+        "unit": "m",
+        "note": "218 ft along the major axis"
+      },
+      {
+        "quantity": "Solar arrays",
+        "value": 8,
+        "unit": "",
+        "note": "Main array wings"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-iss-reference",
+    "title": "International Space Station",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/reference/international-space-station/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "ISS characteristics; page undated",
+    "values": [
+      {
+        "quantity": "Altitude, lower bound",
+        "value": 370,
+        "unit": "km",
+        "note": "200 nmi"
+      },
+      {
+        "quantity": "Altitude, upper bound",
+        "value": 460,
+        "unit": "km",
+        "note": "250 nmi"
+      },
+      {
+        "quantity": "Inclination",
+        "value": 51.6,
+        "unit": "deg",
+        "note": ""
+      },
+      {
+        "quantity": "Width across arrays",
+        "value": 109,
+        "unit": "m",
+        "note": "Converted on the page to 358 ft, not 356"
+      },
+      {
+        "quantity": "Length",
+        "value": 51,
+        "unit": "m",
+        "note": "Forward end of PMA2 to aft end of the Service Module"
+      },
+      {
+        "quantity": "Solar array area",
+        "value": 2247,
+        "unit": "m2",
+        "note": "Another NASA page gives 2,500 m2"
+      },
+      {
+        "quantity": "Planned operation until at least",
+        "value": 2030,
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Page text predates late 2026"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-iss-blog-2026-12",
+    "title": "Space Station blog, December 2026",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/blogs/spacestation/2026/12/",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-16",
+    "locator": "Entries of 14 and 15 December 2026",
+    "values": [
+      {
+        "quantity": "Expedition aboard",
+        "value": 75,
+        "unit": "",
+        "note": "Research and spacewalk preparation under way"
+      }
+    ],
+    "definition": "Shows the station was crewed and operating on 15 December 2026.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "celestrak-iss-tle",
+    "title": "ISS (ZARYA) orbital elements, NORAD 25544",
+    "publisher": "CelesTrak",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-16",
+    "locator": "Element set with epoch day 349.84 of 2026",
+    "values": [
+      {
+        "quantity": "Mean motion",
+        "value": 15.49886674,
+        "unit": "rev/day",
+        "note": ""
+      },
+      {
+        "quantity": "Inclination",
+        "value": 51.6313,
+        "unit": "deg",
+        "note": ""
+      },
+      {
+        "quantity": "Mean altitude over a 6,371.0 km sphere",
+        "value": 424.2,
+        "unit": "km",
+        "note": "Computed from the mean motion"
+      },
+      {
+        "quantity": "Perigee above the equatorial radius",
+        "value": 412,
+        "unit": "km",
+        "note": "Computed"
+      },
+      {
+        "quantity": "Apogee above the equatorial radius",
+        "value": 422,
+        "unit": "km",
+        "note": "Computed"
+      }
+    ],
+    "definition": "",
+    "license": "CelesTrak terms not checked; figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Elements change daily; the altitude is a snapshot"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-iss-irosa-2023",
+    "title": "Spacewalkers Finish Installing Roll-Out Solar Array",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/blogs/spacestation/2023/06/15/nasa-spacewalkers-finish-installing-roll-out-solar-array/",
+    "published": "2023-06-15",
+    "retrieved": "2026-12-16",
+    "locator": "Description of the new array",
+    "values": [
+      {
+        "quantity": "Original array wing, length",
+        "value": 112,
+        "unit": "ft",
+        "note": "34.1 m"
+      },
+      {
+        "quantity": "Original array wing, width",
+        "value": 39,
+        "unit": "ft",
+        "note": "11.9 m"
+      },
+      {
+        "quantity": "iROSA array, length",
+        "value": 18.2,
+        "unit": "m",
+        "note": "60 ft"
+      },
+      {
+        "quantity": "iROSA array, width",
+        "value": 6,
+        "unit": "m",
+        "note": "20 ft"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "The number of iROSA arrays fitted by December 2026 was not checked",
+      "A NASA podcast gives the old wings as 115 x 38 ft (search snippet)"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-human-spaceflight-factsheet",
+    "title": "Human Spaceflight Factsheet",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/human-spaceflight-factsheet/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "International Space Station paragraph",
+    "values": [
+      {
+        "quantity": "Altitude",
+        "value": 400,
+        "unit": "km",
+        "note": "Printed as \"approximately 200 nautical miles (400 km)\"; 200 nmi is 370 km"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "The printed unit conversion is loose"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "gps-gov-space-segment",
+    "title": "Space Segment",
+    "publisher": "GPS.gov, US government",
+    "url": "https://www.gps.gov/space-segment",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Constellation arrangement",
+    "values": [
+      {
+        "quantity": "GPS altitude",
+        "value": 20200,
+        "unit": "km",
+        "note": "12,550 mi, medium Earth orbit"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Approximate"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "esa-types-of-orbits",
+    "title": "Types of orbits",
+    "publisher": "European Space Agency",
+    "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "GEO and LEO sections",
+    "values": [
+      {
+        "quantity": "Geostationary altitude",
+        "value": 35786,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Upper limit of low Earth orbit",
+        "value": 2000,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Highest usual altitude for airliners",
+        "value": 12,
+        "unit": "km",
+        "note": "\"most commercial aeroplanes do not fly higher than approximately 12 km\""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved (ESA); figures cited as facts",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "space-com-starlink-lowering",
+    "title": "SpaceX lowering orbits of 4,400 Starlink satellites",
+    "publisher": "Space.com",
+    "url": "https://www.space.com/space-exploration/satellites/spacex-lowering-orbits-of-4-400-starlink-satellites-for-safetys-sake",
+    "published": "2026-01-02",
+    "retrieved": "2026-12-16",
+    "locator": "Body text",
+    "values": [
+      {
+        "quantity": "Altitude before 2026",
+        "value": 550,
+        "unit": "km",
+        "note": "About 4,400 satellites"
+      },
+      {
+        "quantity": "Planned altitude by the end of 2026",
+        "value": 480,
+        "unit": "km",
+        "note": "DISAGREES with a present-tense 550 km"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved (Future US); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Reports a plan; completion by December 2026 was not confirmed",
+      "Starlink's own page has no altitude in its served HTML"
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "ses-o3b-mpower-factsheet",
+    "title": "O3b mPOWER press factsheet",
+    "publisher": "SES",
+    "url": "https://www.ses.com/sites/default/files/2025-07/SES_O3bmPOWER_PressFactsheet_EN_2025-1.pdf",
+    "published": "2025-07",
+    "retrieved": "2026-12-16",
+    "locator": "Factsheet text",
+    "values": [
+      {
+        "quantity": "O3b mPOWER orbital altitude",
+        "value": 8000,
+        "unit": "km",
+        "note": "Equatorial medium Earth orbit; third-party pages give about 8,062 km"
+      }
+    ],
+    "definition": null,
+    "license": "All rights reserved (SES); only facts used",
+    "redistributable": false,
+    "limitations": [
+      "Seen as a search result extract, not read in full"
+    ],
+    "verifiedBy": "search snippet"
+  },
+  {
+    "id": "newspaceeconomy-constellations-2026",
+    "title": "Satellite mega-constellations market landscape 2026",
+    "publisher": "New Space Economy",
+    "url": "https://newspaceeconomy.ca/2026/11/09/satellite-mega-constellations-market-landscape-2026/",
+    "published": "2026-11-09",
+    "retrieved": "2026-12-16",
+    "locator": "Section on Eutelsat OneWeb",
+    "values": [
+      {
+        "quantity": "OneWeb orbital altitude",
+        "value": 1200,
+        "unit": "km",
+        "note": "12 near-polar planes"
+      },
+      {
+        "quantity": "OneWeb inclination",
+        "value": 87.9,
+        "unit": "deg",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "All rights reserved; only facts used",
+    "redistributable": false,
+    "limitations": [
+      "Secondary source, seen as a search result extract"
+    ],
+    "verifiedBy": "search snippet"
+  }
+]

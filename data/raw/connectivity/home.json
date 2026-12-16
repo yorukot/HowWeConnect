@@ -1,0 +1,1437 @@
+{
+  "title": "How homes in Taiwan are connected: facts and dimensions for modelling",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Open: wall plate size in Taiwan (no source), outer housing of the SC plug (no open drawing with numbers), size of the terminals that Chunghwa Telecom installs.",
+  "conventions": [
+    "value is in the unit given, as printed in the source or converted from a printed metric value in cm or m; the note says so if it was read from a drawing or calculated.",
+    "tolerance: 'reference value' and 'reference only' are the words of the drawing. 'not stated' means that the data sheet prints one number without a tolerance.",
+    "source is an id in data/sources/connectivity-home.json. A null source means that no source was found: the line is an assumption and must not be quoted.",
+    "value null in dimensions means not found.",
+    "status of a fact: measured, survey, rule, company statement or our calculation.",
+    "Product data sheets serve to get the size right. The models on screen are generic: no maker's shape, name or logo."
+  ],
+  "facts": [
+    {
+      "id": "fixed-total",
+      "source": "ncc-broadband-accounts",
+      "quantity": "Fixed broadband accounts",
+      "value": "7472601",
+      "unit": "accounts",
+      "status": "measured",
+      "reference": "Row 115/10, column 小計_固網（有線）寬頻帳號數",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": null,
+      "notes": "The four kinds below add up to this number."
+    },
+    {
+      "id": "fixed-fttx",
+      "source": "ncc-broadband-accounts",
+      "quantity": "FTTx accounts",
+      "value": "4773033",
+      "unit": "accounts",
+      "status": "measured",
+      "reference": "Row 115/10, column FTTX",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": null,
+      "notes": "The file does not define FTTx. Chunghwa Telecom uses the word for fibre to the home, to the building and to a street cabinet with copper for the rest."
+    },
+    {
+      "id": "fixed-cable",
+      "source": "ncc-broadband-accounts",
+      "quantity": "Cable modem accounts",
+      "value": "2503325",
+      "unit": "accounts",
+      "status": "measured",
+      "reference": "Row 115/10, column Cable_Modem",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": null,
+      "notes": "Fibre to a node, coaxial cable to the flat."
+    },
+    {
+      "id": "fixed-adsl",
+      "source": "ncc-broadband-accounts",
+      "quantity": "ADSL accounts",
+      "value": "195019",
+      "unit": "accounts",
+      "status": "measured",
+      "reference": "Row 115/10, column ADSL",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": null,
+      "notes": ""
+    },
+    {
+      "id": "fixed-leased",
+      "source": "ncc-broadband-accounts",
+      "quantity": "Leased line accounts",
+      "value": "1224",
+      "unit": "accounts",
+      "status": "measured",
+      "reference": "Row 115/10, column Leased_Line",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": null,
+      "notes": ""
+    },
+    {
+      "id": "fixed-fttx-share",
+      "source": "ncc-broadband-accounts",
+      "quantity": "FTTx, share of fixed broadband accounts",
+      "value": "63.9",
+      "unit": "percent",
+      "status": "our calculation",
+      "reference": "4,773,033 / 7,472,601",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": "7,472,601 accounts",
+      "notes": "Say \"almost two thirds\"."
+    },
+    {
+      "id": "fixed-cable-share",
+      "source": "ncc-broadband-accounts",
+      "quantity": "Cable modem, share of fixed broadband accounts",
+      "value": "33.5",
+      "unit": "percent",
+      "status": "our calculation",
+      "reference": "2,503,325 / 7,472,601",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": "7,472,601 accounts",
+      "notes": "Say \"one third\"."
+    },
+    {
+      "id": "fixed-adsl-share",
+      "source": "ncc-broadband-accounts",
+      "quantity": "ADSL, share of fixed broadband accounts",
+      "value": "2.6",
+      "unit": "percent",
+      "status": "our calculation",
+      "reference": "195,019 / 7,472,601",
+      "period": "October 2026",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": "7,472,601 accounts",
+      "notes": ""
+    },
+    {
+      "id": "fixed-fttx-share-2025",
+      "source": "ncc-broadband-accounts",
+      "quantity": "FTTx, share of fixed broadband accounts, a year earlier",
+      "value": "63.3",
+      "unit": "percent",
+      "status": "our calculation",
+      "reference": "Row 114/10: 4,580,590 / 7,235,779",
+      "period": "October 2025",
+      "population": "Taiwan, fixed (wired) broadband accounts, homes and businesses",
+      "denominator": "7,235,779 accounts",
+      "notes": ""
+    },
+    {
+      "id": "cht-broadband",
+      "source": "cht-annual-report-2025",
+      "quantity": "Broadband subscribers of Chunghwa Telecom",
+      "value": "4.45",
+      "unit": "million",
+      "status": "company statement",
+      "reference": "PDF p. 8 and 137",
+      "period": "31 December 2025",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "54.8 percent of broadband access subscribers in Taiwan."
+    },
+    {
+      "id": "cht-fttx",
+      "source": "cht-annual-report-2025",
+      "quantity": "FTTx subscribers of Chunghwa Telecom",
+      "value": "3.93",
+      "unit": "million",
+      "status": "company statement",
+      "reference": "PDF p. 8",
+      "period": "31 December 2025",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "Includes Ethernet and VDSL at the end of the line (PDF p. 131)."
+    },
+    {
+      "id": "home-fixed-2026",
+      "source": "twnic-2026",
+      "quantity": "People who say they can use fixed broadband at home",
+      "value": "74.56",
+      "unit": "percent",
+      "status": "survey",
+      "reference": "Table 4-7, PDF p. 64",
+      "period": "25 August to 10 September 2026",
+      "population": "Taiwan, aged 18 or older, 2,152 respondents",
+      "denominator": "All respondents, with and without Internet use",
+      "notes": "Asked by telephone. A statement about people, not about homes."
+    },
+    {
+      "id": "room-cores",
+      "source": "building-rule-2021",
+      "quantity": "A new building needs a telecommunications room above this number of fibre cores on the subscriber side",
+      "value": "48",
+      "unit": "cores",
+      "status": "rule",
+      "reference": "Article 9, item 1",
+      "period": "In force since 22 February 2021",
+      "population": "New buildings in Taiwan",
+      "denominator": null,
+      "notes": "Also needed with 5 or more storeys above ground, a basement and more than 20 telephone pairs."
+    },
+    {
+      "id": "room-area",
+      "source": "building-rule-2021",
+      "quantity": "Smallest telecommunications room (49 to 96 fibre cores)",
+      "value": "3.6",
+      "unit": "square metres",
+      "status": "rule",
+      "reference": "Appendix 1",
+      "period": "In force since 22 February 2021",
+      "population": "New buildings in Taiwan",
+      "denominator": null,
+      "notes": "At least 2.1 m high, narrowest side at least 1.5 m."
+    }
+  ],
+  "statements": [
+    {
+      "id": "ethernet",
+      "topic": "Ethernet",
+      "text": "Ethernet is the common standard for wired networks in homes and offices. Here it is the cable between the computer and the router.",
+      "source": "ieee-802-3",
+      "reference": "Scope of IEEE 802.3-2022",
+      "quote": "This standard defines Ethernet local area, access, and metropolitan area networks."
+    },
+    {
+      "id": "wifi",
+      "topic": "Wi-Fi",
+      "text": "Wi-Fi is a radio connection over a short distance, within a home or a building. It follows the standard IEEE 802.11.",
+      "source": "ieee-802-11",
+      "reference": "Scope of IEEE 802.11-2024",
+      "quote": "wireless connectivity for fixed, portable, and moving stations (STAs) within a local area"
+    },
+    {
+      "id": "router",
+      "topic": "Router",
+      "text": "A router joins networks and passes data on from one to the other. The box at home usually also contains a small switch for cables and a Wi-Fi access point.",
+      "source": "rfc-1812",
+      "reference": "Section 2.2.3; Ethernet ports and Wi-Fi in one box: data sheets of the routers listed here",
+      "quote": "A router connects to two or more logical interfaces"
+    },
+    {
+      "id": "ont",
+      "topic": "Optical network terminal (ONT)",
+      "text": "The optical network terminal ends the provider's optical fibre in the home. It changes light into electrical signals for the Ethernet cable, and back.",
+      "source": "itu-t-g984-1",
+      "reference": "Definition 3.2.8, PDF p. 8; that the terminal converts light into electrical signals: wikipedia-fttx",
+      "quote": "A single subscriber device that terminates any one of the distributed (leaf) endpoints of an ODN"
+    },
+    {
+      "id": "ftth",
+      "topic": "Fibre to the home (FTTH)",
+      "text": "Fibre to the home means that the optical fibre runs all the way into the flat or house. With fibre to the building it ends in the building, and another cable covers the rest.",
+      "source": "itu-t-g984-1",
+      "reference": "Abbreviations, p. 3, and Figure 1, p. 4; the glossary in cht-annual-report-2025-zh, PDF p. 181, has the same pair: FTTB 光纖到大樓, FTTH 光纖到府"
+    },
+    {
+      "id": "wifi-is-not-internet",
+      "topic": "Wi-Fi and Internet access",
+      "text": "Wi-Fi only reaches the router. A laptop can be connected to Wi-Fi and still have no Internet access.",
+      "source": "microsoft-wifi-help",
+      "reference": "Section: You're connected to Wi-Fi, but no Internet connection is detected",
+      "quote": "Your Windows PC is connected to your local network but isn’t connected to the Internet."
+    },
+    {
+      "id": "separate-or-one",
+      "topic": "Terminal and router",
+      "text": "In Taiwan the terminal and the Wi-Fi router are often two devices joined by an Ethernet cable. Some terminals and modems have Wi-Fi built in.",
+      "source": "cht-hinet-faq",
+      "reference": "家用Wi-Fi; also cht-home-guide, cht-wx3400-manual, kbro-wifi-modem",
+      "quote": "惟主機AP須與數據機/外接式AP(具PPPoE功能)以實體網路線連接"
+    },
+    {
+      "id": "street-to-flat",
+      "topic": "From the street to the flat",
+      "text": "In a new building the cable enters through a conduit, underground or overhead, and ends in a telecommunications room or a main distribution box. From there fibre runs up the riser, through distribution boxes, to a wiring box in each flat.",
+      "source": "building-rule-2021",
+      "reference": "Articles 3, 8 and 9"
+    },
+    {
+      "id": "older-buildings",
+      "topic": "Older buildings",
+      "text": "Many older buildings were wired with copper only, and their conduits have little room for fibre.",
+      "source": "ncc-fibre-loop-study-2013",
+      "reference": "PDF p. 150",
+      "quote": "故大部份建築物僅預配銅絞線電纜"
+    }
+  ],
+  "arrangement": [
+    {
+      "item": "Order of the devices",
+      "text": "Fibre, terminal, Ethernet cable, Wi-Fi router, Ethernet cable, desktop computer. The laptop reaches the router by Wi-Fi.",
+      "basis": "source",
+      "source": "cht-wx3400-manual",
+      "reference": "Step 1, picture 2, steps 4 and 5"
+    },
+    {
+      "item": "Ports",
+      "text": "Terminal LAN (yellow) to router WAN (blue). Router LAN (yellow) to the computer.",
+      "basis": "source",
+      "source": "cht-wx3400-manual",
+      "reference": "Step 1, steps 4 and 5"
+    },
+    {
+      "item": "Lamps on the terminal",
+      "text": "POWER, PON, ALARM, LAN1, LAN2, LAN3, LAN4, 2.4G, 5G, from left to right. Steady green or blue is normal, red is a fault.",
+      "basis": "source",
+      "source": "cht-home-guide",
+      "reference": "Step 1, picture (a drawing, not a photograph)"
+    },
+    {
+      "item": "Place of the router",
+      "text": "As high and as central as possible, near open doors, 5 to 10 cm free behind the vents, away from metal and dense walls.",
+      "basis": "source",
+      "source": "cht-wg620443-manual",
+      "reference": "Printed p. 2 (PDF 3)"
+    },
+    {
+      "item": "Place of the terminal",
+      "text": "On a low cabinet or shelf near the entrance or in the living room, next to a power socket, where the fibre comes out of the in-flat wiring box or the wall.",
+      "basis": "assumption",
+      "source": null,
+      "reference": "No source found for the usual place in Taiwanese flats"
+    },
+    {
+      "item": "Cable to the desk",
+      "text": "Along the skirting and up behind the desk, 5 to 10 m. Bends with a radius of 25 mm or more.",
+      "basis": "assumption",
+      "source": "belden-2412",
+      "reference": "Bend radius only; route and length are ours"
+    }
+  ],
+  "dimensions": [
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Width",
+      "value": 11.684,
+      "unit": "mm",
+      "tolerance": "reference value; the limits are set by gauges",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Height of the front part that enters the jack, without the latch",
+      "value": 6.604,
+      "unit": "mm",
+      "tolerance": "reference value; the limits are set by gauges",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Height of the rear body, without the latch",
+      "value": 8.001,
+      "unit": "mm",
+      "tolerance": "maximum",
+      "source": "fcc-68-500",
+      "reference": "Notes to Figure 68.500(c)(2), p. 404 (PDF 16)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Length of the body",
+      "value": 23.114,
+      "unit": "mm",
+      "tolerance": "maximum for a standard plug",
+      "source": "fcc-68-500",
+      "reference": "Notes to Figure 68.500(c)(2), p. 404 (PDF 16)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Length of a real Cat 6 plug, body only",
+      "value": 21.46,
+      "unit": "mm",
+      "tolerance": "reference only",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Length of a real Cat 6 plug, with the nose of the latch",
+      "value": 22.48,
+      "unit": "mm",
+      "tolerance": "reference only",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Length of the lower front part up to the step",
+      "value": 13.51,
+      "unit": "mm",
+      "tolerance": "reference only",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1",
+      "note": "FCC asks for at least 12.319 from datum A."
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Latch length from datum A",
+      "value": 14.605,
+      "unit": "mm",
+      "tolerance": "minimum; at most 15.875 preferred",
+      "source": "fcc-68-500",
+      "reference": "Notes to Figure 68.500(c)(2), p. 404 (PDF 16)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Latch width, wide part at the front",
+      "value": 6.096,
+      "unit": "mm",
+      "tolerance": "±0.0762",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Latch width, narrow lever",
+      "value": 3.2512,
+      "unit": "mm",
+      "tolerance": "±0.127",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Distance from datum A to the latching step",
+      "value": 5.8928,
+      "unit": "mm",
+      "tolerance": "±0.127",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Depth of the latching step below the body",
+      "value": 2.7686,
+      "unit": "mm",
+      "tolerance": "±0.1016",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Contact pitch",
+      "value": 1.02,
+      "unit": "mm",
+      "tolerance": "reference only; FCC places the slots at 0.508, 1.524, 2.540 and 3.556 from the centre, each ±0.0508",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1; Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Contact slot width",
+      "value": 0.5588,
+      "unit": "mm",
+      "tolerance": "reference value",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Edge radius at the sides",
+      "value": 0.508,
+      "unit": "mm",
+      "tolerance": "±0.127",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(c)(2)(i), p. 402 (PDF 14)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Cable opening at the rear, width",
+      "value": 10.01,
+      "unit": "mm",
+      "tolerance": "reference only",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Cable opening at the rear, height",
+      "value": 3.96,
+      "unit": "mm",
+      "tolerance": "reference only",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Opening width",
+      "value": 11.9126,
+      "unit": "mm",
+      "tolerance": "reference value; the limits are set by gauges",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Opening height, without the latch channel",
+      "value": 6.8326,
+      "unit": "mm",
+      "tolerance": "reference value; the limits are set by gauges",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Opening height from the contact side to the latch step",
+      "value": "8.382 to 8.6614",
+      "unit": "mm",
+      "tolerance": "range",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Latch channel width, wide part",
+      "value": 6.2992,
+      "unit": "mm",
+      "tolerance": "±0.0762",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Latch channel width, narrow part",
+      "value": 4.064,
+      "unit": "mm",
+      "tolerance": "±0.127",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Depth of the catch behind the front face",
+      "value": 1.397,
+      "unit": "mm",
+      "tolerance": "minimum",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "8P8C jack (RJ45)",
+      "part": "Distance from the catch to datum A",
+      "value": 6.7564,
+      "unit": "mm",
+      "tolerance": "+0.1016 / −0.0762",
+      "source": "fcc-68-500",
+      "reference": "Figure 68.500(d)(2)(i), p. 409 (PDF 21)"
+    },
+    {
+      "object": "Wi-Fi router A (four fixed antennas)",
+      "part": "Width",
+      "value": 260.2,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-archer-ax55",
+      "reference": "Specifications, 體積 (W×D×H)"
+    },
+    {
+      "object": "Wi-Fi router A (four fixed antennas)",
+      "part": "Depth",
+      "value": 135.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-archer-ax55",
+      "reference": "Specifications, 體積 (W×D×H)",
+      "note": "Port order as the maker numbers it on the sister model: Reset, WPS/Wi-Fi, four LAN, one WAN, power switch, power socket."
+    },
+    {
+      "object": "Wi-Fi router A (four fixed antennas)",
+      "part": "Height of the body",
+      "value": 38.6,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-archer-ax55",
+      "reference": "Specifications, 體積 (W×D×H)"
+    },
+    {
+      "object": "Wi-Fi router C (external antennas)",
+      "part": "Width",
+      "value": 192,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax52",
+      "reference": "Tech specs, WxDxH",
+      "note": "One WAN port and three LAN ports."
+    },
+    {
+      "object": "Wi-Fi router C (external antennas)",
+      "part": "Depth",
+      "value": 126.3,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax52",
+      "reference": "Tech specs, WxDxH"
+    },
+    {
+      "object": "Wi-Fi router C (external antennas)",
+      "part": "Height of the body",
+      "value": 47.5,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax52",
+      "reference": "Tech specs, WxDxH"
+    },
+    {
+      "object": "Laptop, 14 inch, A",
+      "part": "Width",
+      "value": 315.9,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkpad-t14-gen5",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Laptop, 14 inch, A",
+      "part": "Depth",
+      "value": 223.7,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkpad-t14-gen5",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Laptop, 14 inch, A",
+      "part": "Height, closed",
+      "value": 17.7,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkpad-t14-gen5",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Laptop, 14 inch, A",
+      "part": "Trackpad, width",
+      "value": 115,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkpad-t14-gen5",
+      "reference": "PSREF, Trackpad"
+    },
+    {
+      "object": "Laptop, 14 inch, A",
+      "part": "Trackpad, depth",
+      "value": 60,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkpad-t14-gen5",
+      "reference": "PSREF, Trackpad"
+    },
+    {
+      "object": "Laptop, 14 inch, B",
+      "part": "Width",
+      "value": 312.6,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "apple-macbook-pro-14",
+      "reference": "Tech specs, Size and Weight"
+    },
+    {
+      "object": "Laptop, 14 inch, B",
+      "part": "Depth",
+      "value": 221.2,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "apple-macbook-pro-14",
+      "reference": "Tech specs, Size and Weight"
+    },
+    {
+      "object": "Laptop, 14 inch, B",
+      "part": "Height, closed",
+      "value": 15.5,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "apple-macbook-pro-14",
+      "reference": "Tech specs, Size and Weight"
+    },
+    {
+      "object": "Smartphone, 6.1 inch",
+      "part": "Height",
+      "value": 147.6,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "apple-iphone-16",
+      "reference": "Tech specs, Size and Weight"
+    },
+    {
+      "object": "Smartphone, 6.1 inch",
+      "part": "Width",
+      "value": 71.6,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "apple-iphone-16",
+      "reference": "Tech specs, Size and Weight"
+    },
+    {
+      "object": "Smartphone, 6.1 inch",
+      "part": "Thickness",
+      "value": 7.8,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "apple-iphone-16",
+      "reference": "Tech specs, Size and Weight"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Width",
+      "value": 611.9,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Depth with stand",
+      "value": 204.5,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Height with stand, lowest",
+      "value": 389.3,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Height with stand, highest",
+      "value": 544.3,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Depth of the head",
+      "value": 50.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Height of the head",
+      "value": 362.5,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Visible area, width",
+      "value": 597.9,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Display"
+    },
+    {
+      "object": "Monitor, 27 inch",
+      "part": "Visible area, height",
+      "value": 336.3,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-thinkvision-t27i-30",
+      "reference": "PSREF, Display"
+    },
+    {
+      "object": "Desktop computer, tower",
+      "part": "Width",
+      "value": 145,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-neo-50t-gen4",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Desktop computer, tower",
+      "part": "Depth",
+      "value": 294,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-neo-50t-gen4",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Desktop computer, tower",
+      "part": "Height",
+      "value": 340,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-neo-50t-gen4",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Desktop computer, small form factor",
+      "part": "Width",
+      "value": 100,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-neo-50s-gen4",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Desktop computer, small form factor",
+      "part": "Depth",
+      "value": 308,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-neo-50s-gen4",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "Desktop computer, small form factor",
+      "part": "Height",
+      "value": 274.8,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "lenovo-neo-50s-gen4",
+      "reference": "PSREF, Mechanical, Dimensions (WxDxH)"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Latch, from the front of the body to its free end",
+      "value": 15.79,
+      "unit": "mm",
+      "tolerance": "reference",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1, side view"
+    },
+    {
+      "object": "8P8C plug (RJ45)",
+      "part": "Height at the contacts",
+      "value": 7.26,
+      "unit": "mm",
+      "tolerance": "reference",
+      "source": "molex-44915",
+      "reference": "Drawing SD-44915-001, sheet 1, side view"
+    },
+    {
+      "object": "Wi-Fi router B (four external antennas)",
+      "part": "Width",
+      "value": 230,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax55",
+      "reference": "Tech specs, Product Dimensions, WxDxH"
+    },
+    {
+      "object": "Wi-Fi router B (four external antennas)",
+      "part": "Depth",
+      "value": 134,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax55",
+      "reference": "Tech specs, Product Dimensions, WxDxH"
+    },
+    {
+      "object": "Wi-Fi router B (four external antennas)",
+      "part": "Height of the body",
+      "value": 56,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax55",
+      "reference": "Tech specs, Product Dimensions, WxDxH"
+    },
+    {
+      "object": "Wi-Fi router B (four external antennas)",
+      "part": "Outer width",
+      "value": 235,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax55",
+      "reference": "Tech specs, Product Dimensions, first line",
+      "note": "The page prints two sizes without labels. We read the larger one as the size with antennas upright."
+    },
+    {
+      "object": "Wi-Fi router B (four external antennas)",
+      "part": "Outer depth",
+      "value": 145,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax55",
+      "reference": "Tech specs, Product Dimensions, first line",
+      "note": "The page prints two sizes without labels. We read the larger one as the size with antennas upright."
+    },
+    {
+      "object": "Wi-Fi router B (four external antennas)",
+      "part": "Outer height",
+      "value": 210,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "asus-rt-ax55",
+      "reference": "Tech specs, Product Dimensions, first line",
+      "note": "The page prints two sizes without labels. We read the larger one as the size with antennas upright."
+    },
+    {
+      "object": "Wi-Fi router A (four fixed antennas)",
+      "part": "Antenna",
+      "value": 141.2,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-archer-ax23",
+      "reference": "Size and ports, item 3",
+      "note": "From a sister model with the same footprint (260.2 × 135 mm). The page does not say whether this is the length of the antenna or the height above the table."
+    },
+    {
+      "object": "ONT A (four LAN, two telephone ports)",
+      "part": "Width",
+      "value": 196,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "zhone-2424gn",
+      "reference": "Data sheet, p. 2, Hardware, Dimensions",
+      "note": "One SC/APC, four RJ45 LAN, two RJ11 telephone, 12 V barrel socket, recessed reset, power switch. Closest in layout to the terminal in Chunghwa Telecom's guide."
+    },
+    {
+      "object": "ONT A (four LAN, two telephone ports)",
+      "part": "Depth",
+      "value": 130,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "zhone-2424gn",
+      "reference": "Data sheet, p. 2, Hardware, Dimensions"
+    },
+    {
+      "object": "ONT A (four LAN, two telephone ports)",
+      "part": "Height",
+      "value": 35,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "zhone-2424gn",
+      "reference": "Data sheet, p. 2, Hardware, Dimensions"
+    },
+    {
+      "object": "ONT B (four LAN, Wi-Fi)",
+      "part": "Width",
+      "value": 140.8,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "ubiquiti-uf-wifi6",
+      "reference": "Data sheet, p. 2, Mechanical",
+      "note": "One SC/APC, four RJ45 LAN. The data sheet does not say which of the three numbers is width, depth or height; the order is our reading."
+    },
+    {
+      "object": "ONT B (four LAN, Wi-Fi)",
+      "part": "Depth",
+      "value": 141.5,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "ubiquiti-uf-wifi6",
+      "reference": "Data sheet, p. 2, Mechanical"
+    },
+    {
+      "object": "ONT B (four LAN, Wi-Fi)",
+      "part": "Height",
+      "value": 31.65,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "ubiquiti-uf-wifi6",
+      "reference": "Data sheet, p. 2, Mechanical"
+    },
+    {
+      "object": "ONT C (one LAN)",
+      "part": "Width",
+      "value": 95.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-xz000-g3",
+      "reference": "Specifications, Dimensions (W x D x H)",
+      "note": "One SC/APC, one RJ45. Lamps or labels shown on the page: POWER, LAN, PON; button RESET."
+    },
+    {
+      "object": "ONT C (one LAN)",
+      "part": "Depth",
+      "value": 75.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-xz000-g3",
+      "reference": "Specifications, Dimensions (W x D x H)"
+    },
+    {
+      "object": "ONT C (one LAN)",
+      "part": "Height",
+      "value": 29.3,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-xz000-g3",
+      "reference": "Specifications, Dimensions (W x D x H)"
+    },
+    {
+      "object": "ONT D (one LAN, upright)",
+      "part": "Width",
+      "value": 102.7,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-tx-6610",
+      "reference": "Specifications, Dimensions (W x D x H)"
+    },
+    {
+      "object": "ONT D (one LAN, upright)",
+      "part": "Depth",
+      "value": 37.9,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-tx-6610",
+      "reference": "Specifications, Dimensions (W x D x H)"
+    },
+    {
+      "object": "ONT D (one LAN, upright)",
+      "part": "Height",
+      "value": 106.9,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tplink-tx-6610",
+      "reference": "Specifications, Dimensions (W x D x H)"
+    },
+    {
+      "object": "Cat 6 patch cable",
+      "part": "Outer diameter",
+      "value": 6.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tripplite-n201",
+      "reference": "Data sheet, Cable Outer Diameter (OD)"
+    },
+    {
+      "object": "Cat 6 patch cable",
+      "part": "Length of a short patch cable",
+      "value": 914,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "tripplite-n201",
+      "reference": "Data sheet, Cable Length 91.4 cm",
+      "note": "Sold by the foot or metre. The length in the scene follows from the route, not from a standard."
+    },
+    {
+      "object": "Cat 6 patch cable",
+      "part": "Moulded plug with strain relief, width",
+      "value": 13.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "startech-n6patch3",
+      "reference": "Data sheet, Product Width"
+    },
+    {
+      "object": "Cat 6 patch cable",
+      "part": "Moulded plug with strain relief, height",
+      "value": 16.0,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "startech-n6patch3",
+      "reference": "Data sheet, Product Height",
+      "note": "Includes the latch guard."
+    },
+    {
+      "object": "Cat 6 installation cable",
+      "part": "Outer diameter",
+      "value": 5.69,
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "belden-2412",
+      "reference": "Technical data, Overall Cable Diameter"
+    },
+    {
+      "object": "Cat 6 installation cable",
+      "part": "Minimum bend radius, at rest",
+      "value": 25,
+      "unit": "mm",
+      "tolerance": "minimum",
+      "source": "belden-2412",
+      "reference": "Technical data, Bend Radius, Stationary Min.",
+      "note": "About four times the diameter. Good for the patch cable in the scene too."
+    },
+    {
+      "object": "Cat 6 installation cable",
+      "part": "Minimum bend radius, while pulling",
+      "value": 57.2,
+      "unit": "mm",
+      "tolerance": "minimum",
+      "source": "belden-2412",
+      "reference": "Technical data, Bend Radius, Installation Min."
+    },
+    {
+      "object": "Indoor fibre drop cable, flat, one fibre",
+      "part": "Width",
+      "value": 2.0,
+      "unit": "mm",
+      "tolerance": "±0.2",
+      "source": "ufoc-lfc",
+      "reference": "Data sheet LFC_CH-03, Cable Outside Diameter",
+      "note": "White sheath, two steel wires, one fibre between them. Made in Hsinchu for use inside buildings."
+    },
+    {
+      "object": "Indoor fibre drop cable, flat, one fibre",
+      "part": "Thickness",
+      "value": 1.6,
+      "unit": "mm",
+      "tolerance": "±0.2",
+      "source": "ufoc-lfc",
+      "reference": "Data sheet LFC_CH-03, Cable Outside Diameter"
+    },
+    {
+      "object": "Indoor fibre drop cable, flat, one fibre",
+      "part": "Minimum bend radius, no load",
+      "value": 30,
+      "unit": "mm",
+      "tolerance": "minimum; the sheet says 15 times the cable diameter",
+      "source": "ufoc-lfc",
+      "reference": "Data sheet LFC_CH-03, Min. Bend Radius",
+      "note": "Calculated with the 2.0 mm side."
+    },
+    {
+      "object": "Indoor fibre drop cable, flat, one fibre",
+      "part": "Minimum bend radius, under load",
+      "value": 60,
+      "unit": "mm",
+      "tolerance": "minimum; the sheet says 30 times the cable diameter",
+      "source": "ufoc-lfc",
+      "reference": "Data sheet LFC_CH-03, Min. Bend Radius",
+      "note": "Calculated with the 2.0 mm side."
+    },
+    {
+      "object": "Single-mode fibre for buildings (G.657)",
+      "part": "Minimum design radius, A1 / A2 / B3",
+      "value": "10 / 7.5 / 5",
+      "unit": "mm",
+      "tolerance": "minimum",
+      "source": "itu-t-g657",
+      "reference": "Section 5, PDF p. 7, edition 08/2024",
+      "note": "Radius of the bare fibre inside boxes, not of the cable."
+    },
+    {
+      "object": "SC/APC plug",
+      "part": "Ferrule diameter",
+      "value": 2.5,
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "senko-sc-premium",
+      "reference": "Data sheet, p. 1",
+      "note": "Ceramic (zirconia), end face at an angle."
+    },
+    {
+      "object": "SC/APC plug",
+      "part": "Boot for a cable of",
+      "value": 3.0,
+      "unit": "mm",
+      "tolerance": "nominal; also 0.9 and 2.0",
+      "source": "senko-sc-premium",
+      "reference": "Data sheet, p. 2"
+    },
+    {
+      "object": "SC/APC plug",
+      "part": "Outer housing, width and height",
+      "value": null,
+      "unit": "mm",
+      "tolerance": "not found",
+      "source": "occ-c112950",
+      "reference": "Drawing C112950 shows the shape without numbers",
+      "note": "The plug must fit the openings of the coupler below: model it slightly narrower than 9.6. Green housing for APC."
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Length",
+      "value": 27.4,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Height with both flanges",
+      "value": 22.3,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Width",
+      "value": 9.6,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Distance between the screw holes",
+      "value": 18,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Screw hole diameter",
+      "value": 2.3,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Panel opening, width",
+      "value": 9.5,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "SC/APC coupler (socket on both sides)",
+      "part": "Panel opening, height",
+      "value": 13,
+      "unit": "mm",
+      "tolerance": "±0.51 (two-place decimals)",
+      "source": "lcom-foa-017",
+      "reference": "Drawing FOA-017, sheet 1"
+    },
+    {
+      "object": "Power socket, type B (NEMA 5-15R)",
+      "part": "Distance between the two blades",
+      "value": 12.7,
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "wikipedia-nema",
+      "reference": "Section NEMA 5",
+      "note": "Taiwan uses the same sockets as North America (types A and B; CNS 690)."
+    },
+    {
+      "object": "Power plug, type A (NEMA 1-15P)",
+      "part": "Blade width",
+      "value": 6.4,
+      "unit": "mm",
+      "tolerance": "nominal; 7.9 for the wide blade of a polarised plug",
+      "source": "wikipedia-nema",
+      "reference": "Section NEMA 1"
+    },
+    {
+      "object": "Power plug, type A (NEMA 1-15P)",
+      "part": "Blade thickness",
+      "value": 1.5,
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "wikipedia-nema",
+      "reference": "Section NEMA 1"
+    },
+    {
+      "object": "Power plug, type A (NEMA 1-15P)",
+      "part": "Blade length",
+      "value": "15.9 to 18.3",
+      "unit": "mm",
+      "tolerance": "range",
+      "source": "wikipedia-nema",
+      "reference": "Section NEMA 1"
+    },
+    {
+      "object": "Power plug, type B (NEMA 5-15P)",
+      "part": "Ground pin diameter",
+      "value": 4.8,
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "wikipedia-nema",
+      "reference": "Section NEMA 5"
+    },
+    {
+      "object": "Power plug, type B (NEMA 5-15P)",
+      "part": "Ground pin, distance centre to centre from the blades",
+      "value": 11.9,
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "wikipedia-nema",
+      "reference": "Section NEMA 5"
+    },
+    {
+      "object": "Wall plate, one gang",
+      "part": "Height",
+      "value": null,
+      "unit": "mm",
+      "tolerance": "NOT CONFIRMED: working value 120",
+      "source": null,
+      "reference": "No source opened",
+      "note": "Working value from the assignment. Do not quote it."
+    },
+    {
+      "object": "Wall plate, one gang",
+      "part": "Width",
+      "value": null,
+      "unit": "mm",
+      "tolerance": "NOT CONFIRMED: working value 70",
+      "source": null,
+      "reference": "No source opened",
+      "note": "Working value from the assignment. Do not quote it."
+    },
+    {
+      "object": "Keyboard, full size, A",
+      "part": "Width",
+      "value": 450,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "logitech-k120",
+      "reference": "Product page, Specifications, Dimensions"
+    },
+    {
+      "object": "Keyboard, full size, A",
+      "part": "Depth",
+      "value": 155,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "logitech-k120",
+      "reference": "Product page, Specifications, Dimensions"
+    },
+    {
+      "object": "Keyboard, full size, A",
+      "part": "Height",
+      "value": 23.5,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "logitech-k120",
+      "reference": "Product page, Specifications, Dimensions"
+    },
+    {
+      "object": "Keyboard, full size, B",
+      "part": "Width",
+      "value": 458,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "cherry-kc-1000",
+      "reference": "Product page, Technical data"
+    },
+    {
+      "object": "Keyboard, full size, B",
+      "part": "Depth",
+      "value": 170,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "cherry-kc-1000",
+      "reference": "Product page, Technical data"
+    },
+    {
+      "object": "Keyboard, full size, B",
+      "part": "Height",
+      "value": 20,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "cherry-kc-1000",
+      "reference": "Product page, Technical data"
+    },
+    {
+      "object": "Mouse, A",
+      "part": "Length",
+      "value": 109,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "cherry-mc-1000",
+      "reference": "Product page, Technical data"
+    },
+    {
+      "object": "Mouse, A",
+      "part": "Width",
+      "value": 62,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "cherry-mc-1000",
+      "reference": "Product page, Technical data"
+    },
+    {
+      "object": "Mouse, A",
+      "part": "Height",
+      "value": 37,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "cherry-mc-1000",
+      "reference": "Product page, Technical data"
+    },
+    {
+      "object": "Mouse, B",
+      "part": "Length",
+      "value": 99,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "logitech-m185",
+      "reference": "Product page, Specifications, Dimensions"
+    },
+    {
+      "object": "Mouse, B",
+      "part": "Width",
+      "value": 60,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "logitech-m185",
+      "reference": "Product page, Specifications, Dimensions"
+    },
+    {
+      "object": "Mouse, B",
+      "part": "Height",
+      "value": 39,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "logitech-m185",
+      "reference": "Product page, Specifications, Dimensions"
+    },
+    {
+      "object": "Desk",
+      "part": "Height, recommended for offices",
+      "value": 720,
+      "unit": "mm",
+      "tolerance": "recommendation",
+      "source": "joifa-desk-height",
+      "reference": "Leaflet, p. 1",
+      "note": "Japan. 700 was the standard from 1971. No Taiwanese standard opened."
+    },
+    {
+      "object": "Desk",
+      "part": "Width of a small home desk",
+      "value": 1050,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "ikea-micke",
+      "reference": "Product page, Size (105 × 50 × 75 cm)"
+    },
+    {
+      "object": "Desk",
+      "part": "Depth of a small home desk",
+      "value": 500,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "ikea-micke",
+      "reference": "Product page, Size (105 × 50 × 75 cm)",
+      "note": "A 27-inch monitor with a stand 204.5 deep fits, but leaves about 295 for the keyboard. Our choice for the scene: 600 to 700 deep."
+    },
+    {
+      "object": "Desk",
+      "part": "Height of a small home desk",
+      "value": 750,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "ikea-micke",
+      "reference": "Product page, Size (105 × 50 × 75 cm)"
+    }
+  ]
+}

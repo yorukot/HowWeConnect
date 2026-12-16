@@ -1,0 +1,884 @@
+{
+	"figures": {
+		"altitude": {
+			"value": 10668,
+			"unit": "meter",
+			"digits": -1,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"flight_altitude"
+			]
+		},
+		"aircraft-length": {
+			"value": 64,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"shapes:dimensions.length of the fuselage"
+			],
+			"scenes": []
+		},
+		"radome-length": {
+			"value": 2440,
+			"unit": "meter",
+			"digits": 1,
+			"scale": 1000,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"aircraft:model.steered-antenna.parts.radome.size.0"
+			],
+			"scenes": []
+		},
+		"radome-height": {
+			"value": 391,
+			"unit": "meter",
+			"digits": 1,
+			"scale": 1000,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"aircraft:model.steered-antenna.parts.radome.size.1"
+			],
+			"scenes": []
+		},
+		"cell-from": {
+			"value": 70,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2015",
+			"sources": [
+				"ecc-report-233"
+			],
+			"records": [
+				"atg-cell"
+			],
+			"scenes": []
+		},
+		"cell-to": {
+			"value": 150,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2015",
+			"sources": [
+				"ecc-report-233"
+			],
+			"records": [
+				"atg-cell"
+			],
+			"scenes": []
+		},
+		"tower-reach": {
+			"value": 150,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"tower_reach"
+			]
+		},
+		"tower-horizon": {
+			"value": 387.983583,
+			"unit": "kilometer",
+			"digits": -1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"tower_horizon"
+			]
+		},
+		"high-altitude": {
+			"value": 35786,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"esa-types-of-orbits"
+			],
+			"records": [
+				"geo-altitude"
+			],
+			"scenes": []
+		},
+		"high-distance": {
+			"value": 37341.511642,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"high_distance"
+			]
+		},
+		"low-altitude": {
+			"value": 480,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"low_altitude"
+			]
+		},
+		"low-tilt": {
+			"value": 53,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"low_tilt"
+			]
+		},
+		"low-limit": {
+			"value": 2000,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"esa-types-of-orbits"
+			],
+			"records": [
+				"low-upper-limit"
+			],
+			"scenes": []
+		},
+		"low-from": {
+			"value": 460,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2026-12-14",
+			"sources": [
+				"mcdowell-constellations-2026-12-14"
+			],
+			"records": [
+				"low-in-use-2026"
+			],
+			"scenes": []
+		},
+		"low-to": {
+			"value": 1220,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2026-12-14",
+			"sources": [
+				"mcdowell-constellations-2026-12-14"
+			],
+			"records": [
+				"low-in-use-2026"
+			],
+			"scenes": []
+		},
+		"low-bridge": {
+			"value": 1682,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"footprint-480-25"
+			],
+			"scenes": [
+				"low_altitude",
+				"lowest_elevation"
+			]
+		},
+		"low-pass": {
+			"value": 4,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"footprint-480-25"
+			],
+			"scenes": [
+				"low_altitude",
+				"lowest_elevation"
+			]
+		},
+		"dish-from": {
+			"value": 11,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"eoportal-alphasat"
+			],
+			"records": [
+				"satellites:model.geostationaryGroundStation.parts.0"
+			],
+			"scenes": []
+		},
+		"dish-to": {
+			"value": 13,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"eoportal-alphasat"
+			],
+			"records": [
+				"satellites:model.geostationaryGroundStation.parts.0"
+			],
+			"scenes": []
+		},
+		"gateway-distance": {
+			"value": 2550.331927,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"gateway_distance"
+			]
+		},
+		"lapse": {
+			"value": 10,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"lapse"
+			]
+		},
+		"high-time": {
+			"value": 504.022746,
+			"unit": "millisecond",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"bipm-metre"
+			],
+			"records": [],
+			"scenes": [
+				"high_ms"
+			]
+		},
+		"low-time": {
+			"value": 9.784846,
+			"unit": "millisecond",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"bipm-metre"
+			],
+			"records": [],
+			"scenes": [
+				"low_ms"
+			]
+		},
+		"high-way": {
+			"value": 151102.21795,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"high_km"
+			]
+		},
+		"low-way": {
+			"value": 2933.423171,
+			"unit": "kilometer",
+			"digits": -1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"low_km"
+			]
+		},
+		"way-ratio": {
+			"value": 51.5105421692,
+			"unit": "count",
+			"digits": -1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"high_km",
+				"low_km"
+			]
+		},
+		"slowed": {
+			"value": 30,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"slowed"
+			]
+		},
+		"low-air": {
+			"value": 44,
+			"unit": "millisecond",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2025 Q1",
+			"sources": [
+				"ookla-inflight-2025q1"
+			],
+			"records": [
+				"low-air-measured"
+			],
+			"scenes": []
+		},
+		"other-air-from": {
+			"value": 667,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2025 Q1",
+			"sources": [
+				"ookla-inflight-2025q1"
+			],
+			"records": [
+				"other-air-measured"
+			],
+			"scenes": []
+		},
+		"other-air-to": {
+			"value": 839,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2025 Q1",
+			"sources": [
+				"ookla-inflight-2025q1"
+			],
+			"records": [
+				"other-air-measured"
+			],
+			"scenes": []
+		},
+		"high-ground": {
+			"value": 673.5,
+			"unit": "millisecond",
+			"digits": 1,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2021-01 to 2023-04",
+			"sources": [
+				"raman-2023"
+			],
+			"records": [
+				"geo-ground-measured"
+			],
+			"scenes": []
+		},
+		"low-ground": {
+			"value": 56,
+			"unit": "millisecond",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2021-01 to 2023-04",
+			"sources": [
+				"raman-2023"
+			],
+			"records": [
+				"low-ground-measured"
+			],
+			"scenes": []
+		},
+		"new-connection": {
+			"value": 2.8,
+			"unit": "count",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"several-round-trips"
+			],
+			"scenes": []
+		},
+		"exchange": {
+			"value": 700,
+			"unit": "millisecond",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"several-round-trips"
+			],
+			"scenes": []
+		},
+		"capacity": {
+			"value": 200,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"capacity"
+			]
+		},
+		"passengers": {
+			"value": 200,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"passengers"
+			]
+		},
+		"share-1": {
+			"value": 200,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"share_1"
+			]
+		},
+		"share-10": {
+			"value": 20,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"share_10"
+			]
+		},
+		"share-50": {
+			"value": 4,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"share_50"
+			]
+		},
+		"share-100": {
+			"value": 2,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"share_100"
+			]
+		},
+		"share-200": {
+			"value": 1,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"share_200"
+			]
+		},
+		"device-low": {
+			"value": 152.37,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2025 Q1",
+			"sources": [
+				"ookla-inflight-2025q1"
+			],
+			"records": [
+				"low-one-device"
+			],
+			"scenes": []
+		},
+		"device-high": {
+			"value": 50.38,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2025 Q1",
+			"sources": [
+				"ookla-inflight-2025q1"
+			],
+			"records": [
+				"geo-one-device"
+			],
+			"scenes": []
+		},
+		"device-towers": {
+			"value": 4.14,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2025 Q1",
+			"sources": [
+				"ookla-inflight-2025q1"
+			],
+			"records": [
+				"towers-one-device"
+			],
+			"scenes": []
+		},
+		"claim": {
+			"value": 500,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "advertised",
+			"date": "2026-08",
+			"sources": [
+				"qatar-press-2026-08"
+			],
+			"records": [
+				"airline-claim"
+			],
+			"scenes": []
+		},
+		"antenna-from": {
+			"value": 100,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "advertised",
+			"date": "2025",
+			"sources": [
+				"asad-ullah-2025"
+			],
+			"records": [
+				"per-antenna"
+			],
+			"scenes": []
+		},
+		"antenna-to": {
+			"value": 250,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "advertised",
+			"date": "2025",
+			"sources": [
+				"asad-ullah-2025"
+			],
+			"records": [
+				"per-antenna"
+			],
+			"scenes": []
+		},
+		"ship-coast": {
+			"value": 2035,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"natural-earth-10m"
+			],
+			"records": [
+				"ship-coast"
+			],
+			"scenes": []
+		},
+		"ship-length": {
+			"value": 334,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2004",
+			"sources": [
+				"marinelink-hugo-2004"
+			],
+			"records": [
+				"ships:model.Length overall"
+			],
+			"scenes": []
+		},
+		"cabin-height": {
+			"value": 2073,
+			"unit": "meter",
+			"digits": -1,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"homes:position.elevationM"
+			],
+			"scenes": []
+		},
+		"cabin-building": {
+			"value": 23,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"bc-data-catalogue"
+			],
+			"records": [
+				"homes:position.note"
+			],
+			"scenes": []
+		},
+		"cabin-internet": {
+			"value": 26,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "data of 2026-06-18",
+			"sources": [
+				"ised-national-broadband-data"
+			],
+			"records": [
+				"net-any"
+			],
+			"scenes": []
+		},
+		"cabin-mobile": {
+			"value": 32,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "data of 2026-06-18",
+			"sources": [
+				"ised-national-broadband-data"
+			],
+			"records": [
+				"net-mobile"
+			],
+			"scenes": []
+		},
+		"cabin-fiber": {
+			"value": 58,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "data of 2026-06-18",
+			"sources": [
+				"ised-national-broadband-data"
+			],
+			"records": [
+				"net-fibre"
+			],
+			"scenes": []
+		},
+		"power-from": {
+			"value": 75,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "advertised",
+			"date": "read 2026-12-16",
+			"sources": [
+				"starlink-standard-spec"
+			],
+			"records": [
+				"terminal-power"
+			],
+			"scenes": []
+		},
+		"power-to": {
+			"value": 100,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "advertised",
+			"date": "read 2026-12-16",
+			"sources": [
+				"starlink-standard-spec"
+			],
+			"records": [
+				"terminal-power"
+			],
+			"scenes": []
+		},
+		"station-sky": {
+			"value": 3.7,
+			"unit": "count",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"geo-station"
+			],
+			"scenes": []
+		},
+		"station-coast": {
+			"value": 32,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"antarctica:position.note"
+			],
+			"scenes": []
+		},
+		"tilt-limit": {
+			"value": 74.6,
+			"unit": "count",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [
+				"low-53"
+			],
+			"scenes": [
+				"low_altitude",
+				"low_tilt"
+			]
+		},
+		"high-limit": {
+			"value": 81.3,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"soler-eisemann-1994"
+			],
+			"records": [
+				"geo-latitude-limit"
+			],
+			"scenes": []
+		},
+		"uncovered": {
+			"value": 312,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025",
+			"sources": [
+				"itu-coverage-2025"
+			],
+			"records": [
+				"antarctica:beyondCables.items.3.what"
+			],
+			"scenes": []
+		},
+		"uncovered-share": {
+			"value": 4,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025",
+			"sources": [
+				"itu-coverage-2025"
+			],
+			"records": [
+				"antarctica:beyondCables.items.3.what"
+			],
+			"scenes": []
+		}
+	}
+}

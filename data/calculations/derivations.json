@@ -1,0 +1,147 @@
+{
+  "about": "Every derived number as a formula over measurement ids. The validator evaluates these exactly and compares them with data/processed/facts.json, which is computed separately by scripts/data/build_facts.py.",
+  "constants": {
+    "zettabyte": "1000000000000000000000",
+    "terabyte": "1000000000000",
+    "gigabyte": "1000000000",
+    "days": "365",
+    "secondsPerDay": "86400"
+  },
+  "formulas": {
+    "traffic.zettabytes": "traffic.fixed + traffic.mobile",
+    "traffic.bytes": "(traffic.fixed + traffic.mobile) * zettabyte",
+    "traffic.gigabytes": "(traffic.fixed + traffic.mobile) * zettabyte / gigabyte",
+    "traffic.secondsInYear": "days * secondsPerDay",
+    "traffic.bytesPerSecond": "(traffic.fixed + traffic.mobile) * zettabyte / (days * secondsPerDay)",
+    "traffic.terabytesPerSecond": "(traffic.fixed + traffic.mobile) * zettabyte / (days * secondsPerDay) / terabyte",
+    "traffic.gigabytesPerSecond": "(traffic.fixed + traffic.mobile) * zettabyte / (days * secondsPerDay) / gigabyte",
+    "hdd.count": "zettabyte / hdd.capacity",
+    "hdd.stack": "zettabyte / hdd.capacity * hdd.height",
+    "hdd.stackEarthDiameters": "zettabyte / hdd.capacity * hdd.height / (2 * earth.radius)",
+    "hdd.countYear": "(traffic.fixed + traffic.mobile) * zettabyte / hdd.capacity",
+    "hdd.stackYear": "(traffic.fixed + traffic.mobile) * zettabyte / hdd.capacity * hdd.height",
+    "usb.count": "zettabyte / usb.capacity",
+    "usb.chain": "zettabyte / usb.capacity * usb.length",
+    "usb.chainMoon": "zettabyte / usb.capacity * usb.length / moon.distance",
+    "usb.countYear": "(traffic.fixed + traffic.mobile) * zettabyte / usb.capacity",
+    "usb.chainYear": "(traffic.fixed + traffic.mobile) * zettabyte / usb.capacity * usb.length",
+    "usb.chainYearMoon": "(traffic.fixed + traffic.mobile) * zettabyte / usb.capacity * usb.length / moon.distance",
+    "moon.surfaceDistance": "moon.distance - earth.radius - moon.radius"
+  },
+  "milestones": {
+    "about": "Fewest whole drives whose stack is at least this high.",
+    "taipei101": "taipei101.height",
+    "airliner": "airliner.altitude",
+    "iss": "iss.altitude",
+    "orbit": "space.altitude"
+  },
+  "mix": {
+    "about": "Figures of 'What we do online', in percent of all downloads on the same network. Names stand for printed volumes in megabytes per subscriber and day, with _ for -: content.* is Table 5, mobile.* Table 7 and fixed.* Table 6 of data/raw/traffic-mix/sandvine-gipr-2024.json. mobile.total is the sum of Table 3 rounded to whole megabytes; fixed.total is the printed total of Table 2. Company sums contain only the applications listed in the table. The validator compares the results with src/lib/data/traffic-mix.json, which is computed separately by scripts/data/build_mix.py.",
+    "figures": {
+      "streaming": "100 * (content.on_demand_streaming + content.live_streaming) / mobile.total",
+      "on-demand": "100 * content.on_demand_streaming / mobile.total",
+      "live": "100 * content.live_streaming / mobile.total",
+      "messaging": "100 * content.messaging / mobile.total",
+      "top-apps": "100 * (mobile.youtube + mobile.facebook + mobile.tiktok) / mobile.total",
+      "meta": "100 * (mobile.facebook + mobile.instagram + mobile.whatsapp) / mobile.total",
+      "alphabet": "100 * mobile.youtube / mobile.total",
+      "bytedance": "100 * mobile.tiktok / mobile.total",
+      "top-companies": "100 * (mobile.facebook + mobile.instagram + mobile.whatsapp + mobile.youtube + mobile.tiktok) / mobile.total",
+      "netflix-mobile": "100 * mobile.netflix / mobile.total",
+      "netflix-fixed": "100 * fixed.netflix / fixed.total",
+      "social-mobile": "100 * (mobile.facebook + mobile.tiktok + mobile.instagram + mobile.snapchat) / mobile.total",
+      "social-fixed": "100 * (fixed.facebook + fixed.tiktok + fixed.instagram + fixed.snapchat) / fixed.total"
+    }
+  },
+  "users": {
+    "about": "Shares of 'Who is using it?' in percent, and the other numbers of its notes. Names are record ids of data/raw/machines/connected.json and bots.json with _ for -, in whole units: 5.0 billion connections is 5000000000, 3.72 million GB a year is 3720000, and a percentage is itself. Every distribution has its own total; no formula may use records of two of them. The validator compares the results with src/lib/data/users.json, which is computed separately by scripts/data/build_users.py.",
+    "shares": {
+      "people-online": {
+        "online": "people_online_2026_share",
+        "offline": "100 - people_online_2026_share"
+      },
+      "mobile-connections": {
+        "personal": "100 * mobile_subscriptions_2026 / (mobile_subscriptions_2026 + iot_cellular_2026)",
+        "machines": "100 * iot_cellular_2026 / (mobile_subscriptions_2026 + iot_cellular_2026)"
+      },
+      "belgium-sims": {
+        "machines": "100 * belgium_m2m_sims_2024 / (belgium_m2m_sims_2024 + belgium_sims_2024)",
+        "personal": "100 * belgium_sims_2024 / (belgium_m2m_sims_2024 + belgium_sims_2024)"
+      },
+      "belgium-data": {
+        "machines": "100 * belgium_m2m_traffic_2024 / (belgium_m2m_traffic_2024 + belgium_mobile_traffic_2024)",
+        "personal": "100 * belgium_mobile_traffic_2024 / (belgium_m2m_traffic_2024 + belgium_mobile_traffic_2024)"
+      },
+      "page-requests": {
+        "people": "cf_2025_html_human",
+        "other-bots": "cf_2025_html_non_ai_bot",
+        "googlebot": "cf_2025_html_googlebot",
+        "ai-bots": "cf_2025_html_ai_bot"
+      },
+      "all-requests": {
+        "machines": "cf_2025_all_bots",
+        "people": "100 - cf_2025_all_bots"
+      },
+      "crawler-purpose": {
+        "training": "cf_2025_purpose_training",
+        "search": "cf_2025_purpose_search",
+        "user-action": "cf_2025_purpose_user_action"
+      }
+    },
+    "figures": {
+      "peopleOnline": "people_online_2026",
+      "peopleOffline": "people_offline_2026_report"
+    },
+    "context": {
+      "online-high-income": "people_online_2026_high_share",
+      "online-upper-middle-income": "people_online_2026_upper_middle_share",
+      "online-lower-middle-income": "people_online_2026_lower_middle_share",
+      "online-low-income": "people_online_2026_low_share",
+      "covered": "people_covered_3g_2026",
+      "surveyed": "people_survey_reporting",
+      "other-subscriptions": "mobile_subscriptions_2026 - smartphone_subscriptions_2026 - mobile_pc_tablet_router_2026",
+      "machines-germany": "100 * germany_sim_m2m_2025 / (germany_sim_m2m_2025 + germany_sim_people_2025)",
+      "machines-china": "100 * china_iot_2026_10 / (china_iot_2026_10 + china_phones_2026_10)",
+      "things-iot-analytics": "iot_analytics_2026",
+      "things-ericsson": "iot_total_2026",
+      "belgium-revised": "100 * belgium_m2m_sims_2024 * 8414 / 9065 / (belgium_m2m_sims_2024 * 8414 / 9065 + belgium_sims_2024)",
+      "data-per-machine": "1000 * belgium_m2m_traffic_2024 / belgium_m2m_sims_2024 / 12",
+      "data-per-other-card": "belgium_mobile_traffic_2024 / belgium_sims_2024 / 12",
+      "machines-pages": "cf_2025_html_non_ai_bot + cf_2025_html_googlebot + cf_2025_html_ai_bot",
+      "wikimedia-people": "100 * wikimedia_2026h2_user / (wikimedia_2026h2_user + wikimedia_2026h2_spider + wikimedia_2026h2_automated)",
+      "training-2026": "cf_2026_purpose_training",
+      "user-action-fastly": "fastly_2026_05_ai_fetchers"
+    }
+  },
+  "travel": {
+    "about": "Numbers of 'How data travels'. Names are record ids of data/raw/connectivity with _ for -. Names with a dot are lengths in our own layout, in metres, which the validator measures itself: cable.x is the length of a cable of src/lib/travel/layout/cables.json as it is drawn, layout.x a dimension of the other layout files, between.x a straight distance in the neighbourhood or a great circle between two cities of data/raw/network-hubs.json on a sphere with the mean radius of the Earth. The validator compares the results with src/lib/data/travel.json, which is computed separately by scripts/data/build_travel.py.",
+    "figures": {
+      "lines": "fixed_total",
+      "lines-fttx": "100 * fixed_fttx / fixed_total",
+      "lines-cable": "100 * fixed_cable / fixed_total",
+      "lines-adsl": "100 * fixed_adsl / fixed_total",
+      "split": "gpon_split",
+      "licences-5g": "tw_licences_5g",
+      "licences-4g": "tw_licences_4g",
+      "backhaul-radio-here": "backhaul_nea_2025",
+      "site-spacing": "isd_dense_urban",
+      "networks": "as_visible_ipv4",
+      "network-holders": "as_holders",
+      "networks-at-the-end": "100 * as_edge_only / as_visible_ipv4",
+      "carriers": "isp_carriers_2021",
+      "exchange-points": "ixp_pch",
+      "exchange-records": "ixp_peeringdb",
+      "home-storeys": "layout.home_storeys",
+      "home-height": "layout.home_roof",
+      "ethernet-length": "cable.ethernet",
+      "ethernet-width": "1000 * layout.ethernet_diameter",
+      "street-length": "cable.fiber_main",
+      "antenna-height": "layout.antenna_height",
+      "antenna-distance": "between.phone_antenna",
+      "way": "cable.ethernet + cable.patch + cable.fiber_flat + cable.fiber_riser + cable.fiber_entry + cable.fiber_main + cable.fiber_exchange",
+      "light-speed": "light_speed",
+      "way-time": "1000000 * (cable.ethernet + cable.patch + cable.fiber_flat + cable.fiber_riser + cable.fiber_entry + cable.fiber_main + cable.fiber_exchange) / light_speed",
+      "pacific": "between.taipei_los_angeles / 1000"
+    }
+  }
+}

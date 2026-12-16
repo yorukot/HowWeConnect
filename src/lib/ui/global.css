@@ -1,0 +1,105 @@
+@import './fonts.css';
+
+:root {
+	--paper: #f6f5f1;
+	--paper-2: #efeeea;
+	--ink: #171918;
+	--ink-2: #5c605d;
+	--rule: rgb(23 25 24 / 0.16);
+	--rule-strong: rgb(23 25 24 / 0.5);
+	--data: #2454e6;
+	--accent: #eb693d;
+	--serif: 'Instrument Serif', 'Times New Roman', serif;
+	--sans: 'Inter', system-ui, sans-serif;
+	--mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--edge: 32px;
+	--edge-l: max(var(--edge), env(safe-area-inset-left));
+	--edge-r: max(var(--edge), env(safe-area-inset-right));
+	--edge-t: max(26px, env(safe-area-inset-top));
+	--edge-b: max(20px, env(safe-area-inset-bottom));
+	--ease: cubic-bezier(0.3, 0, 0.2, 1);
+	color-scheme: light;
+}
+/* The colours of the page change smoothly when the picture behind the words grows dark. */
+@property --paper {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: #f6f5f1;
+}
+@property --ink {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: #171918;
+}
+@property --ink-2 {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: #5c605d;
+}
+.scene {
+	color: var(--ink);
+	transition:
+		--paper 0.6s,
+		--ink 0.6s,
+		--ink-2 0.6s;
+}
+/* Under water the text is paper, and what lies behind a label is the sea. */
+.scene.deep {
+	--paper: #0e1c25;
+	--paper-2: #172832;
+	--ink: #f3f2ed;
+	--ink-2: #b7c2c8;
+	--rule: rgb(243 242 237 / 0.22);
+	--rule-strong: rgb(243 242 237 / 0.55);
+	--data: #a9bbff;
+}
+@media (max-width: 700px), (max-height: 480px) {
+	:root {
+		--edge: 20px;
+		--edge-t: max(16px, env(safe-area-inset-top));
+		--edge-b: max(8px, env(safe-area-inset-bottom));
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html,
+body {
+	margin: 0;
+	height: 100%;
+	background: var(--paper);
+	color: var(--ink);
+	font: 400 15px/1.5 var(--sans);
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-size-adjust: 100%;
+}
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+a {
+	color: inherit;
+}
+:focus-visible {
+	outline: 2px solid var(--data);
+	outline-offset: 3px;
+}
+::selection {
+	background: rgb(36 84 230 / 0.18);
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

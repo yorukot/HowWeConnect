@@ -1,0 +1,320 @@
+import {
+	CHAINS,
+	DRIVES_PER_SECOND,
+	BYTES_PER_SECOND,
+	HDD,
+	HDD_COUNT,
+	HDD_STACK,
+	MOON_DISTANCE,
+	ORBITS,
+	TRAFFIC_ZB,
+	UPDATED,
+	USB_CHAIN,
+	USB_COUNT,
+	YEAR
+} from '../physics/facts';
+import cables from '../data/cable-facts.json';
+import facts from '../data/facts.json';
+import mix from '../data/traffic-mix.json';
+import ocean from '../data/ocean.json';
+import remote from '../data/remote.json';
+import space from '../data/space.json';
+import journey from '../data/travel.json';
+import usage from '../data/users.json';
+import { byOwner, largest, MIX, STREAMING, together } from '../tour/mix';
+import { users } from '../tour/users';
+import { PAIR_DESIGN } from '../ocean/capacity';
+import { TOTAL, TOTAL_LOOPS } from '../ocean/lengths';
+import { EXAMPLE_KM, FIBER_SPEED_KM_S, milliseconds, oneWay } from '../ocean/propagation';
+import { CAPACITY, STATES } from '../remote/sharing';
+import { RULER } from '../world/layout';
+import type { CueKey } from '../i18n/types';
+import type { Params, Translator } from '../i18n/translator';
+
+const derived = (key: keyof typeof facts.derived) => Number(facts.derived[key]);
+const milestone = (id: string) => facts.milestones.find((m) => m.id === id)!.drives;
+
+/** Share of a group in one of the tables about people and machines, of one. */
+const part = (table: keyof typeof usage.distributions, id: string): number =>
+	Number((usage.distributions[table].shares as [string, number][]).find(([name]) => name === id)![1]) / 100;
+
+/** Values for the placeholders of each tour text. */
+export function cueParams(t: Translator, key: CueKey): { params: Params; count?: number } {
+	const f = t.format;
+	const annual = f.decimal(Number(TRAFFIC_ZB), 1);
+	switch (key) {
+		case 'traffic.lead':
+		case 'multiply.year':
+			return { params: { year: String(YEAR) } };
+		case 'traffic.figure':
+			return { params: { value: annual }, count: CHAINS };
+		case 'question.figure':
+			return { params: { value: f.decimal(1, 1) }, count: 1 };
+		case 'stack.count':
+			return { params: { count: f.number(HDD_COUNT) } };
+		case 'stack.result':
+			return { params: { distance: f.unit(Math.ceil(HDD_STACK / 1e6) * 1000, 'kilometer', 'long') } };
+		case 'multiply.by':
+			return { params: { value: annual } };
+		case 'second.figure':
+			return { params: { value: f.number(Math.ceil(DRIVES_PER_SECOND)) } };
+		case 'sample.imagine':
+			return { params: { amount: f.unit(100, 'gigabyte') } };
+		case 'sample.unit':
+			return { params: { share: f.percent(0.01) } };
+		case 'streaming.share':
+			return { params: { share: f.percent(together(MIX.content, STREAMING)) } };
+		case 'remaining.question':
+			return {
+				params: { amount: f.unit(100 - Math.round(100 * together(MIX.content, STREAMING)), 'gigabyte') }
+			};
+		case 'remaining.messaging':
+			return { params: { share: f.percent(together(MIX.content, ['messaging'])) } };
+		case 'apps.share':
+			return { params: { share: f.percent(largest(MIX.mobile)) } };
+		case 'companies.share':
+			return { params: { share: f.percent(largest(byOwner(MIX.mobile))) } };
+		case 'people.online':
+			return { params: { count: f.number(users().online) } };
+		case 'people.offline':
+		case 'offline.question':
+			return { params: { count: f.large(usage.figures.peopleOffline, 1) } };
+		case 'connections.unit':
+		case 'pages.unit':
+			return { params: { share: f.percent(0.01) } };
+		case 'connections.machines':
+			return { params: { share: f.percent(part('mobile-connections', 'machines')) } };
+		case 'quiet.cards':
+			return {
+				params: {
+					share: f.percent(part('belgium-sims', 'machines'), 0),
+					year: usage.distributions['belgium-sims'].period
+				}
+			};
+		case 'quiet.thousand':
+			return { params: { amount: f.unit(1000, 'gigabyte', 'long') } };
+		case 'quiet.data':
+			return { params: { count: f.number(users().lit.length) } };
+		case 'pages.bots':
+			return { params: { year: usage.distributions['page-requests'].period } };
+		case 'pages.share':
+			return { params: { share: f.percent(1 - part('page-requests', 'people')) } };
+		case 'counting.files':
+			return { params: { share: f.percent(part('all-requests', 'machines')) } };
+		case 'crawlers.training':
+			return { params: { whole: f.number(100), count: f.number(100 * part('crawler-purpose', 'training')) } };
+		case 'crawlers.asked':
+			return { params: { count: f.number(100 * part('crawler-purpose', 'user-action')) } };
+		case 'light.speed':
+			return { params: { speed: f.unit(FIBER_SPEED_KM_S, 'kilometer', 'long') } };
+		case 'light.example':
+			return {
+				params: {
+					distance: f.unit(EXAMPLE_KM, 'kilometer', 'long'),
+					time: f.unit(milliseconds(oneWay(EXAMPLE_KM)), 'millisecond', 'long')
+				}
+			};
+		case 'light.pair':
+			return { params: { rate: f.unit(PAIR_DESIGN.tbps, 'terabit', 'long') } };
+		case 'planet.length':
+			return { params: { distance: `${f.large(TOTAL.km, 2)} ${t.ui('unit.kilometers')}` } };
+		case 'planet.circle':
+			return { params: { trips: f.number(TOTAL_LOOPS.whole) } };
+		case 'distance.high':
+			return { params: { height: f.unit(Math.ceil(ORBITS.geo / 1e6) * 1000, 'kilometer', 'long') } };
+		case 'both.requests': {
+			const { whole, count, year } = space.requests;
+			return { params: { whole: f.number(whole), count: f.number(count), year: String(year) } };
+		}
+		case 'sharing.imagine':
+		case 'sharing.fast':
+			return { params: { rate: t.ui('unit.megabits', { value: f.number(CAPACITY) }) } };
+		case 'sharing.until':
+			return { params: { count: f.number(STATES.at(-1)!) } };
+		default:
+			return { params: {} };
+	}
+}
+
+interface Volume {
+	value: number;
+	unit: string;
+	digits: number;
+	printedShare?: string | null;
+}
+
+/** "disney-plus" as part of a placeholder: "DisneyPlus". */
+const pascal = (id: string) => id.replace(/(?:^|-)(\w)/g, (_, first: string) => first.toUpperCase());
+
+/**
+ * Names, volumes and shares of the traffic tables. Every row of a table has three values,
+ * such as {mobileYoutube}, {mobileYoutubeVolume} and {mobileYoutubePrinted}; figures that
+ * the story states have two, such as {figureTopApps} and {figureTopAppsVolume}.
+ */
+function mixParams({ format: f }: Translator): Params {
+	const volume = (v: Volume) => f.unit(v.value, v.unit, 'short', v.digits);
+	const params: Params = {};
+	for (const [id, name] of Object.entries(mix.names)) params[`name${pascal(id)}`] = name;
+	for (const table of Object.values(mix.distributions)) {
+		const group = table.dimension === 'content' ? 'content' : table.network;
+		const volumes: Record<string, Volume> = table.volumes;
+		params[`${group}Total`] = volume(table.total);
+		for (const [id, share] of table.shares as [string, number][]) {
+			const key = group + pascal(id);
+			const { printedShare } = volumes[id]!;
+			params[key] = f.percent(share / 100, table.digits);
+			params[`${key}Volume`] = volume(volumes[id]!);
+			if (printedShare) params[`${key}Printed`] = f.percent(Number(printedShare) / 100);
+		}
+	}
+	for (const [id, figure] of Object.entries(mix.figures)) {
+		params[`figure${pascal(id)}`] = f.percent(figure.share / 100, figure.digits);
+		params[`figure${pascal(id)}Volume`] = volume(figure.volume);
+	}
+	return params;
+}
+
+interface Amount {
+	value: number;
+	scale: number;
+	digits: number;
+}
+
+/**
+ * Shares and amounts of "Who is using it?", such as {usersBelgiumSimsMachines} and
+ * {usersBelgiumSimsMachinesAmount}. Amounts are given in the thousands, millions or billions
+ * they are published in; the text names the unit. Numbers that only the notes use follow the
+ * same pattern, such as {usersDataPerMachine}.
+ */
+function usersParams({ format: f }: Translator): Params {
+	const amount = (a: Amount) => f.number(a.value / a.scale, a.digits);
+	const params: Params = {
+		usersPeopleOnline: f.decimal(usage.figures.peopleOnline / 1e9, 1),
+		usersPeopleOffline: f.decimal(usage.figures.peopleOffline / 1e9, 1)
+	};
+	for (const [id, table] of Object.entries(usage.distributions)) {
+		const rows: Record<string, { amount: Amount | null }> = table.rows;
+		for (const [group, share] of table.shares as [string, number][]) {
+			const key = `users${pascal(id)}${pascal(group)}`;
+			const published = rows[group]!.amount;
+			params[key] = f.percent(share / 100, table.digits);
+			if (published) params[`${key}Amount`] = amount(published);
+		}
+	}
+	for (const [id, v] of Object.entries(usage.context))
+		params[`users${pascal(id)}`] =
+			v.unit === 'percent'
+				? f.percent(v.value / 100, v.digits)
+				: v.unit === 'count'
+					? amount(v)
+					: f.unit(v.value, v.unit, 'short', v.digits);
+	return params;
+}
+
+interface Figure {
+	value: number;
+	unit: string;
+	digits: number;
+	scale: number;
+	part?: number;
+	whole?: number;
+}
+
+/**
+ * Numbers of one part of the notes, such as {travelNetworks} for the figure "networks" of the part
+ * "travel". Another part only needs its own file of figures and its own prefix. Lengths come with their unit, a share
+ * with its sign; for a plain count and for millionths of a second the text names the unit.
+ * Negative digits round to tens, hundreds or thousands. A share also has the two counts it was
+ * made from, such as {travelLinesFttxPart} and {travelLinesFttxWhole}.
+ */
+function figureParams(prefix: string, figures: Record<string, Figure>, { format: f }: Translator): Params {
+	const params: Params = {};
+	for (const [id, figure] of Object.entries(figures)) {
+		const key = prefix + pascal(id);
+		const { unit, scale } = figure;
+		const digits = Math.max(0, figure.digits);
+		const step = 10 ** Math.max(0, -figure.digits);
+		const value = figure.value / scale;
+		const shown = step > 1 ? Math.round(value / step) * step : value;
+		params[key] =
+			unit === 'percent'
+				? f.percent(shown / 100, digits)
+				: unit === 'count' || unit === 'microsecond'
+					? f.number(shown, digits)
+					: f.unit(shown, unit, 'short', digits);
+		if (figure.part && figure.whole) {
+			params[`${key}Part`] = f.number(figure.part);
+			params[`${key}Whole`] = f.number(figure.whole);
+		}
+	}
+	return params;
+}
+
+/** How many cables are shown, and how much of their course comes from which chart. */
+function cableParams({ format: f }: Translator): Params {
+	const charted: Record<string, number> = cables.chartedKm;
+	const from = (source: string) =>
+		f.percent(
+			Object.entries(charted).reduce((sum, [id, km]) => sum + (id.startsWith(source) ? km : 0), 0) /
+				cables.km,
+			1
+		);
+	return {
+		cables: f.number(cables.cables),
+		cableLandings: f.number(cables.landings),
+		cableLandingsExact: f.number(cables.landingsExact),
+		cableLandingsTown: f.number(cables.landings - cables.landingsExact),
+		cableYearUnknown: f.number(cables.yearUnknown),
+		cableOpen: f.number(cables.open),
+		cableLength: f.large(cables.km, 2),
+		cableCharted: f.percent(cables.charted, 1),
+		cableComputed: f.percent(1 - cables.charted, 1),
+		cableFromNoaa: from('noaa'),
+		cableFromAcma: from('acma'),
+		cableFromOsm: from('osm'),
+		cableFromEmodnet: from('emodnet'),
+		cableFromBritishColumbia: from('bc-')
+	};
+}
+
+/** Values for the placeholders of the notes panel. */
+export function infoParams(t: Translator): Params {
+	const f = t.format;
+	const km = (metres: number) => f.unit(metres / 1000, 'kilometer');
+	const zb = (value: number) => `${f.decimal(value, 1)} ZB`;
+	return {
+		...mixParams(t),
+		...usersParams(t),
+		...figureParams('travel', journey.figures, t),
+		...cableParams(t),
+		...figureParams('ocean', ocean.figures, t),
+		...figureParams('remote', remote.figures, t),
+		year: String(YEAR),
+		annual: zb(Number(TRAFFIC_ZB)),
+		fixed: zb(facts.measurements['traffic.fixed'].value),
+		mobile: zb(facts.measurements['traffic.mobile'].value),
+		offset: km(RULER.offset),
+		hddCount: f.number(HDD_COUNT),
+		usbCount: f.number(USB_COUNT),
+		stack: km(HDD_STACK),
+		stackEarths: f.number(derived('hdd.stackEarthDiameters'), 2),
+		tower: f.number(milestone('taipei101')),
+		airliner: f.number(milestone('airliner')),
+		station: f.number(milestone('iss')),
+		orbit: f.number(milestone('orbit')),
+		chain: km(USB_CHAIN),
+		moon: km(MOON_DISTANCE),
+		chainMoons: f.number(derived('usb.chainMoon'), 2),
+		moonSurface: km(derived('moon.surfaceDistance')),
+		usbYear: f.number(derived('usb.countYear')),
+		chainYear: km(derived('usb.chainYear')),
+		chainYearMoons: f.number(derived('usb.chainYearMoon'), 1),
+		hddYear: f.number(derived('hdd.countYear')),
+		stackYear: km(derived('hdd.stackYear')),
+		seconds: f.number(derived('traffic.secondsInYear')),
+		rate: f.number(BYTES_PER_SECOND / 1e12, 2),
+		rateGb: f.number(Math.floor(BYTES_PER_SECOND / 1e9)),
+		hddHeight: f.unit(HDD.height * 1000, 'millimeter', 'short', 2),
+		updated: f.date(UPDATED)
+	};
+}

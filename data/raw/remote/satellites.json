@@ -1,0 +1,860 @@
+{
+  "title": "Satellites, orbits, coverage, ground stations: facts and dimensions",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Changed since the first version: span of the geostationary satellite 40 m with panels of 4.0 x 2.6 m; large dish 11 m; kind instead of status.",
+  "conventions": [
+    "source is an id in data/sources/remote-satellites.json.",
+    "kind: 'measured' by someone who does not sell the service (or, where the note says so, taken from tracking data); 'advertised' by a provider, owner, maker, airline or stated in a licence; 'calculated' from geometry or a formula; 'illustrative' chosen by us for teaching or modelling.",
+    "Never put an illustrative value on screen as a fact. Never mix measured and calculated delays in one figure without saying which is which.",
+    "No airline, maker or operator is named in the tour. Names stand only in the source records."
+  ],
+  "facts": [
+    {
+      "id": "geo-altitude",
+      "quantity": "Altitude of geostationary orbit above the equator",
+      "value": 35786,
+      "unit": "km",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": [
+        "esa-types-of-orbits",
+        "own-calculation"
+      ],
+      "reference": "Geostationary orbit",
+      "notes": "Our value from gravity and the sidereal day: 35786.03 km. Distance from the centre of the Earth 42,164 km."
+    },
+    {
+      "id": "geo-speed",
+      "quantity": "Speed of a geostationary satellite",
+      "value": 3.07,
+      "unit": "km/s",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": [
+        "own-calculation",
+        "esa-types-of-orbits"
+      ],
+      "reference": "",
+      "notes": "ESA: about 3 km/s. It moves too; it only appears to stand still."
+    },
+    {
+      "id": "low-upper-limit",
+      "quantity": "Upper limit of low Earth orbit",
+      "value": 2000,
+      "unit": "km",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "esa-types-of-orbits",
+      "reference": "Low Earth orbit",
+      "notes": "A convention."
+    },
+    {
+      "id": "low-in-use-2026",
+      "quantity": "Altitudes at which low-orbit internet satellites work",
+      "value": [
+        460,
+        1220
+      ],
+      "unit": "km",
+      "kind": "measured",
+      "period": "2026-12-14",
+      "population": "three systems for broadband",
+      "source": "mcdowell-constellations-2026-12-14",
+      "reference": "shells with satellites on station",
+      "notes": "Near 465 to 485, 630, and 1,180 to 1,220 km. Satellites for direct service to phones, near 355 km, are left out."
+    },
+    {
+      "id": "low-550-empty",
+      "quantity": "Satellites of the largest system on station between 547 and 550 km",
+      "value": 0,
+      "unit": "satellites",
+      "kind": "measured",
+      "period": "2026-12-14",
+      "population": "largest low-orbit system",
+      "source": "mcdowell-constellations-2026-12-14",
+      "reference": "shells 1.0 to 1.2",
+      "notes": "550 km was the licensed altitude of 2021. The satellites have been lowered or retired since."
+    },
+    {
+      "id": "low-licence-2021",
+      "quantity": "Licensed altitude and inclination of the first large shell",
+      "value": [
+        550,
+        53
+      ],
+      "unit": "km, degrees",
+      "kind": "advertised",
+      "period": "2021-04",
+      "population": "",
+      "source": "fcc-21-48",
+      "reference": "paragraph 4",
+      "notes": ""
+    },
+    {
+      "id": "low-licence-2026",
+      "quantity": "New licensed altitude and inclination of the same operator",
+      "value": [
+        480,
+        53
+      ],
+      "unit": "km, degrees",
+      "kind": "advertised",
+      "period": "2026-01",
+      "population": "",
+      "source": "fcc-26-36",
+      "reference": "scope of grant",
+      "notes": ""
+    },
+    {
+      "id": "low-model",
+      "quantity": "Altitude and inclination in our simulation",
+      "value": [
+        550,
+        53
+      ],
+      "unit": "km, degrees",
+      "kind": "illustrative",
+      "period": "",
+      "population": "",
+      "source": [
+        "fcc-21-48",
+        "mcdowell-constellations-2026-12-14"
+      ],
+      "reference": "",
+      "notes": "A round value between the altitudes in use. Say: chosen by us. Do not say: satellites fly at 550 km."
+    },
+    {
+      "id": "inclinations",
+      "quantity": "Inclinations in use",
+      "value": [
+        43,
+        53,
+        70,
+        87.9,
+        97.3
+      ],
+      "unit": "degrees",
+      "kind": "measured",
+      "period": "2026-12-14",
+      "population": "",
+      "source": "mcdowell-constellations-2026-12-14",
+      "reference": "",
+      "notes": "A satellite never passes over a latitude higher than its inclination (180 minus it, if above 90)."
+    },
+    {
+      "id": "low-period",
+      "quantity": "Time for one orbit at 550 km",
+      "value": 95.6,
+      "unit": "min",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "At 480 km 94.2 min, at 1,200 km 109.4 min."
+    },
+    {
+      "id": "low-speed",
+      "quantity": "Speed at 550 km",
+      "value": 7.59,
+      "unit": "km/s",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "About 27,300 km/h."
+    },
+    {
+      "id": "elevation-limits",
+      "quantity": "Lowest elevation at which terminals of three systems work",
+      "value": [
+        10,
+        25,
+        40
+      ],
+      "unit": "degrees",
+      "kind": "advertised",
+      "period": "2021",
+      "population": "three systems",
+      "source": "fcc-21-48",
+      "reference": "paragraphs 1, 19 and 23",
+      "notes": "Our simulation uses 25 degrees."
+    },
+    {
+      "id": "footprint-550-10",
+      "quantity": "Area seen by a satellite at 550 km above 10 degrees of elevation",
+      "value": {
+        "radiusKm": 1664,
+        "diameterKm": 3329,
+        "areaMillionKm2": 8.65,
+        "farthestSlantKm": 1815,
+        "longestPassMin": [
+          8.0,
+          8.3
+        ]
+      },
+      "unit": "km, million km2, km, min",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": [
+        "own-calculation"
+      ],
+      "reference": "",
+      "notes": "Pass straight overhead; the two values are without and with the rotation of the Earth. Most passes are shorter."
+    },
+    {
+      "id": "footprint-550-25",
+      "quantity": "Area seen by a satellite at 550 km above 25 degrees of elevation",
+      "value": {
+        "radiusKm": 941,
+        "diameterKm": 1881,
+        "areaMillionKm2": 2.77,
+        "farthestSlantKm": 1123,
+        "longestPassMin": [
+          4.5,
+          4.7
+        ]
+      },
+      "unit": "km, million km2, km, min",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": [
+        "own-calculation",
+        "huston-starlink-2024"
+      ],
+      "reference": "",
+      "notes": "Pass straight overhead; the two values are without and with the rotation of the Earth. Most passes are shorter."
+    },
+    {
+      "id": "footprint-550-40",
+      "quantity": "Area seen by a satellite at 550 km above 40 degrees of elevation",
+      "value": {
+        "radiusKm": 573,
+        "diameterKm": 1147,
+        "areaMillionKm2": 1.03,
+        "farthestSlantKm": 812,
+        "longestPassMin": [
+          2.7,
+          2.9
+        ]
+      },
+      "unit": "km, million km2, km, min",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": [
+        "own-calculation"
+      ],
+      "reference": "",
+      "notes": "Pass straight overhead; the two values are without and with the rotation of the Earth. Most passes are shorter."
+    },
+    {
+      "id": "footprint-480-25",
+      "quantity": "Same at 480 km above 25 degrees",
+      "value": {
+        "radiusKm": 841,
+        "longestPassMin": 4.0
+      },
+      "unit": "km, min",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": ""
+    },
+    {
+      "id": "geo-view",
+      "quantity": "Share of the Earth that sees one geostationary satellite above 10 degrees",
+      "value": 34.0,
+      "unit": "percent",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "42 percent down to the horizon."
+    },
+    {
+      "id": "geo-latitude-limit",
+      "quantity": "Highest latitude at which a geostationary satellite is above 0, 5, 10 and 20 degrees",
+      "value": [
+        81.3,
+        76.3,
+        71.4,
+        61.8
+      ],
+      "unit": "degrees",
+      "kind": "calculated",
+      "period": "",
+      "population": "on the meridian of the satellite",
+      "source": [
+        "own-calculation",
+        "soler-eisemann-1994"
+      ],
+      "reference": "",
+      "notes": "Peer-reviewed value for the horizon: 81 degrees, \"should not be taken literally\" because links below about 10 degrees are difficult."
+    },
+    {
+      "id": "low-53-latitude",
+      "quantity": "Highest latitude served by a 53 degree orbit at 550 km above 5, 25 and 40 degrees",
+      "value": [
+        71.5,
+        61.5,
+        58.2
+      ],
+      "unit": "degrees",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "The licence of one such system lets terminals above 62 degrees work down to 5 degrees of elevation [fcc-22-91]: the same limit."
+    },
+    {
+      "id": "polar-orbits",
+      "quantity": "Orbits that reach the poles",
+      "value": [
+        [
+          475,
+          70
+        ],
+        [
+          465,
+          97.3
+        ],
+        [
+          780,
+          86.4
+        ],
+        [
+          1200,
+          87.9
+        ]
+      ],
+      "unit": "km, degrees",
+      "kind": "measured",
+      "period": "2026-12",
+      "population": "",
+      "source": [
+        "mcdowell-constellations-2026-12-14",
+        "eoportal-iridium-next"
+      ],
+      "reference": "",
+      "notes": "The orbit at 70 degrees reaches the edges of Antarctica, not the pole. 780 km is stated by the operator."
+    },
+    {
+      "id": "reach-one-low-satellite",
+      "quantity": "Longest distance over ground that one satellite at 550 km can bridge, 25 degrees at both ends",
+      "value": 1881,
+      "unit": "km",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "At 10 degrees 3,329 km, at 40 degrees 1,147 km."
+    },
+    {
+      "id": "first-aircraft-needs-relay",
+      "quantity": "Distance from the first aircraft to the ground station in the western United States, and to Oahu",
+      "value": [
+        2515,
+        2055
+      ],
+      "unit": "km",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "Both are more than 1,881 km: there, one low satellite does not reach a ground station. Either a geostationary satellite, or low satellites that pass the data on among themselves. Over the ocean such relays have been measured [asad-ullah-2025]."
+    },
+    {
+      "id": "reassignment",
+      "quantity": "Interval at which one large system assigns satellites or radio resources anew",
+      "value": 15,
+      "unit": "s",
+      "kind": "measured",
+      "period": "2022 to 2024",
+      "population": "terminals on the ground",
+      "source": [
+        "mohan-2024",
+        "tanveer-2023",
+        "huston-starlink-2024"
+      ],
+      "reference": "",
+      "notes": "The papers disagree on whether each change is a change of satellite. Do not show a change every 15 seconds as a fact about aircraft."
+    },
+    {
+      "id": "interruption",
+      "quantity": "Interruption at such a moment",
+      "value": "below one second",
+      "unit": "",
+      "kind": "measured",
+      "period": "2023",
+      "population": "two terminals on the ground",
+      "source": "mohan-2024",
+      "reference": "takeaway 4",
+      "notes": "Another measurement: 30 to 50 ms of extra delay, and losses [huston-starlink-2024]. One airline warns of \"some interruptions as your device switches between satellites\" [qantas-wifi]."
+    }
+  ],
+  "model": {
+    "about": "Dimensions for modellers. Generic and unnamed: take proportions and construction, never a maker's design, name or mark. kind 'illustrative' is our own choice.",
+    "frame": "x forward (direction of flight, east for the geostationary satellite), y up, z to the right. Satellites: origin at the middle of the body, y up points away from Earth, so the side towards Earth is -y. Ground antennas: origin at the middle of the top of the foundation.",
+    "geostationarySatellite": {
+      "kind": "Three-axis stabilised communication satellite with many narrow beams: box body, two long solar wings, four round reflectors on two sides, feeds on the Earth side.",
+      "lookAt": "Picture 'KA-SAT artist view.png' on Wikimedia Commons (CC BY-SA 3.0), for proportions only: two pairs of reflectors, dark body, wings of four panels on Y-shaped arms.",
+      "orientation": {
+        "earthSide": "-y",
+        "solarWings": "along +z and -z (north and south); they turn about z once a day to face the Sun",
+        "reflectors": "two on +x, two on -x (east and west sides)",
+        "radiators": "the +z and -z sides of the body, flat, mirror-like"
+      },
+      "parts": [
+        {
+          "part": "size folded for launch, one real satellite",
+          "value": [
+            3.2,
+            8.0,
+            3.1
+          ],
+          "unit": "m (x, y, z)",
+          "kind": "advertised",
+          "source": "wikipedia-echostar-xvii",
+          "notes": "The height contains the feeds, the folded reflectors and the engine nozzle."
+        },
+        {
+          "part": "body of two other real satellites",
+          "value": [
+            [
+              2.7,
+              4.3,
+              3.2
+            ],
+            [
+              2.8,
+              null,
+              2.49
+            ]
+          ],
+          "unit": "m (x, y, z)",
+          "kind": "advertised",
+          "source": [
+            "eoportal-tdrs",
+            "eoportal-alphasat"
+          ],
+          "notes": "Which side is which is our reading."
+        },
+        {
+          "part": "body, our model",
+          "value": [
+            2.6,
+            5.2,
+            3.0
+          ],
+          "unit": "m (x, y, z)",
+          "kind": "illustrative",
+          "source": null,
+          "notes": ""
+        },
+        {
+          "part": "feed tower on the Earth side",
+          "value": [
+            1.6,
+            1.8,
+            2.2
+          ],
+          "unit": "m (x, y, z)",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Open frame of dark carbon tubes with clusters of small horns. It stands on the -y side; the horns look back towards the reflectors."
+        },
+        {
+          "part": "span across both wings, real satellites",
+          "value": [
+            26.07,
+            40,
+            44,
+            45
+          ],
+          "unit": "m",
+          "kind": "advertised",
+          "source": [
+            "wikipedia-echostar-xvii",
+            "eoportal-alphasat",
+            "wikipedia-intelsat-29e"
+          ],
+          "notes": ""
+        },
+        {
+          "part": "panels per wing",
+          "value": 4,
+          "unit": "panels",
+          "kind": "advertised",
+          "source": [
+            "eoportal-alphasat",
+            "wikipedia-intelsat-29e"
+          ],
+          "notes": "The satellites with 40 and 44 m have four per wing."
+        },
+        {
+          "part": "span across both wings, our model",
+          "value": 40.0,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "CHANGED from 30 m in the first version. 3.0 body + 2 x (2.5 yoke + 4 x 4.0 panels)."
+        },
+        {
+          "part": "solar panel",
+          "value": [
+            2.6,
+            4.0,
+            0.04
+          ],
+          "unit": "m (across, along the wing, thickness)",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "CHANGED. Flat plate, blue-black cells on one side, dark carbon behind. Gaps of 0.06 m with hinges. The first panel hangs on a Y-shaped yoke 2.5 m long."
+        },
+        {
+          "part": "reflectors",
+          "value": 4,
+          "unit": "pieces",
+          "kind": "advertised",
+          "source": "wikipedia-ka-sat",
+          "notes": "Two on each of two sides."
+        },
+        {
+          "part": "reflector diameter",
+          "value": 2.6,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Round, shallow, part of a parabola with its focus at the feeds (focal length about 2.6 m). Shell 0.04 m, ribs or a ring behind, held by a short hinged arm. Compare: antennas of 2.0, 2.4 and 4.9 m on a real geostationary relay satellite [eoportal-tdrs]."
+        },
+        {
+          "part": "main engine nozzle",
+          "value": [
+            0.3,
+            0.5
+          ],
+          "unit": "m (diameter, length)",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Middle of the +y side, away from Earth. Never lit."
+        }
+      ],
+      "surfaces": [
+        "Body: creased blankets of black or dull gold foil. No shiny yellow.",
+        "+z and -z sides: rows of small mirror tiles, silver white.",
+        "Reflectors: matte light grey or white.",
+        "Wings: blue-black cells with fine silver lines."
+      ]
+    },
+    "lowSatellite": {
+      "kind": "Flat panel, stacked for launch, with two solar wings.",
+      "lookAt": "Pages 2 to 8 of [spacex-brightness-2022], for the layout only.",
+      "orientation": {
+        "earthSide": "-y, the large flat face with the user antennas",
+        "solarWings": "two, on opposite ends of the body, in one line (x)",
+        "perimeter": "dish antennas for ground stations and small optical heads"
+      },
+      "parts": [
+        {
+          "part": "body, large face",
+          "value": [
+            4.1,
+            2.7
+          ],
+          "unit": "m (x, z)",
+          "kind": "advertised",
+          "source": [
+            "teslarati-gen2-2022",
+            "mallama-2023-gen2-mini"
+          ],
+          "notes": "The paper prints 11.07 m2, which is 4.1 x 2.7."
+        },
+        {
+          "part": "body thickness",
+          "value": 0.25,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Not published in the sources we opened."
+        },
+        {
+          "part": "solar wings",
+          "value": 2,
+          "unit": "pieces",
+          "kind": "advertised",
+          "source": "teslarati-gen2-2022",
+          "notes": ""
+        },
+        {
+          "part": "area of both wings",
+          "value": 104.96,
+          "unit": "m2",
+          "kind": "advertised",
+          "source": "mallama-2023-gen2-mini",
+          "notes": ""
+        },
+        {
+          "part": "one wing",
+          "value": [
+            12.8,
+            4.1
+          ],
+          "unit": "m (length, width)",
+          "kind": "calculated",
+          "source": "mallama-2023-gen2-mini",
+          "notes": "2 x 12.8 x 4.1 = 104.96 exactly. The paper prints only the area."
+        },
+        {
+          "part": "span across both wings",
+          "value": 30.2,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "4.1 body + 2 x (0.25 gap + 12.8)."
+        },
+        {
+          "part": "segments of a wing",
+          "value": 12,
+          "unit": "segments",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Folds across the length; thickness 0.02 m."
+        },
+        {
+          "part": "user antennas on the Earth side",
+          "value": "four flat plates of 1.2 x 0.9 m, flush",
+          "unit": "",
+          "kind": "illustrative",
+          "source": "spacex-brightness-2022",
+          "notes": "The source says only: on the bottom face."
+        },
+        {
+          "part": "dish antennas for ground stations",
+          "value": "two of 0.5 m, on the edge",
+          "unit": "",
+          "kind": "illustrative",
+          "source": "spacex-brightness-2022",
+          "notes": "The source says only: parabolic, on the perimeter."
+        },
+        {
+          "part": "optical heads",
+          "value": "three of 0.25 m, on the edge",
+          "unit": "",
+          "kind": "illustrative",
+          "source": "spacex-brightness-2022",
+          "notes": "The source says only: on the perimeter. Not explained in this part."
+        }
+      ],
+      "surfaces": [
+        "Earth side: dark mirror film and black paint.",
+        "Upper side: bare metal and foil.",
+        "Wings: black-blue cells, dark between the cells, dark back."
+      ]
+    },
+    "geostationaryGroundStation": {
+      "kind": "One or two large dishes beside a low equipment building, fenced, on a service road.",
+      "lookAt": "Photograph 'Erdfunkstelle Fuchsstadt, Antennenfeld eins, 2.jpg' on Wikimedia Commons (public domain): an 11 m antenna from behind with its shelter.",
+      "parts": [
+        {
+          "part": "dish diameter, real gateways",
+          "value": [
+            11,
+            13
+          ],
+          "unit": "m",
+          "kind": "advertised",
+          "source": "eoportal-alphasat",
+          "notes": "For a geostationary service that also serves aircraft. Others: 9.3 to 18.3 m [wikipedia-fuchsstadt, nasa-near-space-network]."
+        },
+        {
+          "part": "dish diameter, our model",
+          "value": 11.0,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "CHANGED from 9 m. Depth about 1.9 m (focal length 4.0 m)."
+        },
+        {
+          "part": "height of the horizontal axis above the ground",
+          "value": 5.5,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Estimated from the photograph. Lower edge of the dish then about 2.5 m above the ground at the elevation of our scene."
+        },
+        {
+          "part": "mount",
+          "value": "steel cylinder 1.8 m thick, two slanted struts to the slab, platform with railing and caged ladder behind the dish",
+          "unit": "",
+          "kind": "illustrative",
+          "source": "wikipedia-fuchsstadt",
+          "notes": "As in the photograph."
+        },
+        {
+          "part": "back of the dish",
+          "value": "radial steel trusses, about 24 ribs, two rings, light grey panels",
+          "unit": "",
+          "kind": "illustrative",
+          "source": "wikipedia-fuchsstadt",
+          "notes": "As in the photograph."
+        },
+        {
+          "part": "subreflector",
+          "value": 1.3,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Held by four struts in front of the dish; feed cone in the middle of the dish."
+        },
+        {
+          "part": "foundation",
+          "value": [
+            7.0,
+            7.0,
+            0.5
+          ],
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Concrete, top 0.2 m above the ground."
+        },
+        {
+          "part": "shelter beside the antenna",
+          "value": [
+            5.0,
+            2.8,
+            3.0
+          ],
+          "unit": "m (x, y, z)",
+          "kind": "illustrative",
+          "source": "wikipedia-fuchsstadt",
+          "notes": "White, flat roof, one window."
+        },
+        {
+          "part": "main building",
+          "value": [
+            18,
+            4.2,
+            12
+          ],
+          "unit": "m (x, y, z)",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "One storey, flat roof, air conditioners on the roof."
+        },
+        {
+          "part": "generator container",
+          "value": [
+            6.06,
+            2.6,
+            2.44
+          ],
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Size of a 20 foot container; beside it a small transformer."
+        },
+        {
+          "part": "site",
+          "value": [
+            60,
+            50
+          ],
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Fence 2.4 m, gravel, one road, cable duct from the shelter to the building and from there to the road."
+        },
+        {
+          "part": "pointing",
+          "value": {
+            "elevationDeg": 34.6,
+            "azimuthDeg": 223.7
+          },
+          "unit": "degrees",
+          "kind": "calculated",
+          "source": "own-calculation",
+          "notes": "For 39.0 N 119.0 W and the satellite at 150 W: to the south-west. It stands still."
+        }
+      ]
+    },
+    "lowOrbitGroundStation": {
+      "kind": "A group of small antennas that follow satellites, each under its own white cover, on a fenced gravel area.",
+      "parts": [
+        {
+          "part": "antennas at one site",
+          "value": [
+            8,
+            9,
+            10
+          ],
+          "unit": "antennas",
+          "kind": "advertised",
+          "source": [
+            "dcd-ground-stations-france-2022",
+            "eoportal-oneweb"
+          ],
+          "notes": "8 on a roof, 9 in a plan, 'ten or more' in another system. Our model: 8."
+        },
+        {
+          "part": "antenna with cover",
+          "value": 2.86,
+          "unit": "m",
+          "kind": "advertised",
+          "source": "dcd-ground-stations-france-2022",
+          "notes": "The source does not say whether height or diameter. Our model: 2.86 m high, 2.2 m in diameter, upright cylinder with a rounded top."
+        },
+        {
+          "part": "dish of another system",
+          "value": 2.4,
+          "unit": "m",
+          "kind": "advertised",
+          "source": "eoportal-oneweb",
+          "notes": ""
+        },
+        {
+          "part": "dish inside our cover",
+          "value": 1.5,
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": ""
+        },
+        {
+          "part": "site",
+          "value": 400,
+          "unit": "m2",
+          "kind": "advertised",
+          "source": "dcd-ground-stations-france-2022",
+          "notes": "Our model: 20 x 20 m, two rows of four, 4.8 m apart."
+        },
+        {
+          "part": "equipment container",
+          "value": [
+            6.06,
+            2.6,
+            2.44
+          ],
+          "unit": "m",
+          "kind": "illustrative",
+          "source": null,
+          "notes": "Power, electronics, fibre; buried duct to the road."
+        }
+      ],
+      "motion": "Each antenna follows one satellite, then swings to the next. The covers stand still."
+    }
+  }
+}

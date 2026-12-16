@@ -1,0 +1,560 @@
+{
+	"title": "Home beyond the reach of networks, for Part 06: facts and dimensions for modelling",
+	"retrieved": "2026-12-16",
+	"state": "Second version, complete. Edit .work/part-06/agent-c/build_models.py, not this file.",
+	"conventions": [
+		"basis says where a value comes from: 'published' (read in the source), 'calculated' (by us, the way is in the note), 'our decision' (chosen for the model; no source gives it and it must not be quoted as a fact).",
+		"source is an id in data/sources/remote-places.json.",
+		"Frame of the models: x forward, y up, z to starboard, metres. Origins as in .work/part-06/ARCHITECTURE.md.",
+		"Product data sheets serve to get the size right. The models are generic: no maker's shape, name or logo."
+	],
+	"model": [
+		{
+			"object": "terminal for a home",
+			"part": "Antenna",
+			"value": [
+				0.594,
+				0.383,
+				0.0397
+			],
+			"unit": "m (length, width, thickness)",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "Flat white panel, rounded corners, faintly domed back. Nothing moves."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Mass",
+			"value": 2.9,
+			"unit": "kg",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "3.2 kg with the stand."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Field of view",
+			"value": 110,
+			"unit": "°",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "Cone around the normal of the panel."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Wind speed in service",
+			"value": 96,
+			"unit": "km/h",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": ""
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Snow that it melts",
+			"value": 40,
+			"unit": "mm/h",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "The panel is warm: no snow on it in our picture."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Mean electrical power",
+			"value": "75 to 100",
+			"unit": "W",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": ""
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Cable",
+			"value": 15,
+			"unit": "m",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "One cable for data and power, 5 to 6 mm thick (thickness: our decision), dark or light grey."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Power supply",
+			"value": [
+				0.173,
+				0.093,
+				0.036
+			],
+			"unit": "m",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "Indoors."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Router",
+			"value": [
+				0.2986,
+				0.1204,
+				0.0434
+			],
+			"unit": "m (width, height, depth)",
+			"basis": "published",
+			"source": "starlink-standard-spec",
+			"note": "Indoors. Socket for the cable of the antenna, two Ethernet sockets."
+		},
+		{
+			"object": "terminal for a home",
+			"part": "Tilt in our picture",
+			"value": 20,
+			"unit": "° from horizontal, towards the north",
+			"basis": "our decision",
+			"source": null,
+			"note": "From 20° to nearly flat would do: low satellites in an orbit of 53° stand all around here. With 20° to the north the edge of the cone reaches down to 15° in the north and 55° in the south."
+		},
+		{
+			"object": "mast of the terminal",
+			"part": "Mast",
+			"value": [
+				3.0,
+				0.05
+			],
+			"unit": "m (height above the snow or the ridge, diameter)",
+			"basis": "our decision",
+			"source": null,
+			"note": "Galvanised steel tube on the gable wall with two brackets, 0.6 m apart. Top above the ridge, clear of the chimney."
+		},
+		{
+			"object": "mast of the terminal",
+			"part": "Cable way",
+			"value": null,
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Down the mast with clips, drip loop, through the wall near the eaves."
+		},
+		{
+			"object": "cabin",
+			"part": "Footprint",
+			"value": [
+				8.0,
+				6.0
+			],
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "One room with a sleeping loft."
+		},
+		{
+			"object": "cabin",
+			"part": "Walls",
+			"value": 2.4,
+			"unit": "m high",
+			"basis": "our decision",
+			"source": null,
+			"note": "Round or squared logs of 0.20 to 0.25 m, or boards on a frame. Dark, weathered wood."
+		},
+		{
+			"object": "cabin",
+			"part": "Roof pitch",
+			"value": 45,
+			"unit": "°",
+			"basis": "our decision",
+			"source": null,
+			"note": "Steep, sheet metal, dull grey or dull green, overhang 0.6 m at the eaves and 1.5 m over the door."
+		},
+		{
+			"object": "cabin",
+			"part": "Ridge",
+			"value": 6.6,
+			"unit": "m above the floor",
+			"basis": "calculated",
+			"source": null,
+			"note": "2.4 m + 4.2 m. Half of 6 m plus overhang at 45°, rounded."
+		},
+		{
+			"object": "cabin",
+			"part": "Base",
+			"value": 0.8,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Posts or dry stone under the floor, because of the snow."
+		},
+		{
+			"object": "cabin",
+			"part": "Windows",
+			"value": [
+				0.9,
+				0.9
+			],
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Small panes, two on the long side, one in the gable."
+		},
+		{
+			"object": "cabin",
+			"part": "Stove pipe",
+			"value": [
+				0.2,
+				1.2
+			],
+			"unit": "m (diameter, height above the roof)",
+			"basis": "our decision",
+			"source": null,
+			"note": "Thin smoke only if it helps. Away from the antenna."
+		},
+		{
+			"object": "cabin",
+			"part": "Beside it",
+			"value": "wood pile, shed of 2.5 × 2 m, two solar panels of about 1.7 × 1.1 m on the south wall, box with batteries",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "The picture has to show where the electricity comes from."
+		},
+		{
+			"object": "terrain",
+			"part": "Region",
+			"value": "Northern Selkirk Mountains, British Columbia, Canada",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": ""
+		},
+		{
+			"object": "terrain",
+			"part": "Centre of the section",
+			"value": [
+				51.61,
+				-117.94
+			],
+			"unit": "° latitude, longitude",
+			"basis": "our decision",
+			"source": null,
+			"note": "12 × 12 km: 51.556 to 51.664° N, 118.027 to 117.853° W."
+		},
+		{
+			"object": "terrain",
+			"part": "Site of the cabin",
+			"value": [
+				51.5978,
+				-117.9525
+			],
+			"unit": "° latitude, longitude",
+			"basis": "our decision",
+			"source": null,
+			"note": "Flat saddle in open ground, 2,073 m, slope about 2°. In the section: 1,360 m south and 860 m west of the centre. No building stands there to our knowledge; the cabin is invented."
+		},
+		{
+			"object": "terrain",
+			"part": "Horizon seen from the terminal",
+			"value": "mean 9°, highest 17°; north 6°, east 8°, south 14°, west 12°",
+			"unit": null,
+			"basis": "calculated",
+			"source": "terrain-tiles",
+			"note": "From the elevation tiles, 15 km around."
+		},
+		{
+			"object": "terrain",
+			"part": "Trees",
+			"value": "Engelmann spruce and subalpine fir, 4 to 12 m, narrow crowns, in clumps of 5 to 20 with open ground between them",
+			"unit": null,
+			"basis": "published",
+			"source": "bc-srs6-essf",
+			"note": "Heights of the trees: our decision. Zones read from the official map and the elevations: closed forest up to about 1,800 m, open woodland from 1,840 to 2,030 m, clumps (parkland) from 2,060 to 2,280 m, above that no trees, at most low bent fir. The cabin stands at the lower edge of the parkland."
+		},
+		{
+			"object": "terrain",
+			"part": "Ground",
+			"value": "heath, low shrubs, grass, flat rock and stones",
+			"unit": null,
+			"basis": "published",
+			"source": "bc-srs6-alpine",
+			"note": "Mountain heather, dark green to red-brown in autumn."
+		},
+		{
+			"object": "terrain",
+			"part": "Vegetation zones of the section",
+			"value": "alpine 42 %, parkland 25 %, forest below",
+			"unit": null,
+			"basis": "calculated",
+			"source": "bc-data-catalogue",
+			"note": "Outlines in metres: .work/part-06/agent-c/terrain-section.json (x east, z south, origin at the centre)."
+		},
+		{
+			"object": "terrain",
+			"part": "Glaciers",
+			"value": "28 % of the section; the nearest 440 m from the cabin",
+			"unit": null,
+			"basis": "calculated",
+			"source": "bc-data-catalogue",
+			"note": "They must not be left out. Outlines in the same file. The ice is smaller today than on the map; draw it a little smaller, grey and white, bluish in cracks."
+		},
+		{
+			"object": "terrain",
+			"part": "Lakes",
+			"value": "48 small ones, most under 1 ha",
+			"unit": null,
+			"basis": "calculated",
+			"source": "bc-data-catalogue",
+			"note": "Outlines in the same file."
+		},
+		{
+			"object": "terrain",
+			"part": "Rock",
+			"value": "layered, coarse sediments, changed by pressure: grey to brown, with lighter bands of quartzite",
+			"unit": null,
+			"basis": "calculated",
+			"source": "bc-data-catalogue",
+			"note": "80 % coarse clastic sedimentary rock, 11 % quartzite, 6 % metamorphic, 3 % marble and limestone. Colours: our decision. Not granite; that is the neighbouring range."
+		},
+		{
+			"object": "terrain",
+			"part": "Road",
+			"value": "one rough track in the valley, 2.0 km away on the map and about 900 m lower",
+			"unit": null,
+			"basis": "calculated",
+			"source": "bc-data-catalogue",
+			"note": "Leave it out or show it as a faint line. Never say that there is no road."
+		},
+		{
+			"object": "terrain",
+			"part": "Season of our picture",
+			"value": "early October, clear day after the first light snow",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Thin snow above about 2,200 m and in shade, none on the roof except in corners. The sun stands at 31° in the south at 20:00 UTC on 10 October (calculated). In winter 1 to 4 m of snow lie here."
+		},
+		{
+			"object": "terrain",
+			"part": "Best direction of view",
+			"value": "from the south, looking north (azimuth 300 to 60°)",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Behind the cabin the ground falls into a valley at about 1,000 to 1,200 m, beyond it stands the massif of the highest peak of the range (3,519 m)."
+		},
+		{
+			"object": "terrain",
+			"part": "Ring around the section",
+			"value": "40 × 40 km at 100 m or coarser",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "For the far ridges and the horizon."
+		}
+	],
+	"position": {
+		"lat": 51.5978,
+		"lon": -117.9525,
+		"elevationM": 2073,
+		"sectionCentre": [
+			51.61,
+			-117.94
+		],
+		"sectionKm": [
+			12,
+			12
+		],
+		"basis": "our decision",
+		"note": "An invented cabin in real terrain. The nearest building on the official map is 23 km away."
+	},
+	"sentenceNote": "verdict: keep, keep with a condition, or change. use is the wording that the evidence supports.",
+	"facts": [
+		{
+			"id": "net-any",
+			"source": "ised-national-broadband-data",
+			"quantity": "Distance to the nearest area with any reported internet service",
+			"value": "26",
+			"unit": "km",
+			"status": "calculated",
+			"reference": "Hexagons of about 25 km²",
+			"period": "data of 2026-06-18",
+			"population": "Service that providers report, areas with dwellings",
+			"notes": "Includes satellite service. A missing entry is not a field measurement."
+		},
+		{
+			"id": "net-mobile",
+			"source": "ised-national-broadband-data",
+			"quantity": "Distance to the nearest area with mobile or fixed wireless service",
+			"value": "32",
+			"unit": "km",
+			"status": "calculated",
+			"reference": null,
+			"period": "data of 2026-06-18",
+			"population": null,
+			"notes": null
+		},
+		{
+			"id": "net-fibre",
+			"source": "ised-national-broadband-data",
+			"quantity": "Distance to the nearest area with fibre to the home",
+			"value": "58",
+			"unit": "km",
+			"status": "calculated",
+			"reference": null,
+			"period": "data of 2026-06-18",
+			"population": null,
+			"notes": null
+		},
+		{
+			"id": "road",
+			"source": "bc-data-catalogue",
+			"quantity": "Distance to the nearest highway",
+			"value": "31",
+			"unit": "km",
+			"status": "calculated",
+			"reference": "Digital Road Atlas",
+			"period": null,
+			"population": "Straight line",
+			"notes": "A rough track runs in the valley, 2 km away."
+		},
+		{
+			"id": "horizon",
+			"source": "terrain-tiles",
+			"quantity": "Horizon seen from the terminal, mean and highest",
+			"value": "8.8 and 16.9",
+			"unit": "°",
+			"status": "calculated",
+			"reference": "15 km around",
+			"period": null,
+			"population": null,
+			"notes": "In the north 6°, in the south 14°."
+		},
+		{
+			"id": "sky-share",
+			"source": "own-calculation-places",
+			"quantity": "Satellites of a 53° orbit at 480 km, more than 10° high, that the mountains do not hide",
+			"value": "93",
+			"unit": "%",
+			"status": "calculated",
+			"reference": "Evenly spread satellites",
+			"period": null,
+			"population": null,
+			"notes": "Above 25° the mountains hide none."
+		},
+		{
+			"id": "geo-cabin",
+			"source": "own-calculation-places",
+			"quantity": "Highest geostationary satellite above the horizon",
+			"value": "31.0",
+			"unit": "°",
+			"status": "calculated",
+			"reference": null,
+			"period": null,
+			"population": null,
+			"notes": "So a fixed dish to the south would work here as well."
+		},
+		{
+			"id": "terminal-size",
+			"source": "starlink-standard-spec",
+			"quantity": "Flat terminal for homes",
+			"value": "0.594 × 0.383 × 0.040",
+			"unit": "m",
+			"status": "published",
+			"reference": "Specification sheet",
+			"period": null,
+			"population": "One product",
+			"notes": "2.9 kg"
+		},
+		{
+			"id": "terminal-power",
+			"source": "starlink-standard-spec",
+			"quantity": "Mean electrical power of the terminal",
+			"value": "75 to 100",
+			"unit": "W",
+			"status": "advertised",
+			"reference": "Specification sheet",
+			"period": null,
+			"population": "One product",
+			"notes": "1.8 to 2.4 kWh a day if it runs all day (calculated). Two solar panels hardly cover that in winter (our estimate); the owner would switch it off or run a generator."
+		},
+		{
+			"id": "snow",
+			"source": "bc-srs6-essf",
+			"quantity": "Greatest depth of the snow in this zone",
+			"value": "about 1 to 4",
+			"unit": "m",
+			"status": "published",
+			"reference": "p. 224-226",
+			"period": "before 1991",
+			"population": "Engelmann Spruce - Subalpine Fir zone",
+			"notes": null
+		}
+	],
+	"statements": [
+		{
+			"id": "needs",
+			"topic": "What it needs",
+			"text": "A home terminal needs more than a free sky: a service that covers the place, permission to transmit in the country, electricity and a subscription.",
+			"source": "ised-satellite-licences",
+			"reference": "Authorisation; the rest from the specification sheet of the terminal"
+		},
+		{
+			"id": "where",
+			"topic": "Place",
+			"text": "The terminal stands on a pole, a wall or a roof where trees, walls and mountains do not cover the sky. A single cable brings power and data.",
+			"source": "starlink-standard-spec",
+			"reference": "Field of view 110°, cable 15 m"
+		},
+		{
+			"id": "inside",
+			"topic": "Inside",
+			"text": "Indoors the cable ends at a router. From there it is Wi-Fi or Ethernet as in any other home.",
+			"source": "starlink-standard-spec",
+			"reference": "Router, two Ethernet sockets"
+		},
+		{
+			"id": "real-cabins",
+			"topic": "Cabins",
+			"text": "Isolated cabins exist in these mountains: wooden, with a wood stove, some with solar power and a satellite phone, reached by helicopter.",
+			"source": "sorcerer-lodge",
+			"reference": "Location and questions; also acc-fairy-meadow"
+		},
+		{
+			"id": "rule",
+			"topic": "Law",
+			"text": "In Canada earth stations need an authorisation. A generic licence can cover many equal terminals.",
+			"source": "ised-satellite-licences",
+			"reference": "Whole page"
+		}
+	],
+	"sentences": [
+		{
+			"spec": "9.2",
+			"sentence": "No fiber.",
+			"verdict": "keep",
+			"use": null,
+			"reason": "Describes the place in the picture. Nearest reported fibre to the home: 58 km."
+		},
+		{
+			"spec": "9.2",
+			"sentence": "No cell towers.",
+			"verdict": "keep",
+			"use": null,
+			"reason": "Nearest reported mobile service: 32 km."
+		},
+		{
+			"spec": "9.2",
+			"sentence": "Just a clear view of the sky.",
+			"verdict": "change",
+			"use": "But a clear view of the sky.",
+			"reason": "\"Just\" says that the sky is enough. Service, permission, electricity and a subscription are needed too; the panel lists them. If \"Just\" stays, the panel has to say so at once."
+		}
+	],
+	"neverSay": [
+		"That a free sky is enough.",
+		"That a home terminal works in every country.",
+		"That the cabin or its place is real, or the name of a real cabin nearby.",
+		"That there is no road: a rough track runs in the valley.",
+		"That nobody can reach a network here: we only know that no service is reported.",
+		"That satellites replace cables."
+	],
+	"open": [
+		"A hut of an alpine club stands a few kilometres outside the section near the highest peak; its position was not verified. Keep the view free of buildings.",
+		"Today's size of the glaciers.",
+		"Height and construction of the cabin are our decisions, after descriptions of cabins in this range."
+	]
+}

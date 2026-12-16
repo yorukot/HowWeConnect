@@ -1,0 +1,617 @@
+{
+  "title": "Light through a cable under the Pacific and light over satellites: facts, choices and results",
+  "retrieved": "2026-12-17",
+  "state": "Complete as of 2026-12-17. Open: the length of the Pacific Light Cable Network between Toucheng and California, the real links and routes of any satellite network, the delay inside a satellite.",
+  "conventions": [
+    "status 'published' or 'exact': from the source. 'choice': ours, source 'modelling-decision'; never quote it as a fact.",
+    "`results` is written by scripts/part-07/calculate_propagation.py --write and checked by tests/unit/space-race.test.ts. All of it is calculation, none is a measurement, and no route is an observed one.",
+    "One way unless it says 'and back'. Light only: no equipment, no queue, no way to a server.",
+    "Sources are in data/sources/space-propagation.json, or where `sourcesElsewhere` says."
+  ],
+  "sourcesElsewhere": {
+    "nist-speed-of-light": "connectivity-panel.json",
+    "lightera-scuba-125": "ocean-cable.json",
+    "lightera-scuba-150": "ocean-cable.json",
+    "itu-g114-2003": "remote-satellites.json",
+    "fcc-21-48": "remote-satellites.json",
+    "fcc-da-22-141": "ocean-pacific-light.json",
+    "fcc-da-25-179-tpu": "ocean-pacific-light.json",
+    "space-com-starlink-lowering": "astronomy.json"
+  },
+  "facts": [
+    {
+      "id": "speed-of-light",
+      "quantity": "Speed of light in empty space",
+      "value": 299792458,
+      "unit": "m/s",
+      "status": "exact",
+      "period": "by definition",
+      "population": "light in vacuum",
+      "source": "nist-speed-of-light",
+      "reference": "value page",
+      "definition": "Exact, because the metre is defined by it.",
+      "notes": ""
+    },
+    {
+      "id": "group-index",
+      "quantity": "Effective group index of submarine fiber at 1550 nm",
+      "value": 1.465,
+      "unit": "1",
+      "status": "published",
+      "period": "nominal value",
+      "population": "TeraWave SCUBA 110, 125 and 150, three fibers for long submarine cables",
+      "source": "lightera-scuba-125",
+      "reference": "specification table",
+      "definition": "Speed of light in vacuum over the speed of a signal in the fiber. Not the refractive index (1.444), which belongs to the phase.",
+      "notes": "Lowest of the values found, so the one that is kindest to the cable."
+    },
+    {
+      "id": "group-index-highest",
+      "quantity": "Highest effective group index found",
+      "value": 1.471,
+      "unit": "1",
+      "status": "published",
+      "period": "nominal value",
+      "population": "TrueWave XL Ocean",
+      "source": "lightera-truewave-xl-ocean",
+      "reference": "specification table",
+      "definition": "As above",
+      "notes": "Standard fibers: 1.468 (lightera-allwave-ocean, lightera-allwave-zwp). Whole range 203,802 to 204,637 km/s."
+    },
+    {
+      "id": "planning-delay",
+      "quantity": "Delay of optical fiber for planning",
+      "value": 5,
+      "unit": "microseconds per km",
+      "status": "published",
+      "period": "2003",
+      "population": "optical fibre cable systems, digital transmission",
+      "source": "itu-g114-2003",
+      "reference": "Table A.1",
+      "definition": "Allows for repeaters and regenerators. It is the same as 200,000 km/s, the round figure of Part 05.",
+      "notes": ""
+    },
+    {
+      "id": "toucheng",
+      "quantity": "Landing in Taiwan, a point of the town",
+      "value": [
+        24.86,
+        121.83
+      ],
+      "unit": "degrees north, east",
+      "status": "choice",
+      "period": "nominal",
+      "population": "Landing in Taiwan, a point of the town",
+      "source": "modelling-decision",
+      "reference": "src/lib/ocean/pacific.ts",
+      "definition": "To the precision of a town, as in Part 05.",
+      "notes": ""
+    },
+    {
+      "id": "el-segundo",
+      "quantity": "Landing in California, a point of the town",
+      "value": [
+        33.93,
+        -118.42
+      ],
+      "unit": "degrees north, east",
+      "status": "choice",
+      "period": "nominal",
+      "population": "Landing in California, a point of the town",
+      "source": "modelling-decision",
+      "reference": "src/lib/ocean/pacific.ts",
+      "definition": "To the precision of a town, as in Part 05.",
+      "notes": ""
+    },
+    {
+      "id": "el-segundo-shore",
+      "quantity": "The same for the lower limit of Part 05",
+      "value": [
+        33.919,
+        -118.416
+      ],
+      "unit": "degrees north, east",
+      "status": "choice",
+      "period": "nominal",
+      "population": "The same for the lower limit of Part 05",
+      "source": "modelling-decision",
+      "reference": "research/pacific-light-cable-network/README.md",
+      "definition": "Only used for the shortest line over the Earth, 10,916 km.",
+      "notes": ""
+    },
+    {
+      "id": "sea-example",
+      "quantity": "Example length of the cable under the Pacific",
+      "value": 12000,
+      "unit": "km",
+      "status": "choice",
+      "period": "nominal",
+      "population": "Example length of the cable under the Pacific",
+      "source": "modelling-decision",
+      "reference": "src/lib/ocean/given.ts, exampleFiber",
+      "definition": "Round example between the two limits for the Pacific Light Cable Network. Not its length, which is not published.",
+      "notes": ""
+    },
+    {
+      "id": "trunk",
+      "quantity": "Main trunk of the Pacific Light Cable Network",
+      "value": 11806,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Main trunk of the Pacific Light Cable Network",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Los Angeles (El Segundo) to Branching Unit 2. Not the way to Taiwan.",
+      "notes": ""
+    },
+    {
+      "id": "branch",
+      "quantity": "Branch to Taiwan",
+      "value": 693,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Branch to Taiwan",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Toucheng to Branching Unit 1.",
+      "notes": "Trunk plus branch is an upper limit, 12,499 km: it counts the piece between the two units, which the way to Taiwan does not use."
+    },
+    {
+      "id": "tpu",
+      "quantity": "Another cable between Taiwan and California, trans-Pacific segment plus branch",
+      "value": 12820,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2025",
+      "population": "TPU, Dawu to Arcata",
+      "source": "fcc-da-25-179-tpu",
+      "reference": "p. 2",
+      "definition": "12,500 km plus 320 km. Here the sum is the length of the connection.",
+      "notes": "Other landings. Only to show that 12,000 km is a fair size."
+    },
+    {
+      "id": "routing-factor-short",
+      "quantity": "Routing factor below 1,000 km",
+      "value": 1.5,
+      "unit": "1",
+      "status": "published",
+      "period": "2002",
+      "population": "Routing factor below 1,000 km",
+      "source": "itu-t-g826-2002",
+      "reference": "7.2.1",
+      "definition": "Length of a route over the distance through the air, if the length is not known.",
+      "notes": ""
+    },
+    {
+      "id": "routing-factor-long",
+      "quantity": "Routing factor from 1,200 km on",
+      "value": 1.25,
+      "unit": "1",
+      "status": "published",
+      "period": "2002",
+      "population": "Routing factor from 1,200 km on",
+      "source": "itu-t-g826-2002",
+      "reference": "7.2.1",
+      "definition": "As above. Between 1,000 and 1,200 km the route is taken to be 1,500 km.",
+      "notes": ""
+    },
+    {
+      "id": "shell-altitude",
+      "quantity": "Height of the modelled shell",
+      "value": 550,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2021-04-27",
+      "population": "1,584 satellites of one operator",
+      "source": "fcc-21-48",
+      "reference": "para. 4",
+      "definition": "Centre of the licensed shell, plus or minus 30 km.",
+      "notes": ""
+    },
+    {
+      "id": "shell-inclination",
+      "quantity": "Inclination of the modelled shell",
+      "value": 53,
+      "unit": "degrees",
+      "status": "published",
+      "period": "license of 2021-04-27",
+      "population": "the same shell",
+      "source": "fcc-21-48",
+      "reference": "para. 4",
+      "definition": "Against the equator.",
+      "notes": ""
+    },
+    {
+      "id": "shell-planes",
+      "quantity": "Orbital planes",
+      "value": 72,
+      "unit": "planes",
+      "status": "published",
+      "period": "license of 2021-04-27",
+      "population": "the same shell",
+      "source": "fcc-21-48",
+      "reference": "para. 4",
+      "definition": "As licensed.",
+      "notes": ""
+    },
+    {
+      "id": "shell-per-plane",
+      "quantity": "Satellites in each plane",
+      "value": 22,
+      "unit": "satellites",
+      "status": "published",
+      "period": "license of 2021-04-27",
+      "population": "the same shell",
+      "source": "fcc-21-48",
+      "reference": "para. 4",
+      "definition": "As licensed.",
+      "notes": ""
+    },
+    {
+      "id": "shell-step",
+      "quantity": "Phasing: a plane is ahead of its western neighbour by this many 1,584ths of a turn",
+      "value": 65,
+      "unit": "steps",
+      "status": "choice",
+      "period": "nominal",
+      "population": "Phasing: a plane is ahead of its western neighbour by this many 1,584ths of a turn",
+      "source": "modelling-decision",
+      "reference": "this study",
+      "definition": "Not in the license. Of the 72 possible values the one with the greatest least distance between any two satellites, 71 km. Part 06 uses the same.",
+      "notes": ""
+    },
+    {
+      "id": "lowest-elevation",
+      "quantity": "Lowest elevation at which a satellite is used",
+      "value": 25,
+      "unit": "degrees",
+      "status": "published",
+      "period": "license of 2021-04-27",
+      "population": "the same operator",
+      "source": "fcc-21-48",
+      "reference": "para. 1, note 3",
+      "definition": "User terminals and gateways, outside the polar regions.",
+      "notes": ""
+    },
+    {
+      "id": "clearance",
+      "quantity": "Least height of a link between satellites above the surface",
+      "value": 100,
+      "unit": "km",
+      "status": "choice",
+      "period": "nominal",
+      "population": "Least height of a link between satellites above the surface",
+      "source": "modelling-decision",
+      "reference": "src/lib/remote/orbits.ts, CLEAR",
+      "definition": "So that light stays above the air. As in Part 06.",
+      "notes": ""
+    },
+    {
+      "id": "links",
+      "quantity": "Links of one satellite",
+      "value": 4,
+      "unit": "links",
+      "status": "published",
+      "period": "2021",
+      "population": "Links of one satellite",
+      "source": "chaudhry-2021",
+      "reference": "p. 2",
+      "definition": "Two in its plane, one to the nearest satellite in each neighbouring plane. An assumption of several studies about filings; the real network is not published.",
+      "notes": ""
+    },
+    {
+      "id": "hypatia-rtt-least",
+      "quantity": "Paris to Luanda and back, least value shown",
+      "value": 85,
+      "unit": "ms",
+      "status": "published",
+      "period": "2020",
+      "population": "one pair of cities, 200 s",
+      "source": "hypatia-2020-page",
+      "reference": "page",
+      "definition": "Simulation of the same shell with another phasing.",
+      "notes": ""
+    },
+    {
+      "id": "hypatia-rtt-most",
+      "quantity": "Paris to Luanda and back, greatest value shown",
+      "value": 117,
+      "unit": "ms",
+      "status": "published",
+      "period": "2020",
+      "population": "one pair of cities, 200 s",
+      "source": "hypatia-2020-page",
+      "reference": "page",
+      "definition": "As above.",
+      "notes": ""
+    },
+    {
+      "id": "handley-distance",
+      "quantity": "Distance from which satellites win against any possible fiber",
+      "value": 3000,
+      "unit": "km",
+      "status": "published",
+      "period": "2018",
+      "population": "first plans of one operator",
+      "source": "handley-2018",
+      "reference": "abstract",
+      "definition": "Simulation of satellites at 1,150 km. \"greater than about 3000 km\".",
+      "notes": ""
+    },
+    {
+      "id": "measured-round-trip",
+      "quantity": "Taipei to Los Angeles and back, measured",
+      "value": 133.3,
+      "unit": "ms",
+      "status": "published",
+      "period": "2026-12-02 to 2026-12-16",
+      "population": "two servers of one company",
+      "source": "wondernetwork-taipei-los-angeles",
+      "reference": "table",
+      "definition": "Median of 318 hourly averages.",
+      "notes": "One way would be about 67 ms if both ways were equal, which a ping does not show."
+    }
+  ],
+  "results": {
+    "speedInGlassKmS": 204636.49,
+    "greatCircleKm": 10905.993,
+    "greatCircleInGlassMs": 53.2945,
+    "cable": {
+      "landKm": [
+        50.24,
+        31.725
+      ],
+      "least": {
+        "seaKm": 10916,
+        "km": 10997.965,
+        "ms": 53.7439
+      },
+      "example": {
+        "seaKm": 12000,
+        "km": 12081.965,
+        "ms": 59.0411
+      },
+      "most": {
+        "seaKm": 12499,
+        "km": 12580.965,
+        "ms": 61.4796
+      }
+    },
+    "space": {
+      "leastMs": 40.9456,
+      "medianMs": 41.9583,
+      "mostMs": 46.6238,
+      "leastKm": 12275.2,
+      "medianKm": 12578.8,
+      "mostKm": 13977.5,
+      "satellites": [
+        22,
+        28
+      ],
+      "reach": 1.0,
+      "typical": 3560,
+      "periodS": 5730.127,
+      "stepS": 20
+    },
+    "typicalMoment": {
+      "t": 3560,
+      "km": 12578.767,
+      "ms": 41.9583,
+      "satellites": 24,
+      "differenceMs": 17.0828,
+      "sparePerSatelliteMs": 0.7118
+    },
+    "altitudes": {
+      "340": {
+        "leastMs": 39.4339,
+        "medianMs": 41.755,
+        "mostMs": 56.9404,
+        "leastKm": 11822.0,
+        "medianKm": 12517.8,
+        "mostKm": 17070.3,
+        "satellites": [
+          7,
+          53
+        ],
+        "reach": 0.9963,
+        "typical": 820
+      },
+      "480": {
+        "leastMs": 40.4015,
+        "medianMs": 41.8152,
+        "mostMs": 46.8234,
+        "leastKm": 12112.1,
+        "medianKm": 12535.9,
+        "mostKm": 14037.3,
+        "satellites": [
+          23,
+          29
+        ],
+        "reach": 1.0,
+        "typical": 220
+      },
+      "600": {
+        "leastMs": 40.8629,
+        "medianMs": 42.1044,
+        "mostMs": 44.5115,
+        "leastKm": 12250.4,
+        "medianKm": 12622.6,
+        "mostKm": 13344.2,
+        "satellites": [
+          6,
+          28
+        ],
+        "reach": 1.0,
+        "typical": 220
+      },
+      "800": {
+        "leastMs": 42.6512,
+        "medianMs": 43.0499,
+        "mostMs": 44.0483,
+        "leastKm": 12786.5,
+        "medianKm": 12906.0,
+        "mostKm": 13205.3,
+        "satellites": [
+          6,
+          26
+        ],
+        "reach": 1.0,
+        "typical": 900
+      },
+      "1000": {
+        "leastMs": 44.0328,
+        "medianMs": 44.5759,
+        "mostMs": 45.7892,
+        "leastKm": 13200.7,
+        "medianKm": 13363.5,
+        "mostKm": 13727.2,
+        "satellites": [
+          6,
+          26
+        ],
+        "reach": 1.0,
+        "typical": 5720
+      },
+      "1200": {
+        "leastMs": 44.9766,
+        "medianMs": 45.7908,
+        "mostMs": 46.7509,
+        "leastKm": 13483.6,
+        "medianKm": 13727.7,
+        "mostKm": 14015.6,
+        "satellites": [
+          18,
+          28
+        ],
+        "reach": 1.0,
+        "typical": 800
+      }
+    },
+    "teaching": {
+      "leastMs": 40.7432,
+      "medianMs": 42.4396,
+      "mostMs": 46.2976,
+      "leastKm": 12214.5,
+      "medianKm": 12723.1,
+      "mostKm": 13879.7,
+      "satellites": [
+        8,
+        9
+      ],
+      "reach": 1.0,
+      "typical": 620
+    },
+    "breakEvenKm": {
+      "340": [
+        650.4,
+        350.0
+      ],
+      "480": [
+        927.5,
+        495.5
+      ],
+      "550": [
+        1068.1,
+        568.6
+      ],
+      "1150": [
+        2336.5,
+        1204.0
+      ]
+    },
+    "pairs": {
+      "London - Paris": {
+        "greatCircleKm": 343.48,
+        "shortestFiberMs": 1.6785,
+        "plannedFiberMs": 2.5177,
+        "space": {
+          "leastMs": 3.8587,
+          "medianMs": 4.1246,
+          "mostMs": 4.4303,
+          "leastKm": 1156.8,
+          "medianKm": 1236.5,
+          "mostKm": 1328.2,
+          "satellites": [
+            1,
+            1
+          ],
+          "reach": 1.0,
+          "typical": 5460
+        }
+      },
+      "Taipei - Tokyo": {
+        "greatCircleKm": 2098.592,
+        "shortestFiberMs": 10.2552,
+        "plannedFiberMs": 12.819,
+        "space": {
+          "leastMs": 8.4272,
+          "medianMs": 9.52,
+          "mostMs": 12.7756,
+          "leastKm": 2526.4,
+          "medianKm": 2854.0,
+          "mostKm": 3830.0,
+          "satellites": [
+            2,
+            5
+          ],
+          "reach": 1.0,
+          "typical": 2370
+        }
+      },
+      "Taipei - Singapore": {
+        "greatCircleKm": 3256.07,
+        "shortestFiberMs": 15.9115,
+        "plannedFiberMs": 19.8894,
+        "space": {
+          "leastMs": 12.78,
+          "medianMs": 17.362,
+          "mostMs": 19.0453,
+          "leastKm": 3831.3,
+          "medianKm": 5205.0,
+          "mostKm": 5709.7,
+          "satellites": [
+            2,
+            3
+          ],
+          "reach": 1.0,
+          "typical": 4560
+        }
+      },
+      "London - New York": {
+        "greatCircleKm": 5570.209,
+        "shortestFiberMs": 27.22,
+        "plannedFiberMs": 34.025,
+        "space": {
+          "leastMs": 20.9084,
+          "medianMs": 21.2635,
+          "mostMs": 23.112,
+          "leastKm": 6268.2,
+          "medianKm": 6374.6,
+          "mostKm": 6928.8,
+          "satellites": [
+            4,
+            25
+          ],
+          "reach": 1.0,
+          "typical": 330
+        }
+      },
+      "Taipei - Reykjavík": {
+        "greatCircleKm": 9604.106,
+        "shortestFiberMs": 46.9325,
+        "plannedFiberMs": 58.6657,
+        "space": null
+      }
+    },
+    "hypatia": {
+      "leastMs": 86.2,
+      "mostMs": 118.4,
+      "published": [
+        85,
+        117
+      ]
+    }
+  }
+}

@@ -1,0 +1,656 @@
+{
+	"about": "Cabin, structure and equipment behind the shell that comes off. Written by scripts/assets/build_aircabin.py --layout; do not edit by hand.",
+	"frame": "That of aircraft.json: x forward, y up, z to starboard, metres, origin on the axis of the fuselage halfway along its length. Nothing needs a transform except what is listed in `places`.",
+	"side": "The cut is on starboard (+z). Look from starboard and from the front.",
+	"section": {
+		"floor": -0.34,
+		"hold": -1.95,
+		"aisles": [
+			[-1.225, -0.765],
+			[0.765, 1.225]
+		],
+		"ceiling": 2.12,
+		"rule": "Lining, bins and ceiling follow data/raw/remote/shapes.json, cabin.section."
+	},
+	"cuts": {
+		"insulation-starboard": {
+			"move": [0, 0, 2.6],
+			"from": 0.22,
+			"to": 0.46,
+			"fade": [0.32, 0.46],
+			"what": "blankets between the frames, side"
+		},
+		"insulation-crown": {
+			"move": [0, 2.2, 0],
+			"from": 0.22,
+			"to": 0.46,
+			"fade": [0.32, 0.46],
+			"what": "blankets between the frames, crown"
+		},
+		"lining-starboard": {
+			"move": [0, 0, 2.2],
+			"from": 0.36,
+			"to": 0.6,
+			"fade": [0.46, 0.6],
+			"what": "side wall panels with windows"
+		},
+		"bins-starboard": {
+			"move": [0, 1.2, 1.6],
+			"from": 0.48,
+			"to": 0.72,
+			"fade": [0.58, 0.72],
+			"what": "overhead bins at the wall"
+		},
+		"ceiling-starboard": {
+			"move": [0, 1.7, 0],
+			"from": 0.56,
+			"to": 0.78,
+			"fade": [0.65, 0.78],
+			"what": "ceiling above the starboard aisle"
+		},
+		"bins-centre": {
+			"move": [0, 1.9, 0],
+			"from": 0.6,
+			"to": 0.84,
+			"fade": [0.7, 0.84],
+			"what": "overhead bins in the middle"
+		},
+		"seats-hatch": {
+			"move": [0, 1.4, 0],
+			"from": 0.72,
+			"to": 0.92,
+			"fade": [0.8, 0.92],
+			"what": "seat groups above the equipment bay: the places of seat-group in `hatch.seats`"
+		},
+		"floor-hatch": {
+			"move": [0, 1.0, 0],
+			"from": 0.8,
+			"to": 1,
+			"fade": [0.88, 1],
+			"what": "floor above the equipment bay"
+		},
+		"floor-beams-hatch": {
+			"move": [0, 0.8, 0],
+			"from": 0.84,
+			"to": 1,
+			"fade": [0.9, 1],
+			"what": "beams and seat rails above the equipment bay"
+		}
+	},
+	"cutsRule": "As in home.json: `move` in metres, `from`/`to` are openings between 0 and 1 while the part moves, `fade` while it dissolves. The parts of the shell in aircraft.json go first: shell-starboard and shell-crown between 0 and 0.3.",
+	"wide": {
+		"insulation-starboard-aft": {
+			"move": [0, 0, 2.6],
+			"from": 0,
+			"to": 0.4,
+			"fade": [0.2, 0.4],
+			"what": ""
+		},
+		"insulation-crown-aft": {
+			"move": [0, 2.2, 0],
+			"from": 0,
+			"to": 0.4,
+			"fade": [0.2, 0.4],
+			"what": ""
+		},
+		"lining-starboard-aft": {
+			"move": [0, 0, 2.2],
+			"from": 0.15,
+			"to": 0.6,
+			"fade": [0.35, 0.6],
+			"what": ""
+		},
+		"bins-starboard-aft": {
+			"move": [0, 1.2, 1.6],
+			"from": 0.3,
+			"to": 0.75,
+			"fade": [0.5, 0.75],
+			"what": ""
+		},
+		"ceiling-starboard-aft": {
+			"move": [0, 1.7, 0],
+			"from": 0.4,
+			"to": 0.85,
+			"fade": [0.6, 0.85],
+			"what": ""
+		},
+		"bins-centre-aft": {
+			"move": [0, 1.9, 0],
+			"from": 0.5,
+			"to": 1,
+			"fade": [0.7, 1],
+			"what": ""
+		},
+		"ceiling-port": {
+			"move": [0, 1.7, 0],
+			"from": 0.4,
+			"to": 0.85,
+			"fade": [0.6, 0.85],
+			"what": ""
+		},
+		"bins-port": {
+			"move": [0, 1.2, -1.6],
+			"from": 0.5,
+			"to": 1,
+			"fade": [0.7, 1],
+			"what": ""
+		},
+		"crown-systems": {
+			"move": [0, 2.0, 0],
+			"from": 0,
+			"to": 0.5,
+			"fade": [0.2, 0.5],
+			"what": "air ducts and wires above the ceiling"
+		},
+		"frames-more": {
+			"move": [0, 2.4, 0],
+			"from": 0.1,
+			"to": 0.6,
+			"fade": [0.3, 0.6],
+			"what": "all frames but those that carry access points and cables"
+		},
+		"partition-fore": {
+			"move": [0, 1.7, 0],
+			"from": 0.5,
+			"to": 1,
+			"fade": [0.7, 1],
+			"what": "only if seats in front of the opening are shown"
+		}
+	},
+	"wideRule": "A second opening, 0 to 1, that also takes away what `cuts` leaves behind as a stepped section. For the scene in which all seats are seen.",
+	"steps": {
+		"floor": -9.36,
+		"lining": -12.345,
+		"insulation": -15.395,
+		"shell": -18.445,
+		"rule": "Stations (x) at which each layer ends once `cuts` is open: the layers stand like steps, from the front to the rear."
+	},
+	"hatch": {
+		"x": [-9.36, -6.245],
+		"z": [-0.995, 2.78],
+		"seats": [
+			[-7.35, -0.34, 0.0, 0.0],
+			[-7.35, -0.34, 1.99, 0.0],
+			[-8.163, -0.34, 0.0, 0.0],
+			[-8.163, -0.34, 1.99, 0.0],
+			[-8.977, -0.34, 0.0, 0.0],
+			[-8.977, -0.34, 1.99, 0.0]
+		],
+		"rule": "These places are also in places.seat-group. Their seats go when the floor goes. In the scene with all seats the hatch is closed again: for seats-hatch, floor-hatch and floor-beams-hatch use open × (1 − wide)."
+	},
+	"places": {
+		"seat-group": [
+			[-7.35, -0.34, -1.99, 0.0],
+			[-7.35, -0.34, 0.0, 0.0],
+			[-7.35, -0.34, 1.99, 0.0],
+			[-8.163, -0.34, -1.99, 0.0],
+			[-8.163, -0.34, 0.0, 0.0],
+			[-8.163, -0.34, 1.99, 0.0],
+			[-8.977, -0.34, -1.99, 0.0],
+			[-8.977, -0.34, 0.0, 0.0],
+			[-8.977, -0.34, 1.99, 0.0],
+			[-9.79, -0.34, -1.99, 0.0],
+			[-9.79, -0.34, 0.0, 0.0],
+			[-10.603, -0.34, -1.99, 0.0],
+			[-10.603, -0.34, 0.0, 0.0],
+			[-11.417, -0.34, -1.99, 0.0],
+			[-11.417, -0.34, 0.0, 0.0],
+			[-11.417, -0.34, 1.99, 0.0],
+			[-12.23, -0.34, -1.99, 0.0],
+			[-12.23, -0.34, 0.0, 0.0],
+			[-12.23, -0.34, 1.99, 0.0],
+			[-13.043, -0.34, -1.99, 0.0],
+			[-13.043, -0.34, 0.0, 0.0],
+			[-13.043, -0.34, 1.99, 0.0],
+			[-13.857, -0.34, -1.99, 0.0],
+			[-13.857, -0.34, 0.0, 0.0],
+			[-13.857, -0.34, 1.99, 0.0],
+			[-14.67, -0.34, -1.99, 0.0],
+			[-14.67, -0.34, 0.0, 0.0],
+			[-14.67, -0.34, 1.99, 0.0],
+			[-15.483, -0.34, -1.973, 0.0],
+			[-15.483, -0.34, 0.0, 0.0],
+			[-15.483, -0.34, 1.973, 0.0],
+			[-16.297, -0.34, -1.928, 0.0],
+			[-16.297, -0.34, 0.0, 0.0],
+			[-16.297, -0.34, 1.928, 0.0],
+			[-17.11, -0.34, -1.861, 0.0],
+			[-17.11, -0.34, 0.0, 0.0],
+			[-17.11, -0.34, 1.861, 0.0]
+		],
+		"seat-group-near": [
+			[-9.79, -0.34, 1.99, 0.0],
+			[-10.603, -0.34, 1.99, 0.0]
+		],
+		"access-point": [
+			[-8.0, 2.215, 1.3, 0.0],
+			[-16.0, 2.215, -1.3, 180.0]
+		]
+	},
+	"placesRule": "[x, y, z, degrees], turned about the vertical, counter-clockwise from above, as in home.json. seat-group-near is the same group in finer detail for the row of the story and the one in front of it; from afar draw seat-group there.",
+	"seats": {
+		"pitch": 0.81333,
+		"group": {
+			"width": 1.53,
+			"seats": [-0.4975, 0, 0.4975],
+			"device": [0.33, 0.6, 0],
+			"head": [0.03, 1.12, 0],
+			"rule": "Seats of one group are at z + seats[i]. `device` and `head` are added to the place of a seat: where a device glows and where a head would be."
+		},
+		"aircraft": {
+			"aft": {
+				"rows": 13,
+				"places": [
+					[-7.35, -0.34, -1.99, 0.0],
+					[-7.35, -0.34, 0.0, 0.0],
+					[-7.35, -0.34, 1.99, 0.0],
+					[-8.163, -0.34, -1.99, 0.0],
+					[-8.163, -0.34, 0.0, 0.0],
+					[-8.163, -0.34, 1.99, 0.0],
+					[-8.977, -0.34, -1.99, 0.0],
+					[-8.977, -0.34, 0.0, 0.0],
+					[-8.977, -0.34, 1.99, 0.0],
+					[-9.79, -0.34, -1.99, 0.0],
+					[-9.79, -0.34, 0.0, 0.0],
+					[-9.79, -0.34, 1.99, 0.0],
+					[-10.603, -0.34, -1.99, 0.0],
+					[-10.603, -0.34, 0.0, 0.0],
+					[-10.603, -0.34, 1.99, 0.0],
+					[-11.417, -0.34, -1.99, 0.0],
+					[-11.417, -0.34, 0.0, 0.0],
+					[-11.417, -0.34, 1.99, 0.0],
+					[-12.23, -0.34, -1.99, 0.0],
+					[-12.23, -0.34, 0.0, 0.0],
+					[-12.23, -0.34, 1.99, 0.0],
+					[-13.043, -0.34, -1.99, 0.0],
+					[-13.043, -0.34, 0.0, 0.0],
+					[-13.043, -0.34, 1.99, 0.0],
+					[-13.857, -0.34, -1.99, 0.0],
+					[-13.857, -0.34, 0.0, 0.0],
+					[-13.857, -0.34, 1.99, 0.0],
+					[-14.67, -0.34, -1.99, 0.0],
+					[-14.67, -0.34, 0.0, 0.0],
+					[-14.67, -0.34, 1.99, 0.0],
+					[-15.483, -0.34, -1.973, 0.0],
+					[-15.483, -0.34, 0.0, 0.0],
+					[-15.483, -0.34, 1.973, 0.0],
+					[-16.297, -0.34, -1.928, 0.0],
+					[-16.297, -0.34, 0.0, 0.0],
+					[-16.297, -0.34, 1.928, 0.0],
+					[-17.11, -0.34, -1.861, 0.0],
+					[-17.11, -0.34, 0.0, 0.0],
+					[-17.11, -0.34, 1.861, 0.0]
+				]
+			},
+			"middle": {
+				"rows": 19,
+				"places": [
+					[11.5, -0.34, -1.99, 0.0],
+					[11.5, -0.34, 0.0, 0.0],
+					[11.5, -0.34, 1.99, 0.0],
+					[10.687, -0.34, -1.99, 0.0],
+					[10.687, -0.34, 0.0, 0.0],
+					[10.687, -0.34, 1.99, 0.0],
+					[9.873, -0.34, -1.99, 0.0],
+					[9.873, -0.34, 0.0, 0.0],
+					[9.873, -0.34, 1.99, 0.0],
+					[9.06, -0.34, -1.99, 0.0],
+					[9.06, -0.34, 0.0, 0.0],
+					[9.06, -0.34, 1.99, 0.0],
+					[8.247, -0.34, -1.99, 0.0],
+					[8.247, -0.34, 0.0, 0.0],
+					[8.247, -0.34, 1.99, 0.0],
+					[7.433, -0.34, -1.99, 0.0],
+					[7.433, -0.34, 0.0, 0.0],
+					[7.433, -0.34, 1.99, 0.0],
+					[6.62, -0.34, -1.99, 0.0],
+					[6.62, -0.34, 0.0, 0.0],
+					[6.62, -0.34, 1.99, 0.0],
+					[5.807, -0.34, -1.99, 0.0],
+					[5.807, -0.34, 0.0, 0.0],
+					[5.807, -0.34, 1.99, 0.0],
+					[4.993, -0.34, -1.99, 0.0],
+					[4.993, -0.34, 0.0, 0.0],
+					[4.993, -0.34, 1.99, 0.0],
+					[4.18, -0.34, -1.99, 0.0],
+					[4.18, -0.34, 0.0, 0.0],
+					[4.18, -0.34, 1.99, 0.0],
+					[3.367, -0.34, -1.99, 0.0],
+					[3.367, -0.34, 0.0, 0.0],
+					[3.367, -0.34, 1.99, 0.0],
+					[2.553, -0.34, -1.99, 0.0],
+					[2.553, -0.34, 0.0, 0.0],
+					[2.553, -0.34, 1.99, 0.0],
+					[1.74, -0.34, -1.99, 0.0],
+					[1.74, -0.34, 0.0, 0.0],
+					[1.74, -0.34, 1.99, 0.0],
+					[0.927, -0.34, -1.99, 0.0],
+					[0.927, -0.34, 0.0, 0.0],
+					[0.927, -0.34, 1.99, 0.0],
+					[0.113, -0.34, -1.99, 0.0],
+					[0.113, -0.34, 0.0, 0.0],
+					[0.113, -0.34, 1.99, 0.0],
+					[-0.7, -0.34, -1.99, 0.0],
+					[-0.7, -0.34, 0.0, 0.0],
+					[-0.7, -0.34, 1.99, 0.0],
+					[-1.513, -0.34, -1.99, 0.0],
+					[-1.513, -0.34, 0.0, 0.0],
+					[-1.513, -0.34, 1.99, 0.0],
+					[-2.327, -0.34, -1.99, 0.0],
+					[-2.327, -0.34, 0.0, 0.0],
+					[-2.327, -0.34, 1.99, 0.0],
+					[-3.14, -0.34, -1.99, 0.0],
+					[-3.14, -0.34, 0.0, 0.0],
+					[-3.14, -0.34, 1.99, 0.0]
+				]
+			},
+			"front": {
+				"rows": 7,
+				"places": [
+					[19.45, -0.34, -1.99, 0.0],
+					[19.45, -0.34, 0.0, 0.0],
+					[19.45, -0.34, 1.99, 0.0],
+					[18.637, -0.34, -1.99, 0.0],
+					[18.637, -0.34, 0.0, 0.0],
+					[18.637, -0.34, 1.99, 0.0],
+					[17.823, -0.34, -1.99, 0.0],
+					[17.823, -0.34, 0.0, 0.0],
+					[17.823, -0.34, 1.99, 0.0],
+					[17.01, -0.34, -1.99, 0.0],
+					[17.01, -0.34, 0.0, 0.0],
+					[17.01, -0.34, 1.99, 0.0],
+					[16.197, -0.34, -1.99, 0.0],
+					[16.197, -0.34, 0.0, 0.0],
+					[16.197, -0.34, 1.99, 0.0],
+					[15.383, -0.34, -1.99, 0.0],
+					[15.383, -0.34, 0.0, 0.0],
+					[15.383, -0.34, 1.99, 0.0],
+					[14.57, -0.34, -1.99, 0.0],
+					[14.57, -0.34, 0.0, 0.0],
+					[14.57, -0.34, 1.99, 0.0]
+				]
+			}
+		},
+		"count": 351,
+		"rule": "All seat groups of the aircraft by cabin, front row first, port to starboard. `aft` is the stretch that opens and repeats places.seat-group and places.seat-group-near. For 200 passengers take `aft` (117 seats) and the last ten rows of `middle` (90 seats)."
+	},
+	"device": {
+		"row": 4,
+		"seat": [-10.603, -0.34, 2.488],
+		"tray": {
+			"at": [-10.135, 0.36, 2.488],
+			"size": [0.26, 0.016, 0.42],
+			"rule": "`at` is the middle of its upper side"
+		},
+		"laptop": {
+			"at": [-10.135, 0.36, 2.529],
+			"turn": -90,
+			"open": 103
+		},
+		"phone": {
+			"at": [-10.15, 0.36, 2.324],
+			"turn": -86
+		}
+	},
+	"equipment": {
+		"access-points": {
+			"at": [
+				[22.0, 2.1, 1.0],
+				[15.0, 2.215, -1.3],
+				[7.5, 2.215, 1.3],
+				[0.0, 2.215, -1.3],
+				[-8.0, 2.215, 1.3],
+				[-16.0, 2.215, -1.3]
+			],
+			"size": [0.203, 0.074, 0.254],
+			"story": 4,
+			"rule": "Six in the aircraft is our choice. Those of the stretch that opens are in places.access-point."
+		},
+		"rack": {
+			"at": [-8.55, -1.35, 0.7],
+			"size": [1.5, 1.1, 0.42]
+		},
+		"network-server": {
+			"at": [-8.78, -1.05, 0.7],
+			"size": [0.124, 0.194, 0.322]
+		},
+		"modem": {
+			"at": [-8.5, -1.05, 0.7],
+			"size": [0.124, 0.194, 0.322]
+		},
+		"antenna-power-unit": {
+			"at": [-6.9, 2.55, -0.75],
+			"size": [0.457, 0.14, 0.229]
+		},
+		"crown": [
+			[-5.12, 2.99, 0.335],
+			[-5.2, 2.99, 0.335],
+			[-5.04, 2.99, -0.345],
+			[-5.13, 2.99, -0.335]
+		],
+		"rule": "`at` is the middle of a body, `size` along x, y, z. `crown` are the passages through the skin: transmit, receive, power, control."
+	},
+	"cables": {
+		"lan-access-point": {
+			"kind": "Ethernet",
+			"from": "access-point",
+			"to": "network-server",
+			"diameter": 0.007,
+			"bend": 0.07,
+			"points": [
+				[-8.0, 2.205, 1.45],
+				[-8.0, 2.205, 1.58],
+				[-8.77, 2.28, 1.7152],
+				[-8.77, 2.0, 2.0206],
+				[-8.77, 1.65, 2.3019],
+				[-8.77, 1.3, 2.5063],
+				[-8.77, 0.95, 2.6517],
+				[-8.77, 0.6, 2.7473],
+				[-8.77, 0.2, 2.8022],
+				[-8.77, -0.1, 2.8073],
+				[-8.77, -0.3, 2.7937],
+				[-8.77, -0.43, 2.62],
+				[-8.77, -0.43, 1.2],
+				[-8.77, -0.6, 1.1],
+				[-8.78, -1.0, 1.04],
+				[-8.78, -1.1, 0.9]
+			]
+		},
+		"lan-server-modem": {
+			"kind": "Ethernet",
+			"from": "network-server",
+			"to": "modem",
+			"diameter": 0.007,
+			"bend": 0.06,
+			"points": [
+				[-8.78, -1.0, 0.9],
+				[-8.78, -1.0, 1.0],
+				[-8.64, -1.06, 1.05],
+				[-8.5, -1.0, 1.0],
+				[-8.5, -1.0, 0.9]
+			]
+		},
+		"coax-transmit": {
+			"kind": "coaxial",
+			"from": "modem",
+			"to": "antenna",
+			"diameter": 0.009,
+			"bend": 0.1,
+			"points": [
+				[-8.483, -1.09, 0.9],
+				[-8.483, -1.09, 1.06],
+				[-8.483, -0.66, 1.143],
+				[-7.543, -0.66, 1.323],
+				[-7.543, -0.43, 1.483],
+				[-7.543, -0.43, 2.6],
+				[-7.543, -0.3, 2.7957],
+				[-7.543, -0.1, 2.8093],
+				[-7.543, 0.2, 2.8042],
+				[-7.543, 0.6, 2.7494],
+				[-7.543, 0.95, 2.6538],
+				[-7.543, 1.3, 2.5086],
+				[-7.543, 1.65, 2.3043],
+				[-7.543, 2.0, 2.0233],
+				[-7.543, 2.28, 1.7119],
+				[-7.543, 2.5, 1.3891],
+				[-7.543, 2.68, 1.0208],
+				[-7.543, 2.79, 0.6851],
+				[-7.293, 2.846, 0.383],
+				[-5.5, 2.852, 0.3465],
+				[-5.12, 2.855, 0.335],
+				[-5.12, 2.99, 0.335]
+			]
+		},
+		"coax-receive": {
+			"kind": "coaxial",
+			"from": "antenna",
+			"to": "modem",
+			"diameter": 0.009,
+			"bend": 0.1,
+			"points": [
+				[-5.2, 2.99, 0.335],
+				[-5.2, 2.855, 0.335],
+				[-5.5, 2.852, 0.3635],
+				[-7.327, 2.846, 0.417],
+				[-7.577, 2.79, 0.6851],
+				[-7.577, 2.68, 1.0208],
+				[-7.577, 2.5, 1.3891],
+				[-7.577, 2.28, 1.7119],
+				[-7.577, 2.0, 2.0233],
+				[-7.577, 1.65, 2.3043],
+				[-7.577, 1.3, 2.5086],
+				[-7.577, 0.95, 2.6538],
+				[-7.577, 0.6, 2.7494],
+				[-7.577, 0.2, 2.8042],
+				[-7.577, -0.1, 2.8093],
+				[-7.577, -0.3, 2.7957],
+				[-7.577, -0.43, 2.6],
+				[-7.577, -0.43, 1.517],
+				[-7.577, -0.66, 1.357],
+				[-8.517, -0.66, 1.177],
+				[-8.517, -1.12, 1.06],
+				[-8.517, -1.12, 0.9]
+			]
+		},
+		"antenna-power": {
+			"kind": "power",
+			"from": "antenna-power-unit",
+			"to": "antenna",
+			"diameter": 0.01,
+			"bend": 0.08,
+			"points": [
+				[-6.67, 2.57, -0.7],
+				[-6.54, 2.57, -0.7],
+				[-6.1, 2.79, -0.5],
+				[-5.4, 2.85, -0.36],
+				[-5.04, 2.855, -0.345],
+				[-5.04, 2.99, -0.345]
+			]
+		},
+		"antenna-control": {
+			"kind": "control",
+			"from": "antenna-power-unit",
+			"to": "antenna",
+			"diameter": 0.013,
+			"bend": 0.08,
+			"points": [
+				[-6.67, 2.57, -0.8],
+				[-6.54, 2.57, -0.8],
+				[-6.1, 2.78, -0.54],
+				[-5.5, 2.845, -0.38],
+				[-5.13, 2.85, -0.335],
+				[-5.13, 2.99, -0.335]
+			]
+		}
+	},
+	"cablesRule": "The form of src/lib/travel/layout/cables.json: control points, rounded as in src/lib/travel/path.ts. An object of the same name is the cable itself, so line and model are one curve.",
+	"path": [
+		{
+			"id": "air",
+			"medium": "indoors",
+			"carrier": "radio",
+			"points": [
+				[-10.15, 0.37, 2.324],
+				[-8.0, 2.175, 1.3]
+			]
+		},
+		{
+			"id": "access-point",
+			"medium": "cable",
+			"carrier": "inside the unit",
+			"points": [
+				[-8.0, 2.175, 1.3],
+				[-8.0, 2.205, 1.36],
+				[-8.0, 2.205, 1.45]
+			]
+		},
+		{
+			"id": "lan-access-point",
+			"medium": "cable",
+			"carrier": "Ethernet",
+			"cable": "lan-access-point"
+		},
+		{
+			"id": "network-server",
+			"medium": "cable",
+			"carrier": "inside the unit",
+			"points": [
+				[-8.78, -1.1, 0.9],
+				[-8.78, -1.1, 0.74],
+				[-8.78, -1.0, 0.74],
+				[-8.78, -1.0, 0.9]
+			]
+		},
+		{
+			"id": "lan-server-modem",
+			"medium": "cable",
+			"carrier": "Ethernet",
+			"cable": "lan-server-modem"
+		},
+		{
+			"id": "modem",
+			"medium": "cable",
+			"carrier": "inside the unit",
+			"points": [
+				[-8.5, -1.0, 0.9],
+				[-8.5, -1.0, 0.74],
+				[-8.483, -1.09, 0.74],
+				[-8.483, -1.09, 0.9]
+			]
+		},
+		{
+			"id": "coax-transmit",
+			"medium": "cable",
+			"carrier": "coaxial",
+			"cable": "coax-transmit"
+		}
+	],
+	"pathRule": "From the device to the crown without a gap. A leg has its own points or names a cable. Radio goes in a straight line, also through the back of a seat.",
+	"views": {
+		"window": {
+			"eye": [-10.8, 1.85, 4.3],
+			"target": [-10.16, 0.6, 2.62],
+			"fov": 24
+		},
+		"seat": {
+			"eye": [-10.52, 0.95, 1.93],
+			"target": [-10.08, 0.47, 2.5],
+			"fov": 46
+		},
+		"cutaway": {
+			"eye": [-4.6, 6.9, 10.2],
+			"target": [-10.4, 0.25, 0.3],
+			"fov": 36
+		},
+		"rack": {
+			"eye": [-7.0, 1.9, 4.3],
+			"target": [-8.5, -0.95, 0.8],
+			"fov": 30
+		},
+		"seats": {
+			"eye": [-19.6, 4.6, 2.6],
+			"target": [-9.5, -0.3, -0.5],
+			"fov": 42
+		}
+	}
+}

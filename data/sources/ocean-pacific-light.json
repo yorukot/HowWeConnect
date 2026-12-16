@@ -1,0 +1,579 @@
+[
+  {
+    "id": "fcc-scl-00283ns-2020",
+    "title": "Public Notice, Report No. SCL-00283NS: Non-Streamlined Submarine Cable Landing License Applications Accepted For Filing (DOC-366829A1)",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-366829A1.pdf",
+    "published": "2020-09-11",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 2 to 4, SCL-LIC-20200827-00038 and SCL-STA-20200827-00037",
+    "quotations": [
+      {
+        "reference": "p. 2",
+        "text": "PLCN will consist of a main trunk between Los Angeles, California and Branching Unit 2 (the Main Trunk), which will have a total length of approximately 11,806 kilometers and consist of two fiber pairs with a design capacity of a minimum of 24 terrabits per second (Tbps) per fiber pair using current technology."
+      },
+      {
+        "reference": "p. 2",
+        "text": "a branch from Branching Unit 1 that connects Fiber Pair 2 from the Main Trunk to Toucheng, Taiwan (the Taiwan Branch) with a total length of approximately 693 kilometers"
+      },
+      {
+        "reference": "p. 2",
+        "text": "a branch from Branching Unit 2 that connects Fiber Pair 1 from the Main Trunk to Baler, Philippines (the Baler Branch) with a total length of approximately 678 kilometers."
+      },
+      {
+        "reference": "p. 2",
+        "text": "Each of the branches will consist of two fiber pairs with a design capacity of a minimum of 24 Tbps per fiber pair using current technology."
+      },
+      {
+        "reference": "p. 2",
+        "text": "The fiber pair owned by GU Holdings and its affiliates connecting the United States to Branching Unit 2 (Fiber Pair 2 on each of Segments S1.1.1, S1.1.2, and S1.2)"
+      },
+      {
+        "reference": "p. 2",
+        "text": "including Segments S1.3, and S1.4 (the original proposed connection to Hong Kong, the Hong Kong Path) and S4 (the original proposed connection to San Fernando, Philippines)."
+      },
+      {
+        "reference": "p. 4",
+        "text": "On April 8, 2020, the Commission granted GU Holdings special temporary authority to operate the PLCN cable system on a commercial basis between the United States and Taiwan"
+      }
+    ],
+    "definition": "Summary by the regulator of the application of Google's and Facebook's companies for PLCN without Hong Kong.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Describes an application, not a measurement. Lengths are \"approximately\".",
+      "Does not say whether a length is measured along the cable or along its route, nor how much lies on land.",
+      "Two sentences name Fiber Pair 1 for the Google companies where Fiber Pair 2 is meant; the license of 2022 has it right."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "2b1199c01d411a203ef5c02029f31f5353d3a243230bd008cb82f22a3961be36"
+  },
+  {
+    "id": "fcc-da-22-141",
+    "title": "Public Notice DA 22-141, Report No. SCL-00359: Actions Taken Under Cable Landing License Act (license SCL-LIC-20200827-00038)",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-22-141A1.pdf",
+    "published": "2022-02-11",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 2 to 4; date of action 2022-01-26",
+    "quotations": [
+      {
+        "reference": "p. 3",
+        "text": "PLCN will consist of a Main Trunk that will directly connect Los Angeles, California to Branching Unit 2, the operational endpoint of PLCN on the Main Trunk. Two branching units off the Main Trunk, Branching Unit 1 and Branching Unit 2, connect PLCN's Main Trunk to Taiwan and the Philippines, respectively."
+      },
+      {
+        "reference": "p. 3",
+        "text": "The Main Trunk is approximately 11,806 kilometers in length and will consist of two operating fiber pairs between the United States and Branching Unit 2, Fiber Pair 1 and Fiber Pair 2, with a design capacity of a minimum of 24 Terra bits per second (Tbps) per fiber pair. Four other fiber pairs in the Main Trunk will not be operational."
+      },
+      {
+        "reference": "p. 3",
+        "text": "The Taiwan Branch connects a landing station in Toucheng, Taiwan to Fiber Pair 2 at Branching Unit 1. The branch is approximately 693 kilometers in length and will consist of two fiber pairs with a design capacity of approximately 24 Tbps per fiber pair."
+      },
+      {
+        "reference": "p. 3",
+        "text": "The branch is approximately 678 kilometers in length and will consist of two fiber pairs with a design capacity of approximately 24 Tbps per fiber pair."
+      },
+      {
+        "reference": "p. 3",
+        "text": "the constructed segment between Branching Unit 2 and Hong Kong, has been disconnected from the PLCN cable system."
+      },
+      {
+        "reference": "p. 3",
+        "text": "GU Holdings has configured Branching Unit 1 to route all traffic on Fiber Pair 2 to Taiwan, and Edge USA will configure Branching Unit 2 to route all traffic on Fiber Pair 1 to the Philippines."
+      },
+      {
+        "reference": "p. 3",
+        "text": "GU Holdings and Edge USA and their respective affiliates each own one of the six total fiber pairs, so each holds a 16.67% voting interest in the Main Trunk. PLDC holds four fiber pairs"
+      },
+      {
+        "reference": "p. 2",
+        "text": "authorizing GU Holdings to operate a fiber pair on the cable between the United States and Taiwan and Edge USA to operate a fiber pair on the cable between the United States and the Philippines"
+      },
+      {
+        "reference": "p. 4",
+        "text": "either by using the capacity on PLCN to meet their own internal business connectivity needs or by providing bulk capacity to wholesale and enterprise customers"
+      }
+    ],
+    "definition": "This notice is the license of the cable as it exists today. It repeats the description of the application.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Describes what is licensed, not what is lit or used.",
+      "Lengths are \"approximately\". The notice uses the future tense.",
+      "Same text in the FCC Record, pp. 1283 to 1286: https://docs.fcc.gov/public/attachments/DA-22-141A1_Rcd.pdf"
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "f2d46c8e914cd6b503d05ecfed88e212727c7c84c33f66585f5501bb3f78a743"
+  },
+  {
+    "id": "fcc-da-20-651",
+    "title": "Letter DA 20-651: Comment Cycle Established, Application of GU Holdings, Edge Cable Holdings USA and Pacific Light Data Communication (PLCN)",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-20-651A1.pdf",
+    "published": "2020-06-22",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 1 and 2",
+    "quotations": [
+      {
+        "reference": "p. 1",
+        "text": "On April 21, 2017, GU Holdings, Inc. (GU Holdings), … filed the above referenced application"
+      },
+      {
+        "reference": "p. 2",
+        "text": "recommend that the Commission partially deny the license application"
+      }
+    ],
+    "definition": "Letter of the regulator after the recommendation of the Executive Branch against the landing in Hong Kong.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the document",
+    "sha256": "7ef5600c9a2202704c6fcf2c1bcfeebe381b19aa8a32d8a03016ad2658c5f2ed"
+  },
+  {
+    "id": "fcc-scl-00208s-2018",
+    "title": "Public Notice, Report No. SCL-00208S: amendment SCL-AMD-20171227-00025 (DOC-348797A1)",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-348797A1.pdf",
+    "published": "2018-01-22",
+    "retrieved": "2026-12-16",
+    "locator": "p. 2",
+    "quotations": [
+      {
+        "reference": "p. 2",
+        "text": "On December 4, 2017, Dr. Peng Holding Hong Kong Limited acquired a 93% interest in PLD Holdings Limited."
+      }
+    ],
+    "definition": "Change of ownership of the Hong Kong partner, PLDC, during the first application.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "No lengths and no capacity."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "9d5bbc227573c60be38cce88d903637c162085dad617c0b2d09e581e230db426"
+  },
+  {
+    "id": "fcc-da-21-1128",
+    "title": "Public Notice DA 21-1128, Report No. SCL-00333: special temporary authority SCL-STA-20210817-00033",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-21-1128A1.pdf",
+    "published": "2021-09-10",
+    "retrieved": "2026-12-16",
+    "locator": "p. 2",
+    "quotations": [
+      {
+        "reference": "p. 2",
+        "text": "to allow the continued commercial operation of the portion of the Pacific Light Cable Network (PLCN) connecting the United States and Taiwan"
+      },
+      {
+        "reference": "p. 2",
+        "text": "On April 8, 2020, the Commission granted GU Holdings an STA to operate the PLCN cable system on a commercial basis between the United States and Taiwan"
+      }
+    ],
+    "definition": "Lists the chain of temporary permissions under which the part to Taiwan worked commercially before the license.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read in the document",
+    "sha256": "34d494674c360ca9d13006c45ca6df0410686df6b2b2ea032714f42bac92766b"
+  },
+  {
+    "id": "fcc-da-26-197-licenses",
+    "title": "U.S. International Submarine Cable License Numbers, as of December 31, 2025 (attachment 3 to DA 26-197)",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-197A3.pdf",
+    "published": "2026-02-27",
+    "retrieved": "2026-12-16",
+    "locator": "p. 1, Pacific Region",
+    "quotations": [
+      {
+        "reference": "p. 1",
+        "text": "Pacific Light Cable Network (PLCN) SCL-LIC-20200827-00038 SCL-LIC-20200827-00038"
+      }
+    ],
+    "definition": "List of cables with a license for the reporting of capacity.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "A license in force does not prove that the cable works."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "eaadcb659e59b39d60c1944253b896aafe924c9d89c827551aeee58edc735231"
+  },
+  {
+    "id": "fcc-25-49-definitions",
+    "title": "Review of Submarine Cable Landing License Rules and Procedures, Report and Order and Further Notice of Proposed Rulemaking, FCC 25-49",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-25-49A1.pdf",
+    "published": "2025-08-13",
+    "retrieved": "2026-12-16",
+    "locator": "p. 44, note 257; pp. 95 and 96, paras. 197 and 199; p. 159, section 1.70005(f)(2)",
+    "quotations": [
+      {
+        "reference": "p. 44, note 257",
+        "text": "The wet segment of a submarine cable system typically extends from a beach manhole on one landmass to a beach manhole on another landmass, and the dry segment typically extend from the beach manhole to a cable landing station(s) that houses equipment that converts cable signals to terrestrial signals."
+      },
+      {
+        "reference": "p. 95, para. 197",
+        "text": "We define \"available capacity\" on a submarine cable as all of the capacity (both lit and unlit capacity) based on equipment currently used on the submarine cable."
+      },
+      {
+        "reference": "p. 96, para. 199",
+        "text": "define \"design capacity\" as the maximum theoretical capacity on the submarine cable regardless of equipment currently used or current plans to upgrade the technology."
+      },
+      {
+        "reference": "p. 159, 1.70005(f)(2)",
+        "text": "the exact location information of the wet segment as it approaches the shore, the submarine cable as it reaches the beach manhole, and the dry segment including the cable landing station(s), such as where the SLTE is located and/or from where it is operated, will be withheld from public inspection."
+      }
+    ],
+    "definition": "Definitions of the regulator: available (current equipped), planned and design capacity; wet and dry segment; what is kept from the public.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Later than the PLCN documents of 2020 and 2022. Their \"design capacity\" is a minimum with the technology of that time, not the theoretical maximum defined here."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "48f0c794ff3d928f826b1eced0554a880f473674dd48a34bf7cf1ddfa3d2c697"
+  },
+  {
+    "id": "fcc-da-25-179-tpu",
+    "title": "Public Notice DA 25-179, Report No. SCL-00526: license for the TPU cable system",
+    "publisher": "Federal Communications Commission (FCC), United States",
+    "url": "https://docs.fcc.gov/public/attachments/DA-25-179A1.pdf",
+    "published": "2025-02-28",
+    "retrieved": "2026-12-16",
+    "locator": "p. 2, Cable Design and Capacity",
+    "quotations": [
+      {
+        "reference": "p. 2",
+        "text": "the Transpacific Segment between Arcata, California and a branching unit (BU1) located in the Philippine Sea between Taiwan and the Philippines; (2) the Taiwan Segment between Dawu, Taiwan and BU1"
+      },
+      {
+        "reference": "p. 2",
+        "text": "The Transpacific Segment will have a total length of approximately 12, 500 kilometers and consist of 16 fiber pairs. The Taiwan Segment will have a total length of approximately 320 kilometers"
+      }
+    ],
+    "definition": "Another cable between California and Taiwan. Its two sections meet at one branching unit, so their sum is the length of the connection.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Not PLCN. Whether TPU is in service was not checked here.",
+      "Lengths are \"approximately\"."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "8e71815fa98ed484c38eb96d51fcebee1f669d8ba44fe5190253e7d566b17744"
+  },
+  {
+    "id": "doj-nsa-edge-2021",
+    "title": "National Security Agreement between Edge Cable Holdings USA and Meta Platforms and the U.S. Departments of Justice, Homeland Security and Defense",
+    "publisher": "United States Department of Justice",
+    "url": "https://www.justice.gov/opa/press-release/file/1457286/dl",
+    "published": "2021-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Article 1 (G, J, N), p. 4; Article 2, p. 8",
+    "quotations": [
+      {
+        "reference": "p. 8",
+        "text": "to include Fiber Pairs 3 through 6 owned by PLDC."
+      }
+    ],
+    "definition": "Meta's side of the conditions of the license. Confirms the names of the segments and that Fiber Pairs 3 through 6 belong to PLDC.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "The definition on p. 4 counts Segment 1.3 to the Philippine connection, p. 8 and the FCC do not. Nothing here depends on it.",
+      "Contains rules on security and access. They are not to be used on the site."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "641560f782864d6a2bbd187b2dc01ca468e674b78afec01ebbe1b2564b476b5a"
+  },
+  {
+    "id": "moda-plan-2022",
+    "title": "海纜與網路之未來發展政策與安全防護計畫（核定本）, project 112-3001-09-20-04",
+    "publisher": "Ministry of Digital Affairs (moda), Taiwan",
+    "url": "https://moda.gov.tw/",
+    "published": "2022-09",
+    "retrieved": "2026-12-16",
+    "locator": "p. 16 (PDF p. 18)",
+    "quotations": [
+      {
+        "reference": "p. 16",
+        "text": "該支線系統由Google 與中華電信共同籌建，已於2020 年5 月通過NCC 技術審驗並啟用"
+      }
+    ],
+    "definition": "Approved plan of the ministry on submarine cables. Says when the Taiwan part of PLCN came into use.",
+    "license": "Not stated in the document; quoted only",
+    "redistributable": false,
+    "limitations": [
+      "Copy found in the files of the cable inventory (.work/cables/east-asia/pdf/tw_moda.pdf). The exact address of the file was not recorded; the document number identifies it.",
+      "Says that Google built the branch together with Chunghwa Telecom; the FCC names only the Google companies as owners."
+    ],
+    "verifiedBy": "read in the copy of the cable inventory",
+    "sha256": "05d19dadf2e5350fd089fcdedda9a3161828afd4e5f3abe8467b515cf55e0da7"
+  },
+  {
+    "id": "moda-damage-report-2025",
+    "title": "114年度臺灣海底通訊電纜損害原因分析及策進報告 (report on cable damage in 2025)",
+    "publisher": "Ministry of Digital Affairs (moda), Taiwan",
+    "url": "https://www-api.moda.gov.tw/File/Get/moda/zh-tw/kj9vSvBw5wUeqla",
+    "published": "2026-03",
+    "retrieved": "2026-12-16",
+    "locator": "Table 1, p. 3; pp. 8 and 9, table 6, no. 21",
+    "quotations": [
+      {
+        "reference": "p. 8",
+        "text": "特別是114 年底（12 月）東部海域 強震引發海底滑坡，同時造成SJC2、PLCN、EAC1、FNAL、 RNAL 及EAC2 等6 條重要國際海纜短期內相繼發生障 礙"
+      },
+      {
+        "reference": "p. 9, no. 21",
+        "text": "114/12 太平洋光纜網絡 PLCN 臺灣東北部海域 自然 地震"
+      }
+    ],
+    "definition": "International cables that land in Taiwan (state of 2026-02-26) and all faults of 2025 with cause.",
+    "license": "Open data declaration of the Taiwanese government web sites, with attribution",
+    "redistributable": true,
+    "limitations": [
+      "Table 1 lists countries that a system connects. It does not say which parts carry traffic.",
+      "Does not say when a fault was repaired."
+    ],
+    "verifiedBy": "read in the copy of the cable inventory, retrieved the same day",
+    "sha256": "71f48a381306b16036d2d711fd5de32ffaa2e1b9f88c6914ced46363cfcb8ec3"
+  },
+  {
+    "id": "moda-press-2025-12-29",
+    "title": "震後海纜受損 數發部：已即刻啟動備援調度 全力確保國人通訊穩定",
+    "publisher": "Ministry of Digital Affairs (moda), Taiwan",
+    "url": "https://moda.gov.tw/press/press-releases/18412",
+    "published": "2025-12-29",
+    "retrieved": "2026-12-16",
+    "locator": "paragraphs 2 and 3",
+    "quotations": [
+      {
+        "reference": "para. 2",
+        "text": "受地震影響，位於臺灣東部海域之 SJC2、PLCN、FNAL、RNAL 及 EAC2 等國際海纜部分區段發生障礙"
+      },
+      {
+        "reference": "para. 3",
+        "text": "若海象條件許可，相關海纜預計最快可於115年1月至2月期間完成修復"
+      }
+    ],
+    "definition": "Press release after the earthquakes of December 2025.",
+    "license": "Open data declaration of the Taiwanese government web sites, with attribution",
+    "redistributable": true,
+    "limitations": [
+      "The repair dates are forecasts."
+    ],
+    "verifiedBy": "read in the copy of the cable inventory, retrieved the same day"
+  },
+  {
+    "id": "moda-cable-faults-2026-12-15",
+    "title": "海纜障礙資訊一覽表 (table of current cable faults), state of 2026-12-15",
+    "publisher": "Ministry of Digital Affairs (moda), Taiwan",
+    "url": "https://moda.gov.tw/major-policies/subseacable/fault/1749",
+    "published": "2026-12-15",
+    "retrieved": "2026-12-16",
+    "locator": "whole table and its notes",
+    "quotations": [
+      {
+        "reference": "head of the table",
+        "text": "日期：115/12/15"
+      },
+      {
+        "reference": "row 6",
+        "text": "橫太平洋快速海纜(TPE)"
+      }
+    ],
+    "definition": "Cables that serve Taiwan and have a fault now. On 2026-12-15: TDM2, APG, TM3, SJC2, APCN-2, TPE and TK2. PLCN is not among them.",
+    "license": "Open data declaration of the Taiwanese government web sites, with attribution",
+    "redistributable": true,
+    "limitations": [
+      "The page changes every few days: quote the date.",
+      "Absence from the list is an indirect proof. The ministry does not write that PLCN works."
+    ],
+    "verifiedBy": "read in the copy of the cable inventory, retrieved the same day"
+  },
+  {
+    "id": "google-plcn-2016",
+    "title": "New undersea cable expands capacity for Google APAC customers and users",
+    "publisher": "Google (Brian Quigley)",
+    "url": "https://cloud.google.com/blog/products/gcp/new-undersea-cable-expands-capacity-for-google-apac-customers-and-users",
+    "published": "2016-10-13",
+    "retrieved": "2026-12-16",
+    "locator": "second paragraph",
+    "quotations": [
+      {
+        "reference": "para. 2",
+        "text": "The Pacific Light Cable Network (PLCN) will have 12,800 km of fiber and an estimated cable capacity of 120 Tbps"
+      },
+      {
+        "reference": "para. 3",
+        "text": "We anticipate that PLCN will be operational in 2018."
+      }
+    ],
+    "definition": "Announcement of the planned cable between Los Angeles and Hong Kong, before any application.",
+    "license": "Copyright Google; quoted only",
+    "redistributable": false,
+    "limitations": [
+      "A plan of 2016. The connection to Hong Kong was never put into service.",
+      "Says \"of fiber\" where the length of the cable is meant."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "pldc-site",
+    "title": "Pacific Light Data Communication Co., Ltd., Overview & Route Map",
+    "publisher": "Pacific Light Data Communication Co., Ltd. (PLDC), Hong Kong, owner of four fiber pairs",
+    "url": "https://pldcglobal.com/",
+    "published": "2018 (copyright line); last news 2019-09",
+    "retrieved": "2026-12-16",
+    "locator": "sections Overview & Route Map and Fiber Configuration",
+    "quotations": [
+      {
+        "reference": "Overview",
+        "text": "Cable Length: ~12,971km"
+      },
+      {
+        "reference": "Overview",
+        "text": "Landing: HK, China – LA, US (PoP – PoP)"
+      },
+      {
+        "reference": "Overview",
+        "text": "Design Capacity: 6FPs * 240W * 100G = 144Tbps"
+      },
+      {
+        "reference": "Overview",
+        "text": "24Tbps PER FIBER-PAIR"
+      }
+    ],
+    "definition": "Figures of the original project: Hong Kong to Los Angeles, from point of presence to point of presence, six fiber pairs, 240 channels of 100 Gbit/s on each.",
+    "license": "Copyright PLDC; quoted only",
+    "redistributable": false,
+    "limitations": [
+      "Describes the connection to Hong Kong that was refused in the United States.",
+      "The page has not been kept up and carries foreign advertising text at its end. Do not link to it on the site."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "pldc-landing-2018",
+    "title": "PLCN (Pacific Light Cable Network) Landed in Hong Kong",
+    "publisher": "Pacific Light Data Communication Co., Ltd. (PLDC)",
+    "url": "https://pldcglobal.com/wp-content/uploads/2018/04/PLCN_Landing_20180323.pdf",
+    "published": "2018-03-23",
+    "retrieved": "2026-12-16",
+    "locator": "p. 1",
+    "quotations": [
+      {
+        "reference": "p. 1",
+        "text": "The initial capacity of PLCN will be 144 Tbps (100Gbps x 240 wavelength x 6 fibre pairs)."
+      },
+      {
+        "reference": "p. 1",
+        "text": "PLCN is targeted to be ready for service by the second quarter of 2019."
+      }
+    ],
+    "definition": "Press release on the landing in Hong Kong.",
+    "license": "Copyright PLDC; quoted only",
+    "redistributable": false,
+    "limitations": [
+      "Capacity of the whole original system."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "0c468fb17f408ad8d8e5d82635e44e716bf4083805ae15a325325e61efd6a3e7"
+  },
+  {
+    "id": "itu-t-g972-2024",
+    "title": "Recommendation ITU-T G.972 (08/2024): Definition of terms relevant to optical fibre submarine cable systems",
+    "publisher": "International Telecommunication Union (ITU-T)",
+    "url": "https://www.itu.int/rec/T-REC-G.972-202408-I/en",
+    "published": "2024-08",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 2 to 4 and 15 (terms 1004 to 1007, 1022, 6010, 6011)",
+    "quotations": [
+      {
+        "reference": "p. 2, 1005",
+        "text": "submarine portion: The portion of the system laying on the seabed, between the beach joints or landing points"
+      },
+      {
+        "reference": "p. 2, 1006",
+        "text": "beach joint: The cable joint made between the optical fibre submarine cable and the optical fibre land cable."
+      },
+      {
+        "reference": "p. 3, 1007",
+        "text": "terminal station: The telecommunication station usually located in the vicinity of the landing point"
+      },
+      {
+        "reference": "p. 4, 1022",
+        "text": "branching unit (BU): An equipment connecting more than two optical fibre submarine cable sections."
+      }
+    ],
+    "definition": "International definitions of the technical terms.",
+    "license": "Copyright ITU, free to download, no redistribution; quoted only",
+    "redistributable": false,
+    "limitations": [
+      "Has no term \"beach manhole\" and no definition of design capacity."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "123c5ea29e317b433f9da7d04f7a0ed0b009fef18c7052e59873b1f01f8ffcf5"
+  },
+  {
+    "id": "icpc-glossary",
+    "title": "Glossary & Abbreviations",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/information/glossary-and-abbreviations/",
+    "published": "2025-05-29 (updated)",
+    "retrieved": "2026-12-16",
+    "locator": "letters B and D",
+    "quotations": [
+      {
+        "reference": "B",
+        "text": "Concrete vault at the top of the beach landing point used to accommodate the beach joint."
+      },
+      {
+        "reference": "B",
+        "text": "is the subsea unit used at the point where a cable system splits into two legs."
+      },
+      {
+        "reference": "D",
+        "text": "Type of cable armouring used on cable system shore ends, consisting of 2 layers of armour wires."
+      }
+    ],
+    "definition": "Terms as the owners of cables use them.",
+    "license": "Copyright ICPC; quoted only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "icpc-unep-2009",
+    "title": "Submarine cables and the oceans: connecting the world (UNEP-WCMC Biodiversity Series No. 31)",
+    "publisher": "International Cable Protection Committee and United Nations Environment Programme (Carter et al.)",
+    "url": "https://www.iscpc.org/documents/?id=132",
+    "published": "2009",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 23, 33 and 35 (PDF pp. 25, 35 and 37)",
+    "quotations": [
+      {
+        "reference": "PDF p. 25",
+        "text": "Once laid, the cable comes ashore and is connected to"
+      },
+      {
+        "reference": "PDF p. 25",
+        "text": "commonly buried below the seabed to protect them from"
+      },
+      {
+        "reference": "PDF p. 35",
+        "text": "may pass beneath biologically sensitive coastal areas"
+      }
+    ],
+    "definition": "How cables are laid, buried and brought ashore in general.",
+    "license": "Copyright ICPC/UNEP/UNEP-WCMC; quoted only",
+    "redistributable": false,
+    "limitations": [
+      "General. Says nothing about Toucheng or El Segundo."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "059a8386f8ef367489f7e6659ea8a7d32a791c0a2bee37f7cf500cfaecf01ad5"
+  }
+]

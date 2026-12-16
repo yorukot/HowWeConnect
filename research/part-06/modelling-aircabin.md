@@ -1,0 +1,75 @@
+# The cabin of the aircraft: how the model was made
+
+Model: `static/assets/models/aircabin-1k.glb`. Script: `scripts/assets/build_aircabin.py`. Names, order of the
+parts that come off, places, cables and views: `src/lib/remote/layout/aircabin.json`, written by the same script.
+Shape of the fuselage: `src/lib/remote/layout/aircraft.json` through `scripts/assets/flight.py`. Date: 2026-12-17.
+
+## What it shows
+
+The stretch of the fuselage that opens, x = -18.445 to -6.245 m, in the axes of the aircraft (x forward, y up,
+z starboard, origin on the axis halfway along the length). Every part lies in its place without a transform.
+Only `access-point`, `seat-group` and `seat-group-near` stand at places from the layout.
+
+The type of aircraft is invented. There is no name, logo or writing on any part.
+
+## Sizes and where they come from
+
+| What | Value | From |
+| --- | --- | --- |
+| Section of the cabin: side wall, bins, ceiling | curves of the sheet | `data/raw/remote/shapes.json`, key `cabin.section`: planning documents of two wide-bodies, and our decisions |
+| Seats | three, three, three; 13 rows here, 39 in the aircraft, 351 seats | our decision, within the planning documents named in `cabin.layout` |
+| Seat, table, screen | `cabin.seat` of the same sheet | planning documents and our decisions |
+| Frames, stringers, blankets, floor beams, ducts | `cabin.structure` of the same sheet | a public test report on a fuselage section, and our decisions |
+| Access point | 254 x 203 x 74 mm | published, see `aircraft-connectivity.md` |
+| Server, modem | 124 x 194 x 322 mm each | published standard box, see `aircraft-connectivity.md` |
+| Antenna power unit | 457 x 229 x 140 mm | published, see `aircraft-connectivity.md` |
+| Laptop, phone | as in `scripts/assets/build_devices.py` | `modelling-notes` of the home |
+
+## What we decided
+
+- **Both cables run on starboard.** The research sheet sketched the coaxial cables on port. No source names a side.
+  On starboard the one open side shows the whole way from the phone to the antenna.
+- **Rack.** It stands beside the centre line below rows 1 and 2, with the plugs towards the opening. The sheet put it on the
+  centre line, 0.45 m farther back. A second rack faces it. Only two boxes have a part in the story: the two light ones.
+- **Access point.** Its centre is at y = 2.215 m. The sheet said 2.05 m, which is inside the ceiling of our section.
+  Six for the aircraft is our choice. Two of them are in this stretch.
+- **Trays under the floor.** Real cables run along floor beams. We take the beams above the rack away with the floor,
+  so the cables lie on two short trays.
+- **Rows.** Seats are 0.813 m apart, four thirds of the distance between frames. So the windows do not line up with
+  the rows, as in most real cabins.
+
+## What is simpler than in reality
+
+- Frames have no clips and no rivets. Window frames, doors, galleys and lavatories are missing; a wall with two
+  curtains closes each end.
+- The boxes in the racks are dummies. Real racks have more wires, labels and cooling pipes.
+- Ducts and wires above the ceiling follow straight lines.
+- Blankets have one film. Tapes, patches and labels are left out.
+- All seats are equal. Only the two groups beside the device have seams, belts and separate parts in the head rest.
+- There are no people. A few pillows, blankets, books and bags say that the seats are used.
+
+## Photographs
+
+Looked at on 2026-12-16 and 2026-12-17 for shape, proportion and material. Nothing was traced or copied, and no copy
+is part of the site.
+
+| Picture | Photographer, licence | What we took from it |
+| --- | --- | --- |
+| [40354390274](https://www.flickr.com/photos/69502324@N00/40354390274), [40354390184](https://www.flickr.com/photos/69502324@N00/40354390184) | airbus777, CC BY 2.0 | The whole cabin from both ends: wide head rests with folded wings, screens two thirds as wide as the seat, sockets beside the screen, light along the bins, oval service panels below the middle bins |
+| [52446003356](https://www.flickr.com/photos/48770310@N05/52446003356), [52015021589](https://www.flickr.com/photos/48770310@N05/52015021589) | Cityswift - Ireland, CC BY 2.0 | Backs of seats with rounded upper corners and a dark rim of cloth, small latch above the table |
+| [8643904000](https://www.flickr.com/photos/59963594@N02/8643904000) | JPC24M, CC BY-SA 2.0 | Quilted blankets between frames, dull film |
+| [15101036832](https://www.flickr.com/photos/50868481@N00/15101036832) | akarmy, CC BY 2.0 | Boxes on shelves, bundles in clamps, floor beams with round holes |
+| [775576158](https://www.flickr.com/photos/28781741@N00/775576158) | markjhandel, CC BY 2.0 | Windows from outside: light frame, dark inside |
+| [344683989](https://www.flickr.com/photos/19332363@N00/344683989) | Ma1974, CC BY 2.0 | Bins: smooth doors, thin joints, small latches |
+
+## Rounds
+
+ROUNDS
+
+## Numbers
+
+NUMBERS
+
+## Still weak
+
+WEAK

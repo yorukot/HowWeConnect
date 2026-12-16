@@ -1,0 +1,13 @@
+{
+	"note": "Written by scripts/data/build_ocean_optics.py. Loss per metre of red, green and blue (linear sRGB) in clear ocean water, chlorophyll 0.05 mg/m3.",
+	"daylight": [
+		0.4027,
+		0.0614,
+		0.022
+	],
+	"path": [
+		0.383,
+		0.0974,
+		0.0708
+	]
+}

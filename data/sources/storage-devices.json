@@ -1,0 +1,827 @@
+[
+  {
+    "id": "seagate-barracuda-datasheet-ds2131-2",
+    "title": "BarraCuda 3.5 data sheet, DS2131.2-US2411",
+    "publisher": "Seagate Technology LLC",
+    "url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-2-US2411-en_US.pdf",
+    "published": "2024-11",
+    "retrieved": "2026-12-16",
+    "locator": "Page 3, specifications table, ST1000DM010 column",
+    "values": [
+      {
+        "quantity": "Height, maximum, ST1000DM010",
+        "value": 19.99,
+        "unit": "mm",
+        "note": "0.787 in; the other 1 TB model, ST1000DM014, is 20.20 mm"
+      },
+      {
+        "quantity": "Depth, maximum",
+        "value": 146.99,
+        "unit": "mm",
+        "note": "5.787 in"
+      },
+      {
+        "quantity": "Weight, typical, ST1000DM010",
+        "value": 400,
+        "unit": "g",
+        "note": "0.88 lb"
+      }
+    ],
+    "definition": "One gigabyte, or GB, equals one billion bytes and one terabyte, or TB, equals one trillion bytes when referring to drive capacity.",
+    "license": "All rights reserved (Seagate Technology LLC); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Height is a maximum, not a nominal or mean value",
+      "Conflicts with the product manual, which gives 20.20 mm"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "seagate-barracuda-datasheet-ds1900-5",
+    "title": "BarraCuda 3.5 HDD data sheet, DS1900.5-1702US",
+    "publisher": "Seagate Technology LLC",
+    "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/files/barracuda-ds-1900-5-1702us.pdf",
+    "published": "2017-02",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2, specifications table, ST1000DM010 column",
+    "values": [
+      {
+        "quantity": "Height, maximum",
+        "value": 19.99,
+        "unit": "mm",
+        "note": "0.787 in"
+      },
+      {
+        "quantity": "Width, maximum",
+        "value": 101.6,
+        "unit": "mm",
+        "note": "4.0 in"
+      },
+      {
+        "quantity": "Depth, maximum",
+        "value": 146.99,
+        "unit": "mm",
+        "note": "5.787 in"
+      },
+      {
+        "quantity": "Weight, typical",
+        "value": 400,
+        "unit": "g",
+        "note": "0.88 lb"
+      },
+      {
+        "quantity": "Heads / disks",
+        "value": "2/1",
+        "unit": "count",
+        "note": ""
+      }
+    ],
+    "definition": "One gigabyte, or GB, equals one billion bytes and one terabyte, or TB, equals one trillion bytes when referring to drive capacity.",
+    "license": "All rights reserved (Seagate Technology LLC); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Height is a maximum",
+      "Later issues DS1900.10 (1710), DS1900.11 (1806), DS1900.12 (1908) and DS1900.14 (2007) repeat 19.99 mm for this model"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "seagate-barracuda-manual-100804187-rev-h",
+    "title": "BarraCuda product manual 100804187, Rev. H",
+    "publisher": "Seagate Technology LLC",
+    "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100804187h.pdf",
+    "published": "2019-05",
+    "retrieved": "2026-12-16",
+    "locator": "Table 1 (page 8); sections 2.2 and 2.5 (pages 10 and 11); section 3.4, Figures 4 to 6 (pages 24 to 27)",
+    "values": [
+      {
+        "quantity": "Height, maximum, 1 TB and 500 GB",
+        "value": 20.2,
+        "unit": "mm",
+        "note": "0.795 in; since Rev. D, 2017-06-21"
+      },
+      {
+        "quantity": "Height, alternative, Figures 4 and 5",
+        "value": "19.90 +/- 0.30",
+        "unit": "mm",
+        "note": "0.783 +/- 0.012 in"
+      },
+      {
+        "quantity": "Height, alternative, Figure 6",
+        "value": "19.99 +/- 0.30",
+        "unit": "mm",
+        "note": "Printed beside 0.783 in, which converts to 19.89 mm"
+      },
+      {
+        "quantity": "Width, maximum, section 2.5",
+        "value": 101.6,
+        "unit": "mm",
+        "note": "+/- 0.010 in"
+      },
+      {
+        "quantity": "Width, maximum, drawings",
+        "value": 101.85,
+        "unit": "mm",
+        "note": "4.010 in"
+      },
+      {
+        "quantity": "Length, maximum",
+        "value": 146.99,
+        "unit": "mm",
+        "note": "5.787 in"
+      },
+      {
+        "quantity": "Weight, typical",
+        "value": 400,
+        "unit": "g",
+        "note": "0.88 lb"
+      },
+      {
+        "quantity": "Guaranteed sectors",
+        "value": 1953525168,
+        "unit": "sectors",
+        "note": "512-byte logical, 4096-byte physical"
+      },
+      {
+        "quantity": "Formatted capacity",
+        "value": 1000,
+        "unit": "GB",
+        "note": ""
+      },
+      {
+        "quantity": "Side holes: rear edge to first hole",
+        "value": "1.122 +/- 0.020",
+        "unit": "in",
+        "note": "28.50 mm; the manual misprints 30.99 mm"
+      },
+      {
+        "quantity": "Side holes: first to middle",
+        "value": 41.61,
+        "unit": "mm",
+        "note": "1.638 in"
+      },
+      {
+        "quantity": "Side holes: first to last",
+        "value": 101.6,
+        "unit": "mm",
+        "note": "4.000 in"
+      },
+      {
+        "quantity": "Side holes: height above base",
+        "value": "6.35 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Bottom holes: rear edge to first pair",
+        "value": "41.28 +/- 0.51",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Bottom holes: pair spacing along length",
+        "value": 44.45,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Bottom holes: spacing across width",
+        "value": 95.25,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Bottom holes: side edge to hole",
+        "value": 3.18,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Mounting thread",
+        "value": "6-32 UNC-2B",
+        "unit": "thread",
+        "note": "Maximum fastener penetration 0.14 in (3.56 mm)"
+      },
+      {
+        "quantity": "SATA connector centre to drive centreline",
+        "value": 20.68,
+        "unit": "mm",
+        "note": "0.814 in"
+      },
+      {
+        "quantity": "SATA reference height above base",
+        "value": 3.51,
+        "unit": "mm",
+        "note": "0.138 in"
+      }
+    ],
+    "definition": "One GB equals one billion bytes and 1TB equals one trillion bytes when referring to hard drive capacity.",
+    "license": "All rights reserved (Seagate Technology LLC); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Seagate states the drawings are for mounting hole reference only and the PCB is pictorial",
+      "Three base castings are used for the 1 TB model; the manual does not say how to tell which a given unit has",
+      "Cover date is May 2019 but the revision table dates Rev. H 05/22/2018",
+      "Cover, label-corner and PCB coordinates in the README were scaled from Figure 6 and are not Seagate dimensions"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "seagate-barracuda-manual-100804187-rev-c",
+    "title": "BarraCuda product manual 100804187, Rev. C",
+    "publisher": "Seagate Technology LLC",
+    "url": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100804187c.pdf",
+    "published": "2017-02-22",
+    "retrieved": "2026-12-16",
+    "locator": "Table 1 (page 8); section 2.5 (page 11); Figures 3 to 5 (pages 23 to 25)",
+    "values": [
+      {
+        "quantity": "Height, maximum, tables",
+        "value": 20.17,
+        "unit": "mm",
+        "note": "0.795 in in Table 1, 0.794 in in section 2.5"
+      },
+      {
+        "quantity": "Height, maximum, drawings",
+        "value": 0.787,
+        "unit": "in",
+        "note": "19.99 mm"
+      },
+      {
+        "quantity": "Maximum fastener penetration",
+        "value": 0.12,
+        "unit": "in",
+        "note": "Raised to 0.14 in by Rev. F"
+      }
+    ],
+    "definition": null,
+    "license": "All rights reserved (Seagate Technology LLC); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Superseded by Rev. D to H",
+      "Tables and drawings in this revision disagree on height"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sff-8301-rev-1-9",
+    "title": "SFF-8301, 3.5-inch Form Factor Drive Dimensions, Rev. 1.9",
+    "publisher": "SNIA SFF TA TWG",
+    "url": "https://members.snia.org/document/dl/25862",
+    "published": "2018-01-19",
+    "retrieved": "2026-12-16",
+    "locator": "Table 3-1 (page 7), Figure 3-1 (page 8)",
+    "values": [
+      {
+        "quantity": "A3 width",
+        "value": "101.60 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A4 bottom holes across width",
+        "value": "95.25 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A5 side edge to bottom hole",
+        "value": "3.18 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A6 bottom hole spacing along length",
+        "value": "44.45 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A7 rear edge to first bottom pair",
+        "value": "41.28 +/- 0.50",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A8 rear edge to first side hole",
+        "value": "28.50 +/- 0.50",
+        "unit": "mm",
+        "note": "Settles the 30.99 mm misprint in the Seagate manual"
+      },
+      {
+        "quantity": "A9 side hole spacing",
+        "value": "101.60 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A10 side hole height",
+        "value": "6.35 +/- 0.25",
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "SNIA copyright; personal and internal use only, reproduction only unaltered and with credit",
+    "redistributable": false,
+    "limitations": [
+      "Lists height classes of 17.80, 26.10 and 42.00 mm only, so the 1 TB drive height is not a standard class",
+      "Middle side hole is optional and not dimensioned"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sff-8300-rev-2-4-sff-8323",
+    "title": "SFF-8300 Rev. 2.4 suite, containing SFF-8323, 3.5-inch Form Factor Drive with Serial Attached Connector",
+    "publisher": "SFF Committee / SNIA",
+    "url": "https://members.snia.org/document/dl/25861",
+    "published": "2016-01-16",
+    "retrieved": "2026-12-16",
+    "locator": "Table 10-1 (page 23), Figures 10-1 and 10-2 (pages 24 and 25)",
+    "values": [
+      {
+        "quantity": "A2 connector housing width",
+        "value": 42.73,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A3 blade width (datum B)",
+        "value": 33.39,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A5 housing height",
+        "value": 4.0,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A7 blade reference height above base",
+        "value": 3.5,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A11 connector centre to drive centreline",
+        "value": 20.68,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A13 drive edge to blade edge",
+        "value": 13.43,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A8 blade base to bottom hole",
+        "value": 36.38,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "A18 blade base to side hole",
+        "value": 23.6,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "SNIA copyright; personal and internal use only, reproduction only unaltered and with credit",
+    "redistributable": false,
+    "limitations": [
+      "Expired after submission to EIA as EIA-740",
+      "Written for SAS; it states the location is similar to SATA"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sata-revision-3-0-gold",
+    "title": "Serial ATA Revision 3.0 (Gold)",
+    "publisher": "Serial ATA International Organization",
+    "url": "https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf",
+    "published": "2009-06-02",
+    "retrieved": "2026-12-16",
+    "locator": "Figures 21 and 22 (pages 73 and 74), Figures 28 and 29 (pages 80 and 81), Table 3 (page 82), Figure 30 (page 83)",
+    "values": [
+      {
+        "quantity": "Contacts, signal + power",
+        "value": "7 + 15",
+        "unit": "count",
+        "note": ""
+      },
+      {
+        "quantity": "Contact pitch",
+        "value": 1.27,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Contact width",
+        "value": "0.84 +/- 0.05",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Blade overall width",
+        "value": "33.39 +/- 0.08",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Gap between segments",
+        "value": "2.41 +/- 0.05",
+        "unit": "mm",
+        "note": "Centred 5.08 mm from blade centre, on the signal side"
+      },
+      {
+        "quantity": "Blade length from base",
+        "value": "4.90 +/- 0.08",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Tongue thickness",
+        "value": "1.23 +/- 0.05",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "L key overall height",
+        "value": "2.25 +/- 0.05",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "L key width",
+        "value": "1.15 +/- 0.05",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Long contact length",
+        "value": "4.40 +/- 0.15",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Short contact length",
+        "value": "3.90 +/- 0.15",
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "Copyright SATA-IO; reference use, not redistributable",
+    "redistributable": false,
+    "limitations": [
+      "Later revisions exist; the ST1000DM010 was released in 2016"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sff-8482-rev-2-5",
+    "title": "SFF-8482, Serial Attachment 2X Unshielded Connector, Rev. 2.5",
+    "publisher": "SNIA SFF TA TWG",
+    "url": "https://members.snia.org/document/dl/25920",
+    "published": "2018-08-31",
+    "retrieved": "2026-12-16",
+    "locator": "Figures 4-1 and 4-2 (pages 10 and 11)",
+    "values": [
+      {
+        "quantity": "Blade width, SAS plug",
+        "value": "33.43 +/- 0.05",
+        "unit": "mm",
+        "note": "SATA plug is 33.39 mm"
+      }
+    ],
+    "definition": null,
+    "license": "SNIA copyright; personal and internal use only, reproduction only unaltered and with credit",
+    "redistributable": false,
+    "limitations": [
+      "SAS plug: the signal-to-power gap is bridged and carries contacts S8 to S14, so do not model it for SATA"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikimedia-st500dm002-underside",
+    "title": "Hard drive 05.jpg (ST500DM002, underside)",
+    "publisher": "Wikimedia Commons, user Shams948",
+    "url": "https://commons.wikimedia.org/wiki/File:Hard_drive_05.jpg",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Whole image; category Seagate ST500DM002",
+    "values": [],
+    "definition": null,
+    "license": "CC0 1.0",
+    "redistributable": true,
+    "limitations": [
+      "Shows the sibling 500 GB drive, one generation earlier, not the ST1000DM010",
+      "Used only for finish, PCB orientation and component visibility"
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "wikimedia-st500dm002-top",
+    "title": "Hard drive 15.jpg (ST500DM002, top cover and label)",
+    "publisher": "Wikimedia Commons, user Shams948",
+    "url": "https://commons.wikimedia.org/wiki/File:Hard_drive_15.jpg",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Whole image; category Seagate ST500DM002",
+    "values": [],
+    "definition": null,
+    "license": "CC0 1.0",
+    "redistributable": true,
+    "limitations": [
+      "Shows the sibling 500 GB drive, not the ST1000DM010",
+      "Contains vendor trademarks and a serial number: do not reuse the label artwork"
+    ],
+    "verifiedBy": "secondary source"
+  },
+  {
+    "id": "kingston-dtx-datasheet",
+    "title": "DataTraveler Exodia USB Flash Drive data sheet (DTX), MKD-07282025",
+    "publisher": "Kingston Technology",
+    "url": "https://www.kingston.com/datasheets/DTX_en.pdf",
+    "published": "2026-02-11",
+    "retrieved": "2026-12-16",
+    "locator": "Page 1, specifications table, product photo and footnote 1",
+    "values": [
+      {
+        "quantity": "Length",
+        "value": 67.3,
+        "unit": "mm",
+        "note": "Cap on, keyring loop included: inferred from the photo, see README"
+      },
+      {
+        "quantity": "Width",
+        "value": 21.04,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Thickness",
+        "value": 10.14,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Weight",
+        "value": 11,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "quantity": "Capacities",
+        "value": "64, 128, 256",
+        "unit": "GB",
+        "note": "Part number DTX/128GB"
+      },
+      {
+        "quantity": "Interface",
+        "value": "USB 3.2 Gen 1",
+        "unit": "standard",
+        "note": ""
+      }
+    ],
+    "definition": "Some of the listed capacity on a Flash storage device is used for formatting and other functions and thus is not available for data storage.",
+    "license": "All rights reserved (Kingston Technology); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "The sheet does not say whether the cap is included",
+      "Published date is the PDF creation date; the form code reads 07282025",
+      "The photo shows the 256 GB version",
+      "No tolerances given"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "kingston-flash-memory-guide",
+    "title": "Flash Memory Guide, MKF-283.3US",
+    "publisher": "Kingston Technology",
+    "url": "https://media.kingston.com/pdfs/MKF-283.3-Flash-Memory-Guide_US.pdf",
+    "published": "2024-08-21",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2, Decimal (Base 10) Capacity",
+    "values": [
+      {
+        "quantity": "1 GB, decimal",
+        "value": 1000000000,
+        "unit": "bytes",
+        "note": ""
+      },
+      {
+        "quantity": "1 TB, decimal",
+        "value": 1000000000000,
+        "unit": "bytes",
+        "note": ""
+      }
+    ],
+    "definition": "To determine the decimal capacity, divide the total number of bytes on the drive by the number of bytes per gigabyte in base 10 (1,000,000,000 bytes).",
+    "license": "All rights reserved (Kingston Technology); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "The same guide also lists a binary gigabyte of 1,073,741,824 bytes for what an operating system shows",
+      "Published date is the PDF creation date"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "kingston-datatraveler-comparison-chart",
+    "title": "Compare USB Flash Drives (DataTraveler comparison chart)",
+    "publisher": "Kingston Technology",
+    "url": "https://www.kingston.com/unitedkingdom/en/usb-flash-drives/datatraveler-comparison-chart",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "DataTraveler Exodia row, colour by capacity",
+    "values": [
+      {
+        "quantity": "Colour, 64 GB",
+        "value": "black + teal",
+        "unit": "colour",
+        "note": ""
+      },
+      {
+        "quantity": "Colour, 128 GB",
+        "value": "black + yellow",
+        "unit": "colour",
+        "note": ""
+      },
+      {
+        "quantity": "Colour, 256 GB",
+        "value": "black + pink",
+        "unit": "colour",
+        "note": "Matches the data sheet photo"
+      }
+    ],
+    "definition": null,
+    "license": "All rights reserved (Kingston Technology); figures cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Page refused automated access (HTTP 403); text seen only in a search result",
+      "Other listings disagree on the 128 GB colour"
+    ],
+    "verifiedBy": "search snippet"
+  },
+  {
+    "id": "usb-3-1-legacy-cable-connector-rev-1-0",
+    "title": "USB 3.1 Legacy Cable and Connector Specification, Revision 1.0, with ECN for Figure 5-4",
+    "publisher": "USB 3.0 Promoter Group / USB-IF",
+    "url": "https://www.usb.org/document-library/usb-31-legacy-cable-and-connector-revision-10",
+    "published": "2017-09-22",
+    "retrieved": "2026-12-16",
+    "locator": "Figure 5-4 (pages 17 to 19), Table 5-2, section 5.3.1.4; ECN page 3",
+    "values": [
+      {
+        "quantity": "Shell width",
+        "value": "12.00 +/- 0.10",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Shell height",
+        "value": "4.50 +/- 0.10",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Shell sheet thickness",
+        "value": "0.315 +/- 0.03",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Corner radius",
+        "value": "0.64 +/- 0.13",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Exposed shell length, minimum",
+        "value": 11.75,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Shell holes",
+        "value": "2.50 x 2.00, +/- 0.13",
+        "unit": "mm",
+        "note": "Four: two in the top face, two in the bottom"
+      },
+      {
+        "quantity": "Front edge to hole",
+        "value": "5.16 +/- 0.10",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Hole centres from centreline",
+        "value": 3.0,
+        "unit": "mm",
+        "note": "6.00 +/- 0.10 apart"
+      },
+      {
+        "quantity": "USB 2.0 contact centres",
+        "value": "+/- 1.00 and +/- 3.50",
+        "unit": "mm",
+        "note": "+/- 0.05"
+      },
+      {
+        "quantity": "USB 2.0 contact width",
+        "value": "1.00 +/- 0.05",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "SuperSpeed contact centres",
+        "value": "0, +/- 2.00, +/- 4.00",
+        "unit": "mm",
+        "note": "+/- 0.05"
+      },
+      {
+        "quantity": "SuperSpeed contact width, maximum",
+        "value": 0.55,
+        "unit": "mm",
+        "note": "Contact area only"
+      },
+      {
+        "quantity": "Opening depth to rear wall",
+        "value": "8.65 +/- 0.10",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Inner top of shell to tongue",
+        "value": "1.95 +/- 0.05",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "SuperSpeed contact apex to rear wall",
+        "value": "1.68 +/- 0.15",
+        "unit": "mm",
+        "note": "Restored to the rear wall by the ECN"
+      }
+    ],
+    "definition": null,
+    "license": "Copyright USB 3.0 Promoter Group; reference use, not redistributable",
+    "redistributable": false,
+    "limitations": [
+      "The drawing covers mating dimensions only; other geometry is for reference",
+      "A flash drive may be a custom plug, so the Exodia's own plug was not measured",
+      "Figures are low-resolution images; 6.00 mm hole spacing was confirmed by the 3.00 mm reference dimension"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "usb-2-0-specification",
+    "title": "Universal Serial Bus Specification, Revision 2.0",
+    "publisher": "USB Implementers Forum",
+    "url": "https://www.usb.org/document-library/usb-20-specification",
+    "published": "2000-04-27",
+    "retrieved": "2026-12-16",
+    "locator": "Figure 6-9, USB Series A Plug Interface Drawing (page 99)",
+    "values": [
+      {
+        "quantity": "Shell",
+        "value": "12.00 x 4.50, +/- 0.10",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Contact 1 and 4 length from rear wall",
+        "value": "7.41 +/- 0.31",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Contact 2 and 3 length from rear wall",
+        "value": "6.41 +/- 0.31",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Contact recess width",
+        "value": "9.70 +/- 0.13",
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "quantity": "Exposed shell length, minimum",
+        "value": 11.75,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "Copyright USB-IF; reference use, not redistributable",
+    "redistributable": false,
+    "limitations": [
+      "The 18.75 mm length in the brief does not appear in this document's text"
+    ],
+    "verifiedBy": "read on page"
+  }
+]

@@ -1,0 +1,508 @@
+{
+  "title": "Pacific Light Cable Network (PLCN): status, lengths, capacity and terms",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Open: distance between the two branching units, end of the repair in 2026, service to the Philippines, equipment in use.",
+  "conventions": [
+    "source is an id in data/sources/ocean-pacific-light.json. 'modelling-decision' marks a value that we chose: never quote it as a fact.",
+    "status 'calculated': our arithmetic with published values; formula says which. 'superseded': true for a plan or a state that no longer holds. Never show such a value without saying so.",
+    "All lengths are published with \"approximately\" and concern cable, not fiber. No published value is a length of fiber between Toucheng and California.",
+    "Tbit/s is 10^12 bits in a second. Capacity is a design value for one fiber pair unless the population says otherwise.",
+    "Towns only. No position of a station, of a manhole or of a branching unit."
+  ],
+  "facts": [
+    {
+      "id": "plcn-main-trunk-km",
+      "quantity": "Length of the main trunk",
+      "value": 11806,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Los Angeles (El Segundo) to Branching Unit 2",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3, Main Trunk",
+      "definition": "Approximate length of the common cable from California to the point where the branch to the Philippines leaves it. The branch to Taiwan leaves it earlier, at Branching Unit 1.",
+      "notes": "Same figure in the application of 2020. Neither the length of the cable system nor the way to Taiwan."
+    },
+    {
+      "id": "plcn-taiwan-branch-km",
+      "quantity": "Length of the branch to Taiwan",
+      "value": 693,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Toucheng to Branching Unit 1",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3, Taiwan Branch",
+      "definition": "Approximate length of the cable from the landing station in Toucheng to the branching unit on the main trunk.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-philippines-branch-km",
+      "quantity": "Length of the branch to the Philippines",
+      "value": 678,
+      "unit": "km",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Baler to Branching Unit 2",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3, Philippines Branch",
+      "definition": "Approximate length of the cable from the landing station in Baler to the branching unit at the end of the main trunk.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-licensed-sections-km",
+      "quantity": "Length of the three licensed sections together",
+      "value": 13177,
+      "unit": "km",
+      "status": "calculated",
+      "period": "license of 2022-01-26",
+      "population": "Main trunk and both branches",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Sum of the three published lengths: all cable of the system as licensed. No path of light.",
+      "formula": "plcn_main_trunk_km + plcn_taiwan_branch_km + plcn_philippines_branch_km",
+      "notes": "About 13,000 km when rounded. By chance close to the 12,971 km of the original Hong Kong project, which measures something else."
+    },
+    {
+      "id": "plcn-original-km",
+      "quantity": "Length of the original connection",
+      "value": 12971,
+      "unit": "km",
+      "status": "published, superseded",
+      "period": "2018",
+      "population": "Hong Kong to Los Angeles, between points of presence",
+      "source": "pldc-site",
+      "reference": "Overview & Route Map",
+      "definition": "Approximate cable length from one point of presence to the other, with the parts on land. This is the \"about 13,000 km\" of most descriptions.",
+      "notes": "The connection to Hong Kong was never licensed. The last part was cut off from the system."
+    },
+    {
+      "id": "plcn-planned-2016-km",
+      "quantity": "Length in the first announcement",
+      "value": 12800,
+      "unit": "km",
+      "status": "plan, superseded",
+      "period": "2016-10-13",
+      "population": "Los Angeles to Hong Kong",
+      "source": "google-plcn-2016",
+      "reference": "para. 2",
+      "definition": "Planned length, \"12,800 km of fiber\".",
+      "notes": "Before the survey of the route."
+    },
+    {
+      "id": "plcn-us-taiwan-upper-km",
+      "quantity": "Upper limit of the cable between Toucheng and California",
+      "value": 12499,
+      "unit": "km",
+      "status": "calculated",
+      "period": "license of 2022-01-26",
+      "population": "Toucheng to Los Angeles (El Segundo)",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Branch to Taiwan plus the whole main trunk. The real way is shorter by the piece of trunk between Branching Unit 1 and Branching Unit 2, whose length is not published.",
+      "formula": "plcn_main_trunk_km + plcn_taiwan_branch_km",
+      "notes": "A limit, not a length. Round to \"less than about 12,500 km\"."
+    },
+    {
+      "id": "plcn-us-taiwan-geodesic-km",
+      "quantity": "Shortest line over the Earth between the two towns",
+      "value": 10916,
+      "unit": "km",
+      "status": "calculated",
+      "period": "independent of time",
+      "population": "Toucheng (24.86 N, 121.83 E) to El Segundo (33.919 N, 118.416 W), town points",
+      "source": "fcc-da-22-141",
+      "reference": "landing towns, pp. 3 and 4",
+      "definition": "Geodesic on the WGS 84 ellipsoid (Vincenty). No cable can be shorter.",
+      "formula": "geodesic on WGS 84",
+      "notes": "Lower limit. Positions of towns, chosen by us; on a sphere of 6,371 km the result is 10,896 km."
+    },
+    {
+      "id": "plcn-us-philippines-km",
+      "quantity": "Cable between Baler and California",
+      "value": 12484,
+      "unit": "km",
+      "status": "calculated",
+      "period": "license of 2022-01-26",
+      "population": "Baler to Los Angeles (El Segundo)",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Here the addition is allowed: the branch starts where the main trunk ends.",
+      "formula": "plcn_main_trunk_km + plcn_philippines_branch_km",
+      "notes": ""
+    },
+    {
+      "id": "tpu-us-taiwan-km",
+      "quantity": "Cable between Taiwan and California in another system, TPU",
+      "value": 12820,
+      "unit": "km",
+      "status": "calculated",
+      "period": "license of 2025-02",
+      "population": "Dawu, Taiwan, to Arcata, California",
+      "source": "fcc-da-25-179-tpu",
+      "reference": "p. 2",
+      "definition": "Transpacific Segment (about 12,500 km) plus Taiwan Segment (about 320 km). Both end at the same branching unit, so the addition is allowed.",
+      "formula": "12500 + 320",
+      "notes": "For comparison of size only. Not PLCN."
+    },
+    {
+      "id": "plcn-trunk-pairs-built",
+      "quantity": "Fiber pairs built into the main trunk",
+      "value": 6,
+      "unit": "fiber pairs",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Main trunk",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Two owned by companies of Google and Meta, four by Pacific Light Data Communication.",
+      "notes": "State of 2022. Who owns the four pairs today was not found."
+    },
+    {
+      "id": "plcn-trunk-pairs-operating",
+      "quantity": "Fiber pairs that may be operated in the main trunk",
+      "value": 2,
+      "unit": "fiber pairs",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Main trunk",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Fiber Pair 1 (Meta) and Fiber Pair 2 (Google). Pairs 3 to 6 \"will not be operational\".",
+      "notes": ""
+    },
+    {
+      "id": "plcn-us-taiwan-pairs",
+      "quantity": "Fiber pairs licensed between the United States and Taiwan",
+      "value": 1,
+      "unit": "fiber pair",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "United States to Taiwan",
+      "source": "fcc-da-22-141",
+      "reference": "p. 2, Actions Taken",
+      "definition": "Fiber Pair 2, operated by GU Holdings, a company of Google.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-taiwan-branch-pairs",
+      "quantity": "Fiber pairs in the branch to Taiwan",
+      "value": 2,
+      "unit": "fiber pairs",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Branch to Taiwan",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "Both belong to companies of Google. They meet one pair of the trunk.",
+      "notes": "How the second pair is used is not described."
+    },
+    {
+      "id": "plcn-trunk-pair-capacity",
+      "quantity": "Design capacity of one fiber pair in the main trunk",
+      "value": 24,
+      "unit": "Tbit/s",
+      "status": "published, minimum",
+      "period": "license of 2022-01-26",
+      "population": "Each of the two licensed pairs",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "\"a design capacity of a minimum of 24 Terra bits per second (Tbps) per fiber pair\". The application adds \"using current technology\" (2020).",
+      "notes": "A design value. Not equipped, lit or used capacity. Not a measurement."
+    },
+    {
+      "id": "plcn-branch-pair-capacity",
+      "quantity": "Design capacity of one fiber pair in the branches",
+      "value": 24,
+      "unit": "Tbit/s",
+      "status": "published, approximate",
+      "period": "license of 2022-01-26",
+      "population": "Branches to Taiwan and to the Philippines",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "\"approximately 24 Tbps per fiber pair\"; the application of 2020 says \"a minimum of 24 Tbps\".",
+      "notes": ""
+    },
+    {
+      "id": "plcn-channels-per-pair",
+      "quantity": "Wavelengths planned on one fiber pair",
+      "value": 240,
+      "unit": "channels",
+      "status": "published, plan",
+      "period": "2018",
+      "population": "Each of the six pairs of the original system",
+      "source": "pldc-landing-2018",
+      "reference": "p. 1",
+      "definition": "Channels of 100 Gbit/s each in the C and L bands. 240 x 100 Gbit/s is 24 Tbit/s: the origin of the figure per pair.",
+      "notes": "Equipment can be replaced. What is in use is not published."
+    },
+    {
+      "id": "plcn-channel-rate",
+      "quantity": "Rate planned for one wavelength",
+      "value": 100,
+      "unit": "Gbit/s",
+      "status": "published, plan",
+      "period": "2018",
+      "population": "Each of the 240 channels",
+      "source": "pldc-landing-2018",
+      "reference": "p. 1",
+      "definition": "Net rate of one channel as sold by PLDC.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-original-capacity",
+      "quantity": "Capacity of the original system",
+      "value": 144,
+      "unit": "Tbit/s",
+      "status": "published, superseded",
+      "period": "2018",
+      "population": "Six fiber pairs, Hong Kong to Los Angeles",
+      "source": "pldc-landing-2018",
+      "reference": "p. 1",
+      "definition": "100 Gbit/s x 240 wavelengths x 6 fiber pairs.",
+      "notes": "Four of the six pairs are not operated. Not a figure for the cable of today."
+    },
+    {
+      "id": "plcn-planned-2016-capacity",
+      "quantity": "Capacity in the first announcement",
+      "value": 120,
+      "unit": "Tbit/s",
+      "status": "plan, superseded",
+      "period": "2016-10-13",
+      "population": "Whole cable, Los Angeles to Hong Kong",
+      "source": "google-plcn-2016",
+      "reference": "para. 2",
+      "definition": "\"estimated cable capacity\".",
+      "notes": ""
+    },
+    {
+      "id": "plcn-pair-bytes-per-second",
+      "quantity": "Data of one second at the design capacity of one pair",
+      "value": 3,
+      "unit": "TB/s",
+      "status": "calculated",
+      "period": "license of 2022-01-26",
+      "population": "One fiber pair at 24 Tbit/s",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "24 Tbit/s divided by 8 bits. 10^12 bytes in a terabyte.",
+      "formula": "plcn_trunk_pair_capacity / 8",
+      "notes": "Theoretical. 180 TB a minute, 10.8 PB an hour, 259.2 PB a day."
+    },
+    {
+      "id": "plcn-voting-share",
+      "quantity": "Share of each licensee's group in the main trunk",
+      "value": 16.67,
+      "unit": "percent of votes",
+      "status": "published",
+      "period": "license of 2022-01-26",
+      "population": "Google and Meta, each",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3",
+      "definition": "One of six fiber pairs. The rest belongs to PLDC, which may not use it to reach the United States.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-first-application",
+      "quantity": "First application in the United States",
+      "value": "2017-04-21",
+      "unit": "date",
+      "status": "published",
+      "period": "2017-04-21",
+      "population": "PLCN",
+      "source": "fcc-da-20-651",
+      "reference": "p. 1",
+      "definition": "By companies of Google, Facebook and by PLDC, with a landing in Hong Kong. Another FCC text (FCC 25-49, note 133) writes 4 April 2017.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-commercial-permission",
+      "quantity": "Permission for commercial operation between the United States and Taiwan",
+      "value": "2020-04-08",
+      "unit": "date",
+      "status": "published",
+      "period": "2020-04-08",
+      "population": "PLCN",
+      "source": "fcc-da-21-1128",
+      "reference": "p. 2",
+      "definition": "Special temporary authority to GU Holdings, extended in 2020 and 2021 until the license.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-taiwan-in-use",
+      "quantity": "Branch to Taiwan approved and in use",
+      "value": "2020-05",
+      "unit": "date",
+      "status": "published",
+      "period": "2020-05",
+      "population": "PLCN",
+      "source": "moda-plan-2022",
+      "reference": "p. 16",
+      "definition": "Passed the technical inspection of the Taiwanese regulator NCC and was put into use.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-first-withdrawn",
+      "quantity": "First application withdrawn, new one without Hong Kong",
+      "value": "2020-08-27",
+      "unit": "date",
+      "status": "published",
+      "period": "2020-08-27",
+      "population": "PLCN",
+      "source": "fcc-scl-00283ns-2020",
+      "reference": "p. 2",
+      "definition": "After the recommendation of 2020-06-17 against the landing in Hong Kong and against PLDC.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-license",
+      "quantity": "Landing license of the United States",
+      "value": "2022-01-26",
+      "unit": "date",
+      "status": "published",
+      "period": "2022-01-26",
+      "population": "PLCN",
+      "source": "fcc-da-22-141",
+      "reference": "p. 2",
+      "definition": "Number SCL-LIC-20200827-00038, published on 2022-02-11. This is the \"2022\" of most lists; it is not the beginning of service to Taiwan.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-fault-2025",
+      "quantity": "Fault after an earthquake",
+      "value": "2025-12",
+      "unit": "date",
+      "status": "published",
+      "period": "2025-12",
+      "population": "PLCN",
+      "source": "moda-damage-report-2025",
+      "reference": "p. 9, no. 21",
+      "definition": "In the sea northeast of Taiwan, one of six international cables damaged by submarine landslides.",
+      "notes": ""
+    },
+    {
+      "id": "plcn-no-fault-listed",
+      "quantity": "Not in the list of current faults",
+      "value": "2026-12-15",
+      "unit": "date",
+      "status": "published",
+      "period": "2026-12-15",
+      "population": "PLCN",
+      "source": "moda-cable-faults-2026-12-15",
+      "reference": "whole table",
+      "definition": "The list names seven cables, not PLCN. No text on the end of the repair was found.",
+      "notes": ""
+    },
+    {
+      "id": "cable-burial-depth",
+      "quantity": "Depth of water down to which cables are commonly buried",
+      "value": "1,000 to 1,500",
+      "unit": "m",
+      "status": "published, approximate",
+      "period": "2009",
+      "population": "Submarine cables in general",
+      "source": "icpc-unep-2009",
+      "reference": "PDF p. 25",
+      "definition": "From the coast over the continental shelf down to about this depth.",
+      "notes": "General, not for PLCN."
+    }
+  ],
+  "statements": [
+    {
+      "id": "plcn-owners",
+      "text": "Fiber Pair 2 of the trunk and the branch to Taiwan belong to companies of Google; Fiber Pair 1 and the branch to the Philippines to companies of Meta; Fiber Pairs 3 to 6 of the trunk to Pacific Light Data Communication (state of 2022).",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3"
+    },
+    {
+      "id": "plcn-landings",
+      "text": "Licensed landings: Los Angeles (El Segundo), Toucheng, Baler. Built and disconnected: Hong Kong. Planned first, not in the license: San Fernando, Philippines.",
+      "source": "fcc-scl-00283ns-2020",
+      "reference": "p. 2"
+    },
+    {
+      "id": "plcn-branching-unit-1",
+      "text": "The branch to Taiwan leaves the trunk at Branching Unit 1, between California and Branching Unit 2. Neither the place nor the distance from California is published in the documents opened.",
+      "source": "fcc-da-22-141",
+      "reference": "p. 3"
+    },
+    {
+      "id": "plcn-use",
+      "text": "The owners use the cable for their own networks or sell bulk capacity. It does not serve the public as a common carrier.",
+      "source": "fcc-da-22-141",
+      "reference": "p. 4"
+    },
+    {
+      "id": "plcn-license-in-force",
+      "text": "The license is on the list of the regulator of the United States as of 2025-12-31.",
+      "source": "fcc-da-26-197-licenses",
+      "reference": "p. 1"
+    },
+    {
+      "id": "plcn-repair-forecast",
+      "text": "On 2025-12-29 the Taiwanese ministry expected the repairs after the earthquake for January to February 2026 at the earliest.",
+      "source": "moda-press-2025-12-29",
+      "reference": "para. 3"
+    },
+    {
+      "id": "plcn-pldc-owner",
+      "text": "Since December 2017 the Chinese group Dr. Peng held 93 percent of the parent of PLDC. Its later ownership was not checked.",
+      "source": "fcc-scl-00208s-2018",
+      "reference": "p. 2"
+    },
+    {
+      "id": "plcn-pairs-3-to-6",
+      "text": "Fiber Pairs 3 to 6 belong to PLDC (state of December 2021).",
+      "source": "doj-nsa-edge-2021",
+      "reference": "p. 8"
+    },
+    {
+      "id": "term-design-capacity",
+      "text": "Design capacity: the largest capacity that the cable can have in theory, whatever equipment it has now. Definition of the FCC of 2025; the PLCN documents give a minimum with the technology of 2020.",
+      "source": "fcc-25-49-definitions",
+      "reference": "p. 96, para. 199"
+    },
+    {
+      "id": "term-equipped-capacity",
+      "text": "Available or current equipped capacity: lit and unlit capacity with the equipment in use.",
+      "source": "fcc-25-49-definitions",
+      "reference": "p. 95, para. 197"
+    },
+    {
+      "id": "term-landing-station",
+      "text": "Landing station: the building near the coast where the submarine cable meets the networks on land.",
+      "source": "itu-t-g972-2024",
+      "reference": "p. 3, 1007 terminal station"
+    },
+    {
+      "id": "term-branching-unit",
+      "text": "Branching unit: a device on the seabed that joins more than two sections of cable.",
+      "source": "itu-t-g972-2024",
+      "reference": "p. 4, 1022"
+    },
+    {
+      "id": "term-beach-manhole",
+      "text": "Beach manhole: a concrete chamber at the top of the beach. In it the submarine cable is joined to the cable on land.",
+      "source": "icpc-glossary",
+      "reference": "B"
+    },
+    {
+      "id": "landing-locations-withheld",
+      "text": "The regulator of the United States keeps the exact position of cables near the shore, beach manholes and landing stations from the public.",
+      "source": "fcc-25-49-definitions",
+      "reference": "p. 159, section 1.70005(f)(2)"
+    }
+  ],
+  "dimensions": [
+    {
+      "object": "Example for the time of light",
+      "part": "length of fiber",
+      "value": 12000,
+      "unit": "km",
+      "tolerance": "chosen by us",
+      "source": "modelling-decision",
+      "reference": "A round number between the two limits for this connection, 10,916 km and 12,499 km. At 200,000 km/s these take 54.6 ms, 60 ms and 62.5 ms.",
+      "label": "Example: 12,000 km of fiber"
+    }
+  ]
+}

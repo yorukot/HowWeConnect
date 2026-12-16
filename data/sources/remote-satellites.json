@@ -1,0 +1,1561 @@
+[
+  {
+    "id": "own-calculation",
+    "title": "Propagation, orbits and coverage for Part 06",
+    "publisher": "This project",
+    "url": "scripts/part-06/check_propagation.py",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "whole script",
+    "values": [],
+    "definition": "Geometry on the WGS 84 ellipsoid with the speed of light in a vacuum. Circular orbits. Independent of the code of the site.",
+    "license": "Project code",
+    "redistributable": true,
+    "limitations": [
+      "Both ground stations and both aircraft are invented points.",
+      "Propagation only: no processing, queues, scheduling or terrestrial network."
+    ],
+    "verifiedBy": "run; self-test against published look angles"
+  },
+  {
+    "id": "esa-types-of-orbits",
+    "title": "Types of orbits",
+    "publisher": "European Space Agency",
+    "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
+    "published": "not stated",
+    "retrieved": "2026-12-16",
+    "locator": "Geostationary orbit; Low Earth orbit; Polar orbit",
+    "values": [
+      {
+        "quantity": "Altitude of geostationary orbit",
+        "value": 35786,
+        "unit": "km",
+        "kind": "calculated",
+        "note": ""
+      },
+      {
+        "quantity": "Time for one orbit",
+        "value": "23 h 56 min 4 s",
+        "unit": "",
+        "kind": "calculated",
+        "note": "Sidereal day"
+      },
+      {
+        "quantity": "Speed in geostationary orbit",
+        "value": 3,
+        "unit": "km/s",
+        "kind": "calculated",
+        "note": "'about'"
+      },
+      {
+        "quantity": "Upper limit of low Earth orbit",
+        "value": 2000,
+        "unit": "km",
+        "kind": "calculated",
+        "note": "'under altitudes of 2000 km'"
+      },
+      {
+        "quantity": "Polar orbits: deviation from the poles that still counts",
+        "value": 10,
+        "unit": "degrees",
+        "kind": "calculated",
+        "note": ""
+      }
+    ],
+    "definition": "Low Earth orbit: below 2000 km. Polar orbit: passes over the poles, give or take 10 degrees.",
+    "license": "ESA standard terms; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Another ESA page says low orbit is 'normally' below 1000 km."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-orbit-catalog",
+    "title": "Catalog of Earth Satellite Orbits",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/",
+    "published": "2009-09-04",
+    "retrieved": "2026-12-16",
+    "locator": "High Earth orbit",
+    "values": [
+      {
+        "quantity": "Radius of geosynchronous orbit",
+        "value": 42164,
+        "unit": "km",
+        "kind": "calculated",
+        "note": "From the centre of the Earth"
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (NASA)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "soler-eisemann-1994",
+    "title": "Determination of Look Angles to Geostationary Communication Satellites",
+    "publisher": "T. Soler and D. W. Eisemann, Journal of Surveying Engineering 120(3), ASCE; copy at NOAA National Geodetic Survey",
+    "url": "https://www.ngs.noaa.gov/CORS/Articles/SolerEisemannJSE.pdf",
+    "published": "1994-08",
+    "retrieved": "2026-12-16",
+    "locator": "Table 1 and conclusion after it",
+    "values": [
+      {
+        "quantity": "Latitude above which geostationary satellites are below the horizon",
+        "value": 81,
+        "unit": "degrees",
+        "kind": "calculated",
+        "note": "81.326 and 81.344 in the table"
+      },
+      {
+        "quantity": "Elevation at latitude 45, 60, 75, 80 on the satellite's meridian",
+        "value": [
+          38.2164,
+          21.9811,
+          6.3989,
+          1.3467
+        ],
+        "unit": "degrees",
+        "kind": "calculated",
+        "note": "Reproduced by our script within 0.01 degrees"
+      }
+    ],
+    "definition": "Peer-reviewed geometry on the ellipsoid.",
+    "license": "ASCE; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "'These latitude limits should not be taken literally': below about 10 degrees of elevation, noise and obstructions make the link 'difficult or impractical'."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "bipm-metre",
+    "title": "SI base unit: metre",
+    "publisher": "BIPM",
+    "url": "https://www.bipm.org/en/si-base-units/metre",
+    "published": "2019",
+    "retrieved": "2026-12-16",
+    "locator": "definition",
+    "values": [
+      {
+        "quantity": "Speed of light in a vacuum",
+        "value": 299792458,
+        "unit": "m/s",
+        "kind": "calculated",
+        "note": "Exact by definition"
+      }
+    ],
+    "definition": "",
+    "license": "CC BY 4.0",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-p453-14",
+    "title": "Recommendation ITU-R P.453-14: The radio refractive index: its formula and refractivity data",
+    "publisher": "ITU-R",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.453-14-201908-I!!PDF-E.pdf",
+    "published": "2019-08",
+    "retrieved": "2026-12-16",
+    "locator": "Annex 1, formula (1) and N0",
+    "values": [
+      {
+        "quantity": "Average refractivity at sea level, N0",
+        "value": 315,
+        "unit": "N units",
+        "kind": "measured",
+        "note": "n = 1 + N x 10^-6 = 1.000315"
+      }
+    ],
+    "definition": "World average, exponential atmosphere.",
+    "license": "ITU; facts quoted",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-g114-2003",
+    "title": "Recommendation ITU-T G.114: One-way transmission time",
+    "publisher": "ITU-T",
+    "url": "https://www.itu.int/rec/T-REC-G.114-200305-I/en",
+    "published": "2003-05",
+    "retrieved": "2026-12-16",
+    "locator": "Annex A, Table A.1",
+    "values": [
+      {
+        "quantity": "One way, satellite at 36,000 km",
+        "value": 260,
+        "unit": "ms",
+        "kind": "calculated",
+        "note": "'Propagation through space only (between earth stations)'"
+      },
+      {
+        "quantity": "One way, satellite at 400 km",
+        "value": 12,
+        "unit": "ms",
+        "kind": "calculated",
+        "note": "Same definition"
+      },
+      {
+        "quantity": "Optical fibre",
+        "value": 5,
+        "unit": "microseconds per km",
+        "kind": "calculated",
+        "note": ""
+      }
+    ],
+    "definition": "Planning values for networks, not measurements.",
+    "license": "ITU; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Planning values assume unfavourable positions."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "rfc-2488",
+    "title": "RFC 2488: Enhancing TCP Over Satellite Channels using Standard Mechanisms",
+    "publisher": "IETF; M. Allman, D. Glover, L. Sanchez",
+    "url": "https://www.rfc-editor.org/rfc/rfc2488.txt",
+    "published": "1999-01",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2",
+    "values": [
+      {
+        "quantity": "One way through a geostationary satellite, straight below it",
+        "value": 239.6,
+        "unit": "ms",
+        "kind": "calculated",
+        "note": "twice the altitude"
+      },
+      {
+        "quantity": "One way, both stations at the edge of its view",
+        "value": 279.0,
+        "unit": "ms",
+        "kind": "calculated",
+        "note": "2 x 41,756 km"
+      },
+      {
+        "quantity": "There and back, edge of view",
+        "value": 558,
+        "unit": "ms",
+        "kind": "calculated",
+        "note": "'at least'"
+      }
+    ],
+    "definition": "Propagation of one hop: ground, satellite, ground.",
+    "license": "IETF Trust; quotation allowed",
+    "redistributable": false,
+    "limitations": [
+      "States itself that the real delay is larger: other links, queues, processing."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-21-48",
+    "title": "Order and Authorization FCC 21-48 (third modification)",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-21-48A1.pdf",
+    "published": "2021-04-27",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs 1 (note 3), 4, 19 and 23",
+    "values": [
+      {
+        "quantity": "Licensed shells: altitude and inclination",
+        "value": [
+          [
+            550,
+            53
+          ],
+          [
+            540,
+            53.2
+          ],
+          [
+            570,
+            70
+          ],
+          [
+            560,
+            97.6
+          ]
+        ],
+        "unit": "km, degrees",
+        "kind": "advertised",
+        "note": "Centre values, plus or minus 30 km"
+      },
+      {
+        "quantity": "Lowest elevation for user terminals and gateways of that system",
+        "value": 25,
+        "unit": "degrees",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Lowest elevation, two other systems",
+        "value": [
+          10,
+          40
+        ],
+        "unit": "degrees",
+        "kind": "advertised",
+        "note": "As stated by one of these operators"
+      }
+    ],
+    "definition": "What an operator may do, not where satellites are now.",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "Superseded in part by later licences."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-22-91",
+    "title": "Order and Authorization FCC 22-91",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-22-91A1.pdf",
+    "published": "2022-12-01",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs on the 7,500 satellites; paragraph 42",
+    "values": [
+      {
+        "quantity": "Licensed shells",
+        "value": [
+          [
+            525,
+            53
+          ],
+          [
+            530,
+            43
+          ],
+          [
+            535,
+            33
+          ]
+        ],
+        "unit": "km, degrees",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Lowest elevation for user terminals above 62 degrees of latitude",
+        "value": 5,
+        "unit": "degrees",
+        "kind": "advertised",
+        "note": "25 degrees elsewhere"
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-26-36",
+    "title": "Order DA 26-36",
+    "publisher": "US Federal Communications Commission, Space Bureau",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf",
+    "published": "2026-01-09",
+    "retrieved": "2026-12-16",
+    "locator": "Scope of grant; paragraphs 6 and 13",
+    "values": [
+      {
+        "quantity": "New shells",
+        "value": [
+          [
+            480,
+            53
+          ],
+          [
+            485,
+            43
+          ],
+          [
+            475,
+            32
+          ]
+        ],
+        "unit": "km, degrees",
+        "kind": "advertised",
+        "note": "Satellites at 525, 530 and 535 km are to be lowered to 480, 485 and 475 km"
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "The text of the file comes from a scan."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-20-102",
+    "title": "Order and Authorization FCC 20-102",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-20-102A1.pdf",
+    "published": "2020-07-30",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph 4, note 6",
+    "values": [
+      {
+        "quantity": "Altitudes of another system",
+        "value": [
+          590,
+          610,
+          630
+        ],
+        "unit": "km",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Latitude at which its service begins",
+        "value": 56,
+        "unit": "degrees",
+        "kind": "advertised",
+        "note": "No polar service"
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-constellations-2026-12-14",
+    "title": "Satellite constellations: list of shells",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/conlist.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Rows of occupied shells, columns Perigee, Apogee, Inclination, Sats on stn",
+    "values": [
+      {
+        "quantity": "Occupied shells of the largest low-orbit system, 53 degrees",
+        "value": [
+          462.7,
+          465.3,
+          470.7
+        ],
+        "unit": "km",
+        "kind": "measured",
+        "note": "No satellite on station in the shells at 547 to 550 km"
+      },
+      {
+        "quantity": "Same system, 43 degrees",
+        "value": 483,
+        "unit": "km",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Same system, 70 and 97.3 degrees",
+        "value": [
+          474.5,
+          465.5
+        ],
+        "unit": "km",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "A second system, 51.9 degrees",
+        "value": 629.5,
+        "unit": "km",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "A third system, 87.9 degrees",
+        "value": [
+          1177.8,
+          1221.7
+        ],
+        "unit": "km",
+        "kind": "measured",
+        "note": "Lowest and highest of its shells"
+      }
+    ],
+    "definition": "Altitudes found by an astronomer from published tracking data. 'On station': in an operational shell.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Changes from week to week: quote the date.",
+      "Numbers of satellites are kept for Part 07."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eoportal-iridium-next",
+    "title": "Iridium NEXT",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/iridium-next",
+    "published": "2026-09-14",
+    "retrieved": "2026-12-16",
+    "locator": "Orbit",
+    "values": [
+      {
+        "quantity": "Altitude and inclination",
+        "value": [
+          780,
+          86.4
+        ],
+        "unit": "km, degrees",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eoportal-oneweb",
+    "title": "OneWeb",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/oneweb",
+    "published": "2025-07-30",
+    "retrieved": "2026-12-16",
+    "locator": "Orbit; Spacecraft; Ground segment",
+    "values": [
+      {
+        "quantity": "Altitude and inclination",
+        "value": [
+          1200,
+          87
+        ],
+        "unit": "km, degrees",
+        "kind": "advertised",
+        "note": "'about 87'; 87.9 in the catalogue of J. McDowell"
+      },
+      {
+        "quantity": "Time for one orbit",
+        "value": 109,
+        "unit": "min",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Gateway antennas",
+        "value": 2.4,
+        "unit": "m",
+        "kind": "advertised",
+        "note": "'typically'"
+      },
+      {
+        "quantity": "Antennas per gateway site",
+        "value": 10,
+        "unit": "antennas",
+        "kind": "advertised",
+        "note": "'ten or more'"
+      },
+      {
+        "quantity": "Satellite body",
+        "value": [
+          1,
+          1,
+          1.3
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": "A box, not a flat panel"
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "huston-starlink-2024",
+    "title": "A transport protocol's view of Starlink",
+    "publisher": "Geoff Huston, APNIC",
+    "url": "https://blog.apnic.net/2024/05/17/a-transport-protocols-view-of-starlink/",
+    "published": "2024-05-17",
+    "retrieved": "2026-12-16",
+    "locator": "Figures 3 and 4 and text",
+    "values": [
+      {
+        "quantity": "Footprint radius at 550 km and 25 degrees",
+        "value": 940,
+        "unit": "km",
+        "kind": "calculated",
+        "note": "Equal to our value"
+      },
+      {
+        "quantity": "Interval at which the delay changes",
+        "value": 15,
+        "unit": "s",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Extra delay at such a change",
+        "value": [
+          30,
+          50
+        ],
+        "unit": "ms",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Packet loss, long-term",
+        "value": 1,
+        "unit": "percent",
+        "kind": "measured",
+        "note": "'a little over 1%'"
+      }
+    ],
+    "definition": "One terminal on the ground, pings at fixed intervals.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "One place and one system.",
+      "A blog of a regional registry, not peer-reviewed."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mohan-2024",
+    "title": "A Multifaceted Look at Starlink Performance",
+    "publisher": "N. Mohan and others, Proceedings of the ACM Web Conference 2024",
+    "url": "https://arxiv.org/abs/2310.09242",
+    "published": "2024-05-13",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 4, 6 and takeaway 4",
+    "values": [
+      {
+        "quantity": "Median delay there and back, worldwide",
+        "value": [
+          40,
+          50
+        ],
+        "unit": "ms",
+        "kind": "measured",
+        "note": "'hovers around'; 19.2 million crowdsourced M-Lab tests, 34 countries"
+      },
+      {
+        "quantity": "Terminal to ground station and back, 53 degree shell",
+        "value": 40,
+        "unit": "ms",
+        "kind": "measured",
+        "note": "'consistent worldwide'"
+      },
+      {
+        "quantity": "Interval of reassignment",
+        "value": 15,
+        "unit": "s",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Interruption at such a moment",
+        "value": "below one second",
+        "unit": "",
+        "kind": "measured",
+        "note": "'brief sub-second connection disruptions'"
+      }
+    ],
+    "definition": "Peer-reviewed. Terminals on the ground.",
+    "license": "arXiv copy; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "The authors say that the changes every 15 seconds also occur when only one satellite is in view: not every change is a handover."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tanveer-2023",
+    "title": "Making Sense of Constellations: Methodologies for Understanding Starlink's Scheduling Algorithms",
+    "publisher": "H. B. Tanveer and others, arXiv:2307.00402",
+    "url": "https://arxiv.org/abs/2307.00402",
+    "published": "2023-07-01",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 2 and 3",
+    "values": [
+      {
+        "quantity": "Interval at which satellites are assigned to terminals",
+        "value": 15,
+        "unit": "s",
+        "kind": "measured",
+        "note": "Four terminals"
+      },
+      {
+        "quantity": "Lowest elevation",
+        "value": 25,
+        "unit": "degrees",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Satellites in use at a time per terminal",
+        "value": 1,
+        "unit": "satellite",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Preprint as read."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "raman-2023",
+    "title": "Dissecting the Performance of Satellite Network Operators",
+    "publisher": "A. Raman and others, arXiv:2310.15808",
+    "url": "https://arxiv.org/abs/2310.15808",
+    "published": "2023-10",
+    "retrieved": "2026-12-16",
+    "locator": "Figures 2 and 3c, section 4; section 6",
+    "values": [
+      {
+        "quantity": "Median delay there and back, geostationary operators",
+        "value": 673.5,
+        "unit": "ms",
+        "kind": "measured",
+        "note": "From 620.4 to 835.2 ms between operators"
+      },
+      {
+        "quantity": "Median, operators in low orbit",
+        "value": [
+          56,
+          154
+        ],
+        "unit": "ms",
+        "kind": "measured",
+        "note": "Two operators"
+      },
+      {
+        "quantity": "Median, operators in medium orbit",
+        "value": 279.36,
+        "unit": "ms",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Tests",
+        "value": 21.3,
+        "unit": "million",
+        "kind": "measured",
+        "note": "M-Lab NDT, January 2021 to April 2023, 41 operators before filtering"
+      },
+      {
+        "quantity": "Median name lookup",
+        "value": [
+          130,
+          755,
+          985
+        ],
+        "unit": "ms",
+        "kind": "measured",
+        "note": "One low-orbit, two geostationary services; paid testers"
+      }
+    ],
+    "definition": "For each speed test the 5th percentile of the delay is taken, as the delay of access. Customers on the ground.",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Preprint as read.",
+      "Two operators in low orbit only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "asad-ullah-2025",
+    "title": "A First Look at Starlink In-Flight Performance: An Intercontinental Empirical Study",
+    "publisher": "M. Asad Ullah and others (VTT, University of Pisa), arXiv:2508.09839",
+    "url": "https://arxiv.org/abs/2508.09839",
+    "published": "2025-08-13",
+    "retrieved": "2026-12-16",
+    "locator": "Sections III and IV, Table II, figures 5 to 8",
+    "values": [
+      {
+        "quantity": "Median delay there and back over the Pacific",
+        "value": 62,
+        "unit": "ms",
+        "kind": "measured",
+        "note": "19,513 pings in 5.5 hours, 2025-05-18, aircraft to a ground station in Tokyo, through relays between satellites"
+      },
+      {
+        "quantity": "Same, near and far end of a linear fit",
+        "value": [
+          19,
+          86
+        ],
+        "unit": "ms",
+        "kind": "measured",
+        "note": "near Tokyo; 4,900 km away"
+      },
+      {
+        "quantity": "Median over the Baltic Sea",
+        "value": 23,
+        "unit": "ms",
+        "kind": "measured",
+        "note": "1,610 pings, 2025-07-11, aircraft to a ground station in Frankfurt, terrestrial part removed"
+      },
+      {
+        "quantity": "Median download of one device in the air",
+        "value": 65,
+        "unit": "Mbps",
+        "kind": "measured",
+        "note": "86 speed tests on one flight; the abstract says 64"
+      },
+      {
+        "quantity": "Packets delivered",
+        "value": 99.4,
+        "unit": "percent",
+        "kind": "measured",
+        "note": "'above 99.4%' on both flights"
+      },
+      {
+        "quantity": "Seats",
+        "value": [
+          278,
+          148
+        ],
+        "unit": "passengers",
+        "kind": "advertised",
+        "note": "'up to'; both flights nearly full"
+      },
+      {
+        "quantity": "Capacity per antenna as the operator states it",
+        "value": [
+          100,
+          250
+        ],
+        "unit": "Mbps",
+        "kind": "advertised",
+        "note": "download"
+      }
+    ],
+    "definition": "Passenger devices on the cabin Wi-Fi of two scheduled flights.",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Two flights, one system.",
+      "Submitted to IEEE GLOBECOM 2025; peer review not confirmed.",
+      "No airline or provider may be named in the tour."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "jang-2025",
+    "title": "From GEO to LEO: First Look Into Starlink In-Flight Connectivity",
+    "publisher": "H. D. Jang, M. Varvello, A. Raman, Y. Zaki, ACM Internet Measurement Conference 2025",
+    "url": "https://doi.org/10.1145/3730567.3764491",
+    "published": "2025-10",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract, on https://conferences.sigcomm.org/imc/2025/program/ (session 12b)",
+    "values": [
+      {
+        "quantity": "Flights measured",
+        "value": 26,
+        "unit": "flights",
+        "kind": "measured",
+        "note": "7 airlines, geostationary and low-orbit services"
+      }
+    ],
+    "definition": "Peer-reviewed. 'The first empirical comparison' of both kinds in aircraft.",
+    "license": "ACM; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Only the abstract was read: the publisher refused our request. Its numbers on delay are not in our data."
+    ],
+    "verifiedBy": "abstract read on the programme page"
+  },
+  {
+    "id": "ookla-inflight-2025q1",
+    "title": "Starlink Elevates In-Flight Wi-Fi Performance",
+    "publisher": "Ookla, Speedtest data",
+    "url": "https://www.ookla.com/articles/starlink-elevates-in-flight-wi-fi",
+    "published": "2025-06-30",
+    "retrieved": "2026-12-16",
+    "locator": "Connectivity service providers",
+    "values": [
+      {
+        "quantity": "Median delay, provider in low orbit",
+        "value": 44,
+        "unit": "ms",
+        "kind": "measured",
+        "note": "multi-server latency"
+      },
+      {
+        "quantity": "Median delay, all other providers",
+        "value": [
+          667,
+          839
+        ],
+        "unit": "ms",
+        "kind": "measured",
+        "note": "Mostly geostationary; the text also counts mixed providers here"
+      },
+      {
+        "quantity": "Median download of one device, provider in low orbit",
+        "value": 152.37,
+        "unit": "Mbps",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Median download, three other providers",
+        "value": [
+          84.55,
+          61.61,
+          50.38
+        ],
+        "unit": "Mbps",
+        "kind": "measured",
+        "note": "The third is geostationary; the first two use several orbits"
+      },
+      {
+        "quantity": "Median download, a network of ground towers in Europe",
+        "value": 4.14,
+        "unit": "Mbps",
+        "kind": "measured",
+        "note": ""
+      },
+      {
+        "quantity": "Slowest tenth, low orbit and geostationary",
+        "value": [
+          65.31,
+          12.78
+        ],
+        "unit": "Mbps",
+        "kind": "measured",
+        "note": "10th percentile"
+      }
+    ],
+    "definition": "Speed tests that passengers started themselves, first quarter of 2025. One device at a time, not the whole aircraft.",
+    "license": "Ookla; editorial citation with attribution permitted",
+    "redistributable": false,
+    "limitations": [
+      "Number of tests not stated.",
+      "People test when something is fast or slow: not a random sample."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "qatar-press-2026-08",
+    "title": "150 Starlink-Equipped Widebody Aircraft ...",
+    "publisher": "Qatar Airways, press release",
+    "url": "https://www.qatarairways.com/press-releases/en-WW/269475-qatar-airways-150-starlink-equipped-widebody-aircraft-now-include-world-s-first-starlink-equipped-boeing-787-9/",
+    "published": "2026-08-20",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph 'By building ...'",
+    "values": [
+      {
+        "quantity": "Speed stated by an airline",
+        "value": 500,
+        "unit": "Mbps",
+        "kind": "advertised",
+        "note": "'up to 500 Mbps'"
+      }
+    ],
+    "definition": "An airline's own statement about its service.",
+    "license": "Press release; short quotation",
+    "redistributable": false,
+    "limitations": [
+      "No measurement, no conditions stated.",
+      "Not to be named in the tour."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-ean",
+    "title": "European Aviation Network",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/European_Aviation_Network",
+    "published": "live article",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [
+      {
+        "quantity": "Per aircraft, towers on the ground",
+        "value": 75,
+        "unit": "Mbps",
+        "kind": "advertised",
+        "note": "'up to'"
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0",
+    "redistributable": false,
+    "limitations": [
+      "Cites the operator."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-inmarsat",
+    "title": "Inmarsat",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Inmarsat",
+    "published": "live article",
+    "retrieved": "2026-12-16",
+    "locator": "Global Xpress",
+    "values": [
+      {
+        "quantity": "Geostationary service for ships and aircraft",
+        "value": 50,
+        "unit": "Mbps",
+        "kind": "advertised",
+        "note": "'up to'"
+      },
+      {
+        "quantity": "Delay stated by the operator",
+        "value": 700,
+        "unit": "ms",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0",
+    "redistributable": false,
+    "limitations": [
+      "Cites the operator."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tap-wifi",
+    "title": "Wi-Fi on board",
+    "publisher": "TAP Air Portugal",
+    "url": "https://www.flytap.com/en-us/on-board/wi-fi",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Available data packages and benefits",
+    "values": [
+      {
+        "quantity": "Plans",
+        "value": "messages only (free); 1 hour; 3 hours; whole flight",
+        "unit": "",
+        "kind": "advertised",
+        "note": "Footnote to the plan for the whole flight: 'Video streaming not supported.'"
+      }
+    ],
+    "definition": "An example of limits by service plan.",
+    "license": "Airline page; short quotation",
+    "redistributable": false,
+    "limitations": [
+      "One airline."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "qantas-wifi",
+    "title": "Wi-Fi",
+    "publisher": "Qantas",
+    "url": "https://www.qantas.com/en-us/onboard/entertainment/wifi",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Types of Wi-Fi",
+    "values": [
+      {
+        "quantity": "Notice on switching",
+        "value": "'You may also notice some interruptions as your device switches between satellites.'",
+        "unit": "",
+        "kind": "advertised",
+        "note": "For the kind of connection called varied"
+      },
+      {
+        "quantity": "Notice on streaming",
+        "value": "'the connection may not always be strong enough for activities like video streaming'",
+        "unit": "",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "What an airline tells passengers.",
+    "license": "Airline page; short quotation",
+    "redistributable": false,
+    "limitations": [
+      "One airline."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "starlink-latency-2024",
+    "title": "Improving Starlink's Latency",
+    "publisher": "SpaceX",
+    "url": "https://api.starlink.com/public-files/StarlinkLatency.pdf",
+    "published": "2024-03-08",
+    "retrieved": "2026-12-16",
+    "locator": "What drives latency",
+    "values": [
+      {
+        "quantity": "Median in the United States at busy hours",
+        "value": 33,
+        "unit": "ms",
+        "kind": "advertised",
+        "note": "Operator's own measurement on its routers"
+      },
+      {
+        "quantity": "Propagation per leg",
+        "value": [
+          1.8,
+          3.6
+        ],
+        "unit": "ms",
+        "kind": "calculated",
+        "note": "'usually under 10ms for the round-trip'"
+      }
+    ],
+    "definition": "Homes, not aircraft. Names the causes: propagation, ground network, scheduling, buffers, relays by laser.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Operator's statement."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "spacex-brightness-2022",
+    "title": "Brightness Mitigation Best Practices for Satellite Operators",
+    "publisher": "SpaceX",
+    "url": "https://api.starlink.com/public-files/BrightnessMitigationBestPracticesSatelliteOperators.pdf",
+    "published": "2023-01-31",
+    "retrieved": "2026-12-16",
+    "locator": "Pages 3 to 8",
+    "values": [
+      {
+        "quantity": "Layout of a flat satellite",
+        "value": "user antennas on the bottom face; dish antennas for gateways and laser terminals on the perimeter; mirror film below; dark cells and dark backing on the solar arrays",
+        "unit": "",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No dimensions."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "teslarati-gen2-2022",
+    "title": "SpaceX might launch first Starlink Gen2 satellites next week",
+    "publisher": "Teslarati",
+    "url": "https://www.teslarati.com/spacex-first-starlink-gen2-satellite-launch-2022/",
+    "published": "2022-12-22",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph on the filing of October 2022",
+    "values": [
+      {
+        "quantity": "Body of a flat satellite",
+        "value": [
+          4.1,
+          2.7
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": "According to a filing with the regulator"
+      },
+      {
+        "quantity": "Solar arrays",
+        "value": 2,
+        "unit": "pieces",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The filing itself was not opened."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mallama-2023-gen2-mini",
+    "title": "Starlink Generation 2 Mini Satellites: Photometric Characterization",
+    "publisher": "A. Mallama and others, arXiv:2306.06657",
+    "url": "https://arxiv.org/abs/2306.06657",
+    "published": "2023-06-11",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2",
+    "values": [
+      {
+        "quantity": "Antenna panel",
+        "value": 11.07,
+        "unit": "m2",
+        "kind": "advertised",
+        "note": "= 4.1 x 2.7 m"
+      },
+      {
+        "quantity": "Both solar arrays",
+        "value": 104.96,
+        "unit": "m2",
+        "kind": "advertised",
+        "note": "= 2 x 12.8 x 4.1 m, our factors"
+      }
+    ],
+    "definition": "",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Prints areas only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eoportal-alphasat",
+    "title": "Inmarsat constellation (with Alphasat)",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/alphasat",
+    "published": "2025-06-23",
+    "retrieved": "2026-12-16",
+    "locator": "Table 1; Alphabus; Ground segment",
+    "values": [
+      {
+        "quantity": "Cross-section of the body",
+        "value": [
+          2.8,
+          2.49
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Span of the solar wings",
+        "value": 40,
+        "unit": "m",
+        "kind": "advertised",
+        "note": "'twin four-panel solar wings, spanning 40 m'"
+      },
+      {
+        "quantity": "Panels per wing",
+        "value": [
+          4,
+          6
+        ],
+        "unit": "panels",
+        "kind": "advertised",
+        "note": "Possible on this platform"
+      },
+      {
+        "quantity": "Span of an earlier satellite",
+        "value": 45,
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Ka-band gateway antennas",
+        "value": [
+          11,
+          13
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": "For a geostationary service that also serves aircraft"
+      },
+      {
+        "quantity": "Link of the gateways",
+        "value": "'High-capacity terrestrial fiber connectivity links gateways to global internet backbones.'",
+        "unit": "",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eoportal-tdrs",
+    "title": "Tracking and Data Relay Satellites",
+    "publisher": "eoPortal (ESA)",
+    "url": "https://www.eoportal.org/satellite-missions/tdrs",
+    "published": "2026-05-22",
+    "retrieved": "2026-12-16",
+    "locator": "Spacecraft; Ground segment",
+    "values": [
+      {
+        "quantity": "Body of a geostationary relay satellite without solar panels",
+        "value": [
+          2.7,
+          3.2,
+          4.3
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Dish antennas of its ground station",
+        "value": 18.3,
+        "unit": "m",
+        "kind": "advertised",
+        "note": "Three, in New Mexico"
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-near-space-network",
+    "title": "Near Space Network Complexes",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/technology/space-comms/near-space-network-complexes/",
+    "published": "not stated",
+    "retrieved": "2026-12-16",
+    "locator": "White Sands Ground Station",
+    "values": [
+      {
+        "quantity": "Dish antenna",
+        "value": 18.3,
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (NASA)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-echostar-xvii",
+    "title": "EchoStar XVII",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/EchoStar_XVII",
+    "published": "live article",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [
+      {
+        "quantity": "Size at launch",
+        "value": [
+          8.0,
+          3.2,
+          3.1
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Solar arrays, span",
+        "value": 26.07,
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Power",
+        "value": 16.1,
+        "unit": "kW",
+        "kind": "advertised",
+        "note": "'minimum'"
+      }
+    ],
+    "definition": "Geostationary satellite with many spot beams for internet access.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": false,
+    "limitations": [
+      "Cites a launch document of 2012 that is no longer online."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-intelsat-29e",
+    "title": "Intelsat 29e",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Intelsat_29e",
+    "published": "live article",
+    "retrieved": "2026-12-16",
+    "locator": "Design",
+    "values": [
+      {
+        "quantity": "Solar wings",
+        "value": "two wings with four panels each",
+        "unit": "",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Span",
+        "value": 44,
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Power at end of life",
+        "value": 15.8,
+        "unit": "kW",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0",
+    "redistributable": false,
+    "limitations": [
+      "Cites the maker and a launch document that are no longer online."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-ka-sat",
+    "title": "KA-SAT",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/KA-SAT",
+    "published": "live article",
+    "retrieved": "2026-12-16",
+    "locator": "Spacecraft; picture 'KA-SAT artist view.png'",
+    "values": [
+      {
+        "quantity": "Reflectors",
+        "value": 4,
+        "unit": "pieces",
+        "kind": "advertised",
+        "note": "'four multi-feed deployable antennas'"
+      },
+      {
+        "quantity": "Power of the solar arrays",
+        "value": 16,
+        "unit": "kW",
+        "kind": "advertised",
+        "note": "'up to'"
+      }
+    ],
+    "definition": "The picture shows two pairs of round reflectors on two sides of a dark box body and two wings of four panels on Y-shaped arms.",
+    "license": "CC BY-SA 4.0 (text), CC BY-SA 3.0 (picture)",
+    "redistributable": false,
+    "limitations": [
+      "Proportions only; do not copy the picture."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "dcd-ground-stations-france-2022",
+    "title": "SpaceX's Starlink drops proposals for two of three planned ground stations in France",
+    "publisher": "Data Center Dynamics",
+    "url": "https://www.datacenterdynamics.com/en/news/spacexs-starlink-drops-proposals-for-two-of-three-planned-ground-stations-in-france/",
+    "published": "2022-01-31",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs 3 and 6",
+    "values": [
+      {
+        "quantity": "Antennas planned at one site",
+        "value": 9,
+        "unit": "antennas",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Size given per antenna",
+        "value": 2.86,
+        "unit": "m",
+        "kind": "advertised",
+        "note": "Height or diameter not said"
+      },
+      {
+        "quantity": "Area",
+        "value": 400,
+        "unit": "m2",
+        "kind": "advertised",
+        "note": ""
+      },
+      {
+        "quantity": "Antennas on a roof at another site",
+        "value": 8,
+        "unit": "antennas",
+        "kind": "advertised",
+        "note": "'seemingly already installed'"
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A plan that was withdrawn."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-fuchsstadt",
+    "title": "Fuchsstadt Earth Station",
+    "publisher": "Wikipedia and Wikimedia Commons",
+    "url": "https://en.wikipedia.org/wiki/Fuchsstadt_Earth_Station",
+    "published": "live article",
+    "retrieved": "2026-12-16",
+    "locator": "Captions and antenna fields",
+    "values": [
+      {
+        "quantity": "Antennas in its fields",
+        "value": [
+          9.3,
+          11,
+          13,
+          16.4,
+          18,
+          32
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": "Served by small shelters beside them"
+      }
+    ],
+    "definition": "The photograph 'Erdfunkstelle Fuchsstadt, Antennenfeld eins, 2.jpg' shows an 11 m antenna from behind with its pedestal and a shelter.",
+    "license": "CC BY-SA 4.0 (text), public domain (photograph)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "viasat-antenna-systems",
+    "title": "Antenna systems",
+    "publisher": "Viasat",
+    "url": "https://www.viasat.com/government/space/antenna-systems/",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Questions",
+    "values": [
+      {
+        "quantity": "Range of ground antennas offered",
+        "value": [
+          2.4,
+          24
+        ],
+        "unit": "m",
+        "kind": "advertised",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A maker's page."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

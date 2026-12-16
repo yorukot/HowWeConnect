@@ -1,0 +1,1275 @@
+[
+ {
+  "name": "Dhiraagu Domestic Submarine Cable Network (DDSCN)",
+  "aliases": [
+   "DDSCN",
+   "Dhiraagu Cable Network",
+   "Dhiraagu domestic network"
+  ],
+  "status": "in service",
+  "readyForService": "2012",
+  "lengthKm": 1253,
+  "sourceUrl": "https://home.nestor.minsk.by/networks/news/2011/04/2104.html",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Kulhudhuffushi, Maldives",
+    "lat": 6.62207,
+    "lon": 73.06998,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337613"
+   },
+   {
+    "place": "Eydhafushi, Maldives",
+    "lat": 5.10327,
+    "lon": 73.07078,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337606"
+   },
+   {
+    "place": "Hulhumalé, Maldives",
+    "lat": 4.21169,
+    "lon": 73.54008,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6930996"
+   },
+   {
+    "place": "Dhangethi, Maldives",
+    "lat": 3.60765,
+    "lon": 72.9554,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/8629835"
+   },
+   {
+    "place": "Gan (Laamu), Maldives",
+    "lat": 1.92322,
+    "lon": 73.54468,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7648558"
+   },
+   {
+    "place": "Gadhdhoo, Maldives",
+    "lat": 0.29015,
+    "lon": 73.45655,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/12128611"
+   },
+   {
+    "place": "Fuvahmulah, Maldives",
+    "lat": -0.29878,
+    "lon": 73.42403,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337611"
+   },
+   {
+    "place": "Hithadhoo (Addu), Maldives",
+    "lat": -0.6,
+    "lon": 73.08333,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1282256"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The page carries the maker's announcement, which names the eight islands. They are joined here from north to south, because the source gives no segment list. Each point is the island's town or village; the beach is not stated. The length covers the 1,017 km contract of 2011 and an earlier part. Laying began in December 2011. Eydhafushi (3.4 km) and Gadhdhoo (8.6 km) lie off the mapped coast, because the coast data leaves out small atoll islands."
+ },
+ {
+  "name": "NaSCOM (Nationwide Submarine Cable Ooredoo Maldives)",
+  "aliases": [
+   "NaSCOM",
+   "Ooredoo Maldives domestic network"
+  ],
+  "status": "in service",
+  "readyForService": "2017-01",
+  "lengthKm": 1200,
+  "sourceUrl": "https://edition.mv/business/2000",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Kulhudhuffushi, Maldives",
+    "lat": 6.62207,
+    "lon": 73.06998,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337613"
+   },
+   {
+    "place": "Eydhafushi, Maldives",
+    "lat": 5.10327,
+    "lon": 73.07078,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337606"
+   },
+   {
+    "place": "Hulhumalé, Maldives",
+    "lat": 4.21169,
+    "lon": 73.54008,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6930996"
+   },
+   {
+    "place": "Kolhufushi (Meemu), Maldives",
+    "lat": 2.77776,
+    "lon": 73.42538,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1282156"
+   },
+   {
+    "place": "Thinadhoo (Gaafu Dhaalu), Maldives",
+    "lat": 0.5306,
+    "lon": 72.99969,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337610"
+   },
+   {
+    "place": "Hithadhoo (Addu), Maldives",
+    "lat": -0.6,
+    "lon": 73.08333,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1282256"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The islands are joined from north to south, because the source gives no segment list. One report speaks of seven stations but names six, and another gives six islands. Each point is the island's town or the island itself. Eydhafushi (3.4 km), Kolhufushi (3.0 km) and Thinadhoo (7.6 km) lie off the mapped coast, because the coast data leaves out small atoll islands."
+ },
+ {
+  "name": "DSCoM (Domestic Submarine Cable of Maldives)",
+  "aliases": [
+   "DSCoM"
+  ],
+  "status": "in service",
+  "readyForService": "2024",
+  "sourceUrl": "https://subtelforum.com/subsea-cable-boosts-connectivity-in-maldives/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Hulhumalé, Maldives",
+    "lat": 4.21169,
+    "lon": 73.54008,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6930996"
+   },
+   {
+    "place": "Maafushi, Maldives",
+    "lat": 3.94231,
+    "lon": 73.4907,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11777962"
+   },
+   {
+    "place": "Maamigili, Maldives",
+    "lat": 3.6513,
+    "lon": 72.81961,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11694900"
+   },
+   {
+    "place": "Kudahuvadhoo, Maldives",
+    "lat": 2.67075,
+    "lon": 72.89437,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1337607"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "A joint cable of Dhiraagu and Ooredoo with five sections and eight islands. Press names only these four, so four islands are missing, and the joins between them are drawn from north to south without a source for the order. Completion was planned for the first quarter of 2024, and Dhiraagu lists the upgrade as completed. Maamigili lies 13.8 km from the mapped coast, because the coast data leaves out small atoll islands."
+ },
+ {
+  "name": "Dhiraagu-SLT Submarine Cable Network",
+  "aliases": [
+   "Dhiraagu-SLT",
+   "DSCS",
+   "Maldives-Sri Lanka cable (Dhiraagu and SLT)"
+  ],
+  "status": "in service",
+  "readyForService": "2007",
+  "lengthKm": 837,
+  "sourceUrl": "https://www.nec.com/en/global/prod/nw/submarine/news/archive/20060525.html",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Hulhumalé, Maldives",
+    "lat": 4.21169,
+    "lon": 73.54008,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6930996"
+   },
+   {
+    "place": "Colombo, Sri Lanka",
+    "lat": 6.93548,
+    "lon": 79.84868,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1248991"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "The Maldivian end came ashore at Hulhumalé in November 2006 and service was planned for early 2007. The Sri Lankan shore is named only as Colombo, so the city is given. The Sri Lankan operator still lists its private cable to the Maldives, but a minister called it outdated in 2020 and the Maldives Sri Lanka Cable has since opened, so present use is uncertain."
+ },
+ {
+  "name": "Bharat Lanka Cable System",
+  "aliases": [
+   "Bharat Lanka",
+   "BLCS",
+   "India-Sri Lanka cable"
+  ],
+  "status": "in service",
+  "readyForService": "2006",
+  "lengthKm": 330,
+  "sourceUrl": "https://www.sundaytimes.lk/061001/News/nws20.html",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Thoothukudi (Tuticorin), India",
+    "lat": 8.75436,
+    "lon": 78.20429,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11524808"
+   },
+   {
+    "place": "Mount Lavinia, Sri Lanka",
+    "lat": 6.84019,
+    "lon": 79.87116,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1234569"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The cable was damaged in 2018 and repaired in 2019, and the Sri Lankan operator still lists its cable to India. The Indian point is the port of Tuticorin, because the beach is not stated."
+ },
+ {
+  "name": "Avassa",
+  "aliases": [
+   "AVASSA"
+  ],
+  "status": "in service",
+  "readyForService": "2016",
+  "lengthKm": 260,
+  "sourceUrl": "https://subtelforum.com/e-marine-huawei-marine-install-submarine-cable-in-comoros/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Itsandra (Moroni), Comoros",
+    "lat": -11.67638,
+    "lon": 43.26466,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921856"
+   },
+   {
+    "place": "Chindini (Grande Comore), Comoros",
+    "lat": -11.92328,
+    "lon": 43.49109,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921942"
+   },
+   {
+    "place": "Mutsamudu (Anjouan), Comoros",
+    "lat": -12.16672,
+    "lon": 44.39944,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921753"
+   },
+   {
+    "place": "Koungou, Mayotte",
+    "lat": -12.73361,
+    "lon": 45.20417,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1090225"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [],
+  "confidence": "medium",
+  "note": "Two separate sea sections, joined by the Comorian inter-island cable. The press names Moroni, Chindini and Mutsamudu; the maker names Koungou as the end in Mayotte. At Moroni the cable station stands in the Itsandra area, which is used here; the beach of this cable is not stated. The year is that of delivery."
+ },
+ {
+  "name": "Comoros inter-island cable",
+  "aliases": [
+   "Comoros Domestic Cable System",
+   "CDCS"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "http://documents.worldbank.org/curated/en/119081468010202572/pdf/748870PAD0IDA00s00OUO0900Box379808B.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Chindini (Grande Comore), Comoros",
+    "lat": -11.92328,
+    "lon": 43.49109,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921942"
+   },
+   {
+    "place": "Fomboni (Mohéli), Comoros",
+    "lat": -12.28759,
+    "lon": 43.74344,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921889"
+   },
+   {
+    "place": "Mutsamudu (Anjouan), Comoros",
+    "lat": -12.16672,
+    "lon": 44.39944,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/921753"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "A World Bank report of 2013 describes the network as working, linking Grande Comore, Mohéli and Anjouan, with its end at Chindini; a 2024 study gives stations at Chindini, Mohéli and Mutsamudu. The town on Mohéli is not named, so the island's main town is given, and the order of the islands is inferred from their position."
+ },
+ {
+  "name": "Aden-Djibouti",
+  "aliases": [
+   "Djibouti-Yemen",
+   "Aden-Djibouti cable"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "http://documents.worldbank.org/curated/en/099111423034024895/pdf/P1798870d748a10a408116045c60ac455fa.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Aden, Yemen",
+    "lat": 12.77957,
+    "lon": 45.03852,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/415189"
+   },
+   {
+    "place": "Djibouti City, Djibouti",
+    "lat": 11.58901,
+    "lon": 43.14503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/223817"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "A World Bank study of 2023 lists the cable as active, old and due to be replaced. The towns are named, not the beaches; the first year of service was not found."
+ },
+ {
+  "name": "Gulf2Africa (G2A)",
+  "aliases": [
+   "G2A",
+   "Gulf to Africa"
+  ],
+  "status": "in service",
+  "readyForService": "2018-02",
+  "lengthKm": 1500,
+  "sourceUrl": "http://documents.worldbank.org/curated/en/543251541681846897/pdf/Disclosable-Version-of-the-ISR-Somalia-ICT-Sector-Support-in-Somalia-Phase-II-P152358-Sequence-No-06.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Salalah, Oman",
+    "lat": 17.01505,
+    "lon": 54.09237,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/286621"
+   },
+   {
+    "place": "Bosaso, Somalia",
+    "lat": 11.28421,
+    "lon": 49.18158,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/64013"
+   },
+   {
+    "place": "Berbera, Somaliland, Somalia",
+    "lat": 10.43959,
+    "lon": 45.01432,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/64435"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The source gives the landings, not the place of each branching unit, so every landing between the two ends of a section is drawn as a spur. The World Bank gives the opening date; trade press names Salalah, Bosaso and Berbera. The towns are given because the beaches are not stated."
+ },
+ {
+  "name": "TGN-Gulf (Tata Global Network Gulf)",
+  "aliases": [
+   "TGN-Gulf",
+   "Tata TGN-Gulf",
+   "TGN Gulf"
+  ],
+  "status": "in service",
+  "readyForService": "2012-03",
+  "lengthKm": 2306,
+  "sourceUrl": "https://www.submarinenetworks.com/systems/intra-asia/tgn-gulf",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Qalhat, Oman",
+    "lat": 22.69956,
+    "lon": 59.36938,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/286929"
+   },
+   {
+    "place": "Fujairah, United Arab Emirates",
+    "lat": 25.11641,
+    "lon": 56.34141,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/292878"
+   },
+   {
+    "place": "Dubai, United Arab Emirates",
+    "lat": 25.26038,
+    "lon": 55.29891,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7289825"
+   },
+   {
+    "place": "Al Kheesa, Qatar",
+    "lat": 25.41644,
+    "lon": 51.45905,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/289959"
+   },
+   {
+    "place": "Amwaj Islands, Bahrain",
+    "lat": 26.2922,
+    "lon": 50.6662,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11048875"
+   },
+   {
+    "place": "Al Khobar, Saudi Arabia",
+    "lat": 26.27944,
+    "lon": 50.20833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/109323"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "A 2009 press report names the countries and the landing partners. The towns were seen only in a search extract of the source page, which refuses automated reading, and no source gives the order or the branching units, so the towns are joined from east to west. Al Kheesa is a suburb north of Doha, 6 km from the sea; the beach is not stated. The length comes from a consultant's cable database, which dates the system to 2011."
+ },
+ {
+  "name": "OMRAN / EPEG (sea section)",
+  "aliases": [
+   "OMRAN",
+   "EPEG",
+   "Europe-Persia Express Gateway"
+  ],
+  "status": "in service",
+  "readyForService": "2013",
+  "lengthKm": 578,
+  "sourceUrl": "https://annualreport.omantel.om/2024/overview/enabling_global_reach.html",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Barka, Oman",
+    "lat": 23.69642,
+    "lon": 57.88778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Barka,_Oman"
+   },
+   {
+    "place": "Jask, Iran",
+    "lat": 25.64533,
+    "lon": 57.77552,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/130276"
+   },
+   {
+    "place": "Diba, Oman",
+    "lat": 25.65056,
+    "lon": 56.26516,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11764763"
+   },
+   {
+    "place": "Khasab, Oman",
+    "lat": 26.17993,
+    "lon": 56.24774,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/287614"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "The operator's report for 2024 lists the cable at its Diba and Khasab stations. A consultant's cable database gives the sections Barka-Jask-Diba (387 km) and Diba-Khasab (191 km), both of 2013; other sources date the launch to December 2012. The land route through Iran to Europe is not drawn. Towns are given because the beaches are not stated; Khasab town lies 4.2 km from the mapped coast."
+ },
+ {
+  "name": "Pishgaman Oman Iran (POI)",
+  "aliases": [
+   "POI",
+   "POI Network"
+  ],
+  "status": "in service",
+  "readyForService": "2012",
+  "lengthKm": 400,
+  "sourceUrl": "https://annualreport.omantel.om/2024/overview/enabling_global_reach.html",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Barka, Oman",
+    "lat": 23.69642,
+    "lon": 57.88778,
+    "precision": "town",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Barka,_Oman"
+   },
+   {
+    "place": "Chabahar, Iran",
+    "lat": 25.2919,
+    "lon": 60.643,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1161724"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "Omantel's report for 2024 lists the cable at its Barka station. The Iranian end at Chabahar, the year and the length come from search extracts of the owner's site. A consultant's database gives 360 km for this section and also a 215 km section Barka-Jask, which the owner does not mention and which is left out."
+ },
+ {
+  "name": "Kuwait-Iran",
+  "aliases": [
+   "Iran-Kuwait",
+   "Kuwait-Iran cable"
+  ],
+  "status": "in service",
+  "readyForService": "2006",
+  "lengthKm": 330,
+  "sourceUrl": "https://www.unescap.org/sites/default/files/Broadband%20Infrastructure%20in%20South%20and%20West%20Asia%20(draft)_0.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Kuwait City, Kuwait",
+    "lat": 29.367,
+    "lon": 47.97429,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/285787"
+   },
+   {
+    "place": "Bandar Ganaveh, Iran",
+    "lat": 29.5791,
+    "lon": 50.517,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/134217"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "A United Nations study of 2014 describes the cable as working between Bandar Ganaveh and Kuwait City. It also serves two islands and an oil platform that the study does not name, so they are missing. No later source on its state was found."
+ },
+ {
+  "name": "Saudi Arabia-Sudan 1 (SAS-1)",
+  "aliases": [
+   "SAS-1",
+   "SAS1"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://developingtelecoms.com/telecom-business/humanitarian-communications/17265-etc-gets-gigabit-subsea-connection-in-sudan-for-humanitarian-ops.html",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Port Sudan, Sudan",
+    "lat": 19.61745,
+    "lon": 37.21644,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/377039"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "A report of September 2024 lists the cable among those landing at Port Sudan, and the Saudi operator names it at its Jeddah station. The towns are given because the beaches are not stated."
+ },
+ {
+  "name": "Saudi Arabia-Sudan 2 (SAS-2)",
+  "aliases": [
+   "SAS-2",
+   "SAS2",
+   "SAS II"
+  ],
+  "status": "in service",
+  "readyForService": "2011",
+  "sourceUrl": "https://developingtelecoms.com/telecom-business/humanitarian-communications/17265-etc-gets-gigabit-subsea-connection-in-sudan-for-humanitarian-ops.html",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Jeddah, Saudi Arabia",
+    "lat": 21.49012,
+    "lon": 39.18624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/105343"
+   },
+   {
+    "place": "Port Sudan, Sudan",
+    "lat": 19.61745,
+    "lon": 37.21644,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/377039"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "medium",
+  "note": "A report of September 2024 lists the cable among those landing at Port Sudan, and the installer lists it among its projects. The year comes from a search extract of a trade press page. The towns are given because the beaches are not stated."
+ },
+ {
+  "name": "Taba-Aqaba (1998)",
+  "aliases": [
+   "Taba-Aqaba",
+   "Egypt-Jordan fibre cable"
+  ],
+  "status": "in service",
+  "readyForService": "1998",
+  "sourceUrl": "https://www.datacenterdynamics.com/en/news/coral-bridge-subsea-cable-connecting-jordan-to-egypt-now-operational/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Taba, Egypt",
+    "lat": 29.49199,
+    "lon": 34.89572,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/347702"
+   },
+   {
+    "place": "Aqaba, Jordan",
+    "lat": 29.52667,
+    "lon": 35.00778,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/250774"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "low",
+  "note": "Press of August 2025 says the cable of the Jordanian power company runs on the same route as Coral Bridge. How much traffic it carries is not stated. The towns are given because the beaches are not stated."
+ },
+ {
+  "name": "Globe Fiber Optic Backbone Network (FOBN and FOBN-2)",
+  "aliases": [
+   "FOBN",
+   "FOBN-1",
+   "FOBN-2",
+   "Globe Fiber Optic Backbone Network"
+  ],
+  "status": "in service",
+  "readyForService": "2003",
+  "lengthKm": 3150,
+  "sourceUrl": "https://cms-cdn.e.gov.ph/DICT/pdf/2017.08.09-National-Broadband-Plan.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Nasugbu (Batangas), Philippines",
+    "lat": 14.06694,
+    "lon": 120.63181,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1698030"
+   },
+   {
+    "place": "Mamburao (Mindoro), Philippines",
+    "lat": 13.2233,
+    "lon": 120.596,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1702263"
+   },
+   {
+    "place": "San Jose (Occidental Mindoro), Philippines",
+    "lat": 12.35275,
+    "lon": 121.06761,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1689510"
+   },
+   {
+    "place": "Roxas City (Capiz), Philippines",
+    "lat": 11.58528,
+    "lon": 122.75111,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1691444"
+   },
+   {
+    "place": "Cadiz (Negros), Philippines",
+    "lat": 10.9465,
+    "lon": 123.288,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1721168"
+   },
+   {
+    "place": "San Remigio (Cebu), Philippines",
+    "lat": 11.0809,
+    "lon": 123.9381,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1688594"
+   },
+   {
+    "place": "Iloilo City, Philippines",
+    "lat": 10.69694,
+    "lon": 122.56444,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1711005"
+   },
+   {
+    "place": "Bacolod, Philippines",
+    "lat": 10.66667,
+    "lon": 122.95,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1729564"
+   },
+   {
+    "place": "Talisay (Cebu), Philippines",
+    "lat": 10.24472,
+    "lon": 123.84944,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1683881"
+   },
+   {
+    "place": "Dauin (Negros), Philippines",
+    "lat": 9.1914,
+    "lon": 123.2654,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1715369"
+   },
+   {
+    "place": "Cagayan de Oro, Philippines",
+    "lat": 8.48222,
+    "lon": 124.64722,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1721080"
+   },
+   {
+    "place": "Tagbilaran (Bohol), Philippines",
+    "lat": 9.65556,
+    "lon": 123.85219,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1684497"
+   },
+   {
+    "place": "Maasin (Leyte), Philippines",
+    "lat": 10.13272,
+    "lon": 124.84082,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1704758"
+   },
+   {
+    "place": "Butuan, Philippines",
+    "lat": 8.94917,
+    "lon": 125.54361,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1722186"
+   },
+   {
+    "place": "Legazpi, Philippines",
+    "lat": 13.14125,
+    "lon": 123.74073,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1706889"
+   },
+   {
+    "place": "Calbayog (Samar), Philippines",
+    "lat": 12.0668,
+    "lon": 124.5962,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1720402"
+   },
+   {
+    "place": "Ormoc (Leyte), Philippines",
+    "lat": 11.00639,
+    "lon": 124.6075,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1697018"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    15,
+    16
+   ]
+  ],
+  "branches": [],
+  "confidence": "low",
+  "note": "The towns and sections are read from the operator's network map of 2013, which the government plan prints. That map is a diagram and mixes land and sea routes: only lines between two islands are drawn here, and they end at the network node nearest the crossing, not at a stated beach. Legazpi and Butuan in particular may be reached over land from landings farther away. The first network opened in 2003 and the second in 2009; the length is their sum and includes land sections. The operator still counted these networks in 2024. The town points of Cadiz (3.2 km) and Butuan (7.9 km) lie inland from the mapped coast."
+ },
+ {
+  "name": "Boracay and Palawan Submarine Cable System (BPSCS)",
+  "aliases": [
+   "BPSCS",
+   "Boracay-Palawan Submarine Cable System"
+  ],
+  "status": "in service",
+  "readyForService": "2013-07",
+  "lengthKm": 330,
+  "sourceUrl": "https://www.lightwaveonline.com/network-design/high-speed-networks/article/16658466/huawei-marine-completes-boracay-and-palawan-submarine-cable-system-in-the-philippines",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "San Jose (Occidental Mindoro), Philippines",
+    "lat": 12.35275,
+    "lon": 121.06761,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1689510"
+   },
+   {
+    "place": "Taytay (Palawan), Philippines",
+    "lat": 10.81788,
+    "lon": 119.49851,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1682606"
+   },
+   {
+    "place": "Boracay (Manoc-Manoc), Philippines",
+    "lat": 11.94157,
+    "lon": 121.94281,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1701551"
+   },
+   {
+    "place": "Caticlan (Panay), Philippines",
+    "lat": 11.93337,
+    "lon": 121.95981,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1717886"
+   },
+   {
+    "place": "Coron (Palawan), Philippines",
+    "lat": 11.9986,
+    "lon": 120.2043,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1716834"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "The date is that of the completion notice. The towns are given because the beaches are not stated; on Boracay the southern village, nearest Caticlan, is given."
+ },
+ {
+  "name": "Palawan-Iloilo Cable System (PLDT)",
+  "aliases": [
+   "Palawan-Iloilo",
+   "PLDT Palawan DFON"
+  ],
+  "status": "in service",
+  "readyForService": "2014-01",
+  "lengthKm": 300,
+  "sourceUrl": "https://www.philstar.com/business/2014/01/27/1283294/pldt-completes-p861-m-submarine-cable-palawan",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Taytay (Palawan), Philippines",
+    "lat": 10.81788,
+    "lon": 119.49851,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1682606"
+   },
+   {
+    "place": "San Jose de Buenavista (Antique), Philippines",
+    "lat": 10.745,
+    "lon": 121.9415,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1689540"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "links": [],
+  "branches": [],
+  "confidence": "high",
+  "note": "San Jose de Buenavista lies in Antique, on the same island as Iloilo. The towns are given because the beaches are not stated."
+ },
+ {
+  "name": "PLDT domestic network: Cebu island links",
+  "aliases": [
+   "PLDT DFON Bantayan and Camotes links"
+  ],
+  "status": "in service",
+  "readyForService": "2022",
+  "sourceUrl": "https://www.philstar.com/the-freeman/cebu-business/2022/07/07/2193690/pldt-installs-fiber-cable-links-cebu",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Santa Fe (Bantayan Island), Philippines",
+    "lat": 11.1544,
+    "lon": 123.8058,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1688171"
+   },
+   {
+    "place": "Daanbantayan (Cebu), Philippines",
+    "lat": 11.24681,
+    "lon": 124.01462,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1716388"
+   },
+   {
+    "place": "Kabac (Bantayan Island), Philippines",
+    "lat": 11.2353,
+    "lon": 123.6979,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1721981"
+   },
+   {
+    "place": "Bacolod, Philippines",
+    "lat": 10.66667,
+    "lon": 122.95,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1729564"
+   },
+   {
+    "place": "San Francisco (Camotes Islands), Philippines",
+    "lat": 10.6461,
+    "lon": 124.3816,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1690011"
+   },
+   {
+    "place": "Mandaue, Philippines",
+    "lat": 10.32361,
+    "lon": 123.92222,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1701947"
+   },
+   {
+    "place": "Ormoc (Leyte), Philippines",
+    "lat": 11.00639,
+    "lon": 124.6075,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1697018"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "branches": [],
+  "confidence": "medium",
+  "note": "Part of the DSCPA2 project of about 20 sections and 30 landings. Press names Bantayan Island for the Daanbantayan link and reports the ceremony at Santa Fe, so that town is given. The landing on the Camotes Islands is not named; the main town is given. Laying was finished in mid-2022; the first day of traffic was not found."
+ },
+ {
+  "name": "PLDT domestic network: Palawan coast links",
+  "aliases": [
+   "PLDT DFON Palawan coast links"
+  ],
+  "status": "in service",
+  "readyForService": "2022",
+  "lengthKm": 500,
+  "sourceUrl": "https://bworldonline.com/corporate/2022/10/27/483203/pldt-adds-more-subsea-cable-links-in-palawan/",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Sibaltan (El Nido, Palawan), Philippines",
+    "lat": 11.2647,
+    "lon": 119.559,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1686815"
+   },
+   {
+    "place": "Roxas (Palawan), Philippines",
+    "lat": 10.3215,
+    "lon": 119.3451,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1691446"
+   },
+   {
+    "place": "New Agutaya (San Vicente, Palawan), Philippines",
+    "lat": 10.56139,
+    "lon": 119.30778,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1697793"
+   },
+   {
+    "place": "Napsan (Puerto Princesa), Philippines",
+    "lat": 9.71807,
+    "lon": 118.45918,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/9794407"
+   },
+   {
+    "place": "Teneguiban (El Nido, Palawan), Philippines",
+    "lat": 11.3574,
+    "lon": 119.5049,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1681820"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "branches": [],
+  "confidence": "medium",
+  "note": "Sections along the coast of Palawan, part of the DSCPA2 project. The village of Salvacion is not in the place database, so the centre of its municipality Roxas is given. The other points are the villages named. Laying was reported finished in October 2022; the first day of traffic was not found."
+ },
+ {
+  "name": "Converge Domestic Submarine Cable Network (CDSCN)",
+  "aliases": [
+   "CDSCN",
+   "Converge domestic submarine cable"
+  ],
+  "status": "in service",
+  "readyForService": "2021-10",
+  "lengthKm": 1800,
+  "sourceUrl": "https://www.philstar.com/business/2021/10/30/2137607/converge-make-final-landing-p6-billion-domestic-submarine-cable",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Roxas (Oriental Mindoro), Philippines",
+    "lat": 12.5835,
+    "lon": 121.5176,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1691442"
+   },
+   {
+    "place": "Coron (Palawan), Philippines",
+    "lat": 11.9986,
+    "lon": 120.2043,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1716834"
+   },
+   {
+    "place": "Roxas City (Capiz), Philippines",
+    "lat": 11.58528,
+    "lon": 122.75111,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1691444"
+   },
+   {
+    "place": "Bogo (Cebu), Philippines",
+    "lat": 11.0517,
+    "lon": 124.0055,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1724435"
+   },
+   {
+    "place": "Cagayan de Oro, Philippines",
+    "lat": 8.48222,
+    "lon": 124.64722,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/1721080"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "branches": [],
+  "confidence": "low",
+  "note": "Only six of about 20 landing stations are named in public, so most of this network is missing. Press says that the first phase joined the Visayas and Mindanao by way of Bogo and Cagayan de Oro, that the second reached Roxas City and Buenavista in Agusan del Norte, and that the last landing was at Coron. Roxas in Mindoro is named only in a photo caption. No source lists the sections: all three drawn here are inferred from position and from the order of the landings. Buenavista is left out, because nothing shows what it joins. The towns are given because the beaches are not stated."
+ }
+]

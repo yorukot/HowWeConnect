@@ -1,0 +1,832 @@
+[
+  {
+    "id": "stf-report-15",
+    "title": "Submarine Telecoms Industry Report, issue 15, 2026/2027",
+    "publisher": "Submarine Telecoms Forum, Inc.",
+    "url": "https://issuu.com/subtelforum/docs/submarine_telecoms_industry_report_issue_15",
+    "published": "2026-10-29",
+    "retrieved": "2026-12-16",
+    "locator": "Pages 10, 14, 15, 18, 21, 40, 41, 44, 196, 198",
+    "values": [
+      {
+        "quantity": "Systems in the operating and service-ready inventory",
+        "value": 523,
+        "unit": "systems",
+        "note": "\"Of 523 systems in the October 25 snapshot, 499 have a selected reported RFS year.\""
+      },
+      {
+        "quantity": "Reported length",
+        "value": 1575319,
+        "unit": "km",
+        "note": "\"the 1,575,319 reported km across the 495 records with eligible length values in the operating and service-ready inventory\""
+      },
+      {
+        "quantity": "Planned systems, report cohorts 2027 to 2030",
+        "value": 65,
+        "unit": "systems",
+        "note": ""
+      },
+      {
+        "quantity": "Systems of the 2026 cohort",
+        "value": 12,
+        "unit": "systems",
+        "note": "\"manufacturing readiness, not operational service\""
+      },
+      {
+        "quantity": "Length of 11 systems of the 2026 cohort",
+        "value": 64106,
+        "unit": "km",
+        "note": ""
+      }
+    ],
+    "definition": "The unit is the cable system. Length is the reported whole-system route length. Planned systems are separate. The almanac of the same publisher covers domestic and international systems.",
+    "license": "© Submarine Telecoms Forum, Inc., all rights reserved. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "'Service-ready' is not the same as in service. Even without the whole 2026 cohort 511 systems and 1,511,213 km remain.",
+      "28 systems have no usable length.",
+      "The report warns that totals of different charts need not describe the same systems. 523 and 1,575,319 km are from one section about one inventory.",
+      "Whether branches count is not said; 'whole-system' suggests it.",
+      "An estimated end of service is not treated as a retirement, so old systems may still be in the list."
+    ],
+    "verifiedBy": "read on the page images of the public reader",
+    "checksums": {
+      "page 44 as JPEG": "ce7f9bb9c8688140b48b0bf1a9af75e93be56509947ea03bd03c3e1e5efb742f"
+    }
+  },
+  {
+    "id": "tg-how-many-2026",
+    "title": "How Many Submarine Cables Are There, Anyway?",
+    "publisher": "TeleGeography (Lane Burdette)",
+    "url": "https://resources.telegeography.com/how-many-submarine-cables-are-there-anyway",
+    "published": "2026-09-23",
+    "retrieved": "2026-12-16",
+    "locator": "Second paragraph; How do we count submarine cables?; What are submarine cable systems?",
+    "values": [
+      {
+        "quantity": "Systems in service",
+        "value": 607,
+        "unit": "systems",
+        "note": "\"As of 2026, that's a whopping 607 in-service systems, with another 102 planned.\""
+      },
+      {
+        "quantity": "Planned systems",
+        "value": 102,
+        "unit": "systems",
+        "note": ""
+      },
+      {
+        "quantity": "Systems on the web map",
+        "value": 709,
+        "unit": "systems",
+        "note": "\"over 709 cable systems\""
+      }
+    ],
+    "definition": "\"publicly-known communications systems\"; power cables, research networks and private government cables are left out; retired cables are removed. A system may have several segments or branches, \"as do over half of the systems on our map\".",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "The day of the count is not given, only 2026.",
+      "'Planned' is not split into planned and under construction.",
+      "Domestic cables are not mentioned."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-faq",
+    "title": "Submarine Cable Frequently Asked Questions",
+    "publisher": "TeleGeography",
+    "url": "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "How many cables are there?; How many kilometers of cable are there?; How often do you update the map?",
+    "values": [
+      {
+        "quantity": "Length in service",
+        "value": 1500000,
+        "unit": "km",
+        "note": "\"As of early 2026, we believe there are over 1.5 million kilometers of submarine cables in service globally.\""
+      },
+      {
+        "quantity": "Cables tracked, active and planned",
+        "value": 600,
+        "unit": "systems",
+        "note": "\"As of 2026, we track more than 600 active and planned submarine cables.\""
+      }
+    ],
+    "definition": "Length: cables in service. Number: active and planned. Two different populations.",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "An estimate of the publisher ('we believe'). No method.",
+      "Whether branches, domestic cables or cables on land count is not said.",
+      "No date of change on the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-map-2026",
+    "title": "Submarine Cable Map 2026",
+    "publisher": "TeleGeography",
+    "url": "https://submarine-cable-map-2026.telegeography.com/",
+    "published": "2026-03-02",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraph; article of the same day: https://resources.telegeography.com/2026-submarine-cable-map",
+    "values": [
+      {
+        "quantity": "Systems",
+        "value": 694,
+        "unit": "systems",
+        "note": "\"694 cable systems and 1,893 landings that are currently active or under construction\""
+      }
+    ],
+    "definition": "Active or under construction; the article says in service and planned.",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "Not a number of cables in service.",
+      "Only the introduction was read. Nothing was taken from the map."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-maps-over-time",
+    "title": "The Submarine Cable Boom as Told by a Decade of TeleGeography Maps",
+    "publisher": "TeleGeography (Jayne Miller)",
+    "url": "https://resources.telegeography.com/submarine-cables-over-time-through-the-years",
+    "published": "2026-09-28",
+    "retrieved": "2026-12-16",
+    "locator": "2014 to 2026",
+    "values": [
+      {
+        "quantity": "Active cables, 2021",
+        "value": 428,
+        "unit": "systems",
+        "note": "\"428 cables were active and 36 were planned\""
+      },
+      {
+        "quantity": "Systems on the map, 2023, 2024, 2025, 2026",
+        "value": "529, 559, 597, 694",
+        "unit": "systems",
+        "note": ""
+      }
+    ],
+    "definition": "Active, under construction or planned; the rule for planned cables changed over the years.",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "Growth from 2014 to 2026 is partly better tracking, as the publisher says."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-showdown-2023",
+    "title": "AI vs. TeleGeography: The Submarine Cable Showdown",
+    "publisher": "TeleGeography (Kristin Carlson)",
+    "url": "https://resources.telegeography.com/ai-vs-telegeography-the-submarine-cable-showdown",
+    "published": "2023-01-04",
+    "retrieved": "2026-12-16",
+    "locator": "Answers marked TeleGeography",
+    "values": [
+      {
+        "quantity": "Length in service, early 2023",
+        "value": 1400000,
+        "unit": "km",
+        "note": "\"nearly 1.4 million kilometers\""
+      },
+      {
+        "quantity": "Cables tracked",
+        "value": 552,
+        "unit": "systems",
+        "note": "active and planned"
+      }
+    ],
+    "definition": "As in the FAQ of that year.",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "The answers marked ChatGPT on the same page (500 cables in service, 1.2 million km) are not a source."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-forecast-2026",
+    "title": "Forecasting the Next 10 Years of Submarine Cable Investment and Kilometers",
+    "publisher": "TeleGeography (Alan Mauldin)",
+    "url": "https://resources.telegeography.com/forecasting-the-next-10-years-of-submarine-cable-investment-and-kilometers",
+    "published": "2026-07-07",
+    "retrieved": "2026-12-16",
+    "locator": "Kilometers",
+    "values": [
+      {
+        "quantity": "New cables 2026 to 2035",
+        "value": 1010000,
+        "unit": "km",
+        "note": "\"over 1,010,000 kilometers\""
+      },
+      {
+        "quantity": "May be retired 2026 to 2035",
+        "value": 450000,
+        "unit": "km",
+        "note": "\"over 450,000 kilometers\""
+      }
+    ],
+    "definition": "Forecast of a model.",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "A forecast."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tg-myth-99",
+    "title": "Do Submarine Cables Account For Over 99% of Intercontinental Data Traffic?",
+    "publisher": "TeleGeography (Alan Mauldin)",
+    "url": "https://resources.telegeography.com/2023-mythbusting-part-3",
+    "published": "2023-05-04",
+    "retrieved": "2026-12-16",
+    "locator": "Getting to the Source; The Conclusion",
+    "values": [
+      {
+        "quantity": "Share of satellites in international capacity of the United States",
+        "value": 0.37,
+        "unit": "percent",
+        "note": "The page says: data for 2013, released 2015. The report of the FCC for 2013 gives 0.02 percent, so the year is doubtful (research/part-07/satellite-traffic.md)"
+      },
+      {
+        "quantity": "Share of submarine cables",
+        "value": 99,
+        "unit": "percent",
+        "note": "\"We can confirm that this is true. However, we can't do precise calculations without data for intercontinental satellite traffic.\""
+      }
+    ],
+    "definition": "Traces the often quoted sentence to the FAQ of TeleGeography, which speaks of capacity of the United States only.",
+    "license": "© TeleGeography, all rights reserved. Facts quoted with a link only; no map, route or data file was taken",
+    "redistributable": false,
+    "limitations": [
+      "Satellite constellations in low orbit came after the data of 2013."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "stf-index",
+    "title": "Cable System Index",
+    "publisher": "Submarine Telecoms Forum, Inc.",
+    "url": "https://subtelforum.com/cable-system-index/",
+    "published": "2026-07-14",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraph",
+    "values": [
+      {
+        "quantity": "Systems, current and planned",
+        "value": 485,
+        "unit": "systems",
+        "note": "\"485 approved current and planned submarine fiber-optic cable systems\""
+      }
+    ],
+    "definition": "Listings approved for the web page.",
+    "license": "© Submarine Telecoms Forum, Inc., all rights reserved. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The state of a system is not shown in the list, so the systems in service cannot be counted there."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "stf-almanac-58",
+    "title": "Submarine Cable Almanac, issue 58",
+    "publisher": "Submarine Telecoms Forum, Inc.",
+    "url": "https://subtelforum.com/submarine-cable-almanac/",
+    "published": "2026-09-01",
+    "retrieved": "2026-12-16",
+    "locator": "About Issue 58",
+    "values": [
+      {
+        "quantity": "Systems, current and planned",
+        "value": 500,
+        "unit": "systems",
+        "note": "\"more than 500 current and planned domestic and international systems\""
+      }
+    ],
+    "definition": "Domestic and international.",
+    "license": "© Submarine Telecoms Forum, Inc., all rights reserved. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Only the description was read. Date of publication from issue 15 of the report, page 43."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "icpc-hormuz-2026",
+    "title": "Regional Importance of the Strait of Hormuz",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/news/",
+    "published": "2026-05-20",
+    "retrieved": "2026-12-16",
+    "locator": "Importance of the Global Submarine Cable Network",
+    "values": [
+      {
+        "quantity": "Systems",
+        "value": 500,
+        "unit": "systems",
+        "note": "\"approximately 500 cable systems and 1.8 million kilometres of cable infrastructure\""
+      },
+      {
+        "quantity": "Length",
+        "value": 1800000,
+        "unit": "km",
+        "note": ""
+      }
+    ],
+    "definition": "None given.",
+    "license": "© International Cable Protection Committee. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No status, date or method."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "icpc-media",
+    "title": "Media Enquiries and Frequently Asked Questions",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/news/media-enquiries/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "ICPC Media Factsheet",
+    "values": [
+      {
+        "quantity": "Length 2025",
+        "value": 1700000,
+        "unit": "km",
+        "note": "\"from 1 million kilometres in 2014 to approximately 1.7 million kilometres in 2025\""
+      },
+      {
+        "quantity": "Length, undated",
+        "value": 1800000,
+        "unit": "km",
+        "note": "\"approximately 500 cable systems and around 1.8 million kilometres of cable infrastructure\""
+      }
+    ],
+    "definition": "None given.",
+    "license": "© International Cable Protection Committee. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Two lengths on one page.",
+      "The report of 2009 by the same body already has 1 million km for 2007."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "icpc-baltic-2024",
+    "title": "How do Subsea Cables get Cut? The ICPC Responds to Recent Subsea Cable Damage in the Baltic Sea",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/news/",
+    "published": "2024-11-27",
+    "retrieved": "2026-12-16",
+    "locator": "Fourth paragraph; also the message of 2024-02-28 on the Red Sea",
+    "values": [
+      {
+        "quantity": "Systems",
+        "value": 450,
+        "unit": "systems",
+        "note": "\"about 450 cable systems spanning more than 1.5 million kms\"; in February \"more than 400 cable systems and 1.5 million kilometres\""
+      },
+      {
+        "quantity": "Length",
+        "value": 1500000,
+        "unit": "km",
+        "note": ""
+      }
+    ],
+    "definition": "None given.",
+    "license": "© International Cable Protection Committee. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No status or method."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "icpc-decommissioning-2025",
+    "title": "First Global Assessment of Environmental Considerations for Submarine Cable Decommissioning",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/news/",
+    "published": "2025-12-11",
+    "retrieved": "2026-12-16",
+    "locator": "Third paragraph",
+    "values": [
+      {
+        "quantity": "Submarine cable ever installed",
+        "value": 3500000,
+        "unit": "km",
+        "note": "\"more than 3.5 million kilometres of submarine cable have now been installed globally\""
+      }
+    ],
+    "definition": "All cable installed, with cables out of service.",
+    "license": "© International Cable Protection Committee. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The study covers telecommunications and power cables; the text does not say which of them the number covers."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "icpc-environment-2021",
+    "title": "Submarine Cable Protection and the Environment, March 2021",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/publications/submarine-cable-protection-and-the-environment/ICPC_Public_EU_March%202021.pdf",
+    "published": "2021-03",
+    "retrieved": "2026-12-16",
+    "locator": "Page 4",
+    "values": [
+      {
+        "quantity": "Length",
+        "value": 1800000,
+        "unit": "km",
+        "note": "\"More than 1.8 million kilometres of telecommunications cables cross the global ocean\""
+      }
+    ],
+    "definition": "None given.",
+    "license": "© International Cable Protection Committee. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Higher than the number of the same body for 2024."
+    ],
+    "verifiedBy": "read on page",
+    "sha256": "5dec1b7c314d85d266c2e275deec583b07422f7c6930892a37136f4312bb4f09"
+  },
+  {
+    "id": "itu-backgrounder",
+    "title": "Submarine cable resilience",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx",
+    "published": "2026-04",
+    "retrieved": "2026-12-16",
+    "locator": "First and third paragraphs; notes 1 and 2",
+    "values": [
+      {
+        "quantity": "Systems, active and planned, 2024",
+        "value": 500,
+        "unit": "systems",
+        "note": "\"more than 500 active and planned telecommunication submarine cable systems\""
+      },
+      {
+        "quantity": "Installed in 2024",
+        "value": 200000,
+        "unit": "km",
+        "note": "\"nearly 200,000 km\""
+      },
+      {
+        "quantity": "Share of the world's Internet traffic",
+        "value": 99,
+        "unit": "percent",
+        "note": ""
+      }
+    ],
+    "definition": "Active and planned; taken from the SubTel Forum almanac (August 2024) and report, issue 13.",
+    "license": "© ITU, all rights reserved. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Not a count of its own."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-iab-2026",
+    "title": "International Advisory Body on Submarine Cable Resilience (final report)",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/digital-resilience/submarine-cables/wp-content/uploads/sites/2/2026/07/IAB-Publication-2026.pdf",
+    "published": "2026-07",
+    "retrieved": "2026-12-16",
+    "locator": "Foreword, page iii; executive summary, page ix; page 35",
+    "values": [
+      {
+        "quantity": "Share of intercontinental data traffic",
+        "value": 99,
+        "unit": "percent",
+        "note": "\"They carry over 99 per cent of intercontinental data traffic\""
+      },
+      {
+        "quantity": "Length in service",
+        "value": 1500000,
+        "unit": "km",
+        "note": "\"a rapidly expanding network that now stretches to over 1.5 million kilometres of in-service cables\""
+      }
+    ],
+    "definition": "Length: cables in service.",
+    "license": "CC BY-NC-SA 3.0 IGO",
+    "redistributable": true,
+    "limitations": [
+      "No source or method for the share, no source for the length.",
+      "No worldwide number of systems was found in the text."
+    ],
+    "verifiedBy": "read on page",
+    "sha256": "31d39e2ccea4f06a3b56b73f8e5b3e08c7c6594ca89ba5794120fbf437d758e6"
+  },
+  {
+    "id": "unidir-2025",
+    "title": "Achieving Depth: Subsea Telecommunications Cables as Critical Infrastructure",
+    "publisher": "United Nations Institute for Disarmament Research (UNIDIR)",
+    "url": "https://unidir.org/publication/achieving-depth-subsea-telecommunications-cables-as-critical-infrastructure/UNIDIR_Achieving_Depth_Subsea_Telecommunications_Cables_Critical_Infrastructure.pdf",
+    "published": "2025-04-23",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction, page 20 of the PDF",
+    "values": [
+      {
+        "quantity": "Active systems",
+        "value": 550,
+        "unit": "systems",
+        "note": "\"approximately 550 active submarine cable systems worldwide\""
+      }
+    ],
+    "definition": "Active.",
+    "license": "© UNIDIR. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No source for the number."
+    ],
+    "verifiedBy": "read on page",
+    "sha256": "fdce1edf4e5f57fb0796ebb5663d323c57f83ce79481201d6090429def3c62d3"
+  },
+  {
+    "id": "unidir-2023",
+    "title": "Wading Murky Waters: Subsea Communications Cables and Responsible State Behaviour",
+    "publisher": "United Nations Institute for Disarmament Research (UNIDIR)",
+    "url": "https://unidir.org/wp-content/uploads/2023/05/UNIDIR_Wading_Murky_Waters_Subsea_Communications_Cables_Responsible_State_Behaviour.pdf",
+    "published": "2023-03-30",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [
+      {
+        "quantity": "Systems, active or under construction",
+        "value": 530,
+        "unit": "systems",
+        "note": ""
+      },
+      {
+        "quantity": "Length in service",
+        "value": 1300000,
+        "unit": "km",
+        "note": "\"approximately 1.3 million kilometres of in-service cable\""
+      }
+    ],
+    "definition": "Number: active or under construction. Length: in service.",
+    "license": "© UNIDIR. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Two populations in one paragraph."
+    ],
+    "verifiedBy": "read on page",
+    "sha256": "e5cd073f7355dc21e42632b53d6589dce8d0aef637dea00c25f257186a978775"
+  },
+  {
+    "id": "enisa-2023",
+    "title": "Subsea cables: What is at stake?",
+    "publisher": "European Union Agency for Cybersecurity (ENISA)",
+    "url": "https://www.enisa.europa.eu/sites/default/files/publications/Undersea%20cables%20-%20What%20is%20a%20stake%20report.pdf",
+    "published": "2023-07",
+    "retrieved": "2026-12-16",
+    "locator": "Executive summary",
+    "values": [
+      {
+        "quantity": "Cables, 2019",
+        "value": 378,
+        "unit": "systems",
+        "note": "\"in 2019 there were more than 378 subsea cables worldwide, spanning more than 1.2 million kilometres\""
+      },
+      {
+        "quantity": "Length, 2019",
+        "value": 1200000,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Share of the world's Internet traffic",
+        "value": 97,
+        "unit": "percent",
+        "note": "\"Estimates say that more than 97%\""
+      }
+    ],
+    "definition": "None given. Same numbers as a paper of the NATO CCDCOE of November 2019, which says \"in service\" and cites the FAQ of TeleGeography.",
+    "license": "© ENISA. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Old numbers in a report of 2023."
+    ],
+    "verifiedBy": "read on page",
+    "sha256": "6f8f03787638bd8a92cc69addbab95291d0be7b919d7b5f6c257e30f3e878833"
+  },
+  {
+    "id": "csis-2024",
+    "title": "Safeguarding Subsea Cables: Protecting Cyber Infrastructure amid Great Power Competition",
+    "publisher": "Center for Strategic and International Studies (CSIS)",
+    "url": "https://www.csis.org/analysis/safeguarding-subsea-cables-protecting-cyber-infrastructure-amid-great-power-competition",
+    "published": "2024-08-16",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [
+      {
+        "quantity": "Cables, planned or operational",
+        "value": 600,
+        "unit": "systems",
+        "note": "\"roughly 600 cables planned or currently operational worldwide, spanning approximately 1.2 million kilometers\""
+      },
+      {
+        "quantity": "Length",
+        "value": 1200000,
+        "unit": "km",
+        "note": ""
+      }
+    ],
+    "definition": "Planned or operational.",
+    "license": "© CSIS. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A count of 2024 beside a length of about 2019."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "csis-2021",
+    "title": "Invisible and Vital: Undersea Cables and Transatlantic Security",
+    "publisher": "Center for Strategic and International Studies (CSIS)",
+    "url": "https://www.csis.org/analysis/invisible-and-vital-undersea-cables-and-transatlantic-security",
+    "published": "2021-06-11",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraph",
+    "values": [
+      {
+        "quantity": "Active cables",
+        "value": 400,
+        "unit": "systems",
+        "note": "\"approximately more than 400 active cables worldwide covering 1.3 million kilometers (half a million miles)\""
+      },
+      {
+        "quantity": "Length",
+        "value": 1300000,
+        "unit": "km",
+        "note": ""
+      }
+    ],
+    "definition": "Active.",
+    "license": "© CSIS. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The conversion to miles is wrong: 1.3 million km are 0.8 million miles."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "atlantic-council-2021",
+    "title": "Cyber defense across the ocean floor: The geopolitics of submarine cable security",
+    "publisher": "Atlantic Council (Justin Sherman)",
+    "url": "https://www.atlanticcouncil.org/in-depth-research-reports/report/cyber-defense-across-the-ocean-floor-the-geopolitics-of-submarine-cable-security/",
+    "published": "2021-09-13",
+    "retrieved": "2026-12-16",
+    "locator": "Note 23",
+    "values": [
+      {
+        "quantity": "Cables on the map of TeleGeography",
+        "value": 475,
+        "unit": "systems",
+        "note": "December 2020"
+      }
+    ],
+    "definition": "All entries of the web map, called \"deployed\".",
+    "license": "© Atlantic Council. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The web map also shows planned cables."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-25-49",
+    "title": "Review of Submarine Cable Landing License Rules, Report and Order (FCC 25-49)",
+    "publisher": "Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-25-49A1.txt",
+    "published": "2025-08-13",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs 231 and 234",
+    "values": [
+      {
+        "quantity": "Share of intercontinental Internet traffic",
+        "value": 99,
+        "unit": "percent",
+        "note": "\"Submarine cables are estimated to carry 99% of intercontinental Internet traffic\""
+      },
+      {
+        "quantity": "Systems licensed by the FCC, 2025-07-31",
+        "value": 91,
+        "unit": "systems",
+        "note": "Only systems that land in the United States"
+      }
+    ],
+    "definition": "91: licensed systems, in operation or planned.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "An estimate without a method."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "unep-icpc-2009",
+    "title": "Submarine cables and the oceans: connecting the world",
+    "publisher": "UNEP-WCMC and ICPC",
+    "url": "https://www.iscpc.org/documents/?id=132",
+    "published": "2009",
+    "retrieved": "2026-12-16",
+    "locator": "Foreword; page 31 of the PDF",
+    "values": [
+      {
+        "quantity": "Length, 2007",
+        "value": 1000000,
+        "unit": "km",
+        "note": "\"c.1 million km (J. Annals, Global Marine Systems Ltd, pers. comm., 2007)\""
+      },
+      {
+        "quantity": "Share of international communications",
+        "value": 95,
+        "unit": "percent",
+        "note": "\"well over 95 per cent\""
+      }
+    ],
+    "definition": "Fiber-optic cables in the oceans.",
+    "license": "© UNEP-WCMC/ICPC. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Old."
+    ],
+    "verifiedBy": "read on page",
+    "sha256": "059a8386f8ef367489f7e6659ea8a7d32a791c0a2bee37f7cf500cfaecf01ad5"
+  },
+  {
+    "id": "nssdca-earth-fact-sheet",
+    "title": "Earth Fact Sheet",
+    "publisher": "NASA NSSDCA",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "published": "2024-11-15",
+    "retrieved": "2026-12-16",
+    "locator": "Bulk parameters",
+    "values": [
+      {
+        "quantity": "Volumetric mean radius",
+        "value": 6371.0,
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Equatorial radius",
+        "value": 6378.137,
+        "unit": "km",
+        "note": "Same as WGS 84"
+      },
+      {
+        "quantity": "Polar radius",
+        "value": 6356.752,
+        "unit": "km",
+        "note": "Same as WGS 84, rounded"
+      }
+    ],
+    "definition": "",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "The Moon fact sheet rounds these to 6378.1 and 6356.8 km"
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "epsg-7030",
+    "title": "EPSG:7030, ellipsoid WGS 84",
+    "publisher": "IOGP, shown by epsg.io",
+    "url": "https://epsg.io/7030-ellipsoid",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Definition",
+    "values": [
+      {
+        "quantity": "Semi-major axis",
+        "value": 6378137,
+        "unit": "m",
+        "note": ""
+      },
+      {
+        "quantity": "Inverse flattening",
+        "value": 298.257223563,
+        "unit": "1",
+        "note": ""
+      }
+    ],
+    "definition": "Defining constants of the ellipsoid.",
+    "license": "Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The office of the United States that keeps WGS 84 (earth-info.nga.mil) refused the connection."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

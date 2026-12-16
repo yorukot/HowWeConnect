@@ -1,0 +1,1281 @@
+[
+ {
+  "id": "modelling-decision",
+  "title": "Choices and estimates for the fictional block",
+  "publisher": "This project",
+  "url": "research/architectural-references/README.md",
+  "published": "2026-12-16",
+  "retrieved": "2026-12-16",
+  "locator": "Rows with this id in data/raw/connectivity/architecture.json",
+  "values": [],
+  "definition": "A value that we chose, derived from other rows, or estimated from photographs.",
+  "license": "Own work",
+  "redistributable": true,
+  "limitations": [
+   "Not a published measurement. Never quote it as a fact about Taipei."
+  ],
+  "verifiedBy": "own work"
+ },
+ {
+  "id": "tw-building-design-code",
+  "title": "建築技術規則建築設計施工編 (Building Technical Regulations, design and construction)",
+  "publisher": "Ministry of the Interior, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070115",
+  "published": "2026-02-23",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 1 (9), 32, 33, 35, 36, 38, 41, 45, 46-3, 46-4, 46-6, 57, 60, 164-1",
+  "values": [
+   {
+    "quantity": "Arcade depth, at least",
+    "value": 3.5,
+    "unit": "m",
+    "note": "Art. 57"
+   },
+   {
+    "quantity": "Arcade clear height, at least",
+    "value": 3,
+    "unit": "m",
+    "note": "Art. 57"
+   },
+   {
+    "quantity": "Arcade clear width, at least",
+    "value": 2.5,
+    "unit": "m",
+    "note": "Art. 57"
+   },
+   {
+    "quantity": "Parapet or rail, at least",
+    "value": 1.1,
+    "unit": "m",
+    "note": "Art. 38. 1.20 m from the tenth storey up"
+   },
+   {
+    "quantity": "Stair: width, riser, tread",
+    "value": "0.75 / 0.20 / 0.21",
+    "unit": "m",
+    "note": "Art. 33, limits for other buildings"
+   },
+   {
+    "quantity": "Partition and party wall in brick, at least",
+    "value": "0.12 and 0.22",
+    "unit": "m",
+    "note": "Arts 46-3 and 46-4"
+   }
+  ],
+  "definition": "Minimum and maximum dimensions for new buildings.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Today's text. Buildings of the 1970s to 1990s followed earlier versions, which we did not open.",
+   "Limits, not a survey of what was built."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-road-marking-rules",
+  "title": "道路交通標誌標線號誌設置規則 (rules for road signs, markings and signals)",
+  "publisher": "Ministry of Transportation and Communications and Ministry of the Interior, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040014",
+  "published": "2026-03-11",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 163, 165, 168 to 170, 174-2, 182, 183, 185, 190, and their drawings",
+  "values": [
+   {
+    "quantity": "Zebra crossing: stripe, gap, length",
+    "value": "0.40 / 0.40 to 0.80 / 2 to 8",
+    "unit": "m",
+    "note": "Art. 185"
+   },
+   {
+    "quantity": "Stop line width",
+    "value": "0.30 to 0.40",
+    "unit": "m",
+    "note": "Art. 170"
+   },
+   {
+    "quantity": "Motorcycle waiting box, depth",
+    "value": "2.5 to 6",
+    "unit": "m",
+    "note": "Art. 174-2"
+   },
+   {
+    "quantity": "Lane line: dash, gap, width",
+    "value": "4 / 6 / 0.10",
+    "unit": "m",
+    "note": "Art. 182"
+   },
+   {
+    "quantity": "Red and yellow kerb line, width",
+    "value": 0.1,
+    "unit": "m",
+    "note": "Arts 168 and 169"
+   }
+  ],
+  "definition": "Prescribed sizes of markings on public roads.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Old markings on the ground can differ."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-public-housing-design-rules",
+  "title": "國民住宅社區規劃及住宅設計規則 (rules for planning public housing estates and dwellings)",
+  "publisher": "Ministry of the Interior, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070091",
+  "published": "Repealed 2015-03-31",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 23, 24, 26, 35, 36, 37 with its table, 40, 44, 66, 70",
+  "values": [
+   {
+    "quantity": "Floor area of types A, B, C, D",
+    "value": "92 / 79 / 66 / 53",
+    "unit": "m2",
+    "note": "Art. 35"
+   },
+   {
+    "quantity": "Clear height: rooms, kitchen and bath, under beams",
+    "value": "2.60 / 2.40 / 2.10",
+    "unit": "m",
+    "note": "Art. 40"
+   },
+   {
+    "quantity": "Main bedroom, minimum area and short side",
+    "value": "12.0 and 2.7",
+    "unit": "m2 and m",
+    "note": "Art. 37 table, type A"
+   },
+   {
+    "quantity": "Living and dining, minimum area and short side",
+    "value": "24.0 and 3.0",
+    "unit": "m2 and m",
+    "note": "Art. 37 table, type A"
+   },
+   {
+    "quantity": "Block, long side",
+    "value": "80 to 150",
+    "unit": "m",
+    "note": "Art. 24"
+   }
+  ],
+  "definition": "Design rules for state-built housing, used as a guide to flats of the period.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Public housing only. Private walk-ups were not bound by it.",
+   "Repealed. We read the last text."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "whe-report-61",
+  "title": "World Housing Encyclopedia, report 61: street-front building with arcade at the first floor (pre-1970s construction), Taiwan",
+  "publisher": "Earthquake Engineering Research Institute and International Association for Earthquake Engineering",
+  "url": "https://world-housing.net/wp-content/uploads/2024/09/record_61.pdf",
+  "published": "No date on the copy read",
+  "retrieved": "2026-12-16",
+  "locator": "Sections on dimensions, storey heights, walls and floors",
+  "values": [
+   {
+    "quantity": "Ground storey, typical",
+    "value": 4,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Upper storey, typical",
+    "value": 3,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Floor slab",
+    "value": 0.12,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Brick wall",
+    "value": 0.24,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Plan of a unit",
+    "value": "10 x 4.5",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Engineers' description of a building type: 4 to 5 storeys, concrete frame with brick walls, arcade at the street.",
+  "license": "Copyright EERI and IAEE. Terms not checked",
+  "redistributable": false,
+  "limitations": [
+   "A typical case named by the authors, not a sample.",
+   "Pre-1970s buildings. We use it for the 1970s and 1980s as well."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "whe-report-63",
+  "title": "World Housing Encyclopedia, report 63: high-rise concrete building with open space at the ground floor, Taiwan",
+  "publisher": "Earthquake Engineering Research Institute and International Association for Earthquake Engineering",
+  "url": "https://world-housing.net/wp-content/uploads/2024/09/record_63.pdf",
+  "published": "No date on the copy read",
+  "retrieved": "2026-12-16",
+  "locator": "Sections on dimensions and structure",
+  "values": [
+   {
+    "quantity": "Storey height",
+    "value": 3,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Columns at the ground floor",
+    "value": "0.70 x 0.70",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Beams",
+    "value": "0.50 x 0.70",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Floor slab",
+    "value": 0.12,
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Engineers' description of 12- to 20-storey apartment buildings.",
+  "license": "Copyright EERI and IAEE. Terms not checked",
+  "redistributable": false,
+  "limitations": [
+   "A typical case named by the authors, not a sample."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tsai-hsiao-bruneau-2000",
+  "title": "Overview of building damages in the 1999 Chi-Chi earthquake",
+  "publisher": "K. C. Tsai, C. P. Hsiao and M. Bruneau, Earthquake Engineering and Engineering Seismology 2 (1)",
+  "url": "https://www.eng.buffalo.edu/~bruneau/EEES%202000%20Tsai%20Hsiao%20Bruneau.pdf",
+  "published": "2000",
+  "retrieved": "2026-12-16",
+  "locator": "p. 94 and the table of damaged buildings",
+  "values": [
+   {
+    "quantity": "Exterior wall, cast in place, 10 to 20 storeys",
+    "value": 0.15,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Partition wall, cast in place, 10 to 20 storeys",
+    "value": 0.12,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Damaged concrete buildings with a pedestrian corridor",
+    "value": 84,
+    "unit": "percent",
+    "note": "Of the damaged concrete buildings surveyed, not of all buildings"
+   }
+  ],
+  "definition": "Survey of buildings damaged in September 1999.",
+  "license": "Copyright of the authors or the journal",
+  "redistributable": false,
+  "limitations": [
+   "Central Taiwan, damaged buildings only."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-telecom-facility-specification",
+  "title": "建築物屋內外電信設備設置技術規範 (technical specification for telecom facilities in and around buildings)",
+  "publisher": "National Communications Commission, Taiwan. Copy on the law site 6laws.net",
+  "url": "https://www.6laws.net/6law/law2/%E5%BB%BA%E7%AF%89%E7%89%A9%E5%B1%8B%E5%85%A7%E5%A4%96%E9%9B%BB%E4%BF%A1%E8%A8%AD%E5%82%99%E8%A8%AD%E7%BD%AE%E6%8A%80%E8%A1%93%E8%A6%8F%E7%AF%84.pdf",
+  "published": "2021-02-22",
+  "retrieved": "2026-12-16",
+  "locator": "Chapters 15 and 16, tables 16-4 to 16-6 (PDF pp. 103 to 109)",
+  "values": [
+   {
+    "quantity": "Entry ducts, at least",
+    "value": 4,
+    "unit": "ducts",
+    "note": "15.1.1. 3 for a single house, 8 with a telecom room"
+   },
+   {
+    "quantity": "Depth: lanes, alleys, pavement",
+    "value": "1.2 / 0.7 / 0.5",
+    "unit": "m",
+    "note": "16.2.7"
+   },
+   {
+    "quantity": "Large handhole, inside",
+    "value": "1.20 x 0.60 x 0.90 or 1.40",
+    "unit": "m",
+    "note": "Table 16-4, types A and B"
+   },
+   {
+    "quantity": "Manhole, inside, at least",
+    "value": "2.10 x 1.00 x 1.80",
+    "unit": "m",
+    "note": "16.2.3"
+   },
+   {
+    "quantity": "Manhole entrance, at least",
+    "value": 0.7,
+    "unit": "m",
+    "note": "16.2.3"
+   },
+   {
+    "quantity": "Ducts at a handhole, at most",
+    "value": 6,
+    "unit": "ducts",
+    "note": "Table 16-4"
+   },
+   {
+    "quantity": "Nominal ducts",
+    "value": "100 / 80 / 52 / 41 / 28",
+    "unit": "mm",
+    "note": "Table 16-5"
+   },
+   {
+    "quantity": "Distance between large handholes, at most",
+    "value": 120,
+    "unit": "m",
+    "note": "Table 16-6"
+   }
+  ],
+  "definition": "Rules for ducts and chambers that the builder of a new building provides.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "A copy on a law site. The regulator's own page refused our client.",
+   "For new buildings. It does not describe the older public network of the operators."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-highway-land-use-rules",
+  "title": "公路用地使用規則 (rules for the use of highway land)",
+  "publisher": "Ministry of Transportation and Communications, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=K0040009",
+  "published": "2026-07-29",
+  "retrieved": "2026-12-16",
+  "locator": "Depth rule and figures 2, 3 and 4 (attachments 0000235468 to 0000235470)",
+  "values": [
+   {
+    "quantity": "Service centres from the road edge on a road up to 12 m: power, water, gas",
+    "value": "0.35 / 0.95 / 1.40",
+    "unit": "m",
+    "note": "Figure 2"
+   },
+   {
+    "quantity": "Telecom trunk trench on a road up to 12 m, from and width",
+    "value": "1.60 and 1.40",
+    "unit": "m",
+    "note": "Figure 2"
+   },
+   {
+    "quantity": "Cover under lanes and under the pavement",
+    "value": "1.2 and 0.5",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Standard arrangement of services under a highway.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Written for highways. City streets follow city rules, and old streets follow neither.",
+   "The telecom trunk centre of 2.30 m is our reading of the drawing."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taipei-road-excavation-ordinance",
+  "title": "臺北市道路挖掘管理自治條例 (ordinance on road excavation)",
+  "publisher": "Taipei City Government",
+  "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL003974",
+  "published": "2022-02-23",
+  "retrieved": "2026-12-16",
+  "locator": "Art. 9",
+  "values": [
+   {
+    "quantity": "Cover: pavement, roads up to 8 m, roads over 8 m",
+    "value": "0.50 / 0.70 / 1.20",
+    "unit": "m",
+    "note": "With protection and permission at least 0.30 m"
+   }
+  ],
+  "definition": "Least depth of services from the surface in Taipei.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Rule for new work. Older ducts can be shallower."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taipei-road-excavation-works-rules",
+  "title": "臺北市道路挖掘施工維護管理辦法 (rules on excavation works and repair)",
+  "publisher": "Taipei City Government",
+  "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL093698",
+  "published": "2024-06-28",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 19 and 20, and the article on chambers",
+  "values": [
+   {
+    "quantity": "Asphalt over a trench, at least",
+    "value": 0.2,
+    "unit": "m",
+    "note": "Art. 19"
+   },
+   {
+    "quantity": "New surface: roads over 8 m, lanes up to 8 m",
+    "value": "0.10 and 0.05",
+    "unit": "m",
+    "note": "Art. 20"
+   },
+   {
+    "quantity": "New covers from a parallel side ditch, at least",
+    "value": 0.5,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Chamber top below the surface, at least",
+    "value": 0.2,
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "How a trench is filled and the surface restored.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Rule for new work."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-urban-road-standard",
+  "title": "市區道路及附屬工程設計標準 (design standard for urban roads)",
+  "publisher": "Ministry of the Interior, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070156",
+  "published": "2021-08-11",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 11, 16, 17, 21 (4)",
+  "values": [
+   {
+    "quantity": "Traffic lane",
+    "value": "3.0 and 2.8",
+    "unit": "m",
+    "note": "Main and secondary roads, service roads"
+   },
+   {
+    "quantity": "Pavement, clear width, at least",
+    "value": "1.5 and 1.2",
+    "unit": "m",
+    "note": "1.2 m on roads up to 12 m"
+   },
+   {
+    "quantity": "Kerb height, at most",
+    "value": 0.15,
+    "unit": "m",
+    "note": "0.20 m where it guides traffic"
+   },
+   {
+    "quantity": "Tree pit, at least",
+    "value": 1.5,
+    "unit": "m2",
+    "note": ""
+   }
+  ],
+  "definition": "Design standard for new and rebuilt streets.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Many older lanes have no pavement."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-common-duct-standard",
+  "title": "共同管道工程設計標準 (design standard for common ducts)",
+  "publisher": "Ministry of the Interior, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070051",
+  "published": "2013-02-23",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 7 and 8",
+  "values": [
+   {
+    "quantity": "Trunk duct, clear height, at least",
+    "value": 2.2,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Supply duct, clear height, at most",
+    "value": 1.5,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Cover, at least",
+    "value": 2.5,
+    "unit": "m",
+    "note": "1.0 m in special cases"
+   },
+   {
+    "quantity": "Walkway, at least",
+    "value": 0.8,
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Walk-through ducts shared by several services.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Not used in the scene."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tw-sewer-standard",
+  "title": "下水道工程設施標準 (standard for sewer works)",
+  "publisher": "Ministry of the Interior, Taiwan",
+  "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070071",
+  "published": "2025-11-04",
+  "retrieved": "2026-12-16",
+  "locator": "Articles on cover, manholes, side ditches and inlets",
+  "values": [
+   {
+    "quantity": "Pipe cover, at least",
+    "value": "0.75 and 0.50",
+    "unit": "m",
+    "note": "Round pipe, reinforced concrete pipe"
+   },
+   {
+    "quantity": "Manhole distance for pipes up to 0.80 m, at most",
+    "value": 100,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Side ditch: clear width, clear height",
+    "value": "0.30 and 0.40 to 1.00",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Inlet distance",
+    "value": "4 to 10",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Design standard for storm and foul sewers.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Rule for new work."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taipei-zoning-ordinance",
+  "title": "臺北市土地使用分區管制自治條例 (land use zoning ordinance)",
+  "publisher": "Taipei City Government",
+  "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL003962",
+  "published": "2025-07-09",
+  "retrieved": "2026-12-16",
+  "locator": "Rules for residential zones 2 and 3",
+  "values": [
+   {
+    "quantity": "Building coverage, residential zone 3, at most",
+    "value": 50,
+    "unit": "percent",
+    "note": ""
+   },
+   {
+    "quantity": "Front yard and back yard, zone 3",
+    "value": "3.0 and 2.5",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Limits by zone in Taipei.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Older blocks are denser or less regular than the rule."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taipei-unauthorised-building-rules",
+  "title": "臺北市違章建築處理規則 (rules on unauthorised building works)",
+  "publisher": "Taipei City Government",
+  "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL058967",
+  "published": "2021-12-23",
+  "retrieved": "2026-12-16",
+  "locator": "Arts 6, 9, 10, 21 and the rule on sheet-metal roofs",
+  "values": [
+   {
+    "quantity": "Canopy, at most: ground floor, upper floors",
+    "value": "0.90 and 0.60",
+    "unit": "m",
+    "note": "Art. 6"
+   },
+   {
+    "quantity": "Window grille, at most",
+    "value": "0.10, or 0.60 on buildings permitted before 2011-04-03",
+    "unit": "m",
+    "note": "Art. 9"
+   },
+   {
+    "quantity": "Water tank: volume and height with stand, at most",
+    "value": "2,200 and 2.0",
+    "unit": "litres and m",
+    "note": "Art. 21"
+   },
+   {
+    "quantity": "Sheet-metal roof: eaves and ridge, at most",
+    "value": "3.0 and 3.5",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "What the city tolerates on existing buildings.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "A limit for enforcement. Real additions are often larger."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taipei-pavement-objects-principles",
+  "title": "各機關於臺北市人行道設置突出物設置原則 (principles for objects on pavements)",
+  "publisher": "Taipei City Government",
+  "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL088404",
+  "published": "2010-10-08",
+  "retrieved": "2026-12-16",
+  "locator": "Table, attachment 0000217123.odt",
+  "values": [
+   {
+    "quantity": "Distance from the kerb: shelters, signs and cycle racks, others",
+    "value": "0.50 / 0.30 / 0.20",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Where cabinets, poles and signs stand on a pavement.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Rule, not a survey."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taipei-power-cabinet-standard",
+  "title": "電力配電設施設置標準規格與申請程序 (standard sizes for power distribution equipment)",
+  "publisher": "Taipei City Government",
+  "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL003981",
+  "published": "Repealed 2018-04-01",
+  "retrieved": "2026-12-16",
+  "locator": "Sizes of switch boxes and transformers",
+  "values": [
+   {
+    "quantity": "Cabinet, width x depth x height",
+    "value": "1.50 x 0.90 x 1.25",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Cabinet, other size, width x depth x height",
+    "value": "1.80 x 1.04 x 1.40",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Largest cabinet sizes on pavements.",
+  "license": "Legal text. The page states no licence",
+  "redistributable": false,
+  "limitations": [
+   "Repealed. Cabinets built under it may still stand."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "bsmi-tile-market-test-2024",
+  "title": "Market test of ceramic exterior tiles, 2024",
+  "publisher": "Bureau of Standards, Metrology and Inspection, Taiwan",
+  "url": "https://hualien.bsmi.gov.tw/wSite/public/Attachment/f1718957391659.pdf",
+  "published": "2024",
+  "retrieved": "2026-12-16",
+  "locator": "Table of tested products",
+  "values": [
+   {
+    "quantity": "Two-ding tile, length x height",
+    "value": "227 x 60",
+    "unit": "mm",
+    "note": ""
+   },
+   {
+    "quantity": "Two-ding tile, thickness",
+    "value": "7.2 to 8",
+    "unit": "mm",
+    "note": "Range of the products tested"
+   }
+  ],
+  "definition": "Sizes of the tiles that the bureau bought and tested.",
+  "license": "Government publication. Terms not checked",
+  "redistributable": false,
+  "limitations": [
+   "New tiles of 2024, not tiles of the period."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "tile-trade-page",
+  "title": "Page on 丁掛 tile sizes and bonds",
+  "publisher": "uptogo.com.tw",
+  "url": "https://uptogo.com.tw/?p=1696731",
+  "published": "No date read",
+  "retrieved": "2026-12-16",
+  "locator": "Section on sizes",
+  "values": [
+   {
+    "quantity": "Heights at a length of 227 mm: one, two, three, four ding",
+    "value": "30 / 60 / 90 / 120",
+    "unit": "mm",
+    "note": ""
+   },
+   {
+    "quantity": "Joint, at least",
+    "value": 3,
+    "unit": "mm",
+    "note": ""
+   }
+  ],
+  "definition": "Trade names and sizes of facade tiles.",
+  "license": "Copyright of the site",
+  "redistributable": false,
+  "limitations": [
+   "A trade page, not a standard."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "water-tank-listings-taiwan",
+  "title": "Three marketplace listings of stainless steel water tanks",
+  "publisher": "Yahoo Kimo auctions, sellers' texts",
+  "url": "https://tw.bid.yahoo.com/item/101050844398",
+  "published": "No date read",
+  "retrieved": "2026-12-16",
+  "locator": "Also items 100034687038 and 100085916949",
+  "values": [
+   {
+    "quantity": "1,000 litres, vertical, diameter x height with stand",
+    "value": "0.85 x 1.48",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "1,000 litres, horizontal, diameter x length x height with stand",
+    "value": "0.85 x 1.28 x 1.00",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "5,000 litres, vertical, diameter x height",
+    "value": "1.70 x 2.68",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Sizes given by sellers for single products.",
+  "license": "Copyright of the sellers",
+  "redistributable": false,
+  "limitations": [
+   "Three products, no survey. Maker's sheets were not opened."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "taiwan-panorama-walk-ups-2025",
+  "title": "Article on Taipei's walk-up apartments (Lynn Su)",
+  "publisher": "Taiwan Panorama, Ministry of Foreign Affairs, on taiwanngo.tw",
+  "url": "https://www.taiwanngo.tw/Post/86202",
+  "published": "2025-07",
+  "retrieved": "2026-12-16",
+  "locator": "Whole text",
+  "values": [],
+  "definition": "Two mirrored flats at a stair, square plans, three bedrooms, living-dining room and separate kitchen. Mosaic tiles, exposed aggregate, round stair windows, breeze blocks and ground-floor courtyards in the Minsheng Community.",
+  "license": "Copyright of the magazine",
+  "redistributable": false,
+  "limitations": [
+   "A journalist's description without measurements."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "zhwiki-qilou",
+  "title": "騎樓 (arcade)",
+  "publisher": "Chinese Wikipedia",
+  "url": "https://zh.wikipedia.org/wiki/%E9%A8%8E%E6%A8%93",
+  "published": "Revision of 2026-12-16 or earlier",
+  "retrieved": "2026-12-16",
+  "locator": "Section on Taiwan",
+  "values": [
+   {
+    "quantity": "Setback in Taipei",
+    "value": 3.64,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Setback elsewhere",
+    "value": "3.5 to 4",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Depth from the road boundary to the ground-floor wall.",
+  "license": "CC BY-SA 4.0",
+  "redistributable": true,
+  "limitations": [
+   "Not confirmed in a Taipei rule."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "zhwiki-taiwan-coast",
+  "title": "臺灣海岸 (coasts of Taiwan)",
+  "publisher": "Chinese Wikipedia",
+  "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E6%B5%B7%E5%B2%B8",
+  "published": "Revision of 2026-12-16 or earlier",
+  "retrieved": "2026-12-16",
+  "locator": "Sections on tides and on the west coast",
+  "values": [
+   {
+    "quantity": "Tide range, north and east coast",
+    "value": "under 2",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Tide range, west coast",
+    "value": "2 to 4",
+    "unit": "m",
+    "note": "About 4 m between the rivers Da'an and Dadu"
+   }
+  ],
+  "definition": "Difference between high and low water.",
+  "license": "CC BY-SA 4.0",
+  "redistributable": true,
+  "limitations": [
+   "Encyclopedia article, not a tide table."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nmns-newsletter-299",
+  "title": "Newsletter 299, p. 7: rocks and landforms of Bitou and Longdong",
+  "publisher": "National Museum of Natural Science, Taichung",
+  "url": "https://libknowledge.nmns.edu.tw/nmns/lib/PDF/101/299/7.pdf",
+  "published": "2012",
+  "retrieved": "2026-12-16",
+  "locator": "p. 7",
+  "values": [
+   {
+    "quantity": "Longdong rock wall, length",
+    "value": "about 1",
+    "unit": "km",
+    "note": ""
+   },
+   {
+    "quantity": "Longdong rock wall, height",
+    "value": "about 30 to over 100",
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Level beds of pale sandstone and grey-black shale with upright joints, undercut foot, fallen blocks and a wide wave-cut platform.",
+  "license": "Copyright of the museum",
+  "redistributable": false,
+  "limitations": [
+   "The platform width is not given."
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "osm-taiwan-extract-2026-12",
+  "title": "OpenStreetMap, extract of Taiwan",
+  "publisher": "OpenStreetMap contributors. Extract by Geofabrik GmbH",
+  "url": "https://download.geofabrik.de/asia/taiwan/taiwan-261215.osm.pbf",
+  "published": "2026-12-15",
+  "retrieved": "2026-12-16",
+  "locator": "Two windows: Da'an 121.5255 to 121.5385 E, 25.0255 to 25.0345 N. Songshan 121.5510 to 121.5640 E, 25.0555 to 25.0630 N",
+  "values": [
+   {
+    "quantity": "Da'an: buildings read, of them 4 to 5 levels",
+    "value": "1491 and 531",
+    "unit": "buildings",
+    "note": "1118 carry a level count"
+   },
+   {
+    "quantity": "Da'an: block long side, quartiles",
+    "value": "77.1 / 98.7 / 124.2",
+    "unit": "m",
+    "note": "116 blocks"
+   },
+   {
+    "quantity": "Da'an: block short side, quartiles",
+    "value": "42.2 / 51.8 / 61.0",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Da'an: share of block built, quartiles",
+    "value": "0.43 / 0.49 / 0.54",
+    "unit": "ratio",
+    "note": ""
+   },
+   {
+    "quantity": "Da'an: 4- and 5-storey building, long side, quartiles",
+    "value": "14.7 / 16.8 / 20.2",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Da'an: 4- and 5-storey building, short side, quartiles",
+    "value": "9.3 / 11.9 / 14.8",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Da'an: distance to the next building across a street, quartiles",
+    "value": "7.9 / 10.8 / 15.0",
+    "unit": "m",
+    "note": "573 cases"
+   },
+   {
+    "quantity": "Da'an: gap without a street, quartiles",
+    "value": "1.4 / 2.5 / 4.7",
+    "unit": "m",
+    "note": "935 cases"
+   },
+   {
+    "quantity": "Songshan: buildings read, of them 4 to 5 levels",
+    "value": "584 and 214",
+    "unit": "buildings",
+    "note": "273 carry a level count"
+   },
+   {
+    "quantity": "Songshan: block long side, quartiles",
+    "value": "101.9 / 145.2 / 182.3",
+    "unit": "m",
+    "note": "48 blocks"
+   },
+   {
+    "quantity": "Songshan: block short side, quartiles",
+    "value": "45.2 / 52.3 / 73.6",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Songshan: share of block built, quartiles",
+    "value": "0.31 / 0.41 / 0.48",
+    "unit": "ratio",
+    "note": ""
+   },
+   {
+    "quantity": "Songshan: 4- and 5-storey building, long side, quartiles",
+    "value": "15.4 / 18.1 / 23.8",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Songshan: 4- and 5-storey building, short side, quartiles",
+    "value": "12.1 / 14.1 / 15.1",
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Songshan: distance to the next building across a street, quartiles",
+    "value": "10.4 / 13.8 / 18.3",
+    "unit": "m",
+    "note": "220 cases"
+   },
+   {
+    "quantity": "Songshan: gap without a street, quartiles",
+    "value": "3.0 / 4.6 / 6.3",
+    "unit": "m",
+    "note": "249 cases"
+   }
+  ],
+  "definition": "Own statistics. Sizes are sides of the smallest rectangle round each outline. Blocks are areas between mapped streets and lanes, at least 20 % built.",
+  "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+  "redistributable": true,
+  "limitations": [
+   "Two small windows, chosen by us.",
+   "A row of joined houses can be mapped as one outline or as several.",
+   "Mapped lines are not surveyed property boundaries."
+  ],
+  "verifiedBy": "computed from the file"
+ },
+ {
+  "id": "commons-photographs-taipei",
+  "title": "37 photographs of buildings, streets, covers and coasts, 35 of them kept as files",
+  "publisher": "Wikimedia Commons, authors named for each file",
+  "url": "https://commons.wikimedia.org/",
+  "published": "2009 to 2025",
+  "retrieved": "2026-12-16",
+  "locator": "File pages listed in research/architectural-references/README.md",
+  "values": [
+   {
+    "quantity": "01 01-facade-balconies-round-stair-windows.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Byggnader_i_Taipei_8_augusti_2023_02.jpg",
+    "unit": "address",
+    "note": "Johan Jönsson (Julle), CC BY-SA 4.0"
+   },
+   {
+    "quantity": "02 02-facade-jilin-road-lane-161.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2015-05-02_apartment_buildings_in_Taipei.jpg",
+    "unit": "address",
+    "note": "Sun Taro, CC BY-SA 2.0. Cropped"
+   },
+   {
+    "quantity": "03 link only",
+    "value": "https://commons.wikimedia.org/wiki/File:2009-03-30_Taipei_Streets.jpg",
+    "unit": "address",
+    "note": "Pedro Angelini, CC BY 2.0. Not kept: readable number plates"
+   },
+   {
+    "quantity": "04 04-facade-walk-ups-2010.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2010-12-27_Apartment_buildings_in_Taipei.jpg",
+    "unit": "address",
+    "note": "Bernard McManus, CC BY 2.0. Cropped"
+   },
+   {
+    "quantity": "05 05-lane-walk-ups-2010.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2010-12-27_lane_(with_apartment_buildings)_in_Taipei.jpg",
+    "unit": "address",
+    "note": "Bernard McManus, CC BY 2.0. Cropped"
+   },
+   {
+    "quantity": "06 06-street-walk-ups-2017.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2017-10-17_street_with_apartment_buildings_aside_in_Taipei.jpg",
+    "unit": "address",
+    "note": "eugene_o, CC BY 2.0. Cropped"
+   },
+   {
+    "quantity": "07 07-balcony-with-grille.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:A_Barred_balcony_in_Taiwan.jpg",
+    "unit": "address",
+    "note": "曾 成訓, CC BY 2.0"
+   },
+   {
+    "quantity": "08 08-roof-water-tank-plumber.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:A_plumber_and_water_tank.jpg",
+    "unit": "address",
+    "note": "Cbliu, CC BY-SA 4.0. Head of the person blurred"
+   },
+   {
+    "quantity": "09 09-facade-fujin-street.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Apartments_at_Fujin_Street_20141009.jpg",
+    "unit": "address",
+    "note": "玄史生, CC BY-SA 3.0. Number plates blurred"
+   },
+   {
+    "quantity": "10 10-facade-garage-entry-jilin-road.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E6%9E%97%E8%B7%AF%E6%A9%9F%E8%BB%8A%E9%81%93%E5%85%AC%E5%AF%93.jpg",
+    "unit": "address",
+    "note": "Outlookxp, CC BY-SA 4.0"
+   },
+   {
+    "quantity": "11 11-roofs-sheet-metal-shilin.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Iron_Sheet_Roofs_in_Shilin,_Taipei.jpg",
+    "unit": "address",
+    "note": "Kiyoteru Awaji, CC BY 4.0"
+   },
+   {
+    "quantity": "12 12-mid-rise-2011.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2011-04-09_Buildings_in_Taipei.jpg",
+    "unit": "address",
+    "note": "tomscoffin, CC BY 2.0"
+   },
+   {
+    "quantity": "13 13-mid-rise-2023-a.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Byggnader_i_Taipei_augusti_2023_03.jpg",
+    "unit": "address",
+    "note": "Johan Jönsson (Julle), CC BY-SA 4.0"
+   },
+   {
+    "quantity": "14 14-minsheng-community-2021.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Minshen_Community,_Taipei.jpg",
+    "unit": "address",
+    "note": "Kiyoteru Awaji, CC BY 4.0"
+   },
+   {
+    "quantity": "15 15-mid-rise-2023-b.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Apartment_buildings_in_Taipei,_12_August_2023_01.jpg",
+    "unit": "address",
+    "note": "Johan Jönsson (Julle), CC BY-SA 4.0"
+   },
+   {
+    "quantity": "16 16-facade-apartment-2011.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2011-04-09_apartment_building_in_Taipei.jpg",
+    "unit": "address",
+    "note": "tomscoffin, CC BY 2.0"
+   },
+   {
+    "quantity": "17 17-arcade-chongqing-north-road.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:View_from_Veranda_along_Chongqing_North_Rd._in_Datong_District,_Taipei.jpg",
+    "unit": "address",
+    "note": "Tbatb, CC BY-SA 4.0"
+   },
+   {
+    "quantity": "18 18-lane-xindong-street.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Lane_1,_Xindong_Street_20130316.jpg",
+    "unit": "address",
+    "note": "玄史生, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "19 link only",
+    "value": "https://commons.wikimedia.org/wiki/File:Lane_167,_Sanmin_Road,_Songshan_District,_Taipei_20091108.jpg",
+    "unit": "address",
+    "note": "玄史生, Public domain. Not kept: readable number plates"
+   },
+   {
+    "quantity": "20 20-street-fujin-trees.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Fujin_Street_West_View_20141009a.jpg",
+    "unit": "address",
+    "note": "玄史生, CC0. Number plates blurred"
+   },
+   {
+    "quantity": "21 21-alley-minsheng-east-road-97.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Alley_4,_Lane_97,_Minsheng_East_Road_Section_4,_Taipei_City_20141002.jpg",
+    "unit": "address",
+    "note": "玄史生, CC0. Number plate blurred"
+   },
+   {
+    "quantity": "22 22-alley-minsheng-east-road-56.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Alley_3_Lane_56_Minsheng_East_Road_Sec_4.jpg",
+    "unit": "address",
+    "note": "玄史生, Public domain"
+   },
+   {
+    "quantity": "23 23-street-qingcheng.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Qingcheng_Street_20170101.jpg",
+    "unit": "address",
+    "note": "玄史生, CC0. Number plates blurred"
+   },
+   {
+    "quantity": "24 24-road-markings-renai-road-a.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2010_07_21840_6880_Da%27an_District,_Taipei,_Buildings,_Road_markings,_Renai_Road,_Taiwan.JPG",
+    "unit": "address",
+    "note": "Lord Koxinga, CC BY-SA 3.0. Number plates and two riders' heads blurred"
+   },
+   {
+    "quantity": "25 25-road-markings-renai-road-b.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2010_07_20190_6588_Da%27an_District,_Taipei,_Road_markings,_Taiwan.JPG",
+    "unit": "address",
+    "note": "Lord Koxinga, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "26 26-pavement-chongqing-south-road.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Chongqing_South_Road_Section_2_sidewalk,_Taipei_City_20131110.jpg",
+    "unit": "address",
+    "note": "lienyuan lee, CC BY 3.0"
+   },
+   {
+    "quantity": "27 27-cover-telecom-round.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Chunghwa_Telecom_Circle_manhole_cover.jpg",
+    "unit": "address",
+    "note": "Honmingjun, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "28 28-cover-telecom-rectangular.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Chunghwa_Telecom_rectangle_manhole_cover.jpg",
+    "unit": "address",
+    "note": "Honmingjun, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "29 29-cover-power.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:20240702_%E5%8F%B0%E7%81%A3%E9%9B%BB%E5%8A%9B%E5%85%AC%E5%8F%B8%E4%BA%BA%E5%AD%94%E8%93%8B.jpg",
+    "unit": "address",
+    "note": "Junyu-K, CC BY 4.0"
+   },
+   {
+    "quantity": "30 30-pavement-hydrant-banyan.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Fire_Hydrant_under_Banyan_20120922.jpg",
+    "unit": "address",
+    "note": "玄史生, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "31 31-coast-bitou-cape-2025.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:2025_Bitou_Cape_03.jpg",
+    "unit": "address",
+    "note": "阿道, CC BY-SA 4.0"
+   },
+   {
+    "quantity": "32 32-coast-towards-bitou-cape.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:View_along_the_coast_towards_Bitou_Cape.jpg",
+    "unit": "address",
+    "note": "拉英 芭, CC BY 2.0"
+   },
+   {
+    "quantity": "33 33-coast-bitou-platform.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:%E9%BC%BB%E9%A0%AD%E8%A7%92%E7%87%88%E5%A1%94%E7%89%B9%E6%AE%8A%E5%9C%B0%E5%BD%A2DSCF4521.jpg",
+    "unit": "address",
+    "note": "Taiwankengo, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "34 34-coast-longdong-a.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Longdong_Cape_%E9%BE%8D%E6%B4%9E%E5%B2%AC_-_panoramio_(3).jpg",
+    "unit": "address",
+    "note": "lienyuan lee, CC BY 3.0"
+   },
+   {
+    "quantity": "35 35-coast-longdong-b.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D%E6%B4%9E%E5%B2%AC_Longdong_Cape_-_panoramio_(4).jpg",
+    "unit": "address",
+    "note": "lienyuan lee, CC BY 3.0"
+   },
+   {
+    "quantity": "36 36-coast-zhunan-west.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Wind_turbines_at_Zhunan_Township,_Miaoli_County_20121101.jpg",
+    "unit": "address",
+    "note": "小蒯, CC BY-SA 3.0"
+   },
+   {
+    "quantity": "37 37-coast-xinpu-west.jpg",
+    "value": "https://commons.wikimedia.org/wiki/File:Xinpu_Coast_%E6%96%B0%E5%9F%94%E6%B5%B7%E5%B2%B8_-_panoramio.jpg",
+    "unit": "address",
+    "note": "lienyuan lee, CC BY 3.0"
+   }
+  ],
+  "definition": "Photographs used to judge form, colour and arrangement.",
+  "license": "Per file, see values",
+  "redistributable": true,
+  "limitations": [
+   "Sizes read from a photograph are estimates.",
+   "Number plates and heads were cropped away or blurred in the kept files, see the notes.",
+   "Shop names and company marks must not be modelled."
+  ],
+  "verifiedBy": "licence and author read from the Commons file data, photograph viewed"
+ }
+]

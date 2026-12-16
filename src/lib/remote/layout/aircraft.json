@@ -1,0 +1,353 @@
+{
+	"about": "Invented twin-engine wide-body in cruise. Written by scripts/assets/build_aircraft.py --layout from data/raw/remote/shapes.json; do not edit by hand.",
+	"frame": {
+		"axes": "x forward, y up, z to starboard, metres",
+		"origin": "axis of the fuselage, halfway along its length"
+	},
+	"length": 64.0,
+	"span": 62.6,
+	"fuselage": {
+		"rule": "Section at x: two half ellipses that meet at [±half, mid]. Above mid: (z/half)² + ((y−mid)/(top−mid))² = 1, below it: (z/half)² + ((mid−y)/(mid−low))² = 1. Interpolate linearly between stations.",
+		"columns": ["x", "top", "low", "half", "mid"],
+		"stations": [
+			[32.0, -1.061, -1.061, 0.0, -1.061],
+			[31.98, -0.981, -1.166, 0.103, -1.073],
+			[31.94, -0.875, -1.291, 0.226, -1.083],
+			[31.88, -0.774, -1.389, 0.322, -1.081],
+			[31.8, -0.662, -1.484, 0.412, -1.073],
+			[31.7, -0.535, -1.579, 0.501, -1.057],
+			[31.55, -0.374, -1.69, 0.614, -1.032],
+			[31.4, -0.242, -1.779, 0.718, -1.01],
+			[31.2, -0.071, -1.877, 0.853, -0.974],
+			[31.0, 0.098, -1.97, 0.965, -0.936],
+			[30.75, 0.292, -2.066, 1.09, -0.887],
+			[30.5, 0.501, -2.151, 1.207, -0.824],
+			[30.25, 0.709, -2.223, 1.319, -0.757],
+			[30.0, 0.919, -2.291, 1.423, -0.686],
+			[29.75, 1.13, -2.355, 1.521, -0.613],
+			[29.5, 1.332, -2.417, 1.61, -0.543],
+			[29.25, 1.51, -2.475, 1.691, -0.482],
+			[29.0, 1.662, -2.527, 1.767, -0.433],
+			[28.75, 1.792, -2.575, 1.842, -0.391],
+			[28.5, 1.907, -2.618, 1.916, -0.355],
+			[28.0, 2.101, -2.694, 2.059, -0.297],
+			[27.5, 2.264, -2.757, 2.188, -0.247],
+			[27.0, 2.407, -2.81, 2.308, -0.201],
+			[26.5, 2.531, -2.854, 2.416, -0.161],
+			[26.0, 2.638, -2.892, 2.515, -0.127],
+			[25.5, 2.725, -2.924, 2.607, -0.1],
+			[25.0, 2.802, -2.952, 2.69, -0.075],
+			[24.5, 2.867, -2.974, 2.765, -0.054],
+			[24.0, 2.913, -2.989, 2.825, -0.038],
+			[23.5, 2.947, -2.998, 2.869, -0.025],
+			[23.0, 2.974, -3.004, 2.899, -0.015],
+			[22.0, 3.007, -3.01, 2.926, -0.001],
+			[21.0, 3.009, -3.01, 2.937, 0.0],
+			[20.0, 3.01, -3.01, 2.94, -0.0],
+			[18.0, 3.01, -3.01, 2.94, 0.0],
+			[14.0, 3.01, -3.01, 2.94, 0.0],
+			[10.0, 3.01, -3.01, 2.94, 0.0],
+			[6.0, 3.01, -3.01, 2.94, 0.0],
+			[2.0, 3.01, -3.01, 2.94, 0.0],
+			[0.0, 3.01, -3.01, 2.94, 0.0],
+			[-2.0, 3.01, -3.01, 2.94, 0.0],
+			[-3.195, 3.01, -3.01, 2.94, 0.0],
+			[-3.805, 3.01, -3.01, 2.94, 0.0],
+			[-4.415, 3.01, -3.01, 2.94, 0.0],
+			[-5.025, 3.01, -3.01, 2.94, 0.0],
+			[-5.635, 3.01, -3.01, 2.94, 0.0],
+			[-6.0, 3.01, -3.01, 2.94, 0.0],
+			[-6.245, 3.01, -3.01, 2.94, 0.0],
+			[-6.855, 3.01, -3.01, 2.94, 0.0],
+			[-7.465, 3.01, -3.01, 2.94, 0.0],
+			[-8.075, 3.01, -3.01, 2.94, 0.0],
+			[-8.685, 3.01, -3.01, 2.94, 0.0],
+			[-9.295, 3.01, -3.01, 2.94, 0.0],
+			[-9.905, 3.01, -3.01, 2.94, 0.0],
+			[-10.0, 3.01, -3.01, 2.94, 0.0],
+			[-10.515, 3.01, -3.01, 2.94, -0.0],
+			[-11.125, 3.01, -3.01, 2.94, 0.0],
+			[-11.735, 3.01, -3.007, 2.94, 0.001],
+			[-12.0, 3.01, -3.004, 2.94, 0.003],
+			[-12.345, 3.01, -2.997, 2.94, 0.006],
+			[-12.955, 3.01, -2.978, 2.941, 0.016],
+			[-13.0, 3.01, -2.976, 2.941, 0.017],
+			[-13.565, 3.01, -2.957, 2.941, 0.026],
+			[-14.0, 3.01, -2.943, 2.939, 0.033],
+			[-14.175, 3.009, -2.937, 2.937, 0.036],
+			[-14.785, 3.007, -2.908, 2.928, 0.05],
+			[-15.0, 3.006, -2.893, 2.922, 0.056],
+			[-15.395, 3.003, -2.861, 2.91, 0.071],
+			[-16.0, 2.998, -2.797, 2.885, 0.1],
+			[-16.005, 2.998, -2.797, 2.885, 0.1],
+			[-16.615, 2.99, -2.721, 2.853, 0.134],
+			[-17.0, 2.985, -2.667, 2.827, 0.159],
+			[-17.225, 2.981, -2.633, 2.809, 0.174],
+			[-17.835, 2.969, -2.533, 2.753, 0.218],
+			[-18.0, 2.965, -2.504, 2.737, 0.23],
+			[-18.445, 2.951, -2.423, 2.694, 0.265],
+			[-19.0, 2.93, -2.318, 2.635, 0.307],
+			[-20.0, 2.88, -2.129, 2.509, 0.375],
+			[-21.0, 2.82, -1.934, 2.359, 0.443],
+			[-22.0, 2.733, -1.725, 2.176, 0.504],
+			[-23.0, 2.637, -1.511, 1.976, 0.563],
+			[-24.5, 2.494, -1.172, 1.67, 0.661],
+			[-26.0, 2.333, -0.819, 1.36, 0.757],
+			[-27.5, 2.156, -0.448, 1.06, 0.854],
+			[-29.0, 1.947, -0.068, 0.763, 0.94],
+			[-30.3, 1.711, 0.268, 0.534, 0.989],
+			[-31.1, 1.521, 0.479, 0.42, 1.0],
+			[-31.5, 1.427, 0.581, 0.338, 1.004],
+			[-31.8, 1.358, 0.654, 0.267, 1.006],
+			[-32.0, 1.313, 0.702, 0.217, 1.007]
+		],
+		"constant": [-11.0, 20.0]
+	},
+	"cabin": {
+		"floor": -0.34,
+		"ceiling": 2.0,
+		"structure": 0.118,
+		"lining": 0.14,
+		"rule": "`structure` and `lining` are measured inwards from the outer skin. Skin, stringers, frames and insulation of this model end at `structure`. The lining and everything within it belongs to the package aircabin and starts at `lining`."
+	},
+	"frames": {
+		"pitch": 0.61,
+		"one": 24.255,
+		"rule": "A frame stands at `one` and at every whole multiple of the pitch before and behind it. A window lies in the middle between two frames."
+	},
+	"windows": {
+		"width": 0.28,
+		"height": 0.47,
+		"corner": 0.13,
+		"y": 0.77,
+		"rule": "Outer opening in the skin: upright rounded rectangle, centred at height y on the skin, the same on both sides, normal to the skin.",
+		"x": [
+			23.95, 23.34, 22.73, 22.12, 21.51, 20.9, 20.29, 19.68, 19.07, 18.46, 17.85, 16.02, 15.41, 14.8, 11.75,
+			11.14, 10.53, 9.92, 9.31, 8.7, 8.09, 7.48, 6.87, 6.26, 4.43, 3.82, 3.21, 2.6, 1.99, 1.38, 0.77, 0.16,
+			-0.45, -1.06, -1.67, -2.28, -2.89, -6.55, -7.16, -7.77, -8.38, -8.99, -9.6, -10.21, -10.82, -11.43,
+			-12.04, -12.65, -13.26, -13.87, -14.48, -15.09, -15.7, -16.31, -16.92, -17.53, -18.14
+		]
+	},
+	"doors": [
+		{
+			"name": "door-1",
+			"x": 25.5,
+			"sill": -0.34,
+			"width": 1.07,
+			"height": 1.9,
+			"corner": 0.12,
+			"sides": ["port", "starboard"]
+		},
+		{
+			"name": "door-2",
+			"x": 13.4,
+			"sill": -0.34,
+			"width": 1.07,
+			"height": 1.9,
+			"corner": 0.12,
+			"sides": ["port", "starboard"]
+		},
+		{
+			"name": "door-3",
+			"x": -4.7,
+			"sill": -0.34,
+			"width": 1.07,
+			"height": 1.9,
+			"corner": 0.12,
+			"sides": ["port", "starboard"]
+		},
+		{
+			"name": "door-4",
+			"x": -19.5,
+			"sill": -0.34,
+			"width": 1.07,
+			"height": 1.9,
+			"corner": 0.12,
+			"sides": ["port", "starboard"]
+		}
+	],
+	"opening": {
+		"x": [-18.445, -6.245],
+		"bays": 20,
+		"frames": [
+			-6.245, -6.855, -7.465, -8.075, -8.685, -9.295, -9.905, -10.515, -11.125, -11.735, -12.345, -12.955,
+			-13.565, -14.175, -14.785, -15.395, -16.005, -16.615, -17.225, -17.835, -18.445
+		],
+		"windows": [
+			-6.55, -7.16, -7.77, -8.38, -8.99, -9.6, -10.21, -10.82, -11.43, -12.04, -12.65, -13.26, -13.87, -14.48,
+			-15.09, -15.7, -16.31, -16.92, -17.53, -18.14
+		],
+		"cuts": {
+			"high": 1.46,
+			"low": -0.26
+		},
+		"angles": {
+			"high": 29.02,
+			"low": -4.96,
+			"rule": "Angle around the fuselage in degrees as in the rule of `fuselage`: 0 to starboard, 90 at the crown, 180 to port. y = mid + (top − mid)·sin, z = half·cos. The skin that comes off reaches from `low` to 180 − `low`; `shell-crown` from `high` to 180 − `high`. The cuts keep their height y along the whole stretch."
+		},
+		"rule": "Stretch of the fuselage whose shell comes off, between two frames. `shell-crown` reaches from cuts.high on port over the top to cuts.high on starboard; `shell-port` and `shell-starboard` from cuts.low to cuts.high and hold the windows. Below cuts.low the fuselage stays. `inside-…` holds frames, insulation and the cut edges of its shell: it moves with it and is drawn only while the shell is off, as is the object `opening`. `opening-deck` closes the hold and `blind-starboard`, `blind-port` stand behind the windows only as long as no cabin is drawn. `passage-covers` closes the two passages of an aircraft without `radome-plate`.",
+		"parts": {
+			"shell-crown": {
+				"lift": [0, 1, 0],
+				"inside": "inside-crown"
+			},
+			"shell-port": {
+				"lift": [0, 0, -1],
+				"inside": "inside-port"
+			},
+			"shell-starboard": {
+				"lift": [0, 0, 1],
+				"inside": "inside-starboard"
+			}
+		}
+	},
+	"radome": {
+		"at": [-4.72, 3.01, 0.0],
+		"length": 2.44,
+		"width": 1.12,
+		"height": 0.391,
+		"lift": [0, 1, 0],
+		"rule": "`at` is the point of the skin on the crown below the middle of the radome, and the pivot of `radome` and `radome-plate`. The long axis points forward. Size: data/raw/remote/aircraft.json. Keep antenna parts 0.03 m clear of the shell.",
+		"plate": {
+			"length": 2.19,
+			"width": 1.0,
+			"top": 0.081
+		},
+		"openings": [
+			{
+				"name": "starboard",
+				"at": [-5.16, 2.99, 0.335],
+				"length": 0.22,
+				"width": 0.1,
+				"for": "two coaxial cables, transmit and receive"
+			},
+			{
+				"name": "port",
+				"at": [-5.085, 2.99, -0.34],
+				"length": 0.22,
+				"width": 0.1,
+				"for": "power and control"
+			}
+		],
+		"openingsRule": "Cut-outs in the plate and in the skin below it, long side forward, `at` on the outer skin.",
+		"lugs": [
+			[0.76, -0.287],
+			[0.76, 0.287],
+			[0, -0.404],
+			[0, 0.404],
+			[-0.602, -0.323],
+			[-0.602, 0.323],
+			[-1.058, 0]
+		],
+		"lugsRule": "[x, z] from `at`, in metres. data/raw/remote/aircraft.json, steered-antenna."
+	},
+	"antennas": [
+		{
+			"name": "vhf-top",
+			"at": [12.2, 3.01, 0.0],
+			"height": 0.34,
+			"chord": 0.4
+		},
+		{
+			"name": "transponder-top",
+			"at": [20.4, 3.01, 0.0],
+			"height": 0.1,
+			"chord": 0.16
+		},
+		{
+			"name": "navigation-1",
+			"at": [17.2, 3.01, 0.0],
+			"height": 0.025,
+			"chord": 0.14
+		},
+		{
+			"name": "navigation-2",
+			"at": [15.8, 3.01, 0.0],
+			"height": 0.025,
+			"chord": 0.14
+		},
+		{
+			"name": "ground-fore",
+			"at": [17.6, -3.01, 0.0],
+			"height": -0.3,
+			"chord": 0.25,
+			"use": "air to ground"
+		},
+		{
+			"name": "ground-aft",
+			"at": [-11.3, -3.009, 0.0],
+			"height": -0.3,
+			"chord": 0.25,
+			"use": "air to ground"
+		},
+		{
+			"name": "distance-1",
+			"at": [20.6, -3.01, 0.0],
+			"height": -0.09,
+			"chord": 0.14
+		},
+		{
+			"name": "distance-2",
+			"at": [15.0, -3.01, 0.0],
+			"height": -0.09,
+			"chord": 0.14
+		},
+		{
+			"name": "vhf-belly",
+			"at": [-13.1, -2.973, 0.0],
+			"height": -0.34,
+			"chord": 0.4
+		}
+	],
+	"wing": {
+		"columns": ["z", "quarter x", "quarter y", "chord", "twist°", "thickness/chord"],
+		"stations": [
+			[0.0, 8.029, -1.621, 14.479, 6.671, 0.154],
+			[2.94, 6.525, -1.399, 12.5, 4.595, 0.139],
+			[4.0, 5.98, -1.257, 11.796, 3.985, 0.132],
+			[5.0, 5.464, -1.09, 11.139, 3.498, 0.126],
+			[6.0, 4.947, -0.92, 10.491, 3.066, 0.121],
+			[7.0, 4.426, -0.76, 9.854, 2.641, 0.117],
+			[8.0, 3.902, -0.601, 9.229, 2.2, 0.113],
+			[9.0, 3.372, -0.442, 8.63, 1.754, 0.11],
+			[10.1, 2.777, -0.267, 8.016, 1.292, 0.108],
+			[11.0, 2.272, -0.126, 7.589, 0.945, 0.106],
+			[12.0, 1.694, 0.03, 7.179, 0.577, 0.104],
+			[13.0, 1.102, 0.187, 6.829, 0.201, 0.103],
+			[14.0, 0.494, 0.349, 6.539, -0.167, 0.102],
+			[16.0, -0.728, 0.681, 5.989, -0.745, 0.1],
+			[18.0, -1.951, 1.028, 5.439, -1.104, 0.098],
+			[20.0, -3.173, 1.39, 4.889, -1.366, 0.097],
+			[22.0, -4.396, 1.77, 4.339, -1.607, 0.096],
+			[24.0, -5.618, 2.166, 3.789, -1.854, 0.096],
+			[26.0, -6.841, 2.579, 3.239, -2.145, 0.095],
+			[27.6, -7.819, 2.922, 2.799, -2.465, 0.095],
+			[28.4, -8.357, 3.127, 2.564, -2.675, 0.095],
+			[29.1, -8.966, 3.378, 2.284, -2.891, 0.095],
+			[29.7, -9.629, 3.664, 1.949, -3.1, 0.095],
+			[30.2, -10.297, 3.96, 1.585, -3.289, 0.095],
+			[30.6, -10.917, 4.239, 1.23, -3.448, 0.095],
+			[30.9, -11.434, 4.474, 0.922, -3.57, 0.095],
+			[31.1, -11.805, 4.641, 0.696, -3.651, 0.095],
+			[31.25, -12.097, 4.77, 0.514, -3.713, 0.095],
+			[31.3, -12.198, 4.814, 0.452, -3.734, 0.095]
+		],
+		"side": 2.94,
+		"flex": "Vertical share of a movement of the tip: clamp((|z| − side) / (span/2 − side), 0, 1)², also per vertex in the attribute _FLEX. The shape in the file is that of steady cruise."
+	},
+	"engines": {
+		"fans": [
+			{
+				"at": [9.251, -2.368, -10.127],
+				"axis": [0.99951, 0.02618, 0.01745]
+			},
+			{
+				"at": [9.251, -2.368, 10.127],
+				"axis": [0.99951, 0.02618, -0.01745]
+			}
+		],
+		"fanRadius": 1.45,
+		"rule": "`fan` is modelled once, its pivot in the middle of the fan and its axis along x. Draw it at both places, x turned into `axis`, and spin it about that axis. Both turn the same way: positive about `axis`, which is anticlockwise seen from the front."
+	}
+}

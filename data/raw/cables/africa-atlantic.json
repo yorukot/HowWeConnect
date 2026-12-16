@@ -1,0 +1,1233 @@
+[
+ {
+  "name": "SAT-3/WASC",
+  "aliases": [
+   "SAT-3",
+   "South Atlantic 3/West Africa Submarine Cable",
+   "PENCAN-7"
+  ],
+  "status": "in service",
+  "readyForService": "2002",
+  "sourceUrl": "https://en.wikipedia.org/wiki/SAT-3/WASC",
+  "sourceKind": "encyclopedia",
+  "lengthKm": 14350,
+  "landings": [
+   {
+    "place": "Sesimbra, Portugal",
+    "lat": 38.44451,
+    "lon": -9.10149,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2262957"
+   },
+   {
+    "place": "Melkbosstrand, South Africa",
+    "lat": -33.72578,
+    "lon": 18.44454,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/13750484781"
+   },
+   {
+    "place": "Chipiona, Spain",
+    "lat": 36.73663,
+    "lon": -6.43703,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2519477"
+   },
+   {
+    "place": "Las Palmas de Gran Canaria, Spain",
+    "lat": 28.1289,
+    "lon": -15.4349,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/relation/340783"
+   },
+   {
+    "place": "Dakar, Senegal",
+    "lat": 14.6937,
+    "lon": -17.44406,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2253354"
+   },
+   {
+    "place": "Abidjan (Port-Bouët), Côte d'Ivoire",
+    "lat": 5.25677,
+    "lon": -3.96299,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2282335"
+   },
+   {
+    "place": "Accra, Ghana",
+    "lat": 5.55602,
+    "lon": -0.1969,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2306104"
+   },
+   {
+    "place": "Cotonou, Benin",
+    "lat": 6.36536,
+    "lon": 2.41833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2394819"
+   },
+   {
+    "place": "Lagos (Victoria Island), Nigeria",
+    "lat": 6.42806,
+    "lon": 3.42199,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2566582"
+   },
+   {
+    "place": "Douala, Cameroon",
+    "lat": 4.04827,
+    "lon": 9.70428,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2232593"
+   },
+   {
+    "place": "Libreville, Gabon",
+    "lat": 0.39241,
+    "lon": 9.45356,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2399697"
+   },
+   {
+    "place": "Cacuaco, Angola",
+    "lat": -8.7798,
+    "lon": 13.37478,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2243173"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Only the landings are published, not where each spur leaves the trunk. The north and south sections overlap between Côte d'Ivoire and Ghana. Sources give 2001 or 2002 and 13,000 to 14,350 km; date and length follow the Portuguese communications museum (https://www.fpc.pt/wp-content/uploads/2017/03/Datas-e-Factos-do-Cabo-Sub-em-Portugal.pdf). Las Palmas, Dakar, Abidjan, Accra, Cotonou, Lagos, Douala and Libreville are town points, because the beaches are not named. For Lagos, IEEE Spectrum (https://spectrum.ieee.org/surf-africa) saw the landing on Victoria Island, without naming the street. Sources disagree on the place in Cameroon: Wikipedia and Cameroonian press say Douala; a Cameroonian thesis (http://www.memoireonline.com/09/11/4805/m_Point-sur-linternet-et-la-telephonie-mobile-au-Cameroun3.html) says Bépanda, a district of the city; a university paper seen only as a search extract says Bonabéri, across the river; a 2007 news report quoted by Wikipedia puts the terminal about 40 km from the city."
+ },
+ {
+  "name": "WACS",
+  "aliases": [
+   "West Africa Cable System"
+  ],
+  "status": "in service",
+  "readyForService": "2012-05",
+  "sourceUrl": "https://en.wikipedia.org/wiki/West_Africa_Cable_System",
+  "sourceKind": "encyclopedia",
+  "lengthKm": 14530,
+  "landings": [
+   {
+    "place": "Yzerfontein, South Africa",
+    "lat": -33.34438,
+    "lon": 18.16157,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3358975"
+   },
+   {
+    "place": "Brean (Highbridge), United Kingdom",
+    "lat": 51.28603,
+    "lon": -3.01309,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/117662106"
+   },
+   {
+    "place": "Swakopmund, Namibia",
+    "lat": -22.67842,
+    "lon": 14.52663,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3352844"
+   },
+   {
+    "place": "Sangano, Angola",
+    "lat": -9.55709,
+    "lon": 13.21122,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/5365978310"
+   },
+   {
+    "place": "Muanda, Democratic Republic of the Congo",
+    "lat": -5.92753,
+    "lon": 12.37148,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2312393"
+   },
+   {
+    "place": "Matombi (Pointe-Noire), Republic of the Congo",
+    "lat": -4.64292,
+    "lon": 11.82302,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/3323403651"
+   },
+   {
+    "place": "Limbe, Cameroon",
+    "lat": 4.02356,
+    "lon": 9.20607,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2229411"
+   },
+   {
+    "place": "Lagos (Lekki peninsula), Nigeria",
+    "lat": 6.42568,
+    "lon": 3.63981,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/722083440"
+   },
+   {
+    "place": "Afidényigba, Togo",
+    "lat": 6.17778,
+    "lon": 1.39583,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2368476"
+   },
+   {
+    "place": "Nungua, Ghana",
+    "lat": 5.58758,
+    "lon": -0.07829,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/8541926"
+   },
+   {
+    "place": "Abidjan (Port-Bouët), Côte d'Ivoire",
+    "lat": 5.25677,
+    "lon": -3.96299,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2282335"
+   },
+   {
+    "place": "Palmarejo, Praia, Cabo Verde",
+    "lat": 14.9098,
+    "lon": -23.53053,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11204800"
+   },
+   {
+    "place": "El Goro, Telde, Gran Canaria, Spain",
+    "lat": 27.96802,
+    "lon": -15.3921,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2518450"
+   },
+   {
+    "place": "Sesimbra, Portugal",
+    "lat": 38.44451,
+    "lon": -9.10149,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2262957"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Only the landings are published, not where each spur leaves the trunk. The Portuguese communications museum says the part from Portugal to the United Kingdom runs on two fibre pairs of TGN Western Europe, so it is not a separate cable there. The Congolese point is a building that OpenStreetMap names only 'Terminal Fibre Optique', 500 m from the village of Matombi; that it is the WACS station is inferred from the place and from its mapping date, January 2015. Points for Limbe, Muanda, Abidjan, Afidényigba, Nungua, Swakopmund and Yzerfontein are the named places, not the landing beaches. The Yzerfontein station may be the unnamed telecom building of about 870 square metres that OpenStreetMap shows 3 km east of the village (way 1014589094); no source confirms it, so the point was not moved."
+ },
+ {
+  "name": "ACE",
+  "aliases": [
+   "Africa Coast to Europe"
+  ],
+  "status": "in service",
+  "readyForService": "2012-12",
+  "sourceUrl": "https://ace-submarinecable.com/le-cable-sous-marin/",
+  "sourceKind": "operator",
+  "lengthKm": 17000,
+  "landings": [
+   {
+    "place": "Penmarc'h, France",
+    "lat": 47.8263,
+    "lon": -4.35378,
+    "precision": "beach",
+    "coordinateSource": "https://ows.emodnet-humanactivities.eu/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=emodnet:sigcables&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326"
+   },
+   {
+    "place": "Dakar (Ouakam), Senegal",
+    "lat": 14.71496,
+    "lon": -17.49085,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/164417631"
+   },
+   {
+    "place": "Abidjan (Port-Bouët), Côte d'Ivoire",
+    "lat": 5.25677,
+    "lon": -3.96299,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2282335"
+   },
+   {
+    "place": "Praia Melão, São Tomé and Príncipe",
+    "lat": 0.31067,
+    "lon": 6.74798,
+    "precision": "beach",
+    "coordinateSource": "http://documents.worldbank.org/curated/en/147141467990377888/pdf/E25950v20P11760ESMP0Final04-07-2011.pdf"
+   },
+   {
+    "place": "Duynefontein, South Africa",
+    "lat": -33.69328,
+    "lon": 18.44967,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/836844163"
+   },
+   {
+    "place": "Carcavelos, Portugal",
+    "lat": 38.68268,
+    "lon": -9.34711,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/560157040"
+   },
+   {
+    "place": "Granadilla de Abona (ITER), Tenerife, Spain",
+    "lat": 28.0702,
+    "lon": -16.5119,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/1374647806"
+   },
+   {
+    "place": "Nouakchott, Mauritania",
+    "lat": 18.09988,
+    "lon": -16.01997,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/way/175497758"
+   },
+   {
+    "place": "Bijilo (Banjul), Gambia",
+    "lat": 13.41975,
+    "lon": -16.73649,
+    "precision": "beach",
+    "coordinateSource": "http://documents.worldbank.org/curated/en/236331468202782163/pdf/RP114900public00ARAP0P1224020Gambia.pdf"
+   },
+   {
+    "place": "Suro, Guinea-Bissau",
+    "lat": 11.7446,
+    "lon": -15.81245,
+    "precision": "beach",
+    "coordinateSource": "http://documents.worldbank.org/curated/en/234731572517069714/pdf/Plan-d-Action-de-Reinstallation.pdf"
+   },
+   {
+    "place": "Conakry (Kipé), Guinea",
+    "lat": 9.60643,
+    "lon": -13.65215,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/559926059"
+   },
+   {
+    "place": "Freetown, Sierra Leone",
+    "lat": 8.46023,
+    "lon": -13.27882,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/12261017272"
+   },
+   {
+    "place": "Monrovia (PHP Beach), Liberia",
+    "lat": 6.3057,
+    "lon": -10.8056,
+    "precision": "beach",
+    "coordinateSource": "http://documents.worldbank.org/curated/en/369981468202810881/pdf/E25810v20EA0P1188B01PUBLIC10Liberia.pdf"
+   },
+   {
+    "place": "Accra (High Street), Ghana",
+    "lat": 5.54482,
+    "lon": -0.20383,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/5025972754"
+   },
+   {
+    "place": "Cotonou (Fidjrossè), Benin",
+    "lat": 6.34634,
+    "lon": 2.3719,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/1105770949"
+   },
+   {
+    "place": "Lagos (Victoria Island), Nigeria",
+    "lat": 6.42806,
+    "lon": 3.42199,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2566582"
+   },
+   {
+    "place": "Bata, Equatorial Guinea",
+    "lat": 1.86391,
+    "lon": 9.76582,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2310046"
+   },
+   {
+    "place": "Libreville (La Sablière), Gabon",
+    "lat": 0.46383,
+    "lon": 9.4041,
+    "precision": "beach",
+    "coordinateSource": "http://documents.worldbank.org/curated/en/724551506069755987/pdf/SFG3644-V3-EA-FRENCH-P122776-Box405300B-PUBLIC-Disclosed-9-22-2017.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "branches": [
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 7,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 8,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 9,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 10,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 11,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 12,
+    "between": [
+     1,
+     2
+    ]
+   },
+   {
+    "landing": 13,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 14,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 15,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 16,
+    "between": [
+     2,
+     3
+    ]
+   },
+   {
+    "landing": 17,
+    "between": [
+     2,
+     3
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "First traffic in December 2012; the last section, São Tomé to South Africa, opened in June 2021. The operator's 2026 map does not draw Cameroon (Kribi) as connected, so it is left out. Lagos, Abidjan and Bata are town points. In Accra the operator (https://www.dolphintelecom.net/dolphin-gives-two-iconic-accra-schools-facelift/) puts the landing site beside two schools off the High Street, a few metres from the Metropolitan Assembly; the point is the bus stop named after the assembly, right to about 300 m, and is marked as a town point because no database shows the station. In Dakar a press report (https://www.enqueteplus.com/content/acc%C3%A8s-au-nouveau-cable-sous-marin-ace-sonatel-et-expresso-%C3%A0-l%E2%80%99assaut-de-la-fracture) says the station was opened at Ouakam; it names no beach, so the shore of Ouakam is marked as a town point. In Abidjan a 2014 report (https://www.jeuneafrique.com/9030/economie-entreprises/abidjan-un-havre-pour-le-haut-d-bit/) puts the station in an Orange building at the far south of Treichville, across the lagoon from the sea; the beach is not named, so the point stays at Port-Bouët on the ocean shore. Libreville is the beach manhole given in the World Bank impact study. Monrovia is the preferred site of the 2010 World Bank framework, read from its map to about 300 m; SubTel Forum also names PHP Beach. Cotonou: a World Bank sheet (http://documents.worldbank.org/curated/en/285201468740149558/pdf/AppraisalISDS0005201201338888205353.pdf) and press (https://www.les4verites.bj/un-second-cable-sous-marin-pour/) name the Fidjrossè shore; the exact point is where an unnamed charted cable comes ashore there (© OpenStreetMap contributors, ODbL 1.0). Nouakchott is marked as a town point: a map in a World Bank study (http://documents.worldbank.org/curated/en/572231467980441873/pdf/E4156-v3-FRENCH-Box391437B-PUBLIC-EIES-WARCIP-Mauritanie-24-decembre-2014-Bezeredi-P123093.pdf) starts the land fibre from the ACE station within about 400 m of this road, but no source gives the building. Granadilla is the Canarian data exchange at ITER. A move of the Monrovia station was announced in 2025; its outcome was not found."
+ },
+ {
+  "name": "MainOne",
+  "aliases": [
+   "Main One"
+  ],
+  "status": "in service",
+  "readyForService": "2010-07",
+  "sourceUrl": "https://subtelforum.com/mainone-to-land-in-senegal-cote-divoire-this-year/",
+  "sourceKind": "press",
+  "lengthKm": 7000,
+  "landings": [
+   {
+    "place": "Seixal, Portugal",
+    "lat": 38.59994,
+    "lon": -9.15987,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/14298762186"
+   },
+   {
+    "place": "Lagos (Main One station), Nigeria",
+    "lat": 6.44947,
+    "lon": 3.5888,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/529444298"
+   },
+   {
+    "place": "Dakar, Senegal",
+    "lat": 14.6937,
+    "lon": -17.44406,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2253354"
+   },
+   {
+    "place": "Grand-Bassam, Côte d'Ivoire",
+    "lat": 5.2118,
+    "lon": -3.73884,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2288115"
+   },
+   {
+    "place": "Accra (Teshie-Nungua), Ghana",
+    "lat": 5.58,
+    "lon": -0.08667,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/1120525861"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Only the landings are published, not where each spur leaves the trunk. Dakar and Grand-Bassam were added in 2019 and are town points. The Portuguese point is the station at Seixal, inland of the shore; the beach was not found. The Lagos point is the station, a little inland; the 2009 impact study for the African Development Bank (https://www.afdb.org/fileadmin/uploads/afdb/Documents/Environmental-and-Social-Assessments/30776237-EN-ESIA-REPORT-MAIN-ONE-SYSTEM-POSTING-JAN-09.PDF, read only as search extracts) plans the landing at Okun-Ajah. The same study plans the Ghanaian landing at Teshie-Nungua; the exact point is where an unnamed charted cable comes ashore there (© OpenStreetMap contributors, ODbL 1.0). Spurs to Morocco and the Canary Islands were prepared but not connected."
+ },
+ {
+  "name": "GLO-1",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2011",
+  "sourceUrl": "https://en.wikipedia.org/wiki/GLO-1",
+  "sourceKind": "encyclopedia",
+  "lengthKm": 9800,
+  "landings": [
+   {
+    "place": "Bude, United Kingdom",
+    "lat": 50.82435,
+    "lon": -4.5413,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2654380"
+   },
+   {
+    "place": "Lagos (Alpha Beach), Nigeria",
+    "lat": 6.42247,
+    "lon": 3.52356,
+    "precision": "beach",
+    "coordinateSource": "https://sandee.com/nigeria/lagos/lekki/alpha-beach"
+   },
+   {
+    "place": "Accra (Osu), Ghana",
+    "lat": 5.54893,
+    "lon": -0.17955,
+    "precision": "town",
+    "coordinateSource": "https://www.openstreetmap.org/node/5825836356"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "low",
+  "note": "Wikipedia also lists Dakar, Nouakchott, Casablanca, Sesimbra and Vigo. Steve Song's map of African cables (version of September 2025, Wikimedia Commons) draws only Accra and Lagos, so the others are left out: no operator, regulator or press report of a working landing there was found. A 2009 press report (https://www.modernghana.com/news/241356/glo-1-lands-in-ghana.html) names both African beaches: Alpha Beach in Lagos, and Ice Company Beach at Osu in Accra. The second is in no database used, so the point is Osu's shore, within about 1 km. GeoNames has Okun Ibeju (2339315) 650 m from the Alpha Beach point. Bude is a town point."
+ },
+ {
+  "name": "Equiano",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2022",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Equiano_(submarine_communications_cable)",
+  "sourceKind": "encyclopedia",
+  "lengthKm": 15000,
+  "landings": [
+   {
+    "place": "Praia da Califórnia, Sesimbra, Portugal",
+    "lat": 38.44125,
+    "lon": -9.09475,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/11791833"
+   },
+   {
+    "place": "Melkbosstrand, South Africa",
+    "lat": -33.72578,
+    "lon": 18.44454,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/node/13750484781"
+   },
+   {
+    "place": "Lomé, Togo",
+    "lat": 6.12874,
+    "lon": 1.22154,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2365267"
+   },
+   {
+    "place": "Elegushi Beach, Lagos, Nigeria",
+    "lat": 6.42417,
+    "lon": 3.49715,
+    "precision": "beach",
+    "coordinateSource": "http://ead.gov.ng/wp-content/uploads/2020/11/Equiano-Nigeria-ESIA-Report-Submitted-Draft-Final.pdf"
+   },
+   {
+    "place": "Ruperts, Saint Helena",
+    "lat": -15.91956,
+    "lon": -5.71195,
+    "precision": "station",
+    "coordinateSource": "https://www.openstreetmap.org/way/918459993"
+   },
+   {
+    "place": "Swakopmund (Paddock Gardens), Namibia",
+    "lat": -22.6466,
+    "lon": 14.52752,
+    "precision": "beach",
+    "coordinateSource": "https://the-eis.com/elibrary/sites/default/files/downloads/literature/2171_EIA_Alcatel%20Submarine%20Networks_Equiano%20Submarine%20Fibre%20Optic%20Cable%20System%20to%20be%20landed%20at%20Swakopmund.pdf"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "high",
+  "note": "Only the landings are published, not where each spur leaves the trunk. Swakopmund is the landing site at Paddock Gardens in the draft impact study. Lomé is a town point. Saint Helena began service in October 2023."
+ },
+ {
+  "name": "Nigeria Cameroon Submarine Cable System (NCSCS)",
+  "aliases": [
+   "NCSCS"
+  ],
+  "status": "in service",
+  "readyForService": "2015",
+  "sourceUrl": "https://www.telecomtv.com/content/broadband/huawei-marine-commences-marine-installation-of-nigeria-cameroon-submarine-cable-system-17757/",
+  "sourceKind": "press",
+  "lengthKm": 1100,
+  "landings": [
+   {
+    "place": "Kribi, Cameroon",
+    "lat": 2.93725,
+    "lon": 9.90765,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2229761"
+   },
+   {
+    "place": "Lagos (Victoria Island), Nigeria",
+    "lat": 6.42806,
+    "lon": 3.42199,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2566582"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The report was written during construction and gives the end of 2015 as the target; later press lists the cable among those in use in Cameroon. Town points; the beaches are not named."
+ },
+ {
+  "name": "Ceiba-1",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2011-06",
+  "sourceUrl": "https://gitge.com/ceiba-1",
+  "sourceKind": "operator",
+  "lengthKm": 287,
+  "landings": [
+   {
+    "place": "Malabo, Equatorial Guinea",
+    "lat": 3.75578,
+    "lon": 8.78166,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2309527"
+   },
+   {
+    "place": "Bata, Equatorial Guinea",
+    "lat": 1.86391,
+    "lon": 9.76582,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2310046"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The date comes from a list in the German Wikipedia. Town points."
+ },
+ {
+  "name": "Ceiba-2",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2017-03",
+  "sourceUrl": "https://gitge.com/ceiba-2",
+  "sourceKind": "operator",
+  "lengthKm": 290,
+  "landings": [
+   {
+    "place": "Malabo, Equatorial Guinea",
+    "lat": 3.75578,
+    "lon": 8.78166,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2309527"
+   },
+   {
+    "place": "Kribi, Cameroon",
+    "lat": 2.93725,
+    "lon": 9.90765,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2229761"
+   },
+   {
+    "place": "Bata, Equatorial Guinea",
+    "lat": 1.86391,
+    "lon": 9.76582,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2310046"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "The operator names the three cities but not the layout; Bata is drawn as a spur. The length comes from a list in the German Wikipedia. Town points."
+ },
+ {
+  "name": "Ultramar GE",
+  "aliases": [
+   "Ultramar"
+  ],
+  "status": "in service",
+  "readyForService": "2023-03",
+  "sourceUrl": "https://gitge.com/ultramar",
+  "sourceKind": "operator",
+  "lengthKm": 263,
+  "landings": [
+   {
+    "place": "San Antonio de Palé, Annobón, Equatorial Guinea",
+    "lat": -1.4068,
+    "lon": 5.63198,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2306774"
+   },
+   {
+    "place": "São Tomé, São Tomé and Príncipe",
+    "lat": 0.33756,
+    "lon": 6.7299,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2410763"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The date comes from a list in the German Wikipedia. Town points."
+ },
+ {
+  "name": "Mandji",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://gitge.com/mandji",
+  "sourceKind": "operator",
+  "lengthKm": 50,
+  "landings": [
+   {
+    "place": "Corisco Island, Equatorial Guinea",
+    "lat": 0.91575,
+    "lon": 9.31828,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2309479"
+   },
+   {
+    "place": "Cabo San Juan, Equatorial Guinea",
+    "lat": 1.17568,
+    "lon": 9.34126,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2306744"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "low",
+  "note": "The operator gives no date. The points are the middle of Corisco Island and the cape, not the beaches. The stated length is longer than the straight distance of about 30 km."
+ },
+ {
+  "name": "Libreville–Port-Gentil",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2015-01",
+  "sourceUrl": "https://www.gabonreview.com/airtel-gabon-desormais-sur-la-fibre-optique-entre-libreville-et-port-gentil/",
+  "sourceKind": "press",
+  "lengthKm": 187,
+  "landings": [
+   {
+    "place": "Libreville (La Sablière), Gabon",
+    "lat": 0.46383,
+    "lon": 9.4041,
+    "precision": "beach",
+    "coordinateSource": "http://documents.worldbank.org/curated/en/724551506069755987/pdf/SFG3644-V3-EA-FRENCH-P122776-Box405300B-PUBLIC-Disclosed-9-22-2017.pdf"
+   },
+   {
+    "place": "Port-Gentil, Gabon",
+    "lat": -0.71933,
+    "lon": 8.78151,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2396518"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Described as the national extension of ACE. The date is when the first mobile operator began to use it; the link had opened shortly before. The Libreville point is the beach manhole that a World Bank impact study says it shares with ACE; Port-Gentil is a town point."
+ },
+ {
+  "name": "Maroc Telecom West Africa",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2021-07",
+  "sourceUrl": "https://aujourdhui.ma/economie/maroc-telecom-deploie-son-nouveau-cable-sous-marin-west-africa",
+  "sourceKind": "press",
+  "lengthKm": 8600,
+  "landings": [
+   {
+    "place": "Casablanca, Morocco",
+    "lat": 33.58831,
+    "lon": -7.61138,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2553604"
+   },
+   {
+    "place": "Libreville, Gabon",
+    "lat": 0.39241,
+    "lon": 9.45356,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2399697"
+   },
+   {
+    "place": "Dakhla, Western Sahara",
+    "lat": 23.68477,
+    "lon": -15.95798,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2463447"
+   },
+   {
+    "place": "Nouadhibou, Mauritania",
+    "lat": 20.94188,
+    "lon": -17.03842,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2377457"
+   },
+   {
+    "place": "Abidjan (Port-Bouët), Côte d'Ivoire",
+    "lat": 5.25677,
+    "lon": -3.96299,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2282335"
+   },
+   {
+    "place": "Lomé, Togo",
+    "lat": 6.12874,
+    "lon": 1.22154,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2365267"
+   },
+   {
+    "place": "Cotonou, Benin",
+    "lat": 6.36536,
+    "lon": 2.41833,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2394819"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 3,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 4,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 5,
+    "between": [
+     0,
+     1
+    ]
+   },
+   {
+    "landing": 6,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Only the landings are published, not where each spur leaves the trunk. A second part from Casablanca to Lisbon (814 km, 2022) is left out because its Portuguese landing was not found. Town points; Nouadhibou stands on a narrow peninsula that the check coastline simplifies."
+ },
+ {
+  "name": "SHARE",
+  "aliases": [
+   "Senegal Horn of Africa Regional Express Cable"
+  ],
+  "status": "in service",
+  "readyForService": "2022",
+  "sourceUrl": "https://subtelforum.com/hmn-tech-completes-marine-installation-of-share-cable/",
+  "sourceKind": "press",
+  "lengthKm": 720,
+  "landings": [
+   {
+    "place": "Dakar, Senegal",
+    "lat": 14.6937,
+    "lon": -17.44406,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2253354"
+   },
+   {
+    "place": "Palmarejo, Praia, Cabo Verde",
+    "lat": 14.9098,
+    "lon": -23.53053,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/11204800"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The report was written when laying ended and expected service in early 2022; a November 2026 review (https://telecomtrustconsulting.com/blog/cabo-verde-around-the-world-in-60-islands/) says it works and shares the beach and station of WACS in Praia. Town points."
+ },
+ {
+  "name": "Unitel North Submarine Cable",
+  "aliases": [
+   "Sistema do Cabo Submarino Norte",
+   "UNSC"
+  ],
+  "status": "in service",
+  "readyForService": "2023-02",
+  "sourceUrl": "https://www.menosfios.com/cabo-submarino-de-fibra-optica-melhora-acesso-a-internet-em-cabinda/",
+  "sourceKind": "press",
+  "lengthKm": 1145,
+  "landings": [
+   {
+    "place": "Cacongo, Angola",
+    "lat": -5.23864,
+    "lon": 12.14428,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2243181"
+   },
+   {
+    "place": "N'Zeto, Angola",
+    "lat": -7.228,
+    "lon": 12.86956,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2239001"
+   },
+   {
+    "place": "Cabinda, Angola",
+    "lat": -5.56198,
+    "lon": 12.19476,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2243271"
+   },
+   {
+    "place": "Soyo, Angola",
+    "lat": -6.1349,
+    "lon": 12.36894,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2236967"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Two separate sea cables that pass the mouth of the Congo River: Cacongo to N'Zeto and Cabinda to Soyo. The stated length is much more than the two sea sections need, so it may include land fibre. Town points; the beaches are not named in the source."
+ }
+]

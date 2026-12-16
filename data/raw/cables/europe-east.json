@@ -1,0 +1,1012 @@
+[
+ {
+  "name": "IONIAN",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2023-04",
+  "lengthKm": 320,
+  "sourceUrl": "https://islalink.com/ionian/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Crotone, Italy",
+    "lat": 39.0808,
+    "lon": 17.1276,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2524881"
+   },
+   {
+    "place": "Preveza, Greece",
+    "lat": 38.9562,
+    "lon": 20.7505,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/254698"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "The cable comes ashore on beaches at the two towns whose names the operator does not give, so the towns are marked. The operator gives both March and April 2023 as the start of service."
+ },
+ {
+  "name": "Italy-Greece 1",
+  "aliases": [
+   "IG1",
+   "IG-1"
+  ],
+  "status": "in service",
+  "readyForService": "1995",
+  "lengthKm": 169,
+  "sourceUrl": "https://www.submarinenetworks.com/en/systems/intra-europe/ig1",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Otranto, Italy",
+    "lat": 40.1479,
+    "lon": 18.4868,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3171785"
+   },
+   {
+    "place": "Aetos, Thesprotia, Greece",
+    "lat": 39.6783,
+    "lon": 20.0586,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/260649"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Equipment upgraded in 2022. The Greek end is the Aetos on the Thesprotia coast opposite Corfu; several other Greek places share the name."
+ },
+ {
+  "name": "OTEGLOBE Kokkini-Bari",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2004-06",
+  "lengthKm": 350,
+  "sourceUrl": "https://www.submarinenetworks.com/en/systems/intra-europe/oteglobe-kokkini-bari",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Kokkini, Corfu, Greece",
+    "lat": 39.6092,
+    "lon": 19.815,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2463667"
+   },
+   {
+    "place": "Bari, Italy",
+    "lat": 41.1207,
+    "lon": 16.8698,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3182351"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Two cables of about 350 km between the same two places, drawn once. Kokkini is a village 2 km from the west coast of Corfu; the beach is not named in the source, so the village is marked."
+ },
+ {
+  "name": "APOLLO East and West",
+  "aliases": [
+   "APOLLO-EAST",
+   "APOLLO-WEST"
+  ],
+  "status": "in service",
+  "readyForService": "2025-05",
+  "lengthKm": 335,
+  "sourceUrl": "https://www.grid-telecom.com/nea/anakoinoseis/grid-telecom-establish-crete-leading-mediterranean-digital-hub",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Pachi, Megara, Greece",
+    "lat": 37.9754,
+    "lon": 23.3624,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/256193"
+   },
+   {
+    "place": "Korakia, Crete, Greece",
+    "lat": 35.4096,
+    "lon": 24.9275,
+    "precision": "beach",
+    "coordinateSource": "https://www.geonames.org/8559773"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Two fibre cables on separate routes between the same two places, drawn once. They run beside the Attica to Crete power link. Landing places from a trade page and the operator; the length is that of one cable, worked out from the operator's total."
+ },
+ {
+  "name": "MINOAS East and West",
+  "aliases": [
+   "MINOAS-EAST",
+   "MINOAS-WEST"
+  ],
+  "status": "in service",
+  "readyForService": "2021",
+  "lengthKm": 135,
+  "sourceUrl": "https://www.grid-telecom.com/nea/anakoinoseis/grid-telecom-places-crete-international-broadband-maps",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Neapoli Voion, Laconia, Greece",
+    "lat": 36.5115,
+    "lon": 23.0603,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/256588"
+   },
+   {
+    "place": "Nopigeia, Chania, Crete, Greece",
+    "lat": 35.5036,
+    "lon": 23.713,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/256360"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Two fibre cables, drawn once, that run beside the Peloponnese to Crete power link. The landing places and the year are those of the power link, which the same company group built; it started in July 2021."
+ },
+ {
+  "name": "MedNautilus",
+  "aliases": [
+   "Med Nautilus"
+  ],
+  "status": "in service",
+  "readyForService": "2001",
+  "lengthKm": 5729,
+  "sourceUrl": "https://www.tisparkle.com/sites/en/files/2026-11/Sparkle%20Greece%20Data%20Centers%20Leaflet.pdf",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Catania, Italy",
+    "lat": 37.4922,
+    "lon": 15.0704,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2525068"
+   },
+   {
+    "place": "Chania, Crete, Greece",
+    "lat": 35.5112,
+    "lon": 24.0292,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/260114"
+   },
+   {
+    "place": "Agia Marina, Koropi, Greece",
+    "lat": 37.8204,
+    "lon": 23.8442,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/9036676"
+   },
+   {
+    "place": "Istanbul, Turkey",
+    "lat": 41.0138,
+    "lon": 28.9497,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/745044"
+   },
+   {
+    "place": "Haifa, Israel",
+    "lat": 32.813,
+    "lon": 34.9993,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/294801"
+   },
+   {
+    "place": "Tel Aviv, Israel",
+    "lat": 32.0809,
+    "lon": 34.7806,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/293397"
+   },
+   {
+    "place": "Pentaskhinos, Cyprus",
+    "lat": 34.7501,
+    "lon": 33.412,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/146195"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  "branches": [
+   {
+    "landing": 6,
+    "between": [
+     1,
+     4
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Connections follow the owner's 2026 network map, simplified: Istanbul has a second leg that joins the line to Haifa. The stations are in Koropi, Istanbul, Tel Aviv, Haifa and Catania, but the beaches are not named, so the towns are marked, and for Koropi the only coast of its municipality, Agia Marina."
+ },
+ {
+  "name": "JONAH",
+  "aliases": [
+   "Bezeq International Optical System"
+  ],
+  "status": "in service",
+  "readyForService": "2012-01",
+  "lengthKm": 2300,
+  "sourceUrl": "https://www.submarinenetworks.com/en/systems/asia-europe-africa/jonah",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Tel Aviv, Israel",
+    "lat": 32.0809,
+    "lon": 34.7806,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/293397"
+   },
+   {
+    "place": "Bari, Italy",
+    "lat": 41.1207,
+    "lon": 16.8698,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/3182351"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "A newspaper confirmed it as one of three cables serving Israel in January 2026. The beaches are not named, so the cities are marked."
+ },
+ {
+  "name": "Exelera North",
+  "aliases": [
+   "Tamares",
+   "Tamares Cable",
+   "Tamares Telecom"
+  ],
+  "status": "in service",
+  "readyForService": "2012",
+  "sourceUrl": "https://www.exelera.net/en/data-centers-and-landing-stations/",
+  "sourceKind": "operator",
+  "landings": [
+   {
+    "place": "Tirat Carmel, Israel",
+    "lat": 32.7602,
+    "lon": 34.9687,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/293308"
+   },
+   {
+    "place": "Paphos, Cyprus",
+    "lat": 34.7768,
+    "lon": 32.4245,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/146214"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "The operator says the cable starts at its Tirat Carmel station and runs to Cyprus, where it has a station in Paphos; the exact beach is not given. Traffic continues to Marseille in other cables. A newspaper confirmed it in service in January 2026."
+ },
+ {
+  "name": "HAWK",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "2011",
+  "lengthKm": 3400,
+  "sourceUrl": "https://www.submarinenetworks.com/en/systems/asia-europe-africa/hawk",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Marseille, France",
+    "lat": 43.297,
+    "lon": 5.3811,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/2995469"
+   },
+   {
+    "place": "Alexandria, Egypt",
+    "lat": 31.2018,
+    "lon": 29.9158,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/361058"
+   },
+   {
+    "place": "Geroskipou, Cyprus",
+    "lat": 34.7394,
+    "lon": 32.4374,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6464908"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "FLAG, the owner, lists it among its cables in 2026. The Cyprus station stands in Geroskipou; its coastal strip is marked. Marseille and Alexandria are marked at the city."
+ },
+ {
+  "name": "UGARIT",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "1995-02",
+  "lengthKm": 239,
+  "sourceUrl": "https://en.wikipedia.org/wiki/UGARIT",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Pentaskhinos, Cyprus",
+    "lat": 34.7501,
+    "lon": 33.412,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/146195"
+   },
+   {
+    "place": "Tartus, Syria",
+    "lat": 34.889,
+    "lon": 35.8866,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/163345"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Reports of September 2026 say it is in service and was upgraded in 2025; a successor is planned for 2028."
+ },
+ {
+  "name": "CADMOS",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "1995-09",
+  "lengthKm": 230,
+  "sourceUrl": "https://en.wikipedia.org/wiki/CADMOS",
+  "sourceKind": "encyclopedia",
+  "landings": [
+   {
+    "place": "Pentaskhinos, Cyprus",
+    "lat": 34.7501,
+    "lon": 33.412,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/146195"
+   },
+   {
+    "place": "Ras Beirut, Beirut, Lebanon",
+    "lat": 33.894,
+    "lon": 35.476,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/6274904"
+   },
+   {
+    "place": "Jdeideh, Lebanon",
+    "lat": 33.8906,
+    "lon": 35.5664,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/279854"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "branches": [
+   {
+    "landing": 2,
+    "between": [
+     0,
+     1
+    ]
+   }
+  ],
+  "confidence": "medium",
+  "note": "Past its design life; its successor CADMOS-2 was still being laid in November 2026. The operator lists two ends in Lebanon, at Ras Beirut and Jdeideh; how the cable divides is not stated, so the second is drawn as a branch."
+ },
+ {
+  "name": "Caucasus Cable System",
+  "aliases": [
+   "CCS"
+  ],
+  "status": "in service",
+  "readyForService": "2008-11",
+  "lengthKm": 1182,
+  "sourceUrl": "https://www.submarinenetworks.com/en/systems/intra-europe/caucasus-cable-system",
+  "sourceKind": "press",
+  "landings": [
+   {
+    "place": "Balchik, Bulgaria",
+    "lat": 43.4217,
+    "lon": 28.1585,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/733515"
+   },
+   {
+    "place": "Poti, Georgia",
+    "lat": 42.1427,
+    "lon": 41.6738,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/612366"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "high",
+  "note": "Capacity is on sale at Balchik in 2026. The beaches are not named, so the towns are marked."
+ },
+ {
+  "name": "KAFOS",
+  "aliases": [
+   "Black Sea Fibre Optic System",
+   "Karadeniz Fiber Optik Sistemi"
+  ],
+  "status": "in service",
+  "readyForService": "1997",
+  "lengthKm": 504,
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Büyükdere, Istanbul, Turkey",
+    "lat": 41.1605,
+    "lon": 29.0415,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/750214"
+   },
+   {
+    "place": "İğneada, Turkey",
+    "lat": 41.8744,
+    "lon": 27.9839,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/745394"
+   },
+   {
+    "place": "Varna, Bulgaria",
+    "lat": 43.2191,
+    "lon": 27.9102,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/726050"
+   },
+   {
+    "place": "Mangalia, Romania",
+    "lat": 43.8162,
+    "lon": 28.5766,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/673921"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "confidence": "high",
+  "note": "The regulator lists three sections between these four places in 2026. It also gives January 2021 as the start of service, but other sources say 1997, so 2021 is probably a renewal. The beaches are not named, so the towns are marked; at Istanbul the cable ends on the Bosphorus."
+ },
+ {
+  "name": "Turcyos-1",
+  "aliases": [
+   "TURCYOS I"
+  ],
+  "status": "in service",
+  "readyForService": "1994",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Bozyazı, Turkey",
+    "lat": 36.1082,
+    "lon": 32.9611,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/320552"
+   },
+   {
+    "place": "Kyrenia (Girne), Cyprus",
+    "lat": 35.3363,
+    "lon": 33.3173,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/146412"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the towns are marked. Türk Telekom gives 1994 as the start of service, an encyclopedia gives July 1991."
+ },
+ {
+  "name": "Turcyos-2",
+  "aliases": [
+   "TURCYOS II"
+  ],
+  "status": "in service",
+  "readyForService": "2011",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Samandağ, Turkey",
+    "lat": 36.0801,
+    "lon": 35.976,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/301975"
+   },
+   {
+    "place": "Trikomo (İskele), Cyprus",
+    "lat": 35.274,
+    "lon": 33.9161,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/19745"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026. Türk Telekom described the Cyprus end in 2011 as Famagusta, about 17 km further south. The shore beside Trikomo is marked, because the town lies 3 km inland."
+ },
+ {
+  "name": "TURMEOS",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Ataköy, Istanbul, Turkey",
+    "lat": 40.9835,
+    "lon": 28.8503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7627068"
+   },
+   {
+    "place": "Mürefte, Turkey",
+    "lat": 40.6681,
+    "lon": 27.2464,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/741433"
+   },
+   {
+    "place": "Yeniköy, Ezine, Turkey",
+    "lat": 39.934,
+    "lon": 26.1645,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7116414"
+   },
+   {
+    "place": "Küçükkuyu, Turkey",
+    "lat": 39.5489,
+    "lon": 26.6053,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/305894"
+   },
+   {
+    "place": "Karaburun, İzmir, Turkey",
+    "lat": 38.6364,
+    "lon": 26.5109,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/310200"
+   },
+   {
+    "place": "Zeytineli, Turkey",
+    "lat": 38.1889,
+    "lon": 26.4864,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/295919"
+   },
+   {
+    "place": "Kuşadası, Turkey",
+    "lat": 37.8601,
+    "lon": 27.2571,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/305359"
+   },
+   {
+    "place": "Turgutreis, Turkey",
+    "lat": 37.0138,
+    "lon": 27.2589,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/309235"
+   },
+   {
+    "place": "Datça, Turkey",
+    "lat": 36.7378,
+    "lon": 27.6842,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/317543"
+   },
+   {
+    "place": "Turunç, Turkey",
+    "lat": 36.7737,
+    "lon": 28.2482,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/298735"
+   }
+  ],
+  "trunk": [],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "confidence": "medium",
+  "note": "A coastal chain in sections S1 to S5; the two gaps, Yeniköy to Küçükkuyu and Karaburun to Zeytineli, are on land. Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given. For Zeytineli, which lies inland, its bay is marked. Yeniköy is taken to be the village on the Aegean shore opposite Bozcaada."
+ },
+ {
+  "name": "ITUR Re-Design",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Ataköy, Istanbul, Turkey",
+    "lat": 40.9835,
+    "lon": 28.8503,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7627068"
+   },
+   {
+    "place": "Marmara Ereğlisi, Turkey",
+    "lat": 40.9691,
+    "lon": 27.955,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/741725"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given. This is a line inside the Sea of Marmara, not the former ITUR cable to Ukraine and Russia."
+ },
+ {
+  "name": "Batı Akdeniz Dantel",
+  "aliases": [
+   "West Mediterranean festoon (Turkey)"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Turunç, Turkey",
+    "lat": 36.7737,
+    "lon": 28.2482,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/298735"
+   },
+   {
+    "place": "Dalaman, Turkey",
+    "lat": 36.6959,
+    "lon": 28.7926,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/308664"
+   },
+   {
+    "place": "Fethiye, Turkey",
+    "lat": 36.6404,
+    "lon": 29.1276,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/314967"
+   },
+   {
+    "place": "Kaş, Turkey",
+    "lat": 36.2018,
+    "lon": 29.6377,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/308948"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given. Dalaman lies 9 km inland, so Kayacık, a village near its shore, is marked; the true place may be up to about 10 km away."
+ },
+ {
+  "name": "Orta Akdeniz Dantel",
+  "aliases": [
+   "Central Mediterranean festoon (Turkey)"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Antalya, Turkey",
+    "lat": 36.9081,
+    "lon": 30.6956,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/323777"
+   },
+   {
+    "place": "Alanya, Turkey",
+    "lat": 36.5438,
+    "lon": 31.9998,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/324190"
+   },
+   {
+    "place": "Bozyazı, Turkey",
+    "lat": 36.1082,
+    "lon": 32.9611,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/320552"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given."
+ },
+ {
+  "name": "Ege-II",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Bodrum, Turkey",
+    "lat": 37.0383,
+    "lon": 27.4292,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/320995"
+   },
+   {
+    "place": "Datça, Turkey",
+    "lat": 36.7378,
+    "lon": 27.6842,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/317543"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given. It may reach the Datça peninsula on its north shore, not at the town."
+ },
+ {
+  "name": "Bozcaada-I",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Bozcaada, Turkey",
+    "lat": 39.835,
+    "lon": 26.0697,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/320700"
+   },
+   {
+    "place": "Yeniköy, Ezine, Turkey",
+    "lat": 39.934,
+    "lon": 26.1645,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/7116414"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given. Yeniköy is taken to be the village on the shore opposite the island."
+ },
+ {
+  "name": "Ayvalık–Küçükkuyu",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Ayvalık, Turkey",
+    "lat": 39.3193,
+    "lon": 26.6934,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/322673"
+   },
+   {
+    "place": "Küçükkuyu, Turkey",
+    "lat": 39.5489,
+    "lon": 26.6053,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/305894"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given."
+ },
+ {
+  "name": "Mudanya Körfez-I",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Armutlu, Turkey",
+    "lat": 40.5194,
+    "lon": 28.8281,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/751881"
+   },
+   {
+    "place": "Mudanya, Turkey",
+    "lat": 40.3752,
+    "lon": 28.8838,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/741487"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given."
+ },
+ {
+  "name": "Bursa–Tekirdağ",
+  "aliases": [
+   "Bursa - Tekirdağ Bağlantısı"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/6f101a20-010a-4295-bd1c-688a69e96da5.pdf",
+  "sourceKind": "regulator",
+  "landings": [
+   {
+    "place": "Narlı, Balıkesir, Turkey",
+    "lat": 40.4747,
+    "lon": 27.6907,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/741338"
+   },
+   {
+    "place": "Paşalimanı Island, Turkey",
+    "lat": 40.4892,
+    "lon": 27.6077,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/740691"
+   },
+   {
+    "place": "Avşa Island, Turkey",
+    "lat": 40.501,
+    "lon": 27.495,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/738615"
+   },
+   {
+    "place": "Marmara Island, Turkey",
+    "lat": 40.5863,
+    "lon": 27.5554,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/741730"
+   },
+   {
+    "place": "Hoşköy, Turkey",
+    "lat": 40.7136,
+    "lon": 27.3132,
+    "precision": "town",
+    "coordinateSource": "https://www.geonames.org/745510"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "confidence": "medium",
+  "note": "Ends as listed by the Turkish regulator in 2026; the beaches are not named, so the towns are marked. The year is not given. Avşa is on its island, which the coastline used for the distance check leaves out."
+ }
+]

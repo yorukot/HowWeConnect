@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Marika",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.openstreetmap.org/way/804551780",
+  "sourceKind": "map",
+  "landings": [
+   {
+    "place": "Järsö, Lemland, Åland",
+    "lat": 60.0264,
+    "lon": 20.0055,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/804551876"
+   },
+   {
+    "place": "Klobbonskär, Föglö, Åland",
+    "lat": 59.9553,
+    "lon": 20.288,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/804551780"
+   },
+   {
+    "place": "Gyltö, Korpo, Finland",
+    "lat": 60.1158,
+    "lon": 21.4627,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/804551780"
+   }
+  ],
+  "trunk": [
+   0,
+   1,
+   2
+  ],
+  "confidence": "medium",
+  "note": "Taken from the cable as mapped in OpenStreetMap, which names it and shows it in two parts that meet on islets south of Föglö. Place names from GeoNames. No page about the cable was found, so start year and operator are open."
+ },
+ {
+  "name": "Corse: Calvi–L'Île-Rousse",
+  "aliases": [
+   "CORSE"
+  ],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://emodnet.ec.europa.eu/en/human-activities",
+  "sourceKind": "map",
+  "landings": [
+   {
+    "place": "Calvi, Corsica, France",
+    "lat": 42.5692,
+    "lon": 8.7587,
+    "precision": "beach",
+    "coordinateSource": "https://emodnet.ec.europa.eu/en/human-activities"
+   },
+   {
+    "place": "L'Île-Rousse, Corsica, France",
+    "lat": 42.6383,
+    "lon": 8.93,
+    "precision": "beach",
+    "coordinateSource": "https://emodnet.ec.europa.eu/en/human-activities"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Taken from the layer SIGCables of EMODnet Human Activities (emodnet:sigcables/10), which names it CORSE and lists it as in use. The layer is old, so present use is less certain than its place."
+ },
+ {
+  "name": "New T&T Domestic Cable 2001",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.openstreetmap.org/way/857055747",
+  "sourceKind": "map",
+  "landings": [
+   {
+    "place": "Cheung Sha, Lantau, Hong Kong",
+    "lat": 22.231,
+    "lon": 113.9426,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/857055747"
+   },
+   {
+    "place": "Chung Hom Kok, Hong Kong",
+    "lat": 22.2127,
+    "lon": 114.2044,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/857055747"
+   }
+  ],
+  "trunk": [
+   0,
+   1
+  ],
+  "confidence": "medium",
+  "note": "Taken from the cable as mapped in OpenStreetMap. Place names from GeoNames. New T&T is now part of HKBN. No page about the cable was found; the 2001 in its name is not taken as its start year."
+ },
+ {
+  "name": "Vector Waiheke Island Submarine Cable",
+  "aliases": [],
+  "status": "in service",
+  "readyForService": "unknown",
+  "sourceUrl": "https://www.openstreetmap.org/way/1000933012",
+  "sourceKind": "map",
+  "landings": [
+   {
+    "place": "Eastern Beach, Auckland, New Zealand",
+    "lat": -36.8707,
+    "lon": 174.9121,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/1000933012"
+   },
+   {
+    "place": "Surfdale, Waiheke Island, New Zealand",
+    "lat": -36.7937,
+    "lon": 175.0232,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/1000933012"
+   },
+   {
+    "place": "Maraetai, New Zealand",
+    "lat": -36.8812,
+    "lon": 175.0509,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/1000933017"
+   },
+   {
+    "place": "Omiha, Waiheke Island, New Zealand",
+    "lat": -36.8341,
+    "lon": 175.0835,
+    "precision": "beach",
+    "coordinateSource": "https://www.openstreetmap.org/way/1000933017"
+   }
+  ],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "confidence": "medium",
+  "note": "Two crossings of one owner, taken from the cables as mapped in OpenStreetMap. Place names from GeoNames. No page with a start year was found."
+ }
+]

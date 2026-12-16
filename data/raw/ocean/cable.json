@@ -1,0 +1,1731 @@
+{
+  "title": "Submarine cable and optical fiber: dimensions for modelling, and the physics behind Step 03",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. The dimensions of the first version have not changed. Open: mass, strength and wire diameters of the exact cable; thickness of its copper; core diameter of the fiber.",
+  "conventions": [
+    "status \"published\": printed in the source. \"measured in the drawing\": read from the vector drawing of figure 2.4, which is life-size (17 mm is 17.00 mm there). \"seen in the photograph\": no number in the source. \"our calculation\". \"our decision\": no document gives the number, the note says why this one.",
+    "source is an id in data/sources/ocean-cable.json. Two ids are in other files of that folder: nist-speed-of-light in connectivity-panel.json, fcc-da-22-141 in ocean-pacific-light.json.",
+    "The model is generic: no maker's name, print or logo on it."
+  ],
+  "deepWater": {
+    "id": "lw-17",
+    "name": "Lightweight cable (LW) for deep water, 17 mm",
+    "basis": "One documented family of cables, drawn life-size with its diameters by L. Hagadorn in the ICPC/UNEP-WCMC report of 2009, figure 2.4. The figure does not name the maker.",
+    "where": "Laid on the surface of the seabed, below about 1,000 to 1,500 m.",
+    "lengthOfModel": {
+      "value": 300,
+      "unit": "mm",
+      "status": "our decision",
+      "source": null,
+      "note": "free; straight piece, the end cut back in steps as in cutBack"
+    },
+    "layersOutsideToInside": [
+      {
+        "id": "sheath",
+        "label": "Outer protection",
+        "material": "polyethylene, natural (undyed), one extruded tube",
+        "outerDiameter": {
+          "value": 17.0,
+          "unit": "mm",
+          "status": "published",
+          "source": "icpc-unep-2009-fig24"
+        },
+        "innerDiameter": {
+          "value": 7.8,
+          "unit": "mm",
+          "status": "published",
+          "source": "icpc-unep-2009-fig24",
+          "note": "sits directly on the composite conductor"
+        },
+        "thickness": {
+          "value": 4.6,
+          "unit": "mm",
+          "status": "our calculation",
+          "source": "icpc-unep-2009-fig24",
+          "note": "(17.0 - 7.8) / 2. The drawing itself shows 9.0 mm for the conductor, against its own label; we follow the label."
+        },
+        "colorHex": {
+          "value": "#E9E3D8",
+          "unit": "sRGB",
+          "status": "our decision",
+          "source": "icpc-unep-2009-fig23",
+          "note": "milky, slightly translucent white in the photograph of the 17 mm cable. Other makers deliver a black outer skin."
+        },
+        "function": "electrical insulation of the conductor against the sea, and protection"
+      },
+      {
+        "id": "bond",
+        "material": "thin adhesive layer between copper and polyethylene",
+        "visible": false,
+        "thickness": {
+          "value": [
+            0.05,
+            0.4
+          ],
+          "unit": "mm",
+          "status": "published",
+          "source": "hengtong-wo2021003805",
+          "note": "range of another maker. Not modelled."
+        }
+      },
+      {
+        "id": "copper",
+        "label": "Copper conductor",
+        "material": "copper tape formed to a tube, seam welded lengthwise, drawn down onto the steel wires",
+        "outerDiameter": {
+          "value": 7.8,
+          "unit": "mm",
+          "status": "published",
+          "source": "icpc-unep-2009-fig24",
+          "note": "label \"composite conductor\": copper tube with the steel wires in it"
+        },
+        "innerDiameter": {
+          "value": 7.06,
+          "unit": "mm",
+          "status": "our calculation",
+          "source": null,
+          "note": "circle around the outer steel wires. Between the wires the copper is pressed into the valleys."
+        },
+        "thicknessOverWires": {
+          "value": 0.37,
+          "unit": "mm",
+          "status": "our calculation",
+          "source": null,
+          "note": "follows from 7.8 mm and the wire diameters. Not published for this design."
+        },
+        "thicknessOfTapeElsewhere": {
+          "value": [
+            0.4,
+            0.7
+          ],
+          "unit": "mm",
+          "status": "published",
+          "source": "hengtong-cn111897070",
+          "note": "welded tubes of submarine cables in general"
+        },
+        "drawDown": {
+          "value": [
+            10,
+            30
+          ],
+          "unit": "percent",
+          "status": "published",
+          "source": "hengtong-wo2021003805",
+          "note": "another maker"
+        },
+        "seam": {
+          "kind": "one straight longitudinal weld, parallel to the axis",
+          "status": "published",
+          "source": "hengtong-wo2021003805",
+          "visibleWidth": {
+            "value": 0.6,
+            "unit": "mm",
+            "status": "our decision",
+            "source": null,
+            "note": "very faint line, slightly duller; after drawing nearly invisible"
+          }
+        },
+        "colorHex": {
+          "value": "#C9805A",
+          "unit": "sRGB",
+          "status": "our decision",
+          "source": "icpc-unep-2009-fig23",
+          "note": "clean, satin, pinkish copper"
+        },
+        "function": "carries the direct current for the amplifiers, and keeps hydrogen out"
+      },
+      {
+        "id": "wires-outer",
+        "label": "Strength members",
+        "material": "high-strength steel wires, two diameters in turn",
+        "wires": [
+          {
+            "count": {
+              "value": 8,
+              "unit": "wires",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "diameter": {
+              "value": 1.32,
+              "unit": "mm",
+              "status": "our decision",
+              "source": "icpc-unep-2009-fig24",
+              "note": "drawn 1.40; reduced so that neighbours touch but do not cross"
+            },
+            "radiusOfCentres": {
+              "value": 2.87,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null
+            },
+            "firstAngle": {
+              "value": 22.5,
+              "unit": "degrees",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "position": "in the valleys between the inner wires"
+          },
+          {
+            "count": {
+              "value": 8,
+              "unit": "wires",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "diameter": {
+              "value": 0.98,
+              "unit": "mm",
+              "status": "our decision",
+              "source": "icpc-unep-2009-fig24",
+              "note": "drawn 1.00"
+            },
+            "radiusOfCentres": {
+              "value": 3.04,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null
+            },
+            "firstAngle": {
+              "value": 0,
+              "unit": "degrees",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "position": "on the crowns of the inner wires"
+          }
+        ],
+        "total": {
+          "value": 16,
+          "unit": "wires",
+          "status": "published",
+          "source": "subcom-us11977267",
+          "note": "SubCom gives 16 for the outer layer of a conventional undersea cable; the drawing of 2009 and the ITU manual show 8 large and 8 small"
+        },
+        "lay": {
+          "hand": {
+            "value": "left (S)",
+            "unit": "direction",
+            "status": "seen in the photograph",
+            "source": "icpc-unep-2009-fig23",
+            "note": "seen from the side the wires run from upper left to lower right. Photograph of the cable of another maker (SL)."
+          },
+          "length": {
+            "value": 120,
+            "unit": "mm",
+            "status": "our decision",
+            "source": "hengtong-wo2021003805",
+            "note": "the same for both layers, otherwise the outer wires could not lie in the valleys. 17 times the strand; another maker gives 10 to 30 times."
+          },
+          "angle": {
+            "value": 8.5,
+            "unit": "degrees",
+            "status": "our calculation",
+            "source": null,
+            "note": "large outer wires; about 8 degrees in the photograph"
+          }
+        },
+        "colorHex": {
+          "value": "#6E6A66",
+          "unit": "sRGB",
+          "status": "our decision",
+          "source": "icpc-unep-2009-fig23",
+          "note": "dark gray with bright edges, dull from the phosphate coating and the blocking compound"
+        }
+      },
+      {
+        "id": "wires-inner",
+        "label": "Strength members",
+        "material": "high-strength steel wires",
+        "wires": [
+          {
+            "count": {
+              "value": 8,
+              "unit": "wires",
+              "status": "published",
+              "source": "subcom-us11977267",
+              "note": "also in the drawing"
+            },
+            "diameter": {
+              "value": 1.4,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "radiusOfCentres": {
+              "value": 1.85,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null
+            },
+            "firstAngle": {
+              "value": 0,
+              "unit": "degrees",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "position": "touching the steel tube; neighbours almost touch and form an arch (vault) that takes the pressure of the water"
+          }
+        ],
+        "lay": {
+          "hand": {
+            "value": "left (S)",
+            "unit": "direction",
+            "status": "our decision",
+            "source": null,
+            "note": "the same as the outer layer"
+          },
+          "length": {
+            "value": 120,
+            "unit": "mm",
+            "status": "our decision",
+            "source": null
+          },
+          "angle": {
+            "value": 5.5,
+            "unit": "degrees",
+            "status": "our calculation",
+            "source": null
+          }
+        }
+      },
+      {
+        "id": "blocking",
+        "material": "water-blocking compound in all gaps between the wires, e.g. polyurethane",
+        "visible": "only as a dull film in the valleys where the strand is exposed",
+        "evidence": {
+          "value": "polyurethane resin, or a two-component material of isocyanate and polyol",
+          "unit": "text",
+          "status": "published",
+          "source": [
+            "alcatel-us5125062",
+            "hengtong-wo2021003805"
+          ]
+        },
+        "colorHex": {
+          "value": "#4A4540",
+          "unit": "sRGB",
+          "status": "our decision",
+          "source": null
+        }
+      },
+      {
+        "id": "tube",
+        "label": "Steel tube",
+        "material": "stainless steel tube, seam welded by laser",
+        "outerDiameter": {
+          "value": 2.3,
+          "unit": "mm",
+          "status": "published",
+          "source": "icpc-unep-2009-fig24"
+        },
+        "innerDiameter": {
+          "value": 1.9,
+          "unit": "mm",
+          "status": "our decision",
+          "source": "hengtong-wo2021003805",
+          "note": "wall 0.2 mm; another maker gives 0.2 to 0.3 mm for larger tubes; the drawing shows a ring of 0.2 mm"
+        },
+        "colorHex": {
+          "value": "#B9BBBC",
+          "unit": "sRGB",
+          "status": "our decision",
+          "source": null
+        },
+        "function": "keeps pressure and water away from the fibers"
+      },
+      {
+        "id": "gel",
+        "material": "thixotropic jelly",
+        "evidence": {
+          "value": "thixotropic jelly",
+          "unit": "text",
+          "status": "published",
+          "source": "icpc-unep-2009-fig24"
+        },
+        "look": "clear to slightly cloudy; a film on the exposed fibers",
+        "colorHex": {
+          "value": "#E6E4DA",
+          "unit": "sRGB",
+          "status": "our decision",
+          "source": null,
+          "note": "translucent"
+        }
+      },
+      {
+        "id": "fibers",
+        "label": "Optical fibers",
+        "material": "silica glass with a double polymer coating and a thin layer of color",
+        "count": {
+          "value": 12,
+          "unit": "fibers",
+          "status": "our decision",
+          "source": "pldc-home",
+          "note": "six pairs, as built into the main trunk of the Pacific Light Cable Network. The cable of figure 2.4 is not that cable; the drawing shows 6 fibers, which we do not read as a statement."
+        },
+        "coatedDiameter": {
+          "value": 0.25,
+          "unit": "mm",
+          "status": "published",
+          "source": [
+            "lightera-scuba-125",
+            "subcom-us11977267"
+          ],
+          "note": "uncolored 0.240 to 0.250 mm in the data sheet; the layer of color adds a little"
+        },
+        "glassDiameter": {
+          "value": 0.125,
+          "unit": "mm",
+          "status": "published",
+          "source": [
+            "lightera-scuba-125",
+            "itu-g654-2024"
+          ]
+        },
+        "arrangement": "loose, slightly longer than the tube, in gentle irregular waves; no strict pattern",
+        "colors": {
+          "order": [
+            "blue",
+            "orange",
+            "green",
+            "brown",
+            "slate",
+            "white",
+            "red",
+            "black",
+            "yellow",
+            "violet",
+            "rose",
+            "aqua"
+          ],
+          "status": "published",
+          "source": "wikipedia-fiber-cable",
+          "note": "Color code EIA/TIA-598 for cables on land, positions 1 to 12. That a submarine cable uses the same order is our decision. The photograph shows blue, red, yellow and undyed fibers.",
+          "colorHex": {
+            "value": [
+              "#5F86AD",
+              "#CF8A50",
+              "#6F9A72",
+              "#8A6A50",
+              "#8B9196",
+              "#E8E5DC",
+              "#B9584F",
+              "#3A3836",
+              "#D6BC5E",
+              "#8B7AA3",
+              "#D4A0A0",
+              "#8DBDBB"
+            ],
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": null,
+            "note": "muted, so that the blue #2454E6 of the signal stays the only strong blue"
+          }
+        }
+      }
+    ],
+    "cutBack": {
+      "status": "our decision",
+      "basis": "Sequence as in the photograph: each layer ends a little before the one inside it. The lengths are free.",
+      "source": "icpc-unep-2009-fig23",
+      "stepsFromTheWholeCable": [
+        {
+          "layer": "sheath",
+          "length": 120,
+          "unit": "mm",
+          "edge": "square cut across, edge rounded by about 0.2 mm, fine lengthwise scratch on the surface, cut face slightly glossy from the knife"
+        },
+        {
+          "layer": "copper",
+          "length": 45,
+          "unit": "mm",
+          "edge": "cut with a wheel cutter: edge turned in very slightly, bright; wall visible as a thin ring of 0.4 to 0.7 mm"
+        },
+        {
+          "layer": "wires-outer",
+          "length": 40,
+          "unit": "mm",
+          "edge": "wires sawn off together, ends flat, light blue-gray, each with a tiny bevel or burr; wires stay in their lay"
+        },
+        {
+          "layer": "wires-inner",
+          "length": 35,
+          "unit": "mm",
+          "edge": "the same"
+        },
+        {
+          "layer": "tube",
+          "length": 30,
+          "unit": "mm",
+          "edge": "scored and snapped: clean thin edge"
+        },
+        {
+          "layer": "fibers",
+          "length": 30,
+          "unit": "mm",
+          "edge": "free ends of slightly different length, spread a little by their own stiffness, film of jelly near the tube"
+        }
+      ]
+    },
+    "massStrengthResistance": {
+      "warning": "No document gives mass, strength or resistance for this cable of 17 mm. The first three values are estimates from our own geometry. Do not show them as facts about a product.",
+      "massInAir": {
+        "value": 0.52,
+        "unit": "kg/m",
+        "status": "our calculation",
+        "source": null,
+        "note": "sum of the layers with usual densities: steel wires 232 g/m, copper 105 g/m, polyethylene 168 g/m, compound between the wires 3 g/m, steel tube, jelly and 12 fibers 13 g/m"
+      },
+      "massInSeawater": {
+        "value": 0.29,
+        "unit": "kg/m",
+        "status": "our calculation",
+        "source": null,
+        "note": "minus 227 mm2 of seawater of 1,027 kg/m3"
+      },
+      "resistance": {
+        "value": 1.2,
+        "unit": "ohm/km",
+        "status": "our calculation",
+        "source": null,
+        "note": "copper 11.8 mm2 and steel 29.6 mm2 in parallel. Published for real cables: about 1 ohm/km. Real copper walls are therefore probably thicker than 0.37 mm."
+      },
+      "steelCrossSection": {
+        "value": 29.6,
+        "unit": "mm2",
+        "status": "our calculation",
+        "source": null
+      },
+      "copperCrossSection": {
+        "value": 11.8,
+        "unit": "mm2",
+        "status": "our calculation",
+        "source": null
+      },
+      "strength": {
+        "value": null,
+        "unit": "kN",
+        "status": "not found",
+        "source": null,
+        "note": "use the published values of the comparison cables, with their names"
+      },
+      "comparisonCables": [
+        {
+          "cable": "Lightweight cable of 18 mm for more than 8,000 m, patent of Hengtong",
+          "strength": {
+            "value": 95,
+            "unit": "kN",
+            "status": "published",
+            "source": "hengtong-wo2021184771",
+            "note": "ultimate tensile strength"
+          },
+          "crush": {
+            "value": 20,
+            "unit": "kN",
+            "status": "published",
+            "source": "hengtong-wo2021184771"
+          }
+        },
+        {
+          "cable": "Conventional deep-sea cable, as described by Ocean Cable",
+          "strength": {
+            "value": 10,
+            "unit": "tonne-force, more than",
+            "status": "published",
+            "source": "occ-us4913516",
+            "note": "about 98 kN"
+          }
+        },
+        {
+          "cable": "Undersea cable during recovery, SubCom",
+          "strength": {
+            "value": 20000,
+            "unit": "lb, typically withstands",
+            "status": "published",
+            "source": "subcom-us11977267",
+            "note": "about 89 kN"
+          }
+        },
+        {
+          "cable": "Nexans URC-1 lightweight, 19 mm, without amplifiers and without copper tube",
+          "massInAir": {
+            "value": 0.65,
+            "unit": "kg/m",
+            "status": "published",
+            "source": "nexans-urc1"
+          },
+          "massInSeawater": {
+            "value": 0.4,
+            "unit": "kg/m",
+            "status": "published",
+            "source": "nexans-urc1"
+          },
+          "strength": {
+            "value": 60,
+            "unit": "kN",
+            "status": "published",
+            "source": "nexans-urc1"
+          }
+        },
+        {
+          "cable": "Hexatronic 10-ton SA, single armor, 22 mm, without amplifiers",
+          "massInAir": {
+            "value": 1.1,
+            "unit": "kg/m",
+            "status": "published",
+            "source": "hexatronic-sa"
+          },
+          "massInSeawater": {
+            "value": 0.8,
+            "unit": "kg/m",
+            "status": "published",
+            "source": "hexatronic-sa"
+          },
+          "strength": {
+            "value": 130,
+            "unit": "kN",
+            "status": "published",
+            "source": "hexatronic-sa"
+          }
+        },
+        {
+          "cable": "Hexatronic 25-ton DA, double armor, 28 mm, without amplifiers",
+          "massInAir": {
+            "value": 2.3,
+            "unit": "kg/m",
+            "status": "published",
+            "source": "hexatronic-da"
+          },
+          "massInSeawater": {
+            "value": 1.8,
+            "unit": "kg/m",
+            "status": "published",
+            "source": "hexatronic-da"
+          },
+          "strength": {
+            "value": 320,
+            "unit": "kN",
+            "status": "published",
+            "source": "hexatronic-da"
+          }
+        }
+      ]
+    },
+    "otherMakers": [
+      {
+        "what": "Southern Cross cable, across the Pacific",
+        "sheath": 17,
+        "copper": 8.3,
+        "tube": 2.3,
+        "unit": "mm",
+        "difference": "copper tube 8.3 instead of 7.8 mm",
+        "status": "published",
+        "source": "southern-cross-section"
+      },
+      {
+        "what": "Hengtong, 18 mm",
+        "sheath": 18,
+        "tube": 3.2,
+        "wires": [
+          1.68,
+          1.5,
+          1.1
+        ],
+        "unit": "mm",
+        "difference": "larger tube, an odd number of wires",
+        "status": "published",
+        "source": "hengtong-wo2021184771"
+      },
+      {
+        "what": "SubCom, many fibers",
+        "difference": "plastic tube (wall 0.38 mm) instead of steel; 8 inner and 16 outer wires as in our model",
+        "status": "published",
+        "source": "subcom-us11977267"
+      },
+      {
+        "what": "Ocean Cable (Japan), 17 mm, 1990",
+        "sheath": 17,
+        "copper": 8.4,
+        "tube": 3.3,
+        "wires": [
+          2.1,
+          0.7
+        ],
+        "unit": "mm",
+        "difference": "one layer of 8 large and 8 small wires; another type has three iron segments around the fibers",
+        "status": "published",
+        "source": "occ-us4913516"
+      },
+      {
+        "what": "Alcatel cable of the ANTARES telescope",
+        "sheath": 21,
+        "unit": "mm",
+        "difference": "thicker sheath, 48 fibers, 1 ohm/km",
+        "status": "published",
+        "source": "antares-2011"
+      },
+      {
+        "what": "Nexans URC-1",
+        "sheath": 19,
+        "unit": "mm",
+        "difference": "no copper tube: a short cable without amplifiers needs no current. Steel tube, polyethylene, one layer of galvanized wires, polyethylene",
+        "status": "published",
+        "source": "nexans-urc1"
+      }
+    ]
+  },
+  "armored": [
+    {
+      "id": "sa-31",
+      "name": "Single armor (SA)",
+      "core": "lw-17, unchanged, 17.0 mm",
+      "outerDiameter": {
+        "value": 31.0,
+        "unit": "mm",
+        "status": "published",
+        "source": "icpc-unep-2009-fig24"
+      },
+      "where": "Continental shelf and upper slope; ITU-T: more than 20 m to 1,500 m",
+      "layersOutsideToInside": [
+        {
+          "id": "serving",
+          "material": "black polypropylene yarn, wound in two layers and soaked in black compound (bitumen)",
+          "outerDiameter": {
+            "value": 31.0,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "innerDiameter": {
+            "value": 26.5,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "yarn": {
+            "bundleWidth": {
+              "value": 2.5,
+              "unit": "mm",
+              "status": "our decision",
+              "source": null
+            },
+            "lay": {
+              "value": "right (Z) outside, short lay, about 70 degrees to the axis",
+              "unit": "text",
+              "status": "our decision",
+              "source": null,
+              "note": "the photograph shows only a black, rough, fibrous surface"
+            }
+          },
+          "colorHex": {
+            "value": "#161514",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23"
+          }
+        },
+        {
+          "id": "armor",
+          "material": "galvanized steel wires",
+          "colorHex": {
+            "value": "#7C7A76",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23",
+            "note": "matte gray zinc, stained by the black compound"
+          },
+          "wires": {
+            "count": {
+              "value": 14,
+              "unit": "wires",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "diameter": {
+              "value": 4.6,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "radiusOfCentres": {
+              "value": 10.85,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "gapBetweenWires": {
+              "value": 0.08,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null,
+              "note": "filled with compound"
+            },
+            "lay": {
+              "hand": {
+                "value": "left (S)",
+                "unit": "direction",
+                "status": "seen in the photograph",
+                "source": "icpc-unep-2009-fig23",
+                "note": "both armor layers and the strand run the same way in the photograph"
+              },
+              "length": {
+                "value": 270,
+                "unit": "mm",
+                "status": "our decision",
+                "source": "icpc-unep-2009-fig23",
+                "note": "chosen for the angle in the photograph, about 14 degrees"
+              },
+              "angle": {
+                "value": 14.2,
+                "unit": "degrees",
+                "status": "our calculation",
+                "source": null
+              }
+            }
+          }
+        },
+        {
+          "id": "bedding",
+          "material": "textile yarn with compound between the core and the wires",
+          "thickness": {
+            "value": 0.05,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24",
+            "note": "the drawing leaves no room between core and wires. The photograph of another maker's cable shows a brown-gray ring of yarn and compound about 1.5 to 2.5 mm wide. Keep the diameters of the drawing, fill the gaps between core and wires with dark compound, and let some yarn stand out at the cut."
+          },
+          "evidence": {
+            "value": "textile yarn bedding over the jacket",
+            "unit": "text",
+            "status": "published",
+            "source": [
+              "att-us5329605",
+              "icpc-unep-2009-fig23"
+            ]
+          },
+          "colorHex": {
+            "value": "#5A5046",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23"
+          }
+        }
+      ]
+    },
+    {
+      "id": "da-46",
+      "name": "Double armor (DA)",
+      "core": "lw-17, unchanged, 17.0 mm",
+      "outerDiameter": {
+        "value": 46.0,
+        "unit": "mm",
+        "status": "published",
+        "source": "icpc-unep-2009-fig24"
+      },
+      "where": "Near the shore; ITU-T: 0 to 100 m (G.978, 2025), 0 to 20 m (manual of 2009)",
+      "layersOutsideToInside": [
+        {
+          "id": "serving",
+          "material": "black polypropylene yarn, wound in two layers and soaked in black compound (bitumen)",
+          "outerDiameter": {
+            "value": 46.0,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "innerDiameter": {
+            "value": 42.0,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "yarn": {
+            "bundleWidth": {
+              "value": 2.5,
+              "unit": "mm",
+              "status": "our decision",
+              "source": null
+            },
+            "lay": {
+              "value": "right (Z) outside, short lay, about 70 degrees to the axis",
+              "unit": "text",
+              "status": "our decision",
+              "source": null,
+              "note": "the photograph shows only a black, rough, fibrous surface"
+            }
+          },
+          "colorHex": {
+            "value": "#161514",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23"
+          }
+        },
+        {
+          "id": "armor-outer",
+          "material": "galvanized steel wires",
+          "colorHex": {
+            "value": "#7C7A76",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23",
+            "note": "matte gray zinc, stained by the black compound"
+          },
+          "wires": {
+            "count": {
+              "value": 15,
+              "unit": "wires",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "diameter": {
+              "value": 6.7,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "radiusOfCentres": {
+              "value": 17.67,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "gapBetweenWires": {
+              "value": 0.44,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null,
+              "note": "filled with compound"
+            },
+            "lay": {
+              "hand": {
+                "value": "left (S)",
+                "unit": "direction",
+                "status": "seen in the photograph",
+                "source": "icpc-unep-2009-fig23",
+                "note": "both armor layers and the strand run the same way in the photograph"
+              },
+              "length": {
+                "value": 445,
+                "unit": "mm",
+                "status": "our decision",
+                "source": "icpc-unep-2009-fig23",
+                "note": "chosen for the angle in the photograph, about 14 degrees"
+              },
+              "angle": {
+                "value": 14.0,
+                "unit": "degrees",
+                "status": "our calculation",
+                "source": null
+              }
+            }
+          }
+        },
+        {
+          "id": "serving-inner",
+          "material": "black polypropylene yarn, wound in two layers and soaked in black compound (bitumen)",
+          "outerDiameter": {
+            "value": 28.7,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "innerDiameter": {
+            "value": 26.5,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "yarn": {
+            "bundleWidth": {
+              "value": 2.5,
+              "unit": "mm",
+              "status": "our decision",
+              "source": null
+            },
+            "lay": {
+              "value": "right (Z) outside, short lay, about 70 degrees to the axis",
+              "unit": "text",
+              "status": "our decision",
+              "source": null,
+              "note": "the photograph shows only a black, rough, fibrous surface"
+            }
+          },
+          "colorHex": {
+            "value": "#161514",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23"
+          }
+        },
+        {
+          "id": "armor-inner",
+          "material": "galvanized steel wires",
+          "colorHex": {
+            "value": "#7C7A76",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23",
+            "note": "matte gray zinc, stained by the black compound"
+          },
+          "wires": {
+            "count": {
+              "value": 14,
+              "unit": "wires",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "diameter": {
+              "value": 4.6,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "radiusOfCentres": {
+              "value": 10.85,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "gapBetweenWires": {
+              "value": 0.08,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null,
+              "note": "filled with compound"
+            },
+            "lay": {
+              "hand": {
+                "value": "left (S)",
+                "unit": "direction",
+                "status": "seen in the photograph",
+                "source": "icpc-unep-2009-fig23",
+                "note": "both armor layers and the strand run the same way in the photograph"
+              },
+              "length": {
+                "value": 270,
+                "unit": "mm",
+                "status": "our decision",
+                "source": "icpc-unep-2009-fig23",
+                "note": "chosen for the angle in the photograph, about 14 degrees"
+              },
+              "angle": {
+                "value": 14.2,
+                "unit": "degrees",
+                "status": "our calculation",
+                "source": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sal-28",
+      "name": "Single armor, light (SAL)",
+      "core": "lw-17, unchanged, 17.0 mm",
+      "outerDiameter": {
+        "value": 28.0,
+        "unit": "mm",
+        "status": "published",
+        "source": "icpc-unep-2009-fig24"
+      },
+      "where": "Same family, between LW protected and SA. For comparison, not needed in the story.",
+      "layersOutsideToInside": [
+        {
+          "id": "serving",
+          "material": "black polypropylene yarn, wound in two layers and soaked in black compound (bitumen)",
+          "outerDiameter": {
+            "value": 28.0,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "innerDiameter": {
+            "value": 24.2,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "yarn": {
+            "bundleWidth": {
+              "value": 2.5,
+              "unit": "mm",
+              "status": "our decision",
+              "source": null
+            },
+            "lay": {
+              "value": "right (Z) outside, short lay, about 70 degrees to the axis",
+              "unit": "text",
+              "status": "our decision",
+              "source": null,
+              "note": "the photograph shows only a black, rough, fibrous surface"
+            }
+          },
+          "colorHex": {
+            "value": "#161514",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23"
+          }
+        },
+        {
+          "id": "armor",
+          "material": "galvanized steel wires",
+          "colorHex": {
+            "value": "#7C7A76",
+            "unit": "sRGB",
+            "status": "our decision",
+            "source": "icpc-unep-2009-fig23",
+            "note": "matte gray zinc, stained by the black compound"
+          },
+          "wires": {
+            "count": {
+              "value": 18,
+              "unit": "wires",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "diameter": {
+              "value": 3.5,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "radiusOfCentres": {
+              "value": 10.32,
+              "unit": "mm",
+              "status": "measured in the drawing",
+              "source": "icpc-unep-2009-fig24"
+            },
+            "gapBetweenWires": {
+              "value": -0.03,
+              "unit": "mm",
+              "status": "our calculation",
+              "source": null,
+              "note": "filled with compound"
+            },
+            "lay": {
+              "hand": {
+                "value": "left (S)",
+                "unit": "direction",
+                "status": "seen in the photograph",
+                "source": "icpc-unep-2009-fig23",
+                "note": "both armor layers and the strand run the same way in the photograph"
+              },
+              "length": {
+                "value": 255,
+                "unit": "mm",
+                "status": "our decision",
+                "source": "icpc-unep-2009-fig23",
+                "note": "chosen for the angle in the photograph, about 14 degrees"
+              },
+              "angle": {
+                "value": 14.3,
+                "unit": "degrees",
+                "status": "our calculation",
+                "source": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lwp-22.5",
+      "name": "Lightweight protected (LWP)",
+      "outerDiameter": {
+        "value": 22.5,
+        "unit": "mm",
+        "status": "published",
+        "source": "icpc-unep-2009-fig24"
+      },
+      "layersOutsideToInside": [
+        {
+          "id": "sheath-outer",
+          "material": "polyethylene, black",
+          "outerDiameter": {
+            "value": 22.5,
+            "unit": "mm",
+            "status": "published",
+            "source": "icpc-unep-2009-fig24"
+          },
+          "innerDiameter": {
+            "value": 17.8,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24"
+          }
+        },
+        {
+          "id": "metal-tape",
+          "material": "thin metal tape against fish bite and abrasion",
+          "thickness": {
+            "value": 0.4,
+            "unit": "mm",
+            "status": "measured in the drawing",
+            "source": "icpc-unep-2009-fig24",
+            "note": "with overlap, as drawn"
+          }
+        }
+      ],
+      "where": "Deep water with abrasion or fish bite. For comparison only."
+    }
+  ],
+  "armoredCutEnds": {
+    "status": "seen in the photograph",
+    "source": "icpc-unep-2009-fig23",
+    "steps": [
+      {
+        "layer": "serving",
+        "look": "glossy black, tarry, rope-like with stray fibers; held by a smooth black band at the cut",
+        "length": {
+          "value": 110,
+          "unit": "mm",
+          "status": "our decision",
+          "source": null
+        }
+      },
+      {
+        "layer": "armor",
+        "look": "matte gray, grainy zinc, dark lines of compound between the wires; sawn ends light blue-gray with parallel scratches and small burrs",
+        "length": {
+          "value": 70,
+          "unit": "mm",
+          "status": "our decision",
+          "source": null
+        }
+      },
+      {
+        "layer": "core",
+        "look": "the same 17 mm cable as in deep water, cut back as in deepWater.cutBack",
+        "length": {
+          "value": 120,
+          "unit": "mm",
+          "status": "our decision",
+          "source": null
+        }
+      }
+    ]
+  },
+  "depthAndBurial": {
+    "rangesItu": [
+      {
+        "type": "LW and LWP",
+        "depth": "more than 1,000 m"
+      },
+      {
+        "type": "SA",
+        "depth": "more than 20 m to 1,500 m"
+      },
+      {
+        "type": "DA",
+        "depth": "0 to 100 m"
+      },
+      {
+        "type": "RA, rock armor",
+        "depth": "0 to 20 m"
+      }
+    ],
+    "rangesItuSource": {
+      "status": "published",
+      "source": "itu-g978-2025",
+      "reference": "Table 1"
+    },
+    "example": {
+      "cable": "ANTARES, off Toulon",
+      "DA": "less than 27 m",
+      "SA": "27 to 422 m",
+      "LWP": "422 to 2,300 m",
+      "LW": "more than 2,300 m",
+      "status": "published",
+      "source": "antares-2011"
+    },
+    "buried": {
+      "value": [
+        0,
+        1500
+      ],
+      "unit": "m of water, commonly from the coast down to about 1,000 to 1,500 m",
+      "status": "published",
+      "source": "icpc-unep-2009-text"
+    },
+    "burialDepth": {
+      "value": [
+        0.5,
+        2
+      ],
+      "unit": "m below the seabed, typical trench of a plough",
+      "status": "published",
+      "source": "icpc-biodiversity-2025"
+    },
+    "onTheSeabed": {
+      "value": 1500,
+      "unit": "m, below about this depth cables lie on the seabed",
+      "status": "published",
+      "source": "icpc-unep-2009-text"
+    },
+    "outerDiameters": {
+      "value": {
+        "deep ocean": [
+          17,
+          21
+        ],
+        "armored, up to": 50
+      },
+      "unit": "mm",
+      "status": "published",
+      "source": "icpc-unep-2009-text"
+    }
+  },
+  "fiber": {
+    "chosen": "Data sheet of one submarine fiber of category ITU-T G.654.D: TeraWave SCUBA 125. Which fiber a given cable contains is normally not published.",
+    "coatingDiameter": {
+      "value": [
+        240,
+        250
+      ],
+      "unit": "µm",
+      "status": "published",
+      "source": "lightera-scuba-125",
+      "note": "without color. We opened no document that gives 200 µm for a submarine fiber."
+    },
+    "claddingDiameter": {
+      "value": 125.0,
+      "unit": "µm",
+      "status": "published",
+      "source": [
+        "lightera-scuba-125",
+        "itu-g654-2024"
+      ],
+      "note": "± 0.7 µm in the data sheet, 125 ± 1 µm in G.654.D"
+    },
+    "modeFieldDiameter": {
+      "value": 12.3,
+      "unit": "µm",
+      "status": "published",
+      "source": "lightera-scuba-125",
+      "note": "the width of the light at 1550 nm. G.654.D allows 11.5 to 15.0 µm. The diameter of the glass core itself is not published; draw it as 12 µm and say \"about\"."
+    },
+    "effectiveArea": {
+      "value": 125,
+      "unit": "µm²",
+      "status": "published",
+      "source": "lightera-scuba-125",
+      "note": "153 µm² for SCUBA 150"
+    },
+    "core": {
+      "value": "silica core",
+      "unit": "text",
+      "status": "published",
+      "source": "lightera-scuba-125",
+      "note": "the data sheet of the SCUBA 150 says pure silica"
+    },
+    "ratios": {
+      "claddingToLight": {
+        "value": 10.2,
+        "unit": "times",
+        "status": "our calculation",
+        "source": null
+      },
+      "cableToCoatedFiber": {
+        "value": 68,
+        "unit": "times",
+        "status": "our calculation",
+        "source": null
+      },
+      "cableToGlass": {
+        "value": 136,
+        "unit": "times",
+        "status": "our calculation",
+        "source": null
+      }
+    },
+    "refractiveIndex": {
+      "value": 1.444,
+      "unit": "1",
+      "status": "our calculation",
+      "source": "malitson-1965",
+      "note": "pure silica at 1550 nm, phase index, from the published formula"
+    },
+    "groupIndexSilica": {
+      "value": 1.4626,
+      "unit": "1",
+      "status": "our calculation",
+      "source": "malitson-1965",
+      "note": "pure silica at 1550 nm"
+    },
+    "groupIndex": {
+      "value": 1.465,
+      "unit": "1",
+      "status": "published",
+      "source": "lightera-scuba-125",
+      "note": "effective group index at 1550 nm. This one decides the speed of a signal, not the refractive index."
+    },
+    "speed": {
+      "value": 204636,
+      "unit": "km/s",
+      "status": "our calculation",
+      "source": [
+        "lightera-scuba-125",
+        "nist-speed-of-light"
+      ],
+      "note": "299,792.458 / 1.465"
+    },
+    "speedShareOfVacuum": {
+      "value": 68.3,
+      "unit": "percent",
+      "status": "our calculation",
+      "source": null
+    },
+    "speedOnScreen": {
+      "value": 200000,
+      "unit": "km/s",
+      "status": "our decision",
+      "source": null,
+      "note": "rounded down. 2.3 percent less than the value from the data sheet. It corresponds to a group index of 1.499."
+    },
+    "example": {
+      "length": {
+        "value": 12000,
+        "unit": "km",
+        "status": "our decision",
+        "source": null,
+        "note": "an example of fiber, not the length of a certain cable"
+      },
+      "oneWayAtDataSheet": {
+        "value": 58.6,
+        "unit": "ms",
+        "status": "our calculation",
+        "source": null
+      },
+      "oneWayAtRounded": {
+        "value": 60,
+        "unit": "ms",
+        "status": "our calculation",
+        "source": null
+      },
+      "roundTripAtDataSheet": {
+        "value": 117.3,
+        "unit": "ms",
+        "status": "our calculation",
+        "source": null
+      },
+      "roundTripAtRounded": {
+        "value": 120,
+        "unit": "ms",
+        "status": "our calculation",
+        "source": null
+      },
+      "note": "Time in the glass only. Equipment at the ends, routers and land cables add to it."
+    },
+    "attenuation": {
+      "value": {
+        "standard, at most": 0.149,
+        "enhanced, at most": 0.146
+      },
+      "unit": "dB/km at 1550 nm",
+      "status": "published",
+      "source": "lightera-scuba-125",
+      "note": "limit in G.654.D: 0.20 dB/km"
+    },
+    "remainingLight": {
+      "after70km": {
+        "value": 9.1,
+        "unit": "percent",
+        "status": "our calculation",
+        "source": null
+      },
+      "after100km": {
+        "value": 3.2,
+        "unit": "percent",
+        "status": "our calculation",
+        "source": null
+      }
+    },
+    "amplifierSpacing": {
+      "value": [
+        70,
+        100
+      ],
+      "unit": "km",
+      "status": "published",
+      "source": [
+        "icpc-unep-2009-text",
+        "hengtong-wo2021003805"
+      ],
+      "note": "typically 70 km (report of 2009); about 100 km (patent of 2021)"
+    },
+    "sentence": "Every 70 to 100 kilometers an amplifier on the seabed makes the light stronger again.",
+    "fiberLongerThanCable": {
+      "value": [
+        0.05,
+        0.4
+      ],
+      "unit": "percent",
+      "status": "published",
+      "source": "hengtong-wo2021003805",
+      "note": "excess length of the fibers in the tube"
+    }
+  },
+  "light": {
+    "bands": [
+      {
+        "name": "C band",
+        "from": 1530,
+        "to": 1565
+      },
+      {
+        "name": "L band",
+        "from": 1565,
+        "to": 1625
+      }
+    ],
+    "bandsUnit": "nm in vacuum",
+    "bandsStatus": "published",
+    "bandsSource": "itu-gsup39-2025",
+    "visibleLight": {
+      "value": [
+        380,
+        700
+      ],
+      "unit": "nm",
+      "status": "published",
+      "source": "nasa-visible-light",
+      "note": "the signals are infrared: the eye sees nothing"
+    },
+    "channels": {
+      "value": 240,
+      "unit": "channels per fiber pair",
+      "status": "published",
+      "source": "pldc-home",
+      "note": "in the C and L bands, design of the Pacific Light Cable Network"
+    },
+    "bitRatePerChannel": {
+      "value": 100,
+      "unit": "Gbit/s",
+      "status": "published",
+      "source": "pldc-home"
+    },
+    "capacityPerPair": {
+      "value": 24,
+      "unit": "Tbit/s",
+      "status": "published",
+      "source": [
+        "pldc-home",
+        "fcc-da-22-141"
+      ],
+      "note": "240 x 100 Gbit/s. Design capacity; the license calls it a minimum. Not a measurement. The record fcc-da-22-141 is in ocean-pacific-light.json."
+    },
+    "fiberPair": {
+      "value": 2,
+      "unit": "fibers",
+      "status": "published",
+      "source": "wikipedia-submarine-cable",
+      "note": "one fiber for each direction"
+    },
+    "coherent": "Phase, amplitude and both polarizations of a continuous carrier are changed. The light is not switched on and off for each bit.",
+    "coherentSource": [
+      "itu-gsup39-2025",
+      "rp-fiber-communications"
+    ],
+    "symbolLength": {
+      "value": 8.2,
+      "unit": "mm of fiber",
+      "status": "our calculation",
+      "source": "itu-gsup39-2025",
+      "note": "100 Gbit/s with DP-QPSK: a quarter as many symbols as bits, 25 billion each second, without error correction. 12,000 km of fiber hold about 1.5 billion of them at once."
+    },
+    "picture": {
+      "fair": [
+        "A soft glow centered on the axis, widest in the core and fading into the first micrometers of the cladding.",
+        "A calm modulated band that moves along the axis. A single marker for \"this is one moment of the signal\" is fine if the panel calls it a marker.",
+        "Several channels on top of each other in the same core, told apart by a few muted colors, all moving at the same speed.",
+        "Direction: one fiber of a pair out, the other back."
+      ],
+      "unfair": [
+        "Zigzag rays in a single-mode fiber. There is only one guided mode.",
+        "Blue or any visible light as the real color.",
+        "Ones and zeros as separate flashes, presented as the real signal.",
+        "Channels side by side in separate lanes, or channels that move faster as more are added.",
+        "Light in the cladding, the jelly or the copper."
+      ]
+    }
+  },
+  "comparison": {
+    "pencil": {
+      "acrossFlats": {
+        "value": 6,
+        "unit": "mm",
+        "status": "published",
+        "source": "wikipedia-pencil",
+        "note": "1/4 inch"
+      },
+      "acrossCorners": {
+        "value": 7,
+        "unit": "mm",
+        "status": "published",
+        "source": "wikipedia-pencil",
+        "note": "about; 6.35 mm across the flats gives 7.3 mm at sharp corners, which are rounded"
+      },
+      "length": {
+        "value": 190,
+        "unit": "mm",
+        "status": "published",
+        "source": "wikipedia-pencil",
+        "note": "7.5 inches"
+      },
+      "cableInPencils": {
+        "value": 2.4,
+        "unit": "times",
+        "status": "our calculation",
+        "source": null
+      }
+    },
+    "coins": [
+      {
+        "id": "ntd-10",
+        "diameter": {
+          "value": 26.0,
+          "unit": "mm",
+          "status": "published",
+          "source": [
+            "cmc-ntd10-1981",
+            "cmc-ntd10-2011"
+          ]
+        },
+        "mass": {
+          "value": 7.5,
+          "unit": "g",
+          "status": "published",
+          "source": [
+            "cmc-ntd10-1981",
+            "cmc-ntd10-2011"
+          ]
+        },
+        "thickness": {
+          "value": 1.9,
+          "unit": "mm",
+          "status": "our decision",
+          "source": null,
+          "note": "7.5 g of cupronickel (8.9 g/cm3) on 26 mm is a mean of 1.6 mm; the rim is higher"
+        },
+        "cableShare": {
+          "value": 65,
+          "unit": "percent of the diameter",
+          "status": "our calculation",
+          "source": null
+        }
+      },
+      {
+        "id": "us-quarter",
+        "diameter": {
+          "value": 24.26,
+          "unit": "mm",
+          "status": "published",
+          "source": "usc-31-5112",
+          "note": "0.955 inch = 24.257 mm"
+        },
+        "mass": {
+          "value": 5.67,
+          "unit": "g",
+          "status": "published",
+          "source": "usc-31-5112"
+        },
+        "cableShare": {
+          "value": 70,
+          "unit": "percent of the diameter",
+          "status": "our calculation",
+          "source": null
+        }
+      }
+    ],
+    "coinRecommended": {
+      "value": "ntd-10",
+      "status": "our decision",
+      "reason": "The story starts in Taipei. Name the diameter in the label, \"coin, 26 mm (NT$10)\", so that a visitor from elsewhere can follow."
+    },
+    "coinPicture": {
+      "status": "our decision",
+      "source": "usc-18-489",
+      "decision": "A plain, original disc with a raised rim and nothing on it: no portrait, number or lettering. US law restricts objects \"in the likeness or similitude\" of coins of any country, and we found no rule of the Central Bank of Taiwan on pictures."
+    },
+    "gardenHose": {
+      "sizes": [
+        {
+          "inner": 12.5,
+          "outer": 17.6
+        },
+        {
+          "inner": 15,
+          "outer": 20.5
+        },
+        {
+          "inner": 19,
+          "outer": 25.3
+        },
+        {
+          "inner": 25,
+          "outer": 32.3
+        }
+      ],
+      "unit": "mm",
+      "status": "published",
+      "source": "tricoflex-tricogreen",
+      "note": "one maker of watering hoses. 12.5 mm is the common half-inch hose.",
+      "verdict": "True for our cable: 17 mm against 17.6 mm for a half-inch hose."
+    }
+  },
+  "sentences": [
+    {
+      "spec": "8.2.3",
+      "text": "You might expect a cable carrying this much data to be enormous.",
+      "verdict": "keep",
+      "why": "No claim that needs a source."
+    },
+    {
+      "spec": "8.2.4",
+      "text": "Some deep-sea cables are only about as thick as a garden hose.",
+      "verdict": "keep",
+      "why": "The cable committee says so for 17 to 21 mm, and a half-inch hose measures 17.6 mm outside. \"Some\" is needed: it is not true near the shore."
+    },
+    {
+      "spec": "8.2.6",
+      "text": "Outer protection / Strength members / Copper conductor / Optical fibers",
+      "verdict": "keep",
+      "why": "Right for this design. From outside the order is protection, copper, strength members, fibers: the copper tube lies around the wires. The panel adds that the sheath also insulates the conductor, and names the steel tube."
+    },
+    {
+      "spec": "8.3.1",
+      "text": "Inside these fibers, information travels as light.",
+      "verdict": "keep",
+      "why": "True. The panel says: infrared light, invisible."
+    },
+    {
+      "spec": "8.3.2",
+      "text": "Light travels through optical fiber at nearly 200,000 kilometers per second.",
+      "verdict": "change",
+      "to": "Light travels through optical fiber at about 200,000 kilometers per second.",
+      "why": "\"Nearly\" says less than 200,000. The data sheet gives 204,600."
+    },
+    {
+      "spec": "8.3.4",
+      "text": "Across 12,000 kilometers of fiber, light needs about 60 milliseconds each way.",
+      "verdict": "keep",
+      "why": "58.6 ms with the data sheet, 60 ms with the rounded speed. The example must not be called the length of a real cable."
+    },
+    {
+      "spec": "8.3.5",
+      "text": "But how much data can travel through a cable at once?",
+      "verdict": "keep",
+      "why": "A question. \"Each second\" would be more exact than \"at once\", because the next figure is a rate."
+    },
+    {
+      "spec": "8.3.5",
+      "text": "Multiple signals can travel through the same fiber at the same time.",
+      "verdict": "keep",
+      "why": "True. More telling: \"Many signals, each with its own wavelength, travel through the same fiber at the same time.\""
+    }
+  ]
+}

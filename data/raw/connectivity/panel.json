@@ -1,0 +1,23 @@
+{
+  "title": "Values that only the information panel of Part 04 needs",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16.",
+  "conventions": [
+    "source is an id in data/sources/connectivity-panel.json.",
+    "Same form as the facts in home.json and networks.json."
+  ],
+  "facts": [
+    {
+      "id": "light-speed",
+      "quantity": "Speed of light in vacuum",
+      "value": 299792458,
+      "unit": "m/s",
+      "status": "definition",
+      "period": "2022 CODATA values",
+      "population": "Empty space",
+      "source": "nist-speed-of-light",
+      "reference": "Numerical value",
+      "notes": "Exact. Light in a fibre is slower, so a time computed with it is the shortest possible one."
+    }
+  ]
+}

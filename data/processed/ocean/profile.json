@@ -1,0 +1,104 @@
+{
+	"what": "Sea floor below the generalized course of the Pacific Light Cable Network. Kilometers from the waterline, depths in meters.",
+	"features": [
+		{
+			"name": "Okinawa Trough",
+			"km": 697.5,
+			"lat": 26.23,
+			"lon": 128.58,
+			"deepest": 2644,
+			"note": "back-arc basin behind the Ryukyu Arc"
+		},
+		{
+			"name": "Rise over the Ryukyu Arc (Nansei-Shoto Ridge)",
+			"km": 714.3,
+			"lat": 26.31,
+			"lon": 128.72,
+			"shallowest": 2375,
+			"note": "between Amami and the Tokara Islands"
+		},
+		{
+			"name": "Foot of the Kyushu-Palau Ridge",
+			"km": 1256.5,
+			"lat": 29.45,
+			"lon": 132.95,
+			"deepest": 4299,
+			"note": "where the course passes between the northern end of the Nansei-Shoto (Ryukyu) Trench and the western end of the Nankai Trough; no deep trench at this place"
+		},
+		{
+			"name": "Izu Arc",
+			"km": 2088.8,
+			"lat": 33.77,
+			"lon": 140.13,
+			"shallowest": 320,
+			"note": "among the Izu Islands"
+		},
+		{
+			"name": "Japan Trench, southern end",
+			"km": 2305.0,
+			"lat": 34.82,
+			"lon": 142.11,
+			"deepest": 8678,
+			"note": "deepest part of the course"
+		},
+		{
+			"name": "Emperor Seamount Chain, beside Suiko Guyot",
+			"km": 4934.0,
+			"lat": 44.23,
+			"lon": 170.44,
+			"shallowest": 1794,
+			"note": "a cable would go round it; the course is generalized"
+		},
+		{
+			"name": "Emperor Trough",
+			"km": 5246.3,
+			"lat": 44.83,
+			"lon": 174.29,
+			"deepest": 7060,
+			"note": ""
+		},
+		{
+			"name": "Mendocino Fracture Zone",
+			"km": 9562.0,
+			"lat": 38.5,
+			"lon": -133.54,
+			"shallowest": 4312,
+			"note": ""
+		},
+		{
+			"name": "Rise beside the northern Channel Islands of California",
+			"km": 10922.3,
+			"lat": 33.73,
+			"lon": -120.02,
+			"shallowest": 122,
+			"note": "the floor falls again behind it, before the coast"
+		}
+	],
+	"deepPlace": {
+		"km": 1089.8,
+		"lat": 28.483,
+		"lon": 131.634,
+		"depth": 4217,
+		"range": [
+			4165,
+			4218
+		],
+		"rangeOver": "20 km"
+	},
+	"directlyMeasured": {
+		"toDeepPlace": 0.61,
+		"first60Km": 0.1,
+		"from1000KmToDeepPlace": 1.0
+	},
+	"etopoAgainstGebco": {
+		"from": 60,
+		"to": 1500,
+		"meanDifference": -1.3,
+		"medianAbsolute": 7.8,
+		"share95": 51.6
+	},
+	"storedLineAgainstModel": {
+		"medianAbsolute": 3.9,
+		"beyond": 14.0
+	}
+}

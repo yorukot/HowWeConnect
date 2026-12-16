@@ -1,0 +1,1094 @@
+{
+ "missingFiles": [],
+ "records": [
+  {
+   "region": "americas",
+   "cables": 102,
+   "landings": 515
+  },
+  {
+   "region": "europe",
+   "cables": 244,
+   "landings": 607
+  },
+  {
+   "region": "europe-east",
+   "cables": 24,
+   "landings": 71
+  },
+  {
+   "region": "africa-atlantic",
+   "cables": 15,
+   "landings": 84
+  },
+  {
+   "region": "africa-south-asia",
+   "cables": 37,
+   "landings": 278
+  },
+  {
+   "region": "east-asia-pacific",
+   "cables": 132,
+   "landings": 544
+  },
+  {
+   "region": "indonesia-philippines",
+   "cables": 18,
+   "landings": 153
+  },
+  {
+   "region": "gaps",
+   "cables": 22,
+   "landings": 95
+  },
+  {
+   "region": "charted",
+   "cables": 4,
+   "landings": 11
+  }
+ ],
+ "dropped": [],
+ "corrected": [
+  {
+   "cable": "SEA-ME-WE 5",
+   "region": "africa-south-asia",
+   "why": "Only a branching unit is in place off Yemen, no landing. World Bank, prefeasibility study on Yemen's international connectivity, November 2023, http://documents.worldbank.org/curated/en/099111423034024895/text/P1798870d748a10a408116045c60ac455fa.txt"
+  },
+  {
+   "cable": "Asia-Africa-Europe 1 (AAE-1)",
+   "region": "africa-south-asia",
+   "why": "The landing at Aden exists but is not in use. World Bank, prefeasibility study on Yemen's international connectivity, November 2023, http://documents.worldbank.org/curated/en/099111423034024895/text/P1798870d748a10a408116045c60ac455fa.txt"
+  },
+  {
+   "cable": "FALCON",
+   "region": "africa-south-asia",
+   "why": "The Qatari landing is Sumaisma, north of Doha: https://en.wikipedia.org/wiki/Fibre-optic_Link_Around_the_Globe"
+  },
+  {
+   "cable": "EASSy (Eastern Africa Submarine System)",
+   "region": "africa-south-asia",
+   "why": "The cable comes ashore on the beach of Itsandra, north of Moroni: World Bank, Comoros, Regional Communications Infrastructure Program, environmental assessment, 2013."
+  },
+  {
+   "cable": "FLY-LION3",
+   "region": "africa-south-asia",
+   "why": "It landed at Itsandra near Moroni in 2019: http://documents.worldbank.org/curated/en/099191503242311967/pdf/BOSIB096cafe3e0c0084f70822a76892f1a.pdf"
+  },
+  {
+   "cable": "METISS",
+   "region": "africa-south-asia",
+   "why": "The consortium names Fort-Dauphin as its landing in Madagascar: https://fibernet.ceb.mu/wp-content/uploads/2021/03/2021-03-17-MISE-EN-SERVICE-DU-CABLE-METISS.pdf"
+  },
+  {
+   "cable": "APCN-2",
+   "region": "east-asia-pacific",
+   "why": "Taiwan's Ministry of Digital Affairs expects it to be retired on 31 December 2026 (https://moda.gov.tw/major-policies/subseacable/fault/1749). In service on 16 December 2026; take it out for 2027."
+  },
+  {
+   "cable": "Topaz",
+   "region": "east-asia-pacific",
+   "why": "The sea cable starts at Canal Beach in Port Alberni and runs through Alberni Inlet and Trevor Channel: https://subtelforum.com/topaz-submarine-fibre-optic-cable-update/ (15 July 2021). The record led it around Vancouver Island to Vancouver."
+  },
+  {
+   "cable": "Timor-Leste South Submarine Cable (TLSSC)",
+   "region": "east-asia-pacific",
+   "why": "It joins the North West Cable System at sea, at a point the sources do not give, and is drawn to Darwin."
+  }
+ ],
+ "merged": [
+  {
+   "records": [
+    "Hawaii Island Fibre Network (HIFN) (americas)",
+    "Hawaii Island Fibre Network (HIFN) (east-asia-pacific)"
+   ],
+   "because": "both called hawaii island, and a landing in common"
+  },
+  {
+   "records": [
+    "Paniolo Cable System (americas)",
+    "Paniolo Cable Network (east-asia-pacific)"
+   ],
+   "because": "both called paniolo, and a landing in common"
+  },
+  {
+   "records": [
+    "Hawaii Inter-Island Cable System (HICS) (americas)",
+    "Hawaii Inter-Island Cable System (HICS) (east-asia-pacific)"
+   ],
+   "because": "both called hawaii inter island, and a landing in common"
+  }
+ ],
+ "landingsAdded": [],
+ "yearsDiffer": [],
+ "pointsJoined": [
+  {
+   "place": "Shirley, New York, United States",
+   "from": [
+    40.735,
+    -72.85648
+   ],
+   "to": [
+    40.73184,
+    -72.86621
+   ],
+   "km": 0.9,
+   "cables": 1
+  },
+  {
+   "place": "Baie du Jacotet, Mauritius",
+   "from": [
+    -20.50361,
+    57.44
+   ],
+   "to": [
+    -20.50085,
+    57.44833
+   ],
+   "km": 0.9,
+   "cables": 1
+  },
+  {
+   "place": "Tamsui (Shalun), Taiwan",
+   "from": [
+    25.1966,
+    121.4146
+   ],
+   "to": [
+    25.1895,
+    121.4145
+   ],
+   "km": 0.8,
+   "cables": 1
+  },
+  {
+   "place": "Shirley, New York, United States",
+   "from": [
+    40.7255,
+    -72.86298
+   ],
+   "to": [
+    40.73143,
+    -72.86369
+   ],
+   "km": 0.7,
+   "cables": 1
+  },
+  {
+   "place": "Wall Township, New Jersey, United States",
+   "from": [
+    40.19437,
+    -74.00699
+   ],
+   "to": [
+    40.19218,
+    -74.00036
+   ],
+   "km": 0.6,
+   "cables": 1
+  },
+  {
+   "place": "Maraetai, New Zealand",
+   "from": [
+    -36.8804,
+    175.0437
+   ],
+   "to": [
+    -36.8812,
+    175.0509
+   ],
+   "km": 0.6,
+   "cables": 1
+  },
+  {
+   "place": "Wall Township, New Jersey, United States",
+   "from": [
+    40.19466,
+    -74.00758
+   ],
+   "to": [
+    40.19218,
+    -74.00036
+   ],
+   "km": 0.7,
+   "cables": 1
+  },
+  {
+   "place": "Narrabeen, Sydney, Australia",
+   "from": [
+    -33.7171,
+    151.2995
+   ],
+   "to": [
+    -33.7246,
+    151.2983
+   ],
+   "km": 0.8,
+   "cables": 1
+  },
+  {
+   "place": "Kuala Tungkal, Jambi, Indonesia",
+   "from": [
+    -0.799,
+    103.50606
+   ],
+   "to": [
+    -0.80689,
+    103.50983
+   ],
+   "km": 1.0,
+   "cables": 1
+  },
+  {
+   "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+   "from": [
+    17.7619,
+    -64.88639
+   ],
+   "to": [
+    17.75798,
+    -64.88954
+   ],
+   "km": 0.5,
+   "cables": 1
+  },
+  {
+   "place": "Butler Bay, Saint Croix, U.S. Virgin Islands",
+   "from": [
+    17.76167,
+    -64.88695
+   ],
+   "to": [
+    17.75851,
+    -64.89241
+   ],
+   "km": 0.7,
+   "cables": 1
+  },
+  {
+   "place": "Lauttasaari (BCS), Helsinki, Finland",
+   "from": [
+    60.1519,
+    24.8571
+   ],
+   "to": [
+    60.1438,
+    24.8606
+   ],
+   "km": 0.9,
+   "cables": 1
+  },
+  {
+   "place": "Sanana, North Maluku, Indonesia",
+   "from": [
+    -2.08061,
+    125.974
+   ],
+   "to": [
+    -2.07778,
+    125.9775
+   ],
+   "km": 0.5,
+   "cables": 1
+  },
+  {
+   "place": "Abu Talat (Alexandria), Egypt",
+   "from": [
+    31.0724,
+    29.699
+   ],
+   "to": [
+    31.0834,
+    29.7091
+   ],
+   "km": 1.6,
+   "cables": 5
+  },
+  {
+   "place": "Mazara del Vallo, Italy",
+   "from": [
+    37.6553,
+    12.5899
+   ],
+   "to": [
+    37.6593,
+    12.5703
+   ],
+   "km": 1.8,
+   "cables": 5
+  },
+  {
+   "place": "Libreville, Gabon",
+   "from": [
+    0.39241,
+    9.45356
+   ],
+   "to": [
+    0.46383,
+    9.4041
+   ],
+   "km": 9.7,
+   "cables": 3
+  },
+  {
+   "place": "Porthcurno, United Kingdom",
+   "from": [
+    50.0486,
+    -5.6577
+   ],
+   "to": [
+    50.04393,
+    -5.65157
+   ],
+   "km": 0.7,
+   "cables": 2
+  },
+  {
+   "place": "Amanzimtoti, South Africa",
+   "from": [
+    -30.05219,
+    30.88527
+   ],
+   "to": [
+    -30.04015,
+    30.89888
+   ],
+   "km": 1.9,
+   "cables": 2
+  },
+  {
+   "place": "Accra (Osu), Ghana",
+   "from": [
+    5.54893,
+    -0.17955
+   ],
+   "to": [
+    5.55602,
+    -0.1969
+   ],
+   "km": 2.1,
+   "cables": 1
+  },
+  {
+   "place": "Genoa, Italy",
+   "from": [
+    44.40722,
+    8.93389
+   ],
+   "to": [
+    44.4048,
+    8.9444
+   ],
+   "km": 0.9,
+   "cables": 1
+  },
+  {
+   "place": "Swakopmund, Namibia",
+   "from": [
+    -22.67842,
+    14.52663
+   ],
+   "to": [
+    -22.6466,
+    14.52752
+   ],
+   "km": 3.5,
+   "cables": 1
+  },
+  {
+   "place": "Ketchikan, Alaska, United States",
+   "from": [
+    55.3418,
+    -131.64757
+   ],
+   "to": [
+    55.29352,
+    -131.53894
+   ],
+   "km": 8.7,
+   "cables": 1
+  },
+  {
+   "place": "Petersburg, Alaska, United States",
+   "from": [
+    56.8125,
+    -132.95556
+   ],
+   "to": [
+    56.81844,
+    -132.92871
+   ],
+   "km": 1.8,
+   "cables": 1
+  },
+  {
+   "place": "Juneau, Alaska, United States",
+   "from": [
+    58.30194,
+    -134.41972
+   ],
+   "to": [
+    58.27701,
+    -134.3909
+   ],
+   "km": 3.2,
+   "cables": 1
+  },
+  {
+   "place": "Myrtle Beach, South Carolina, United States",
+   "from": [
+    33.68906,
+    -78.88669
+   ],
+   "to": [
+    33.65092,
+    -78.92753
+   ],
+   "km": 5.7,
+   "cables": 1
+  },
+  {
+   "place": "Vung Tau, Vietnam",
+   "from": [
+    10.34599,
+    107.08426
+   ],
+   "to": [
+    10.338,
+    107.0963
+   ],
+   "km": 1.6,
+   "cables": 1
+  },
+  {
+   "place": "Accra (High Street), Ghana",
+   "from": [
+    5.54482,
+    -0.20383
+   ],
+   "to": [
+    5.55602,
+    -0.1969
+   ],
+   "km": 1.5,
+   "cables": 1
+  },
+  {
+   "place": "Nyali (Mombasa), Kenya",
+   "from": [
+    -4.05246,
+    39.69541
+   ],
+   "to": [
+    -4.05023,
+    39.707
+   ],
+   "km": 1.3,
+   "cables": 1
+  },
+  {
+   "place": "Lagos, Nigeria",
+   "from": [
+    6.45407,
+    3.39467
+   ],
+   "to": [
+    6.42806,
+    3.42199
+   ],
+   "km": 4.2,
+   "cables": 1
+  },
+  {
+   "place": "Kawéni (Mamoudzou), Mayotte",
+   "from": [
+    -12.7722,
+    45.2259
+   ],
+   "to": [
+    -12.7445,
+    45.221
+   ],
+   "km": 3.1,
+   "cables": 1
+  },
+  {
+   "place": "Mazara del Vallo, Italy",
+   "from": [
+    37.65,
+    12.58333
+   ],
+   "to": [
+    37.6593,
+    12.5703
+   ],
+   "km": 1.5,
+   "cables": 1
+  },
+  {
+   "place": "Dakar (Ouakam), Senegal",
+   "from": [
+    14.71496,
+    -17.49085
+   ],
+   "to": [
+    14.6937,
+    -17.44406
+   ],
+   "km": 5.6,
+   "cables": 1
+  },
+  {
+   "place": "Asilah, Morocco",
+   "from": [
+    35.4618,
+    -6.0377
+   ],
+   "to": [
+    35.4753,
+    -6.0264
+   ],
+   "km": 1.8,
+   "cables": 1
+  },
+  {
+   "place": "Kristiansand, Norway",
+   "from": [
+    58.14615,
+    7.99573
+   ],
+   "to": [
+    58.138,
+    8.0037
+   ],
+   "km": 1.0,
+   "cables": 1
+  },
+  {
+   "place": "Valdez, Alaska, United States",
+   "from": [
+    61.13083,
+    -146.34833
+   ],
+   "to": [
+    61.12484,
+    -146.34212
+   ],
+   "km": 0.7,
+   "cables": 1
+  },
+  {
+   "place": "Kristiansand, Norway",
+   "from": [
+    58.1467,
+    7.9956
+   ],
+   "to": [
+    58.138,
+    8.0037
+   ],
+   "km": 1.1,
+   "cables": 1
+  },
+  {
+   "place": "Sihanoukville, Cambodia",
+   "from": [
+    10.60932,
+    103.52958
+   ],
+   "to": [
+    10.59815,
+    103.5319
+   ],
+   "km": 1.3,
+   "cables": 1
+  },
+  {
+   "place": "Abidjan, Côte d'Ivoire",
+   "from": [
+    5.26667,
+    -3.9
+   ],
+   "to": [
+    5.25677,
+    -3.96299
+   ],
+   "km": 7.1,
+   "cables": 1
+  },
+  {
+   "place": "Portoferraio, Elba, Italy",
+   "from": [
+    42.8123,
+    10.313
+   ],
+   "to": [
+    42.8153,
+    10.324
+   ],
+   "km": 1.0,
+   "cables": 1
+  },
+  {
+   "place": "Monaco, Monaco",
+   "from": [
+    43.73718,
+    7.42145
+   ],
+   "to": [
+    43.7276,
+    7.4223
+   ],
+   "km": 1.1,
+   "cables": 1
+  },
+  {
+   "place": "Lena Point, Juneau, Alaska, United States",
+   "from": [
+    58.39553,
+    -134.77702
+   ],
+   "to": [
+    58.38982,
+    -134.77071
+   ],
+   "km": 0.7,
+   "cables": 1
+  },
+  {
+   "place": "Boracay, Aklan, Philippines",
+   "from": [
+    11.98013,
+    121.91932
+   ],
+   "to": [
+    11.94157,
+    121.94281
+   ],
+   "km": 5.0,
+   "cables": 1
+  },
+  {
+   "place": "Lena Point, Juneau, Alaska, United States",
+   "from": [
+    58.39306,
+    -134.74722
+   ],
+   "to": [
+    58.38982,
+    -134.77071
+   ],
+   "km": 1.4,
+   "cables": 1
+  },
+  {
+   "place": "Telde, Gran Canaria, Spain",
+   "from": [
+    27.9502,
+    -15.3809
+   ],
+   "to": [
+    27.98569,
+    -15.37665
+   ],
+   "km": 4.0,
+   "cables": 1
+  },
+  {
+   "place": "Dumai, Indonesia",
+   "from": [
+    1.68704,
+    101.45635
+   ],
+   "to": [
+    1.64494,
+    101.53392
+   ],
+   "km": 9.8,
+   "cables": 1
+  },
+  {
+   "place": "Songkhla, Thailand",
+   "from": [
+    7.19882,
+    100.5951
+   ],
+   "to": [
+    7.1825,
+    100.6163
+   ],
+   "km": 3.0,
+   "cables": 1
+  },
+  {
+   "place": "Bari, Italy",
+   "from": [
+    41.12528,
+    16.86667
+   ],
+   "to": [
+    41.1207,
+    16.8698
+   ],
+   "km": 0.6,
+   "cables": 1
+  },
+  {
+   "place": "La Línea de la Concepción, Spain",
+   "from": [
+    36.1681,
+    -5.3478
+   ],
+   "to": [
+    36.1621,
+    -5.3578
+   ],
+   "km": 1.1,
+   "cables": 1
+  },
+  {
+   "place": "Duynefontein, South Africa",
+   "from": [
+    -33.69485,
+    18.44393
+   ],
+   "to": [
+    -33.69328,
+    18.44967
+   ],
+   "km": 0.6,
+   "cables": 1
+  },
+  {
+   "place": "Nasugbu (Batangas), Philippines",
+   "from": [
+    14.06694,
+    120.63181
+   ],
+   "to": [
+    14.0457,
+    120.6021
+   ],
+   "km": 4.0,
+   "cables": 1
+  },
+  {
+   "place": "Pantelleria, Italy",
+   "from": [
+    36.8284,
+    11.9461
+   ],
+   "to": [
+    36.8376,
+    11.9545
+   ],
+   "km": 1.3,
+   "cables": 1
+  },
+  {
+   "place": "Whittier, Alaska, United States",
+   "from": [
+    60.7746,
+    -148.68585
+   ],
+   "to": [
+    60.79593,
+    -148.6669
+   ],
+   "km": 2.6,
+   "cables": 1
+  },
+  {
+   "place": "Tuas, Singapore",
+   "from": [
+    1.32139,
+    103.65667
+   ],
+   "to": [
+    1.30167,
+    103.63611
+   ],
+   "km": 3.2,
+   "cables": 6
+  },
+  {
+   "place": "Catania, Italy",
+   "from": [
+    37.4922,
+    15.0704
+   ],
+   "to": [
+    37.5,
+    15.09028
+   ],
+   "km": 2.0,
+   "cables": 3
+  },
+  {
+   "place": "Dumai, Indonesia",
+   "from": [
+    1.6667,
+    101.45
+   ],
+   "to": [
+    1.64494,
+    101.53392
+   ],
+   "km": 9.6,
+   "cables": 3
+  },
+  {
+   "place": "Cotonou, Benin",
+   "from": [
+    6.36536,
+    2.41833
+   ],
+   "to": [
+    6.34634,
+    2.3719
+   ],
+   "km": 5.5,
+   "cables": 2
+  },
+  {
+   "place": "Jayapura, Indonesia",
+   "from": [
+    -2.533,
+    140.717
+   ],
+   "to": [
+    -2.51928,
+    140.74542
+   ],
+   "km": 3.5,
+   "cables": 2
+  },
+  {
+   "place": "Carcavelos, Portugal",
+   "from": [
+    38.69105,
+    -9.32215
+   ],
+   "to": [
+    38.68268,
+    -9.34711
+   ],
+   "km": 2.4,
+   "cables": 1
+  },
+  {
+   "place": "Arica, Chile",
+   "from": [
+    -18.47552,
+    -70.30058
+   ],
+   "to": [
+    -18.45512,
+    -70.28909
+   ],
+   "km": 2.6,
+   "cables": 1
+  },
+  {
+   "place": "Chabahar, Iran",
+   "from": [
+    25.29278,
+    60.64972
+   ],
+   "to": [
+    25.2919,
+    60.643
+   ],
+   "km": 0.7,
+   "cables": 1
+  },
+  {
+   "place": "Highbridge, United Kingdom",
+   "from": [
+    51.21947,
+    -2.97516
+   ],
+   "to": [
+    51.2167,
+    -2.9833
+   ],
+   "km": 0.6,
+   "cables": 1
+  },
+  {
+   "place": "Trapani, Italy",
+   "from": [
+    38.0176,
+    12.5362
+   ],
+   "to": [
+    38.0183,
+    12.5198
+   ],
+   "km": 1.4,
+   "cables": 1
+  },
+  {
+   "place": "Seixal, Portugal",
+   "from": [
+    38.6401,
+    -9.1014
+   ],
+   "to": [
+    38.59994,
+    -9.15987
+   ],
+   "km": 6.8,
+   "cables": 1
+  },
+  {
+   "place": "Sopela, Bilbao, Spain",
+   "from": [
+    43.3789,
+    -2.9831
+   ],
+   "to": [
+    43.38817,
+    -2.99696
+   ],
+   "km": 1.5,
+   "cables": 1
+  },
+  {
+   "place": "Ridley Island, Prince Rupert, British Columbia, Canada",
+   "from": [
+    54.2223,
+    -130.31523
+   ],
+   "to": [
+    54.23302,
+    -130.33363
+   ],
+   "km": 1.7,
+   "cables": 1
+  },
+  {
+   "place": "Sungai Kakap, Kubu Raya, Indonesia",
+   "from": [
+    -0.0572,
+    109.202
+   ],
+   "to": [
+    -0.0485,
+    109.16392
+   ],
+   "km": 4.3,
+   "cables": 1
+  },
+  {
+   "place": "Larvik, Norway",
+   "from": [
+    59.0533,
+    10.0352
+   ],
+   "to": [
+    59.0479,
+    10.0238
+   ],
+   "km": 0.9,
+   "cables": 1
+  },
+  {
+   "place": "Tanjung Pakis, Karawang, Indonesia",
+   "from": [
+    -5.9881,
+    107.1336
+   ],
+   "to": [
+    -5.97078,
+    107.12756
+   ],
+   "km": 2.0,
+   "cables": 1
+  },
+  {
+   "place": "Funchal, Madeira, Portugal",
+   "from": [
+    32.6657,
+    -16.9255
+   ],
+   "to": [
+    32.6444,
+    -16.94397
+   ],
+   "km": 2.9,
+   "cables": 1
+  },
+  {
+   "place": "Geroskipou, Cyprus",
+   "from": [
+    34.76091,
+    32.44844
+   ],
+   "to": [
+    34.7394,
+    32.4374
+   ],
+   "km": 2.6,
+   "cables": 1
+  },
+  {
+   "place": "Palermo, Italy",
+   "from": [
+    38.11111,
+    13.35167
+   ],
+   "to": [
+    38.1166,
+    13.3636
+   ],
+   "km": 1.2,
+   "cables": 1
+  },
+  {
+   "place": "Khasab, Oman",
+   "from": [
+    26.17993,
+    56.24774
+   ],
+   "to": [
+    26.20712,
+    56.24959
+   ],
+   "km": 3.0,
+   "cables": 1
+  },
+  {
+   "place": "Punta Cana, Dominican Republic",
+   "from": [
+    18.58182,
+    -68.40431
+   ],
+   "to": [
+    18.55655,
+    -68.36916
+   ],
+   "km": 4.7,
+   "cables": 1
+  }
+ ],
+ "sameNameElsewhere": [
+  {
+   "records": [
+    "Pan European Crossing (UK–Belgium) (europe)",
+    "Pan European Crossing (UK–France) (europe)"
+   ],
+   "name": "pan european crossing"
+  },
+  {
+   "records": [
+    "HT Brač–Hvar (Bol) (europe)",
+    "HT Brač–Hvar (Milna–Vira) (europe)"
+   ],
+   "name": "ht brac hvar"
+  }
+ ],
+ "sameLandings": [],
+ "notInService": [],
+ "gone": [],
+ "unused": []
+}

@@ -1,0 +1,21 @@
+{
+	"what": "From the mountains of Yilan to the Okinawa Trough",
+	"west": 121.2,
+	"south": 24.2,
+	"east": 123.2,
+	"north": 25.7,
+	"cellArcSeconds": 15,
+	"registration": "values are those of cells; the first cell begins at the north-west corner",
+	"credits": [
+		"GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa"
+	],
+	"array": "height, int16, times 1 m; first row in the north, first column in the west",
+	"shape": [
+		360,
+		480
+	],
+	"scale": 1,
+	"bytes": 236625,
+	"lowest": -3267.0,
+	"highest": 3757.0
+}

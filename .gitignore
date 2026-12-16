@@ -1,0 +1,28 @@
+node_modules
+
+# Output
+/.svelte-kit
+/build
+/test-results
+/playwright-report
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Python / Blender
+__pycache__/
+*.pyc
+.venv/
+*.blend1
+
+# Large raw downloads that scripts can fetch again
+/data/raw/cache/
+
+# Local working files (renders, downloads, screenshots)
+/.work/

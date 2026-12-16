@@ -1,0 +1,51 @@
+{
+	"about": "The space station and a navigation satellite at true size. Written by scripts/assets/build_orbiters.py --layout; do not edit by hand.",
+	"file": "orbiters-1k.glb",
+	"rules": [
+		"Metres. x forward, y up (away from the Earth), z right. Geometry of an object with a pivot is modelled around that pivot.",
+		"Versions with less detail: `-mid` and `-low` behind the same name."
+	],
+	"station": {
+		"frame": "origin in the middle of the truss",
+		"objects": {
+			"station-body": {
+				"holds": "inner truss, modules, large radiators, docked ships"
+			},
+			"station-starboard": {
+				"pivot": [0, 0, 0],
+				"axis": [0, 0, 1],
+				"cellsFace": [1, 0, 0]
+			},
+			"station-port": {
+				"pivot": [0, 0, 0],
+				"axis": [0, 0, 1],
+				"cellsFace": [1, 0, 0]
+			}
+		},
+		"wingTurn": "rotation.z = a on both outer parts makes the cells face (cos a, sin a, 0).",
+		"size": [71, 73, 109],
+		"radius": 62
+	},
+	"gps": {
+		"frame": "origin in the middle of the body",
+		"objects": {
+			"gps-body": {
+				"holds": "body, antennas, boom"
+			},
+			"gps-wing-south": {
+				"pivot": [0, 0, 1.2],
+				"axis": [0, 0, 1],
+				"cellsFace": [0, 1, 0]
+			},
+			"gps-wing-north": {
+				"pivot": [0, 0, -1.2],
+				"axis": [0, 0, 1],
+				"cellsFace": [0, 1, 0]
+			}
+		},
+		"wingTurn": "rotation.z = a on both wings makes the cells face (-sin a, cos a, 0).",
+		"body": [1.7, 3.4, 2.4],
+		"size": [3.6, 5.2, 14.32],
+		"radius": 7.6
+	}
+}

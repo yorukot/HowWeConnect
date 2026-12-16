@@ -1,0 +1,335 @@
+{
+	"retrieved": "2026-12-16T15:54:44+00:00",
+	"satcatUpdated": "Tue, 15 Dec 2026 23:30:15 GMT",
+	"gcatUpdated": "Tue, 15 Dec 2026 23:20:16 GMT",
+	"active": 16963,
+	"activeByObjectType": {
+		"PAY": 16961,
+		"R/B": 2
+	},
+	"activeByStatus": {
+		"+": 16538,
+		"P": 394,
+		"B": 22,
+		"X": 8,
+		"S": 1
+	},
+	"sharedElements": 16,
+	"onOrbit": {
+		"PAY": 20582,
+		"R/B": 2310,
+		"DEB": 12528,
+		"UNK": 8
+	},
+	"activeWithoutElements": 728,
+	"activeWithoutElementsByReason": {
+		"NEA": 670,
+		"not around the Earth": 34,
+		"other": 24
+	},
+	"main": {
+		"other": 976,
+		"communications": 1340,
+		"science": 160,
+		"navigation": 276,
+		"unknown": 20,
+		"observation": 1137,
+		"weather": 163,
+		"broadband": 12891
+	},
+	"any": {
+		"communications": 14274,
+		"science": 170,
+		"navigation": 276,
+		"observation": 1144,
+		"weather": 233,
+		"broadband": 12891
+	},
+	"severalPurposes": 119,
+	"shares": [
+		{
+			"population": "active satellites with public elements",
+			"source": "CelesTrak GP, active",
+			"starlink": 11149,
+			"all": 16963,
+			"share": 0.6573
+		},
+		{
+			"population": "the same, only status + (operational)",
+			"source": "CelesTrak SATCAT",
+			"starlink": 10875,
+			"all": 16538,
+			"share": 0.6576
+		},
+		{
+			"population": "active satellites, also those without public elements and beyond the Earth",
+			"source": "CelesTrak SATCAT",
+			"starlink": 11149,
+			"all": 17691,
+			"share": 0.6302
+		},
+		{
+			"population": "operating payloads, secret and distant ones included",
+			"source": "GCAT active",
+			"starlink": 11139,
+			"all": 17455,
+			"share": 0.6382
+		},
+		{
+			"population": "active satellites lower than 2,000 km",
+			"source": "CelesTrak GP, active",
+			"starlink": 11149,
+			"all": 16169,
+			"share": 0.6895
+		},
+		{
+			"population": "payloads around the Earth, working or not",
+			"source": "CelesTrak SATCAT",
+			"starlink": 11150,
+			"all": 20582,
+			"share": 0.5417
+		},
+		{
+			"population": "all catalogued objects around the Earth, with rocket stages and debris",
+			"source": "CelesTrak SATCAT",
+			"starlink": 11150,
+			"all": 35428,
+			"share": 0.3147
+		}
+	],
+	"secondSource": {
+		"gcatActive": 17455,
+		"inBoth": 16560,
+		"onlyCelestrak": 403,
+		"onlyGcat": 895
+	},
+	"groups": {
+		"gnss": {
+			"size": 155,
+			"categories": {
+				"NAV": 137,
+				"COM": 13,
+				"NAV/COM": 5
+			}
+		},
+		"weather": {
+			"size": 75,
+			"categories": {
+				"MET": 66,
+				"IMG": 2,
+				"EOSCI": 7
+			}
+		},
+		"resource": {
+			"size": 166,
+			"categories": {
+				"IMG": 110,
+				"IMG-R": 22,
+				"IMG/AST": 1,
+				"SCI": 12,
+				"EOSCI": 11,
+				"SCI/MET": 1,
+				"COM": 4,
+				"TECH": 4,
+				"IMG/SCI": 1
+			}
+		},
+		"science": {
+			"size": 44,
+			"categories": {
+				"AST": 19,
+				"SCI": 10,
+				"IMG": 2,
+				"EOSCI": 4,
+				"SIG": 3,
+				"AST/EW": 1,
+				"TECH": 1,
+				"COM/SCI": 1,
+				"EOSCI/SCI": 1,
+				"EOSCI/AST": 1,
+				"AST/IMG": 1
+			}
+		}
+	},
+	"networks": {
+		"starlink": {
+			"count": 11149,
+			"altitudeKm": {
+				"p05": 352,
+				"median": 466,
+				"p95": 483
+			},
+			"inclinations": {
+				"53": 5011,
+				"43": 3595,
+				"97": 1509,
+				"70": 977,
+				"31": 34,
+				"30": 18
+			},
+			"membership": {
+				"name": 11149,
+				"program": 11149,
+				"group": null,
+				"nameless": 0,
+				"members": 11149,
+				"onlyName": [],
+				"onlyProgram": [],
+				"groupDiffers": []
+			}
+		},
+		"oneweb": {
+			"count": 683,
+			"altitudeKm": {
+				"p05": 698,
+				"median": 1198,
+				"p95": 1222
+			},
+			"inclinations": {
+				"88": 648,
+				"87": 34,
+				"89": 1
+			},
+			"membership": {
+				"name": 683,
+				"program": 683,
+				"group": 683,
+				"nameless": 0,
+				"members": 683,
+				"onlyName": [],
+				"onlyProgram": [],
+				"groupDiffers": []
+			}
+		},
+		"leo": {
+			"count": 427,
+			"altitudeKm": {
+				"p05": 452,
+				"median": 630,
+				"p95": 630
+			},
+			"inclinations": {
+				"52": 427
+			},
+			"membership": {
+				"name": 427,
+				"program": 427,
+				"group": 427,
+				"nameless": 0,
+				"members": 427,
+				"onlyName": [],
+				"onlyProgram": [],
+				"groupDiffers": []
+			}
+		},
+		"qianfan": {
+			"count": 274,
+			"altitudeKm": {
+				"p05": 862,
+				"median": 1068,
+				"p95": 1072
+			},
+			"inclinations": {
+				"89": 274
+			},
+			"membership": {
+				"name": 275,
+				"program": 274,
+				"group": 275,
+				"nameless": 0,
+				"members": 274,
+				"onlyName": [
+					100709
+				],
+				"onlyProgram": [],
+				"groupDiffers": [
+					100709
+				]
+			}
+		},
+		"guowang": {
+			"count": 258,
+			"altitudeKm": {
+				"p05": 1028,
+				"median": 1149,
+				"p95": 1168
+			},
+			"inclinations": {
+				"50": 198,
+				"86": 44,
+				"87": 16
+			},
+			"membership": {
+				"name": 258,
+				"program": 258,
+				"group": 257,
+				"nameless": 0,
+				"members": 258,
+				"onlyName": [],
+				"onlyProgram": [],
+				"groupDiffers": [
+					101417
+				]
+			}
+		},
+		"o3b": {
+			"count": 33,
+			"altitudeKm": {
+				"p05": 5631,
+				"median": 8066,
+				"p95": 8066
+			},
+			"inclinations": {
+				"0": 30,
+				"10": 1,
+				"9": 1,
+				"11": 1
+			},
+			"membership": {
+				"name": 33,
+				"program": 33,
+				"group": null,
+				"nameless": 0,
+				"members": 33,
+				"onlyName": [],
+				"onlyProgram": [],
+				"groupDiffers": []
+			}
+		},
+		"rassvet": {
+			"count": 52,
+			"altitudeKm": {
+				"p05": 316,
+				"median": 508,
+				"p95": 785
+			},
+			"inclinations": {
+				"82": 46,
+				"99": 3,
+				"97": 3
+			},
+			"membership": {
+				"name": 46,
+				"program": 52,
+				"group": null,
+				"nameless": 6,
+				"members": 52,
+				"onlyName": [],
+				"onlyProgram": [],
+				"groupDiffers": []
+			}
+		},
+		"geo": {
+			"count": 15,
+			"altitudeKm": {
+				"p05": 35786,
+				"median": 35787,
+				"p95": 35787
+			},
+			"inclinations": {
+				"0": 15
+			},
+			"membership": null
+		}
+	}
+}

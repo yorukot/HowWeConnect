@@ -1,0 +1,1212 @@
+{
+  "title": "4G and 5G base stations: facts, backhaul and dimensions for modelling",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Open: data sheet of a plain remote radio unit, GPS antenna size, Taiwanese permit limits for the height of masts on roofs, fibre share of backhaul in Taiwan.",
+  "conventions": [
+    "Values in millimetres unless the unit says otherwise.",
+    "source is an id in data/sources/connectivity-cellular.json. \"modelling-decision\" marks our own choice: it must not be quoted as a fact.",
+    "status of a fact: measured, rule, estimate, forecast, planning assumption or our calculation.",
+    "Heights are above the roof of the stair tower unless the line says otherwise.",
+    "Product data sheets serve to get sizes right. The model is generic: no maker's shape, name or logo."
+  ],
+  "facts": [
+    {
+      "id": "tw-licences-5g",
+      "quantity": "5G base station licences",
+      "value": 67966,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Rows with 統計期 1151130 and 類別 5G, 22 counties and cities, three operators",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "One licence is for one large base station (more than 10 W) of one operator and one generation. Licences are not sites: several stand on one roof."
+    },
+    {
+      "id": "tw-licences-4g",
+      "quantity": "4G base station licences",
+      "value": 60383,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Rows with 統計期 1151130 and 類別 4G",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "One licence is for one large base station (more than 10 W) of one operator and one generation. Licences are not sites: several stand on one roof. Since 31 December 2025 former 3G stations are no longer counted as 4G, so the series breaks there."
+    },
+    {
+      "id": "tw-licences-all",
+      "quantity": "4G and 5G base station licences together",
+      "value": 128349,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum of the two rows above",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "One licence is for one large base station (more than 10 W) of one operator and one generation. Licences are not sites: several stand on one roof."
+    },
+    {
+      "id": "tw-licences-chunghwa-4g",
+      "quantity": "4G base station licences, Chunghwa Telecom",
+      "value": 24565,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum over counties and cities",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "For checks. Do not name operators on screen."
+    },
+    {
+      "id": "tw-licences-chunghwa-5g",
+      "quantity": "5G base station licences, Chunghwa Telecom",
+      "value": 27177,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum over counties and cities",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "For checks. Do not name operators on screen."
+    },
+    {
+      "id": "tw-licences-far-4g",
+      "quantity": "4G base station licences, Far EasTone",
+      "value": 17318,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum over counties and cities",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "For checks. Do not name operators on screen."
+    },
+    {
+      "id": "tw-licences-far-5g",
+      "quantity": "5G base station licences, Far EasTone",
+      "value": 20273,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum over counties and cities",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "For checks. Do not name operators on screen."
+    },
+    {
+      "id": "tw-licences-taiwan-4g",
+      "quantity": "4G base station licences, Taiwan Mobile",
+      "value": 18500,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum over counties and cities",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "For checks. Do not name operators on screen."
+    },
+    {
+      "id": "tw-licences-taiwan-5g",
+      "quantity": "5G base station licences, Taiwan Mobile",
+      "value": 20516,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Sum over counties and cities",
+      "period": "30 November 2026",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "For checks. Do not name operators on screen."
+    },
+    {
+      "id": "taipei-licences-5g",
+      "quantity": "5G base station licences, Taipei City",
+      "value": 7444,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Rows 臺北市, 統計期 1151130",
+      "period": "30 November 2026",
+      "population": "Taipei City",
+      "denominator": null,
+      "notes": "One licence is for one large base station (more than 10 W) of one operator and one generation. Licences are not sites: several stand on one roof."
+    },
+    {
+      "id": "taipei-licences-4g",
+      "quantity": "4G base station licences, Taipei City",
+      "value": 6389,
+      "unit": "licences",
+      "status": "measured, our sum",
+      "source": "ncc-base-stations",
+      "reference": "Rows 臺北市, 統計期 1151130",
+      "period": "30 November 2026",
+      "population": "Taipei City",
+      "denominator": null,
+      "notes": "One licence is for one large base station (more than 10 W) of one operator and one generation. Licences are not sites: several stand on one roof."
+    },
+    {
+      "id": "tw-cosited-5g",
+      "quantity": "5G licences whose station shares a building, place or structure with another station",
+      "value": 97.0,
+      "unit": "percent",
+      "status": "measured",
+      "source": "ncc-cositing",
+      "reference": "Row 共站比率",
+      "period": "Dataset updated 3 December 2026",
+      "population": "Taiwan",
+      "denominator": "5G licences",
+      "notes": "Co-siting as defined in Art. 2 (6) of the base station rules: stations of the same or of different operators."
+    },
+    {
+      "id": "tw-cosited-4g",
+      "quantity": "4G licences whose station shares a building, place or structure with another station",
+      "value": 84.0,
+      "unit": "percent",
+      "status": "measured",
+      "source": "ncc-cositing",
+      "reference": "Row 共站比率",
+      "period": "Dataset updated 3 December 2026",
+      "population": "Taiwan",
+      "denominator": "4G licences",
+      "notes": "As above."
+    },
+    {
+      "id": "tw-shared-equipment",
+      "quantity": "Licences whose station shares antennas or radio equipment (4G and 5G)",
+      "value": "36.7 and 15.9",
+      "unit": "percent",
+      "status": "measured",
+      "source": "ncc-cositing",
+      "reference": "Row 共構比率",
+      "period": "Dataset updated 3 December 2026",
+      "population": "Taiwan",
+      "denominator": "Licences of each generation",
+      "notes": "Art. 2 (7) of the base station rules."
+    },
+    {
+      "id": "tw-front-clearance",
+      "quantity": "Free distance in front of an outdoor antenna of a large base station, to any legal building higher than the antenna",
+      "value": 15,
+      "unit": "m",
+      "status": "rule",
+      "source": "tw-base-station-rules",
+      "reference": "Art. 18 (1)",
+      "period": "In force since 21 August 2024",
+      "population": "Taiwan",
+      "denominator": null,
+      "notes": "8 m for small base stations (more than 1.26 W, up to 10 W)."
+    },
+    {
+      "id": "backhaul-nea-2025",
+      "quantity": "Microwave, share of mobile backhaul, China and North East Asia",
+      "value": 6,
+      "unit": "percent",
+      "status": "estimate, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, PDF p. 3",
+      "period": "2025",
+      "population": "Ericsson region \"China and North East Asia\". The text treats the Taiwanese market under it",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": "The rest is not broken down for the region. Text (p. 2): \"expected to remain at approximately 6 percent by 2030\". The chart shows about 5 percent for 2030."
+    },
+    {
+      "id": "backhaul-global-2030",
+      "quantity": "Microwave and fibre, share of mobile backhaul, world without North East Asia",
+      "value": "49 and 51",
+      "unit": "percent",
+      "status": "forecast",
+      "source": "ericsson-mwo-2025",
+      "reference": "p. 2 and footnote 2",
+      "period": "2030",
+      "population": "World, \"Excluding North East Asia\"",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": "Never quote without the exclusion: it leaves out China, Japan, South Korea and Taiwan."
+    },
+    {
+      "id": "backhaul-global-2025",
+      "quantity": "Microwave, fibre and copper, share of mobile backhaul, world without North East Asia",
+      "value": "52, 47 and 1",
+      "unit": "percent",
+      "status": "estimate, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 1, measured in the published picture, +/- 1 point",
+      "period": "2025",
+      "population": "World, \"Excluding North East Asia\"",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": "Ericsson prints no numbers for 2025. Use rounded: about half microwave, about half fibre."
+    },
+    {
+      "id": "backhaul-microwave-north-america",
+      "quantity": "Microwave, share of mobile backhaul, North America",
+      "value": "13 and 15",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "North America",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-south-east-asia-and-oceania",
+      "quantity": "Microwave, share of mobile backhaul, South East Asia and Oceania",
+      "value": "36 and 32",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "South East Asia and Oceania",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-western-europe",
+      "quantity": "Microwave, share of mobile backhaul, Western Europe",
+      "value": "43 and 41",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "Western Europe",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-south-central-and-latin-america",
+      "quantity": "Microwave, share of mobile backhaul, South, Central and Latin America",
+      "value": "52 and 47",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "South, Central and Latin America",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-eastern-europe-and-central-asia",
+      "quantity": "Microwave, share of mobile backhaul, Eastern Europe and Central Asia",
+      "value": "61 and 58",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "Eastern Europe and Central Asia",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-middle-east",
+      "quantity": "Microwave, share of mobile backhaul, Middle East",
+      "value": "63 and 58",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "Middle East",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-india",
+      "quantity": "Microwave, share of mobile backhaul, India",
+      "value": "65 and 60",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "India",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-microwave-africa",
+      "quantity": "Microwave, share of mobile backhaul, Africa",
+      "value": "76 and 71",
+      "unit": "percent",
+      "status": "estimate and forecast, read from a chart",
+      "source": "ericsson-mwo-2025",
+      "reference": "Figure 2, +/- 1 point",
+      "period": "2025 and 2030",
+      "population": "Africa",
+      "denominator": "Backhaul connections, as estimated by Ericsson",
+      "notes": ""
+    },
+    {
+      "id": "backhaul-5g-networks",
+      "quantity": "Live 5G networks that use microwave for some of their backhaul",
+      "value": 75,
+      "unit": "percent",
+      "status": "estimate",
+      "source": "ericsson-mwo-2025",
+      "reference": "p. 3",
+      "period": "2025",
+      "population": "World",
+      "denominator": "Live 5G networks",
+      "notes": "A share of networks, not of sites. Easily misread."
+    },
+    {
+      "id": "backhaul-links-2021",
+      "quantity": "Backhaul links over fibre, macro and small cells",
+      "value": "about 3 million of about 9.7 million",
+      "unit": "links",
+      "status": "estimate",
+      "source": "gsma-abi-2021",
+      "reference": "pp. 29-30 (PDF 30-31)",
+      "period": "2021",
+      "population": "World, model from 40 countries",
+      "denominator": "All backhaul links",
+      "notes": "Macro 8.1 million plus small cells 1.6 million. Share 31 percent, our calculation. Copper 164,000. The report gives microwave \"around 65%\" on p. 29 and \"around 60%\" on p. 31."
+    },
+    {
+      "id": "isd-dense-urban",
+      "quantity": "Distance between neighbouring macro sites in the ITU test layout \"Dense Urban\"",
+      "value": 200,
+      "unit": "m",
+      "status": "planning assumption",
+      "source": "itu-r-m2412",
+      "reference": "Table 5 b), PDF p. 24",
+      "period": "2017",
+      "population": "Simulation layout, not a survey",
+      "denominator": null,
+      "notes": "The urban macro layout uses 500 m (PDF p. 28)."
+    },
+    {
+      "id": "distance-max-dense-urban",
+      "quantity": "Longest distance from a phone to the nearest site in that layout",
+      "value": 115,
+      "unit": "m",
+      "status": "our calculation",
+      "source": "itu-r-m2412",
+      "reference": "200 m / sqrt 3, corner of the hexagon",
+      "period": "2017",
+      "population": "Simulation layout",
+      "denominator": null,
+      "notes": "Mean distance 70 m. With 500 m between sites: 289 m and 175 m."
+    },
+    {
+      "id": "taipei-spacing",
+      "quantity": "Mean distance between stations if every 5G licence of the largest operator were a separate site, spread evenly over Taipei City",
+      "value": 330.0,
+      "unit": "m",
+      "status": "our calculation",
+      "source": "ncc-base-stations",
+      "reference": "2818 licences on 271.7997 km2 (source wikipedia-taipei), hexagonal layout",
+      "period": "30 November 2026",
+      "population": "Taipei City with its mountains",
+      "denominator": null,
+      "notes": "For orientation only. Do not show: licences are not sites, and the city area contains forest."
+    },
+    {
+      "id": "bs-height",
+      "quantity": "Antenna height above ground in the ITU urban test layouts",
+      "value": 25,
+      "unit": "m",
+      "status": "planning assumption",
+      "source": "itu-r-m2412",
+      "reference": "Table 5 b) and d)",
+      "period": "2017",
+      "population": "Simulation layout",
+      "denominator": null,
+      "notes": "The recommended model ends up at 22 m for the middle of the panel on a five-storey building."
+    }
+  ],
+  "statements": [
+    {
+      "id": "base-station",
+      "topic": "What it is",
+      "text": "A base station sends and receives radio signals, so that phones can reach the network.",
+      "source": "tw-base-station-rules",
+      "reference": "Art. 2 (1)",
+      "quote": "用以傳送、接收無線電波訊號，供行動臺間或行動臺與公眾電信網路間通信"
+    },
+    {
+      "id": "physical-infrastructure",
+      "topic": "Narration",
+      "text": "Even wireless networks rely on physical infrastructure. Confirmed as it stands: antennas, cabinets, power, and a fibre or a microwave link. It does not say that each site has fibre.",
+      "source": "uk-code-wireless-2022",
+      "reference": "Paragraphs 26, 30 and 66",
+      "quote": "Cabinets protect radio transmitters and receivers, provide the power source for mobile equipment, and are connected to antennas via cables."
+    },
+    {
+      "id": "segments",
+      "topic": "Radio access and transport",
+      "text": "Only the part between phone and antenna is radio access. Behind it is the transport network: fronthaul joins the radio units to the baseband, backhaul joins the site to the core network.",
+      "source": "itu-t-gstr-tn5g",
+      "reference": "Section 5, below Figure 5-1 (PDF p. 7)",
+      "quote": "RRU to gNB is fronthaul and gNB to 5G CN is backhaul"
+    },
+    {
+      "id": "backhaul-media",
+      "topic": "Backhaul",
+      "text": "Many base stations are connected by optical fibre. Others use a microwave radio link to the next site.",
+      "source": "ericsson-mwo-2025",
+      "reference": "p. 2, with footnote 2 \"Excluding North East Asia.\"",
+      "quote": "A 49/51 split is predicted between microwave and fiber for mobile backhaul by 2030."
+    },
+    {
+      "id": "microwave-sight",
+      "topic": "Backhaul",
+      "text": "A microwave link needs a clear line of sight between its two ends.",
+      "source": "uk-code-wireless-2022",
+      "reference": "Paragraph 26",
+      "quote": "Backhaul is sometimes provided by a microwave link, which requires a clear line of sight between the two ends of the link."
+    },
+    {
+      "id": "backhaul-taiwan",
+      "topic": "Backhaul",
+      "text": "Fibre should dominate in Taiwan, because Ericsson puts microwave at about 6 percent for the whole North East Asia region. No figure for Taiwan alone was found.",
+      "source": "ericsson-mwo-2025",
+      "reference": "p. 2",
+      "quote": "Within the broader North East Asia market region, which includes mainland China, the microwave share is expected to remain at approximately 6 percent by 2030."
+    },
+    {
+      "id": "count-taiwan",
+      "topic": "Number",
+      "text": "At the end of November 2026, operators in Taiwan held 128,349 base station licences: 60,383 for 4G and 67,966 for 5G. One site can hold several.",
+      "source": "ncc-base-stations",
+      "reference": "Rows with 統計期 1151130, our sum",
+      "quote": null
+    },
+    {
+      "id": "distance",
+      "topic": "Distance",
+      "text": "In a dense city the next base station is often planned to be a few hundred metres away or less.",
+      "source": "itu-r-m2412",
+      "reference": "Table 5: 200 m between sites in the dense urban layout, 500 m in the urban macro layout. Simulation layouts, not measurements",
+      "quote": null
+    }
+  ],
+  "arrangement": [
+    {
+      "item": "Chain",
+      "text": "Panel antenna, coaxial jumpers, remote radio unit, fibre and power cable, baseband in the cabinet, backhaul fibre, operator network.",
+      "source": "itu-t-k97",
+      "reference": "Clause 5 and Figure 1"
+    },
+    {
+      "item": "5G active antenna",
+      "text": "Antenna and radio are one unit. Fibre and -48 V power go straight into its bottom edge.",
+      "source": "huawei-aau5639w",
+      "reference": "Sections 3.1 to 3.3"
+    },
+    {
+      "item": "Cabinet",
+      "text": "Holds baseband, rectifier and battery. It stands on the main roof, next to the stair tower. The cabinet base, ladder, pipes and lightning rods are bonded together and earthed through the building.",
+      "source": "itu-t-k112",
+      "reference": "Clauses 7.1 to 7.4, Figures 20 and 21"
+    },
+    {
+      "item": "Cable route",
+      "text": "Along the pipe, over the stair tower roof, down the wall on a ladder, along the main roof to the cabinet. Not along the roof edge.",
+      "source": "itu-t-k112",
+      "reference": "Clause 7.4.2"
+    },
+    {
+      "item": "Fibre",
+      "text": "From the baseband cabinet through the wall of the stair tower into the telecom shaft, down to the street.",
+      "source": "modelling-decision",
+      "reference": "No source shows this for a Taiwanese building"
+    }
+  ],
+  "appearance": [
+    {
+      "frequency": "typical",
+      "feature": "Cluster on the stair tower",
+      "description": "Many thin galvanised pipes stand close together on the roof of the stair and water-tank tower, tied by rails and stays. Several operators share it.",
+      "sources": [
+        "commons-zhulin-2021",
+        "commons-zhulin-2023",
+        "commons-newtaipei-2025"
+      ]
+    },
+    {
+      "frequency": "typical",
+      "feature": "Tall narrow panels",
+      "description": "White, light grey or ivory, about four to eight times as high as wide, at two or more heights.",
+      "sources": [
+        "commons-zhulin-2021",
+        "commons-newtaipei-2025"
+      ]
+    },
+    {
+      "frequency": "typical",
+      "feature": "Lightning rods on most pipes",
+      "description": "A thin rod beside the pipe on two black insulators, with a forked tip.",
+      "sources": [
+        "commons-zhulin-2021",
+        "commons-newtaipei-2025"
+      ]
+    },
+    {
+      "frequency": "typical",
+      "feature": "Visible cables",
+      "description": "Black loops under the panels, thick bundles on the tower roof, then down the wall in open ladders or white trunking.",
+      "sources": [
+        "commons-zhulin-2021",
+        "commons-newtaipei-2025",
+        "commons-cables-2025"
+      ]
+    },
+    {
+      "frequency": "typical",
+      "feature": "Equipment room of insulated panels",
+      "description": "White or grey box, estimated at 2.4 m high (its foot is hidden by the parapet), on the main roof, next to steel water tanks and air conditioners. Separate cabinets as in our model were not seen: they are our choice for a small site.",
+      "sources": [
+        "commons-zhulin-2021",
+        "commons-newtaipei-2025"
+      ]
+    },
+    {
+      "frequency": "seen",
+      "feature": "Boxes around the antennas",
+      "description": "White or grey boxes, estimated at 1.5 to 2 m, on slotted-angle frames along the parapet. The photographer calls them cabinets of a base station; that they hold antennas is our reading. Plain boards on top of the tower that hide everything but the cables.",
+      "sources": [
+        "commons-taichung-2021",
+        "commons-cables-2025"
+      ]
+    },
+    {
+      "frequency": "seen, rare",
+      "feature": "False water tank",
+      "description": "Antennas in a steel-coloured drum on a frame.",
+      "sources": [
+        "commons-tank-2020"
+      ]
+    },
+    {
+      "frequency": "seen",
+      "feature": "Microwave dish",
+      "description": "One small white dish among the panels.",
+      "sources": [
+        "commons-zhulin-2021"
+      ]
+    },
+    {
+      "frequency": "allowed by rule",
+      "feature": "Small base stations on street furniture",
+      "description": "Poles for power, signals and lamps may carry base stations. No photograph found.",
+      "sources": [
+        "tw-base-station-rules"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "object": "4G panel antenna",
+      "part": "height",
+      "value": 1400,
+      "unit": "mm",
+      "tolerance": "1400 to 2533, five models",
+      "source": "andrew-rvv-65a-r3",
+      "reference": "Length 1400 mm",
+      "note": "Others: 1848 (andrew-nnh4-65b-r6h4), 2100 (andrew-rrzzvv-65b-r6), 2533 (andrew-rv4px310r-v2), 1000 (alpha-aw3874)."
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "width",
+      "value": 350,
+      "unit": "mm",
+      "tolerance": "350 to 498",
+      "source": "andrew-rvv-65a-r3",
+      "reference": "Width 350 mm",
+      "note": "Wide models with 10 to 14 ports: 498 mm."
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "depth",
+      "value": 208,
+      "unit": "mm",
+      "tolerance": "197 to 208",
+      "source": "andrew-rvv-65a-r3",
+      "reference": "Depth 208 mm"
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "corner radius, vertical edges",
+      "value": 45,
+      "unit": "mm",
+      "tolerance": "30 to 70",
+      "source": "andrew-nnh4-65b-r6h4",
+      "reference": "Measured in the line drawing: about 43 mm on a body 197 mm deep",
+      "note": "Both ends are closed by rounded caps, about 35 mm long (same drawing)."
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "connectors, number",
+      "value": 6,
+      "unit": "pieces",
+      "tolerance": "6 to 14",
+      "source": "andrew-rvv-65a-r3",
+      "reference": "Six 4.3-10 sockets, all in the bottom cap",
+      "note": "Two for the low band, four for the middle band."
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "connector, length below the bottom cap",
+      "value": 25,
+      "unit": "mm",
+      "tolerance": "reference",
+      "source": "andrew-nnh4-65b-r6h4",
+      "reference": "Line drawing: 25 mm"
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "bracket spacing, lower to upper",
+      "value": 900,
+      "unit": "mm",
+      "tolerance": "derived from 1165 on a panel of 1848",
+      "source": "modelling-decision",
+      "reference": "NNH4-65B-R6H4: 1165 mm apart, lower bracket 210 mm above the bottom cap"
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "lower bracket above bottom",
+      "value": 250,
+      "unit": "mm",
+      "tolerance": "200 to 300",
+      "source": "modelling-decision",
+      "reference": "See the line above"
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "antenna back to pipe surface, no tilt",
+      "value": 85,
+      "unit": "mm",
+      "tolerance": "65 to 120",
+      "source": "andrew-t-029-gl-e",
+      "reference": "Antenna-to-Pipe Distance 85 mm"
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "mechanical tilt",
+      "value": 3,
+      "unit": "degrees",
+      "tolerance": "0 to 8",
+      "source": "andrew-t-029-gl-e",
+      "reference": "Mechanical Tilt 0 to 8 degrees. CellMax kit: 0 to 5. Alpha kits: +2 to -10 and +1 to -7",
+      "note": "Value 3 is our choice. Top leans outward about the lower bracket: 47 mm at the upper bracket. Electrical tilt inside the antenna does the rest (2 to 14 degrees) and is not visible."
+    },
+    {
+      "object": "4G panel antenna",
+      "part": "colour",
+      "value": "light grey, RAL 7035",
+      "unit": "colour",
+      "tolerance": "white to ivory on Taiwanese photographs",
+      "source": "andrew-rvv-65a-r3",
+      "reference": "Color: Light Gray (RAL 7035). CellMax: same",
+      "note": "Matte fibreglass."
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "height",
+      "value": 730,
+      "unit": "mm",
+      "tolerance": "730 to 965",
+      "source": "huawei-aau5639w",
+      "reference": "Figure 3-3 and engineering specifications, 3.5 GHz: 730 x 395 x 160 mm, 27 kg",
+      "note": "The 2.6 GHz model is 965 x 470 x 160 mm, 35 kg."
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "width",
+      "value": 395,
+      "unit": "mm",
+      "tolerance": "395 to 470",
+      "source": "huawei-aau5639w",
+      "reference": "As above"
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "depth",
+      "value": 160,
+      "unit": "mm",
+      "tolerance": "160 to 190",
+      "source": "huawei-aau5639w",
+      "reference": "As above",
+      "note": "Flat front cover in front, vertical cooling fins on the back."
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "back to pipe surface, no tilt",
+      "value": 100,
+      "unit": "mm",
+      "tolerance": "reference",
+      "source": "huawei-aau5639w",
+      "reference": "Figure 8-6: 100 mm, front face 260 mm from the pipe"
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "bracket spacing",
+      "value": 520,
+      "unit": "mm",
+      "tolerance": "520 to 560",
+      "source": "huawei-aau5639w",
+      "reference": "Figure 8-6"
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "mechanical tilt",
+      "value": 4,
+      "unit": "degrees",
+      "tolerance": "0 to 10",
+      "source": "modelling-decision",
+      "reference": "Default 0 degrees, tilt arm as an accessory (section 8.1)"
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "free space above, on both sides and behind",
+      "value": 300,
+      "unit": "mm",
+      "tolerance": "at least",
+      "source": "huawei-aau5639w",
+      "reference": "Figure 8-5 (PDF p. 54)",
+      "note": "Behind is measured from the pipe, not from the unit. The radio units on the back of the pipe therefore stay above and below the height of the 5G unit."
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "free space below",
+      "value": 500,
+      "unit": "mm",
+      "tolerance": "at least",
+      "source": "huawei-aau5639w",
+      "reference": "Figure 8-5"
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "free of metal in front",
+      "value": 2000,
+      "unit": "mm",
+      "tolerance": "at least",
+      "source": "huawei-aau5639w",
+      "reference": "Figures 8-6 and 8-7"
+    },
+    {
+      "object": "5G active antenna unit, 3.5 GHz",
+      "part": "ports in the bottom edge",
+      "value": "power, sensor, test, two optical",
+      "unit": "text",
+      "tolerance": "fixed",
+      "source": "huawei-aau5639w",
+      "reference": "Table 3-2: two optical ports and one -48 V DC port",
+      "note": "No coaxial jumpers. One fibre cable and one power cable, or one hybrid cable."
+    },
+    {
+      "object": "remote radio unit",
+      "part": "height",
+      "value": 457,
+      "unit": "mm",
+      "tolerance": "330 to 460",
+      "source": "baicells-nova249",
+      "reference": "18.0 x 10.9 x 4.8 inches, 457 x 276 x 123 mm, 11.5 kg",
+      "note": "Outdoor LTE radio, 2 x 40 W, on a pole or wall. It also contains the baseband, so it is a stand-in for the size of a remote radio unit. No open data sheet of a plain remote radio unit was found."
+    },
+    {
+      "object": "remote radio unit",
+      "part": "width",
+      "value": 276,
+      "unit": "mm",
+      "tolerance": "240 to 320",
+      "source": "baicells-nova249",
+      "reference": "As above"
+    },
+    {
+      "object": "remote radio unit",
+      "part": "depth",
+      "value": 123,
+      "unit": "mm",
+      "tolerance": "105 to 200",
+      "source": "baicells-nova249",
+      "reference": "As above. The 4 x 40 W class is deeper, value not sourced",
+      "note": "Vertical fins on the outside, connectors in the bottom."
+    },
+    {
+      "object": "remote radio unit",
+      "part": "number per sector",
+      "value": 1,
+      "unit": "pieces",
+      "tolerance": "1 to 2",
+      "source": "modelling-decision",
+      "reference": "Photographs show at least one box on several pipes. An exact count is not possible",
+      "note": "A second one at 450 mm height is drawn as an option."
+    },
+    {
+      "object": "remote radio unit",
+      "part": "gap between pipe and unit",
+      "value": 60,
+      "unit": "mm",
+      "tolerance": "40 to 100",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "small base station (optional, street level)",
+      "part": "width x depth x height",
+      "value": "340 x 143 x 285",
+      "unit": "mm",
+      "tolerance": "order of the sides not stated",
+      "source": "liteon-5g-brochure",
+      "reference": "Outdoor all-in-one small cell: 340*143*285 mm, 13.5 kg, pole mounted, IP66",
+      "note": "Taiwanese maker."
+    },
+    {
+      "object": "mounting pipe",
+      "part": "outer diameter",
+      "value": 89,
+      "unit": "mm",
+      "tolerance": "60 to 115",
+      "source": "huawei-aau5639w",
+      "reference": "Table 8-1: main pole 70 to 100 mm for one unit, 100 to 114 mm for two, wall 4 mm. Panel brackets: 60 to 115 mm (Andrew), 50 to 115 mm (Alpha), 45 to 120 mm (CellMax)",
+      "note": "89 mm is a common steel tube size."
+    },
+    {
+      "object": "mounting pipe",
+      "part": "length above the stair tower roof",
+      "value": 4000,
+      "unit": "mm",
+      "tolerance": "3000 to 7000",
+      "source": "modelling-decision",
+      "reference": "Scaled from two photographs: about 3.8 m above a stair tower roof in Hsinchu, about 7 m above a main roof in New Taipei, each +/- 20 percent"
+    },
+    {
+      "object": "mounting pipe",
+      "part": "number and spacing",
+      "value": "3, at the corners of a triangle with sides of 1800",
+      "unit": "mm",
+      "tolerance": "1500 to 2500",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "mounting pipe",
+      "part": "base plate",
+      "value": "250 x 250 x 12, four anchors M16",
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "tie rails between the pipes",
+      "part": "section, square tube or slotted angle",
+      "value": 40,
+      "unit": "mm",
+      "tolerance": "30 to 50",
+      "source": "modelling-decision",
+      "reference": "Slotted angle and tube on the photographs"
+    },
+    {
+      "object": "tie rails between the pipes",
+      "part": "height above the stair tower roof",
+      "value": "2380 and 3800",
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "New Taipei photograph: four levels. Hsinchu: one or two visible"
+    },
+    {
+      "object": "raking stays",
+      "part": "diameter",
+      "value": 48,
+      "unit": "mm",
+      "tolerance": "40 to 60",
+      "source": "modelling-decision",
+      "reference": "One per pipe, from 2300 mm height to a foot 1500 to 1800 mm away",
+      "note": "Keep them out of the space in front of the antennas."
+    },
+    {
+      "object": "sector arrangement",
+      "part": "number of sectors",
+      "value": 3,
+      "unit": "sectors",
+      "tolerance": "3 to 6",
+      "source": "itu-r-m2412",
+      "reference": "Section 8.3: \"each of 3 TRxPs (cells)\" per site"
+    },
+    {
+      "object": "sector arrangement",
+      "part": "spacing in azimuth",
+      "value": 120,
+      "unit": "degrees",
+      "tolerance": "+/- 20, real sites differ",
+      "source": "modelling-decision",
+      "reference": "Three equal sectors",
+      "note": "Azimuths 300, 60 and 180 degrees in the drawing. Turn the group so that one sector faces the phone."
+    },
+    {
+      "object": "sector arrangement",
+      "part": "4G panel, bottom above the stair tower roof",
+      "value": 2450,
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "sector arrangement",
+      "part": "5G unit, bottom above the stair tower roof",
+      "value": 1050,
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Keeps 670 mm to the panel above, at least 300 needed"
+    },
+    {
+      "object": "sector arrangement",
+      "part": "remote radio unit, bottom above the stair tower roof",
+      "value": 1850,
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "On the back of the pipe, close to the antenna (ITU-T K.97: \"very close to the antenna\")"
+    },
+    {
+      "object": "lightning rod",
+      "part": "diameter",
+      "value": 12,
+      "unit": "mm",
+      "tolerance": "at least 10",
+      "source": "itu-t-k112",
+      "reference": "Clause 6.2.3: solid round steel bars of 10 mm or more"
+    },
+    {
+      "object": "lightning rod",
+      "part": "length above the pipe",
+      "value": 1000,
+      "unit": "mm",
+      "tolerance": "at least 1000",
+      "source": "itu-t-k112",
+      "reference": "Clause 6.2.3: \"The minimum length of the lightning rod shall be 1 m\"",
+      "note": "Clause 7.3.3 wants the rod fixed to the metal pole without insulation. Taiwanese photographs show the rod beside the pipe on two black insulators, with a forked tip. Model the photograph."
+    },
+    {
+      "object": "lightning rod",
+      "part": "offset from the pipe axis",
+      "value": 180,
+      "unit": "mm",
+      "tolerance": "150 to 250",
+      "source": "modelling-decision",
+      "reference": "Read from photographs"
+    },
+    {
+      "object": "outdoor cabinet",
+      "part": "height",
+      "value": 1750,
+      "unit": "mm",
+      "tolerance": "1350 to 1950",
+      "source": "alpha-awc8060",
+      "reference": "Height 1750 mm"
+    },
+    {
+      "object": "outdoor cabinet",
+      "part": "width",
+      "value": 700,
+      "unit": "mm",
+      "tolerance": "600 to 900",
+      "source": "alpha-awc8060",
+      "reference": "Width 700 mm"
+    },
+    {
+      "object": "outdoor cabinet",
+      "part": "depth",
+      "value": 710,
+      "unit": "mm",
+      "tolerance": "600 to 900",
+      "source": "alpha-awc8060",
+      "reference": "Depth 710 mm"
+    },
+    {
+      "object": "outdoor cabinet",
+      "part": "number",
+      "value": 2,
+      "unit": "pieces",
+      "tolerance": "1 to 3",
+      "source": "modelling-decision",
+      "reference": "One for baseband, one for rectifier and battery. Large Taiwanese sites have an equipment room of insulated panels instead, estimated at 2.4 m high"
+    },
+    {
+      "object": "outdoor cabinet",
+      "part": "steel base",
+      "value": 200,
+      "unit": "mm",
+      "tolerance": "100 to 400",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "cable ladder",
+      "part": "width",
+      "value": 356,
+      "unit": "mm",
+      "tolerance": "356 to 981",
+      "source": "sitepro1-wcl4",
+      "reference": "Width 14 inches, for 4 runs. 12 runs: 38 5/8 inches"
+    },
+    {
+      "object": "cable ladder",
+      "part": "rung spacing",
+      "value": 300,
+      "unit": "mm",
+      "tolerance": "300 to 1016",
+      "source": "modelling-decision",
+      "reference": "WCL4 has brackets every 40 inches (1016 mm). 300 mm looks right on the photographs"
+    },
+    {
+      "object": "cable ladder",
+      "part": "support above a flat roof",
+      "value": 610,
+      "unit": "mm",
+      "tolerance": "up to",
+      "source": "sitepro1-tl24",
+      "reference": "T-stand, height 24 inches, width 14.5 inches",
+      "note": "In the drawing the ladder lies 300 mm above the roof."
+    },
+    {
+      "object": "cables",
+      "part": "hybrid cable to one radio unit, fibre and power, outer diameter",
+      "value": 18.3,
+      "unit": "mm",
+      "tolerance": "9 to 24",
+      "source": "andrew-hft206",
+      "reference": "Diameter Over Jacket 18.31 mm"
+    },
+    {
+      "object": "cables",
+      "part": "hybrid trunk for a whole site, outer diameter",
+      "value": 38,
+      "unit": "mm",
+      "tolerance": "35.8 to 39.4",
+      "source": "andrew-hft1206",
+      "reference": "Diameter Over Jacket, minimum and maximum"
+    },
+    {
+      "object": "cables",
+      "part": "power cable alone, 2 x 4 mm2, shielded",
+      "value": 8.7,
+      "unit": "mm",
+      "tolerance": "fixed",
+      "source": "andrew-mpt-a2h",
+      "reference": "Diameter Over Jacket 8.687 mm"
+    },
+    {
+      "object": "cables",
+      "part": "coaxial jumper, 1/2 inch superflexible, outer diameter",
+      "value": 13.7,
+      "unit": "mm",
+      "tolerance": "13.7 to 15.8",
+      "source": "rfs-scf12-50j",
+      "reference": "Jacket Diameter 13.7 mm. Low-loss type LCF12-50J: 15.8 mm"
+    },
+    {
+      "object": "cables",
+      "part": "coaxial jumper, smallest bend radius",
+      "value": 32,
+      "unit": "mm",
+      "tolerance": "at least",
+      "source": "rfs-scf12-50j",
+      "reference": "Min. Bending Radius, Repeated Bends 32 mm",
+      "note": "Model 100 to 150 mm, with a drip loop."
+    },
+    {
+      "object": "cables",
+      "part": "hybrid cable, smallest bend radius",
+      "value": 280,
+      "unit": "mm",
+      "tolerance": "at least",
+      "source": "andrew-760221276",
+      "reference": "Bulk hybrid cable of 23.4 mm: 279.4 mm unloaded"
+    },
+    {
+      "object": "cables",
+      "part": "number on the ladder",
+      "value": 6,
+      "unit": "pieces",
+      "tolerance": "6 to 40",
+      "source": "modelling-decision",
+      "reference": "One hybrid cable for each of three remote radio units and three 5G units. Older Taiwanese sites show dozens"
+    },
+    {
+      "object": "cables",
+      "part": "earth conductor, cross section",
+      "value": 16,
+      "unit": "mm2",
+      "tolerance": "at least",
+      "source": "itu-t-k112",
+      "reference": "Bonding conductors of 16 mm2",
+      "note": "Green and yellow, along the cable ladder."
+    },
+    {
+      "object": "entry into the building",
+      "part": "cable port",
+      "value": 102,
+      "unit": "mm",
+      "tolerance": "fixed",
+      "source": "andrew-entry-panel",
+      "reference": "Entry Panel Port Size 101.6 mm"
+    },
+    {
+      "object": "entry into the building",
+      "part": "conduit for the fibre",
+      "value": 28,
+      "unit": "mm",
+      "tolerance": "28 to 52",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-5, recorded in architecture.json. Not opened by this research",
+      "note": "Route: cabinet, wall of the stair tower, telecom shaft, duct in the street."
+    },
+    {
+      "object": "GPS antenna",
+      "part": "diameter x height",
+      "value": "90 x 100",
+      "unit": "mm",
+      "tolerance": "60 to 150",
+      "source": "modelling-decision",
+      "reference": "No data sheet found. ITU-T K.112 lists the GPS system among the parts of a site",
+      "note": "White dome on a pipe of 25 mm, 2.4 m above the main roof, free view of the sky."
+    },
+    {
+      "object": "microwave dish (optional, alternative backhaul)",
+      "part": "diameter",
+      "value": 600,
+      "unit": "mm",
+      "tolerance": "300 to 600",
+      "source": "modelling-decision",
+      "reference": "Read from the Hsinchu photograph, about 0.6 m, +/- 20 percent",
+      "note": "Show it only to explain the alternative."
+    },
+    {
+      "object": "whole site",
+      "part": "top of the rods above the main roof",
+      "value": 7800,
+      "unit": "mm",
+      "tolerance": "6000 to 8500",
+      "source": "modelling-decision",
+      "reference": "2800 + 4000 + 1000"
+    },
+    {
+      "object": "whole site",
+      "part": "middle of the 4G panel above the pavement",
+      "value": 21950,
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Roof 16,000 (architecture.json) + 2800 + 2450 + 700"
+    }
+  ]
+}

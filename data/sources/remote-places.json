@@ -1,0 +1,1949 @@
+[
+	{
+		"id": "own-calculation-places",
+		"title": "Distances, horizons, sun and satellites at the three places",
+		"publisher": "This project",
+		"url": ".work/part-06/agent-c/geometry.py",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16",
+		"locator": "geometry.py, reach480.py, sky.py, site_.py, coverage.py, section.py, roads.py in the same folder; ship and coast: .work/part-06/geo.py",
+		"values": [],
+		"definition": "Spherical Earth, R = 6371.0088 km. Circular orbits. Coastline: Natural Earth 10 m. Sun: low-precision formulae, without refraction.",
+		"license": "Project code",
+		"redistributable": true,
+		"limitations": [
+			"All three places are chosen by us.",
+			"A satellite above the horizon is not a connection."
+		],
+		"verifiedBy": "run"
+	},
+	{
+		"id": "marinelink-hugo-2004",
+		"title": "8,200 class containership (Maritime Reporter and Engineering News, December 2004, p. 25)",
+		"publisher": "New Wave Media",
+		"url": "https://magazines.marinelink.com/Magazines/MaritimeReporter/200412/content/8200-class-containership-208815",
+		"published": "2004-12",
+		"retrieved": "2026-12-16",
+		"locator": "Whole article",
+		"values": [
+			{
+				"quantity": "Length overall",
+				"value": 334,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Beam",
+				"value": 42.8,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Depth",
+				"value": 24.6,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Design draught",
+				"value": 13,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Capacity",
+				"value": 8238,
+				"unit": "TEU",
+				"note": "published"
+			},
+			{
+				"quantity": "Rows on deck",
+				"value": 17,
+				"unit": "rows",
+				"note": "published"
+			},
+			{
+				"quantity": "Tiers on deck, lashed",
+				"value": "4 to 7",
+				"unit": "tiers",
+				"note": "published"
+			},
+			{
+				"quantity": "Holds",
+				"value": 9,
+				"unit": "holds",
+				"note": "published: 7 in front of the engine room, 2 behind"
+			}
+		],
+		"definition": "Trade magazine about one class of ship.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"No height of the bridge and no air draught."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "maib-ever-smart-2020",
+		"title": "Loss of cargo containers overboard from container ship Ever Smart, report 14/2020",
+		"publisher": "Marine Accident Investigation Branch, United Kingdom",
+		"url": "https://assets.publishing.service.gov.uk/media/5f15a2993a6f405c0f80ac37/2020-14-EverSmart-withAnnexes.pdf",
+		"published": "2020-07",
+		"retrieved": "2026-12-16",
+		"locator": "Report p. 2-5 (narrative, figure 1) and p. 8 (voyage plan, crew)",
+		"values": [
+			{
+				"quantity": "Route",
+				"value": "Taipei to Los Angeles",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Distance of the passage",
+				"value": 6056,
+				"unit": "nautical miles",
+				"note": "published"
+			},
+			{
+				"quantity": "Speed over the ground at the start",
+				"value": 18.2,
+				"unit": "kn",
+				"note": "published"
+			},
+			{
+				"quantity": "Left Taipei, arrived at Los Angeles",
+				"value": "2017-10-26 to 2017-11-08",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Crew",
+				"value": 19,
+				"unit": "persons",
+				"note": "published"
+			},
+			{
+				"quantity": "Length overall",
+				"value": 299.99,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Capacity",
+				"value": 7024,
+				"unit": "TEU",
+				"note": "published"
+			}
+		],
+		"definition": "Investigation of an accident. We use it only for the route.",
+		"license": "Open Government Licence v3.0 (United Kingdom)",
+		"redistributable": true,
+		"limitations": [
+			"One voyage in autumn 2017.",
+			"Gives no coordinates of the track in mid-ocean."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "maib-g-washington-2020",
+		"title": "Loss of containers overboard from the container ship CMA CGM G. Washington, report 2/2020",
+		"publisher": "Marine Accident Investigation Branch, United Kingdom",
+		"url": "https://assets.publishing.service.gov.uk/media/5e1dc891ed915d7c7c397896/2020-2-CMACGMGWashington.pdf",
+		"published": "2020-01-16",
+		"retrieved": "2026-12-16",
+		"locator": "Report p. 13 (route advice)",
+		"values": [
+			{
+				"quantity": "Route advised in January 2018",
+				"value": "\"rhumb line track to 34°N 172°E and then a great circle track to Los Angeles\"",
+				"unit": null,
+				"note": "quoted"
+			},
+			{
+				"quantity": "Later advice",
+				"value": "\"approximately 120nm further south\"",
+				"unit": null,
+				"note": "quoted"
+			},
+			{
+				"quantity": "Length overall",
+				"value": 365.96,
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Investigation of an accident. We use it only for the route and for the height of the containers.",
+		"license": "Open Government Licence v3.0 (United Kingdom)",
+		"redistributable": true,
+		"limitations": [
+			"One voyage in winter."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "nga-pub-120",
+		"title": "Pub. 120, Sailing Directions (Planning Guide), Pacific Ocean and Southeast Asia",
+		"publisher": "National Geospatial-Intelligence Agency, United States",
+		"url": "https://msi.nga.mil/apology_objects/publications/Pub120bk.pdf",
+		"published": "2025",
+		"retrieved": "2026-12-16",
+		"locator": "Ocean routes, book p. 410 (PDF p. 421) and PDF p. 430",
+		"values": [
+			{
+				"quantity": "San Francisco to Yokohama, September to May",
+				"value": "rhumb line to 37° N 130° W and 35° N 140° W, then to Yokohama",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Recommended ocean routes for planning.",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [
+			"Fifteenth edition.",
+			"Routes for different classes and seasons differ."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "us-cfr-33-164-15",
+		"title": "33 CFR 164.15, Navigation bridge visibility",
+		"publisher": "United States Coast Guard; text at the Legal Information Institute",
+		"url": "https://www.law.cornell.edu/cfr/text/33/164.15",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Paragraph (a)",
+		"values": [
+			{
+				"quantity": "View of the sea surface in front of the bow, obscured at most",
+				"value": "two ship lengths or 500 m, whichever is less",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Rule of the United States for ships of 55 m and more.",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [
+			"The international rule (SOLAS V/22) was not opened; it is worded alike to our knowledge."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "us-cfr-33-164-37",
+		"title": "33 CFR 164.37, Equipment: vessels of 10,000 gross tons or more",
+		"publisher": "United States Coast Guard; text at the Legal Information Institute",
+		"url": "https://www.law.cornell.edu/cfr/text/33/164.37",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Paragraph (a)",
+		"values": [
+			{
+				"quantity": "Independent radar systems",
+				"value": 2,
+				"unit": "radars",
+				"note": "published"
+			}
+		],
+		"definition": "Why our ship has two radar antennas.",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "us-cfr-47-80-gmdss",
+		"title": "47 CFR 80.1085 and 80.1091, equipment for distress and safety",
+		"publisher": "Federal Communications Commission; text at the Legal Information Institute",
+		"url": "https://www.law.cornell.edu/cfr/text/47/80.1085",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "80.1085(a), 80.1091",
+		"values": [],
+		"definition": "Ship radio equipment by sea area: VHF, MF/HF, satellite ship station, satellite beacon at 406 MHz.",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [
+			"Rule of the United States that follows the international convention. The convention itself was not opened (imo.org answered with an error)."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-gmdss",
+		"title": "Global Maritime Distress and Safety System",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Global_Maritime_Distress_and_Safety_System",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Sections on sea areas and satellite services",
+		"values": [],
+		"definition": "Background only.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [
+			"Tertiary source."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-iso-668",
+		"title": "ISO 668",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/ISO_668",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of external dimensions",
+		"values": [
+			{
+				"quantity": "40 ft container",
+				"value": "12.192 × 2.438 × 2.591",
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "40 ft container, high cube: height",
+				"value": 2.896,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "20 ft container: length",
+				"value": 6.058,
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Outside dimensions of freight containers.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [
+			"The standard itself is sold and iso.org refused the request."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-panamax",
+		"title": "Panamax",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Panamax",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Section on dimensions, height",
+		"values": [
+			{
+				"quantity": "Greatest height above the waterline",
+				"value": 57.91,
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Upper limit for our mast.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [
+			"The notice of the Panama Canal Authority was not found at its addresses."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "furuno-far-2xx8",
+		"title": "FAR-2xx8 series marine radar, brochure",
+		"publisher": "Furuno Electric Co., Ltd.",
+		"url": "https://www.furuno.com/files/Brochure/FAR-2xx8series_EN.pdf",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Drawing of the antenna units; specification, \"Antenna Radiator\"",
+		"values": [
+			{
+				"quantity": "Radiator, X-band, lengths",
+				"value": "1.26, 2.04, 2.55",
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Radiator, S-band, length",
+				"value": 3.822,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Rotation",
+				"value": "24 or 42",
+				"unit": "rpm",
+				"note": "published"
+			},
+			{
+				"quantity": "Radiator with gearbox, X-band 2.55 m",
+				"value": 46,
+				"unit": "kg",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "intellian-v100nx",
+		"title": "Maritime antenna with 1.05 m reflector",
+		"publisher": "Intellian Technologies",
+		"url": "https://intelliantech.com/en/products/nx-maritime-vsat/v100nx",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Radome, height × diameter",
+				"value": "145.8 × 137.9",
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Reflector",
+				"value": 105,
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": "110 to 113",
+				"unit": "kg",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "intellian-v60e",
+		"title": "Maritime antenna of the 0.6 m class",
+		"publisher": "Intellian Technologies",
+		"url": "https://intelliantech.com/en/products/compact-maritime-vsat/v60e",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Radome, height × diameter",
+				"value": "93 × 86",
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 42,
+				"unit": "kg",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "intellian-v240mt",
+		"title": "Maritime antenna with 2.4 m reflector",
+		"publisher": "Intellian Technologies",
+		"url": "https://intelliantech.com/en/products/2-4m-maritime-vsat/v240mt-2",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Radome, height × diameter",
+				"value": "431 × 391",
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Reflector",
+				"value": 240,
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 1133,
+				"unit": "kg",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "intellian-ow11fm",
+		"title": "Flat terminal for ships",
+		"publisher": "Intellian Technologies",
+		"url": "https://intelliantech.com/en/products/eutelsat-oneweb-series/ow11fm",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Size",
+				"value": "97 × 50 × 13",
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 20.5,
+				"unit": "kg",
+				"note": "published"
+			},
+			{
+				"quantity": "Temperature in service",
+				"value": "-40 to +55",
+				"unit": "°C",
+				"note": "advertised"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "intellian-ow70m",
+		"title": "Pair of steered antennas for low satellites",
+		"publisher": "Intellian Technologies",
+		"url": "https://intelliantech.com/en/products/eutelsat-oneweb-series/ow70m",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Radome, height × diameter",
+				"value": "112.2 × 96",
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Reflector",
+				"value": 73,
+				"unit": "cm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass, each",
+				"value": 62,
+				"unit": "kg",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "starlink-flat-hp-spec",
+		"title": "Specification sheet, flat terminal for vehicles and ships",
+		"publisher": "Space Exploration Technologies Corp.",
+		"url": "https://starlink.com/public-files/specification_sheet_flat_high_performance.pdf",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Size",
+				"value": "575 × 511 × 41",
+				"unit": "mm",
+				"note": "published"
+			},
+			{
+				"quantity": "Field of view",
+				"value": 140,
+				"unit": "°",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Mean power",
+				"value": "110 to 150",
+				"unit": "W",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Tilt of the mount",
+				"value": 8,
+				"unit": "°",
+				"note": "published, so that rain runs off"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "sailor-900-manual",
+		"title": "SAILOR 900 Viasat Ka, installation manual 98-164678-A",
+		"publisher": "Cobham SATCOM (Thrane & Thrane A/S)",
+		"url": "https://satellitephonestore.com/uploads/documentation/3840/sailor900viasatka-im-98-164678-a.pdf",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Sections on site, obstructions, mast and radar, PDF p. 25-35",
+		"values": [
+			{
+				"quantity": "Mast without braces",
+				"value": "at most 1 m, 270 mm diameter",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Mast with 3 braces",
+				"value": "2.5 m, 220 mm diameter, 5 mm wall; braces 80 mm at 30 to 40°",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Antenna",
+				"value": 126,
+				"unit": "kg",
+				"note": "published"
+			},
+			{
+				"quantity": "Angle to the beam of a radar antenna, at least",
+				"value": 15,
+				"unit": "°",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many.",
+			"Copy at a dealer; the site of the maker did not answer."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "ilo-mlc-compendium-2026",
+		"title": "Compendium of maritime labour instruments, fifth revised edition",
+		"publisher": "International Labour Organization",
+		"url": "https://www.ilo.org/sites/default/files/2026-06/Compendium%20of%20maritime%20labour%20instruments%20Fifth%20rev%20edition%202026-EN.pdf",
+		"published": "2026-06",
+		"retrieved": "2026-12-16",
+		"locator": "Standard A3.1 paragraph 17 (PDF p. 61); Guideline B3.1.11 paragraph 8 (PDF p. 67); questions C3.1 (PDF p. 238)",
+		"values": [
+			{
+				"quantity": "Standard A3.1, paragraph 17",
+				"value": "facilities \"including social connectivity\" for all seafarers",
+				"unit": null,
+				"note": "quoted"
+			},
+			{
+				"quantity": "Guideline B3.1.11, paragraph 8",
+				"value": "\"Shipowners should, so far as is reasonably practicable, provide seafarers on board their ships with internet access, with charges, if any, being reasonable in amount\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "Maritime Labour Convention, 2006, with the amendments of 2022. The standard binds, the guideline does not.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Applies through the law of the states that ratified the convention."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "ilo-mlc-dates",
+		"title": "Maritime Labour Convention, 2006: texts and preparatory reports",
+		"publisher": "International Labour Organization",
+		"url": "https://www.ilo.org/international-labour-standards/maritime-labour-convention-2006-0/text-and-preparatory-reports-maritime-labour-convention-2006",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "List of amendments",
+		"values": [
+			{
+				"quantity": "Amendments of 2022 in force",
+				"value": "2024-12-23",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Date of entry into force.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "seafarers-happiness-q3-2026",
+		"title": "Seafarers Happiness Index, third quarter of 2026",
+		"publisher": "The Mission to Seafarers",
+		"url": "https://www.seafarershappinessindex.org/wp-content/uploads/SHI_Q3_2026.pdf",
+		"published": "2026",
+		"retrieved": "2026-12-16",
+		"locator": "p. 7-8, \"Connectivity\"",
+		"values": [
+			{
+				"quantity": "Quote",
+				"value": "\"The industry has moved past asking whether a ship has Wi-Fi to evaluating speed, reliability, privacy, and affordability.\"",
+				"unit": null,
+				"note": "quoted"
+			},
+			{
+				"quantity": "Quote",
+				"value": "\"Limited data caps force seafarers to ration conversations\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "Anonymous survey among seafarers who choose to answer, with a score from 1 to 10.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Not a random sample. Gives no share of ships or crews with internet."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "starlink-standard-spec",
+		"title": "Specification sheet, standard terminal for homes",
+		"publisher": "Space Exploration Technologies Corp.",
+		"url": "https://starlink.com/public-files/specification_sheet_standard.pdf",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Antenna",
+				"value": "594 × 383 × 39.7",
+				"unit": "mm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 2.9,
+				"unit": "kg",
+				"note": "published"
+			},
+			{
+				"quantity": "Field of view",
+				"value": 110,
+				"unit": "°",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Temperature in service",
+				"value": "-30 to +50",
+				"unit": "°C",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Snow that it melts",
+				"value": 40,
+				"unit": "mm/h",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Mean power",
+				"value": "75 to 100",
+				"unit": "W",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Cable",
+				"value": 15,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Router",
+				"value": "298.6 × 120.4 × 43.4",
+				"unit": "mm",
+				"note": "published"
+			},
+			{
+				"quantity": "Power supply",
+				"value": "173 × 93 × 35.75",
+				"unit": "mm",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "starlink-performance-spec",
+		"title": "Specification sheet, terminal for harsher conditions",
+		"publisher": "Space Exploration Technologies Corp.",
+		"url": "https://starlink.com/public-files/specification_sheet_performance.pdf",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Antenna",
+				"value": "609 × 396 × 40",
+				"unit": "mm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 5.2,
+				"unit": "kg",
+				"note": "published"
+			},
+			{
+				"quantity": "Field of view",
+				"value": 140,
+				"unit": "°",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Temperature in service",
+				"value": "-40 to +60",
+				"unit": "°C",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Cable",
+				"value": 25,
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "starlink-mini-spec",
+		"title": "Specification sheet, small terminal",
+		"publisher": "Space Exploration Technologies Corp.",
+		"url": "https://starlink.com/public-files/specification_sheet_mini.pdf",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Table of specifications",
+		"values": [
+			{
+				"quantity": "Antenna with router inside",
+				"value": "298.5 × 259 × 38.5",
+				"unit": "mm",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 1.1,
+				"unit": "kg",
+				"note": "published"
+			},
+			{
+				"quantity": "Mean power",
+				"value": "25 to 40",
+				"unit": "W",
+				"note": "advertised"
+			}
+		],
+		"definition": "Data sheet of a maker: advertised values, used here only to get the size right.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Statement of the maker. One product of many."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "ised-satellite-licences",
+		"title": "Satellite services: authorizations",
+		"publisher": "Innovation, Science and Economic Development Canada",
+		"url": "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/satellite-services",
+		"published": "2024-11-22",
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [],
+		"definition": "Earth stations and satellite services need an authorisation, with conditions and fees. Generic licences cover many equal terminals.",
+		"license": "Terms of the Government of Canada: non-commercial reproduction",
+		"redistributable": false,
+		"limitations": [
+			"Names no service in our region."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "ised-national-broadband-data",
+		"title": "National Broadband Data: service by hexagon of about 25 km²",
+		"publisher": "Innovation, Science and Economic Development Canada",
+		"url": "https://open.canada.ca/data/en/dataset/00a331db-121b-445d-b119-35dbbe3eedd9",
+		"published": "2026-06-18",
+		"retrieved": "2026-12-16",
+		"locator": "Hexagon layer, columns by technology; distances from the cabin",
+		"values": [
+			{
+				"quantity": "Nearest hexagon with any entry",
+				"value": 26.0,
+				"unit": "km",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Nearest with mobile or fixed wireless",
+				"value": 31.7,
+				"unit": "km",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Nearest with DSL",
+				"value": 50.2,
+				"unit": "km",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Nearest with fibre to the home",
+				"value": 57.9,
+				"unit": "km",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Nearest with coaxial cable",
+				"value": 71.9,
+				"unit": "km",
+				"note": "calculated"
+			}
+		],
+		"definition": "Service that providers report to the government, by hexagon.",
+		"license": "Open Government Licence - Canada",
+		"redistributable": true,
+		"limitations": [
+			"Covers areas with dwellings. Where nobody lives there is no entry, so a missing entry is not a measurement in the field.",
+			"Reported by providers."
+		],
+		"verifiedBy": "computed from the file"
+	},
+	{
+		"id": "terrain-tiles",
+		"title": "Terrain Tiles (elevation as Terrarium PNG)",
+		"publisher": "Tilezen; hosted in the AWS open data programme",
+		"url": "https://registry.opendata.aws/terrain-tiles/",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Zoom 12, about 23.7 m per pixel at the place",
+		"values": [
+			{
+				"quantity": "Elevation of the cabin site",
+				"value": 2073,
+				"unit": "m",
+				"note": "read from the tiles"
+			},
+			{
+				"quantity": "Mean horizon at the cabin",
+				"value": 8.8,
+				"unit": "°",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Highest horizon",
+				"value": 16.9,
+				"unit": "°",
+				"note": "calculated, at 135°"
+			}
+		],
+		"definition": "Compilation of open elevation data. In Canada it uses the Canadian Digital Elevation Model of Natural Resources Canada.",
+		"license": "Open Government Licence - Canada for the Canadian data; attribution list at https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+		"redistributable": true,
+		"limitations": [
+			"Survey data of different years. The height of glaciers may have changed."
+		],
+		"verifiedBy": "computed from the tiles"
+	},
+	{
+		"id": "nrcan-cdem",
+		"title": "Canadian Digital Elevation Model",
+		"publisher": "Natural Resources Canada",
+		"url": "https://open.canada.ca/data/en/dataset/7f245e4d-76c2-4caa-951a-45d1d2051333",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Description of the data set",
+		"values": [],
+		"definition": "Origin of the elevations in our section.",
+		"license": "Open Government Licence - Canada",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "bc-data-catalogue",
+		"title": "Open map data of British Columbia: bedrock geology, biogeoclimatic zones, glaciers, lakes, roads, buildings, tenures",
+		"publisher": "Government of British Columbia",
+		"url": "https://openmaps.gov.bc.ca/geo/pub/ows",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Layers GEOL_BEDROCK_UNIT_POLY_SVW, BEC_BIOGEOCLIMATIC_POLY, FWA_GLACIERS_POLY, FWA_LAKES_POLY, DRA_DGTL_ROAD_ATLAS_MPAR_SP, TRIM_EBM_BUILDINGS, TA_CROWN_TENURES_SVW",
+		"values": [
+			{
+				"quantity": "Zone at the site",
+				"value": "Engelmann Spruce - Subalpine Fir, Very Wet Cold Parkland (ESSFvcp)",
+				"unit": null,
+				"note": "read"
+			},
+			{
+				"quantity": "Glaciers in the section",
+				"value": 28,
+				"unit": "% of the area",
+				"note": "calculated: 3,986 ha of 14,400 ha"
+			},
+			{
+				"quantity": "Nearest glacier",
+				"value": 0.44,
+				"unit": "km",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Coarse clastic sedimentary rocks, share of the section",
+				"value": 80,
+				"unit": "%",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Nearest road of any kind",
+				"value": 2.0,
+				"unit": "km",
+				"note": "calculated: rough resource road in the valley"
+			},
+			{
+				"quantity": "Nearest highway",
+				"value": 30.8,
+				"unit": "km",
+				"note": "calculated"
+			},
+			{
+				"quantity": "Nearest mapped building",
+				"value": 23.1,
+				"unit": "km",
+				"note": "calculated"
+			}
+		],
+		"definition": "Official map layers, read through the public web service for the 12 × 12 km section.",
+		"license": "Open Government Licence - British Columbia",
+		"redistributable": true,
+		"limitations": [
+			"Glacier outlines come from older base maps; the ice is smaller today to an extent that we did not check.",
+			"The layer of buildings is old and may miss small cabins."
+		],
+		"verifiedBy": "computed from the service"
+	},
+	{
+		"id": "bc-srs6-essf",
+		"title": "Ecosystems of British Columbia, chapter 15: Engelmann Spruce - Subalpine Fir zone",
+		"publisher": "British Columbia Ministry of Forests",
+		"url": "https://www.for.gov.bc.ca/hfd/pubs/docs/Srs/Srs06/chap15.pdf",
+		"published": "1991",
+		"retrieved": "2026-12-16",
+		"locator": "p. 224-226",
+		"values": [
+			{
+				"quantity": "Zone in the southeast",
+				"value": "1500 to 2300",
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Share of precipitation that falls as snow",
+				"value": "50 to 70",
+				"unit": "%",
+				"note": "published"
+			},
+			{
+				"quantity": "Greatest depth of the snow",
+				"value": "about 1 to 4",
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Trees, climate and tree line of the zone.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Climate of the years before 1991."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "bc-srs6-alpine",
+		"title": "Ecosystems of British Columbia, chapter 18: Alpine Tundra zone",
+		"publisher": "British Columbia Ministry of Forests",
+		"url": "https://www.for.gov.bc.ca/hfd/pubs/docs/Srs/Srs06/chap18.pdf",
+		"published": "1991",
+		"retrieved": "2026-12-16",
+		"locator": "p. 263 and after",
+		"values": [],
+		"definition": "Vegetation above the trees: heath, krummholz, rock and ice.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "sorcerer-lodge",
+		"title": "Sorcerer Lodge: location, lodge, questions",
+		"publisher": "Sorcerer Lodge",
+		"url": "https://sorcererlodge.com/location/",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Pages location, the-lodge, faqs",
+		"values": [
+			{
+				"quantity": "Elevation",
+				"value": 2050,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Access",
+				"value": "by helicopter",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Evidence that isolated cabins with stove, solar power and satellite phone exist in this range.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"A real business. Not shown, not named and not pointed to in the story."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "acc-fairy-meadow",
+		"title": "Bill Putnam (Fairy Meadow) Hut",
+		"publisher": "Alpine Club of Canada",
+		"url": "https://alpineclubofcanada.ca/hut/bill-putnam-fairy-meadow-hut/",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [
+			{
+				"quantity": "Places",
+				"value": 20,
+				"unit": "persons",
+				"note": "published"
+			}
+		],
+		"definition": "Evidence that isolated cabins exist in this range: wooden, two storeys, wood stove, reached by helicopter.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"A real building outside our section. Not shown, not named."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-mount-sir-sandford",
+		"title": "Mount Sir Sandford",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Mount_Sir_Sandford",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Infobox",
+		"values": [
+			{
+				"quantity": "Elevation",
+				"value": 3519,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Position",
+				"value": "51.65667° N, 117.86778° W",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Highest mountain of the range, in the view from the cabin.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "awi-neumayer-iii",
+		"title": "Neumayer Station III",
+		"publisher": "Alfred Wegener Institute",
+		"url": "https://www.awi.de/en/fleet-stations/stations/neumayer-station-iii.html",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [
+			{
+				"quantity": "Position",
+				"value": "70°39′ S, 8°17′ W",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Hydraulic legs",
+				"value": 16,
+				"unit": "legs",
+				"note": "published"
+			},
+			{
+				"quantity": "Platform above the snow",
+				"value": "about 6",
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Mass",
+				"value": 2300,
+				"unit": "t",
+				"note": "published"
+			},
+			{
+				"quantity": "In service since",
+				"value": 2009,
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "One building on an ice shelf, lifted as the snow rises.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "awi-neumayer-press-2019",
+		"title": "Ten years of Neumayer Station III, press release of 18 January 2019",
+		"publisher": "Alfred Wegener Institute",
+		"url": "https://epic.awi.de/id/eprint/55511/1/PM_18012019_Neumayer_EN.pdf",
+		"published": "2019-01-18",
+		"retrieved": "2026-12-16",
+		"locator": "p. 2",
+		"values": [
+			{
+				"quantity": "Overwintering team, as a rule",
+				"value": 9,
+				"unit": "persons",
+				"note": "published"
+			},
+			{
+				"quantity": "Movement of the ice shelf",
+				"value": "about 40",
+				"unit": "cm a day",
+				"note": "published"
+			},
+			{
+				"quantity": "Platform above the snow",
+				"value": "about 6",
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Why the building is raised.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "wikipedia-neumayer",
+		"title": "Neumayer Station III",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Neumayer_Station_III",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Description",
+		"values": [
+			{
+				"quantity": "Platform",
+				"value": "68 × 24",
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Height with the garage",
+				"value": 29.2,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Raised every year by",
+				"value": "80 to 100",
+				"unit": "cm",
+				"note": "published"
+			}
+		],
+		"definition": "",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "comnap-catalogue-2017",
+		"title": "Antarctic Station Catalogue",
+		"publisher": "Council of Managers of National Antarctic Programs",
+		"url": "https://static1.squarespace.com/static/61073506e9b0073c7eaaf464/t/611497cc1ece1b43f0eeca8a/1628739608968/COMNAP_Antarctic_Station_Catalogue.pdf",
+		"published": "2017-08",
+		"retrieved": "2026-12-16",
+		"locator": "p. 49 (Neumayer III), p. 50 (Bharati), p. 78 (Halley VI), entry Syowa",
+		"values": [
+			{
+				"quantity": "Neumayer III: mean wind, greatest wind",
+				"value": "32.4 and 133.6",
+				"unit": "km/h",
+				"note": "published"
+			},
+			{
+				"quantity": "Neumayer III: prevailing wind",
+				"value": "east",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Neumayer III: mean temperature of the year",
+				"value": -16,
+				"unit": "°C",
+				"note": "published"
+			},
+			{
+				"quantity": "Halley VI: mean temperature of the year",
+				"value": -20,
+				"unit": "°C",
+				"note": "published"
+			},
+			{
+				"quantity": "Syowa",
+				"value": "\"constantly networked via an Intelsat satellite link\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "Entries written by the national programmes.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"State of 2017."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "hba-halley-vi",
+		"title": "Halley VI British Antarctic Research Station",
+		"publisher": "Hugh Broughton Architects",
+		"url": "https://hbarchitects.co.uk/projects/halley-vi-british-antarctic-research-station",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [
+			{
+				"quantity": "Modules",
+				"value": "10 × 20",
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Rise of the snow",
+				"value": 1,
+				"unit": "m a year",
+				"note": "published"
+			},
+			{
+				"quantity": "Lowest temperature",
+				"value": -56,
+				"unit": "°C",
+				"note": "published"
+			},
+			{
+				"quantity": "Wind, more than",
+				"value": 160,
+				"unit": "km/h",
+				"note": "published"
+			}
+		],
+		"definition": "Modules on steel skis and hydraulic legs, in a line across the prevailing wind; wind flows faster below them and carries the snow away.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-sanae-iv",
+		"title": "SANAE IV",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/SANAE_IV",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Description",
+		"values": [
+			{
+				"quantity": "Three linked modules, each",
+				"value": "44 × 14",
+				"unit": "m",
+				"note": "published"
+			}
+		],
+		"definition": "Another station on legs, on rock.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "nsf-south-pole",
+		"title": "Amundsen-Scott South Pole Station",
+		"publisher": "National Science Foundation, United States",
+		"url": "https://www.nsf.gov/od/opp/ail/amundson-scott-south-pole-station",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Section on the elevated station",
+		"values": [
+			{
+				"quantity": "Elevated station completed",
+				"value": 2008,
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Reason",
+				"value": "\"to improve resistance to snow accumulation\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "nsf-morale-2023",
+		"title": "Morale program initiatives for the U.S. Antarctic Program 2023-24 season",
+		"publisher": "National Science Foundation, United States",
+		"url": "https://www.nsf.gov/od/opp/updates/morale-program-initiatives-us-antarctic-program-2023-24",
+		"published": "2023-08-04",
+		"retrieved": "2026-12-16",
+		"locator": "Connectivity",
+		"values": [
+			{
+				"quantity": "McMurdo and Palmer, low satellites",
+				"value": "around the clock since winter 2023",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "South Pole",
+				"value": "not offered, because of possible interference with science",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [
+			"State of August 2023."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "stripes-antarctica-2026",
+		"title": "Satellite internet service links National Guard troops at Antarctic to outside world",
+		"publisher": "Stars and Stripes",
+		"url": "https://www.stripes.com/theaters/asia_pacific/2026-02-18/starlink-antarctica-national-guard-mcmurdo-20797166.html",
+		"published": "2026-02-18",
+		"retrieved": "2026-12-16",
+		"locator": "Whole article",
+		"values": [],
+		"definition": "Low-orbit service at the airfield near McMurdo in the season 2025/26.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Press report, statements of users."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "antarctica-nz-2023",
+		"title": "Starlink for Scott Base - but no phones during dinner!",
+		"publisher": "Antarctica New Zealand",
+		"url": "https://www.antarcticanz.govt.nz/media/news/starlink-for-scott-base-but-no-phones-during-dinner",
+		"published": "2023-04-28",
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [
+			{
+				"quantity": "Installed",
+				"value": "2023-03",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Before",
+				"value": "\"geo-stationary satellites in high orbits\"",
+				"unit": null,
+				"note": "quoted"
+			},
+			{
+				"quantity": "First data connection",
+				"value": 1992,
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Expectation",
+				"value": "\"improvement but not perfection\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "New Zealand's station, 77.8° S. The low service supplements the existing one.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "bas-rothera-2024",
+		"title": "New connectivity for Antarctica (press release of the British Antarctic Survey, copy)",
+		"publisher": "Mirage News, text of the British Antarctic Survey",
+		"url": "https://www.miragenews.com/new-connectivity-for-antarctica-1212253/",
+		"published": "2024-04-10",
+		"retrieved": "2026-12-16",
+		"locator": "Whole text",
+		"values": [
+			{
+				"quantity": "Trial at Rothera since",
+				"value": "2024-01",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "Before, connections in Antarctica",
+				"value": "at most 1 to 5",
+				"unit": "Mbps",
+				"note": "published, claim of the parties"
+			},
+			{
+				"quantity": "Data rate",
+				"value": "up to 120",
+				"unit": "Mbps",
+				"note": "advertised"
+			},
+			{
+				"quantity": "Ground station",
+				"value": "Punta Arenas, Chile, \"1,000 miles away\"",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Low satellites connect Rothera to a ground station outside Antarctica.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"A trial, announced by the parties. The site of the survey itself answered with a challenge page."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "brr-south-pole-2023",
+		"title": "Engineering for slow internet",
+		"publisher": "brr.fyi, personal account of a former IT worker at McMurdo and the South Pole",
+		"url": "https://brr.fyi/posts/engineering-for-slow-internet",
+		"published": "2024-05-30",
+		"retrieved": "2026-12-16",
+		"locator": "Section on the connection at the South Pole, October 2023",
+		"values": [
+			{
+				"quantity": "Round trip time",
+				"value": "about 750",
+				"unit": "ms",
+				"note": "reported"
+			},
+			{
+				"quantity": "Hours of service",
+				"value": "a few hours a day, when old satellites rise",
+				"unit": null,
+				"note": "reported"
+			}
+		],
+		"definition": "Experience of one person in the season 2022/23 and winter 2023.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Not an official source."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "aad-satellite-history",
+		"title": "Satellite communications",
+		"publisher": "Australian Antarctic Program",
+		"url": "https://www.antarctica.gov.au/about-antarctica/history/communications/satellite-communications/",
+		"published": "2017",
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [
+			{
+				"quantity": "Dish at each station",
+				"value": 7.3,
+				"unit": "m",
+				"note": "published"
+			},
+			{
+				"quantity": "Davis connected",
+				"value": "1987-03",
+				"unit": null,
+				"note": "published"
+			},
+			{
+				"quantity": "First data rate",
+				"value": 4800,
+				"unit": "bit/s",
+				"note": "published"
+			},
+			{
+				"quantity": "Data rate in 1992",
+				"value": 64,
+				"unit": "kbit/s",
+				"note": "published"
+			}
+		],
+		"definition": "History of the geostationary links of the Australian stations.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"State of 2017."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "polarin-escudero",
+		"title": "Professor Julio Escudero Station",
+		"publisher": "POLARIN network of polar research infrastructures",
+		"url": "https://eu-polarin.eu/professor-julio-escudero-station-cl/",
+		"published": "2026",
+		"retrieved": "2026-12-16",
+		"locator": "Communication",
+		"values": [],
+		"definition": "King George Island, 62° S: low-orbit service in the station.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "polarin-neumayer",
+		"title": "Neumayer Station III",
+		"publisher": "POLARIN network of polar research infrastructures",
+		"url": "https://eu-polarin.eu/neumayer-station-iii-de/",
+		"published": "2026",
+		"retrieved": "2026-12-16",
+		"locator": "Communication",
+		"values": [
+			{
+				"quantity": "Communication",
+				"value": "\"Internet, Satellite Link, VHF, HF\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "Does not name the satellite system.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "antarctic-cable-workshop-2021",
+		"title": "2021 Antarctic Subsea Cable Workshop, final report",
+		"publisher": "University of Minnesota, University of Hawaii; sponsored by the National Science Foundation",
+		"url": "https://www.pgc.umn.edu/workshops/antarctic-cable/",
+		"published": "2021",
+		"retrieved": "2026-12-16",
+		"locator": "Executive summary, PDF p. 5-6",
+		"values": [
+			{
+				"quantity": "Quote",
+				"value": "\"Antarctica is the sole remaining continent without fiber optic communications connectivity.\"",
+				"unit": null,
+				"note": "quoted"
+			},
+			{
+				"quantity": "Quote",
+				"value": "\"Current telecommunications capacity for the entire Antarctic continent is based on a small number of relatively low-bandwidth satellite links.\"",
+				"unit": null,
+				"note": "quoted"
+			}
+		],
+		"definition": "Asks what a cable from New Zealand to McMurdo would do for science.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"State of 2021, before low satellites served the stations. The cable has not been built to our knowledge; we found no later official statement."
+		],
+		"verifiedBy": "PDF opened, text read"
+	},
+	{
+		"id": "wikipedia-telecom-antarctica",
+		"title": "Telecommunications in Antarctica",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Telecommunications_in_Antarctica",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Internet",
+		"values": [],
+		"definition": "No submarine cable to the continent.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "rice-2018",
+		"title": "The Ross Sea Dipole - temperature, snow accumulation and sea ice variability in the Ross Sea region, Antarctica, over the past 2700 years",
+		"publisher": "Bertler et al., Climate of the Past 14, 193-214",
+		"url": "https://cp.copernicus.org/articles/14/193/2018/",
+		"published": "2018-02",
+		"retrieved": "2026-12-16",
+		"locator": "Section on the site",
+		"values": [
+			{
+				"quantity": "Roosevelt Island, mean temperature of the year",
+				"value": -23.5,
+				"unit": "°C",
+				"note": "measured"
+			}
+		],
+		"definition": "Nearest climate record that we found, about 79.4° S 161.7° W.",
+		"license": "CC BY 4.0",
+		"redistributable": true,
+		"limitations": [
+			"About 250 km from our site, on an ice rise further inland."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "nsidc-sastrugi",
+		"title": "Cryosphere glossary: sastrugi",
+		"publisher": "National Snow and Ice Data Center",
+		"url": "https://nsidc.org/learn/cryosphere-glossary/sastrugi",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Entry",
+		"values": [],
+		"definition": "Ridges of snow shaped by the wind, like dunes.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "usgs-blue-ice",
+		"title": "Why is glacier ice blue?",
+		"publisher": "United States Geological Survey",
+		"url": "https://www.usgs.gov/faqs/why-glacier-ice-blue",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Answer",
+		"values": [],
+		"definition": "Ice absorbs red light; the longer the way through ice, the bluer.",
+		"license": "Work of the United States government, public domain in the United States",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-edward-vii",
+		"title": "King Edward VII Land",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/King_Edward_VII_Land",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Introduction",
+		"values": [
+			{
+				"quantity": "Position",
+				"value": "77°40′ S, 155°00′ W",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Ice-covered peninsula at the northwest end of Marie Byrd Land.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-rockefeller-mountains",
+		"title": "Rockefeller Mountains",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Rockefeller_Mountains",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Introduction",
+		"values": [
+			{
+				"quantity": "Position",
+				"value": "78°0′ S, 155°0′ W",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Low scattered granite peaks, almost entirely covered with snow, about 44 km south of our site.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "wikipedia-little-america",
+		"title": "Little America (exploration base)",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Little_America_(exploration_base)",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Whole article",
+		"values": [
+			{
+				"quantity": "Years",
+				"value": "1929 to 1958",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "Stations stood near this coast, on the ice shelf. Two of them drifted out to sea in icebergs.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "itu-coverage-2025",
+		"title": "Facts and Figures 2025: mobile network coverage",
+		"publisher": "International Telecommunication Union",
+		"url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-mobile-network-coverage/",
+		"published": "2025-10-15",
+		"retrieved": "2026-12-16",
+		"locator": "Whole page",
+		"values": [
+			{
+				"quantity": "World population within reach of 3G or better",
+				"value": 96,
+				"unit": "%",
+				"note": "estimate of the publisher, 2025"
+			},
+			{
+				"quantity": "World population without it",
+				"value": 312,
+				"unit": "million",
+				"note": "estimate of the publisher, 2025"
+			},
+			{
+				"quantity": "World population within reach of 4G",
+				"value": 93,
+				"unit": "%",
+				"note": "estimate of the publisher, 2025"
+			}
+		],
+		"definition": "Share of people who live within reach of a mobile signal, not share of land and not share of users.",
+		"license": "Copyright of the publisher. Figures and short quotations only.",
+		"redistributable": false,
+		"limitations": [
+			"Says nothing about fibre."
+		],
+		"verifiedBy": "page opened, text read"
+	},
+	{
+		"id": "natural-earth-10m",
+		"title": "Natural Earth 1:10m coastline and land",
+		"publisher": "Natural Earth",
+		"url": "https://www.naturalearthdata.com/",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "ne_10m_coastline, ne_10m_land",
+		"values": [
+			{
+				"quantity": "Ship to the nearest coast",
+				"value": 2035,
+				"unit": "km",
+				"note": "calculated, coast at 52.0° N 131.1° W"
+			},
+			{
+				"quantity": "Station to the nearest coast",
+				"value": 32,
+				"unit": "km",
+				"note": "calculated"
+			}
+		],
+		"definition": "Coast for our distances.",
+		"license": "Public domain",
+		"redistributable": true,
+		"limitations": [
+			"Treats ice shelves as sea in the land layer."
+		],
+		"verifiedBy": "computed from the file"
+	},
+	{
+		"id": "wikipedia-tristan",
+		"title": "Tristan da Cunha",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Tristan_da_Cunha",
+		"published": null,
+		"retrieved": "2026-12-16",
+		"locator": "Communications",
+		"values": [
+			{
+				"quantity": "Population, census of 2026",
+				"value": 221,
+				"unit": "persons",
+				"note": "published"
+			},
+			{
+				"quantity": "Internet",
+				"value": "by satellite since 1998, low satellites since 2024-09-16",
+				"unit": null,
+				"note": "published"
+			}
+		],
+		"definition": "An inhabited island whose internet comes by satellite.",
+		"license": "CC BY-SA 4.0",
+		"redistributable": true,
+		"limitations": [
+			"Tertiary source; the pages of the island were not found at their addresses."
+		],
+		"verifiedBy": "page opened, text read"
+	}
+]

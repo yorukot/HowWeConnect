@@ -1,0 +1,18 @@
+{
+	"title": "Loss of light in clear ocean water, for the picture of the way down",
+	"retrieved": "2026-12-16",
+	"conventions": ["source is an id in data/sources/ocean-optics.json."],
+	"published": [
+		{ "id": "pure-475", "quantity": "Absorption of pure water at 475 nm", "value": 0.0114, "unit": "1/m", "source": "pope-fry-1997" },
+		{ "id": "pure-550", "quantity": "Absorption of pure water at 550 nm", "value": 0.0565, "unit": "1/m", "source": "pope-fry-1997" },
+		{ "id": "pure-650", "quantity": "Absorption of pure water at 650 nm", "value": 0.34, "unit": "1/m", "source": "pope-fry-1997" },
+		{ "id": "particles-550", "quantity": "Scattering by particles at 550 nm, Chl in mg/m3", "value": "0.416 x Chl^0.766", "unit": "1/m", "source": "oob-case-1" }
+	],
+	"calculated": {
+		"by": "scripts/data/build_ocean_optics.py",
+		"chosen": { "chlorophyll": 0.05, "unit": "mg/m3" },
+		"file": "src/lib/data/ocean-optics.json",
+		"daylightPerMeter": { "red": 0.4027, "green": 0.0614, "blue": 0.022 },
+		"pathPerMeter": { "red": 0.383, "green": 0.0974, "blue": 0.0708 }
+	}
+}

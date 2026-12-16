@@ -1,0 +1,1117 @@
+{
+	"figures": {
+		"trunk": {
+			"value": 11806,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-main-trunk-km"
+			],
+			"scenes": []
+		},
+		"branch": {
+			"value": 693,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-taiwan-branch-km"
+			],
+			"scenes": []
+		},
+		"longest-way": {
+			"value": 12499,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-main-trunk-km",
+				"plcn-taiwan-branch-km"
+			],
+			"scenes": []
+		},
+		"shortest-way": {
+			"value": 10916,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "independent of time",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-us-taiwan-geodesic-km"
+			],
+			"scenes": []
+		},
+		"example": {
+			"value": 12000,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"example"
+			]
+		},
+		"pairs-built": {
+			"value": 6,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-trunk-pairs-built"
+			],
+			"scenes": []
+		},
+		"pairs-allowed": {
+			"value": 2,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-trunk-pairs-operating"
+			],
+			"scenes": []
+		},
+		"pair-capacity": {
+			"value": 24,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-trunk-pair-capacity"
+			],
+			"scenes": []
+		},
+		"wavelengths": {
+			"value": 240,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2018",
+			"sources": [
+				"pldc-landing-2018"
+			],
+			"records": [
+				"plcn-channels-per-pair"
+			],
+			"scenes": []
+		},
+		"wavelength-rate": {
+			"value": 100,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2018",
+			"sources": [
+				"pldc-landing-2018"
+			],
+			"records": [
+				"plcn-channel-rate"
+			],
+			"scenes": []
+		},
+		"pair-terabytes": {
+			"value": 3,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "license of 2022-01-26",
+			"sources": [
+				"fcc-da-22-141"
+			],
+			"records": [
+				"plcn-trunk-pair-capacity"
+			],
+			"scenes": [
+				"pair_terabytes"
+			]
+		},
+		"depth": {
+			"value": 4701,
+			"unit": "meter",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"gebco-2026"
+			],
+			"records": [],
+			"scenes": [
+				"depth"
+			]
+		},
+		"distance": {
+			"value": 1362.2,
+			"unit": "kilometer",
+			"digits": -1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"gebco-2026"
+			],
+			"records": [],
+			"scenes": [
+				"distance"
+			]
+		},
+		"compression": {
+			"value": 13.946234,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"compression"
+			]
+		},
+		"daylight-weak": {
+			"value": 200,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "page changed 2026-09-23",
+			"sources": [
+				"noaa-ocean-light"
+			],
+			"records": [
+				"daylight-significant"
+			],
+			"scenes": []
+		},
+		"daylight-gone": {
+			"value": 1000,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "page changed 2026-09-23",
+			"sources": [
+				"noaa-ocean-light"
+			],
+			"records": [
+				"daylight-detected"
+			],
+			"scenes": []
+		},
+		"buried-from": {
+			"value": 1000,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009"
+			],
+			"records": [
+				"cable-burial-depth"
+			],
+			"scenes": []
+		},
+		"buried-to": {
+			"value": 1500,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009"
+			],
+			"records": [
+				"cable-burial-depth"
+			],
+			"scenes": []
+		},
+		"double-armor-to": {
+			"value": 100,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-05",
+			"sources": [
+				"itu-g978-2025"
+			],
+			"records": [
+				"cable:depthAndBurial.rangesItu.2.depth"
+			],
+			"scenes": []
+		},
+		"single-armor-to": {
+			"value": 1500,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-05",
+			"sources": [
+				"itu-g978-2025"
+			],
+			"records": [
+				"cable:depthAndBurial.rangesItu.1.depth"
+			],
+			"scenes": []
+		},
+		"no-armor-from": {
+			"value": 1000,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-05",
+			"sources": [
+				"itu-g978-2025"
+			],
+			"records": [
+				"cable:depthAndBurial.rangesItu.0.depth"
+			],
+			"scenes": []
+		},
+		"sheath": {
+			"value": 17,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig24"
+			],
+			"records": [
+				"cable:deepWater.layersOutsideToInside.sheath.outerDiameter"
+			],
+			"scenes": []
+		},
+		"copper": {
+			"value": 7.8,
+			"unit": "millimeter",
+			"digits": 1,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig24"
+			],
+			"records": [
+				"cable:deepWater.layersOutsideToInside.copper.outerDiameter"
+			],
+			"scenes": []
+		},
+		"tube": {
+			"value": 2.3,
+			"unit": "millimeter",
+			"digits": 1,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig24"
+			],
+			"records": [
+				"cable:deepWater.layersOutsideToInside.tube.outerDiameter"
+			],
+			"scenes": []
+		},
+		"single-armor": {
+			"value": 31,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig24"
+			],
+			"records": [
+				"cable:armored.sa-31.outerDiameter"
+			],
+			"scenes": []
+		},
+		"double-armor": {
+			"value": 46,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig24"
+			],
+			"records": [
+				"cable:armored.da-46.outerDiameter"
+			],
+			"scenes": []
+		},
+		"wires": {
+			"value": 24,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig24",
+				"subcom-us11977267"
+			],
+			"records": [
+				"cable:deepWater.layersOutsideToInside.wires-inner.wires.0.count",
+				"cable:deepWater.layersOutsideToInside.wires-outer.wires.0.count",
+				"cable:deepWater.layersOutsideToInside.wires-outer.wires.1.count"
+			],
+			"scenes": []
+		},
+		"fibers": {
+			"value": 12,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [
+				"pldc-home"
+			],
+			"records": [
+				"cable:deepWater.layersOutsideToInside.fibers.count"
+			],
+			"scenes": []
+		},
+		"fiber": {
+			"value": 0.25,
+			"unit": "millimeter",
+			"digits": 2,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"lightera-scuba-125",
+				"subcom-us11977267"
+			],
+			"records": [
+				"cable:deepWater.layersOutsideToInside.fibers.coatedDiameter"
+			],
+			"scenes": []
+		},
+		"glass": {
+			"value": 125,
+			"unit": "millimeter",
+			"digits": 3,
+			"scale": 1000,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"itu-g654-2024",
+				"lightera-scuba-125"
+			],
+			"records": [
+				"cable:fiber.claddingDiameter"
+			],
+			"scenes": []
+		},
+		"coin": {
+			"value": 26,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"cmc-ntd10-1981",
+				"cmc-ntd10-2011"
+			],
+			"records": [
+				"cable:comparison.coins.ntd-10.diameter"
+			],
+			"scenes": []
+		},
+		"hose": {
+			"value": 17.6,
+			"unit": "millimeter",
+			"digits": 1,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-01",
+			"sources": [
+				"tricoflex-tricogreen"
+			],
+			"records": [
+				"cable:comparison.gardenHose.sizes.0.outer"
+			],
+			"scenes": []
+		},
+		"pencil": {
+			"value": 6,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"wikipedia-pencil"
+			],
+			"records": [
+				"cable:comparison.pencil.acrossFlats"
+			],
+			"scenes": []
+		},
+		"visible-from": {
+			"value": 380,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"nasa-visible-light"
+			],
+			"records": [
+				"cable:light.visibleLight"
+			],
+			"scenes": []
+		},
+		"visible-to": {
+			"value": 700,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"nasa-visible-light"
+			],
+			"records": [
+				"cable:light.visibleLight"
+			],
+			"scenes": []
+		},
+		"band-from": {
+			"value": 1530,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-10",
+			"sources": [
+				"itu-gsup39-2025"
+			],
+			"records": [
+				"cable:light.bands.0.from"
+			],
+			"scenes": []
+		},
+		"band-to": {
+			"value": 1625,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-10",
+			"sources": [
+				"itu-gsup39-2025"
+			],
+			"records": [
+				"cable:light.bands.1.to"
+			],
+			"scenes": []
+		},
+		"vacuum": {
+			"value": 299792.458,
+			"unit": "kilometer-per-second",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"nist-speed-of-light"
+			],
+			"records": [],
+			"scenes": []
+		},
+		"group-index": {
+			"value": 1.465,
+			"unit": "count",
+			"digits": 3,
+			"scale": 1,
+			"kind": "published",
+			"date": "read 2026-12-16",
+			"sources": [
+				"lightera-scuba-125"
+			],
+			"records": [
+				"cable:fiber.groupIndex"
+			],
+			"scenes": []
+		},
+		"glass-speed": {
+			"value": 204636.490102,
+			"unit": "kilometer-per-second",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "read 2026-12-16",
+			"sources": [
+				"lightera-scuba-125",
+				"nist-speed-of-light"
+			],
+			"records": [
+				"cable:fiber.groupIndex"
+			],
+			"scenes": []
+		},
+		"round-speed": {
+			"value": 200000,
+			"unit": "kilometer-per-second",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"fiber_speed"
+			]
+		},
+		"time-data-sheet": {
+			"value": 58.6405679358,
+			"unit": "millisecond",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "read 2026-12-16",
+			"sources": [
+				"lightera-scuba-125",
+				"nist-speed-of-light"
+			],
+			"records": [
+				"cable:fiber.groupIndex"
+			],
+			"scenes": [
+				"example"
+			]
+		},
+		"time": {
+			"value": 60,
+			"unit": "millisecond",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"example",
+				"fiber_speed"
+			]
+		},
+		"time-back": {
+			"value": 120,
+			"unit": "millisecond",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"example",
+				"fiber_speed"
+			]
+		},
+		"slower": {
+			"value": 100,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": [
+				"slower"
+			]
+		},
+		"symbol": {
+			"value": 8.2,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2025-10",
+			"sources": [
+				"itu-gsup39-2025"
+			],
+			"records": [
+				"cable:light.symbolLength"
+			],
+			"scenes": []
+		},
+		"amplifier-from": {
+			"value": 70,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009 and 2021",
+			"sources": [
+				"hengtong-wo2021003805",
+				"icpc-unep-2009-text"
+			],
+			"records": [
+				"cable:fiber.amplifierSpacing"
+			],
+			"scenes": []
+		},
+		"amplifier-to": {
+			"value": 100,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009 and 2021",
+			"sources": [
+				"hengtong-wo2021003805",
+				"icpc-unep-2009-text"
+			],
+			"records": [
+				"cable:fiber.amplifierSpacing"
+			],
+			"scenes": []
+		},
+		"systems": {
+			"value": 523,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "snapshot of 2026-10-25",
+			"sources": [
+				"stf-report-15"
+			],
+			"records": [
+				"stf-systems-operating"
+			],
+			"scenes": []
+		},
+		"systems-elsewhere": {
+			"value": 607,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2026, published 2026-09-23",
+			"sources": [
+				"tg-how-many-2026"
+			],
+			"records": [
+				"tg-systems-in-service"
+			],
+			"scenes": []
+		},
+		"systems-with-length": {
+			"value": 495,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "snapshot of 2026-10-25",
+			"sources": [
+				"stf-report-15"
+			],
+			"records": [
+				"stf-length-records"
+			],
+			"scenes": []
+		},
+		"length": {
+			"value": 1575319,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "snapshot of 2026-10-25",
+			"sources": [
+				"stf-report-15"
+			],
+			"records": [
+				"stf-length-operating"
+			],
+			"scenes": []
+		},
+		"length-elsewhere": {
+			"value": 1500000,
+			"unit": "count",
+			"digits": 1,
+			"scale": 1000000,
+			"kind": "published",
+			"date": "early 2026",
+			"sources": [
+				"tg-faq"
+			],
+			"records": [
+				"tg-length-in-service"
+			],
+			"scenes": []
+		},
+		"equator": {
+			"value": 40075.0167,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "constant",
+			"sources": [
+				"epsg-7030",
+				"nssdca-earth-fact-sheet"
+			],
+			"records": [
+				"wgs84-equatorial-radius"
+			],
+			"scenes": []
+		},
+		"trips": {
+			"value": 37,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "early 2026",
+			"sources": [
+				"nssdca-earth-fact-sheet",
+				"tg-faq"
+			],
+			"records": [
+				"tg-length-in-service",
+				"wgs84-equatorial-radius"
+			],
+			"scenes": [
+				"trips"
+			]
+		},
+		"trips-reported": {
+			"value": 39.3092537376,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "snapshot of 2026-10-25",
+			"sources": [
+				"nssdca-earth-fact-sheet",
+				"stf-report-15"
+			],
+			"records": [
+				"stf-length-operating",
+				"wgs84-equatorial-radius"
+			],
+			"scenes": []
+		},
+		"map-systems": {
+			"value": 591,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": []
+		},
+		"map-length": {
+			"value": 1286906,
+			"unit": "kilometer",
+			"digits": -4,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"scenes": []
+		},
+		"map-share": {
+			"value": 81.6917716348,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "snapshot of 2026-10-25",
+			"sources": [
+				"stf-report-15"
+			],
+			"records": [
+				"stf-length-operating"
+			],
+			"scenes": []
+		},
+		"record": {
+			"value": 45000,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2021-09-28; repeated 2025-11-17",
+			"sources": [
+				"meta-2025"
+			],
+			"records": [
+				"records:lengths.2africa-complete"
+			],
+			"scenes": []
+		},
+		"record-core": {
+			"value": 37000,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2020-05-13",
+			"sources": [
+				"meta-2020"
+			],
+			"records": [
+				"records:lengths.2africa-core-2020"
+			],
+			"scenes": []
+		},
+		"record-over-equator": {
+			"value": 12.2894096339,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2021-09-28; repeated 2025-11-17",
+			"sources": [
+				"epsg-7030",
+				"meta-2025"
+			],
+			"records": [
+				"records:lengths.2africa-complete"
+			],
+			"scenes": []
+		},
+		"retired-length": {
+			"value": 39000,
+			"unit": "kilometer",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2012",
+			"sources": [
+				"smw3-operator"
+			],
+			"records": [
+				"records:lengths.smw3"
+			],
+			"scenes": []
+		},
+		"countries": {
+			"value": 31,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"2africa-site"
+			],
+			"records": [
+				"records:counts2Africa.landed"
+			],
+			"scenes": []
+		},
+		"countries-on-map": {
+			"value": 30,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"2africa-site"
+			],
+			"records": [
+				"records:counts2Africa.landedOnTheMapOfTheConsortium"
+			],
+			"scenes": []
+		},
+		"countries-planned": {
+			"value": 3,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"2africa-site"
+			],
+			"records": [
+				"records:counts2Africa.planned"
+			],
+			"scenes": []
+		},
+		"countries-stated": {
+			"value": 33,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2025-11-17",
+			"sources": [
+				"meta-2025"
+			],
+			"records": [
+				"records:counts2Africa.published.3"
+			],
+			"scenes": []
+		},
+		"countries-retired": {
+			"value": 31,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"smw3-operator"
+			],
+			"records": [
+				"records:rivals.smw3.countryCount"
+			],
+			"scenes": []
+		},
+		"lit-atlantic": {
+			"value": 666847.7,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000,
+			"kind": "published",
+			"date": "2025-12-31",
+			"sources": [
+				"fcc-capacity-2025"
+			],
+			"records": [
+				"traffic:series.values.2025.0"
+			],
+			"scenes": []
+		},
+		"held-atlantic": {
+			"value": 1140105.6,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000,
+			"kind": "published",
+			"date": "2025-12-31",
+			"sources": [
+				"fcc-capacity-2025"
+			],
+			"records": [
+				"held-atlantic-2025"
+			],
+			"scenes": []
+		},
+		"lit-pacific": {
+			"value": 535116.1,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000,
+			"kind": "published",
+			"date": "2025-12-31",
+			"sources": [
+				"fcc-capacity-2025"
+			],
+			"records": [
+				"traffic:series.values.2025.1"
+			],
+			"scenes": []
+		},
+		"held-pacific": {
+			"value": 1599835.4,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000,
+			"kind": "published",
+			"date": "2025-12-31",
+			"sources": [
+				"fcc-capacity-2025"
+			],
+			"records": [
+				"held-pacific-2025"
+			],
+			"scenes": []
+		},
+		"lit-americas": {
+			"value": 322279.1,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000,
+			"kind": "published",
+			"date": "2025-12-31",
+			"sources": [
+				"fcc-capacity-2025"
+			],
+			"records": [
+				"traffic:series.values.2025.2"
+			],
+			"scenes": []
+		},
+		"held-americas": {
+			"value": 4541320.5,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000,
+			"kind": "published",
+			"date": "2025-12-31",
+			"sources": [
+				"fcc-capacity-2025"
+			],
+			"records": [
+				"held-americas-2025"
+			],
+			"scenes": []
+		}
+	}
+}

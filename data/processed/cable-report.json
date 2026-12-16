@@ -1,0 +1,970 @@
+[
+ {
+  "cable": "2africa",
+  "problem": "an end 8 km behind the shore",
+  "km": 84,
+  "from": [
+   29.361,
+   48.083
+  ],
+  "to": [
+   29.974,
+   48.473
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 535,
+  "from": [
+   36.051,
+   120.362
+  ],
+  "to": [
+   36.841,
+   126.19
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 3498,
+  "from": [
+   36.384,
+   140.618
+  ],
+  "to": [
+   14.482,
+   120.909
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 2383,
+  "from": [
+   14.482,
+   120.909
+  ],
+  "to": [
+   1.384,
+   104.002
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 728,
+  "from": [
+   22.215,
+   114.206
+  ],
+  "to": [
+   22.273,
+   120.657
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "3 km over land",
+  "km": 1608,
+  "from": [
+   35.179,
+   129.201
+  ],
+  "to": [
+   34.97,
+   139.96
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 327,
+  "from": [
+   34.97,
+   139.96
+  ],
+  "to": [
+   34.323,
+   136.879
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 1384,
+  "from": [
+   14.046,
+   120.602
+  ],
+  "to": [
+   22.215,
+   114.206
+  ]
+ },
+ {
+  "cable": "eac-c2c",
+  "problem": "2 km over land",
+  "km": 1835,
+  "from": [
+   22.215,
+   114.206
+  ],
+  "to": [
+   10.338,
+   107.096
+  ]
+ },
+ {
+  "cable": "southern-cross-cable-network",
+  "problem": "9 km over land",
+  "km": 2487,
+  "from": [
+   -33.916,
+   151.266
+  ],
+  "to": [
+   -36.797,
+   174.626
+  ]
+ },
+ {
+  "cable": "asia-africa-europe-1",
+  "problem": "an end 8 km behind the shore",
+  "km": 12028,
+  "from": [
+   29.11,
+   32.66
+  ],
+  "to": [
+   6.623,
+   100.067
+  ]
+ },
+ {
+  "cable": "asia-america-gateway",
+  "problem": "an end 6 km behind the shore",
+  "km": 710,
+  "from": [
+   6.543,
+   108.805
+  ],
+  "to": [
+   4.926,
+   114.887
+  ]
+ },
+ {
+  "cable": "peace-cable",
+  "problem": "2.2 times the direct distance",
+  "km": 7592,
+  "from": [
+   29.11,
+   32.66
+  ],
+  "to": [
+   24.824,
+   66.978
+  ]
+ },
+ {
+  "cable": "globenet",
+  "problem": "2 km over land",
+  "km": 1188,
+  "from": [
+   32.361,
+   -64.659
+  ],
+  "to": [
+   39.548,
+   -74.248
+  ]
+ },
+ {
+  "cable": "sea-me-we-4",
+  "problem": "an end 8 km behind the shore",
+  "km": 194,
+  "from": [
+   5.797,
+   98.637
+  ],
+  "to": [
+   6.623,
+   100.067
+  ]
+ },
+ {
+  "cable": "sea-me-we-5",
+  "problem": "an end 5 km behind the shore",
+  "km": 749,
+  "from": [
+   16.121,
+   93.856
+  ],
+  "to": [
+   21.855,
+   90.151
+  ]
+ },
+ {
+  "cable": "south-american-crossing",
+  "problem": "an end 6 km behind the shore",
+  "km": 2384,
+  "from": [
+   -33.036,
+   -71.63
+  ],
+  "to": [
+   -12.258,
+   -76.826
+  ]
+ },
+ {
+  "cable": "south-american-crossing",
+  "problem": "an end 6 km behind the shore",
+  "km": 2647,
+  "from": [
+   -12.258,
+   -76.826
+  ],
+  "to": [
+   8.911,
+   -79.52
+  ]
+ },
+ {
+  "cable": "south-american-crossing",
+  "problem": "an end 6 km behind the shore",
+  "km": 2229,
+  "from": [
+   -12.258,
+   -76.826
+  ],
+  "to": [
+   3.831,
+   -77.182
+  ]
+ },
+ {
+  "cable": "sat-3-wasc",
+  "problem": "an end 6 km behind the shore",
+  "km": 89,
+  "from": [
+   3.543,
+   9.099
+  ],
+  "to": [
+   4.048,
+   9.704
+  ]
+ },
+ {
+  "cable": "falcon",
+  "problem": "an end 8 km behind the shore",
+  "km": 92,
+  "from": [
+   29.367,
+   47.974
+  ],
+  "to": [
+   29.974,
+   48.473
+  ]
+ },
+ {
+  "cable": "falcon",
+  "problem": "an end 8 km behind the shore",
+  "km": 1301,
+  "from": [
+   29.974,
+   48.473
+  ],
+  "to": [
+   23.67,
+   58.189
+  ]
+ },
+ {
+  "cable": "falcon",
+  "problem": "an end 6 km behind the shore",
+  "km": 128,
+  "from": [
+   15.277,
+   52.661
+  ],
+  "to": [
+   16.208,
+   52.176
+  ]
+ },
+ {
+  "cable": "asia-direct-cable",
+  "problem": "2 km over land",
+  "km": 5748,
+  "from": [
+   1.302,
+   103.636
+  ],
+  "to": [
+   35.005,
+   139.974
+  ]
+ },
+ {
+  "cable": "south-east-asia-japan-cable",
+  "problem": "4 km over land",
+  "km": 6725,
+  "from": [
+   1.302,
+   103.636
+  ],
+  "to": [
+   34.97,
+   139.96
+  ]
+ },
+ {
+  "cable": "south-east-asia-japan-cable",
+  "problem": "2 km over land",
+  "km": 449,
+  "from": [
+   22.41,
+   117.346
+  ],
+  "to": [
+   22.215,
+   114.206
+  ]
+ },
+ {
+  "cable": "japan-information-highway",
+  "problem": "4.4 times the direct distance",
+  "km": 1193,
+  "from": [
+   38.25,
+   141.0
+  ],
+  "to": [
+   37.17,
+   138.225
+  ]
+ },
+ {
+  "cable": "japan-information-highway",
+  "problem": "an end 5 km behind the shore",
+  "km": 409,
+  "from": [
+   33.674,
+   130.301
+  ],
+  "to": [
+   31.917,
+   131.417
+  ]
+ },
+ {
+  "cable": "sulawesi-maluku-papua-cable-system",
+  "problem": "an end 10 km behind the shore",
+  "km": 652,
+  "from": [
+   -2.925,
+   132.298
+  ],
+  "to": [
+   -4.789,
+   136.77
+  ]
+ },
+ {
+  "cable": "sulawesi-maluku-papua-cable-system",
+  "problem": "an end 10 km behind the shore",
+  "km": 767,
+  "from": [
+   -4.789,
+   136.77
+  ],
+  "to": [
+   -8.503,
+   140.373
+  ]
+ },
+ {
+  "cable": "gulf-bridge-international-cable-system",
+  "problem": "an end 8 km behind the shore",
+  "km": 1108,
+  "from": [
+   25.116,
+   56.341
+  ],
+  "to": [
+   29.974,
+   48.473
+  ]
+ },
+ {
+  "cable": "japan-us-cable-network-segment-1",
+  "problem": "2 km over land",
+  "km": 4562,
+  "from": [
+   35.302,
+   -120.876
+  ],
+  "to": [
+   21.476,
+   -158.222
+  ]
+ },
+ {
+  "cable": "palapa-ring-timur",
+  "problem": "an end 10 km behind the shore",
+  "km": 390,
+  "from": [
+   -5.825,
+   134.247
+  ],
+  "to": [
+   -4.789,
+   136.77
+  ]
+ },
+ {
+  "cable": "palapa-ring-timur",
+  "problem": "2 km over land",
+  "km": 204,
+  "from": [
+   -4.789,
+   136.77
+  ],
+  "to": [
+   -5.525,
+   138.14
+  ]
+ },
+ {
+  "cable": "palapa-ring-timur",
+  "problem": "an end 7 km behind the shore",
+  "km": 241,
+  "from": [
+   -5.525,
+   138.14
+  ],
+  "to": [
+   -6.909,
+   139.214
+  ]
+ },
+ {
+  "cable": "palapa-ring-timur",
+  "problem": "3 km over land",
+  "km": 230,
+  "from": [
+   -2.461,
+   133.103
+  ],
+  "to": [
+   -1.442,
+   132.005
+  ]
+ },
+ {
+  "cable": "palapa-ring-timur",
+  "problem": "3.0 times the direct distance",
+  "km": 233,
+  "from": [
+   -1.195,
+   136.154
+  ],
+  "to": [
+   -1.891,
+   136.265
+  ]
+ },
+ {
+  "cable": "manatua-one-polynesia-cable",
+  "problem": "2 km over land",
+  "km": 410,
+  "from": [
+   -17.694,
+   -159.863
+  ],
+  "to": [
+   -21.262,
+   -159.804
+  ]
+ },
+ {
+  "cable": "kumul-submarine-cable-network-system-1",
+  "problem": "drawn 3245 km, published 5457 km"
+ },
+ {
+  "cable": "natitua",
+  "problem": "2 km over land",
+  "km": 169,
+  "from": [
+   -8.911,
+   -140.1
+  ],
+  "to": [
+   -9.803,
+   -139.042
+  ]
+ },
+ {
+  "cable": "arimao",
+  "problem": "2 km over land",
+  "km": 2289,
+  "from": [
+   22.147,
+   -80.448
+  ],
+  "to": [
+   14.615,
+   -61.101
+  ]
+ },
+ {
+  "cable": "east-micronesia-cable-system",
+  "problem": "4 km over land",
+  "km": 594,
+  "from": [
+   5.334,
+   163.022
+  ],
+  "to": [
+   6.964,
+   158.206
+  ]
+ },
+ {
+  "cable": "sistem-kabel-rakyat-1malaysia",
+  "problem": "drawn 1854 km, published 3800 km"
+ },
+ {
+  "cable": "eastern-arctic-undersea-fibre-optic-network",
+  "problem": "an end 9 km behind the shore",
+  "km": 886,
+  "from": [
+   53.783,
+   -78.9
+  ],
+  "to": [
+   60.036,
+   -77.274
+  ]
+ },
+ {
+  "cable": "kumul-submarine-cable-network-system-2",
+  "problem": "2.8 times the direct distance",
+  "km": 1393,
+  "from": [
+   -9.477,
+   147.151
+  ],
+  "to": [
+   -5.222,
+   145.787
+  ]
+ },
+ {
+  "cable": "kamchatka-sakhalin-magadan",
+  "problem": "an end 8 km behind the shore",
+  "km": 893,
+  "from": [
+   53.595,
+   142.953
+  ],
+  "to": [
+   52.826,
+   156.283
+  ]
+ },
+ {
+  "cable": "globe-fiber-optic-backbone-network",
+  "problem": "an end 8 km behind the shore",
+  "km": 156,
+  "from": [
+   10.133,
+   124.841
+  ],
+  "to": [
+   8.949,
+   125.544
+  ]
+ },
+ {
+  "cable": "globe-fiber-optic-backbone-network",
+  "problem": "drawn 1743 km, published 3150 km"
+ },
+ {
+  "cable": "connected-coast",
+  "problem": "3 km over land",
+  "km": 66,
+  "from": [
+   49.172,
+   -123.864
+  ],
+  "to": [
+   49.25,
+   -123.119
+  ]
+ },
+ {
+  "cable": "palapa-ring-tengah",
+  "problem": "2 km over land",
+  "km": 180,
+  "from": [
+   3.616,
+   125.455
+  ],
+  "to": [
+   4.003,
+   126.695
+  ]
+ },
+ {
+  "cable": "palapa-ring-barat",
+  "problem": "2 km over land",
+  "km": 327,
+  "from": [
+   1.169,
+   104.139
+  ],
+  "to": [
+   3.233,
+   106.221
+  ]
+ },
+ {
+  "cable": "tgn-gulf",
+  "problem": "3.1 times the direct distance",
+  "km": 331,
+  "from": [
+   25.116,
+   56.341
+  ],
+  "to": [
+   25.26,
+   55.299
+  ]
+ },
+ {
+  "cable": "tgn-gulf",
+  "problem": "an end 5 km behind the shore",
+  "km": 390,
+  "from": [
+   25.26,
+   55.299
+  ],
+  "to": [
+   25.416,
+   51.459
+  ]
+ },
+ {
+  "cable": "tgn-gulf",
+  "problem": "an end 5 km behind the shore",
+  "km": 187,
+  "from": [
+   25.416,
+   51.459
+  ],
+  "to": [
+   26.292,
+   50.666
+  ]
+ },
+ {
+  "cable": "svalbard-undersea-cable-system",
+  "problem": "4 km over land",
+  "km": 54,
+  "from": [
+   68.82,
+   16.52
+  ],
+  "to": [
+   69.229,
+   16.111
+  ]
+ },
+ {
+  "cable": "ogasawara-cable",
+  "problem": "2 km over land",
+  "km": 718,
+  "from": [
+   33.134,
+   139.801
+  ],
+  "to": [
+   27.086,
+   142.198
+  ]
+ },
+ {
+  "cable": "turmeos",
+  "problem": "an end 6 km behind the shore",
+  "km": 57,
+  "from": [
+   37.014,
+   27.259
+  ],
+  "to": [
+   36.738,
+   27.684
+  ]
+ },
+ {
+  "cable": "norfest",
+  "problem": "2 km over land",
+  "km": 120,
+  "from": [
+   59.098,
+   5.698
+  ],
+  "to": [
+   58.451,
+   6.0
+  ]
+ },
+ {
+  "cable": "chuuk-pohnpei-cable",
+  "problem": "2 km over land",
+  "km": 704,
+  "from": [
+   7.446,
+   151.841
+  ],
+  "to": [
+   6.964,
+   158.206
+  ]
+ },
+ {
+  "cable": "converge-domestic-submarine-cable-network",
+  "problem": "drawn 694 km, published 1800 km"
+ },
+ {
+  "cable": "n0r5ke-viking",
+  "problem": "2 km over land",
+  "km": 330,
+  "from": [
+   60.393,
+   5.324
+  ],
+  "to": [
+   62.472,
+   6.155
+  ]
+ },
+ {
+  "cable": "flores-corvo-cable-system",
+  "problem": "2 km over land",
+  "km": 245,
+  "from": [
+   38.537,
+   -28.626
+  ],
+  "to": [
+   39.458,
+   -31.13
+  ]
+ },
+ {
+  "cable": "airraq",
+  "problem": "2 km over land",
+  "km": 347,
+  "from": [
+   59.04,
+   -158.458
+  ],
+  "to": [
+   59.013,
+   -161.816
+  ]
+ },
+ {
+  "cable": "airraq",
+  "problem": "an end 12 km behind the shore",
+  "km": 149,
+  "from": [
+   59.013,
+   -161.816
+  ],
+  "to": [
+   60.219,
+   -162.024
+  ]
+ },
+ {
+  "cable": "ee-s1",
+  "problem": "drawn 397 km, published 240 km"
+ },
+ {
+  "cable": "picot-2",
+  "problem": "2 km over land",
+  "km": 281,
+  "from": [
+   -22.26,
+   166.402
+  ],
+  "to": [
+   -20.917,
+   167.265
+  ]
+ },
+ {
+  "cable": "unitel-north-submarine-cable",
+  "problem": "an end 8 km behind the shore",
+  "km": 83,
+  "from": [
+   -5.562,
+   12.195
+  ],
+  "to": [
+   -6.135,
+   12.369
+  ]
+ },
+ {
+  "cable": "unitel-north-submarine-cable",
+  "problem": "drawn 359 km, published 1145 km"
+ },
+ {
+  "cable": "tonga-domestic-cable-extension",
+  "problem": "2 km over land",
+  "km": 147,
+  "from": [
+   -19.815,
+   -174.354
+  ],
+  "to": [
+   -18.651,
+   -173.984
+  ]
+ },
+ {
+  "cable": "basslink-fibre",
+  "problem": "an end 5 km behind the shore",
+  "km": 299,
+  "from": [
+   -38.406,
+   147.068
+  ],
+  "to": [
+   -41.042,
+   146.869
+  ]
+ },
+ {
+  "cable": "sealink",
+  "problem": "3 km over land",
+  "km": 101,
+  "from": [
+   56.009,
+   -132.834
+  ],
+  "to": [
+   56.818,
+   -132.929
+  ]
+ },
+ {
+  "cable": "five-villages-and-six-islands-cable",
+  "problem": "3 km over land",
+  "km": 89,
+  "from": [
+   33.134,
+   139.801
+  ],
+  "to": [
+   32.447,
+   139.759
+  ]
+ },
+ {
+  "cable": "romsar",
+  "problem": "3 km over land",
+  "km": 249,
+  "from": [
+   41.621,
+   12.462
+  ],
+  "to": [
+   41.008,
+   9.615
+  ]
+ },
+ {
+  "cable": "suriname-guyana-submarine-cable-system",
+  "problem": "drawn 245 km, published 1240 km"
+ },
+ {
+  "cable": "transcan-3",
+  "problem": "2 km over land",
+  "km": 179,
+  "from": [
+   28.861,
+   -13.833
+  ],
+  "to": [
+   28.129,
+   -15.435
+  ]
+ },
+ {
+  "cable": "jindo-jeju-cable",
+  "problem": "an end 6 km behind the shore",
+  "km": 139,
+  "from": [
+   34.458,
+   126.253
+  ],
+  "to": [
+   33.51,
+   126.522
+  ]
+ },
+ {
+  "cable": "r100-shetland-orkney",
+  "problem": "2 km over land",
+  "km": 93,
+  "from": [
+   59.282,
+   -2.408
+  ],
+  "to": [
+   59.878,
+   -1.277
+  ]
+ },
+ {
+  "cable": "umag-mestre",
+  "problem": "an end 14 km behind the shore",
+  "km": 104,
+  "from": [
+   45.432,
+   13.52
+  ],
+  "to": [
+   45.492,
+   12.245
+  ]
+ },
+ {
+  "cable": "ege-ii",
+  "problem": "an end 6 km behind the shore",
+  "km": 43,
+  "from": [
+   37.038,
+   27.429
+  ],
+  "to": [
+   36.738,
+   27.684
+  ]
+ },
+ {
+  "cable": "bahamas-domestic-submarine-network-international",
+  "problem": "drawn 419 km, published 3500 km"
+ }
+]

@@ -1,0 +1,54 @@
+{
+	"ethernet": {
+		"count": 110,
+		"length": 9.415495
+	},
+	"patch": {
+		"count": 62,
+		"length": 0.64099
+	},
+	"fiber-flat": {
+		"count": 160,
+		"length": 10.528634
+	},
+	"fiber-riser": {
+		"count": 38,
+		"length": 22.57703
+	},
+	"fiber-entry": {
+		"count": 93,
+		"length": 7.480899
+	},
+	"fiber-main": {
+		"count": 62,
+		"length": 202.783335
+	},
+	"fiber-exchange": {
+		"count": 85,
+		"length": 11.395534
+	},
+	"patch-access": {
+		"count": 135,
+		"length": 3.939922
+	},
+	"patch-router": {
+		"count": 169,
+		"length": 3.499067
+	},
+	"patch-frame": {
+		"count": 126,
+		"length": 5.490418
+	},
+	"fiber-out": {
+		"count": 113,
+		"length": 258.476364
+	},
+	"cell-jumper": {
+		"count": 105,
+		"length": 11.153048
+	},
+	"cell-fiber": {
+		"count": 90,
+		"length": 348.305487
+	}
+}

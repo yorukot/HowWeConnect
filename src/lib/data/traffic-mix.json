@@ -1,0 +1,594 @@
+{
+	"period": "2023",
+	"residual": "other",
+	"distributions": {
+		"content-mobile": {
+			"source": "sandvine-gipr-2024-traffic-mix",
+			"table": "Table 5",
+			"page": 11,
+			"dimension": "content",
+			"network": "mobile",
+			"digits": 1,
+			"total": {
+				"value": 1575,
+				"unit": "megabyte",
+				"digits": 0,
+				"table": "Table 3"
+			},
+			"shares": [
+				[
+					"on-demand-streaming",
+					57.1428571429
+				],
+				[
+					"file-delivery",
+					10.9841269841
+				],
+				[
+					"live-streaming",
+					6.79365079365
+				],
+				[
+					"gaming",
+					4.7619047619
+				],
+				[
+					"video-calls",
+					4.63492063492
+				],
+				[
+					"web-browsing",
+					2.4126984127
+				],
+				[
+					"messaging",
+					1.84126984127
+				],
+				[
+					"voice-calls",
+					1.20634920635
+				],
+				[
+					"other",
+					10.2222222222
+				]
+			],
+			"volumes": {
+				"on-demand-streaming": {
+					"value": 900,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "57"
+				},
+				"file-delivery": {
+					"value": 173,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "11"
+				},
+				"live-streaming": {
+					"value": 107,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "7"
+				},
+				"gaming": {
+					"value": 75,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "5"
+				},
+				"video-calls": {
+					"value": 73,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "5"
+				},
+				"web-browsing": {
+					"value": 38,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "2"
+				},
+				"messaging": {
+					"value": 29,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "2"
+				},
+				"voice-calls": {
+					"value": 19,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "1"
+				},
+				"other": {
+					"value": 161,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": null
+				}
+			}
+		},
+		"apps-mobile": {
+			"source": "sandvine-gipr-2024-traffic-mix",
+			"table": "Table 7",
+			"page": 11,
+			"dimension": "application",
+			"network": "mobile",
+			"digits": 1,
+			"total": {
+				"value": 1575,
+				"unit": "megabyte",
+				"digits": 0,
+				"table": "Table 3"
+			},
+			"shares": [
+				[
+					"youtube",
+					14.7936507937
+				],
+				[
+					"facebook",
+					12.6349206349
+				],
+				[
+					"tiktok",
+					11.1111111111
+				],
+				[
+					"instagram",
+					5.20634920635
+				],
+				[
+					"snapchat",
+					4.8253968254
+				],
+				[
+					"netflix",
+					4.63492063492
+				],
+				[
+					"disney-plus",
+					1.5873015873
+				],
+				[
+					"whatsapp",
+					1.52380952381
+				],
+				[
+					"telegram",
+					0.952380952381
+				],
+				[
+					"x",
+					0.888888888889
+				],
+				[
+					"other",
+					41.8412698413
+				]
+			],
+			"volumes": {
+				"youtube": {
+					"value": 233,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "21"
+				},
+				"facebook": {
+					"value": 199,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "18"
+				},
+				"tiktok": {
+					"value": 175,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "15"
+				},
+				"instagram": {
+					"value": 82,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "7"
+				},
+				"snapchat": {
+					"value": 76,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "7"
+				},
+				"netflix": {
+					"value": 73,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "6"
+				},
+				"disney-plus": {
+					"value": 25,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "2"
+				},
+				"whatsapp": {
+					"value": 24,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "2"
+				},
+				"telegram": {
+					"value": 15,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "1"
+				},
+				"x": {
+					"value": 14,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "1"
+				},
+				"other": {
+					"value": 659,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": null
+				}
+			}
+		},
+		"apps-fixed": {
+			"source": "sandvine-gipr-2024-traffic-mix",
+			"table": "Table 6",
+			"page": 11,
+			"dimension": "application",
+			"network": "fixed",
+			"digits": 0,
+			"total": {
+				"value": 14.5,
+				"unit": "gigabyte",
+				"digits": 1,
+				"table": "Table 2"
+			},
+			"shares": [
+				[
+					"youtube",
+					13.1034482759
+				],
+				[
+					"netflix",
+					9.65517241379
+				],
+				[
+					"facebook",
+					6.89655172414
+				],
+				[
+					"tiktok",
+					5.92413793103
+				],
+				[
+					"operator-content",
+					5.86206896552
+				],
+				[
+					"amazon-prime",
+					4.97931034483
+				],
+				[
+					"disney-plus",
+					4.20689655172
+				],
+				[
+					"xbox-live",
+					3.95172413793
+				],
+				[
+					"instagram",
+					2.55172413793
+				],
+				[
+					"snapchat",
+					1.59310344828
+				],
+				[
+					"other",
+					41.275862069
+				]
+			],
+			"volumes": {
+				"youtube": {
+					"value": 1.9,
+					"unit": "gigabyte",
+					"digits": 1,
+					"printedShare": "16"
+				},
+				"netflix": {
+					"value": 1.4,
+					"unit": "gigabyte",
+					"digits": 1,
+					"printedShare": "12"
+				},
+				"facebook": {
+					"value": 1,
+					"unit": "gigabyte",
+					"digits": 1,
+					"printedShare": "9"
+				},
+				"tiktok": {
+					"value": 859,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "7"
+				},
+				"operator-content": {
+					"value": 850,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "7"
+				},
+				"amazon-prime": {
+					"value": 722,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "6"
+				},
+				"disney-plus": {
+					"value": 610,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "5"
+				},
+				"xbox-live": {
+					"value": 573,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "5"
+				},
+				"instagram": {
+					"value": 370,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "3"
+				},
+				"snapchat": {
+					"value": 231,
+					"unit": "megabyte",
+					"digits": 0,
+					"printedShare": "2"
+				},
+				"other": {
+					"value": 5.985,
+					"unit": "gigabyte",
+					"digits": 1,
+					"printedShare": null
+				}
+			}
+		}
+	},
+	"owners": {
+		"youtube": "alphabet",
+		"facebook": "meta",
+		"tiktok": "bytedance",
+		"instagram": "meta",
+		"snapchat": "snap",
+		"netflix": "netflix-inc",
+		"disney-plus": "disney",
+		"whatsapp": "meta",
+		"telegram": "telegram-owner",
+		"x": "x-corp",
+		"amazon-prime": "amazon",
+		"xbox-live": "microsoft"
+	},
+	"figures": {
+		"streaming": {
+			"distribution": "content-mobile",
+			"rows": [
+				"on-demand-streaming",
+				"live-streaming"
+			],
+			"share": 63.9365079365,
+			"digits": 0,
+			"volume": {
+				"value": 1007,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"on-demand": {
+			"distribution": "content-mobile",
+			"rows": [
+				"on-demand-streaming"
+			],
+			"share": 57.1428571429,
+			"digits": 0,
+			"volume": {
+				"value": 900,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"live": {
+			"distribution": "content-mobile",
+			"rows": [
+				"live-streaming"
+			],
+			"share": 6.79365079365,
+			"digits": 0,
+			"volume": {
+				"value": 107,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"messaging": {
+			"distribution": "content-mobile",
+			"rows": [
+				"messaging"
+			],
+			"share": 1.84126984127,
+			"digits": 0,
+			"volume": {
+				"value": 29,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"top-apps": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"youtube",
+				"facebook",
+				"tiktok"
+			],
+			"share": 38.5396825397,
+			"digits": 1,
+			"volume": {
+				"value": 607,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"meta": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"facebook",
+				"instagram",
+				"whatsapp"
+			],
+			"share": 19.3650793651,
+			"digits": 1,
+			"volume": {
+				"value": 305,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"alphabet": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"youtube"
+			],
+			"share": 14.7936507937,
+			"digits": 1,
+			"volume": {
+				"value": 233,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"bytedance": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"tiktok"
+			],
+			"share": 11.1111111111,
+			"digits": 1,
+			"volume": {
+				"value": 175,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"top-companies": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"facebook",
+				"instagram",
+				"whatsapp",
+				"youtube",
+				"tiktok"
+			],
+			"share": 45.2698412698,
+			"digits": 1,
+			"volume": {
+				"value": 713,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"netflix-mobile": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"netflix"
+			],
+			"share": 4.63492063492,
+			"digits": 0,
+			"volume": {
+				"value": 73,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"netflix-fixed": {
+			"distribution": "apps-fixed",
+			"rows": [
+				"netflix"
+			],
+			"share": 9.65517241379,
+			"digits": 0,
+			"volume": {
+				"value": 1.4,
+				"unit": "gigabyte",
+				"digits": 1
+			}
+		},
+		"social-mobile": {
+			"distribution": "apps-mobile",
+			"rows": [
+				"facebook",
+				"tiktok",
+				"instagram",
+				"snapchat"
+			],
+			"share": 33.7777777778,
+			"digits": 0,
+			"volume": {
+				"value": 532,
+				"unit": "megabyte",
+				"digits": 0
+			}
+		},
+		"social-fixed": {
+			"distribution": "apps-fixed",
+			"rows": [
+				"facebook",
+				"tiktok",
+				"instagram",
+				"snapchat"
+			],
+			"share": 16.9655172414,
+			"digits": 0,
+			"volume": {
+				"value": 2.46,
+				"unit": "gigabyte",
+				"digits": 1
+			}
+		}
+	},
+	"names": {
+		"youtube": "YouTube",
+		"facebook": "Facebook",
+		"tiktok": "TikTok",
+		"instagram": "Instagram",
+		"snapchat": "Snapchat",
+		"netflix": "Netflix",
+		"disney-plus": "Disney+",
+		"whatsapp": "WhatsApp",
+		"telegram": "Telegram",
+		"x": "X",
+		"amazon-prime": "Amazon Prime",
+		"xbox-live": "Xbox Live",
+		"meta": "Meta",
+		"alphabet": "Alphabet",
+		"bytedance": "ByteDance",
+		"snap": "Snap",
+		"netflix-inc": "Netflix",
+		"disney": "Disney",
+		"telegram-owner": "Telegram",
+		"x-corp": "X Corp.",
+		"amazon": "Amazon",
+		"microsoft": "Microsoft"
+	}
+}

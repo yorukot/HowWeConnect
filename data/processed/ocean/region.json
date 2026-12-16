@@ -1,0 +1,21 @@
+{
+	"what": "From Taiwan over the Ryukyu Arc to the deep place",
+	"west": 120.5,
+	"south": 24.0,
+	"east": 136.0,
+	"north": 33.5,
+	"cellArcSeconds": 60,
+	"registration": "values are those of cells; the first cell begins at the north-west corner",
+	"credits": [
+		"NOAA National Centers for Environmental Information. 2022: ETOPO 2022 Global Relief Model. doi:10.25921/fd45-gt74"
+	],
+	"array": "height, int16, times 1 m; first row in the north, first column in the west",
+	"shape": [
+		570,
+		930
+	],
+	"scale": 1,
+	"bytes": 714782,
+	"lowest": -7439.0,
+	"highest": 3458.7
+}

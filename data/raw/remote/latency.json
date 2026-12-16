@@ -1,0 +1,520 @@
+{
+  "title": "Travel time of the signal and measured delays",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16.",
+  "conventions": [
+    "source is an id in data/sources/remote-satellites.json.",
+    "kind: 'measured' by someone who does not sell the service (or, where the note says so, taken from tracking data); 'advertised' by a provider, owner, maker, airline or stated in a licence; 'calculated' from geometry or a formula; 'illustrative' chosen by us for teaching or modelling.",
+    "Never put an illustrative value on screen as a fact. Never mix measured and calculated delays in one figure without saying which is which.",
+    "No airline, maker or operator is named in the tour. Names stand only in the source records.",
+    "calculation is the output of scripts/part-06/check_propagation.py --json. Compare with: python3 scripts/part-06/check_propagation.py --check data/raw/remote/latency.json"
+  ],
+  "facts": [
+    {
+      "id": "c-vacuum",
+      "quantity": "Speed of light in a vacuum",
+      "value": 299792.458,
+      "unit": "km/s",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "bipm-metre",
+      "reference": "",
+      "notes": "Exact by definition."
+    },
+    {
+      "id": "c-air",
+      "quantity": "Speed in air at sea level",
+      "value": 299698,
+      "unit": "km/s",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": [
+        "itu-p453-14",
+        "own-calculation"
+      ],
+      "reference": "",
+      "notes": "0.03 percent slower. Over the atmosphere less than 0.01 ms: the site may use the vacuum value."
+    },
+    {
+      "id": "formula",
+      "quantity": "Travel time",
+      "value": "distance / speed of light",
+      "unit": "",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "There and back through one satellite: 2 x (aircraft to satellite + satellite to ground station) / c."
+    },
+    {
+      "id": "straight-up",
+      "quantity": "There and back if both stood straight below the satellite: 4 x altitude / c, at 550 and 35,786 km",
+      "value": [
+        7.34,
+        477.5
+      ],
+      "unit": "ms",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "Smallest possible values. Factor 65."
+    },
+    {
+      "id": "our-geo",
+      "quantity": "First aircraft, geostationary satellite, ground station and back",
+      "value": 504,
+      "unit": "ms",
+      "kind": "calculated",
+      "period": "",
+      "population": "our positions",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "151073 km. One way 252.0 ms. Elevation 45.9 degrees at the aircraft, 34.6 at the station."
+    },
+    {
+      "id": "our-low",
+      "quantity": "Second aircraft, low satellite, ground station and back",
+      "value": 12.4,
+      "unit": "ms",
+      "kind": "calculated",
+      "period": "",
+      "population": "our positions",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "3711 km. One way 6.19 ms. Elevation 32.3 and 32.9 degrees. At 480 km: 11.8 ms."
+    },
+    {
+      "id": "our-ratio",
+      "quantity": "Ratio of the two",
+      "value": 41,
+      "unit": "times",
+      "kind": "calculated",
+      "period": "",
+      "population": "our positions",
+      "source": "own-calculation",
+      "reference": "",
+      "notes": "Not 65: the low path runs at a slant."
+    },
+    {
+      "id": "itu-one-way",
+      "quantity": "Planning value, one way between earth stations, satellite at 36,000 and 400 km",
+      "value": [
+        260,
+        12
+      ],
+      "unit": "ms",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "itu-g114-2003",
+      "reference": "Table A.1",
+      "notes": ""
+    },
+    {
+      "id": "rfc-return",
+      "quantity": "There and back through a geostationary satellite, stations at the edge of its view",
+      "value": 558,
+      "unit": "ms",
+      "kind": "calculated",
+      "period": "",
+      "population": "",
+      "source": "rfc-2488",
+      "reference": "section 2",
+      "notes": "At least. Straight below: 479 ms. Our 504 ms lies between."
+    },
+    {
+      "id": "geo-ground-measured",
+      "quantity": "Median delay, geostationary services on the ground",
+      "value": 673.5,
+      "unit": "ms",
+      "kind": "measured",
+      "period": "2021-01 to 2023-04",
+      "population": "speed tests of customers; operators between 620 and 835 ms",
+      "source": "raman-2023",
+      "reference": "section 4",
+      "notes": "About 170 ms more than our travel time."
+    },
+    {
+      "id": "low-ground-measured",
+      "quantity": "Median delay, two low-orbit services on the ground",
+      "value": [
+        56,
+        154
+      ],
+      "unit": "ms",
+      "kind": "measured",
+      "period": "2021-01 to 2023-04",
+      "population": "",
+      "source": "raman-2023",
+      "reference": "section 4",
+      "notes": ""
+    },
+    {
+      "id": "low-ground-measured-2",
+      "quantity": "Median delay, the largest low-orbit service on the ground",
+      "value": [
+        40,
+        50
+      ],
+      "unit": "ms",
+      "kind": "measured",
+      "period": "to 2023",
+      "population": "19.2 million tests, 34 countries",
+      "source": "mohan-2024",
+      "reference": "section 4",
+      "notes": "'hovers around 40-50 ms'"
+    },
+    {
+      "id": "low-air-measured",
+      "quantity": "Median delay in aircraft, provider in low orbit",
+      "value": 44,
+      "unit": "ms",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "speed tests of passengers",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": "Number of tests not stated."
+    },
+    {
+      "id": "other-air-measured",
+      "quantity": "Median delay in aircraft, all other providers",
+      "value": [
+        667,
+        839
+      ],
+      "unit": "ms",
+      "kind": "measured",
+      "period": "2025 Q1",
+      "population": "mostly geostationary, some mixed",
+      "source": "ookla-inflight-2025q1",
+      "reference": "",
+      "notes": "Write \"mostly geostationary\"."
+    },
+    {
+      "id": "low-air-pacific",
+      "quantity": "Median delay in an aircraft over the Pacific to the ground station in Tokyo",
+      "value": 62,
+      "unit": "ms",
+      "kind": "measured",
+      "period": "2025-05-18",
+      "population": "19,513 pings, one flight",
+      "source": "asad-ullah-2025",
+      "reference": "section IV D",
+      "notes": "Through relays between satellites. From 19 ms near the station to 86 ms at 4,900 km."
+    },
+    {
+      "id": "low-air-baltic",
+      "quantity": "Median delay in an aircraft to a ground station 560 km away",
+      "value": 23,
+      "unit": "ms",
+      "kind": "measured",
+      "period": "2025-07-11",
+      "population": "1,610 pings, one flight",
+      "source": "asad-ullah-2025",
+      "reference": "section IV D",
+      "notes": "Best measured neighbour of our 12 ms: about twice the travel time."
+    },
+    {
+      "id": "inflight-both",
+      "quantity": "Peer-reviewed comparison of both kinds in aircraft",
+      "value": 26,
+      "unit": "flights",
+      "kind": "measured",
+      "period": "2025",
+      "population": "7 airlines",
+      "source": "jang-2025",
+      "reference": "abstract",
+      "notes": "Numbers on delay not read."
+    },
+    {
+      "id": "several-round-trips",
+      "quantity": "Waiting before a new secure connection carries the first answer, at 700 and 50 ms",
+      "value": [
+        2.8,
+        0.2
+      ],
+      "unit": "s",
+      "kind": "illustrative",
+      "period": "",
+      "population": "",
+      "source": "own-calculation",
+      "reference": "4 round trips: name, connection, encryption, request",
+      "notes": "This is why \"even a message takes seconds\" is fair. On a connection that is already open it is one round trip."
+    }
+  ],
+  "race": {
+    "slowMotion": {
+      "kind": "illustrative",
+      "factor": 20,
+      "geostationaryOnScreenS": 10.08,
+      "lowOnScreenS": 0.25,
+      "note": "One clock and one factor for both. The low signal is back after a quarter of a second; let it run again and again and count: it returns 40 times before the other returns once."
+    }
+  },
+  "calculation": {
+    "constants": {
+      "speedOfLightKmS": 299792.458,
+      "speedInAirKmS": 299698.0531,
+      "refractiveIndexAir": 1.0003
+    },
+    "positions": {
+      "first-aircraft": [
+        38.0,
+        -148.0,
+        10.668
+      ],
+      "geostationary-satellite": [
+        0.0,
+        -150.0,
+        35786.0
+      ],
+      "geostationary-ground-station": [
+        39.0,
+        -119.0,
+        1.2
+      ],
+      "second-aircraft": [
+        38.0,
+        -135.5,
+        10.668
+      ],
+      "low-satellite": [
+        39.0,
+        -127.3,
+        550.0
+      ],
+      "low-ground-station": [
+        39.0,
+        -119.0,
+        1.2
+      ]
+    },
+    "geostationaryOrbit": {
+      "radiusKm": 42164.1696,
+      "altitudeKm": 35786.0326,
+      "speedKmS": 3.0747
+    },
+    "geostationaryLatitudeLimitDeg": {
+      "0": 81.2995,
+      "5": 76.3329,
+      "10": 71.4327,
+      "20": 61.8279
+    },
+    "lowOrbit": {
+      "480": {
+        "radiusKm": 6858.137,
+        "periodMin": 94.2039,
+        "speedKmS": 7.6237
+      },
+      "550": {
+        "radiusKm": 6928.137,
+        "periodMin": 95.6499,
+        "speedKmS": 7.5851
+      },
+      "630": {
+        "radiusKm": 7008.137,
+        "periodMin": 97.3114,
+        "speedKmS": 7.5417
+      },
+      "780": {
+        "radiusKm": 7158.137,
+        "periodMin": 100.4523,
+        "speedKmS": 7.4622
+      },
+      "1200": {
+        "radiusKm": 7578.137,
+        "periodMin": 109.4217,
+        "speedKmS": 7.2525
+      }
+    },
+    "footprint550": [
+      {
+        "elevationDeg": 10,
+        "radiusKm": 1664.3198,
+        "diameterKm": 3328.6397,
+        "areaMillionKm2": 8.6527,
+        "slantKm": 1815.0795,
+        "passMin": 7.9536,
+        "passRotatingMin": 8.273
+      },
+      {
+        "elevationDeg": 25,
+        "radiusKm": 940.5462,
+        "diameterKm": 1881.0924,
+        "areaMillionKm2": 2.7741,
+        "slantKm": 1123.2772,
+        "passMin": 4.4948,
+        "passRotatingMin": 4.6753
+      },
+      {
+        "elevationDeg": 40,
+        "radiusKm": 573.4174,
+        "diameterKm": 1146.8347,
+        "areaMillionKm2": 1.0323,
+        "slantKm": 812.0664,
+        "passMin": 2.7403,
+        "passRotatingMin": 2.8504
+      }
+    ],
+    "footprint480": [
+      {
+        "elevationDeg": 10,
+        "radiusKm": 1521.0433,
+        "diameterKm": 3042.0866,
+        "areaMillionKm2": 7.2338,
+        "slantKm": 1645.14,
+        "passMin": 7.159,
+        "passRotatingMin": 7.4422
+      },
+      {
+        "elevationDeg": 25,
+        "radiusKm": 840.8584,
+        "diameterKm": 1681.7167,
+        "areaMillionKm2": 2.218,
+        "slantKm": 994.7911,
+        "passMin": 3.9576,
+        "passRotatingMin": 4.1142
+      },
+      {
+        "elevationDeg": 40,
+        "radiusKm": 508.3456,
+        "diameterKm": 1016.6911,
+        "areaMillionKm2": 0.8114,
+        "slantKm": 712.8374,
+        "passMin": 2.3926,
+        "passRotatingMin": 2.4872
+      }
+    ],
+    "reachOfOneSatellite550Km": {
+      "10": 3328.6397,
+      "25": 1881.0924,
+      "40": 1146.8347
+    },
+    "geostationaryView": {
+      "0": {
+        "radiusKm": 9041.0307,
+        "shareOfEarth": 0.4244
+      },
+      "10": {
+        "radiusKm": 7943.8747,
+        "shareOfEarth": 0.3409
+      }
+    },
+    "latitudeReach53Deg": {
+      "5": 71.5045,
+      "10": 67.9676,
+      "25": 61.4585,
+      "40": 58.1569
+    },
+    "straightUp": {
+      "480": {
+        "legMs": 1.6011,
+        "fourLegsMs": 6.4044
+      },
+      "550": {
+        "legMs": 1.8346,
+        "fourLegsMs": 7.3384
+      },
+      "1200": {
+        "legMs": 4.0028,
+        "fourLegsMs": 16.0111
+      },
+      "35786": {
+        "legMs": 119.3692,
+        "fourLegsMs": 477.477
+      }
+    },
+    "routes": {
+      "ellipsoid": {
+        "geostationary": {
+          "userSlantKm": 37332.3222,
+          "stationSlantKm": 38204.3083,
+          "userElevationDeg": 45.9342,
+          "userAzimuthDeg": 183.249,
+          "stationElevationDeg": 34.6409,
+          "stationAzimuthDeg": 223.701,
+          "userLegMs": 124.5272,
+          "stationLegMs": 127.4359,
+          "oneWayMs": 251.9631,
+          "thereAndBackMs": 503.9262,
+          "pathThereAndBackKm": 151073.2609,
+          "groundDistanceKm": 2515.4171
+        },
+        "low": {
+          "userSlantKm": 927.3235,
+          "stationSlantKm": 928.3236,
+          "userElevationDeg": 32.2512,
+          "userAzimuthDeg": 78.636,
+          "stationElevationDeg": 32.9498,
+          "stationAzimuthDeg": 272.6144,
+          "userLegMs": 3.0932,
+          "stationLegMs": 3.0966,
+          "oneWayMs": 6.1898,
+          "thereAndBackMs": 12.3795,
+          "pathThereAndBackKm": 3711.2942,
+          "groundDistanceKm": 1438.1863
+        }
+      },
+      "sphere": {
+        "geostationary": {
+          "userSlantKm": 37338.9424,
+          "stationSlantKm": 38208.9192,
+          "userElevationDeg": 45.9092,
+          "userAzimuthDeg": 183.2464,
+          "stationElevationDeg": 34.625,
+          "stationAzimuthDeg": 223.6747,
+          "userLegMs": 124.5493,
+          "stationLegMs": 127.4512,
+          "oneWayMs": 252.0005,
+          "thereAndBackMs": 504.0011,
+          "pathThereAndBackKm": 151095.7233,
+          "groundDistanceKm": 2515.4171
+        },
+        "low": {
+          "userSlantKm": 925.9604,
+          "stationSlantKm": 926.9077,
+          "userElevationDeg": 32.3114,
+          "userAzimuthDeg": 78.6029,
+          "stationElevationDeg": 33.0138,
+          "stationAzimuthDeg": 272.6144,
+          "userLegMs": 3.0887,
+          "stationLegMs": 3.0918,
+          "oneWayMs": 6.1805,
+          "thereAndBackMs": 12.361,
+          "pathThereAndBackKm": 3705.7363,
+          "groundDistanceKm": 1438.1863
+        }
+      }
+    },
+    "lowRouteAt480Km": {
+      "userSlantKm": 885.2002,
+      "stationSlantKm": 885.5481,
+      "userElevationDeg": 28.7151,
+      "userAzimuthDeg": 78.6363,
+      "stationElevationDeg": 29.4478,
+      "stationAzimuthDeg": 272.6144,
+      "userLegMs": 2.9527,
+      "stationLegMs": 2.9539,
+      "oneWayMs": 5.9066,
+      "thereAndBackMs": 11.8132,
+      "pathThereAndBackKm": 3541.4966,
+      "groundDistanceKm": 1438.1863
+    },
+    "comparison": {
+      "ratio": 40.7064,
+      "differenceMs": 491.5466,
+      "ratioStraightUp": 65.0655,
+      "firstAircraftToStationKm": 2515.4171
+    },
+    "fibre": {
+      "indexAssumed": 1.468,
+      "msPer1000Km": 4.8967
+    }
+  }
+}

@@ -1,0 +1,1375 @@
+{
+  "title": "Dimensions for the fictional Taipei block in Part 04",
+  "status": "third version, 2026-12-16",
+  "retrieved": "2026-12-16",
+  "sourceFile": "data/sources/connectivity-architecture.json",
+  "note": "Every row names its source. 'modelling-decision' marks a value that we chose, derived or estimated from photographs: it is not a published measurement. Values from rules are limits or drawings, not surveys of real streets.",
+  "changes": [
+    "Version 3: facade bays 3.4 + 5.0 + 2.6 instead of 4.2 + 4.2 + 2.6. The frontage of 19.4 m is unchanged.",
+    "Version 3: study 3.4 x 3.5 m, main bedroom 3.4 x 3.6 m, kitchen 2.4 x 3.6 m.",
+    "Version 3: handhole type B, 1.40 m deep, in place of type A, 0.90 m deep.",
+    "Version 3: map statistics, tiles, tanks, power cabinet, side ditch and coast added.",
+    "Version 2: exterior wall 0.24 m instead of 0.15 m. Ground storey 4.0 m instead of 3.6 m."
+  ],
+  "dimensions": [
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "storeys above ground",
+      "value": 5,
+      "unit": "storeys",
+      "tolerance": "4 to 5",
+      "source": "whe-report-61",
+      "reference": "Report 61: 'medium-rise (4 to 5 stories high)'. Taiwan Panorama (2025) describes the same type in Taipei"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "storey height, floors 2 to 5, floor to floor",
+      "value": 3.0,
+      "unit": "m",
+      "tolerance": "2.9 to 3.2",
+      "source": "whe-report-61",
+      "reference": "Report 61: typical storey height 3 m, upper floor height 3 m"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "storey height, ground floor with shop and arcade",
+      "value": 4.0,
+      "unit": "m",
+      "tolerance": "3.3 to 4.2",
+      "source": "whe-report-61",
+      "reference": "Report 61: first floor 'typically 4 m high'. Version 1 of this file said 3.6"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "top of roof slab above pavement",
+      "value": 16.0,
+      "unit": "m",
+      "tolerance": "derived",
+      "source": "modelling-decision",
+      "reference": "4.0 + 4 x 3.0"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "frontage, two flats and one stair",
+      "value": 19.4,
+      "unit": "m",
+      "tolerance": "18 to 21",
+      "source": "modelling-decision",
+      "reference": "Bays 3.4 + 5.0 + 2.6 + 5.0 + 3.4, centre lines. Mapped 4- and 5-storey buildings have a median long side of 16.8 m (Da'an sample) and 18.1 m (Songshan sample)"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "facade bays from the side wall to the stair",
+      "value": "3.4 + 5.0 + 2.6",
+      "unit": "m",
+      "tolerance": "single bay 3.4 to 5.0",
+      "source": "modelling-decision",
+      "reference": "Report 61 gives a typical unit width of 4.5 m. Balcony bay of 5.0 m measured on photograph 01. Version 2 had equal bays of 4.2 m"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "depth, street face to rear wall",
+      "value": 10.8,
+      "unit": "m",
+      "tolerance": "10 to 14",
+      "source": "modelling-decision",
+      "reference": "Bays 3.5 + 3.7 + 3.6. Report 61: plan length 10 m. Mapped 4- and 5-storey buildings have a median short side of 11.9 m (Da'an sample) and 14.1 m (Songshan sample)"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "floor slab, reinforced concrete",
+      "value": 0.12,
+      "unit": "m",
+      "tolerance": "0.12 to 0.15",
+      "source": "whe-report-61",
+      "reference": "Report 61: 'usually 120 mm thick'. Report 63: 12 cm"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "floor build-up on slab, mortar and tile",
+      "value": 0.04,
+      "unit": "m",
+      "tolerance": "0.03 to 0.06",
+      "source": "modelling-decision",
+      "reference": "No survey found"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "beam, width x depth",
+      "value": "0.30 x 0.50",
+      "unit": "m",
+      "tolerance": "0.24 to 0.40 x 0.45 to 0.80",
+      "source": "modelling-decision",
+      "reference": "Report 61 gives 0.40 x 0.60 to 0.80 for longer spans"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "column in the wall, width x depth",
+      "value": "0.24 x 0.50",
+      "unit": "m",
+      "tolerance": "+/- 0.05",
+      "source": "whe-report-61",
+      "reference": "Report 61: column width equal to the 240 mm wall, depth about 500 mm"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "arcade column with tile cladding",
+      "value": "0.55 x 0.55",
+      "unit": "m",
+      "tolerance": "0.50 to 0.70",
+      "source": "modelling-decision",
+      "reference": "Estimated from photographs"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "exterior and party wall, one brick, finished",
+      "value": 0.24,
+      "unit": "m",
+      "tolerance": "0.15 (concrete) to 0.26",
+      "source": "whe-report-61",
+      "reference": "Report 61: 'usually 240 mm thick'. Code, Art. 46-4: at least 22 cm in brick between dwellings. Version 1 said 0.15"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "partition wall, half brick, finished",
+      "value": 0.12,
+      "unit": "m",
+      "tolerance": "0.10 to 0.13",
+      "source": "tw-building-design-code",
+      "reference": "Art. 46-3 (2): 12 cm in brick, plaster included"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "balcony, street side, width x depth",
+      "value": "5.0 x 1.2",
+      "unit": "m",
+      "tolerance": "width 3.0 to 5.0, depth 0.9 to 1.5",
+      "source": "modelling-decision",
+      "reference": "Width scaled on photograph 01 with a 3.0 m storey. Depth estimated"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "balcony depth, rear service balcony",
+      "value": 1.0,
+      "unit": "m",
+      "tolerance": "0.8 to 1.2",
+      "source": "modelling-decision",
+      "reference": "Estimated"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "balcony parapet above balcony floor",
+      "value": 1.1,
+      "unit": "m",
+      "tolerance": "1.0 to 1.2",
+      "source": "tw-building-design-code",
+      "reference": "Art. 38: at least 1.10 m, 1.20 m from the tenth storey up. Before later amendments lower parapets were built"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "balcony floor below room floor",
+      "value": 0.03,
+      "unit": "m",
+      "tolerance": "at least 0.03",
+      "source": "tw-public-housing-design-rules",
+      "reference": "Art. 44"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "rain canopy over upper windows, projection",
+      "value": 0.6,
+      "unit": "m",
+      "tolerance": "up to 0.60",
+      "source": "taipei-unauthorised-building-rules",
+      "reference": "Art. 6: tolerated up to 60 cm on upper floors"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "rain canopy on the ground floor, projection",
+      "value": 0.9,
+      "unit": "m",
+      "tolerance": "up to 0.90",
+      "source": "taipei-unauthorised-building-rules",
+      "reference": "Art. 6: tolerated up to 90 cm on the ground floor"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "security grille, projection from the wall, old buildings",
+      "value": 0.45,
+      "unit": "m",
+      "tolerance": "0.10 to 0.60",
+      "source": "taipei-unauthorised-building-rules",
+      "reference": "Art. 9: up to 10 cm, or up to 60 cm on buildings permitted before 3 April 2011, at least 70 % open"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "opening panel in the grille",
+      "value": "0.75 x 1.20",
+      "unit": "m",
+      "tolerance": "at least",
+      "source": "taipei-unauthorised-building-rules",
+      "reference": "Art. 9: escape opening, width x height"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "split air conditioner, outdoor unit, width x height",
+      "value": "0.80 x 0.55",
+      "unit": "m",
+      "tolerance": "0.75 to 0.90 x 0.50 to 0.65",
+      "source": "modelling-decision",
+      "reference": "Estimated from photographs. No data sheet opened"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "ceramic facade tile 'two-ding', length x height x thickness",
+      "value": "0.227 x 0.060 x 0.0075",
+      "unit": "m",
+      "tolerance": "thickness 0.0072 to 0.0080",
+      "source": "bsmi-tile-market-test-2024",
+      "reference": "Market test of exterior tiles, 2024. Trade page: other heights 0.030, 0.090 and 0.120"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "joint between facade tiles",
+      "value": 0.005,
+      "unit": "m",
+      "tolerance": "at least 0.003",
+      "source": "tile-trade-page",
+      "reference": "Trade page: joint 3 mm or more, half bond most common. 5 mm is our choice"
+    },
+    {
+      "object": "walk-up apartment, hero building",
+      "part": "rainwater and waste pipe on the facade, diameter",
+      "value": 0.1,
+      "unit": "m",
+      "tolerance": "0.08 to 0.12",
+      "source": "modelling-decision",
+      "reference": "Estimated from photographs"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "parapet height",
+      "value": 1.1,
+      "unit": "m",
+      "tolerance": "1.1 to 1.5",
+      "source": "tw-building-design-code",
+      "reference": "Art. 38. Taipei tolerates rails and parapets raised to 1.5 m"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "stair tower, width x depth x height",
+      "value": "2.8 x 5.0 x 2.8",
+      "unit": "m",
+      "tolerance": "height at most 6",
+      "source": "modelling-decision",
+      "reference": "Building design code Art. 1 (9): roof projections up to 6 m do not count in the building height"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "water tank with its stand, height",
+      "value": 2.0,
+      "unit": "m",
+      "tolerance": "up to 2.0 for a tolerated tank",
+      "source": "taipei-unauthorised-building-rules",
+      "reference": "Art. 21: 2,200 litres at most, 2.0 m with the stand, at least 2 m from the inner face of the parapet"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "water tank, 1,000 litres, vertical, diameter x height with stand",
+      "value": "0.85 x 1.48",
+      "unit": "m",
+      "tolerance": "single product",
+      "source": "water-tank-listings-taiwan",
+      "reference": "Marketplace listing. Fits the 2.0 m limit. Photograph 08 shows two vertical tanks side by side on a roof"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "water tank, 1,000 litres, horizontal, diameter x length x height with stand",
+      "value": "0.85 x 1.28 x 1.00",
+      "unit": "m",
+      "tolerance": "single product",
+      "source": "water-tank-listings-taiwan",
+      "reference": "Marketplace listing"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "water tank, 5,000 litres, vertical, diameter x height",
+      "value": "1.70 x 2.68",
+      "unit": "m",
+      "tolerance": "single product",
+      "source": "water-tank-listings-taiwan",
+      "reference": "Marketplace listing. Over the tolerated limits. For a mid-rise roof only"
+    },
+    {
+      "object": "roof of the hero building",
+      "part": "sheet-metal rooftop room, eaves and ridge",
+      "value": "3.0 and 3.5",
+      "unit": "m",
+      "tolerance": "at most",
+      "source": "taipei-unauthorised-building-rules",
+      "reference": "Limit that Taipei uses for existing additions. Use one on a neighbour, not on the hero building"
+    },
+    {
+      "object": "arcade (qilou)",
+      "part": "depth, road boundary to ground-floor wall",
+      "value": 3.64,
+      "unit": "m",
+      "tolerance": "3.5 to 4.0",
+      "source": "tw-building-design-code",
+      "reference": "Art. 57 (1): at least 3.5 m. 3.64 m is the Taipei setback given on Chinese Wikipedia (source zhwiki-qilou)"
+    },
+    {
+      "object": "arcade (qilou)",
+      "part": "clear height",
+      "value": 3.5,
+      "unit": "m",
+      "tolerance": "at least 3.0",
+      "source": "tw-building-design-code",
+      "reference": "Art. 57 (3). 4.0 m storey less a 0.5 m beam"
+    },
+    {
+      "object": "arcade (qilou)",
+      "part": "clear width behind the columns",
+      "value": 2.9,
+      "unit": "m",
+      "tolerance": "at least 2.5",
+      "source": "tw-building-design-code",
+      "reference": "Art. 57 (4)"
+    },
+    {
+      "object": "arcade (qilou)",
+      "part": "column face behind the road boundary",
+      "value": 0.15,
+      "unit": "m",
+      "tolerance": "at least 0.15",
+      "source": "tw-building-design-code",
+      "reference": "Art. 57 (4)"
+    },
+    {
+      "object": "arcade (qilou)",
+      "part": "floor above road edge where there is no pavement",
+      "value": 0.15,
+      "unit": "m",
+      "tolerance": "0.10 to 0.20",
+      "source": "tw-building-design-code",
+      "reference": "Art. 57 (2). Level with the pavement where there is one"
+    },
+    {
+      "object": "arcade (qilou)",
+      "part": "floor slope to the road",
+      "value": "1 : 40",
+      "unit": "ratio",
+      "tolerance": "fixed",
+      "source": "tw-building-design-code",
+      "reference": "Art. 57 (2)"
+    },
+    {
+      "object": "stair",
+      "part": "core, width centre to centre",
+      "value": 2.6,
+      "unit": "m",
+      "tolerance": "2.4 to 3.0",
+      "source": "modelling-decision",
+      "reference": "Two flights of 1.1 m and a gap"
+    },
+    {
+      "object": "stair",
+      "part": "flight width",
+      "value": 1.1,
+      "unit": "m",
+      "tolerance": "at least 0.75",
+      "source": "tw-building-design-code",
+      "reference": "Art. 33: 0.75 m for small housing, 1.20 m above 200 m2 per storey"
+    },
+    {
+      "object": "stair",
+      "part": "riser",
+      "value": 0.167,
+      "unit": "m",
+      "tolerance": "at most 0.20",
+      "source": "tw-building-design-code",
+      "reference": "Art. 33 row 4. 18 risers for 3.0 m"
+    },
+    {
+      "object": "stair",
+      "part": "tread",
+      "value": 0.25,
+      "unit": "m",
+      "tolerance": "at least 0.21",
+      "source": "tw-building-design-code",
+      "reference": "Art. 33 row 4"
+    },
+    {
+      "object": "stair",
+      "part": "handrail above nosing",
+      "value": 0.85,
+      "unit": "m",
+      "tolerance": "at least 0.75",
+      "source": "tw-building-design-code",
+      "reference": "Art. 36"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "own area without balcony",
+      "value": 84.7,
+      "unit": "m2",
+      "tolerance": "73 to 99",
+      "source": "modelling-decision",
+      "reference": "Between public housing type B (79 m2) and type A (92 m2), Art. 35"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "ceiling height, bare slab",
+      "value": 2.84,
+      "unit": "m",
+      "tolerance": "at least 2.60",
+      "source": "modelling-decision",
+      "reference": "3.0 less slab and floor. Public housing rules, Art. 40: 260 cm for rooms, 240 cm for kitchen and bath"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "clear height under beams",
+      "value": 2.46,
+      "unit": "m",
+      "tolerance": "at least 2.10",
+      "source": "tw-public-housing-design-rules",
+      "reference": "Art. 40"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "study, width x depth",
+      "value": "3.4 x 3.5",
+      "unit": "m",
+      "tolerance": "centre lines",
+      "source": "modelling-decision",
+      "reference": "11.9 m2. Public housing minimum for a main bedroom: 12.0 m2, short side 2.7 m. Version 2 said 3.4 x 3.8"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "living and dining room",
+      "value": "5.0 x 6.0",
+      "unit": "m",
+      "tolerance": "centre lines",
+      "source": "modelling-decision",
+      "reference": "30 m2. Public housing minimum for type A: 24.0 m2, short side 3.0 m"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "main bedroom",
+      "value": "3.4 x 3.6",
+      "unit": "m",
+      "tolerance": "centre lines",
+      "source": "modelling-decision",
+      "reference": "12.2 m2. Minimum 12.0 m2, short side 2.7 m (Art. 37 table)"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "second bedroom",
+      "value": "2.6 x 3.6",
+      "unit": "m",
+      "tolerance": "centre lines",
+      "source": "modelling-decision",
+      "reference": "Minimum 7.5 m2, short side 2.4 m (Art. 37 table)"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "kitchen",
+      "value": "2.4 x 3.6",
+      "unit": "m",
+      "tolerance": "centre lines",
+      "source": "modelling-decision",
+      "reference": "Minimum 6.3 m2, short side 1.8 m (Art. 37 table)"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "two bathrooms",
+      "value": "2.2 x 2.0 and 2.2 x 1.7",
+      "unit": "m",
+      "tolerance": "centre lines",
+      "source": "modelling-decision",
+      "reference": "Minimum 3.6 m2, short side 1.5 m (Art. 37 table)"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "corridor width, clear",
+      "value": 1.08,
+      "unit": "m",
+      "tolerance": "0.9 to 1.2",
+      "source": "modelling-decision",
+      "reference": "1.20 m between centre lines"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "study window, width x height",
+      "value": "1.5 x 1.2",
+      "unit": "m",
+      "tolerance": "1.2 to 1.8 x 1.1 to 1.4",
+      "source": "modelling-decision",
+      "reference": "Windows on photograph 01 scale to 1.5 to 1.7 x 1.2 to 1.3 m. Daylight rule, Art. 41: one eighth of the floor area, 1.5 m2 here"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "study window, sill height",
+      "value": 0.9,
+      "unit": "m",
+      "tolerance": "0.80 to 1.10",
+      "source": "modelling-decision",
+      "reference": "Only glass above 0.75 m counts as daylight area (Art. 41)"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "balcony sliding door, width x height",
+      "value": "3.0 x 2.1",
+      "unit": "m",
+      "tolerance": "1.8 to 3.0 x 2.0 to 2.2",
+      "source": "modelling-decision",
+      "reference": "Estimated. Aluminium, two or four leaves"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "entrance door, width x height",
+      "value": "0.95 x 2.1",
+      "unit": "m",
+      "tolerance": "0.90 to 1.00",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "top-floor flat",
+      "part": "room door, width x height",
+      "value": "0.85 x 2.1",
+      "unit": "m",
+      "tolerance": "0.80 to 0.90",
+      "source": "modelling-decision",
+      "reference": ""
+    },
+    {
+      "object": "top-floor flat",
+      "part": "socket height, ordinary",
+      "value": 0.3,
+      "unit": "m",
+      "tolerance": "fixed",
+      "source": "tw-public-housing-design-rules",
+      "reference": "Art. 66: 30 cm, 120 cm for washing machine, bath and fan"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "desk, width x depth x height, along the side wall with the window on its short side",
+      "value": "1.4 x 0.7 x 0.74",
+      "unit": "m",
+      "tolerance": "1.2 to 1.6 x 0.6 to 0.8",
+      "source": "modelling-decision",
+      "reference": "Desk centre 1.05 m from the facade, so daylight falls from the side"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "skirting, height",
+      "value": 0.1,
+      "unit": "m",
+      "tolerance": "0.08 to 0.12",
+      "source": "modelling-decision",
+      "reference": "One photographed room (Commons, see README, link only). No survey found"
+    },
+    {
+      "object": "top-floor flat",
+      "part": "floor tile, side",
+      "value": 0.6,
+      "unit": "m",
+      "tolerance": "0.30 (old) to 0.80",
+      "source": "modelling-decision",
+      "reference": "Estimate. No source opened"
+    },
+    {
+      "object": "road marking",
+      "part": "zebra crossing: stripe width",
+      "value": 0.4,
+      "unit": "m",
+      "tolerance": "fixed",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 185"
+    },
+    {
+      "object": "road marking",
+      "part": "zebra crossing: gap between stripes",
+      "value": 0.6,
+      "unit": "m",
+      "tolerance": "0.40 to 0.80",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 185"
+    },
+    {
+      "object": "road marking",
+      "part": "zebra crossing: stripe length",
+      "value": 4.0,
+      "unit": "m",
+      "tolerance": "2 to 8",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 185. Surface may be green. 3 to 5 m back from the edge of the crossing road"
+    },
+    {
+      "object": "road marking",
+      "part": "stop line width",
+      "value": 0.4,
+      "unit": "m",
+      "tolerance": "0.30 to 0.40",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 170"
+    },
+    {
+      "object": "road marking",
+      "part": "stop line to zebra crossing, clear",
+      "value": 2.5,
+      "unit": "m",
+      "tolerance": "2 to 3, never under 1",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 170"
+    },
+    {
+      "object": "road marking",
+      "part": "motorcycle waiting box: depth",
+      "value": 4.0,
+      "unit": "m",
+      "tolerance": "2.5 to 6",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 174-2. Only behind a stop line with traffic lights"
+    },
+    {
+      "object": "road marking",
+      "part": "motorcycle waiting box: front and back line, side line",
+      "value": "0.20 and 0.10",
+      "unit": "m",
+      "tolerance": "side 0.10 or 0.15",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 174-2"
+    },
+    {
+      "object": "road marking",
+      "part": "lane line: dash, gap, width",
+      "value": "4 / 6 / 0.10",
+      "unit": "m",
+      "tolerance": "fixed",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 182"
+    },
+    {
+      "object": "road marking",
+      "part": "double yellow centre line: line width and gap",
+      "value": 0.1,
+      "unit": "m",
+      "tolerance": "fixed",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 165"
+    },
+    {
+      "object": "road marking",
+      "part": "edge line width",
+      "value": 0.15,
+      "unit": "m",
+      "tolerance": "fixed",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 183"
+    },
+    {
+      "object": "road marking",
+      "part": "red line (no stopping) and yellow line (no parking): width",
+      "value": 0.1,
+      "unit": "m",
+      "tolerance": "0.30 m from the road edge; on a kerb it covers the kerb",
+      "source": "tw-road-marking-rules",
+      "reference": "Arts 168 and 169"
+    },
+    {
+      "object": "road marking",
+      "part": "character 'man' (slow), width x length",
+      "value": "1.0 x 2.5",
+      "unit": "m",
+      "tolerance": "fixed",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 163, drawing"
+    },
+    {
+      "object": "road marking",
+      "part": "parking bay beside the kerb, length x width",
+      "value": "5.0 x 2.0",
+      "unit": "m",
+      "tolerance": "5 to 6 x 2.0 to 2.5",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 190, figures 1 and 2. Line 0.10 m"
+    },
+    {
+      "object": "road marking",
+      "part": "motorcycle parking bay, length x width",
+      "value": "2.0 x 1.0",
+      "unit": "m",
+      "tolerance": "2.0 to 2.5 x 1.0 to 1.5",
+      "source": "tw-road-marking-rules",
+      "reference": "Art. 190, drawings. Line 0.05 m off the lane"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "width between road boundaries",
+      "value": 12.0,
+      "unit": "m",
+      "tolerance": "8 to 15",
+      "source": "tw-public-housing-design-rules",
+      "reference": "Art. 23: secondary road, 8 m to under 15 m with pavement"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "pavement, each side",
+      "value": 2.0,
+      "unit": "m",
+      "tolerance": "clear at least 1.2",
+      "source": "tw-urban-road-standard",
+      "reference": "Art. 16: clear width 1.5 m, 1.2 m on roads up to 12 m"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "traffic lane",
+      "value": 3.0,
+      "unit": "m",
+      "tolerance": "2.8 to 3.25",
+      "source": "tw-urban-road-standard",
+      "reference": "Art. 11: 3.0 m on main and secondary roads, 2.8 m on service roads"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "kerb height",
+      "value": 0.15,
+      "unit": "m",
+      "tolerance": "at most 0.15, 0.20 where it guides traffic",
+      "source": "tw-urban-road-standard",
+      "reference": "Art. 16 (5)"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "side lane without pavement, wall to wall of the road",
+      "value": 6.0,
+      "unit": "m",
+      "tolerance": "4 to 8",
+      "source": "tw-public-housing-design-rules",
+      "reference": "Art. 23: access road 6 m or more"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "front yard of a building without arcade",
+      "value": 3.0,
+      "unit": "m",
+      "tolerance": "at least 3.0",
+      "source": "taipei-zoning-ordinance",
+      "reference": "Art. 14, residential zone 3"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "back yard, half of the rear lane between two rows",
+      "value": 2.5,
+      "unit": "m",
+      "tolerance": "at least 2.5",
+      "source": "taipei-zoning-ordinance",
+      "reference": "Art. 15, residential zone 3"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "objects on the pavement: distance from kerb",
+      "value": 0.2,
+      "unit": "m",
+      "tolerance": "signs and cycle racks 0.30, shelters 0.50",
+      "source": "taipei-pavement-objects-principles",
+      "reference": "Table, 2010"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "tree pit, area",
+      "value": 1.5,
+      "unit": "m2",
+      "tolerance": "at least 1.5",
+      "source": "tw-urban-road-standard",
+      "reference": "Art. 21 (4)"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "tree pit, length x width",
+      "value": "1.5 x 1.0",
+      "unit": "m",
+      "tolerance": "derived from the area",
+      "source": "modelling-decision",
+      "reference": "Photograph 26 shows raised and level pits"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "clear height over the pavement",
+      "value": 2.1,
+      "unit": "m",
+      "tolerance": "at least 2.1",
+      "source": "tw-urban-road-standard",
+      "reference": "Art. 16"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "power cabinet on the pavement, width x depth x height",
+      "value": "1.50 x 0.90 x 1.25",
+      "unit": "m",
+      "tolerance": "older type 1.80 x 1.04 x 1.40",
+      "source": "taipei-power-cabinet-standard",
+      "reference": "Taipei standard repealed on 1 April 2018. Cabinets built under it still stand. The repeal is our only date"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "side ditch, clear width x clear height",
+      "value": "0.40 x 0.62",
+      "unit": "m",
+      "tolerance": "width at least 0.30, height 0.40 to 1.00",
+      "source": "tw-sewer-standard",
+      "reference": "U-shaped ditch. Inlets with iron grates every 4 to 10 m"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "lamp pole, height over the pavement",
+      "value": 6.0,
+      "unit": "m",
+      "tolerance": "3.5 in alleys to 8.0 on main roads",
+      "source": "modelling-decision",
+      "reference": "Estimated from photographs 05, 21 and 22. No Taipei rule opened"
+    },
+    {
+      "object": "street, 12 m, in front of the hero building",
+      "part": "lamp spacing",
+      "value": 30,
+      "unit": "m",
+      "tolerance": "20 to 45",
+      "source": "modelling-decision",
+      "reference": "Assumption. No Taipei rule opened"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "cover over duct, roads wider than 8 m",
+      "value": 1.2,
+      "unit": "m",
+      "tolerance": "at least 1.2",
+      "source": "taipei-road-excavation-ordinance",
+      "reference": "Art. 9, Taipei. The national telecom specification, 16.2.7, also gives 1.2 m under traffic lanes. With special permission and protection at least 0.30 m"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "cover over the trunk bundle in the drawing",
+      "value": 1.5,
+      "unit": "m",
+      "tolerance": "1.2 to 1.6",
+      "source": "modelling-decision",
+      "reference": "So that the branch passes below the side ditch, power, water and gas"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "cover over duct, lanes up to 8 m wide",
+      "value": 0.7,
+      "unit": "m",
+      "tolerance": "at least 0.7",
+      "source": "taipei-road-excavation-ordinance",
+      "reference": "Art. 9"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "cover over duct, under the pavement",
+      "value": 0.5,
+      "unit": "m",
+      "tolerance": "at least 0.5",
+      "source": "taipei-road-excavation-ordinance",
+      "reference": "Art. 9"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "duct, nominal bore, branch line",
+      "value": 0.08,
+      "unit": "m",
+      "tolerance": "0.100 for cables of 70 mm and more",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-5"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "duct, nominal bore, distribution and fibre",
+      "value": 0.052,
+      "unit": "m",
+      "tolerance": "0.041 and 0.028 for building entries",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-5"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "inner duct for fibre inside a duct",
+      "value": 0.034,
+      "unit": "m",
+      "tolerance": "0.034 or 0.036",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-5, D34 and D36"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "bundle in front of the hero building",
+      "value": "3 x 2 ducts of 80 mm",
+      "unit": "ducts",
+      "tolerance": "at most 6 at a handhole, one kept free",
+      "source": "tw-telecom-facility-specification",
+      "reference": "16.2.8 and table 16-4: more than six ducts need a manhole"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "bundle, outside width x height",
+      "value": "0.56 x 0.40",
+      "unit": "m",
+      "tolerance": "pitch of the ducts 0.13 to 0.15",
+      "source": "modelling-decision",
+      "reference": "Spacing assumed. No drawing with a pitch was opened"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "entry ducts to a building without telecom room",
+      "value": "4 x 41 mm",
+      "unit": "ducts",
+      "tolerance": "at least 4",
+      "source": "tw-telecom-facility-specification",
+      "reference": "15.1.1: at least 4 entry ducts, 3 for a single house. Rule of 2021, older buildings often have fewer or an overhead entry"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "entry duct, longest run without a handhole",
+      "value": 25,
+      "unit": "m",
+      "tolerance": "at most",
+      "source": "tw-telecom-facility-specification",
+      "reference": "15.2.2"
+    },
+    {
+      "object": "telecom ducts",
+      "part": "telecom trunk trench, width",
+      "value": 1.4,
+      "unit": "m",
+      "tolerance": "drawing",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2, road up to 12 m"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "large handhole B, inside, length x width x depth (recommended in the pavement)",
+      "value": "1.20 x 0.60 x 1.40",
+      "unit": "m",
+      "tolerance": "table value",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-4, type for an ordinary road. Chosen so that the branch can leave below the side ditch"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "large handhole A, inside, length x width x depth",
+      "value": "1.20 x 0.60 x 0.90",
+      "unit": "m",
+      "tolerance": "table value",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-4, type for an alley or a pavement"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "medium handhole, inside",
+      "value": "1.00 x 0.50 x 0.90",
+      "unit": "m",
+      "tolerance": "depth 1.40 under an ordinary road",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-4"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "small handhole, inside",
+      "value": "0.80 x 0.40 x 0.90",
+      "unit": "m",
+      "tolerance": "pavement or lane without vehicles",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-4"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "manhole, inside, length x width x depth",
+      "value": "2.10 x 1.00 x 1.80",
+      "unit": "m",
+      "tolerance": "at least",
+      "source": "tw-telecom-facility-specification",
+      "reference": "16.2.3"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "manhole entrance, diameter",
+      "value": 0.7,
+      "unit": "m",
+      "tolerance": "at least 0.70",
+      "source": "tw-telecom-facility-specification",
+      "reference": "16.2.3"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "handhole cover, length x width",
+      "value": "1.20 x 0.60",
+      "unit": "m",
+      "tolerance": "+/- 0.10",
+      "source": "modelling-decision",
+      "reference": "Assumed equal to the chamber. Photograph 28 shows the form. No cover size was published in a source that we opened"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "duct entry",
+      "value": "short wall",
+      "unit": "side",
+      "tolerance": "fixed",
+      "source": "tw-telecom-facility-specification",
+      "reference": "15.2.10"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "top of a chamber or duct structure below the surface",
+      "value": 0.2,
+      "unit": "m",
+      "tolerance": "at least 0.20",
+      "source": "taipei-road-excavation-works-rules",
+      "reference": "New covers parallel to the lane and at least 0.50 m from a side ditch"
+    },
+    {
+      "object": "telecom handhole and manhole",
+      "part": "longest distance between large handholes",
+      "value": 120,
+      "unit": "m",
+      "tolerance": "medium 60, small 40, straight trunk duct 250",
+      "source": "tw-telecom-facility-specification",
+      "reference": "Table 16-6"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "power, branch line",
+      "value": 0.35,
+      "unit": "m",
+      "tolerance": "band of 0.70 m",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "water, branch pipe",
+      "value": 0.95,
+      "unit": "m",
+      "tolerance": "band of 0.50 m",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "gas, branch pipe",
+      "value": 1.4,
+      "unit": "m",
+      "tolerance": "band of 0.40 m",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "telecom, branch duct",
+      "value": 1.8,
+      "unit": "m",
+      "tolerance": "band from 1.60 to 2.00 m",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2. The drawing marks 1.60 m, the start of the band"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "telecom, trunk duct",
+      "value": 2.3,
+      "unit": "m",
+      "tolerance": "trench from 1.60 to 3.00 m",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2, middle of the drawn trench"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "storm sewer",
+      "value": 6.0,
+      "unit": "m",
+      "tolerance": "middle of the road",
+      "source": "tw-highway-land-use-rules",
+      "reference": "Figure 2"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "sewer pipe: cover",
+      "value": 0.75,
+      "unit": "m",
+      "tolerance": "at least 0.75, concrete pipe 0.50",
+      "source": "tw-sewer-standard",
+      "reference": "Minimum cover, 2025 text"
+    },
+    {
+      "object": "other services under a 12 m road, distance from the road edge to the centre of the service",
+      "part": "sewer manhole: entrance",
+      "value": 0.6,
+      "unit": "m",
+      "tolerance": "widens to 0.90 below 0.50 m depth",
+      "source": "tw-sewer-standard",
+      "reference": "Manhole rules, (5)"
+    },
+    {
+      "object": "road structure",
+      "part": "asphalt over a service trench, total",
+      "value": 0.2,
+      "unit": "m",
+      "tolerance": "at least 0.20",
+      "source": "taipei-road-excavation-works-rules",
+      "reference": "Art. 19: at least 20 cm, in layers. Below it controlled low-strength material"
+    },
+    {
+      "object": "road structure",
+      "part": "new surface layer",
+      "value": 0.05,
+      "unit": "m",
+      "tolerance": "0.10 on roads wider than 8 m",
+      "source": "taipei-road-excavation-works-rules",
+      "reference": "Art. 20: at least 0.05 m over the full width on lanes up to 8 m, 0.10 m over one lane width on wider roads"
+    },
+    {
+      "object": "road structure",
+      "part": "crushed stone base under the asphalt",
+      "value": 0.3,
+      "unit": "m",
+      "tolerance": "0.20 to 0.40",
+      "source": "modelling-decision",
+      "reference": "Assumption for the drawing. No pavement design manual opened"
+    },
+    {
+      "object": "road structure",
+      "part": "pavement: paving and base",
+      "value": "0.08 and 0.12",
+      "unit": "m",
+      "tolerance": "+/- 0.04",
+      "source": "modelling-decision",
+      "reference": "Assumption for the drawing"
+    },
+    {
+      "object": "road structure",
+      "part": "sewer manhole, longest distance, pipes up to 0.80 m",
+      "value": 100,
+      "unit": "m",
+      "tolerance": "at most",
+      "source": "tw-sewer-standard",
+      "reference": "Manhole spacing"
+    },
+    {
+      "object": "common duct (not in the scene)",
+      "part": "trunk duct, clear height",
+      "value": 2.2,
+      "unit": "m",
+      "tolerance": "at least 2.2",
+      "source": "tw-common-duct-standard",
+      "reference": "Cover at least 2.5 m, walkway at least 0.80 m. Too large for this street"
+    },
+    {
+      "object": "common duct (not in the scene)",
+      "part": "supply duct, clear height",
+      "value": 1.5,
+      "unit": "m",
+      "tolerance": "at most 1.5",
+      "source": "tw-common-duct-standard",
+      "reference": ""
+    },
+    {
+      "object": "mid-rise with lift",
+      "part": "storeys",
+      "value": 12,
+      "unit": "storeys",
+      "tolerance": "7 to 14",
+      "source": "whe-report-63",
+      "reference": "Report 63 describes 12-storey apartment buildings"
+    },
+    {
+      "object": "mid-rise with lift",
+      "part": "storey height",
+      "value": 3.0,
+      "unit": "m",
+      "tolerance": "3.0 to 3.3",
+      "source": "whe-report-63",
+      "reference": "Report 63: typical storey height 3 m"
+    },
+    {
+      "object": "mid-rise with lift",
+      "part": "columns at the ground floor",
+      "value": "0.70 x 0.70",
+      "unit": "m",
+      "tolerance": "+/- 0.10",
+      "source": "whe-report-63",
+      "reference": "Report 63"
+    },
+    {
+      "object": "mid-rise with lift",
+      "part": "beams",
+      "value": "0.50 x 0.70",
+      "unit": "m",
+      "tolerance": "+/- 0.10",
+      "source": "whe-report-63",
+      "reference": "Report 63"
+    },
+    {
+      "object": "mid-rise with lift",
+      "part": "exterior wall, cast in place",
+      "value": 0.15,
+      "unit": "m",
+      "tolerance": "0.12 to 0.18",
+      "source": "tsai-hsiao-bruneau-2000",
+      "reference": "Page 94: 15 cm exterior and 12 cm partition walls in 10- to 20-storey buildings"
+    },
+    {
+      "object": "mid-rise with lift",
+      "part": "balcony parapet from the tenth storey up",
+      "value": 1.2,
+      "unit": "m",
+      "tolerance": "at least 1.2",
+      "source": "tw-building-design-code",
+      "reference": "Art. 38"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "block between streets and lanes, long side, median",
+      "value": 99,
+      "unit": "m",
+      "tolerance": "middle half 77 to 124",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample, 116 blocks. Songshan sample: 145 m, middle half 102 to 182, 48 blocks"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "block between streets and lanes, short side, median",
+      "value": 52,
+      "unit": "m",
+      "tolerance": "middle half 42 to 61",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample. Songshan sample: 52 m, middle half 45 to 74"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "share of the block covered by buildings, median",
+      "value": 0.49,
+      "unit": "ratio",
+      "tolerance": "middle half 0.43 to 0.54",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample. Songshan sample: 0.41, middle half 0.31 to 0.48. Zone 3 allows 0.50 today"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "4- and 5-storey building, long side x short side, medians",
+      "value": "16.8 x 11.9",
+      "unit": "m",
+      "tolerance": "middle half 14.7 to 20.2 x 9.3 to 14.8",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample, 531 buildings. Songshan sample: 18.1 x 14.1 m, 214 buildings"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "distance between buildings across a street or lane, median",
+      "value": 10.8,
+      "unit": "m",
+      "tolerance": "middle half 7.9 to 15.0",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample, measured from 4- and 5-storey buildings. Songshan sample: 13.8 m, middle half 10.4 to 18.3"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "gap to the next building without a street between, median",
+      "value": 2.5,
+      "unit": "m",
+      "tolerance": "middle half 1.4 to 4.7",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample, separate buildings only. Songshan sample: 4.6 m, middle half 3.0 to 6.3"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "facade to facade, residential street, median",
+      "value": 15.7,
+      "unit": "m",
+      "tolerance": "middle half 10.4 to 24.3",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample. Songshan sample: 19.6 m, middle half 15.8 to 26.0"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "facade to facade, lane mapped as alley, median",
+      "value": 12.2,
+      "unit": "m",
+      "tolerance": "middle half 8.8 to 18.4",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample. Songshan sample: 13.9 m, middle half 11.2 to 18.5"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "street directions, turned from east",
+      "value": "0 to 10 and 80 to 90",
+      "unit": "degrees",
+      "tolerance": "near the compass directions",
+      "source": "osm-taiwan-extract-2026-12",
+      "reference": "Da'an sample: 77 % of street length within these bins. Songshan sample: 87 % between 0 and 10 degrees, modulo 90"
+    },
+    {
+      "object": "block and street pattern, map statistics",
+      "part": "planned block, long side",
+      "value": 100,
+      "unit": "m",
+      "tolerance": "80 to 150",
+      "source": "tw-public-housing-design-rules",
+      "reference": "Art. 24. Short side: at least two rows of houses. Art. 26: one row at most 80 m"
+    },
+    {
+      "object": "coast of the last scene, invented, in the manner of the rocky north-east coast",
+      "part": "cliff height",
+      "value": 50,
+      "unit": "m",
+      "tolerance": "30 to 100",
+      "source": "nmns-newsletter-299",
+      "reference": "Longdong rock wall: about 30 m to over 100 m high, about 1 km long. 50 m is our choice"
+    },
+    {
+      "object": "coast of the last scene, invented, in the manner of the rocky north-east coast",
+      "part": "rock layers, thickness",
+      "value": 1.0,
+      "unit": "m",
+      "tolerance": "0.3 to 3",
+      "source": "modelling-decision",
+      "reference": "Estimated from photographs 31 and 33. Level beds of pale sandstone between grey-black shale"
+    },
+    {
+      "object": "coast of the last scene, invented, in the manner of the rocky north-east coast",
+      "part": "wave-cut platform at the foot, width",
+      "value": 40,
+      "unit": "m",
+      "tolerance": "20 to 80",
+      "source": "modelling-decision",
+      "reference": "Choice. The museum article says 'wide' and gives no number"
+    },
+    {
+      "object": "coast of the last scene, invented, in the manner of the rocky north-east coast",
+      "part": "tide range",
+      "value": 1.5,
+      "unit": "m",
+      "tolerance": "under 2 on the north and east coast",
+      "source": "zhwiki-taiwan-coast",
+      "reference": "West coast 2 to 4 m, about 4 m between the rivers Da'an and Dadu"
+    },
+    {
+      "object": "coast, sandy west coast (alternative)",
+      "part": "beach slope",
+      "value": "1 : 40",
+      "unit": "ratio",
+      "tolerance": "1 : 20 to 1 : 60",
+      "source": "modelling-decision",
+      "reference": "Assumption. No profile opened"
+    },
+    {
+      "object": "coast, sandy west coast (alternative)",
+      "part": "tide range",
+      "value": 3.0,
+      "unit": "m",
+      "tolerance": "2 to 4",
+      "source": "zhwiki-taiwan-coast",
+      "reference": ""
+    }
+  ]
+}

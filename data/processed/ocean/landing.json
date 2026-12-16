@@ -1,0 +1,381 @@
+{
+	"what": "Coast at Toucheng with Turtle Island, land and sea floor in one height field",
+	"frame": {
+		"lat": 24.86,
+		"lon": 121.83,
+		"x": "east, m",
+		"y": "up, m, 0 is mean sea level",
+		"z": "south, m"
+	},
+	"x": [
+		-4000,
+		14500
+	],
+	"z": [
+		-5000,
+		5000
+	],
+	"cell": 20,
+	"check": {
+		"highest": 1003.6,
+		"turtleIsland": 391.7,
+		"deepest": -268.6,
+		"landShare": 0.277,
+		"landWithoutHeight": 0.0013,
+		"stepsAtShore": {
+			"median": 0.73,
+			"share90": 3.75,
+			"largest": 21.45
+		}
+	},
+	"waterline": {
+		"what": "Metres from the origin along the bearing of the way out to sea, to the waterline",
+		"bearing": 77,
+		"at": 740
+	},
+	"inland": {
+		"what": "Metres inland from the waterline against that bearing, and height; beyond the box from GEBCO_2026",
+		"points": [
+			[
+				0,
+				-0.1
+			],
+			[
+				50,
+				4.7
+			],
+			[
+				100,
+				8.0
+			],
+			[
+				150,
+				8.4
+			],
+			[
+				200,
+				8.1
+			],
+			[
+				250,
+				7.8
+			],
+			[
+				300,
+				6.7
+			],
+			[
+				350,
+				6.5
+			],
+			[
+				400,
+				6.7
+			],
+			[
+				450,
+				3.1
+			],
+			[
+				500,
+				2.2
+			],
+			[
+				550,
+				1.1
+			],
+			[
+				600,
+				1.7
+			],
+			[
+				650,
+				2.8
+			],
+			[
+				700,
+				3.2
+			],
+			[
+				750,
+				3.4
+			],
+			[
+				800,
+				3.3
+			],
+			[
+				850,
+				3.2
+			],
+			[
+				900,
+				3.4
+			],
+			[
+				950,
+				3.4
+			],
+			[
+				1000,
+				3.8
+			],
+			[
+				1100,
+				3.4
+			],
+			[
+				1200,
+				4.8
+			],
+			[
+				1300,
+				4.9
+			],
+			[
+				1400,
+				6.0
+			],
+			[
+				1500,
+				6.5
+			],
+			[
+				1600,
+				6.6
+			],
+			[
+				1700,
+				7.5
+			],
+			[
+				1800,
+				8.0
+			],
+			[
+				1900,
+				9.0
+			],
+			[
+				2000,
+				12.3
+			],
+			[
+				2100,
+				14.9
+			],
+			[
+				2200,
+				16.3
+			],
+			[
+				2300,
+				19.5
+			],
+			[
+				2400,
+				17.9
+			],
+			[
+				2500,
+				18.5
+			],
+			[
+				2600,
+				18.5
+			],
+			[
+				2700,
+				18.3
+			],
+			[
+				2800,
+				18.5
+			],
+			[
+				2900,
+				18.9
+			],
+			[
+				3000,
+				19.9
+			],
+			[
+				3100,
+				19.2
+			],
+			[
+				3200,
+				19.8
+			],
+			[
+				3300,
+				20.5
+			],
+			[
+				3400,
+				21.0
+			],
+			[
+				3500,
+				20.2
+			],
+			[
+				3600,
+				19.3
+			],
+			[
+				3700,
+				19.3
+			],
+			[
+				3800,
+				16.9
+			],
+			[
+				3900,
+				20.3
+			],
+			[
+				4000,
+				26.0
+			],
+			[
+				4100,
+				24.0
+			],
+			[
+				4200,
+				50.5
+			],
+			[
+				4300,
+				78.3
+			],
+			[
+				4400,
+				103.2
+			],
+			[
+				4500,
+				131.8
+			],
+			[
+				4600,
+				157.7
+			],
+			[
+				4700,
+				175.2
+			],
+			[
+				4800,
+				206.8
+			],
+			[
+				4900,
+				168.3
+			],
+			[
+				5000,
+				174.8
+			],
+			[
+				5250,
+				197.8
+			],
+			[
+				5500,
+				246.5
+			],
+			[
+				5750,
+				301.4
+			],
+			[
+				6000,
+				305.9
+			],
+			[
+				6250,
+				307.8
+			],
+			[
+				6500,
+				360.3
+			],
+			[
+				6750,
+				413.6
+			],
+			[
+				7000,
+				459.2
+			],
+			[
+				7250,
+				488.0
+			],
+			[
+				7500,
+				514.1
+			],
+			[
+				7750,
+				537.7
+			],
+			[
+				8000,
+				563.7
+			],
+			[
+				8250,
+				594.5
+			],
+			[
+				8500,
+				609.9
+			],
+			[
+				8750,
+				608.8
+			],
+			[
+				9000,
+				581.8
+			],
+			[
+				9250,
+				551.8
+			],
+			[
+				9500,
+				503.9
+			],
+			[
+				9750,
+				468.5
+			],
+			[
+				10000,
+				448.3
+			]
+		]
+	},
+	"measured": "land (lidar, 20 m)",
+	"model": "sea floor from about 420 m off the shore (GEBCO, 15 arc-seconds, here mostly predicted from gravity)",
+	"chosen": "sea floor between the shore and there (form of a sandy beach); the last 50 m of land run down to 0",
+	"credits": [
+		"內政部 (Ministry of the Interior, Taiwan), 20 m DEM 2025 and 2020, Open Government Data License, version 1.0",
+		"GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa"
+	],
+	"array": "height, int16, times 0.1 m; first row in the north, first column in the west",
+	"shape": [
+		501,
+		926
+	],
+	"scale": 0.1,
+	"bytes": 455486,
+	"lowest": -268.6,
+	"highest": 1003.6
+}

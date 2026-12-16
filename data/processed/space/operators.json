@@ -1,0 +1,783 @@
+{
+	"title": "Networks of satellites for Internet access: who operates them and how large they are",
+	"retrieved": "2026-12-17",
+	"networks": [
+		{
+			"id": "starlink",
+			"name": "Starlink",
+			"formerNames": [],
+			"operator": "SpaceX (Space Exploration Technologies Corp.), United States",
+			"role": "main",
+			"counts": {
+				"launched": {
+					"value": 13122,
+					"kind": "observed",
+					"source": "mcdowell-starlink-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"inOrbit": {
+					"value": 11153,
+					"kind": "observed",
+					"source": "mcdowell-starlink-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"working": {
+					"value": 11138,
+					"kind": "observed",
+					"source": "mcdowell-starlink-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onStation": {
+					"value": 9284,
+					"kind": "observed",
+					"source": "mcdowell-starlink-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onScreen": {
+					"value": 11149,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": {
+					"value": "over 11,100",
+					"kind": "claim of an operator",
+					"source": "spacex-10q-2026q3",
+					"date": "2026-09-30"
+				},
+				"inCommercialService": null
+			},
+			"planned": [
+				{
+					"value": 15000,
+					"unit": "satellites",
+					"state": "planned",
+					"note": "Upper limit of the permission for the second generation, not a promise of the operator",
+					"source": "fcc-26-36",
+					"date": "2026-01-09"
+				}
+			],
+			"shells": [
+				{
+					"value": [
+						462.7,
+						53.2
+					],
+					"unit": "km, degrees",
+					"onStation": 3433,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						470.7,
+						53.2
+					],
+					"unit": "km, degrees",
+					"onStation": 255,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						465.3,
+						53.2
+					],
+					"unit": "km, degrees",
+					"onStation": 17,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						483,
+						43
+					],
+					"unit": "km, degrees",
+					"onStation": 3147,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						474.5,
+						70
+					],
+					"unit": "km, degrees",
+					"onStation": 492,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						477,
+						70
+					],
+					"unit": "km, degrees",
+					"onStation": 14,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						465.5,
+						97.3
+					],
+					"unit": "km, degrees",
+					"onStation": 1293,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						359,
+						53.2
+					],
+					"unit": "km, degrees",
+					"onStation": 292,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						353,
+						43
+					],
+					"unit": "km, degrees",
+					"onStation": 327,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				}
+			],
+			"service": {
+				"summary": "commercial service",
+				"forWhom": "homes, businesses, aircraft, ships, governments, mobile phones",
+				"source": "spacex-10q-2026q3",
+				"date": "2026-09-30"
+			},
+			"opticalLinks": {
+				"inOrbit": "yes",
+				"inUse": "yes",
+				"note": "Not every satellite in orbit is known to carry lasers."
+			},
+			"taiwan": {
+				"summary": "not available; \"Coming soon\" on the map of the operator",
+				"source": "starlink-map-2026-12-17",
+				"date": "2026-12-17"
+			},
+			"sentence": {
+				"text": "About two of every three active satellites in the public catalogue belong to this network.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"shareOfActive": 0.6573,
+				"between460And486Km": 9106
+			}
+		},
+		{
+			"id": "oneweb",
+			"name": "Eutelsat OneWeb",
+			"formerNames": [
+				"OneWeb"
+			],
+			"operator": "Eutelsat, France",
+			"role": "main",
+			"counts": {
+				"launched": {
+					"value": 688,
+					"kind": "observed",
+					"source": "mcdowell-oneweb-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"inOrbit": {
+					"value": 686,
+					"kind": "observed",
+					"source": "mcdowell-oneweb-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"working": {
+					"value": 683,
+					"kind": "observed",
+					"source": "mcdowell-oneweb-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onStation": {
+					"value": 637,
+					"kind": "observed",
+					"source": "mcdowell-oneweb-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onScreen": {
+					"value": 683,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": {
+					"value": "more than 600",
+					"kind": "claim of an operator",
+					"source": "eutelsat-renewal-2026-12-07",
+					"date": "2026-12-07"
+				},
+				"inCommercialService": null
+			},
+			"planned": [
+				{
+					"value": 669,
+					"unit": "satellites",
+					"state": "planned",
+					"note": "Renewal. They replace old satellites: never add them to those in orbit.",
+					"source": "eutelsat-renewal-2026-12-07",
+					"date": "2026-12-07"
+				}
+			],
+			"shells": [
+				{
+					"value": [
+						1177.8,
+						1221.7,
+						87.9
+					],
+					"unit": "km lowest, km highest, degrees",
+					"onStation": 637,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				}
+			],
+			"service": {
+				"summary": "commercial service",
+				"forWhom": "companies, governments, telephone operators, ships, aircraft; not sold to homes as a mass product",
+				"source": "eutelsat-renewal-2026-12-07",
+				"date": "2026-12-07"
+			},
+			"opticalLinks": {
+				"inOrbit": "no, first generation; unknown for the 32 new satellites",
+				"inUse": "no",
+				"note": "So a user needs a satellite that also sees a ground station."
+			},
+			"taiwan": {
+				"summary": "for companies and the government, through Chunghwa Telecom",
+				"source": "tvbs-oneweb-licence-2025-06",
+				"date": "2025-06-04"
+			},
+			"sentence": {
+				"text": "Twelve planes cross near the poles, each at its own height.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"planes": 12,
+				"planeHeightsKm": [
+					1177.8,
+					1181.8,
+					1185.8,
+					1189.7,
+					1193.7,
+					1197.8,
+					1201.8,
+					1205.8,
+					1209.8,
+					1213.7,
+					1217.7,
+					1221.7
+				]
+			}
+		},
+		{
+			"id": "amazon-leo",
+			"name": "Amazon Leo",
+			"formerNames": [
+				"Project Kuiper"
+			],
+			"operator": "Amazon, United States",
+			"role": "main",
+			"counts": {
+				"launched": {
+					"value": 474,
+					"kind": "observed",
+					"source": "mcdowell-leo-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"inOrbit": {
+					"value": 428,
+					"kind": "observed",
+					"source": "mcdowell-leo-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"working": {
+					"value": 428,
+					"kind": "observed",
+					"source": "mcdowell-leo-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onStation": {
+					"value": 384,
+					"kind": "observed",
+					"source": "mcdowell-leo-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onScreen": {
+					"value": 427,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": {
+					"value": "over 400",
+					"kind": "claim of an operator",
+					"source": "amazon-leo-blue-origin-2026-12-03",
+					"date": "2026-12-03"
+				},
+				"inCommercialService": null
+			},
+			"planned": [
+				{
+					"value": 3232,
+					"unit": "satellites",
+					"state": "planned",
+					"note": "First generation, due 2029-07-30",
+					"source": "ars-fcc-waiver-2026-06-08",
+					"date": "2026-06-08"
+				}
+			],
+			"shells": [
+				{
+					"value": [
+						629.5,
+						51.9
+					],
+					"unit": "km, degrees",
+					"onStation": 384,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				}
+			],
+			"service": {
+				"summary": "preview with chosen customers; first service announced for \"the coming weeks\"",
+				"forWhom": "planned: homes, companies, governments",
+				"source": "amazon-leo-blue-origin-2026-12-03",
+				"date": "2026-12-03"
+			},
+			"opticalLinks": {
+				"inOrbit": "announced for every satellite in 2023; not confirmed for those in orbit",
+				"inUse": "unknown",
+				"note": "No public evidence that the links of the present satellites carry data of users."
+			},
+			"taiwan": {
+				"summary": "unknown",
+				"source": null,
+				"date": null
+			},
+			"sentence": {
+				"text": "Its satellites turn back at 52 degrees north and south. None passes over the poles.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"tiltDegrees": 51.9,
+				"at620To640Km": 386
+			}
+		},
+		{
+			"id": "qianfan",
+			"name": "Qianfan",
+			"formerNames": [
+				"Thousand Sails",
+				"G60"
+			],
+			"operator": "Shanghai Spacecom Satellite Technology (Spacesail, 上海垣信卫星科技), China",
+			"role": "main",
+			"counts": {
+				"launched": {
+					"value": 276,
+					"kind": "observed",
+					"source": "mcdowell-qianfan-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"inOrbit": {
+					"value": 276,
+					"kind": "observed",
+					"source": "mcdowell-qianfan-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"working": {
+					"value": 254,
+					"kind": "observed",
+					"source": "mcdowell-qianfan-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onStation": {
+					"value": 197,
+					"kind": "observed",
+					"source": "mcdowell-qianfan-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onScreen": {
+					"value": 274,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": null,
+				"inCommercialService": null
+			},
+			"planned": [
+				{
+					"value": 1296,
+					"unit": "satellites",
+					"state": "planned",
+					"note": "First stage. 648 were planned by the end of 2025: not reached.",
+					"source": "spacenews-qianfan-2024-08-06",
+					"date": "2024-08-06"
+				},
+				{
+					"value": "more than 15,000",
+					"unit": "satellites",
+					"state": "planned",
+					"note": "Complete network. SpaceNews: more than 14,000.",
+					"source": "xinhua-telebras-2024-11-21",
+					"date": "2024-11-21"
+				}
+			],
+			"shells": [
+				{
+					"value": [
+						1069,
+						89.0
+					],
+					"unit": "km, degrees",
+					"onStation": 197,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				}
+			],
+			"service": {
+				"summary": "no evidence of commercial service found",
+				"forWhom": "planned: broadband worldwide",
+				"source": "xinhua-telebras-2024-11-21",
+				"date": "2024-11-21"
+			},
+			"opticalLinks": {
+				"inOrbit": "unknown",
+				"inUse": "unknown",
+				"note": "No statement found."
+			},
+			"taiwan": {
+				"summary": "unknown",
+				"source": null,
+				"date": null
+			},
+			"sentence": {
+				"text": "Every satellite passes almost exactly over the poles.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"tiltDegrees": 88.99,
+				"at1050To1090Km": 228
+			}
+		},
+		{
+			"id": "guowang",
+			"name": "Guowang",
+			"formerNames": [],
+			"operator": "China Satellite Network Group (China SatNet), state-owned, China",
+			"role": "main",
+			"counts": {
+				"launched": {
+					"value": 258,
+					"kind": "observed",
+					"source": "mcdowell-guowang-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"inOrbit": {
+					"value": 258,
+					"kind": "observed",
+					"source": "mcdowell-guowang-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"working": {
+					"value": 258,
+					"kind": "observed",
+					"source": "mcdowell-guowang-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onStation": {
+					"value": 229,
+					"kind": "observed",
+					"source": "mcdowell-guowang-2026-12-14",
+					"date": "2026-12-14"
+				},
+				"onScreen": {
+					"value": 258,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": null,
+				"inCommercialService": null
+			},
+			"planned": [
+				{
+					"value": 12992,
+					"unit": "satellites",
+					"state": "filed",
+					"note": "Two systems filed with the ITU in 2020",
+					"source": "spacenews-guowang-2021",
+					"date": "2021-04-21"
+				}
+			],
+			"shells": [
+				{
+					"value": [
+						1149,
+						50
+					],
+					"unit": "km, degrees",
+					"onStation": 168,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				},
+				{
+					"value": [
+						1168,
+						86.5
+					],
+					"unit": "km, degrees",
+					"onStation": 61,
+					"source": "mcdowell-conlist-2026-12-14",
+					"date": "2026-12-14"
+				}
+			],
+			"service": {
+				"summary": "no service announced",
+				"forWhom": null,
+				"source": "ars-guowang-2025-08-20",
+				"date": "2025-08-20"
+			},
+			"opticalLinks": {
+				"inOrbit": "unknown",
+				"inUse": "unknown",
+				"note": "Media write that the satellites \"can carry\" laser terminals. That is no evidence for those in orbit."
+			},
+			"taiwan": {
+				"summary": "unknown",
+				"source": null,
+				"date": null
+			},
+			"sentence": {
+				"text": "Two sets: the larger stays within 50 degrees of the equator, the other crosses near the poles.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"near50Degrees": 198,
+				"near86Degrees": 60
+			}
+		},
+		{
+			"id": "ses-meo",
+			"name": "O3b and O3b mPOWER",
+			"formerNames": [],
+			"operator": "SES, Luxembourg",
+			"role": "context",
+			"counts": {
+				"launched": {
+					"value": 33,
+					"kind": "claim of an operator",
+					"source": "ses-meo-page",
+					"date": "2026-12-16"
+				},
+				"inOrbit": null,
+				"working": null,
+				"onStation": null,
+				"onScreen": {
+					"value": 33,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": {
+					"value": 33,
+					"kind": "claim of an operator",
+					"source": "ses-meo-page",
+					"date": "2026-12-16"
+				},
+				"inCommercialService": null
+			},
+			"planned": [],
+			"shells": [
+				{
+					"value": [
+						8066,
+						0.05
+					],
+					"unit": "km, degrees",
+					"onStation": 30,
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				}
+			],
+			"service": {
+				"summary": "commercial service",
+				"forWhom": "telephone operators, governments, cruise ships",
+				"source": "ses-meo-page",
+				"date": "2026-12-16"
+			},
+			"opticalLinks": {
+				"inOrbit": "unknown",
+				"inUse": "unknown",
+				"note": "Not stated on the page of the operator."
+			},
+			"taiwan": {
+				"summary": "licensed to Chunghwa Telecom",
+				"source": "cht-annual-report-2025-satellite",
+				"date": "2026"
+			},
+			"sentence": {
+				"text": "One ring above the equator, about 8,000 kilometres up.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"inTheRing": 30,
+				"stillRising": 3,
+				"heightKm": 8066
+			}
+		},
+		{
+			"id": "viasat-3",
+			"name": "ViaSat-3",
+			"formerNames": [],
+			"operator": "Viasat, United States",
+			"role": "context",
+			"counts": {
+				"launched": {
+					"value": 3,
+					"kind": "claim of an operator",
+					"source": "viasat-3-page",
+					"date": "2026-12-16"
+				},
+				"inOrbit": null,
+				"working": null,
+				"onStation": null,
+				"onScreen": {
+					"value": 3,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": {
+					"value": 3,
+					"kind": "claim of an operator",
+					"source": "viasat-3-page",
+					"date": "2026-12-16"
+				},
+				"inCommercialService": {
+					"value": 3,
+					"kind": "claim of an operator",
+					"source": "viasat-3-page",
+					"date": "2026-12-16"
+				}
+			},
+			"planned": [],
+			"shells": [
+				{
+					"value": [
+						35787,
+						0.0
+					],
+					"unit": "km, degrees",
+					"onStation": 3,
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				}
+			],
+			"service": {
+				"summary": "commercial service",
+				"forWhom": "airlines, ships, governments, broadband customers in the Americas",
+				"source": "viasat-3-page",
+				"date": "2026-12-16"
+			},
+			"opticalLinks": {
+				"inOrbit": "unknown",
+				"inUse": "unknown",
+				"note": "Not stated on the page of the operator."
+			},
+			"taiwan": {
+				"summary": "unknown",
+				"source": null,
+				"date": null
+			},
+			"sentence": {
+				"text": "Three satellites, each above one point of the equator.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"heightKm": 35786
+			}
+		},
+		{
+			"id": "hughes-jupiter",
+			"name": "Hughes JUPITER",
+			"formerNames": [],
+			"operator": "Hughes (EchoStar), United States",
+			"role": "context",
+			"counts": {
+				"launched": {
+					"value": 3,
+					"kind": "claim of an operator",
+					"source": "hughes-jupiter-page",
+					"date": "2026-12-16"
+				},
+				"inOrbit": null,
+				"working": null,
+				"onStation": null,
+				"onScreen": {
+					"value": 3,
+					"kind": "derived by us",
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				},
+				"operatorSays": {
+					"value": 3,
+					"kind": "claim of an operator",
+					"source": "hughes-jupiter-page",
+					"date": "2026-12-16"
+				},
+				"inCommercialService": null
+			},
+			"planned": [],
+			"shells": [
+				{
+					"value": [
+						35787,
+						0.0
+					],
+					"unit": "km, degrees",
+					"onStation": 3,
+					"source": "celestrak-copy-2026-12-16",
+					"date": "2026-12-16"
+				}
+			],
+			"service": {
+				"summary": "commercial service",
+				"forWhom": "homes and companies in the Americas",
+				"source": "hughes-jupiter-page",
+				"date": "2026-12-16"
+			},
+			"opticalLinks": {
+				"inOrbit": "unknown",
+				"inUse": "unknown",
+				"note": "Not stated on the page of the operator."
+			},
+			"taiwan": {
+				"summary": "not served",
+				"source": "hughes-jupiter-page",
+				"date": "2026-12-16"
+			},
+			"sentence": {
+				"text": "Three satellites, each above one point of the equator.",
+				"kind": "derived by us"
+			},
+			"derived": {
+				"heightKm": 35786
+			}
+		}
+	]
+}

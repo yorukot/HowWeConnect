@@ -1,0 +1,30 @@
+{
+	"note": "Written by scripts/assets/build_seabed.py. Metres; size of each tile, and what the ends of a byte mean.",
+	"tiles": {
+		"grain": {
+			"size": 1.2,
+			"steep": 0.75158,
+			"high": 0.00525
+		},
+		"ripple": {
+			"size": 6.0,
+			"steep": 0.43039,
+			"high": 0.01396
+		},
+		"form": {
+			"size": 24.0,
+			"steep": 0.42342,
+			"high": 0.11222
+		},
+		"rock": {
+			"size": 144.0,
+			"steep": 2.20609,
+			"high": 4.17907
+		},
+		"large": {
+			"size": 4096.0,
+			"texels": 256,
+			"high": 3.96686
+		}
+	}
+}

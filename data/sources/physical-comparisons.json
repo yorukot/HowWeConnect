@@ -1,0 +1,589 @@
+[
+ {
+  "id": "cdc-nchs-body-measurements",
+  "title": "FastStats: Body Measurements",
+  "publisher": "US National Center for Health Statistics (CDC)",
+  "url": "https://www.cdc.gov/nchs/fastats/body-measurements.htm",
+  "published": "2025-06-26",
+  "retrieved": "2026-12-16",
+  "locator": "\"Measured average height\" for adults 20 and over; source note cites tables 4, 8 and 12",
+  "values": [
+   {
+    "quantity": "Mean height, men 20+",
+    "value": 68.9,
+    "unit": "in",
+    "note": "175.0 cm"
+   },
+   {
+    "quantity": "Mean height, women 20+",
+    "value": 63.5,
+    "unit": "in",
+    "note": "161.3 cm"
+   }
+  ],
+  "definition": "Measured (not self-reported) US adults, survey of August 2021 to August 2023.",
+  "license": "US government work; generally not subject to copyright in the United States",
+  "redistributable": true,
+  "limitations": [
+   "US adults only, not a world average",
+   "The site refused curl (403); values were read through a page-fetch tool"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "ncd-risc-2020-global-height",
+  "title": "Height, global data, age-specific (Lancet 2020;396:1511-1524)",
+  "publisher": "NCD Risk Factor Collaboration",
+  "url": "https://www.ncdrisc.org/downloads/bmi-height-2020/height/global/NCD_RisC_Lancet_2020_height_child_adolescent_global.csv",
+  "published": "2020-11-07",
+  "retrieved": "2026-12-16",
+  "locator": "CSV rows Boys,2019,19 and Girls,2019,19",
+  "values": [
+   {
+    "quantity": "World mean height, men aged 19, 2019",
+    "value": 170.84,
+    "unit": "cm",
+    "note": "95% interval 170.51-171.17"
+   },
+   {
+    "quantity": "World mean height, women aged 19, 2019",
+    "value": 158.64,
+    "unit": "cm",
+    "note": "95% interval 158.41-158.87"
+   }
+  ],
+  "definition": "Population-weighted modelled mean from 2,181 population-based studies.",
+  "license": "Copyright NCD Risk Factor Collaboration, all rights reserved; figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Age 19 stands in for adults; older adults are shorter on average",
+   "Modelled estimates"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nsw-apartment-design-guide-part-2",
+  "title": "Apartment Design Guide, Part 2: Developing the controls",
+  "publisher": "NSW Department of Planning",
+  "url": "https://www.planning.nsw.gov.au/sites/default/files/2023-03/apartment-design-guide-part-2-developing-the-controls.pdf",
+  "published": "2015-07",
+  "retrieved": "2026-12-16",
+  "locator": "Section 2C Building height",
+  "values": [
+   {
+    "quantity": "Structure, services and finishes added per floor",
+    "value": 0.4,
+    "unit": "m",
+    "note": "Added to the floor-to-ceiling height"
+   },
+   {
+    "quantity": "Allowance for rooftop articulation",
+    "value": 1,
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "\"Set building heights by adding together the floor to ceiling heights for the desired number of storeys. Add 0.4m per floor for structure, services, set downs and finishes.\"",
+  "license": "All rights reserved (State of New South Wales); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Design guidance for one Australian state, not a building code",
+   "The same part gives \"five to eight storeys (approximately 25m)\" as a separation band, which is an upper limit"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nsw-apartment-design-guide-part-4",
+  "title": "Apartment Design Guide, Part 4: Designing the building",
+  "publisher": "NSW Department of Planning",
+  "url": "https://www.planning.nsw.gov.au/sites/default/files/2023-03/apartment-design-guide-part-4-designing-the-building.pdf",
+  "published": "2015-07",
+  "retrieved": "2026-12-16",
+  "locator": "Section 4C Ceiling heights and Figure 4C.1",
+  "values": [
+   {
+    "quantity": "Minimum ceiling height, habitable rooms",
+    "value": 2.7,
+    "unit": "m",
+    "note": "Finished floor to finished ceiling"
+   },
+   {
+    "quantity": "Ceiling height, ground floor",
+    "value": 3.3,
+    "unit": "m",
+    "note": "Also first floor in mixed-use areas"
+   }
+  ],
+  "definition": "Ceiling height is measured internally from finished floor level to finished ceiling level.",
+  "license": "All rights reserved (State of New South Wales); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Minimums, so real storeys can be taller"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "ctbuh-height-calculator",
+  "title": "Tall Building Height Calculator",
+  "publisher": "Council on Tall Buildings and Urban Habitat",
+  "url": "https://pdfcoffee.com/ctbuh-tall-building-height-calculator-pdf-free.html",
+  "published": null,
+  "retrieved": "2026-12-16",
+  "locator": "Residential/hotel and office formulas",
+  "values": [
+   {
+    "quantity": "Floor-to-floor height, residential or hotel",
+    "value": 3.1,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Floor-to-floor height, office",
+    "value": 3.9,
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "Estimates height when only the storey count is known.",
+  "license": "All rights reserved (CTBUH); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "The copy found is on a third-party site that refused access (403); not read directly",
+   "Meant for tall buildings"
+  ],
+  "verifiedBy": "search snippet"
+ },
+ {
+  "id": "cvu-taipei-101",
+  "title": "TAIPEI 101, The Skyscraper Center",
+  "publisher": "Council on Vertical Urbanism (formerly CTBUH)",
+  "url": "https://www.skyscrapercenter.com/building/taipei-101/117",
+  "published": null,
+  "retrieved": "2026-12-16",
+  "locator": "Metrics and Facts panels",
+  "values": [
+   {
+    "quantity": "Architectural height",
+    "value": 508,
+    "unit": "m",
+    "note": "1,667 ft"
+   },
+   {
+    "quantity": "Height to tip",
+    "value": 508,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Highest occupied floor",
+    "value": 438,
+    "unit": "m",
+    "note": "1,437 ft"
+   },
+   {
+    "quantity": "Floors above ground",
+    "value": 101,
+    "unit": "",
+    "note": ""
+   },
+   {
+    "quantity": "Floors below ground",
+    "value": 5,
+    "unit": "",
+    "note": ""
+   },
+   {
+    "quantity": "Completion year",
+    "value": 2004,
+    "unit": "",
+    "note": ""
+   }
+  ],
+  "definition": "Architectural height runs from the lowest significant open-air pedestrian entrance to the architectural top, including spires.",
+  "license": "All rights reserved (CVU); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Gives whole metres, not 508.2",
+   "No roof height or plan dimensions"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "chang-taipei-101-structural-slides",
+  "title": "Structural Design of Taipei 101 Tower (slides)",
+  "publisher": "Evergreen Consulting Engineering, hosted by NCREE",
+  "url": "https://conf.ncree.org.tw/download/i0981026-structural%20design%20of%20taipei%20101%20tower.pdf",
+  "published": "2007-10-25",
+  "retrieved": "2026-12-16",
+  "locator": "Slide 4 (profile) and slide 10 (frame elevation at line 12.9)",
+  "values": [
+   {
+    "quantity": "Roof level RF above level 1",
+    "value": 448.0,
+    "unit": "m",
+    "note": "Dimensioned; storey heights sum exactly"
+   },
+   {
+    "quantity": "Level 91",
+    "value": 390.6,
+    "unit": "m",
+    "note": "Dimensioned"
+   },
+   {
+    "quantity": "Typical storey",
+    "value": 4.2,
+    "unit": "m",
+    "note": "Dimensioned, levels 7 to 91"
+   },
+   {
+    "quantity": "Retail storeys, levels 3 to 7",
+    "value": 6.3,
+    "unit": "m",
+    "note": "Dimensioned, four storeys"
+   },
+   {
+    "quantity": "Outer column grid width",
+    "value": 45.5,
+    "unit": "m",
+    "note": "Dimensioned: 11.5+6+10.5+6+11.5"
+   },
+   {
+    "quantity": "Facade width at level 1",
+    "value": 65.0,
+    "unit": "m",
+    "note": "Measured from the vector drawing, +/-0.3 m"
+   },
+   {
+    "quantity": "Facade width at level 26 (waist, 117.6 m)",
+    "value": 46.9,
+    "unit": "m",
+    "note": "Measured, +/-0.3 m"
+   },
+   {
+    "quantity": "Module facade width, bottom",
+    "value": 47.1,
+    "unit": "m",
+    "note": "Measured, +/-0.3 m"
+   },
+   {
+    "quantity": "Module facade width, top",
+    "value": 52.6,
+    "unit": "m",
+    "note": "Measured, +/-0.3 m"
+   },
+   {
+    "quantity": "Module height",
+    "value": 33.6,
+    "unit": "m",
+    "note": "Eight storeys; eight modules from 117.6 to 386.4 m"
+   }
+  ],
+  "definition": "Drawings by the structural engineer of record. Heights start at level 1.",
+  "license": "All rights reserved (Evergreen Consulting Engineering); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Widths are measured from the drawing, scaled on the 45.5 m grid, not printed dimensions",
+   "The drawing has no spire",
+   "Design drawings can differ from the finished building",
+   "Date is the PDF creation date"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "shieh-taipei-101-super-columns",
+  "title": "Structural Design of Composite Super-Columns for the Taipei 101 Tower",
+  "publisher": "Shieh, Chang and Jong; NCREE workshop",
+  "url": "https://www.ncree.org/iwsccc/pdf/03%20-%20shieh.pdf",
+  "published": "2003-10",
+  "retrieved": "2026-12-16",
+  "locator": "Pages 25-26, Megastructural System",
+  "values": [
+   {
+    "quantity": "Planned height",
+    "value": 508,
+    "unit": "m",
+    "note": "1,666 ft"
+   },
+   {
+    "quantity": "Storeys per module",
+    "value": 8,
+    "unit": "",
+    "note": ""
+   }
+  ],
+  "definition": "Above level 26 the perimeter frame \"follows the tower's exterior wall slope down each 8 story module\". Above level 91 the plan is much smaller.",
+  "license": "All rights reserved (the authors); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Written before completion",
+   "Date is the PDF creation date"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "structure-magazine-taipei-101",
+  "title": "Dynamic Loading Solutions in Taipei 101",
+  "publisher": "STRUCTURE magazine",
+  "url": "https://www.structuremag.org/article/dynamic-loading-solutions-in-taipei-101/",
+  "published": "2026-01-02",
+  "retrieved": "2026-12-16",
+  "locator": "Building description and wind design paragraphs",
+  "values": [
+   {
+    "quantity": "Footprint (as printed)",
+    "value": 45.9,
+    "unit": "m",
+    "note": "DISAGREES with the engineer's elevation; matches the level 26 waist, not the base"
+   },
+   {
+    "quantity": "Corner notch size",
+    "value": 2.5,
+    "unit": "m",
+    "note": "\"Double notch\" corners"
+   }
+  ],
+  "definition": "",
+  "license": "All rights reserved (STRUCTURE magazine); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "The 45.9 x 45.9 m footprint must not be used as the base width"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "cambridge-taipei-101",
+  "title": "Taipei 101",
+  "publisher": "H. K. D. H. Bhadeshia, University of Cambridge",
+  "url": "https://www.phase-trans.msm.cam.ac.uk/2005/t101/t101.html",
+  "published": null,
+  "retrieved": "2026-12-16",
+  "locator": "Opening and damper paragraphs",
+  "values": [
+   {
+    "quantity": "Spire length",
+    "value": 60,
+    "unit": "m",
+    "note": "Agrees with 508 - 448"
+   },
+   {
+    "quantity": "Height (as printed)",
+    "value": 509.2,
+    "unit": "m",
+    "note": "DISAGREES with 508 m"
+   },
+   {
+    "quantity": "Roof height (as printed)",
+    "value": 440,
+    "unit": "m",
+    "note": "DISAGREES with the 448.0 m drawing"
+   }
+  ],
+  "definition": "",
+  "license": "All rights reserved (the author); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Older page with a superseded height"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "wikipedia-taipei-101",
+  "title": "Taipei 101",
+  "publisher": "Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/Taipei_101",
+  "published": null,
+  "retrieved": "2026-12-16",
+  "locator": "Height section",
+  "values": [
+   {
+    "quantity": "Architectural height",
+    "value": 508.2,
+    "unit": "m",
+    "note": "Other text on the page says 508.0 m"
+   },
+   {
+    "quantity": "Roof height including the 1.2 m entrance platform",
+    "value": 449.2,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Roof height from the platform",
+    "value": 448,
+    "unit": "m",
+    "note": "Agrees with the engineer's drawing"
+   }
+  ],
+  "definition": "Explains the two sets of figures by a 1.2 m platform at the base.",
+  "license": "CC BY-SA 4.0",
+  "redistributable": true,
+  "limitations": [
+   "Mixes 508.0 and 508.2 m"
+  ],
+  "verifiedBy": "secondary source"
+ },
+ {
+  "id": "airbus-a320neo",
+  "title": "A320neo",
+  "publisher": "Airbus",
+  "url": "https://www.aircraft.airbus.com/en/aircraft/a320-family/a320neo",
+  "published": "2024-07-03",
+  "retrieved": "2026-12-16",
+  "locator": "Technical dimensions table",
+  "values": [
+   {
+    "quantity": "Overall length",
+    "value": 37.57,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Wingspan, geometric",
+    "value": 35.8,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Height",
+    "value": 11.76,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Fuselage width",
+    "value": 3.95,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Main gear track",
+    "value": 7.59,
+    "unit": "m",
+    "note": ""
+   },
+   {
+    "quantity": "Wheelbase",
+    "value": 12.64,
+    "unit": "m",
+    "note": ""
+   }
+  ],
+  "definition": "",
+  "license": "All rights reserved (Airbus); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Engine and tailplane dimensions are not on the page"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "boeing-787-9",
+  "title": "787 Dreamliner",
+  "publisher": "Boeing",
+  "url": "https://www.boeing.com/commercial/787",
+  "published": "2023-12-08",
+  "retrieved": "2026-12-16",
+  "locator": "Technical specifications table, 787-9 column; page modified 2026-09-29",
+  "values": [
+   {
+    "quantity": "Length",
+    "value": 62.8,
+    "unit": "m",
+    "note": "206 ft 1 in"
+   },
+   {
+    "quantity": "Wingspan",
+    "value": 60.1,
+    "unit": "m",
+    "note": "197 ft 3 in"
+   },
+   {
+    "quantity": "Height",
+    "value": 17.0,
+    "unit": "m",
+    "note": "55 ft 10 in"
+   }
+  ],
+  "definition": "",
+  "license": "All rights reserved (Boeing); figures cited as facts",
+  "redistributable": false,
+  "limitations": [
+   "Rounded to 0.1 m"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-descent-fuel-cruise-altitude",
+  "title": "Comparison of Fuel Consumption of Descent Trajectories under Arrival Metering",
+  "publisher": "NASA Ames / AIAA",
+  "url": "https://ntrs.nasa.gov/api/citations/20190025458/downloads/20190025458.pdf",
+  "published": null,
+  "retrieved": "2026-12-16",
+  "locator": "Baseline scenario description",
+  "values": [
+   {
+    "quantity": "Typical commercial jet cruise altitude",
+    "value": 35000,
+    "unit": "ft",
+    "note": "10.67 km"
+   }
+  ],
+  "definition": "\"35,000 feet, which is a typical cruise altitude of commercial jets\"",
+  "license": "NASA technical report; check the document for author rights",
+  "redistributable": false,
+  "limitations": [
+   "A modelling assumption, not a traffic statistic",
+   "FL350, not FL360"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-high-flying-peeps",
+  "title": "High-Flying Peeps: Designing a Pressure Suit",
+  "publisher": "NASA",
+  "url": "https://www.nasa.gov/wp-content/uploads/2023/05/high-flying-peeps-activity-guide.pdf",
+  "published": "2022-10-11",
+  "retrieved": "2026-12-16",
+  "locator": "Background section",
+  "values": [
+   {
+    "quantity": "Usual airliner cruise altitude",
+    "value": 12,
+    "unit": "km",
+    "note": "\"near 12 kilometers (40,000 feet)\""
+   }
+  ],
+  "definition": "",
+  "license": "US government work; generally not subject to copyright in the United States",
+  "redistributable": true,
+  "limitations": [
+   "Education material",
+   "Higher than the 35,000 ft in NASA technical work"
+  ],
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "nasa-glenn-atmosphere-model",
+  "title": "Earth Atmosphere Model, metric units",
+  "publisher": "NASA Glenn Research Center",
+  "url": "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html",
+  "published": null,
+  "retrieved": "2026-12-16",
+  "locator": "Definition of the three zones",
+  "values": [
+   {
+    "quantity": "Top of the troposphere in the standard model",
+    "value": 11000,
+    "unit": "m",
+    "note": "36,089 ft, so FL360 (10.97 km) sits just below it"
+   }
+  ],
+  "definition": "",
+  "license": "US government work; generally not subject to copyright in the United States",
+  "redistributable": true,
+  "limitations": [
+   "A model; the real tropopause varies with latitude and season"
+  ],
+  "verifiedBy": "read on page"
+ }
+]

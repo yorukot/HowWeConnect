@@ -1,0 +1,1312 @@
+[
+  {
+    "id": "cidr-report-2026-12-16",
+    "title": "CIDR Report for 16 Dec 26",
+    "publisher": "Geoff Huston (APNIC), after Tony Bates and Philip Smith",
+    "url": "https://www.cidr-report.org/as2.0/",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "AS Summary",
+    "values": [
+      {
+        "quantity": "Autonomous systems in the routing system, IPv4 view",
+        "value": 80171,
+        "unit": "AS numbers",
+        "note": "Report generated Wed Dec 16 13:07:06 2026 AEST"
+      },
+      {
+        "quantity": "ASes announcing only one prefix",
+        "value": 28356,
+        "unit": "AS numbers",
+        "note": ""
+      }
+    ],
+    "definition": "'Number of ASes in routing system': AS numbers seen in the IPv4 routing table at one observation point.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "One vantage point, IPv4 only. Other observers see a different number.",
+      "Updated daily: quote the date."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "potaroo-bgp-table-2026-12-16",
+    "title": "AS65000 BGP Routing Table Analysis Report",
+    "publisher": "Geoff Huston (APNIC)",
+    "url": "https://bgp.potaroo.net/as2.0/bgp-active.html",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "AS Numbers",
+    "values": [
+      {
+        "quantity": "Unique ASes",
+        "value": 80171,
+        "unit": "AS numbers",
+        "note": ""
+      },
+      {
+        "quantity": "Origin only ASes",
+        "value": 68451,
+        "unit": "AS numbers",
+        "note": "Networks at the edge"
+      },
+      {
+        "quantity": "Transit only ASes",
+        "value": 622,
+        "unit": "AS numbers",
+        "note": ""
+      },
+      {
+        "quantity": "Mixed ASes",
+        "value": 11098,
+        "unit": "AS numbers",
+        "note": "Both originate and pass on routes"
+      }
+    ],
+    "definition": "Origin only: appears only as the last network of a path. Transit and mixed: other networks are reached through it.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "One vantage point, IPv4 only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cidr-report-v6-2026-12-16",
+    "title": "IPv6 CIDR Report",
+    "publisher": "Geoff Huston (APNIC)",
+    "url": "https://www.cidr-report.org/v6/as2.0/",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "AS Summary",
+    "values": [
+      {
+        "quantity": "Autonomous systems in the routing system, IPv6 view",
+        "value": 38442,
+        "unit": "AS numbers",
+        "note": ""
+      }
+    ],
+    "definition": "As above, for IPv6.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Most of these also appear in IPv4. Do not add the two."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ripestat-ris-asns",
+    "title": "RIPEstat data call ris-asns",
+    "publisher": "RIPE NCC",
+    "url": "https://stat.ripe.net/data/ris-asns/data.json",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "data.counts.total, query time 2026-12-16T08:00:00",
+    "values": [
+      {
+        "quantity": "AS numbers seen by the RIPE route collectors",
+        "value": 89078,
+        "unit": "AS numbers",
+        "note": ""
+      }
+    ],
+    "definition": "AS numbers seen by the Routing Information Service of RIPE NCC.",
+    "license": "RIPE NCC terms of use",
+    "redistributable": false,
+    "limitations": [
+      "Higher than the CIDR Report. The answer does not explain the difference; several collectors and both IPv4 and IPv6 are a likely reason."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nro-delegated-stats-2026-12-16",
+    "title": "NRO extended allocation and assignment report",
+    "publisher": "Number Resource Organization (five regional Internet registries), copy at RIPE NCC",
+    "url": "https://ftp.ripe.net/pub/stats/ripencc/nro-stats/latest/nro-delegated-stats",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Records of type asn, status 'assigned'",
+    "values": [
+      {
+        "quantity": "AS numbers assigned, world",
+        "value": 123630,
+        "unit": "AS numbers",
+        "note": "Our sum over the file"
+      },
+      {
+        "quantity": "Distinct holder identifiers of assigned AS numbers, world",
+        "value": 82619,
+        "unit": "holders",
+        "note": "Our count of registry plus identifier, column 8"
+      },
+      {
+        "quantity": "AS numbers assigned, country code TW",
+        "value": 479,
+        "unit": "AS numbers",
+        "note": "419 from APNIC, 58 from RIPE NCC, 2 from ARIN"
+      }
+    ],
+    "definition": "Assigned: given by a registry to a holder, whether or not it is used on the Internet. Country code: as registered, not where the network runs.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The transfer broke off in the address records. The AS records are complete: 118,020 records, the number in the file's own summary line.",
+      "Holder identifiers undercount where a national registry stands between: 109 identifiers for TW, while TWNIC alone lists 211 organisations."
+    ],
+    "verifiedBy": "counted from the file"
+  },
+  {
+    "id": "ripestat-country-asns-tw",
+    "title": "RIPEstat data call country-asns, TW",
+    "publisher": "RIPE NCC",
+    "url": "https://stat.ripe.net/data/country-asns/data.json?resource=TW&lod=1",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "data.countries[0].stats, query time 2026-12-14T00:00:00",
+    "values": [
+      {
+        "quantity": "AS numbers registered, TW",
+        "value": 480,
+        "unit": "AS numbers",
+        "note": ""
+      },
+      {
+        "quantity": "of these routed",
+        "value": 305,
+        "unit": "AS numbers",
+        "note": ""
+      }
+    ],
+    "definition": "Registered with country code TW; routed: visible in the RIPE route collectors.",
+    "license": "RIPE NCC terms of use",
+    "redistributable": false,
+    "limitations": [
+      "Country code of the registration, not the place of the equipment."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "twnic-asn-list",
+    "title": "ASN list (ASN列表)",
+    "publisher": "Taiwan Network Information Center (TWNIC)",
+    "url": "https://rms.twnic.tw/help_asn_assign.php",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Whole table",
+    "values": [
+      {
+        "quantity": "AS numbers assigned through TWNIC",
+        "value": 331,
+        "unit": "AS numbers",
+        "note": "Our count of the rows; latest assignment 2026-09-10"
+      },
+      {
+        "quantity": "Organisations named in the table",
+        "value": 211,
+        "unit": "organisations",
+        "note": "Our count of different names"
+      }
+    ],
+    "definition": "AS numbers that TWNIC assigned, with the name of the holder and the date.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Networks in Taiwan with a number directly from APNIC or RIPE NCC are missing.",
+      "One organisation can hold many numbers: the Ministry of Education and Chunghwa Telecom hold several each."
+    ],
+    "verifiedBy": "counted from the page"
+  },
+  {
+    "id": "isoc-about-internet",
+    "title": "About the Internet",
+    "publisher": "Internet Society",
+    "url": "https://www.internetsociety.org/internet/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph that begins 'The Internet is not like a telephone network'",
+    "values": [
+      {
+        "quantity": "Networks that make up the Internet",
+        "value": "tens of thousands",
+        "unit": "networks",
+        "note": "'The global Internet consists of tens of thousands of interconnected networks run by service providers, individual companies, universities and governments.'"
+      }
+    ],
+    "definition": "Interconnected networks, not further defined.",
+    "license": "Internet Society terms of use",
+    "redistributable": false,
+    "limitations": [
+      "No date on the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "isoc-critical-properties-2020",
+    "title": "Critical Properties of the Internet",
+    "publisher": "Internet Society",
+    "url": "https://www.internetsociety.org/resources/doc/2020/internet-impact-assessment-toolkit/critical-properties-of-the-internet/",
+    "published": "2020-09-09",
+    "retrieved": "2026-12-16",
+    "locator": "Section on distributed routing, note 7",
+    "values": [
+      {
+        "quantity": "Autonomous systems advertising routes, 23 June 2020",
+        "value": 68577,
+        "unit": "AS numbers",
+        "note": "The text says 'nearly 70,000 independent networks'"
+      }
+    ],
+    "definition": "'Each of these networks makes independent decisions on how to route traffic to its neighbours ... There is no central direction, or a controller dictating how and where connections are made'.",
+    "license": "Internet Society terms of use",
+    "redistributable": false,
+    "limitations": [
+      "Number of 2020."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "huston-bgp-2025",
+    "title": "BGP in 2025",
+    "publisher": "Geoff Huston, The ISP Column",
+    "url": "https://ispcol.potaroo.net/2026-01/bgp2025.html",
+    "published": "2026-01",
+    "retrieved": "2026-12-16",
+    "locator": "Text after figure 2; conclusions",
+    "values": [
+      {
+        "quantity": "Net new AS numbers in the IPv4 network in 2025",
+        "value": 1250,
+        "unit": "AS numbers",
+        "note": ""
+      }
+    ],
+    "definition": "'there is no single authoritative view of the Internet's inter-domain routing table, as all views are relative to the perspective of each BGP speaker'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "rfc4271",
+    "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+    "publisher": "Internet Engineering Task Force",
+    "url": "https://www.rfc-editor.org/rfc/rfc4271.txt",
+    "published": "2006-01",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 1, 1.1, 5.1.5 and 9.1",
+    "values": [],
+    "definition": "AS: 'a set of routers under a single technical administration'. BGP: 'The primary function of a BGP speaking system is to exchange network reachability information with other BGP systems.' Preference: 'based on the locally-configured policy'; 'The higher degree of preference MUST be preferred.'",
+    "license": "IETF Trust legal provisions",
+    "redistributable": false,
+    "limitations": [
+      "Only short quotations are used."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "rfc7311",
+    "title": "RFC 7311: The Accumulated IGP Metric Attribute for BGP",
+    "publisher": "Internet Engineering Task Force",
+    "url": "https://www.rfc-editor.org/rfc/rfc7311.txt",
+    "published": "2014-08",
+    "retrieved": "2026-12-16",
+    "locator": "Section 1",
+    "values": [],
+    "definition": "'BGP does not make its path-selection decisions based on a metric; there is no such thing as an \"inter-AS metric\".' Reasons: 'the different administrative domains may have their own policies', and local changes must not spread round the Internet.",
+    "license": "IETF Trust legal provisions",
+    "redistributable": false,
+    "limitations": [
+      "The RFC describes an exception for several autonomous systems under one administration."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "rfc9234",
+    "title": "RFC 9234: Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages",
+    "publisher": "Internet Engineering Task Force",
+    "url": "https://www.rfc-editor.org/rfc/rfc9234.txt",
+    "published": "2022-05",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 3 and 3.1",
+    "values": [],
+    "definition": "Provider 'MAY propagate any available route to a Customer'. Peer 'MAY propagate any route learned from a Customer, or that is locally originated, to a Peer. All other routes MUST NOT be propagated.'",
+    "license": "IETF Trust legal provisions",
+    "redistributable": false,
+    "limitations": [
+      "Real relations can be mixed ('Complex')."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "rfc7948",
+    "title": "RFC 7948: Internet Exchange Point (IXP) Route Server Operations",
+    "publisher": "Internet Engineering Task Force",
+    "url": "https://www.rfc-editor.org/rfc/rfc7948.txt",
+    "published": "2016-09",
+    "retrieved": "2026-12-16",
+    "locator": "Section 1",
+    "values": [],
+    "definition": "'Internet Exchange Points (IXPs) provide IP data interconnection facilities for their participants, using data link-layer protocols such as Ethernet.'",
+    "license": "IETF Trust legal provisions",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ripe-as-numbers",
+    "title": "AS Numbers",
+    "publisher": "RIPE NCC",
+    "url": "https://www.ripe.net/manage-ips-and-asns/as-numbers/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "First paragraph",
+    "values": [],
+    "definition": "'An Autonomous System (AS) is a group of IP networks run by one or more network operators with a single, clearly defined routing policy.'",
+    "license": "RIPE NCC terms of use",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "pch-survey-2021",
+    "title": "2021 Survey of Internet Carrier Interconnection Agreements",
+    "publisher": "Packet Clearing House (Bill Woodcock, Marco Frigino)",
+    "url": "https://www.pch.net/resources/Papers/peering-survey/PCH-Peering-Survey-2021/PCH-Peering-Survey-2021.pdf",
+    "published": "2021-12-17",
+    "retrieved": "2026-12-16",
+    "locator": "pp. 1-4",
+    "values": [
+      {
+        "quantity": "Internet service provider or carrier networks, 2021",
+        "value": 10200,
+        "unit": "networks",
+        "note": "Only providers and carriers, not every autonomous system"
+      },
+      {
+        "quantity": "Peering agreements analysed",
+        "value": 15105101,
+        "unit": "agreements",
+        "note": "Voluntary survey"
+      },
+      {
+        "quantity": "with symmetric terms",
+        "value": 99.9996,
+        "unit": "percent",
+        "note": "57 agreements were not symmetric"
+      },
+      {
+        "quantity": "in writing",
+        "value": 0.002,
+        "unit": "percent",
+        "note": "326 agreements"
+      }
+    ],
+    "definition": "Transit: 'commercial contracts in which a customer pays a service provider for access to the Internet'. Peering: agreements 'that allow carriers to exchange traffic bound for each other's customers'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Voluntary survey with a small bias towards large operators, says the report.",
+      "Symmetric terms do not prove that no money is paid anywhere; see cht-twix."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "pch-survey-2016",
+    "title": "2016 Survey of Internet Carrier Interconnection Agreements",
+    "publisher": "Packet Clearing House",
+    "url": "https://www.pch.net/resources/Papers/peering-survey/PCH-Peering-Survey-2016/PCH-Peering-Survey-2016.pdf",
+    "published": "2016-11-21",
+    "retrieved": "2026-12-16",
+    "locator": "p. 4",
+    "values": [],
+    "definition": "Asymmetric: 'one of the parties compensates the other for routes that it would not otherwise receive (sometimes called \"paid peering\")'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "linx-private-interconnect",
+    "title": "Private Interconnect",
+    "publisher": "London Internet Exchange (LINX)",
+    "url": "https://www.linx.net/services/private-interconnect/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [],
+    "definition": "The service 'helps two members establish a dedicated connection between each other'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Description of a product."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ixf-ixp-definition",
+    "title": "Definition of an Internet Exchange Point",
+    "publisher": "Internet Exchange Federation (IX-F), site run by Euro-IX",
+    "url": "https://ix-f.net/ixp-definition/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Definition and explanatory notes",
+    "values": [],
+    "definition": "'An Internet Exchange Point (IXP) is a network facility that enables the interconnection of more than two independent Autonomous Systems, primarily for the purpose of facilitating the exchange of Internet traffic.' 'An IXP does not provide network access or act as a transit provider/carrier.'",
+    "license": "Euro-IX, not stated",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "pch-ixp-directory",
+    "title": "Internet Exchange Directory and Report on Internet Exchange Point Locations",
+    "publisher": "Packet Clearing House",
+    "url": "https://www.pch.net/ixp/summary",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Table 'Countries with IXPs'; list at https://www.pch.net/api/ixp/directory/Active",
+    "values": [
+      {
+        "quantity": "Active Internet exchange points",
+        "value": 911,
+        "unit": "exchange points",
+        "note": "Sum of the table equals the number of records in the list"
+      },
+      {
+        "quantity": "Countries and territories with at least one",
+        "value": 161,
+        "unit": "countries and territories",
+        "note": ""
+      },
+      {
+        "quantity": "Defunct exchange points on record",
+        "value": 191,
+        "unit": "exchange points",
+        "note": ""
+      },
+      {
+        "quantity": "Active in Taiwan",
+        "value": 4,
+        "unit": "exchange points",
+        "note": "TPIX, TWIX, Poema IX, STUIX"
+      }
+    ],
+    "definition": "Exchange points that PCH marks as active.",
+    "license": "'This report is free for reuse and adaptation with attribution.'",
+    "redistributable": true,
+    "limitations": [
+      "Entries for TPIX and TWIX were last updated on 2022-02-28."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "peeringdb-ix-2026-12-16",
+    "title": "PeeringDB API, object ix",
+    "publisher": "PeeringDB",
+    "url": "https://www.peeringdb.com/api/ix?fields=id,name,country,net_count",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "All records; Taiwan: ?country=TW",
+    "values": [
+      {
+        "quantity": "Exchange records",
+        "value": 1334,
+        "unit": "records",
+        "note": ""
+      },
+      {
+        "quantity": "with at least one network",
+        "value": 1251,
+        "unit": "records",
+        "note": ""
+      },
+      {
+        "quantity": "with at least three networks",
+        "value": 1099,
+        "unit": "records",
+        "note": "Closest to the IX-F definition"
+      },
+      {
+        "quantity": "Country codes",
+        "value": 170,
+        "unit": "codes",
+        "note": ""
+      },
+      {
+        "quantity": "TPIX-TW",
+        "value": 167,
+        "unit": "networks",
+        "note": "196 connections"
+      },
+      {
+        "quantity": "STUIX",
+        "value": 124,
+        "unit": "networks",
+        "note": "126 in the exchange's own data"
+      },
+      {
+        "quantity": "Poema IX",
+        "value": 58,
+        "unit": "networks",
+        "note": ""
+      },
+      {
+        "quantity": "NRIX",
+        "value": 38,
+        "unit": "networks",
+        "note": ""
+      },
+      {
+        "quantity": "TWIX",
+        "value": 24,
+        "unit": "networks",
+        "note": ""
+      },
+      {
+        "quantity": "FOX",
+        "value": 23,
+        "unit": "networks",
+        "note": ""
+      },
+      {
+        "quantity": "ixFabric Taipei",
+        "value": 20,
+        "unit": "networks",
+        "note": ""
+      },
+      {
+        "quantity": "GeekIX Taoyuan (Jumbo)",
+        "value": 11,
+        "unit": "networks",
+        "note": ""
+      }
+    ],
+    "definition": "Records that operators enter themselves. net_count: networks that list a connection to this exchange.",
+    "license": "PeeringDB acceptable use policy; only counts are kept here",
+    "redistributable": false,
+    "limitations": [
+      "Voluntary entries: some networks do not list themselves, some records are old or empty.",
+      "Records can be separate networks of one operator."
+    ],
+    "verifiedBy": "counted from the interface"
+  },
+  {
+    "id": "ixpdb-2026-12-16",
+    "title": "IXP Database, provider list",
+    "publisher": "Euro-IX for the Internet Exchange Federation",
+    "url": "https://api.ixpdb.net/v1/provider/list",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "All records",
+    "values": [
+      {
+        "quantity": "Exchange records",
+        "value": 1148,
+        "unit": "records",
+        "note": "148 country codes"
+      },
+      {
+        "quantity": "with a participant number above zero",
+        "value": 522,
+        "unit": "records",
+        "note": ""
+      }
+    ],
+    "definition": "Exchanges known to the IXP Database.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Figures for Taiwan are partly out of date: TPIX-TW has 21 there."
+    ],
+    "verifiedBy": "counted from the interface"
+  },
+  {
+    "id": "tpix-site",
+    "title": "TPIX, Taipei Internet eXchange: About, Network Structure, Principle of Internet Exchange Operation",
+    "publisher": "Chief Telecom (是方電訊)",
+    "url": "https://www.tpix.net.tw/about.html",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "about.html, tpix_nets.html, ixop.html",
+    "values": [
+      {
+        "quantity": "Established",
+        "value": "March 2002",
+        "unit": "date",
+        "note": ""
+      },
+      {
+        "quantity": "Equipment room temperature in the principles",
+        "value": 25,
+        "unit": "degrees Celsius",
+        "note": ""
+      },
+      {
+        "quantity": "Relative humidity in the principles",
+        "value": "below 70",
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "Networks that a Taiwanese exchange should let peer",
+        "value": 15,
+        "unit": "providers, at least",
+        "note": "Principles of the TWNIC committee, 2001"
+      }
+    ],
+    "definition": "'TPIX platform are located and operated in Chief Telecom Taipei LY Building'. 'New TPIX member will not automatically peer all of the TPIX members.' 'solely connecting to the IX port will not enable the flow of traffic'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The operator is a consolidated subsidiary of Chunghwa Telecom (cht-20f-2025)."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tpix-members",
+    "title": "TPIX Member List",
+    "publisher": "Chief Telecom",
+    "url": "https://www.tpix.net.tw/mem_list.html",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Table, loaded from read_members.php",
+    "values": [
+      {
+        "quantity": "Rows in the member list",
+        "value": 155,
+        "unit": "rows",
+        "note": "153 different AS numbers; our count"
+      }
+    ],
+    "definition": "Members that the operator lists.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Being a member does not show who exchanges traffic with whom."
+    ],
+    "verifiedBy": "counted from the page"
+  },
+  {
+    "id": "cht-twix",
+    "title": "TWIX (Taiwan Internet eXchange)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/enterprise/products-services/internet-voice/enterprise-line/451",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "關於TWIX, 成員資訊, 收費價目表",
+    "values": [
+      {
+        "quantity": "Opened",
+        "value": "November 1997",
+        "unit": "date",
+        "note": "民國86年11月"
+      },
+      {
+        "quantity": "Members",
+        "value": 26,
+        "unit": "companies",
+        "note": "26家; date not stated, page states prices of 2026-04-01"
+      },
+      {
+        "quantity": "Price of two-party interconnection (private peering) with HiNet",
+        "value": 23,
+        "unit": "New Taiwan dollars per Mbit/s",
+        "note": "From 2026-04-01, before 28"
+      }
+    ],
+    "definition": "An exchange where providers exchange traffic over Ethernet switches and a route reflector.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The page also lists conditions under which interconnection with HiNet is free."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-ixp-list-ebix",
+    "title": "List of Internet exchange points",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_Internet_exchange_points",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Taiwan",
+    "values": [],
+    "definition": "Lists 'Eastern Broadband Internet Exchange (EBIX)'.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "The address www.ebix.net.tw did not resolve on 2026-12-16. EBIX is missing from the PCH list and PeeringDB. Its state is therefore unknown to us."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-apt-zh",
+    "title": "亞太電信 (Asia Pacific Telecom)",
+    "publisher": "Wikipedia (Chinese)",
+    "url": "https://zh.wikipedia.org/wiki/%E4%BA%9E%E5%A4%AA%E9%9B%BB%E4%BF%A1",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Introduction and history",
+    "values": [],
+    "definition": "Founded as Eastern Broadband Telecom with the Taiwan Railways Administration as a partner; merged with Far EasTone on 2023-12-15.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cht-20f-2025",
+    "title": "Form 20-F for the fiscal year ended December 31, 2025",
+    "publisher": "Chunghwa Telecom Co., Ltd.",
+    "url": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/annual-report-en/2025/cht-20f-2025_v.pdf?sc_lang=en",
+    "published": "2026-04",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pp. 26, 31-33, 45",
+    "values": [
+      {
+        "quantity": "Fibre for trunking",
+        "value": 2.97,
+        "unit": "million fibre kilometres",
+        "note": "31 December 2025"
+      },
+      {
+        "quantity": "Fibre for local loop",
+        "value": 13.68,
+        "unit": "million fibre kilometres",
+        "note": "31 December 2025"
+      },
+      {
+        "quantity": "HiNet points of presence",
+        "value": 23,
+        "unit": "points",
+        "note": "31 December 2025"
+      },
+      {
+        "quantity": "HiNet inner core",
+        "value": 14,
+        "unit": "sets of switch routers",
+        "note": ""
+      },
+      {
+        "quantity": "HiNet outer core",
+        "value": 36,
+        "unit": "sets of switch routers",
+        "note": ""
+      },
+      {
+        "quantity": "HiNet backbone bandwidth",
+        "value": 29570,
+        "unit": "Gbit/s",
+        "note": "Total as the company counts it, not the speed of one line"
+      },
+      {
+        "quantity": "Highest rate per wavelength in the transport network",
+        "value": 400,
+        "unit": "Gbit/s",
+        "note": "Since 2024; 15 wavelengths at the end of 2025"
+      },
+      {
+        "quantity": "HiNet share of Internet subscribers in Taiwan",
+        "value": 52.2,
+        "unit": "percent",
+        "note": "4,119 thousand of 7,582 thousand"
+      },
+      {
+        "quantity": "Own broadband customers who also use HiNet as provider",
+        "value": 85.2,
+        "unit": "percent",
+        "note": "So the line and the Internet service can come from different companies"
+      }
+    ],
+    "definition": "'local loop': from the exchange to customers. 'trunking': between exchanges. C-RAN: 'the BBUs are aggregated into a centralized office'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Company's own figures. 'Fibre kilometres' is not defined in the text; it normally means the length of cable times the number of fibres in it."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "twaren-architecture",
+    "title": "TWAREN network architecture (網路架構說明)",
+    "publisher": "National Center for High-performance Computing (NCHC)",
+    "url": "https://www.twaren.net/NetworkInfra/Intro/index.php",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "超高速寬頻骨幹",
+    "values": [
+      {
+        "quantity": "Bandwidth between main nodes",
+        "value": 1.6,
+        "unit": "Tbit/s",
+        "note": "Several routes together"
+      },
+      {
+        "quantity": "Main nodes",
+        "value": 4,
+        "unit": "nodes",
+        "note": "Taipei, Hsinchu, Taichung, Tainan"
+      },
+      {
+        "quantity": "Regional access points",
+        "value": 13,
+        "unit": "points",
+        "note": "800 Gbit/s to one main node each"
+      }
+    ],
+    "definition": "Research and education network; 'east coast sites in Yilan and Hualien connect to Taipei and Tainan' and close a ring round the island (our translation).",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A research network, not a commercial provider. The English page still says 100 Gbit/s."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-t-g984-1-networks",
+    "title": "Recommendation ITU-T G.984.1 (03/2008): Gigabit-capable passive optical networks (GPON): General characteristics",
+    "publisher": "International Telecommunication Union",
+    "url": "https://www.itu.int/rec/T-REC-G.984.1-200803-I/en",
+    "published": "2008-03",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses 1, 3.2, 8, 9, 12",
+    "values": [
+      {
+        "quantity": "Physical reach, options",
+        "value": "10 and 20",
+        "unit": "km",
+        "note": ""
+      },
+      {
+        "quantity": "Logical reach, maximum",
+        "value": 60,
+        "unit": "km",
+        "note": "Without the limits of the physical layer"
+      },
+      {
+        "quantity": "Split ratio, realistic for the physical layer",
+        "value": "up to 1:64",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "Split ratio the protocol must allow for",
+        "value": "up to 1:128",
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "definition": "OLT: 'A device that terminates the common (root) endpoint of an ODN'. ODN: 'a tree of optical fibres in the access network, supplemented with power or wavelength splitters'.",
+    "license": "ITU copyright, free download",
+    "redistributable": false,
+    "limitations": [
+      "Standard, not a survey of real networks. Newer systems allow other ratios."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "etsi-en-300-119-2",
+    "title": "ETSI EN 300 119-2 V2.2.2: Engineering requirements for racks and cabinets",
+    "publisher": "ETSI",
+    "url": "https://www.etsi.org/deliver/etsi_en/300100_300199/30011902/02.02.02_60/en_30011902v020202p.pdf",
+    "published": "2009-12",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses named in networks.json",
+    "values": [],
+    "definition": "See networks.json.",
+    "license": "ETSI copyright, free download",
+    "redistributable": false,
+    "limitations": [
+      "European standard. Equipment rooms in Taiwan also use 19-inch cabinets."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "etsi-en-300-119-3",
+    "title": "ETSI EN 300 119-3 V2.1.1: Engineering requirements for miscellaneous racks and cabinets",
+    "publisher": "ETSI",
+    "url": "https://www.etsi.org/deliver/etsi_en/300100_300199/30011903/02.01.01_60/en_30011903v020101p.pdf",
+    "published": "2004-09",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses named in networks.json",
+    "values": [],
+    "definition": "See networks.json.",
+    "license": "ETSI copyright, free download",
+    "redistributable": false,
+    "limitations": [
+      "European standard. Equipment rooms in Taiwan also use 19-inch cabinets."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "etsi-en-300-119-4",
+    "title": "ETSI EN 300 119-4 V2.1.1: Engineering requirements for subracks in miscellaneous racks and cabinets",
+    "publisher": "ETSI",
+    "url": "https://www.etsi.org/deliver/etsi_en/300100_300199/30011904/02.01.01_60/en_30011904v020101p.pdf",
+    "published": "2004-09",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses named in networks.json",
+    "values": [],
+    "definition": "See networks.json.",
+    "license": "ETSI copyright, free download",
+    "redistributable": false,
+    "limitations": [
+      "European standard. Equipment rooms in Taiwan also use 19-inch cabinets."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "etsi-tr-102-489",
+    "title": "ETSI TR 102 489 V1.4.1: Thermal management guidance for equipment and its deployment",
+    "publisher": "ETSI",
+    "url": "https://www.etsi.org/deliver/etsi_tr/102400_102499/102489/01.04.01_60/tr_102489v010401p.pdf",
+    "published": "2015-10",
+    "retrieved": "2026-12-16",
+    "locator": "Clauses named in networks.json",
+    "values": [],
+    "definition": "See networks.json.",
+    "license": "ETSI copyright, free download",
+    "redistributable": false,
+    "limitations": [
+      "European standard. Equipment rooms in Taiwan also use 19-inch cabinets."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-19-inch-rack",
+    "title": "19-inch rack",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/19-inch_rack",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Introduction; mounting; four-post racks",
+    "values": [],
+    "definition": "Reports the dimensions of EIA-310-D and IEC 60297-3-100.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source: the standards themselves are sold and were not opened."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "huawei-ma5800",
+    "title": "SmartAX MA5800 Series OLT, specifications",
+    "publisher": "Huawei",
+    "url": "https://e.huawei.com/en/products/optical-access/ma5800",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Specifications table",
+    "values": [
+      {
+        "quantity": "GPON ports, MA5800-X17",
+        "value": 272,
+        "unit": "ports",
+        "note": ""
+      }
+    ],
+    "definition": "Optical line terminal.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Example of a size, not a statement about what a provider in Taiwan uses. Do not copy the design or the name."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "arista-7800r3",
+    "title": "7800R3 Series data sheet",
+    "publisher": "Arista Networks",
+    "url": "https://www.arista.com/assets/data/pdf/Datasheets/7800R3-Data-Sheet.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Physical characteristics",
+    "values": [
+      {
+        "quantity": "Throughput, 16 line cards",
+        "value": 460,
+        "unit": "Tbit/s",
+        "note": "As the maker counts it"
+      }
+    ],
+    "definition": "Modular router and switch.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Example of a size, as above. Data sheets of Cisco and Juniper could not be opened."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "hubersuhner-ngr-900",
+    "title": "NGR 900, 46U, optical distribution frame rack",
+    "publisher": "HUBER+SUHNER",
+    "url": "https://www.hubersuhner.com/en/shop/product/fiber-cable-management/optical-distribution-frames/racks/85076347/ngr-900-46u-cable-bottom-entry-with-lock-door-grey",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Mechanical data: 300mm x 900mm x 2200mm",
+    "values": [
+      {
+        "quantity": "Weight",
+        "value": 112.96,
+        "unit": "kg",
+        "note": ""
+      }
+    ],
+    "definition": "Rack for an optical distribution frame.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Example of a size, as above."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "hubersuhner-lisa-chassis",
+    "title": "LISA chassis left, 7U",
+    "publisher": "HUBER+SUHNER",
+    "url": "https://www.hubersuhner.com/en/shop/product/fiber-cable-management/chassis/85109665/lisa-chassis-left-7u",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Key features",
+    "values": [
+      {
+        "quantity": "Density",
+        "value": 72,
+        "unit": "fibres per height unit",
+        "note": "36 duplex LC ports, maximum"
+      }
+    ],
+    "definition": "Chassis with horizontal fibre cassettes.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Example of a size, as above."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "panduit-fiberrunner-12x4",
+    "title": "FiberRunner 12\" x 4\" Hinged Channel",
+    "publisher": "Panduit",
+    "url": "https://www.panduit.com/en/products/wire-routing-management-protection/fiber-routing-systems/fiber-optic-routing-channels/p201268.html",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Product title",
+    "values": [],
+    "definition": "Plastic channel that carries fibre patch cords above the racks.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Only the nominal size in inches was read; outer dimensions and colour were not."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "chatsworth-cable-runway",
+    "title": "Universal Cable Runway, 12 in wide",
+    "publisher": "Chatsworth Products",
+    "url": "https://www.chatsworth.com/en-us/products/cable-pathway/cable-runway/ladder-rack/universal-cable-runway/10250-112/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Specifications",
+    "values": [],
+    "definition": "Steel ladder above the racks.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Example of a size, as above."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-raised-floor",
+    "title": "Raised floor",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Raised_floor",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Description; telecommunications",
+    "values": [],
+    "definition": "Removable panels on pedestals.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "commons-exchange-taipei",
+    "title": "4th Customer Access Network Center, Taipei Business Office, Chunghwa Telecom 20170423a.jpg",
+    "publisher": "Wikimedia Commons, f999999_key, 2017",
+    "url": "https://commons.wikimedia.org/wiki/File:4th_Customer_Access_Network_Center,_Taipei_Business_Office,_Chunghwa_Telecom_20170423a.jpg",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Photograph",
+    "values": [],
+    "definition": "Outside view of a building of Chunghwa Telecom.",
+    "license": "CC0 1.0",
+    "redistributable": true,
+    "limitations": [
+      "Looked at for general features. Not copied into the project. Do not rebuild one of these buildings or show the company's mark."
+    ],
+    "verifiedBy": "looked at"
+  },
+  {
+    "id": "commons-exchange-keelung",
+    "title": "General Building, Keelung Business Office, Chunghwa Telecom 20160521.jpg",
+    "publisher": "Wikimedia Commons, Solomon203, 2016",
+    "url": "https://commons.wikimedia.org/wiki/File:General_Building,_Keelung_Business_Office,_Chunghwa_Telecom_20160521.jpg",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Photograph",
+    "values": [],
+    "definition": "Outside view of a building of Chunghwa Telecom.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Looked at for general features. Not copied into the project. Do not rebuild one of these buildings or show the company's mark."
+    ],
+    "verifiedBy": "looked at"
+  },
+  {
+    "id": "commons-exchange-longtian",
+    "title": "中華電信隆田機房.JPG",
+    "publisher": "Wikimedia Commons, Ianbu",
+    "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E8%8F%AF%E9%9B%BB%E4%BF%A1%E9%9A%86%E7%94%B0%E6%A9%9F%E6%88%BF.JPG",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Photograph",
+    "values": [],
+    "definition": "Outside view of a building of Chunghwa Telecom.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Looked at for general features. Not copied into the project. Do not rebuild one of these buildings or show the company's mark."
+    ],
+    "verifiedBy": "looked at"
+  },
+  {
+    "id": "intertubes-2015",
+    "title": "InterTubes: A Study of the US Long-haul Fiber-optic Infrastructure",
+    "publisher": "Durairajan, Barford, Sommers, Willinger; ACM SIGCOMM 2015",
+    "url": "https://pages.cs.wisc.edu/~pb/tubes_final.pdf",
+    "published": "2015-08",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract; sections 2.5 and 3; figure 4; section 4",
+    "values": [
+      {
+        "quantity": "Long-haul links mapped",
+        "value": 2411,
+        "unit": "links",
+        "note": "United States, contiguous"
+      },
+      {
+        "quantity": "Conduits",
+        "value": 542,
+        "unit": "conduits",
+        "note": ""
+      },
+      {
+        "quantity": "Conduits shared by at least two providers",
+        "value": 486,
+        "unit": "conduits",
+        "note": "90 percent"
+      }
+    ],
+    "definition": "'a significant fraction of all the physical links are co-located with roadway infrastructure'; 'it is more common for fiber conduits to run alongside roadways than railways'.",
+    "license": "ACM copyright, author's copy",
+    "redistributable": false,
+    "limitations": [
+      "United States only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "powergrid-telecom",
+    "title": "Telecom",
+    "publisher": "POWERGRID (Power Grid Corporation of India)",
+    "url": "https://www.powergrid.in/en/telecom",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Our Network",
+    "values": [
+      {
+        "quantity": "Telecom network",
+        "value": 100000,
+        "unit": "km, more than",
+        "note": "Printed as 1,00,000 km"
+      }
+    ],
+    "definition": "'pan India overhead Optic fiber network using Optical Ground Wire on power transmission lines'.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Company's own figure, no date."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-opgw",
+    "title": "Optical ground wire",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Optical_ground_wire",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [],
+    "definition": "Earth wire on top of a power line with optical fibres inside.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "businesstoday-2000-tra-fibre",
+    "title": "Report on the bidders for fixed-line licences (今周刊)",
+    "publisher": "Business Today, Taiwan",
+    "url": "https://www.businesstoday.com.tw/article/category/80392/post/200001200019/",
+    "published": "2000-01-20",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph on 台鐵環島光纖網路計畫",
+    "values": [
+      {
+        "quantity": "Planned fibre of the Taiwan Railways Administration round the island",
+        "value": 2000,
+        "unit": "km",
+        "note": "Two rings of 24 fibres each along the tracks, 259 stations; 12 fibres for the railway itself"
+      }
+    ],
+    "definition": "A plan, to be finished in mid-2000. The article also says that the power company Taipower and the oil company CPC own long-distance fibre.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Press article of 2000 about a plan. It says nothing about today."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "natural-earth-places",
+    "title": "Populated places, 1:10m",
+    "publisher": "Natural Earth",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Features with adm0name 'Taiwan'",
+    "values": [],
+    "definition": "City points.",
+    "license": "Public domain",
+    "redistributable": true,
+    "limitations": [
+      "Generalised points, good to a few kilometres."
+    ],
+    "verifiedBy": "read from the file"
+  }
+]

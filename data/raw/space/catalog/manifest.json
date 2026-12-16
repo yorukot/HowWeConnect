@@ -1,0 +1,137 @@
+{
+	"active": {
+		"file": "celestrak-active.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv",
+		"retrieved": "2026-12-16T15:54:44+00:00",
+		"lastModified": null,
+		"bytes": 2561766,
+		"sha256": "03fb10cd87bdfcfe26684af1fbb81c8d59afd373da3247a67f1b96745213490a",
+		"kept": true
+	},
+	"satcat": {
+		"file": "celestrak-satcat.csv",
+		"url": "https://celestrak.org/pub/satcat.csv",
+		"retrieved": "2026-12-16T15:54:52+00:00",
+		"lastModified": "Tue, 15 Dec 2026 23:30:15 GMT",
+		"bytes": 6829583,
+		"sha256": "bb903d430c30166631e3188dfbe311c4c83e9452f2697bc1d2c788683d27d36c",
+		"kept": false
+	},
+	"group-gnss": {
+		"file": "celestrak-group-gnss.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=gnss&FORMAT=csv",
+		"retrieved": "2026-12-16T15:54:58+00:00",
+		"lastModified": null,
+		"bytes": 22462,
+		"sha256": "8649af99d51b3dc7047911210fd67548c96e3156abb0140c3007fc8748ca8817",
+		"kept": false
+	},
+	"group-weather": {
+		"file": "celestrak-group-weather.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:04+00:00",
+		"lastModified": null,
+		"bytes": 11040,
+		"sha256": "a4a51a357f298891c023f47d2d8583c181c36b159d79ebb891ed2558ba9e3f5c",
+		"kept": false
+	},
+	"group-resource": {
+		"file": "celestrak-group-resource.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:10+00:00",
+		"lastModified": null,
+		"bytes": 24722,
+		"sha256": "f9077bfbbed37789c666d912ca37c7033bb174866d613e09dc705fc6956ffc40",
+		"kept": false
+	},
+	"group-science": {
+		"file": "celestrak-group-science.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=science&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:17+00:00",
+		"lastModified": null,
+		"bytes": 6572,
+		"sha256": "817e174c55fb2e90e8a5cbd2cbd53783f012831758c3555ede627b9afe639cff",
+		"kept": false
+	},
+	"group-oneweb": {
+		"file": "celestrak-group-oneweb.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=oneweb&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:24+00:00",
+		"lastModified": null,
+		"bytes": 101994,
+		"sha256": "9e3eae4e149ced7f24233d8bb70834709d2abb4df467f6e07145bc1bd52e4369",
+		"kept": false
+	},
+	"group-kuiper": {
+		"file": "celestrak-group-kuiper.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=kuiper&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:30+00:00",
+		"lastModified": null,
+		"bytes": 64114,
+		"sha256": "1bb03b4aa9441440ffa525ceb33bd851413b47fe3121bfd7ffe8bf82cd2f98aa",
+		"kept": false
+	},
+	"group-qianfan": {
+		"file": "celestrak-group-qianfan.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=qianfan&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:37+00:00",
+		"lastModified": null,
+		"bytes": 40791,
+		"sha256": "cd42c9723afc363f98da731870d6bf2d0bd77cf16c4e2f69a7d183d245c119b4",
+		"kept": false
+	},
+	"group-hulianwang": {
+		"file": "celestrak-group-hulianwang.csv",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=hulianwang&FORMAT=csv",
+		"retrieved": "2026-12-16T15:55:43+00:00",
+		"lastModified": null,
+		"bytes": 40481,
+		"sha256": "34935180201db56e21ab7c9093ec58bd2ecf211e85d0f3d619b33db4b40db5ed",
+		"kept": false
+	},
+	"gcat-active": {
+		"file": "gcat-active.tsv",
+		"url": "https://planet4589.org/space/gcat/tsv/derived/active.tsv",
+		"retrieved": "2026-12-16T15:55:52+00:00",
+		"lastModified": "Tue, 15 Dec 2026 23:20:16 GMT",
+		"bytes": 2640056,
+		"sha256": "7436cbe5cb7fc1744d8f5c7e53170c30a598100fe574c6f5622e5db1682c384b",
+		"kept": true
+	},
+	"gcat-current": {
+		"file": "gcat-current.tsv",
+		"url": "https://planet4589.org/space/gcat/tsv/derived/currentcat.tsv",
+		"retrieved": "2026-12-16T15:56:01+00:00",
+		"lastModified": "Tue, 15 Dec 2026 23:16:09 GMT",
+		"bytes": 14514689,
+		"sha256": "f8c328c7c0a81a597feeea148465f22c4ed04eae7953116a6af660070e202b56",
+		"kept": true
+	},
+	"gcat-payloads": {
+		"file": "gcat-payloads.tsv",
+		"url": "https://planet4589.org/space/gcat/tsv/cat/psatcat.tsv",
+		"retrieved": "2026-12-16T15:56:10+00:00",
+		"lastModified": "Tue, 15 Dec 2026 22:47:51 GMT",
+		"bytes": 5238010,
+		"sha256": "ee456b9b525949c39e43158a86982707d05541be89bedf3ff649b14614f5fc4a",
+		"kept": true
+	},
+	"gcat-payloads-100k": {
+		"file": "gcat-payloads-100k.tsv",
+		"url": "https://planet4589.org/space/gcat/tsv/cat/psatcat100k.tsv",
+		"retrieved": "2026-12-16T15:56:16+00:00",
+		"lastModified": "Tue, 15 Dec 2026 22:47:52 GMT",
+		"bytes": 210259,
+		"sha256": "7aee0bb0f862d672c3d5f56328122706dba2c6b84f2cc906fdcfbdd3d0a614cd",
+		"kept": true
+	},
+	"gcat-orgs": {
+		"file": "gcat-orgs.tsv",
+		"url": "https://planet4589.org/space/gcat/tsv/tables/orgs.tsv",
+		"retrieved": "2026-12-16T15:56:25+00:00",
+		"lastModified": "Tue, 15 Dec 2026 22:46:49 GMT",
+		"bytes": 712900,
+		"sha256": "302933fb80d36fe865598017535b6a8a9d0e00cc5134307941c2f144d826f950",
+		"kept": true
+	}
+}

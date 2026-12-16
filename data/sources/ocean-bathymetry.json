@@ -1,0 +1,402 @@
+[
+  {
+    "id": "gebco-2026-grid",
+    "title": "The GEBCO_2026 Grid: a continuous terrain model for oceans and land at 15 arc-second intervals",
+    "publisher": "GEBCO Bathymetric Compilation Group 2026; held by the British Oceanographic Data Centre",
+    "url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid",
+    "published": "2026-04",
+    "retrieved": "2026-12-16",
+    "locator": "Elevation (ice surface) and Type Identifier grids, read in blocks of 4° × 4° through the OPeNDAP service that GEBCO documents (dap.ceda.ac.uk). Blocks used: N24E120, N24E124, N28E124, N28E128, N28E132",
+    "values": [
+      {
+        "quantity": "Spacing of the grid",
+        "value": 15,
+        "unit": "arc-seconds",
+        "note": "about 460 m north to south, 420 m east to west at 25° N"
+      },
+      {
+        "quantity": "Size",
+        "value": 3732480000,
+        "unit": "cells",
+        "note": "43,200 × 86,400"
+      },
+      {
+        "quantity": "Vertical step",
+        "value": 1,
+        "unit": "m",
+        "note": ""
+      }
+    ],
+    "definition": "Height of land or sea floor at the centre of each cell, assumed to refer to mean sea level. The Type Identifier says whether a cell rests on a direct measurement (10 to 17), an indirect one such as satellite gravity (40 to 48), or an unknown source (70 to 72).",
+    "license": "Public domain. The source must be acknowledged: GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+    "redistributable": true,
+    "limitations": [
+      "Not for navigation or any purpose of safety at sea.",
+      "The distance between real soundings can be much larger than the cells.",
+      "In shallow water some sources use another zero than mean sea level.",
+      "GEBCO lists an unresolved offset between the 2025 and 2026 grids in the North Pacific (10° N to 64° N, off the north-west coast of the USA).",
+      "The OPeNDAP service was often overloaded on the day (HTTP 500 and 503) and then stopped answering; no further blocks were requested."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "gebco-terms",
+    "title": "Terms of use for the GEBCO Grid and derived information products",
+    "publisher": "GEBCO",
+    "url": "https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Whole page",
+    "values": [],
+    "definition": "\"The GEBCO Grid is placed in the public domain and may be used free of charge.\" Users must acknowledge the source, must not suggest official status or endorsement, and must not mislead others or misrepresent the grid.",
+    "license": "Public domain with acknowledgement",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "etopo-2022",
+    "title": "ETOPO 2022 Global Relief Model",
+    "publisher": "NOAA National Centers for Environmental Information",
+    "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+    "published": "2022",
+    "retrieved": "2026-12-16",
+    "locator": "Ice surface, 60 arc-seconds, GeoTIFF (466 MB), already fetched for the globe by scripts/data/fetch_terrain.py. SHA-256 9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e",
+    "values": [
+      {
+        "quantity": "Spacing of the grid used",
+        "value": 60,
+        "unit": "arc-seconds",
+        "note": "versions with 15 and 30 arc-seconds exist"
+      },
+      {
+        "quantity": "Median difference from GEBCO_2026 along the course",
+        "value": 7.7,
+        "unit": "m",
+        "note": "calculated here, km 60 to 1,497; 95 percent within 64.2 m"
+      }
+    ],
+    "definition": "Height of land or sea floor per cell, from regional and global data sets.",
+    "license": "CC0 1.0. Cite as: NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. doi:10.25921/fd45-gt74",
+    "redistributable": true,
+    "limitations": [
+      "Not for navigation.",
+      "Narrow forms such as trench floors and seamount tops are smoothed by the cell size of about 1.9 km."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "moi-dem-20m-2025",
+    "title": "2025年版全臺灣20公尺網格數值地形模型DTM資料 (20 m elevation model of Taiwan, 2025)",
+    "publisher": "內政部地政司 (Department of Land Administration, Ministry of the Interior, Taiwan)",
+    "url": "https://data.gov.tw/dataset/176927",
+    "published": "2026-02-25",
+    "retrieved": "2026-12-16",
+    "locator": "Sheets of Yilan County (分幅_宜蘭縣20MDEM(2025).zip, 37 MB, SHA-256 58bc0be27689a26faee41ed2f27ac13b1ec7b33576e89166d9209ebc56299cf3). Header file of sheet 97224098 read for method and errors",
+    "values": [
+      {
+        "quantity": "Spacing of the grid",
+        "value": 20,
+        "unit": "m",
+        "note": "TWD97 [2020], TM2 zone 121; heights in TWVD2001"
+      },
+      {
+        "quantity": "Vertical error stated for sheet 97224098",
+        "value": 0.151,
+        "unit": "m",
+        "note": "field of the header file, lidar flown in 2022"
+      }
+    ],
+    "definition": "Height of the bare ground at grid points, without buildings and trees.",
+    "license": "Open Government Data License, version 1.0 (Taiwan), https://data.gov.tw/license. Credit: 內政部 2025 2025年版全臺灣20公尺網格數值地形模型DTM資料. Compatible with CC BY 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Map sheets were made in different years.",
+      "Turtle Island is not in the sheets of Yilan County.",
+      "A little water beside the shore carries heights around zero; it was removed."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "moi-dem-20m-2020",
+    "title": "2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料 (20 m elevation model of Taiwan and some islands, 2020)",
+    "publisher": "內政部地政司 (Department of Land Administration, Ministry of the Interior, Taiwan)",
+    "url": "https://data.gov.tw/dataset/138563",
+    "published": "2020-11-17",
+    "retrieved": "2026-12-16",
+    "locator": "Raster of Taiwan with four islands (262 MB). Only the rows from the top of the file down to Turtle Island were read (HTTP ranges). SHA-256 of the cut-out 6afd7d0cac9c7596af688ec2883618976a25e175393ca38f37d19d32b27bc1ad",
+    "values": [
+      {
+        "quantity": "Highest cell of Turtle Island",
+        "value": 395.5,
+        "unit": "m",
+        "note": "calculated here from the raster"
+      }
+    ],
+    "definition": "As above.",
+    "license": "Open Government Data License, version 1.0 (Taiwan), https://data.gov.tw/license. Credit: 內政部 2020 2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料",
+    "redistributable": true,
+    "limitations": [
+      "Older than the sheets of 2025."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "gebco-gazetteer",
+    "title": "GEBCO Gazetteer of Undersea Feature Names",
+    "publisher": "IHO-IOC GEBCO Sub-Committee on Undersea Feature Names; hosted by the IHO Data Centre for Digital Bathymetry at NOAA NCEI",
+    "url": "https://www.gebco.net/data-products/undersea-feature-names",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Feature service Undersea_Features (services2.arcgis.com/C8EMgrsFcRFL6LrL), features within the boxes around the course",
+    "values": [
+      {
+        "quantity": "Okinawa Trough",
+        "value": "2294",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Nansei-Shoto Trench",
+        "value": "2132",
+        "unit": "feature id",
+        "note": "also called Ryukyu Trench"
+      },
+      {
+        "quantity": "Kyushu-Palau Ridge",
+        "value": "1675",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Shikoku Basin",
+        "value": "2832",
+        "unit": "feature id",
+        "note": "the deep place lies in its polygon"
+      },
+      {
+        "quantity": "Nankai Trough",
+        "value": "2129",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Japan Trench",
+        "value": "1463",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Emperor Seamount Chain",
+        "value": "903",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Suiko Guyot",
+        "value": "3007",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Emperor Trough",
+        "value": "904",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Mendocino Fracture Zone",
+        "value": "1966",
+        "unit": "feature id",
+        "note": ""
+      }
+    ],
+    "definition": "Agreed names, kinds and positions of forms of the sea floor.",
+    "license": "No licence is stated on the page; only names, ids and nearness to the course are used, no geometry is kept",
+    "redistributable": false,
+    "limitations": [
+      "Points and lines are coarse: the line of the Japan Trench ends at 36° N, though the trench goes on to the south."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "odp-190-sites",
+    "title": "ODP Leg 190: site and hole summary",
+    "publisher": "Ocean Drilling Program, Texas A&M University (Janus database)",
+    "url": "https://web.iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi?leg=190",
+    "published": "2001",
+    "retrieved": "2026-12-16",
+    "locator": "Table of all holes; the same depths for Sites 1173 to 1177 in Table T1 of the Initial Reports (190_IR/chap_01/c1_t1.htm)",
+    "values": [
+      {
+        "quantity": "Site 1177, 31°39.151′ N 134°00.713′ E",
+        "value": 4844.3,
+        "unit": "m",
+        "note": "GEBCO_2026 there: 4,844 m"
+      },
+      {
+        "quantity": "Site 1173, 32°14.663′ N 135°01.509′ E",
+        "value": 4790.7,
+        "unit": "m",
+        "note": "GEBCO_2026: 4,792 m"
+      },
+      {
+        "quantity": "Site 1174",
+        "value": 4751.2,
+        "unit": "m",
+        "note": "GEBCO_2026: 4,751 m"
+      },
+      {
+        "quantity": "Site 1175",
+        "value": 2997.5,
+        "unit": "m",
+        "note": "GEBCO_2026: 2,999 m"
+      },
+      {
+        "quantity": "Site 1176",
+        "value": 3020.5,
+        "unit": "m",
+        "note": "GEBCO_2026: 3,026 m"
+      },
+      {
+        "quantity": "Site 1178",
+        "value": 1741.7,
+        "unit": "m",
+        "note": "GEBCO_2026: 1,727 m"
+      }
+    ],
+    "definition": "Depth of water at each hole, measured with the drill string or the depth recorder of the ship.",
+    "license": "Not stated; figures are quoted",
+    "redistributable": false,
+    "limitations": [
+      "Site 1177 is 68 km from the deep place and somewhat deeper."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "odp-1177-sediment",
+    "title": "ODP Leg 190 Initial Reports, chapter 8: Site 1177",
+    "publisher": "Shipboard Scientific Party, Ocean Drilling Program",
+    "url": "http://www-odp.tamu.edu/publications/190_IR/chap_08/c8_3.htm",
+    "published": "2001",
+    "retrieved": "2026-12-16",
+    "locator": "Site summary and Lithostratigraphy (c8_.htm, c8_3.htm)",
+    "values": [
+      {
+        "quantity": "Depth drilled below the sea floor",
+        "value": 833.9,
+        "unit": "m",
+        "note": "the uppermost 300 m without cores"
+      }
+    ],
+    "definition": "Layers found by drilling on the plain of the Shikoku Basin: \"weakly indurated hemipelagic mudstone (silty claystone to clayey siltstone) interlayered with thin beds of volcanic ash\", with sandy turbidites further down.",
+    "license": "Not stated; quoted briefly",
+    "redistributable": false,
+    "limitations": [
+      "The top of the sea floor itself was not cored at this site. That it is fine mud follows from the layers below and from the calm deep setting."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "srtm15plus",
+    "title": "SRTM15+: Global bathymetry and topography at 15 arc-seconds",
+    "publisher": "Scripps Institution of Oceanography, University of California San Diego",
+    "url": "https://topex.ucsd.edu/WWW_html/srtm15_plus.html",
+    "published": "2019",
+    "retrieved": "2026-12-16",
+    "locator": "Whole page",
+    "values": [
+      {
+        "quantity": "Spacing of the grid",
+        "value": 15,
+        "unit": "arc-seconds",
+        "note": ""
+      }
+    ],
+    "definition": "Global model of measured depths and depths predicted from satellite gravity. Version 2.8 is the base of GEBCO_2026.",
+    "license": "Not stated on the page; not used directly",
+    "redistributable": false,
+    "limitations": [
+      "Not used: GEBCO_2026 contains it and adds regional surveys."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "emodnet-bathymetry",
+    "title": "EMODnet Bathymetry",
+    "publisher": "European Marine Observation and Data Network",
+    "url": "https://emodnet.ec.europa.eu/en/bathymetry",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Products",
+    "values": [
+      {
+        "quantity": "Spacing of the grid",
+        "value": "1/16",
+        "unit": "arc-minute",
+        "note": "about 115 m"
+      }
+    ],
+    "definition": "Terrain model of the European seas.",
+    "license": "Not looked up; not used",
+    "redistributable": false,
+    "limitations": [
+      "Not used: it does not cover this course."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "odb-taiwan-bathymetry",
+    "title": "水深資料庫 (bathymetry of the seas around Taiwan)",
+    "publisher": "國科會海洋學門資料庫 (Ocean Data Bank, National Science and Technology Council, Taiwan)",
+    "url": "https://www.odb.ntu.edu.tw/bathy/",
+    "published": "2022",
+    "retrieved": "2026-12-16",
+    "locator": "Front page",
+    "values": [
+      {
+        "quantity": "Spacing of the model 119–123° E, 21–26° N",
+        "value": 200,
+        "unit": "m",
+        "note": ""
+      },
+      {
+        "quantity": "Spacing of the model 105–135° E, 2–35° N",
+        "value": 500,
+        "unit": "m",
+        "note": ""
+      }
+    ],
+    "definition": "Models made from Taiwanese research cruises, filled with GEBCO.",
+    "license": "Only on application; no open licence",
+    "redistributable": false,
+    "limitations": [
+      "Not used: the data must be applied for. It would be the better source for the first 50 km off Toucheng."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "copernicus-dem",
+    "title": "Copernicus Digital Elevation Model, GLO-30 Public",
+    "publisher": "European Union, ESA; distributed by Sinergise on AWS",
+    "url": "https://registry.opendata.aws/copernicus-dem/",
+    "published": "2021",
+    "retrieved": "2026-12-16",
+    "locator": "Description and License",
+    "values": [
+      {
+        "quantity": "Spacing of the grid",
+        "value": 30,
+        "unit": "m",
+        "note": "surface with buildings and trees; no values at sea"
+      }
+    ],
+    "definition": "Surface model of the land from radar satellites.",
+    "license": "Free of charge under the Copernicus DEM licence, with a credit line",
+    "redistributable": true,
+    "limitations": [
+      "Not used: Taiwan's own model is finer and shows the ground itself."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

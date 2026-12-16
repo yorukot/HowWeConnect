@@ -1,0 +1,393 @@
+{
+	"figures": {
+		"lines": {
+			"value": 7472601,
+			"unit": "count",
+			"digits": 2,
+			"scale": 1000000,
+			"kind": "measured",
+			"date": "October 2026",
+			"sources": [
+				"ncc-broadband-accounts"
+			],
+			"records": [
+				"fixed-total"
+			],
+			"layout": []
+		},
+		"lines-fttx": {
+			"value": 63.8737837066,
+			"unit": "percent",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "October 2026",
+			"sources": [
+				"ncc-broadband-accounts"
+			],
+			"records": [
+				"fixed-fttx",
+				"fixed-total"
+			],
+			"layout": [],
+			"part": 4773033,
+			"whole": 7472601
+		},
+		"lines-cable": {
+			"value": 33.5000490458,
+			"unit": "percent",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "October 2026",
+			"sources": [
+				"ncc-broadband-accounts"
+			],
+			"records": [
+				"fixed-cable",
+				"fixed-total"
+			],
+			"layout": [],
+			"part": 2503325,
+			"whole": 7472601
+		},
+		"lines-adsl": {
+			"value": 2.60978740869,
+			"unit": "percent",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "October 2026",
+			"sources": [
+				"ncc-broadband-accounts"
+			],
+			"records": [
+				"fixed-adsl",
+				"fixed-total"
+			],
+			"layout": [],
+			"part": 195019,
+			"whole": 7472601
+		},
+		"split": {
+			"value": 64,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2008",
+			"sources": [
+				"itu-t-g984-1-networks"
+			],
+			"records": [
+				"gpon-split"
+			],
+			"layout": []
+		},
+		"licences-5g": {
+			"value": 67966,
+			"unit": "count",
+			"digits": -3,
+			"scale": 1,
+			"kind": "measured",
+			"date": "30 November 2026",
+			"sources": [
+				"ncc-base-stations"
+			],
+			"records": [
+				"tw-licences-5g"
+			],
+			"layout": []
+		},
+		"licences-4g": {
+			"value": 60383,
+			"unit": "count",
+			"digits": -3,
+			"scale": 1,
+			"kind": "measured",
+			"date": "30 November 2026",
+			"sources": [
+				"ncc-base-stations"
+			],
+			"records": [
+				"tw-licences-4g"
+			],
+			"layout": []
+		},
+		"backhaul-radio-here": {
+			"value": 6,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"kind": "estimate",
+			"date": "2025",
+			"sources": [
+				"ericsson-mwo-2025"
+			],
+			"records": [
+				"backhaul-nea-2025"
+			],
+			"layout": []
+		},
+		"site-spacing": {
+			"value": 200,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2017",
+			"sources": [
+				"itu-r-m2412"
+			],
+			"records": [
+				"isd-dense-urban"
+			],
+			"layout": []
+		},
+		"networks": {
+			"value": 80171,
+			"unit": "count",
+			"digits": -3,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2026-12-16",
+			"sources": [
+				"cidr-report-2026-12-16"
+			],
+			"records": [
+				"as-visible-ipv4"
+			],
+			"layout": []
+		},
+		"network-holders": {
+			"value": 82619,
+			"unit": "count",
+			"digits": -3,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2026-12-16",
+			"sources": [
+				"nro-delegated-stats-2026-12-16"
+			],
+			"records": [
+				"as-holders"
+			],
+			"layout": []
+		},
+		"networks-at-the-end": {
+			"value": 85.3812475833,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"cidr-report-2026-12-16",
+				"potaroo-bgp-table-2026-12-16"
+			],
+			"records": [
+				"as-edge-only",
+				"as-visible-ipv4"
+			],
+			"layout": [],
+			"part": 68451,
+			"whole": 80171
+		},
+		"carriers": {
+			"value": 10200,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2021",
+			"sources": [
+				"pch-survey-2021"
+			],
+			"records": [
+				"isp-carriers-2021"
+			],
+			"layout": []
+		},
+		"exchange-points": {
+			"value": 911,
+			"unit": "count",
+			"digits": -2,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2026-12-16",
+			"sources": [
+				"pch-ixp-directory"
+			],
+			"records": [
+				"ixp-pch"
+			],
+			"layout": []
+		},
+		"exchange-records": {
+			"value": 1334,
+			"unit": "count",
+			"digits": -2,
+			"scale": 1,
+			"kind": "measured",
+			"date": "2026-12-16",
+			"sources": [
+				"peeringdb-ix-2026-12-16"
+			],
+			"records": [
+				"ixp-peeringdb"
+			],
+			"layout": []
+		},
+		"home-storeys": {
+			"value": 5,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"home"
+			]
+		},
+		"home-height": {
+			"value": 16.2,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"home"
+			]
+		},
+		"ethernet-length": {
+			"value": 9.415494563,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"cables"
+			]
+		},
+		"ethernet-width": {
+			"value": 6.0,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"cables"
+			]
+		},
+		"street-length": {
+			"value": 202.783335081,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"cables"
+			]
+		},
+		"antenna-height": {
+			"value": 33.404,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"cell"
+			]
+		},
+		"antenna-distance": {
+			"value": 74.076090373,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"cell",
+				"home"
+			]
+		},
+		"way": {
+			"value": 264.821917338,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "decision",
+			"date": "2026-12-16",
+			"sources": [],
+			"records": [],
+			"layout": [
+				"cables"
+			]
+		},
+		"light-speed": {
+			"value": 299792458,
+			"unit": "meter-per-second",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2022 CODATA values",
+			"sources": [
+				"nist-speed-of-light"
+			],
+			"records": [
+				"light-speed"
+			],
+			"layout": []
+		},
+		"way-time": {
+			"value": 0.883350832,
+			"unit": "microsecond",
+			"digits": 1,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2022 CODATA values",
+			"sources": [
+				"nist-speed-of-light"
+			],
+			"records": [
+				"light-speed"
+			],
+			"layout": [
+				"cables"
+			]
+		},
+		"pacific": {
+			"value": 10906.003044577,
+			"unit": "kilometer",
+			"digits": -2,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2026-12-16",
+			"sources": [
+				"nssdca-earth-fact-sheet",
+				"wikidata-place-coordinates"
+			],
+			"records": [],
+			"layout": []
+		}
+	}
+}

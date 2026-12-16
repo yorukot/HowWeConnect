@@ -1,0 +1,65 @@
+{
+ "africa-south-asia": {
+  "cables": 35,
+  "landings": 149,
+  "landingsExact": 11,
+  "km": 247707,
+  "charted": 0.01
+ },
+ "east-asia-pacific": {
+  "cables": 129,
+  "landings": 325,
+  "landingsExact": 139,
+  "km": 489707,
+  "charted": 0.06
+ },
+ "americas": {
+  "cables": 102,
+  "landings": 389,
+  "landingsExact": 231,
+  "km": 369873,
+  "charted": 0.081
+ },
+ "africa-atlantic": {
+  "cables": 15,
+  "landings": 63,
+  "landingsExact": 24,
+  "km": 79156,
+  "charted": 0.0
+ },
+ "indonesia-philippines": {
+  "cables": 18,
+  "landings": 138,
+  "landingsExact": 102,
+  "km": 23734,
+  "charted": 0.0
+ },
+ "europe-east": {
+  "cables": 24,
+  "landings": 61,
+  "landingsExact": 1,
+  "km": 15669,
+  "charted": 0.0
+ },
+ "europe": {
+  "cables": 244,
+  "landings": 524,
+  "landingsExact": 315,
+  "km": 49245,
+  "charted": 0.162
+ },
+ "gaps": {
+  "cables": 22,
+  "landings": 77,
+  "landingsExact": 0,
+  "km": 12015,
+  "charted": 0.0
+ },
+ "charted": {
+  "cables": 4,
+  "landings": 11,
+  "landingsExact": 11,
+  "km": 176,
+  "charted": 0.982
+ }
+}

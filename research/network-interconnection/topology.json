@@ -1,0 +1,695 @@
+{
+  "title": "Illustrative topology for Part 04, step 05",
+  "invented": true,
+  "notice": "Invented for illustration. The networks, their nodes, links, interconnections and preferences do not exist. Nothing here describes a real provider, site, route or agreement. Only the cities are real.",
+  "onScreenLabel": "Illustrative networks",
+  "checked": "2026-12-16",
+  "positions": {
+    "source": "natural-earth-places (data/sources/connectivity-networks.json)",
+    "precision": "City points, rounded to 0.01 degree. drawingOffsetKm [east, north] only keeps marks of one city apart on the map and stands for no address."
+  },
+  "readThis": [
+    "A link is a logical connection. It is not one cable, and its line on the map is not a route.",
+    "The exchange belongs to none of the six networks and carries traffic only between its participants.",
+    "A port at the exchange lets two networks exchange traffic. In reality they must also agree to do so. Here all five are assumed to agree.",
+    "The same two networks can meet in two ways: A and B at the exchange and over a private interconnection.",
+    "Peering is the arrangement. It can run over a private interconnection or through an exchange."
+  ],
+  "networks": [
+    {
+      "id": "a",
+      "label": "Network A",
+      "role": "fixed-line access provider; the home provider in the story",
+      "colour": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Network B",
+      "role": "mobile and fixed-line access provider",
+      "colour": "muted teal"
+    },
+    {
+      "id": "c",
+      "label": "Network C",
+      "role": "regional access provider in the south",
+      "colour": "violet"
+    },
+    {
+      "id": "d",
+      "label": "Network D",
+      "role": "carrier that sells transit",
+      "colour": "neutral graphite"
+    },
+    {
+      "id": "e",
+      "label": "Network E",
+      "role": "content network",
+      "colour": "neutral graphite"
+    },
+    {
+      "id": "f",
+      "label": "Network F",
+      "role": "business and hosting network",
+      "colour": "neutral graphite"
+    }
+  ],
+  "exchange": {
+    "node": "x-tpe-exchange",
+    "label": "Internet exchange point",
+    "participants": [
+      "a",
+      "b",
+      "d",
+      "e",
+      "f"
+    ]
+  },
+  "withoutDirectConnection": [
+    [
+      "a",
+      "c"
+    ],
+    [
+      "b",
+      "c"
+    ],
+    [
+      "c",
+      "e"
+    ],
+    [
+      "c",
+      "f"
+    ]
+  ],
+  "nodes": [
+    {
+      "id": "a-tpe-access",
+      "kind": "access",
+      "network": "a",
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        -3,
+        -4
+      ]
+    },
+    {
+      "id": "a-tpe-core",
+      "kind": "core",
+      "network": "a",
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-tao-aggregation",
+      "kind": "aggregation",
+      "network": "a",
+      "city": "Taoyuan",
+      "lon": 121.31,
+      "lat": 24.99,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-txg-core",
+      "kind": "core",
+      "network": "a",
+      "city": "Taichung",
+      "lon": 120.68,
+      "lat": 24.15,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-tnn-aggregation",
+      "kind": "aggregation",
+      "network": "a",
+      "city": "Tainan",
+      "lon": 120.2,
+      "lat": 23.0,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-khh-core",
+      "kind": "core",
+      "network": "a",
+      "city": "Kaohsiung",
+      "lon": 120.27,
+      "lat": 22.63,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-ttt-aggregation",
+      "kind": "aggregation",
+      "network": "a",
+      "city": "Taitung",
+      "lon": 121.14,
+      "lat": 22.76,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-hun-aggregation",
+      "kind": "aggregation",
+      "network": "a",
+      "city": "Hualien",
+      "lon": 121.6,
+      "lat": 23.98,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a-iln-aggregation",
+      "kind": "aggregation",
+      "network": "a",
+      "city": "Yilan",
+      "lon": 121.75,
+      "lat": 24.75,
+      "drawingOffsetKm": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b-tpe-core",
+      "kind": "core",
+      "network": "b",
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        8,
+        -4
+      ]
+    },
+    {
+      "id": "b-tao-access",
+      "kind": "access",
+      "network": "b",
+      "city": "Taoyuan",
+      "lon": 121.31,
+      "lat": 24.99,
+      "drawingOffsetKm": [
+        5,
+        -8
+      ]
+    },
+    {
+      "id": "b-hsc-aggregation",
+      "kind": "aggregation",
+      "network": "b",
+      "city": "Hsinchu",
+      "lon": 120.98,
+      "lat": 24.82,
+      "drawingOffsetKm": [
+        8,
+        -4
+      ]
+    },
+    {
+      "id": "b-txg-core",
+      "kind": "core",
+      "network": "b",
+      "city": "Taichung",
+      "lon": 120.68,
+      "lat": 24.15,
+      "drawingOffsetKm": [
+        8,
+        -4
+      ]
+    },
+    {
+      "id": "b-khh-aggregation",
+      "kind": "aggregation",
+      "network": "b",
+      "city": "Kaohsiung",
+      "lon": 120.27,
+      "lat": 22.63,
+      "drawingOffsetKm": [
+        8,
+        -4
+      ]
+    },
+    {
+      "id": "c-cyi-access",
+      "kind": "access",
+      "network": "c",
+      "city": "Chiayi",
+      "lon": 120.44,
+      "lat": 23.48,
+      "drawingOffsetKm": [
+        -9,
+        1
+      ]
+    },
+    {
+      "id": "c-tnn-core",
+      "kind": "core",
+      "network": "c",
+      "city": "Tainan",
+      "lon": 120.2,
+      "lat": 23.0,
+      "drawingOffsetKm": [
+        -6,
+        5
+      ]
+    },
+    {
+      "id": "c-khh-aggregation",
+      "kind": "aggregation",
+      "network": "c",
+      "city": "Kaohsiung",
+      "lon": 120.27,
+      "lat": 22.63,
+      "drawingOffsetKm": [
+        -6,
+        5
+      ]
+    },
+    {
+      "id": "d-tpe-core",
+      "kind": "core",
+      "network": "d",
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "d-hsc-core",
+      "kind": "core",
+      "network": "d",
+      "city": "Hsinchu",
+      "lon": 120.98,
+      "lat": 24.82,
+      "drawingOffsetKm": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "d-txg-core",
+      "kind": "core",
+      "network": "d",
+      "city": "Taichung",
+      "lon": 120.68,
+      "lat": 24.15,
+      "drawingOffsetKm": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "d-khh-core",
+      "kind": "core",
+      "network": "d",
+      "city": "Kaohsiung",
+      "lon": 120.27,
+      "lat": 22.63,
+      "drawingOffsetKm": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "e-tpe-content",
+      "kind": "content",
+      "network": "e",
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        -8,
+        -4
+      ]
+    },
+    {
+      "id": "e-tao-content",
+      "kind": "content",
+      "network": "e",
+      "city": "Taoyuan",
+      "lon": 121.31,
+      "lat": 24.99,
+      "drawingOffsetKm": [
+        -8,
+        -4
+      ]
+    },
+    {
+      "id": "e-txg-content",
+      "kind": "content",
+      "network": "e",
+      "city": "Taichung",
+      "lon": 120.68,
+      "lat": 24.15,
+      "drawingOffsetKm": [
+        -8,
+        -4
+      ]
+    },
+    {
+      "id": "f-tpe-core",
+      "kind": "core",
+      "network": "f",
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        -8,
+        5
+      ]
+    },
+    {
+      "id": "f-hsc-aggregation",
+      "kind": "aggregation",
+      "network": "f",
+      "city": "Hsinchu",
+      "lon": 120.98,
+      "lat": 24.82,
+      "drawingOffsetKm": [
+        -8,
+        5
+      ]
+    },
+    {
+      "id": "f-hun-aggregation",
+      "kind": "aggregation",
+      "network": "f",
+      "city": "Hualien",
+      "lon": 121.6,
+      "lat": 23.98,
+      "drawingOffsetKm": [
+        -8,
+        5
+      ]
+    },
+    {
+      "id": "x-tpe-exchange",
+      "kind": "exchange",
+      "network": null,
+      "city": "Taipei",
+      "lon": 121.57,
+      "lat": 25.04,
+      "drawingOffsetKm": [
+        0,
+        14
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "l01",
+      "from": "a-tpe-access",
+      "to": "a-tpe-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l02",
+      "from": "a-tpe-core",
+      "to": "a-tao-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l03",
+      "from": "a-tao-aggregation",
+      "to": "a-txg-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l04",
+      "from": "a-txg-core",
+      "to": "a-tnn-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l05",
+      "from": "a-tnn-aggregation",
+      "to": "a-khh-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l06",
+      "from": "a-khh-core",
+      "to": "a-ttt-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l07",
+      "from": "a-ttt-aggregation",
+      "to": "a-hun-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l08",
+      "from": "a-hun-aggregation",
+      "to": "a-iln-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l09",
+      "from": "a-iln-aggregation",
+      "to": "a-tpe-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l10",
+      "from": "b-tpe-core",
+      "to": "b-tao-access",
+      "relation": "internal"
+    },
+    {
+      "id": "l11",
+      "from": "b-tao-access",
+      "to": "b-hsc-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l12",
+      "from": "b-hsc-aggregation",
+      "to": "b-txg-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l13",
+      "from": "b-txg-core",
+      "to": "b-khh-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l14",
+      "from": "c-cyi-access",
+      "to": "c-tnn-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l15",
+      "from": "c-tnn-core",
+      "to": "c-khh-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l16",
+      "from": "d-tpe-core",
+      "to": "d-hsc-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l17",
+      "from": "d-hsc-core",
+      "to": "d-txg-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l18",
+      "from": "d-txg-core",
+      "to": "d-khh-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l19",
+      "from": "e-tpe-content",
+      "to": "e-tao-content",
+      "relation": "internal"
+    },
+    {
+      "id": "l20",
+      "from": "e-tao-content",
+      "to": "e-txg-content",
+      "relation": "internal"
+    },
+    {
+      "id": "l21",
+      "from": "f-hsc-aggregation",
+      "to": "f-tpe-core",
+      "relation": "internal"
+    },
+    {
+      "id": "l22",
+      "from": "f-tpe-core",
+      "to": "f-hun-aggregation",
+      "relation": "internal"
+    },
+    {
+      "id": "l23",
+      "from": "a-txg-core",
+      "to": "b-txg-core",
+      "relation": "private-interconnection",
+      "note": "Used for the annotation Peering in step 05."
+    },
+    {
+      "id": "l24",
+      "from": "a-tpe-core",
+      "to": "e-tpe-content",
+      "relation": "private-interconnection"
+    },
+    {
+      "id": "l25",
+      "from": "c-khh-aggregation",
+      "to": "d-khh-core",
+      "relation": "transit",
+      "customer": "c",
+      "provider": "d",
+      "note": "Network C reaches everybody else through Network D."
+    },
+    {
+      "id": "l26",
+      "from": "a-tpe-core",
+      "to": "x-tpe-exchange",
+      "relation": "exchange-port"
+    },
+    {
+      "id": "l27",
+      "from": "b-tpe-core",
+      "to": "x-tpe-exchange",
+      "relation": "exchange-port"
+    },
+    {
+      "id": "l28",
+      "from": "d-tpe-core",
+      "to": "x-tpe-exchange",
+      "relation": "exchange-port"
+    },
+    {
+      "id": "l29",
+      "from": "e-tpe-content",
+      "to": "x-tpe-exchange",
+      "relation": "exchange-port"
+    },
+    {
+      "id": "l30",
+      "from": "f-tpe-core",
+      "to": "x-tpe-exchange",
+      "relation": "exchange-port"
+    }
+  ],
+  "paths": [
+    {
+      "id": "home-to-core",
+      "step": "04",
+      "nodes": [
+        "a-tpe-access",
+        "a-tpe-core"
+      ],
+      "caption": "One household connection enters its provider's network."
+    },
+    {
+      "id": "peering",
+      "step": "05, peering",
+      "nodes": [
+        "a-tpe-core",
+        "a-tao-aggregation",
+        "a-txg-core",
+        "b-txg-core"
+      ],
+      "caption": "Two networks exchange traffic over a private interconnection."
+    },
+    {
+      "id": "exchange",
+      "step": "05, exchange",
+      "nodes": [
+        "a-tpe-core",
+        "x-tpe-exchange",
+        "f-tpe-core",
+        "f-hun-aggregation"
+      ],
+      "caption": "Two networks exchange traffic at the exchange point."
+    },
+    {
+      "id": "through-transit",
+      "step": "information panel",
+      "nodes": [
+        "a-tpe-core",
+        "x-tpe-exchange",
+        "d-tpe-core",
+        "d-hsc-core",
+        "d-txg-core",
+        "d-khh-core",
+        "c-khh-aggregation",
+        "c-tnn-core"
+      ],
+      "caption": "Network C is not at the exchange. Traffic reaches it through its transit provider, Network D."
+    },
+    {
+      "id": "several-paths",
+      "step": "05, BGP",
+      "nodes": null,
+      "destination": "b-tao-access",
+      "alternatives": [
+        {
+          "selected": true,
+          "nodes": [
+            "a-tpe-core",
+            "a-tao-aggregation",
+            "a-txg-core",
+            "b-txg-core",
+            "b-hsc-aggregation",
+            "b-tao-access"
+          ]
+        },
+        {
+          "selected": false,
+          "nodes": [
+            "a-tpe-core",
+            "x-tpe-exchange",
+            "b-tpe-core",
+            "b-tao-access"
+          ]
+        }
+      ],
+      "caption": "Both paths work. Network A prefers its private interconnection, although the other path is shorter on the map. The preference is invented."
+    },
+    {
+      "id": "to-the-coast",
+      "step": "06",
+      "nodes": [
+        "a-tpe-core",
+        "a-iln-aggregation"
+      ],
+      "caption": "The signal leaves the city for the coast. The last part, from Yilan to the shore, is drawn freely and ends at no building."
+    }
+  ]
+}

@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "viasat-gat-5520",
+    "title": "Viasat Global Aero Terminal 5520, data sheet 600539-180425-008",
+    "publisher": "Viasat, Inc.",
+    "url": "https://www.viasat.com/content/dam/us-site/aviation/documents/600539_Global_Aero_Terminal_5520_008_aag.pdf",
+    "published": "2018-04-25",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2, table \"Specifications\" and \"System diagram\"; page 1, photograph",
+    "values": [
+      {
+        "quantity": "Swept diameter of the steered antenna",
+        "value": 947.4,
+        "unit": "mm",
+        "note": "published, 37.30 in"
+      },
+      {
+        "quantity": "Height of the steered antenna",
+        "value": 218.4,
+        "unit": "mm",
+        "note": "published, 8.60 in"
+      },
+      {
+        "quantity": "Mass of the steered antenna",
+        "value": 34,
+        "unit": "kg",
+        "note": "published, 75 lb"
+      },
+      {
+        "quantity": "Mass of the modem, ARINC 600 4 MCU",
+        "value": 7.3,
+        "unit": "kg",
+        "note": "published, 16 lb"
+      },
+      {
+        "quantity": "Units in the system diagram",
+        "value": "antenna system, antenna power supply, satellite modem, mobile application server, wireless access points, navigation, aircraft AC power",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Ka-band terminal with a horn array steered in azimuth and elevation. \"Antenna Control Unit (ACU) on antenna position\"; antenna power supply in \"ARINC-791 KANDU form-factor\".",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Data sheet of 2018. One product of one maker.",
+      "Gives no size of the panel and no size of the radome."
+    ],
+    "verifiedBy": "PDF opened, text read, both pages looked at",
+    "sha256": "3d940197885290a4b538c333ceb835660bf2f2c923352aed690b74d4309e0159"
+  },
+  {
+    "id": "astronics-f310",
+    "title": "F-310, Fuselage Mount Internet SATCOM System, data sheet",
+    "publisher": "Astronics AeroSat",
+    "url": "https://www.astronics.com/docs/default-source/documents-aerosat/datasheets/atro-flitestream-f-310-v3.pdf?sfvrsn=2",
+    "published": "2019-05-23",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2, \"F-310 specifications\"",
+    "values": [
+      {
+        "quantity": "Field of view in azimuth",
+        "value": "360, continuous",
+        "unit": "degree",
+        "note": "published"
+      },
+      {
+        "quantity": "Field of view in elevation",
+        "value": "+90 to -10",
+        "unit": "degree",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass of the antenna",
+        "value": 29,
+        "unit": "kg",
+        "note": "published, 64 lb"
+      },
+      {
+        "quantity": "Mass of antenna control and modem unit",
+        "value": 9.5,
+        "unit": "kg",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass of high power transceiver",
+        "value": 8.6,
+        "unit": "kg",
+        "note": "published"
+      },
+      {
+        "quantity": "Pointing accuracy",
+        "value": "better than 0.2",
+        "unit": "degree",
+        "note": "published"
+      }
+    ],
+    "definition": "Mechanically steered Ku-band antenna with lenses instead of a flat panel. \"Antenna is mounted externally to the aircraft under a protective radome enclosure.\"",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "No dimensions of the antenna.",
+      "Date taken from the properties of the PDF."
+    ],
+    "verifiedBy": "PDF opened, text read, page 1 looked at",
+    "sha256": "417e0370a8b036241012e92f882fb74375ba516c40b441c1f6d59079fcd5d601"
+  },
+  {
+    "id": "astronics-aeroshield",
+    "title": "AeroShield Low Drag Radome System for Fuselage Mount Connectivity Systems, data sheet v3",
+    "publisher": "Astronics AeroSat",
+    "url": "https://www.astronics.com/docs/default-source/documents-aerosat/datasheets/atro-aeroshield-radome-datasheet-v3.pdf?sfvrsn=2",
+    "published": "2018-09-17",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2, \"AeroShield specifications\" and photographs of radome and adapter plate",
+    "values": [
+      {
+        "quantity": "Radome length x width x height",
+        "value": "2441 x 1031 x 391",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Adapter plate length x width x height",
+        "value": "2189 x 1001 x 81",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass of the radome",
+        "value": "less than 25.4",
+        "unit": "kg",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass of the adapter plate",
+        "value": "less than 13.6",
+        "unit": "kg",
+        "note": "published"
+      }
+    ],
+    "definition": "Radome and adapter plate with fittings, \"ARINC 791 style installation\". \"Installation fittings attach to variable aircraft frame spacings.\"",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "One product. Other radomes are longer or wider.",
+      "Date taken from the properties of the PDF."
+    ],
+    "verifiedBy": "PDF opened, text read, page 2 looked at",
+    "sha256": "1cdacd32562a2bd5371a5d10a01ba05234edb8cedcf7410477b5c27c24d0f8a0"
+  },
+  {
+    "id": "satcom-guru-792",
+    "title": "PP792 Mark 2 Satcom Advanced Features",
+    "publisher": "Peter Lemme, Satcom Guru (member of the AEEC Ku/Ka-band satcom subcommittee)",
+    "url": "https://www.satcom.guru/2018/01/pp792-focused-on-finish-line.html",
+    "published": "2018-01-28",
+    "retrieved": "2026-12-16",
+    "locator": "Sections \"Flat-Panel Antenna Technologies\", \"Lugs\", \"2000 Watts\"; figures \"ARINC 791 Part 1 Satcom Installation\" and \"PP792 Satcom Installation\"",
+    "values": [
+      {
+        "quantity": "Frame spacing of airliners",
+        "value": "508 to 660",
+        "unit": "mm",
+        "note": "published, 20 to 26 in"
+      },
+      {
+        "quantity": "Bolt between lug and fitting, ARINC 791 and 792",
+        "value": "9.5 and 12.7",
+        "unit": "mm",
+        "note": "published, 3/8 and 1/2 in"
+      },
+      {
+        "quantity": "Longest distance between lugs, ARINC 792",
+        "value": 2540,
+        "unit": "mm",
+        "note": "published, 100 in"
+      },
+      {
+        "quantity": "Power available for the outside equipment, ARINC 792",
+        "value": "up to 2000",
+        "unit": "W",
+        "note": "published"
+      },
+      {
+        "quantity": "Passages through the skin, ARINC 791 Part 1",
+        "value": "4: receive, transmit, power, control",
+        "unit": "",
+        "note": "read from the figure"
+      }
+    ],
+    "definition": "Description of ARINC 791 and of the draft that became ARINC 792, by a participant. The standards themselves are sold by SAE and were not bought.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "A blog, not the standard. Written before ARINC 792 was adopted.",
+      "States that neither Airbus nor Boeing had committed to the new installation at that time."
+    ],
+    "verifiedBy": "Page opened, text read, five figures looked at",
+    "sha256": "a744b049bb16aa6419f5f44d99a4033c4819bc0fe5c86282044d0104ae9df0e3"
+  },
+  {
+    "id": "satcom-guru-lugs",
+    "title": "Second Generation Ku/Ka Satcom - PP792",
+    "publisher": "Peter Lemme, Satcom Guru",
+    "url": "https://www.satcom.guru/2016/09/second-generation-kuka-satcom-pp792.html",
+    "published": "2016-09-23",
+    "retrieved": "2026-12-16",
+    "locator": "Figure \"ARINC 791 fittings and bulkhead penetration zones\"; bullet on the Modman",
+    "values": [
+      {
+        "quantity": "Number of fittings, ARINC 791 Part 1",
+        "value": 7,
+        "unit": "fittings",
+        "note": "read from the figure"
+      },
+      {
+        "quantity": "Positions of the fittings (x forward, z across), from the centre",
+        "value": "2 at +760/±287, 2 at 0/±404, 2 at -602/±323, 1 at -1058/0",
+        "unit": "mm",
+        "note": "calculated by us from the figure, scaled with the published adapter plate"
+      }
+    ],
+    "definition": "Modman: \"an ARINC 600 4 MCU box typically located far from the antenna penetrations (such as in an E-Bay)\".",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "The figure has no scale. We scaled its adapter plate to 2189 x 1001 mm; length and width agree within 3 percent. Positions are good to about 5 percent.",
+      "We assume that the figure is seen from above."
+    ],
+    "verifiedBy": "Page opened, figure measured",
+    "sha256": "e19c799b55046b5bcdfc248256e2fa7c9e043f5327b4c7465ca86fa5dbc6756d"
+  },
+  {
+    "id": "satcom-guru-848",
+    "title": "Security and Phased Arrays - PP848 and PP792",
+    "publisher": "Peter Lemme, Satcom Guru",
+    "url": "https://www.satcom.guru/2016/06/security-and-phased-arrays-pp848-and.html",
+    "published": "2016-06-24",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs on KRFU, KANDU, swept volume and radome",
+    "values": [
+      {
+        "quantity": "Distance of the radio unit from the passages through the skin",
+        "value": "within 1",
+        "unit": "m",
+        "note": "published"
+      }
+    ],
+    "definition": "\"The ARINC 791 KRFU normally is installed within one meter of the antenna RF bulkhead penetrations\". The radome is there \"to seal the space from the environment, to divert lightning, to sustain impacts from foreign objects, to not build up ice, and to minimize drag\". \"Only two fittings take longitudinal loads, only two fittings take lateral loads, all fittings take loads in the up direction.\"",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "A blog, not the standard."
+    ],
+    "verifiedBy": "Page opened, text read",
+    "sha256": "c2c9aa87dc6fdd13fad776c08517e7a4c7b78bf57bb99988f68596cfb1558f02"
+  },
+  {
+    "id": "satcom-guru-aperture",
+    "title": "Aero Antennas - Bigger is Better",
+    "publisher": "Peter Lemme, Satcom Guru",
+    "url": "https://www.satcom.guru/2016/04/aero-antennas-bigger-is-better.html",
+    "published": "2016-04",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs on multi-gimbal and flat panel antennas",
+    "values": [
+      {
+        "quantity": "Aperture of antennas with two axes on the fuselage",
+        "value": "762 to 914 wide, 152 to 203 high",
+        "unit": "mm",
+        "note": "published, 30 to 36 in by 6 to 8 in"
+      },
+      {
+        "quantity": "Lowest elevation expected for a fixed flat panel of 24, 30 and 42 in",
+        "value": "15, 10, 5",
+        "unit": "degree",
+        "note": "estimate of the author"
+      }
+    ],
+    "definition": "Antennas with two axes work alike in all directions and are \"especially useful when the satellite is very low towards the horizon\". Fixed flat panels \"shrink in effective area as a satellite moves towards the horizon (scan loss)\".",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Estimates of one expert, for one kind of satellite link."
+    ],
+    "verifiedBy": "Page opened, text read",
+    "sha256": "792da495b13552d7693d5bef1e7a86dcaccfdb626fb06a5993f861c9791be575"
+  },
+  {
+    "id": "thinkom-ku3030",
+    "title": "ThinAir Ku3030, data sheet TAKu3030Rev1025",
+    "publisher": "ThinKom Solutions, Inc.",
+    "url": "https://cdn.prod.website-files.com/659db6d1bab9d5f5fd782160/6902948be4c3b06ab1a1933e_TAKu3030Rev1025.pdf",
+    "published": "2025-10",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2, table of sizes and drawing",
+    "values": [
+      {
+        "quantity": "Radio unit (KRFU)",
+        "value": "457 x 229 x 76, 6.8 kg",
+        "unit": "mm",
+        "note": "published, 18 x 9 x 3 in, 15 lb"
+      },
+      {
+        "quantity": "Antenna control and power unit (KANDU)",
+        "value": "457 x 229 x 140, 7.7 kg",
+        "unit": "mm",
+        "note": "published, 18 x 9 x 5.5 in, 17 lb"
+      },
+      {
+        "quantity": "One of two round antennas",
+        "value": "907 x 907 x 107, 37 kg",
+        "unit": "mm",
+        "note": "published, 35.7 x 35.7 x 4.2 in, 81 and 83 lb"
+      },
+      {
+        "quantity": "Elevation coverage",
+        "value": "+7.5 to +90",
+        "unit": "degree",
+        "note": "published, depends on the network"
+      }
+    ],
+    "definition": "A third kind: low round antennas whose plates turn by motors. Sold as \"phased array\", but it moves.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "One product."
+    ],
+    "verifiedBy": "PDF opened, text read, page 2 looked at",
+    "sha256": "c74ba3607d263bb92895b6eb48f7b7f47c2b8bc9fbe02f72a984de3c59d52312"
+  },
+  {
+    "id": "thinkom-ka2517",
+    "title": "ThinAir Ka2517, data sheet TAKa2517Rev 10/24",
+    "publisher": "ThinKom Solutions, Inc.",
+    "url": "https://cdn.prod.website-files.com/659db6d1bab9d5f5fd782160/670d5e3e70b496905ad3fe0e_ThinAir%20Ka2517%20Datasheet_Oct%202024.pdf",
+    "published": "2024-10",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2",
+    "values": [
+      {
+        "quantity": "Outside equipment, length x width x height above the crown",
+        "value": "88 x 43 x 7 in, given as 2.8 x 1.1 x 0.2 m",
+        "unit": "",
+        "note": "published"
+      },
+      {
+        "quantity": "Whole system with antenna, KANDU, KRFU, radome, adapter plate and fairing",
+        "value": 133,
+        "unit": "kg",
+        "note": "published, 294 lb"
+      },
+      {
+        "quantity": "Orbits",
+        "value": "LEO, MEO, GEO, HEO",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Motors turn the plates of this antenna, and it is offered for satellites in every orbit. It shows that moving antennas are not only for geostationary satellites.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Length is inconsistent in the sheet: 88 in are 2.24 m, not 2.8 m.",
+      "Data rates are advertised."
+    ],
+    "verifiedBy": "PDF opened, text read",
+    "sha256": "f9be25cb43b0d28760a28fcc32b8642288d8da5f1c9c6566551d98b7fcb26dfb"
+  },
+  {
+    "id": "thinkom-ifc",
+    "title": "Commercial Inflight Connectivity, product page",
+    "publisher": "ThinKom Solutions, Inc.",
+    "url": "https://www.thinkom.com/commercial-ifc-antennas",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Section \"About VICTS\"",
+    "values": [
+      {
+        "quantity": "Drive",
+        "value": "\"high-torque brushless DC motors\"",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Says that the antenna uses motors and that key electronics stand in the cabin.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Marketing page."
+    ],
+    "verifiedBy": "Page opened",
+    "sha256": "8491279e46ec9b4c8b29edd342a5dc3f97d9175d237f3756131e9b4d30f3cc43"
+  },
+  {
+    "id": "fcc-da-11-1480",
+    "title": "Panasonic Avionics Corporation, Order and Authorization, DA 11-1480",
+    "publisher": "Federal Communications Commission (FCC), International Bureau",
+    "url": "https://docs.fcc.gov/public/attachments/DA-11-1480A1.pdf",
+    "published": "2011-08-31",
+    "retrieved": "2026-12-16",
+    "locator": "Pages 3 and 4, note 15 and text",
+    "values": [
+      {
+        "quantity": "Tracking rate in azimuth",
+        "value": 40,
+        "unit": "degree per second",
+        "note": "stated by the applicant"
+      },
+      {
+        "quantity": "Tracking rate in elevation",
+        "value": 25,
+        "unit": "degree per second",
+        "note": "stated by the applicant"
+      },
+      {
+        "quantity": "Transmission stops if the pointing error exceeds 0.5 degree, within",
+        "value": 100,
+        "unit": "ms",
+        "note": "stated by the applicant"
+      }
+    ],
+    "definition": "\"The antenna is a mechanically-steered cassegrain antenna ... The antenna controller uses aircraft attitude data, location data, and satellite coordinates to continuously generate steering commands for antenna elevation, azimuth, and polarization. A local inertial sensor on the antenna base plate compensates for possible aircraft inertial navigation system errors\".",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "An antenna of the years after 2000, with a small reflector and not a flat panel.",
+      "Date taken from the properties of the PDF."
+    ],
+    "verifiedBy": "PDF opened, text read",
+    "sha256": "c933033f971eb783ceb0ebc0edfbbc0db8983b8eb4506b4480c8089d819498e4"
+  },
+  {
+    "id": "us-8760354",
+    "title": "US 8,760,354 B2, Communication system with broadband antenna",
+    "publisher": "AeroSat Corporation (patent, read on Google Patents)",
+    "url": "https://patents.google.com/patent/US8760354B2/en",
+    "published": "2014-06-24",
+    "retrieved": "2026-12-16",
+    "locator": "Passages on figures 1A, 1B, 3, 14 and 20",
+    "values": [
+      {
+        "quantity": "Range in elevation",
+        "value": "about -10 to +90",
+        "unit": "degree",
+        "note": "published"
+      }
+    ],
+    "definition": "A rotary joint and a slip ring carry radio signals, power and control between the moving part and the aircraft, so that the antenna can turn without end. An azimuth motor and an elevation motor move the array. Radomes are laminates of quartz or glass fibre with resin, with honeycomb or foam. After work below the radome \"the radome has to be reattached and the radome seal cured for several hours\".",
+    "license": "Patent text, freely readable",
+    "redistributable": false,
+    "limitations": [
+      "A patent describes possible designs, not a certain product.",
+      "Publication date as shown by the number; not checked in the register."
+    ],
+    "verifiedBy": "Page opened, passages read",
+    "sha256": "afef0ff1932c800832987e4c9fbb14be06409e2e9ec787e9ddf0ebb4ca2da6df"
+  },
+  {
+    "id": "faa-ad-2021-17-08",
+    "title": "Airworthiness Directive 2021-17-08, The Boeing Company Airplanes (86 FR 45855)",
+    "publisher": "Federal Aviation Administration (FAA), copy of the Civil Aviation Safety Authority, Australia",
+    "url": "https://services.casa.gov.au/airworth/airwd/ADfiles/OVER/B737/2021-17-08.pdf",
+    "published": "2021-08-17",
+    "retrieved": "2026-12-16",
+    "locator": "Summary and Background, pages 1 to 3",
+    "values": [
+      {
+        "quantity": "Work to remove radome, antenna and structure and to close the skin",
+        "value": 24,
+        "unit": "work-hours",
+        "note": "estimate of the FAA"
+      }
+    ],
+    "definition": "Fittings \"provide attachment between the radome and fuselage\". Names the parts of such an installation: radome, antenna, adapter ring, fittings, external and feed-through doublers, intercostals, frames. If fittings fail, the radome and antenna could be lost and damage the tail.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Concerns one installation on one narrow-body type."
+    ],
+    "verifiedBy": "PDF opened, text read",
+    "sha256": "d364696859707c4c6ffbe0ea398e51fbd7bab1fad599cffd3f1b12a2eb65420d"
+  },
+  {
+    "id": "cfr-14-25-581",
+    "title": "14 CFR 25.581, Lightning protection",
+    "publisher": "United States, Electronic Code of Federal Regulations",
+    "url": "https://www.ecfr.gov/current/title-14/section-25.581",
+    "published": "1970-04-08",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph (c)",
+    "values": [],
+    "definition": "Nonmetallic parts must be designed to minimise the effect of a strike or must have \"acceptable means of diverting the resulting electrical current\".",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Does not prescribe strips."
+    ],
+    "verifiedBy": "Text of 1 December 2026 read through the eCFR interface"
+  },
+  {
+    "id": "airbus-a350-acap",
+    "title": "A350 Aircraft Characteristics - Airport and Maintenance Planning",
+    "publisher": "Airbus S.A.S.",
+    "url": "https://aircraft.airbus.com/en/customer-care/fleet-wide-care/airport-operations-and-aircraft-characteristics/aircraft-characteristics",
+    "published": "2026-07-01",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2-11-0, figure 2-11-0-991-001-A01 (PDF page 182)",
+    "values": [
+      {
+        "quantity": "Place of the optional Ku/Ka-band antenna, share of the length behind the nose",
+        "value": 0.697,
+        "unit": "",
+        "note": "measured by us in the drawing"
+      },
+      {
+        "quantity": "The same place on an aircraft of 63 m",
+        "value": 43.9,
+        "unit": "m behind the nose",
+        "note": "calculated by us"
+      }
+    ],
+    "definition": "Drawing of all antennas and probes. The antenna for passengers is marked \"KU-KA (OPTIONAL)\". The same figure shows satellite, GNSS, VHF, ADF, HF, TCAS and other antennas.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Holds for this type. Other types and later installations have it elsewhere on the crown.",
+      "Copy fetched by another agent of this project (.work/part-06/dl-d/a350); the address is the maker's page for these manuals. We opened it: it links to the PDF at https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf."
+    ],
+    "verifiedBy": "PDF opened, page looked at, leader line measured",
+    "sha256": "6215b841fa8acf5a47411a7cc3654b3feb070892c572db68a4bde8403a4292f0"
+  },
+  {
+    "id": "ntsb-air-14-01",
+    "title": "Auxiliary Power Unit Battery Fire, Japan Airlines Boeing 787-8, Boston, 7 January 2013, AIR-14/01",
+    "publisher": "National Transportation Safety Board (NTSB)",
+    "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR1401.pdf",
+    "published": "2014-11-21",
+    "retrieved": "2026-12-16",
+    "locator": "PDF page 18",
+    "values": [],
+    "definition": "\"The aft E/E bay is an electrical equipment compartment located aft of the main landing gear and beneath approximately the third set of cabin doors\". A second bay is in the front.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Shows that a wide-body can have such a bay there. It does not say that Wi-Fi equipment stands in it."
+    ],
+    "verifiedBy": "PDF opened, passage read",
+    "sha256": "95e54d9906d739cc663f2219d9b5385c8e003b2dfffe63372e6b4d910a7c4c57"
+  },
+  {
+    "id": "kontron-a201",
+    "title": "Cab-n-Connect A201, data sheet",
+    "publisher": "Kontron",
+    "url": "https://www.kontron.com/downloads/datasheets/c/cab_n_connect_a201_datasheet.pdf",
+    "published": "2023-05-22",
+    "retrieved": "2026-12-16",
+    "locator": "\"Technical information\"",
+    "values": [
+      {
+        "quantity": "Size (H x W x D)",
+        "value": "74 x 254 x 203",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass",
+        "value": 2,
+        "unit": "kg",
+        "note": "published"
+      },
+      {
+        "quantity": "Power",
+        "value": 25,
+        "unit": "W",
+        "note": "published, nominal"
+      },
+      {
+        "quantity": "Devices",
+        "value": "256 per radio, 512 in all",
+        "unit": "",
+        "note": "published for the sister model A200"
+      }
+    ],
+    "definition": "Cabin wireless access point for IEEE 802.11ax (Wi-Fi 6), built to ARINC 628, with 7 antennas inside the housing. One access point can be chained to the next.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Says nothing about the number per aircraft.",
+      "Date taken from the properties of the PDF."
+    ],
+    "verifiedBy": "PDF opened, text read",
+    "sha256": "2a615c2a95a466da0d4f061d865576d9719b106aaa9b7eda007bab3b36c32605"
+  },
+  {
+    "id": "kontron-4608",
+    "title": "ACE Flight 4608, data sheet",
+    "publisher": "Kontron",
+    "url": "https://www.kontron.com/downloads/datasheets/a/ace_flight_4608_datasheet.pdf",
+    "published": "2023-05-22",
+    "retrieved": "2026-12-16",
+    "locator": "\"Technical information\"",
+    "values": [
+      {
+        "quantity": "Size of an ARINC 600 4 MCU box (W x H x D)",
+        "value": "124 x 194 x 322",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Mass",
+        "value": 5.6,
+        "unit": "kg",
+        "note": "published, 12.4 lb"
+      }
+    ],
+    "definition": "Server with a network switch for the cabin. Air flows through it from the rack.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "One product."
+    ],
+    "verifiedBy": "PDF opened, text read",
+    "sha256": "0f5f08c4b5b7c90c3950a4bc4bf8db324ea6d11c6a995247bd049343570f430f"
+  },
+  {
+    "id": "kontron-4780",
+    "title": "ACE Flight 4780 MODMAN, data sheet",
+    "publisher": "Kontron",
+    "url": "https://www.kontron.com/downloads/datasheets/a/ace_flight_4780_datasheet.pdf",
+    "published": "2023-05-22",
+    "retrieved": "2026-12-16",
+    "locator": "\"Technical information\"",
+    "values": [
+      {
+        "quantity": "Mass",
+        "value": 6.5,
+        "unit": "kg",
+        "note": "published, 14.4 lb"
+      },
+      {
+        "quantity": "Power",
+        "value": 100,
+        "unit": "W",
+        "note": "published, nominal"
+      },
+      {
+        "quantity": "Form",
+        "value": "ARINC 600 4 MCU",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Modem manager to ARINC 791: satellite modem, processor and network switch in one box.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "One product. It joins two steps of our story in one box."
+    ],
+    "verifiedBy": "PDF opened, text read",
+    "sha256": "38b06c9905e6e0aa752b76feecb2125b86d049af00ffc609a0715d6932f4c67d"
+  },
+  {
+    "id": "hughes-fdx",
+    "title": "Gogo Galileo Electronically Steered Antenna (ESA), product page",
+    "publisher": "Hughes Network Systems",
+    "url": "https://hughes.com/uk/solutions/network-security-services/defence-communication-network/gogo-galileo-esa",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Lists below \"FDX\" and \"HDX\"",
+    "values": [
+      {
+        "quantity": "Larger antenna (L x W x H)",
+        "value": "762 x 625 x 53",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Larger antenna, mass",
+        "value": 20.4,
+        "unit": "kg",
+        "note": "published"
+      },
+      {
+        "quantity": "Larger antenna, maximum power",
+        "value": 350,
+        "unit": "W",
+        "note": "published"
+      },
+      {
+        "quantity": "Smaller antenna (L x W x H)",
+        "value": "610 x 300 x 53",
+        "unit": "mm",
+        "note": "published"
+      },
+      {
+        "quantity": "Smaller antenna, mass",
+        "value": 9.8,
+        "unit": "kg",
+        "note": "published"
+      }
+    ],
+    "definition": "Electronically steered flat antennas on the fuselage. A dealer's copy of the operator's data sheet says that the housing holds antenna, modem, power supply, GPS and radome.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Made for business aircraft, for satellites in low orbits.",
+      "The dealer's sheet gives 330 W and 18.1 to 20.4 kg for the larger one."
+    ],
+    "verifiedBy": "Page opened, text read; dealer sheet opened too",
+    "sha256": "cc6dadce1044fcced40eceb312925a524ac96b31d0440fc51196fd3c9d76ad1d"
+  },
+  {
+    "id": "ses-esa",
+    "title": "Onboard Solutions, and interview on the electronically steered antenna",
+    "publisher": "SES (formerly Intelsat)",
+    "url": "https://www.ses.com/solutions/aviation/onboard-solutions",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph on the ESA antenna; second page: https://www.ses.com/insights/blog/ball-aerospaces-groundbreaking-esa-technology-brings-multiorbit-capabilities",
+    "values": [
+      {
+        "quantity": "Height",
+        "value": "less than 76",
+        "unit": "mm",
+        "note": "advertised, \"less than three inches tall\""
+      },
+      {
+        "quantity": "Mass",
+        "value": "less than 64",
+        "unit": "kg",
+        "note": "advertised, \"less than 140 pounds\""
+      },
+      {
+        "quantity": "Elements",
+        "value": "\"thousands of tiny antennas\"",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Electronically steered antenna for airliners. It works \"between LEO and GEO satellites\" and can be ordered from the factory for several wide-body types.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "A press text of 2023 gave 3.5 in and 90 lb for a test antenna (satellitetoday.com, 28 February 2023).",
+      "No length and width."
+    ],
+    "verifiedBy": "Both pages opened, text read",
+    "sha256": "ebaca834cf7fdf76aaf07f23404f86a2bb21b315132a326aaeb9b0dbc4b08246"
+  },
+  {
+    "id": "hughes-dual-esa",
+    "title": "Hughes Fusion IFC Enhanced with Simultaneous Multi-LEO Antenna System, press release",
+    "publisher": "Hughes Network Systems",
+    "url": "https://www.hughes.com/resources/press-releases/hughes-fusion-ifc-enhanced-with-simultaneous-multi-leo-antenna-system",
+    "published": "2026-04-13",
+    "retrieved": "2026-12-16",
+    "locator": "First and last paragraphs",
+    "values": [
+      {
+        "quantity": "Antennas of this kind built and shipped",
+        "value": "more than 700",
+        "unit": "antennas",
+        "note": "stated by the maker, April 2026"
+      }
+    ],
+    "definition": "One installation with two electronically steered antennas for two frequency bands.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Number of one maker, not of aircraft in service."
+    ],
+    "verifiedBy": "Page opened, text read",
+    "sha256": "fa89ba2d7af5349bb3c99bd903016e901ca2cd7f5b6ec649da813e43fe701a3d"
+  },
+  {
+    "id": "ecc-report-233",
+    "title": "ECC Report 233, Adjacent band compatibility studies for aeronautical CGC systems operating in the bands 1980-2010 MHz and 2170-2200 MHz",
+    "publisher": "Electronic Communications Committee (ECC) of CEPT",
+    "url": "https://docdb.cept.org/download/1208",
+    "published": "2015-05",
+    "retrieved": "2026-12-16",
+    "locator": "Table 5 (page 14), Table 6 (page 15), Table 8 (page 17)",
+    "values": [
+      {
+        "quantity": "Cell radius of ground stations for aircraft",
+        "value": "70 to 150, typical 90",
+        "unit": "km",
+        "note": "planning assumption"
+      },
+      {
+        "quantity": "Height of the antenna on the ground",
+        "value": "25 to 50",
+        "unit": "m",
+        "note": "planning assumption"
+      },
+      {
+        "quantity": "Tilt of the antenna",
+        "value": "10, upwards",
+        "unit": "degree",
+        "note": "planning assumption"
+      },
+      {
+        "quantity": "Sectors",
+        "value": 3,
+        "unit": "sectors of 120 degrees",
+        "note": "planning assumption"
+      },
+      {
+        "quantity": "Antenna on the aircraft",
+        "value": "omnidirectional, like a monopole, 3 dBi",
+        "unit": "",
+        "note": "planning assumption"
+      }
+    ],
+    "definition": "Parameters of the European system that joins ground stations with a satellite. Aircraft send at 1980-2010 MHz and receive at 2170-2200 MHz.",
+    "license": "Free to download; copyright ECC",
+    "redistributable": false,
+    "limitations": [
+      "Assumptions for interference studies before the network was built. Not a measurement of coverage."
+    ],
+    "verifiedBy": "PDF opened, tables read",
+    "sha256": "ea95563b1dbbf3e9eb9cc71edb4bbfa3418e6ccb60c2554d3d7b82ed4b85f84f"
+  },
+  {
+    "id": "ecc-report-214",
+    "title": "ECC Report 214, Broadband Direct-Air-to-Ground Communications (DA2GC)",
+    "publisher": "Electronic Communications Committee (ECC) of CEPT",
+    "url": "https://docdb.cept.org/download/1156",
+    "published": "2014-05-30",
+    "retrieved": "2026-12-16",
+    "locator": "PDF pages 21, 23, 24, 27, 52 to 54, 61, 62",
+    "values": [
+      {
+        "quantity": "Distance between the two sites of the test flight",
+        "value": "about 100",
+        "unit": "km",
+        "note": "measured set-up, Germany"
+      },
+      {
+        "quantity": "Longest connection in the test",
+        "value": 110,
+        "unit": "km",
+        "note": "measured, limited by the settings"
+      },
+      {
+        "quantity": "Handovers between antenna sectors in the demonstration flight",
+        "value": 30,
+        "unit": "handovers",
+        "note": "measured, October 2012"
+      },
+      {
+        "quantity": "Round trip time in the demonstration",
+        "value": "50 to 60",
+        "unit": "ms",
+        "note": "measured"
+      },
+      {
+        "quantity": "Ground stations for Europe, first stage",
+        "value": "200 to 250",
+        "unit": "stations",
+        "note": "plan of 2014"
+      },
+      {
+        "quantity": "Cell radius of another proposed system",
+        "value": "140, over 250 above the sea with directional antennas",
+        "unit": "km",
+        "note": "simulation"
+      },
+      {
+        "quantity": "Reach of one ground station in Canada",
+        "value": 480,
+        "unit": "km",
+        "note": "expectation, for an aircraft at 13,700 m"
+      }
+    ],
+    "definition": "Describes systems, trials and the situation in several countries. Test aircraft: two antennas below the fuselage. Antennas on the ground are tilted up for aircraft between 3 and 12 km.",
+    "license": "Free to download; copyright ECC",
+    "redistributable": false,
+    "limitations": [
+      "State of 2014. Several of the systems were never built."
+    ],
+    "verifiedBy": "PDF opened, passages read",
+    "sha256": "33fa10352894ff1b1c25058d1dadc26b67ef7b77f98afc791ebde4ec9d795b07"
+  },
+  {
+    "id": "cfr-47-22g",
+    "title": "47 CFR Part 22 Subpart G, Commercial Aviation Air-Ground Systems (22.857, 22.867)",
+    "publisher": "United States, Electronic Code of Federal Regulations",
+    "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-22/subpart-G",
+    "published": "2005-04-13",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 22.857 and 22.867",
+    "values": [
+      {
+        "quantity": "Frequencies",
+        "value": "849-851 and 894-896",
+        "unit": "MHz",
+        "note": "rule"
+      },
+      {
+        "quantity": "Largest radiated power, aircraft",
+        "value": 12,
+        "unit": "W ERP",
+        "note": "rule"
+      },
+      {
+        "quantity": "Largest radiated power, ground station",
+        "value": 500,
+        "unit": "W ERP",
+        "note": "rule"
+      }
+    ],
+    "definition": "Own frequencies for links between ground stations and aircraft in the United States.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Other bands are used as well."
+    ],
+    "verifiedBy": "Text of 1 December 2026 read through the eCFR interface",
+    "sha256": "f94386571fbaf743b0bf0476d3e7a404905ef5abeff5cdc7d3d6eba56b027cbb"
+  },
+  {
+    "id": "cfr-47-22-925",
+    "title": "47 CFR 22.925, Prohibition on airborne operation of cellular telephones",
+    "publisher": "United States, Electronic Code of Federal Regulations",
+    "url": "https://www.ecfr.gov/current/title-47/section-22.925",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Whole section",
+    "values": [],
+    "definition": "\"Cellular telephones installed in or carried aboard airplanes ... must not be operated while such aircraft are airborne\".",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "United States. Other countries have other rules."
+    ],
+    "verifiedBy": "Text of 1 December 2026 read through the eCFR interface"
+  },
+  {
+    "id": "faa-ac-91-21-1d",
+    "title": "Advisory Circular 91.21-1D, Use of Portable Electronic Devices Aboard Aircraft",
+    "publisher": "Federal Aviation Administration (FAA)",
+    "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91.21-1D.pdf",
+    "published": "2017-10",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 9.1 and 9.2",
+    "values": [],
+    "definition": "Operators should tell passengers to switch off the cellular function or to use airplane mode.",
+    "license": "Work of the United States government, public domain in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Date from the properties of the PDF (31 October 2017)."
+    ],
+    "verifiedBy": "PDF opened, passage read",
+    "sha256": "7cc4ee1da7cec1f66bf4c6d50407675be1b9ec99c77c7ddfc27a25ca674e7c0e"
+  },
+  {
+    "id": "gogo-l5",
+    "title": "AVANCE L5 and LX5, data sheets of 2025",
+    "publisher": "Gogo Business Aviation, copies of a dealer (ACI Jet)",
+    "url": "https://mro.acijet.com/wp-content/uploads/Data-sheet-Gogo-AVANCE-LX5.pdf",
+    "published": "2025-05-05",
+    "retrieved": "2026-12-16",
+    "locator": "\"Specifications\"; also Data-sheet-Gogo-AVANCE-L5.pdf and Data-sheet-Gogo-AVANCE-L3.pdf at the same address",
+    "values": [
+      {
+        "quantity": "Belly antenna, multi-band (L x W x H)",
+        "value": "383 x 115 x 198",
+        "unit": "mm",
+        "note": "published, 15.07 x 4.52 x 7.79 in"
+      },
+      {
+        "quantity": "Its mass",
+        "value": 2.7,
+        "unit": "kg",
+        "note": "published, 6.0 lb"
+      },
+      {
+        "quantity": "Smaller belly antenna (L x W x H)",
+        "value": "150 x 107 x 165",
+        "unit": "mm",
+        "note": "published, 5.9 x 4.2 x 6.5 in"
+      },
+      {
+        "quantity": "Number per aircraft",
+        "value": 2,
+        "unit": "antennas",
+        "note": "published"
+      },
+      {
+        "quantity": "Place of the smaller antennas",
+        "value": "forward and rear positions on the fuselage",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "Equipment for business aircraft that use towers on the ground.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Business aircraft. Belly antennas of airliners may differ."
+    ],
+    "verifiedBy": "Three PDFs opened, text read",
+    "sha256": "d17eefc3c0116183f94663829d26d4039c6ccc7feafb24041dc1e016a2bf44b8"
+  },
+  {
+    "id": "gogo-atg",
+    "title": "ATG Network, and AVANCE, product pages",
+    "publisher": "Gogo Inc.",
+    "url": "https://www.gogoair.com/solutions/atg-network",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Headline and \"Highlights\"; second page https://www.gogoair.com/solutions/avance",
+    "values": [
+      {
+        "quantity": "Coverage",
+        "value": "contiguous United States, parts of Canada and Alaska",
+        "unit": "",
+        "note": "advertised"
+      },
+      {
+        "quantity": "Peak rate of the newer network",
+        "value": 80,
+        "unit": "Mbps",
+        "note": "advertised"
+      }
+    ],
+    "definition": "The network of towers for aircraft in North America, as offered in December 2026. \"1 LRU, 2 belly-mounted antennas.\"",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "The provider's own words."
+    ],
+    "verifiedBy": "Both pages opened",
+    "sha256": "813bb19266a7363d0efd381c39311ee7bb80cb92ee1a482b3c11466bf8e1b6af"
+  },
+  {
+    "id": "gogo-q3-2026",
+    "title": "Gogo Announces Third Quarter Results, press release",
+    "publisher": "Gogo Inc., GlobeNewswire, copy at MENAFN",
+    "url": "https://menafn.com/1111925727/Gogo-Announces-Third-Quarter-Results",
+    "published": "2026-11-06",
+    "retrieved": "2026-12-16",
+    "locator": "Tables \"ATG aircraft online\"",
+    "values": [
+      {
+        "quantity": "Business aircraft using the North American towers",
+        "value": 5399,
+        "unit": "aircraft",
+        "note": "reported by the company, 30 September 2026"
+      },
+      {
+        "quantity": "The same a year before",
+        "value": 6529,
+        "unit": "aircraft",
+        "note": "reported by the company"
+      },
+      {
+        "quantity": "Of these on the newer network",
+        "value": 94,
+        "unit": "aircraft",
+        "note": "reported by the company, 30 September 2026"
+      }
+    ],
+    "definition": "Aircraft of business aviation for which the service was provided in the last month of the quarter. The licences for the frequencies were renewed until 2036.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Leaves out airliners and government aircraft.",
+      "ir.gogoair.com and sec.gov refused our automatic request, so the copy was read."
+    ],
+    "verifiedBy": "Page opened, table read",
+    "sha256": "c41b946fc07eafe96389220ddbcd78ad3730d3d83b0c3d37b3a465991a961984"
+  },
+  {
+    "id": "viasat-ean",
+    "title": "European Aviation Network, product pages",
+    "publisher": "Viasat, Inc.",
+    "url": "https://www.viasat.com/aviation/commercial-aviation/in-flight-connectivity/ean/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "\"Proven on over 300 aircraft\"; second page .../ean/built-for-europe/",
+    "values": [
+      {
+        "quantity": "Aircraft",
+        "value": "over 300",
+        "unit": "aircraft",
+        "note": "advertised, page of December 2026"
+      },
+      {
+        "quantity": "Sectors per mast",
+        "value": 3,
+        "unit": "sectors",
+        "note": "published"
+      }
+    ],
+    "definition": "\"Integrates Viasat's S-band satellite coverage with Deutsche Telekom's ground network\". Offered in December 2026 for Europe and adjacent seas.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "The provider's own words. One of its largest users announced in November 2025 that it will change to satellites (title of a trade article; the site refused our request)."
+    ],
+    "verifiedBy": "Both pages opened",
+    "sha256": "51b41fb7bcfcedfc9b16a71addfee52979aa0aec69753e8a140ccc008e21bd5f"
+  },
+  {
+    "id": "skyfive-kazakhstan",
+    "title": "SkyFive and Freedom Telecom to deploy Air-to-Ground network in Kazakhstan, and news list",
+    "publisher": "SkyFive AG",
+    "url": "https://www.skyfive.world/en/news/publication/sky-five-and-freedom-telecom-to-deploy-air-to-ground-network-in-kazakhstan",
+    "published": "2025-04-03",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraphs; news list at https://www.skyfive.world/",
+    "values": [],
+    "definition": "Memorandum on a network in Kazakhstan. The news list also names a licence in India.",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "Plans. No proof of service was found."
+    ],
+    "verifiedBy": "Page opened",
+    "sha256": "ae8d5b1229d36f1b4e64a529c2c79c816f209022c54d4878fc0eedeead1b9885"
+  },
+  {
+    "id": "delta-wifi",
+    "title": "Onboard Wi-Fi, help page",
+    "publisher": "Delta Air Lines",
+    "url": "https://www.delta.com/us/en/onboard/inflight-entertainment/onboard-wifi",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "\"Why do I lose Wi-Fi coverage in some parts of the world?\", \"Wi-Fi Service by Aircraft\", terms",
+    "values": [],
+    "definition": "Lists gaps: \"Some domestic and trans-Pacific flights have a gap in coverage over Alaska\"; some countries allow no use below 10,000 feet or none at all in their airspace. The same aircraft types appear in both lists of services (717, CRJ-700, CRJ-900, ERJ-170, ERJ-175) during the change of equipment. Terms name \"network changes, aircraft and network traffic volume, service outages, technical limitations, signal strength\".",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "One airline, page of December 2026. An example, not a rule."
+    ],
+    "verifiedBy": "Page opened, text read",
+    "sha256": "44beb3d5654f03173fe959716f514bf88879312cdbfc7062f17b71c636d59d7c"
+  },
+  {
+    "id": "starlink-aviation",
+    "title": "Starlink Business, Aviation, product page",
+    "publisher": "SpaceX",
+    "url": "https://www.starlink.com/business/aviation",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Plans and \"Laser mesh network\"",
+    "values": [],
+    "definition": "Plans differ in speed limits and coverage: over land and near coasts only, one region, or worldwide with oceans. \"Speeds referenced are maximum available speeds, are not guaranteed, and will be slower during times of congestion.\"",
+    "license": "Copyright of the publisher. Figures and short quotations only.",
+    "redistributable": false,
+    "limitations": [
+      "The provider's own words. Gives no size of the antenna."
+    ],
+    "verifiedBy": "Page opened in a browser",
+    "sha256": "a7dccbbc51b83019bccefa93eb6f9331d0b44e600af24a3a9dd622a9151912a3"
+  }
+]

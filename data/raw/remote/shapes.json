@@ -1,0 +1,1864 @@
+{
+  "title": "Shapes and dimensions for the models of Part 06",
+  "status": "version 3: all sections, 2026-12-16",
+  "retrieved": "2026-12-16",
+  "sourceFile": "data/sources/remote-shapes.json",
+  "note": "Every row names its source. 'modelling-decision' marks a value that we chose, averaged, derived or estimated from photographs: it is not a published measurement. The aircraft, ship, satellites, cabin and station are invented. Lengths in metres unless a unit is given.",
+  "changes": [
+    "version 1: aircraft only",
+    "version 2: cabin added, sources of the fan added. Aircraft tables unchanged",
+    "version 3: ship, satelliteDetails, groundStationDetails, cabinDetails, stationDetails, skyDetails, cloudDetails, seaDetails added. Aircraft and cabin tables unchanged"
+  ],
+  "aircraft": {
+    "name": "invented wide-body twin, no existing type",
+    "frame": {
+      "axes": "x forward, y up, z to the right (starboard). Metres",
+      "origin": "on the axis of the fuselage, halfway along its length",
+      "station": "s = metres behind the tip of the nose. x = 32.0 - s",
+      "attitude": "Axis of the fuselage horizontal. In cruise such aircraft fly about 2 degrees nose up (decision, see dimensions)"
+    },
+    "fuselage": {
+      "source": ["boeing-787-planning", "boeing-777x-planning", "airbus-a350-planning", "modelling-decision"],
+      "length": 64.0,
+      "width": 5.88,
+      "height": 6.02,
+      "how": "At each station the section is two half ellipses on one width: upper half from yMid to yCrown, lower half from yKeel to yMid. Exponent 2. Measured by us on the three-view drawings, then averaged. No value is that of an existing type. Weights nose 787-9 0.40, 777-9 0.30, A350-900 0.30; tail 0.40, 0.25, 0.35.",
+      "interpolation": "Monotone cubic (PCHIP) between stations. In the first 0.6 m interpolate over the square root of s, so that the tip is round.",
+      "columns": ["s", "x", "yCrown", "yKeel", "halfWidth", "yMid"],
+      "stations": [
+        [0, 32.0, -1.061, -1.061, 0.0, -1.061],
+        [0.02, 31.98, -0.983, -1.163, 0.1, -1.073],
+        [0.06, 31.94, -0.873, -1.295, 0.23, -1.084],
+        [0.12, 31.88, -0.775, -1.388, 0.321, -1.081],
+        [0.2, 31.8, -0.662, -1.484, 0.412, -1.073],
+        [0.3, 31.7, -0.535, -1.579, 0.501, -1.057],
+        [0.45, 31.55, -0.373, -1.69, 0.614, -1.031],
+        [0.6, 31.4, -0.243, -1.78, 0.717, -1.011],
+        [0.8, 31.2, -0.071, -1.876, 0.854, -0.974],
+        [1, 31.0, 0.099, -1.971, 0.965, -0.936],
+        [1.25, 30.75, 0.29, -2.066, 1.09, -0.888],
+        [1.5, 30.5, 0.502, -2.151, 1.207, -0.824],
+        [1.75, 30.25, 0.709, -2.223, 1.319, -0.757],
+        [2, 30.0, 0.919, -2.291, 1.423, -0.686],
+        [2.25, 29.75, 1.13, -2.355, 1.521, -0.613],
+        [2.5, 29.5, 1.332, -2.417, 1.61, -0.543],
+        [2.75, 29.25, 1.511, -2.475, 1.691, -0.482],
+        [3, 29.0, 1.662, -2.527, 1.767, -0.433],
+        [3.25, 28.75, 1.792, -2.575, 1.842, -0.391],
+        [3.5, 28.5, 1.907, -2.618, 1.916, -0.355],
+        [4, 28.0, 2.101, -2.694, 2.059, -0.297],
+        [4.5, 27.5, 2.264, -2.757, 2.188, -0.247],
+        [5, 27.0, 2.407, -2.81, 2.308, -0.201],
+        [5.5, 26.5, 2.531, -2.854, 2.416, -0.161],
+        [6, 26.0, 2.638, -2.892, 2.515, -0.127],
+        [6.5, 25.5, 2.725, -2.924, 2.607, -0.1],
+        [7, 25.0, 2.802, -2.952, 2.69, -0.075],
+        [7.5, 24.5, 2.867, -2.974, 2.765, -0.054],
+        [8, 24.0, 2.913, -2.989, 2.825, -0.038],
+        [8.5, 23.5, 2.947, -2.998, 2.869, -0.025],
+        [9, 23.0, 2.974, -3.004, 2.899, -0.015],
+        [10, 22.0, 3.007, -3.01, 2.926, -0.001],
+        [11, 21.0, 3.009, -3.01, 2.936, -0.0],
+        [12, 20.0, 3.01, -3.01, 2.94, -0.0],
+        [14, 18.0, 3.01, -3.01, 2.94, -0.0],
+        [18, 14.0, 3.01, -3.01, 2.94, 0.0],
+        [22, 10.0, 3.01, -3.01, 2.94, 0.0],
+        [26, 6.0, 3.01, -3.01, 2.94, 0.0],
+        [30, 2.0, 3.01, -3.01, 2.94, 0.0],
+        [34, -2.0, 3.01, -3.01, 2.94, 0.0],
+        [38, -6.0, 3.01, -3.01, 2.94, 0.0],
+        [42, -10.0, 3.01, -3.01, 2.94, 0.0],
+        [44, -12.0, 3.01, -2.999, 2.94, 0.005],
+        [45, -13.0, 3.01, -2.97, 2.94, 0.02],
+        [46, -14.0, 3.01, -2.943, 2.939, 0.033],
+        [47, -15.0, 3.006, -2.896, 2.923, 0.055],
+        [48, -16.0, 2.998, -2.796, 2.884, 0.101],
+        [49, -17.0, 2.984, -2.668, 2.83, 0.158],
+        [50, -18.0, 2.965, -2.505, 2.734, 0.23],
+        [51, -19.0, 2.931, -2.316, 2.637, 0.308],
+        [52, -20.0, 2.877, -2.129, 2.508, 0.374],
+        [53, -21.0, 2.823, -1.935, 2.361, 0.444],
+        [54, -22.0, 2.732, -1.724, 2.175, 0.504],
+        [55, -23.0, 2.636, -1.512, 1.976, 0.562],
+        [56, -24.0, 2.545, -1.285, 1.743, 0.63],
+        [57, -25.0, 2.445, -1.057, 1.492, 0.694],
+        [58, -26.0, 2.332, -0.819, 1.315, 0.756],
+        [59, -27.0, 2.219, -0.575, 1.198, 0.822],
+        [60, -28.0, 2.093, -0.32, 1.085, 0.887],
+        [61, -29.0, 1.946, -0.068, 0.912, 0.939],
+        [62, -30.0, 1.788, 0.186, 0.721, 0.987],
+        [62.6, -30.6, 1.646, 0.346, 0.572, 0.996],
+        [63.1, -31.1, 1.517, 0.481, 0.44, 0.999],
+        [63.5, -31.5, 1.424, 0.583, 0.339, 1.004],
+        [63.8, -31.8, 1.358, 0.654, 0.264, 1.006],
+        [64, -32.0, 1.315, 0.7, 0.212, 1.007]
+      ],
+      "barrel": {"sFrom": 12.0, "sTo": 43.0, "note": "Constant section between these stations"},
+      "tailEnd": {
+        "note": "The last station is open: exhaust of the auxiliary power unit, dark metal ring 0.05 m, hole about 0.40 m wide",
+        "source": "modelling-decision"
+      },
+      "radomeJoint": {
+        "s": 1.05,
+        "note": "Seam of the weather-radar radome, a ring of almost one plane, leaning by about 4 degrees. Drawings show it at 0.9 to 1.3 m",
+        "source": ["boeing-787-planning", "airbus-a350-planning", "modelling-decision"]
+      }
+    },
+    "bellyFairing": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "modelling-decision"],
+      "how": "Smooth body below the fuselage from under the wing nose to behind the wing. Flat bottom with rounded corners. It meets the wing root.",
+      "columns": ["s", "x", "yBottom", "halfWidth", "yTopAtSide"],
+      "stations": [
+        [19.6, 12.4, -3.0, 1.2, -2.7],
+        [20.4, 11.6, -3.06, 2.3, -2.05],
+        [21.4, 10.6, -3.12, 2.85, -1.65],
+        [22.6, 9.4, -3.19, 3.02, -1.15],
+        [24.5, 7.5, -3.26, 3.1, -0.95],
+        [27, 5, -3.3, 3.14, -0.95],
+        [30, 2, -3.32, 3.16, -1.0],
+        [33, -1, -3.32, 3.16, -1.1],
+        [35.5, -3.5, -3.28, 3.12, -1.3],
+        [37.5, -5.5, -3.2, 3.0, -1.55],
+        [39.2, -7.2, -3.1, 2.6, -1.95],
+        [40.6, -8.6, -3.02, 1.6, -2.5],
+        [41.3, -9.3, -3.0, 0.6, -2.9]
+      ]
+    },
+    "wing": {
+      "source": ["boeing-787-planning", "boeing-777x-planning", "airbus-a350-planning", "nasa-crm-geometry", "nasa-crm-airfoil", "modelling-decision"],
+      "span": 62.6,
+      "halfSpan": 31.3,
+      "how": "At each station scale the airfoil by chord, scale its thickness by tc / airfoilMaxThickness, turn it by twist (nose up positive) about 25 % of the chord, then place the 25 % point at (xQuarter, yQuarter, z). Planform measured by us on the three-view drawings, then averaged. no value is that of an existing type. Thickness and twist: NASA CRM at the same share of the half span.",
+      "shapes": "yQuarter is the shape on the drawings (parked). Add flexCruise for level flight. flexCruise may be multiplied by 0.9 to 1.1 for a slow movement of the wing.",
+      "columns": ["z", "eta", "sLeading", "sTrailing", "chord", "xLeading", "xQuarter", "yQuarter", "flexCruise", "tc", "twistDeg"],
+      "stations": [
+        [0, 0.0, 20.351, 34.83, 14.479, 11.649, 8.029, -1.62, 0.0, 0.154, 6.7],
+        [2.94, 0.094, 22.35, 34.85, 12.5, 9.65, 6.525, -1.4, 0.0, 0.1391, 4.57],
+        [4, 0.128, 23.071, 34.867, 11.796, 8.929, 5.98, -1.26, 0.001, 0.1324, 3.95],
+        [5, 0.16, 23.751, 34.89, 11.139, 8.249, 5.464, -1.093, 0.005, 0.1263, 3.47],
+        [6, 0.192, 24.431, 34.922, 10.491, 7.569, 4.947, -0.93, 0.011, 0.1212, 3.1],
+        [7, 0.224, 25.111, 34.965, 9.854, 6.889, 4.426, -0.782, 0.021, 0.1168, 2.68],
+        [8, 0.256, 25.791, 35.02, 9.229, 6.209, 3.902, -0.635, 0.034, 0.1131, 2.22],
+        [9, 0.288, 26.471, 35.101, 8.63, 5.529, 3.372, -0.492, 0.05, 0.11, 1.73],
+        [10.1, 0.323, 27.219, 35.235, 8.016, 4.781, 2.777, -0.34, 0.073, 0.1075, 1.26],
+        [11, 0.351, 27.831, 35.42, 7.589, 4.169, 2.272, -0.22, 0.094, 0.1059, 0.93],
+        [12, 0.383, 28.511, 35.69, 7.179, 3.489, 1.694, -0.092, 0.122, 0.1044, 0.63],
+        [13, 0.415, 29.191, 36.02, 6.829, 2.809, 1.102, 0.034, 0.153, 0.1031, 0.24],
+        [14, 0.447, 29.871, 36.41, 6.539, 2.129, 0.494, 0.16, 0.189, 0.1018, -0.22],
+        [16, 0.511, 31.231, 37.22, 5.989, 0.769, -0.728, 0.409, 0.272, 0.0997, -0.77],
+        [18, 0.575, 32.591, 38.03, 5.439, -0.591, -1.951, 0.655, 0.373, 0.0983, -1.09],
+        [20, 0.639, 33.951, 38.84, 4.889, -1.951, -3.173, 0.9, 0.49, 0.0971, -1.36],
+        [22, 0.703, 35.311, 39.65, 4.339, -3.311, -4.396, 1.144, 0.626, 0.0962, -1.61],
+        [24, 0.767, 36.671, 40.46, 3.789, -4.671, -5.618, 1.387, 0.779, 0.0957, -1.86],
+        [26, 0.831, 38.031, 41.27, 3.239, -6.031, -6.841, 1.628, 0.952, 0.0954, -2.15],
+        [27.6, 0.882, 39.119, 41.918, 2.799, -7.119, -7.819, 1.82, 1.103, 0.0952, -2.46],
+        [28.4, 0.907, 39.716, 42.281, 2.564, -7.716, -8.357, 1.943, 1.183, 0.0952, -2.66],
+        [29.1, 0.93, 40.395, 42.679, 2.284, -8.395, -8.966, 2.122, 1.256, 0.0951, -2.88],
+        [29.7, 0.949, 41.141, 43.091, 1.949, -9.141, -9.629, 2.344, 1.32, 0.0951, -3.09],
+        [30.2, 0.965, 41.901, 43.486, 1.585, -9.901, -10.297, 2.585, 1.375, 0.0951, -3.28],
+        [30.6, 0.978, 42.609, 43.839, 1.23, -10.609, -10.917, 2.818, 1.42, 0.095, -3.44],
+        [30.9, 0.987, 43.203, 44.125, 0.922, -11.203, -11.434, 3.017, 1.454, 0.095, -3.57],
+        [31.1, 0.994, 43.631, 44.327, 0.696, -11.631, -11.805, 3.162, 1.477, 0.095, -3.66],
+        [31.25, 0.998, 43.969, 44.483, 0.514, -11.969, -12.097, 3.278, 1.494, 0.095, -3.73],
+        [31.3, 1.0, 44.085, 44.536, 0.452, -12.085, -12.198, 3.318, 1.5, 0.095, -3.75]
+      ],
+      "sideOfBody": {"z": 2.94, "note": "The wing meets the fuselage here. Stations at z = 0 serve only for the centre section inside the fairing"},
+      "rootFillet": {"note": "Fillet between wing and fuselage, radius 0.35 m at the front to 0.9 m at the rear upper side", "source": "modelling-decision"},
+      "airfoil": {
+        "name": "CRM.65, sharp trailing edge",
+        "source": "nasa-crm-airfoil",
+        "columns": ["xc", "upper", "lower"],
+        "maxThickness": 0.11375,
+        "points": [
+          [0.0, 0.0, 0.0],
+          [0.0015, 0.00607, -0.00508],
+          [0.0062, 0.01203, -0.00995],
+          [0.0138, 0.01764, -0.01446],
+          [0.0245, 0.02287, -0.01859],
+          [0.0381, 0.02774, -0.02243],
+          [0.0545, 0.0323, -0.02603],
+          [0.0737, 0.03661, -0.02948],
+          [0.0955, 0.04071, -0.03281],
+          [0.1198, 0.04456, -0.03596],
+          [0.1464, 0.04817, -0.03892],
+          [0.1753, 0.05151, -0.04163],
+          [0.2061, 0.05459, -0.04403],
+          [0.2388, 0.05735, -0.04608],
+          [0.273, 0.05977, -0.04769],
+          [0.3087, 0.06179, -0.0488],
+          [0.3455, 0.06337, -0.04934],
+          [0.3833, 0.06445, -0.04923],
+          [0.4218, 0.06503, -0.04844],
+          [0.4608, 0.06512, -0.04695],
+          [0.5, 0.0647, -0.04471],
+          [0.5392, 0.06379, -0.04172],
+          [0.5782, 0.06239, -0.03796],
+          [0.6167, 0.06041, -0.0335],
+          [0.6545, 0.05786, -0.02842],
+          [0.6913, 0.05466, -0.0229],
+          [0.727, 0.05087, -0.01714],
+          [0.7612, 0.04659, -0.01144],
+          [0.7939, 0.04199, -0.00602],
+          [0.8247, 0.03731, -0.00115],
+          [0.8536, 0.03277, 0.00297],
+          [0.8802, 0.02852, 0.00615],
+          [0.9045, 0.02456, 0.00824],
+          [0.9263, 0.02078, 0.00918],
+          [0.9455, 0.01703, 0.00903],
+          [0.9619, 0.01326, 0.00796],
+          [0.9755, 0.00951, 0.00625],
+          [0.9862, 0.00603, 0.00421],
+          [0.9938, 0.00301, 0.00219],
+          [0.9985, 0.00082, 0.00063],
+          [1.0, 0.0, 0.0]
+        ],
+        "inboard": "Inboard of z = 8 m the real sections have less aft curvature. Blend 40 % of the CRM.65 camber away towards the side of the body (decision)."
+      },
+      "trailingEdgeThickness": {"value": 0.012, "unit": "m", "source": "modelling-decision"},
+      "tip": {"note": "The tip bends up and back. Close it with a half round of the local thickness. No upright winglet", "source": "modelling-decision"}
+    },
+    "wingMovables": {
+      "source": ["airbus-a350-planning", "modelling-decision"],
+      "note": "Lines on the surface, gap 0.012 m wide and 0.02 m deep. Distances are measured along the chord from the edges.",
+      "slats": {
+        "columns": ["zFrom", "zTo", "depthFrom", "depthTo"],
+        "rows": [
+          [3.9, 9.3, 1.1, 0.95],
+          [11.0, 14.6, 0.8, 0.68],
+          [14.65, 18.2, 0.68, 0.66],
+          [18.25, 21.8, 0.66, 0.6],
+          [21.85, 25.4, 0.6, 0.54],
+          [25.45, 27.6, 0.54, 0.5]
+        ],
+        "gapAtPylon": "No slat between z = 9.3 and 11.0"
+      },
+      "flaps": {"columns": ["zFrom", "zTo", "depthFrom", "depthTo"], "rows": [[3.2, 9.9, 1.55, 1.6], [10.0, 19.6, 1.6, 1.3]]},
+      "spoilers": {
+        "columns": ["zFrom", "zTo", "depthFrom", "depthTo", "aheadOfFlap"],
+        "rows": [
+          [3.9, 6.4, 0.85, 0.85, 0],
+          [6.5, 8.9, 0.85, 0.85, 0],
+          [10.6, 12.8, 0.85, 0.82, 0],
+          [12.85, 15.1, 0.82, 0.8, 0],
+          [15.15, 17.3, 0.8, 0.78, 0],
+          [17.35, 19.5, 0.78, 0.75, 0]
+        ]
+      },
+      "ailerons": {"columns": ["zFrom", "zTo", "depthFrom", "depthTo"], "rows": [[19.8, 23.6, 0.92, 0.82], [23.65, 27.4, 0.82, 0.68]]}
+    },
+    "flapTrackFairings": {
+      "source": ["airbus-a350-planning", "boeing-787-planning", "modelling-decision"],
+      "how": "Slender bodies under the wing, section an upright oval. They begin at sStart under the wing and end behind the trailing edge. Widest at 45 % of their length.",
+      "columns": ["z", "sStart", "sEnd", "width", "depthBelowWing"],
+      "rows": [[8.3, 31.2, 35.85, 0.56, 0.62], [13.2, 32.6, 37.15, 0.52, 0.58], [17.7, 34.6, 39.0, 0.46, 0.5]],
+      "note": "A350-900: three at 7.86, 12.75 and 17.02 m from the centre, ends 0.6 m behind the edge. 787-9: three at about 8.9, 14.7 and 19.0 m"
+    },
+    "tailplane": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "modelling-decision"],
+      "span": 19.4,
+      "how": "Symmetrical section, see tailSection. Whole surface turns about x = -27.2 for trim, so a dark slot of 0.02 m stays at its root.",
+      "columns": ["z", "sLeading", "sTrailing", "chord", "xLeading", "y", "tc"],
+      "stations": [
+        [0, 55.715, 61.556, 5.841, -23.715, 0.717, 0.105],
+        [1.2, 56.663, 61.991, 5.328, -24.663, 0.86, 0.1031],
+        [2, 57.295, 62.282, 4.986, -25.295, 0.955, 0.1019],
+        [3, 58.085, 62.645, 4.559, -26.085, 1.075, 0.1004],
+        [4, 58.875, 63.008, 4.133, -26.875, 1.194, 0.0988],
+        [5, 59.665, 63.37, 3.706, -27.665, 1.313, 0.0973],
+        [6, 60.455, 63.733, 3.279, -28.455, 1.432, 0.0957],
+        [7, 61.245, 64.097, 2.852, -29.245, 1.552, 0.0942],
+        [8, 62.035, 64.46, 2.425, -30.035, 1.671, 0.0926],
+        [8.4, 62.352, 64.605, 2.253, -30.352, 1.719, 0.092],
+        [8.8, 62.732, 64.765, 2.033, -30.732, 1.766, 0.0914],
+        [9.1, 63.126, 64.898, 1.772, -31.126, 1.802, 0.0909],
+        [9.35, 63.551, 65.017, 1.466, -31.551, 1.832, 0.0905],
+        [9.55, 63.967, 65.118, 1.151, -31.967, 1.856, 0.0902],
+        [9.66, 64.227, 65.175, 0.948, -32.227, 1.869, 0.0901],
+        [9.7, 64.328, 65.197, 0.869, -32.328, 1.874, 0.09]
+      ],
+      "incidenceDeg": -1.0,
+      "elevator": {"depthShareOfChord": 0.28, "zFrom": 1.75, "zTo": 9.0}
+    },
+    "fin": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "boeing-777x-planning", "onera-crm-fin", "modelling-decision"],
+      "how": "Symmetrical section, see tailSection. The curve at the foot of the leading edge is part of the table.",
+      "columns": ["y", "sLeading", "sTrailing", "chord", "xLeading", "tc"],
+      "stations": [
+        [2.78, 49.9, 60.826, 10.926, -17.9, 0.076],
+        [2.9, 51.3, 60.876, 9.576, -19.3, 0.086],
+        [3.05, 52.35, 60.939, 8.589, -20.35, 0.096],
+        [3.25, 53.1, 61.023, 7.923, -21.1, 0.103],
+        [3.5, 53.68, 61.128, 7.448, -21.68, 0.109],
+        [3.8, 54.12, 61.254, 7.134, -22.12, 0.112],
+        [4.2, 54.6, 61.422, 6.822, -22.6, 0.111],
+        [5, 55.42, 61.758, 6.338, -23.42, 0.11],
+        [6, 56.398, 62.178, 5.78, -24.398, 0.107],
+        [7, 57.376, 62.598, 5.222, -25.376, 0.105],
+        [8, 58.354, 63.018, 4.664, -26.354, 0.103],
+        [9, 59.332, 63.438, 4.106, -27.332, 0.101],
+        [10, 60.31, 63.858, 3.548, -28.31, 0.099],
+        [10.5, 60.799, 64.068, 3.269, -28.799, 0.097],
+        [10.8, 61.137, 64.194, 3.057, -29.137, 0.097],
+        [11.05, 61.551, 64.299, 2.748, -29.551, 0.096],
+        [11.25, 62.012, 64.383, 2.371, -30.012, 0.096],
+        [11.4, 62.449, 64.446, 1.997, -30.449, 0.095],
+        [11.5, 62.79, 64.488, 1.698, -30.79, 0.095],
+        [11.55, 62.976, 64.509, 1.533, -30.976, 0.095]
+      ],
+      "rudder": {"depthShareOfChord": 0.31, "yFrom": 2.75, "yTo": 11.2}
+    },
+    "tailSection": {
+      "source": "modelling-decision",
+      "formula": "half thickness = 5 tc (0.2969 sqrt(xc) - 0.1260 xc - 0.3516 xc^2 + 0.2843 xc^3 - 0.1036 xc^4), NACA four-digit form with closed edge",
+      "note": "ONERA used NACA 64A011 scaled to 13.42 % for the fin of the CRM"
+    },
+    "engine": {
+      "source": ["airbus-a350-planning", "airbus-a330-planning", "boeing-787-planning", "boeing-777x-planning", "modelling-decision"],
+      "position": {
+        "z": 10.1,
+        "sLip": 21.2,
+        "xLip": 10.8,
+        "yAxis": -2.4,
+        "pitchDeg": 1.5,
+        "toeInDeg": 1.0,
+        "note": "Lip of the inlet at mid height. Pitch nose up and toe-in: decision"
+      },
+      "how": "a = metres behind the lip along the axis of the engine. Turn the outline around the axis, with the three radii at top, sides and bottom, smooth between them.",
+      "cowlOuter": {
+        "columns": ["a", "rTop", "rSide", "rBottom"],
+        "rows": [
+          [0, 1.515, 1.5, 1.485],
+          [0.03, 1.6, 1.58, 1.555],
+          [0.1, 1.685, 1.655, 1.62],
+          [0.25, 1.775, 1.735, 1.69],
+          [0.5, 1.865, 1.81, 1.755],
+          [0.9, 1.945, 1.875, 1.805],
+          [1.4, 1.995, 1.915, 1.835],
+          [2.0, 2.015, 1.93, 1.85],
+          [2.6, 2.005, 1.925, 1.85],
+          [3.2, 1.965, 1.895, 1.83],
+          [3.8, 1.89, 1.835, 1.785],
+          [4.4, 1.79, 1.745, 1.705],
+          [5.0, 1.66, 1.625, 1.595],
+          [5.5, 1.53, 1.505, 1.48],
+          [5.8, 1.445, 1.425, 1.405]
+        ]
+      },
+      "lipTilt": {
+        "value": 3.0,
+        "unit": "degrees",
+        "note": "The plane of the lip leans: its top is ahead of its bottom by about 0.16 m",
+        "source": "modelling-decision"
+      },
+      "cowlInner": {
+        "columns": ["a", "r"],
+        "rows": [
+          [0, 1.5],
+          [0.02, 1.445],
+          [0.07, 1.395],
+          [0.15, 1.36],
+          [0.3, 1.335],
+          [0.5, 1.33],
+          [0.8, 1.36],
+          [1.15, 1.42],
+          [1.42, 1.455],
+          [1.75, 1.455],
+          [2.4, 1.47],
+          [3.2, 1.5],
+          [4.2, 1.49],
+          [5.0, 1.455],
+          [5.8, 1.405]
+        ],
+        "note": "From a = 0 to 1.15 grey metal, then acoustic lining with fine holes, darker"
+      },
+      "joints": [
+        {"a": 0.55, "what": "end of the bare metal lip"},
+        {"a": 1.5, "what": "inlet to fan cowl"},
+        {"a": 3.25, "what": "fan cowl to thrust reverser"},
+        {"a": 5.8, "what": "edge of the fan nozzle, 0.015 m thick"}
+      ],
+      "coreCowl": {"columns": ["a", "r"], "rows": [[2.6, 0.9], [3.4, 1.08], [4.2, 1.15], [5.0, 1.1], [5.8, 0.97], [6.3, 0.82], [6.6, 0.72]]},
+      "coreNozzleInner": {"columns": ["a", "r"], "rows": [[6.6, 0.705], [6.2, 0.74], [5.8, 0.76]]},
+      "plug": {
+        "columns": ["a", "r"],
+        "rows": [[5.9, 0.52], [6.3, 0.5], [6.6, 0.455], [7.0, 0.34], [7.4, 0.21], [7.75, 0.08], [7.85, 0]],
+        "note": "Bare metal, browned by heat"
+      },
+      "fan": {
+        "aRootLeading": 1.4,
+        "tipRadius": 1.45,
+        "diameter": 2.9,
+        "blades": 18,
+        "spinner": {
+          "columns": ["a", "r"],
+          "rows": [[0.78, 0], [0.84, 0.07], [0.95, 0.16], [1.1, 0.26], [1.25, 0.34], [1.42, 0.405], [1.6, 0.43]],
+          "note": "One painted comma in white shows the rotation"
+        },
+        "turns": "Seen from the front the fan turns clockwise or anticlockwise by maker. Ours: anticlockwise seen from the front (clockwise from behind)",
+        "how": "Each blade is a thin cambered plate. chord along the stagger direction. stagger = angle between chord and the axis of the engine. sweep = shift of the leading edge backwards, lean = shift along the turn.",
+        "columns": ["r", "chord", "staggerDeg", "camberDeg", "thickness", "sweepBack", "lean"],
+        "rows": [
+          [0.42, 0.34, 12, 46, 0.034, 0, 0],
+          [0.55, 0.37, 20, 38, 0.026, -0.01, 0.005],
+          [0.7, 0.42, 29, 30, 0.02, -0.03, 0.01],
+          [0.85, 0.48, 38, 23, 0.016, -0.045, 0.015],
+          [1.0, 0.53, 45, 17, 0.013, -0.045, 0.02],
+          [1.15, 0.56, 51, 12, 0.011, -0.02, 0.02],
+          [1.3, 0.57, 56, 8, 0.009, 0.04, 0.015],
+          [1.4, 0.55, 59, 5, 0.0075, 0.11, 0.01],
+          [1.445, 0.52, 60.5, 4, 0.007, 0.15, 0.005]
+        ],
+        "guideVanes": {"a": 2.45, "count": 44, "rInner": 0.93, "rOuter": 1.465, "chord": 0.3, "note": "Seen dark behind the fan"},
+        "speed": {
+          "value": 2300,
+          "unit": "rpm in cruise",
+          "note": "At this speed blades cannot be seen one by one. In slow pictures show a blurred disc with a faint pattern"
+        }
+      },
+      "pylon": {
+        "source": ["airbus-a350-planning", "modelling-decision"],
+        "how": "Side view as a closed line in engine coordinates a (behind the lip) and h (above the axis). Half widths at stations. Above the wing it disappears.",
+        "side": [
+          [1.45, 2.0],
+          [2.2, 2.22],
+          [3.2, 2.34],
+          [4.6, 2.42],
+          [6.0, 2.45],
+          [7.2, 2.35],
+          [9.5, 2.25],
+          [12.2, 2.3],
+          [10.3, 1.72],
+          [9.0, 0.98],
+          [8.4, 0.8],
+          [7.4, 0.62],
+          [6.7, 0.78],
+          [6.2, 1.3],
+          [5.8, 1.42],
+          [4.0, 1.78],
+          [2.4, 1.92]
+        ],
+        "halfWidth": {
+          "columns": ["a", "w"],
+          "rows": [[1.45, 0.03], [1.9, 0.16], [2.6, 0.23], [4.0, 0.27], [6.0, 0.28], [8.0, 0.26], [10.0, 0.18], [11.5, 0.07], [12.2, 0.015]]
+        }
+      },
+      "strakes": {
+        "note": "One small fin on the inner side of each nacelle, 1.3 m long and 0.35 m high, 45 degrees above the horizontal, from a = 1.9",
+        "source": "modelling-decision"
+      }
+    },
+    "cockpitWindows": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "boeing-777x-planning", "modelling-decision"],
+      "how": "Corner points on the surface, right side. Mirror z. Six panes in all. Each pane is flat or nearly flat, 0.02 m behind the skin, with a dark frame of 0.05 m. Corners rounded with 0.06 m.",
+      "panes": [
+        {"name": "front", "corners": [[30.537, 0.47, 0.045], [30.183, 0.4, 0.88], [29.579, 0.99, 0.84], [29.796, 1.09, 0.045]]},
+        {"name": "side-front", "corners": [[30.094, 0.395, 0.97], [29.474, 0.39, 1.41], [29.003, 1.0, 1.288], [29.503, 0.985, 0.93]]},
+        {
+          "name": "side-rear",
+          "corners": [[29.404, 0.39, 1.447], [28.874, 0.42, 1.663], [28.694, 0.6, 1.663], [28.794, 0.93, 1.446], [28.923, 1.0, 1.332]]
+        }
+      ],
+      "columns": ["x", "y", "z"]
+    },
+    "cabinWindows": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "boeing-777x-planning", "modelling-decision"],
+      "pitch": 0.61,
+      "width": 0.28,
+      "height": 0.47,
+      "cornerRadius": 0.13,
+      "yCentre": 0.77,
+      "recess": 0.035,
+      "s": [
+        8.05,
+        8.66,
+        9.27,
+        9.88,
+        10.49,
+        11.1,
+        11.71,
+        12.32,
+        12.93,
+        13.54,
+        14.15,
+        15.98,
+        16.59,
+        17.2,
+        20.25,
+        20.86,
+        21.47,
+        22.08,
+        22.69,
+        23.3,
+        23.91,
+        24.52,
+        25.13,
+        25.74,
+        27.57,
+        28.18,
+        28.79,
+        29.4,
+        30.01,
+        30.62,
+        31.23,
+        31.84,
+        32.45,
+        33.06,
+        33.67,
+        34.28,
+        34.89,
+        38.55,
+        39.16,
+        40.38,
+        40.99,
+        41.6,
+        42.21,
+        42.82,
+        43.43,
+        44.04,
+        44.65,
+        45.26,
+        45.87,
+        46.48,
+        47.09,
+        47.7,
+        48.31,
+        48.92,
+        49.53,
+        50.14
+      ],
+      "note": "Same stations left and right. Pitch on drawings: 787-9 0.61 m, A350-900 0.64 m, 777-9 0.53 m. Some places have no window, as at lavatories"
+    },
+    "doors": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "modelling-decision"],
+      "sill": -0.34,
+      "type": "Width 1.07 m, height 1.90 m, corners 0.12 m, gap 0.008 m. Small window 0.18 x 0.28 m, centre 0.55 m below the top. A line of contrasting paint 0.05 m wide around the door is usual",
+      "passenger": [
+        {"name": "door-1", "s": 6.5, "x": 25.5, "sides": "left and right"},
+        {"name": "door-2", "s": 18.6, "x": 13.4, "sides": "left and right"},
+        {"name": "door-3", "s": 36.7, "x": -4.7, "sides": "left and right"},
+        {"name": "door-4", "s": 51.5, "x": -19.5, "sides": "left and right"}
+      ],
+      "cargo": [
+        {"name": "cargo-front", "s": 11.3, "width": 2.7, "height": 1.75, "yBottom": -2.35, "side": "right"},
+        {"name": "cargo-rear", "s": 45.7, "width": 2.7, "height": 1.75, "yBottom": -2.35, "side": "right"},
+        {"name": "cargo-bulk", "s": 49.2, "width": 1.05, "height": 1.2, "yBottom": -2.28, "side": "left"}
+      ],
+      "noseGear": {"sFrom": 4.0, "sTo": 6.4, "halfWidth": 0.45, "note": "Closed doors, two pairs", "source": "modelling-decision"},
+      "mainGear": {"sFrom": 31.6, "sTo": 35.2, "zFrom": 0.25, "zTo": 2.6, "note": "Closed doors in the belly fairing", "source": "modelling-decision"}
+    }
+  },
+  "cabin": {
+    "frame": {
+      "axes": "Same frame as the aircraft: y up from the axis of the fuselage, z to the right. h = height above the floor; y = h - 0.34",
+      "floorY": -0.34,
+      "note": "The right half is given. The left half is its mirror image. Section in the constant part of the fuselage (s from 12 to 43 m)"
+    },
+    "layout": {
+      "source": ["boeing-787-planning", "airbus-a350-planning"],
+      "abreast": "3-3-3",
+      "seatPitch": 0.81,
+      "rowsNote": "One row every 0.81 m (32 in), while windows and frames repeat every 0.61 m. So windows and rows do not line up. That is real and has to be visible.",
+      "blocks": [
+        {"name": "centre", "zFrom": -0.765, "zTo": 0.765},
+        {"name": "right", "zFrom": 1.225, "zTo": 2.755},
+        {"name": "left", "zFrom": -2.755, "zTo": -1.225}
+      ],
+      "aisles": [{"zFrom": 0.765, "zTo": 1.225}, {"zFrom": -1.225, "zTo": -0.765}]
+    },
+    "section": {
+      "source": ["airbus-a350-planning", "boeing-787-planning", "modelling-decision"],
+      "how": "Closed lines of the visible lining, as points z, h, y. Draw smooth curves through them, with a sharp edge only where the note says so. Measured by us on the section of the A350 (nine across) and scaled to our fuselage, then simplified.",
+      "columns": ["z", "h", "y"],
+      "centreBin": {
+        "points": [[0, 1.94, 1.6], [0.2, 1.95, 1.61], [0.4, 2.0, 1.66], [0.55, 2.09, 1.75], [0.66, 2.21, 1.87], [0.72, 2.33, 1.99], [0.755, 2.46, 2.12]],
+        "note": "Underside and door of the middle bins. Doors 1.0 to 1.2 m long along the cabin with a joint of 6 mm. Passenger service strip 0.32 m wide in the middle of the flat bottom of each half"
+      },
+      "centreCove": {
+        "points": [[0.755, 2.46, 2.12], [0.7, 2.5, 2.16], [0.74, 2.535, 2.195], [0.84, 2.52, 2.18]],
+        "note": "Hidden light strip: shines on the ceiling of the aisle. Sharp edge at the first point"
+      },
+      "aisleCeiling": {
+        "points": [
+          [0.84, 2.52, 2.18],
+          [1.0, 2.475, 2.135],
+          [1.2, 2.455, 2.115],
+          [1.4, 2.445, 2.105],
+          [1.56, 2.43, 2.09],
+          [1.67, 2.39, 2.05],
+          [1.69, 2.33, 1.99]
+        ],
+        "note": "Panels 1.2 to 1.6 m long along the cabin, joints 5 mm. This panel hides the access point and the wiring"
+      },
+      "sideCove": {"points": [[1.69, 2.33, 1.99], [1.64, 2.24, 1.9], [1.585, 2.29, 1.95]], "note": "Second light strip, behind the top edge of the side bin"},
+      "sideBinDoor": {
+        "points": [[1.585, 2.29, 1.95], [1.62, 2.16, 1.82], [1.67, 2.05, 1.71], [1.74, 1.95, 1.61], [1.83, 1.85, 1.51]],
+        "note": "Door, turns about its upper edge or swings down as a bucket. Handle groove at the lower edge"
+      },
+      "sideBinBottom": {
+        "points": [[1.83, 1.85, 1.51], [1.95, 1.755, 1.415], [2.1, 1.68, 1.34], [2.25, 1.625, 1.285], [2.4, 1.585, 1.245], [2.49, 1.565, 1.225]],
+        "note": "Service units: reading lights, call button, air nozzles, in a strip from z = 1.90 to 2.22. One group per row"
+      },
+      "sideWall": {
+        "points": [
+          [2.49, 1.565, 1.225],
+          [2.535, 1.55, 1.21],
+          [2.6, 1.46, 1.12],
+          [2.655, 1.32, 0.98],
+          [2.7, 1.17, 0.83],
+          [2.735, 1.0, 0.66],
+          [2.76, 0.8, 0.46],
+          [2.77, 0.6, 0.26],
+          [2.77, 0.35, 0.01],
+          [2.765, 0.13, -0.21],
+          [2.74, 0.0, -0.34]
+        ],
+        "note": "Wall panels, one for two windows (1.22 m), joint 4 mm. Below h = 0.25 a grille for the return air"
+      },
+      "skin": {"note": "Outer skin: fuselage.stations of the aircraft, here half axes 2.94 and 3.01"},
+      "crown": {
+        "note": "Free space between ceiling and frames: 0.45 to 0.6 m above the aisles, about 1.2 m above the middle bins at z = 0",
+        "clearHeightAboveAisle": 0.52
+      }
+    },
+    "seat": {
+      "source": ["airbus-a350-planning", "boeing-787-planning", "modelling-decision"],
+      "how": "Triple seat. All lengths in metres, x forward from the rear edge of the seat pan.",
+      "tripleWidth": 1.53,
+      "cushionWidth": 0.457,
+      "armrestWidth": 0.04,
+      "armrestTop": 0.64,
+      "cushionTopFront": 0.47,
+      "cushionTopRear": 0.43,
+      "cushionThickness": 0.1,
+      "cushionDepth": 0.46,
+      "backTop": 1.19,
+      "headrest": {"width": 0.3, "height": 0.22, "depth": 0.05, "wings": "folded 20 degrees"},
+      "backAngleDeg": 17,
+      "backNote": "Above h = 0.95 the back is 0.04 m narrower on each side, otherwise the window seat touches the wall panel",
+      "backThickness": {"bottom": 0.07, "top": 0.045},
+      "legSpacing": 0.98,
+      "seatTrackZ": [2.35, 1.45, 0.5],
+      "seatTracks": "Rails in the floor, metal, 0.035 m wide, holes every 25.4 mm",
+      "trayTable": {"width": 0.42, "depth": 0.26, "thickness": 0.016, "heightOpen": 0.7, "note": "Open tray: front edge 0.28 m behind the back of the next seat"},
+      "screen": {"diagonal": 0.3, "width": 0.27, "height": 0.17, "note": "In the back of the seat, its centre at h = 0.98"},
+      "under": {
+        "note": "Two leg frames for three seats, with front and rear cross tubes of 0.045 m, a net or bar for bags, and a flat box of 0.22 x 0.12 x 0.05 m for power and screen"
+      },
+      "pocket": {"width": 0.36, "height": 0.22, "h": 0.45}
+    },
+    "window": {
+      "source": ["boeing-787-planning", "airbus-a350-planning", "modelling-decision"],
+      "pitch": 0.61,
+      "outerOpening": {"width": 0.28, "height": 0.47, "corner": 0.13},
+      "yCentre": 0.77,
+      "hCentre": 1.11,
+      "reveal": {
+        "innerWidth": 0.4,
+        "innerHeight": 0.6,
+        "depth": 0.17,
+        "note": "Funnel from the lining to the glass. Outside in: outer pane, middle pane with a small breathing hole near its lower edge, thin plastic pane at the lining"
+      },
+      "blind": {"note": "Blind slides down in front of the plastic pane, light grey, with a small grip. Or a window that darkens, without blind"}
+    },
+    "structure": {
+      "source": ["nasa-atcas-fuselage", "modelling-decision"],
+      "how": "Seen when the lining comes off.",
+      "framePitch": 0.61,
+      "frame": {"height": 0.115, "width": 0.035, "thickness": 0.004, "shape": "C or Z section, web with round holes between the stringers"},
+      "stringer": {
+        "pitchAlongTheSkin": 0.25,
+        "height": 0.032,
+        "width": 0.075,
+        "shape": "Hat section, runs along the fuselage through cut-outs (\"mouse holes\") in the frames"
+      },
+      "skinThickness": 0.004,
+      "windowFrame": {"width": 0.05, "note": "Reinforced frame around each opening, between two fuselage frames"},
+      "clips": {"note": "One clip at each crossing of stringer and frame, with four to six rivets or bolts"},
+      "insulation": {
+        "note": "Blankets in foil bags between and over the frames: thin, matt to dull silver film, seams every 0.61 m, held by studs with round caps. Thickness 0.06 m at the sides, 0.09 m in the crown"
+      },
+      "floorBeams": {"pitch": 0.61, "height": 0.21, "note": "One at each frame, with a post to the frame on both sides at z = 1.75 up to the cargo floor"},
+      "ceilingSupports": {"note": "Tie rods of 0.012 m and light rails carry bins and ceiling, two per frame and side"},
+      "wiring": {
+        "note": "Bundles of 0.02 to 0.05 m in the crown at z = 0.3 to 0.9, carried by clamps on every frame. White and pale wires, black or beige clamps. Never loose loops"
+      },
+      "airDucts": {"note": "Round insulated duct, 0.20 to 0.25 m, along the crown on each side of the middle, branches to the sides every few frames"}
+    },
+    "light": {
+      "source": "modelling-decision",
+      "note": "Window light comes from one side, low and very bright; the opposite side of the cabin is 3 to 5 stops darker. Cove light white, 4000 K in cruise. No light falls from the bins on the floor except spill."
+    }
+  },
+  "ship": {
+    "frame": {
+      "axes": "x forward, y up, z to starboard, metres",
+      "origin": "Amidships, on the centre line, at the surface of the water. Bow at +167, stern at -167, keel at y = -13.0. The same as in ships.json"
+    },
+    "hull": {
+      "note": "Removed on 2026-12-16. The table of half widths was derived from a published test hull (dtc-hull) that states no licence. The model draws its own lines from the main dimensions in ships.json; see research/part-06/modelling-ship.md."
+    },
+    "cargo": {
+      "source": ["hapag-lloyd-containers", "photo-measurements", "modelling-decision"],
+      "rowZ": [-20.064, -17.596, -15.128, -12.66, -10.192, -7.724, -4.936, -2.468, -0.0, 2.468, 4.936, 7.724, 10.192, 12.66, 15.128, 17.596, 20.064],
+      "rowNote": "17 rows on three hatch covers (6, 5, 6). 0.03 m between two containers, 0.35 m between two covers. From above this gap makes the stripes that one sees on photographs. Agrees with the mean of 2.5 m in ships.json",
+      "container": {
+        "length": 12.192,
+        "width": 2.438,
+        "height": 2.591,
+        "highCube": 2.896,
+        "cornerCasting": {"size": [0.178, 0.162, 0.118], "note": "Length, width, height. They stand out by 3 to 6 mm from the side and the roof. Three oval holes"},
+        "corrugation": {
+          "pitch": 0.28,
+          "depth": 0.036,
+          "shape": "Trapezoid: 0.07 m flat, 0.07 m slope, 0.07 m flat, 0.07 m slope",
+          "roofPitch": 0.21,
+          "roofDepth": 0.02,
+          "note": "Ribs stand upright on the sides and run across on the roof. Walls about 2 mm steel"
+        },
+        "doorEnd": {"note": "Four upright locking bars of 0.034 m with eight handles and cams, rubber seal in a groove. Doors face the stern in most bays"},
+        "colours": {
+          "note": "Eight to ten dull paints, no marks: brown-red, dark blue, grey, light grey, green, ochre, orange-red, white for cooled units. Neighbours often have the same colour in groups of three to six. Bleached roofs are 20 to 30 % lighter and less coloured than the sides. Rust on edges and dents"
+        },
+        "reefer": {"note": "White. Flat side panels, not corrugated. Grille and fan at one end. In the lowest two tiers"}
+      },
+      "stacks": {
+        "note": "Heights vary by one or two tiers within a bay and between bays. A few holes. High cubes make steps of 0.3 m in the top line. One or two bays of 20 ft boxes: a gap of 0.08 m in the middle"
+      },
+      "hatchCover": {
+        "size": [13.1, 0.9],
+        "across": 3,
+        "topY": 13.3,
+        "note": "Length, thickness. Lies on a coaming of 1.2 to 1.6 m. The outer stacks stand with one end on the cover and one on a post at the side"
+      },
+      "lashingBridge": {
+        "count": 18,
+        "thickness": 0.95,
+        "width": 41.6,
+        "platformsY": [15.9, 18.5, 21.1],
+        "posts": 18,
+        "post": 0.25,
+        "railing": 1.1,
+        "note": "Steel frame across the ship in the gap between two 40 ft bays. Two or three platforms of grating, one for each tier. Upright posts stand between the rows. At both ends a ladder. Crossed plates stiffen every second field"
+      },
+      "lashing": {
+        "rod": 0.025,
+        "note": "Crossed rods from the bridge to the lower corners of the second to fourth tier, with a turnbuckle of 0.6 m at the lower end"
+      }
+    },
+    "deckhouse": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "x": [-86, -71],
+      "width": 30,
+      "deckHeight": 2.9,
+      "wheelhouse": {
+        "floorY": 40.4,
+        "roofY": 43.4,
+        "width": 42.8,
+        "front": "leans out at the top by 10 to 15 degrees",
+        "windows": "One band around, 1.1 m high, panes 0.9 to 1.2 m wide, pillars 0.12 m, dark glass"
+      },
+      "wings": {"note": "Reach to the side of the ship. Box girder below, a slanted strut or a tapered bracket from the house"},
+      "cabins": {"window": [0.45, 0.62], "pitch": 3.2, "note": "Corners of the windows are round. A grey streak of rust below every second one"},
+      "outside": {
+        "note": "Stairs at the rear with platforms, white railings of 1.1 m with three rails, vents, one lifeboat on each side under its davit, orange. Air conditioning boxes"
+      },
+      "shape": "Flat slab, narrow along the ship. Taller than wide when seen from the side. Seen from the front it widens at the bridge"
+    },
+    "funnel": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "x": [-101, -87],
+      "width": 12,
+      "topY": 46,
+      "note": "Box casing with louvres on both sides, four to six pipes of 0.5 to 1.2 m stand out 1 to 1.5 m above the top, black. Soot on the rear side. Nearly no smoke in service"
+    },
+    "masts": {"source": "modelling-decision", "note": "Sizes are in ships.json. Round lattice or plate, two yards, lights on brackets, ladders with a cage"},
+    "foredeck": {
+      "source": "modelling-decision",
+      "windlass": 2,
+      "note": "Two windlasses with a drum of 2 m, chain to two hawse pipes, bollards in pairs, breakwater of 4 m with stiffeners in front of the first bay"
+    },
+    "sternDeck": {
+      "source": "modelling-decision",
+      "note": "Mooring deck open under the last bays, with large oval openings in the transom and bollards. Name board left empty"
+    },
+    "wake": {
+      "source": ["rabaud-moisy-2013", "photo-measurements", "modelling-decision"],
+      "speed": 9.0,
+      "froude": 0.157,
+      "halfAngleDeg": 19.47,
+      "transverseWavelength": 51.9,
+      "arms": {
+        "wavelength": 34.6,
+        "crestAngleDeg": 54.7,
+        "note": "At the edge of the wedge the crests stand at 54.7 degrees to the track. Short feathers, one behind the other, not a solid line"
+      },
+      "bowWave": {
+        "height": 0.9,
+        "height_note": "0.6 to 1.2 m at this speed with a bulb: a low glassy swell, white only at its crest",
+        "foam": "A sheet of foam leaves the hull at x = 130 to 145"
+      },
+      "sideFoam": {"width": [4, 14], "note": "White band along both sides, from 4 m at the bow to 14 m at the stern. Patches and holes, not a stripe"},
+      "stern": {
+        "widthAtStern": 40,
+        "lengthWhite": 350,
+        "lengthSmooth": 3000,
+        "note": "White and turquoise behind the transom, then a long smooth, paler lane of 45 to 60 m that stays for kilometres. From high above this lane is what one sees; the wedge shows only in the glitter of the sun"
+      },
+      "how": "Froude number, wavelengths and angle follow from the speed with the formulas of the source: 2 pi V2 / g, two thirds of it at the edge, arcsin 1/3"
+    }
+  },
+  "satelliteDetails": {
+    "note": "Sizes of the whole are in satellites.json and stay valid (body 2.6 x 5.2 x 3.0, span 40, four panels of 4.0 x 2.6 per wing, reflectors 2.6). Here: the details that make it look built.",
+    "frame": "As in satellites.json: x flight direction, y away from Earth, z south. Origin in the middle of the body",
+    "foil": {
+      "source": ["nasa-mli-guidelines", "nasa-goes-s-photo"],
+      "note": "Blankets of 15 to 20 thin mirrored films with a tougher outer film. They are sewn and taped bags, not a skin. Every blanket ends at a bracket, a seam or a cut-out",
+      "blanket": {"size": [0.6, 1.4], "thickness": 0.012, "overlap": 0.04},
+      "wrinkle": {
+        "sizes": [0.015, 0.05, 0.18],
+        "amplitude": 0.006,
+        "note": "Three sizes of creases. Sharp, straight folds in random directions, flat facets between them. Not smooth noise. Strong pull lines run from each fastener"
+      },
+      "fasteners": {"diameter": 0.02, "spacing": 0.2, "note": "Round buttons or hook-and-loop patches along the edges"},
+      "tape": {"width": 0.05, "note": "Strips of smooth foil over the edges, brighter than the blanket"},
+      "vents": {"note": "Very small holes in the film; visible only as a matt grain from near"},
+      "colours": {
+        "black": "Carbon-filled film, dull black with soft highlights: usual on large communication satellites",
+        "gold": "Amber film on a mirror: use only for the area around the engine and some boxes",
+        "silver": "Aluminium side out, on struts and behind the reflectors"
+      }
+    },
+    "radiator": {
+      "source": ["nasa-goes-s-photo", "modelling-decision"],
+      "sides": "+z and -z",
+      "tile": [0.15, 0.15],
+      "gap": 0.003,
+      "note": "White or mirror tiles in a strict grid with fine dark joints. On the photograph small metal plates with rows of holes interrupt the grid near its edge. Reflect space: black with a faint blue when the Earth is in view. Frame of 0.06 m in foil around it. This contrast, flat mirror beside creased foil, is the strongest sign of a real satellite"
+    },
+    "reflector": {
+      "source": ["nasa-tdrs-k-photo", "modelling-decision"],
+      "shellThickness": 0.03,
+      "rimNote": "Rim rounded, 0.02 m radius",
+      "front": "Light grey to graphite, satin. On some the weave of the carbon shows",
+      "back": {
+        "ring": {"diameter": 1.5, "section": [0.05, 0.05]},
+        "ribs": 6,
+        "note": "Ring and ribs of dark carbon, three mounts to the arm, partly covered with foil"
+      },
+      "arm": {
+        "sections": 2,
+        "tube": 0.09,
+        "hinge": [0.16, 0.12, 0.12],
+        "note": "Two tubes with a hinge each at the body and at the dish, hold-down cup on the body where the folded dish was fixed, cable along the tube with clamps every 0.25 m"
+      }
+    },
+    "feedTower": {
+      "source": "modelling-decision",
+      "tubes": 0.045,
+      "hornsPerCluster": "12 to 20",
+      "horn": {"diameter": 0.07, "length": 0.16},
+      "note": "Triangular frame of dark tubes with light metal nodes. Horns in a hexagonal pack, gold or light aluminium, each with its own flare angle towards the dish"
+    },
+    "solarWing": {
+      "source": ["nasa-goes-s-photo", "nasa-tdrs-k-photo", "modelling-decision"],
+      "panel": [4.0, 2.6, 0.04],
+      "cell": {
+        "size": [0.04, 0.08],
+        "gap": 0.0012,
+        "cutCorners": 0.01,
+        "note": "Dark blue-black, nearly no colour. 60 to 65 cells across, 48 along. Cells stand in strings; between the strings a slightly wider gap"
+      },
+      "harness": {"note": "Copper-coloured strips and taped points break the grid: short orange lines at the ends of the strings"},
+      "hinge": {"perEdge": 3, "size": [0.12, 0.1, 0.05], "note": "Aluminium, with a spring and a cable loop across the joint"},
+      "yoke": {"tube": 0.07, "note": "Y of dark carbon from the drive to two points of the first panel"},
+      "drive": {"diameter": 0.35, "length": 0.25},
+      "holdDowns": {"perPanel": 6, "diameter": 0.05, "note": "Holes with a metal ring in the panel, at the same place in each panel"},
+      "back": "Black or dark grey carbon with cables in a fan towards the hinge line. Panels are not perfectly in one plane: up to 0.3 degrees"
+    },
+    "earthSensorsAndAntennas": {
+      "source": "modelling-decision",
+      "note": "Two small horns or helices on short masts for control, two star cameras with black shades of 0.12 x 0.25 m, eight to twelve small thrusters of 0.05 m at the edges in pairs with a bare metal plate below"
+    },
+    "light": {
+      "source": "modelling-decision",
+      "note": "One hard source, no haze, shadows black except for light from the Earth. Exposure for the foil: stars do not show"
+    }
+  },
+  "groundStationDetails": {
+    "note": "Sizes of the whole are in satellites.json (dish 11.0, axis 6.5 m above the ground).",
+    "dish": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "petals": 24,
+      "rings": 2,
+      "seam": 0.004,
+      "note": "The reflector is made of petals with fine joints. Matt white paint, dirt in streaks towards the lowest point, slight differences in white between petals. Edge is a many-sided line, not a perfect circle",
+      "hubCover": {"diameter": 1.5}
+    },
+    "subreflector": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "struts": 4,
+      "strut": [0.12, 0.06],
+      "note": "Struts start at the rim or at 60 to 70 % of the radius. Round shadow of the subreflector on the dish. Feed cone 0.9 m with a thin membrane at its end"
+    },
+    "back": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "note": "Frame of tubes with bolted plates, hub as a drum of 2.4 m, door to the hub, two or three cable loops with slack to the turning part"
+    },
+    "mount": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "note": "Jack screw with a rubber bellows for elevation, gear ring for the turn, platform with railing 1.1 m, ladder with cage, lamp"
+    },
+    "ground": {
+      "source": "modelling-decision",
+      "note": "Gravel with tyre tracks, concrete slab with bevelled edge, bolts with grout, cable tray on low supports, earth strap of copper, fence with posts every 2.5 m"
+    }
+  },
+  "cabinDetails": {
+    "note": "Sizes of the whole are in homes.json and stay valid (footprint 8.0 x 6.0, walls 2.4, roof 45 degrees, ridge 6.6, floor 0.8 above the ground).",
+    "logs": {
+      "source": ["nps-brief-26", "modelling-decision"],
+      "diameter": [0.2, 0.25],
+      "courses": 11,
+      "taper": 0.03,
+      "note": "Round logs, thick and thin ends in turn, so that each course stays level. Eleven courses of 0.22 m. The sill log is the thickest",
+      "corner": {
+        "type": "saddle notch",
+        "overrun": 0.3,
+        "note": "The ends stand out 0.25 to 0.35 m beyond the corner, cut square or at a slight angle. Logs of the two walls are offset by half a log. End grain with cracks from the heart. A drip cut on the upper side"
+      },
+      "chinking": {"height": 0.035, "depthBehindSurface": 0.02, "note": "Light grey to beige line between the logs, with cracks, set back so that rain drips off"},
+      "surface": "Silver grey on the weather side, brown under the eaves. Long cracks of 2 to 8 mm along the logs on the upper half. Knots. No repeated pattern from log to log"
+    },
+    "gable": {"source": ["nps-brief-26", "modelling-decision"], "note": "Upright boards 0.15 to 0.20 m wide with cover strips above the walls"},
+    "roof": {
+      "source": ["nps-brief-26", "modelling-decision"],
+      "pitchDeg": 45,
+      "eaves": 0.6,
+      "overDoor": 1.5,
+      "purlin": 0.16,
+      "rafter": [0.08, 0.16],
+      "rafterPitch": 0.8,
+      "sheet": {"seamPitch": 0.45, "seamHeight": 0.03, "thickness": 0.0007},
+      "ridgeCap": 0.3,
+      "note": "Metal sheets with standing seams. Purlin ends show under the gable. Fascia board 0.02 x 0.18 m. Sheets have a slight wave between the seams. Screw rows at eaves and ridge"
+    },
+    "stovePipe": {
+      "source": "modelling-decision",
+      "diameter": 0.2,
+      "height": 1.2,
+      "collar": 0.45,
+      "note": "Flashing plate, storm collar, cap on three legs, two guy rods down to the roof against sliding snow"
+    },
+    "openings": {
+      "source": "modelling-decision",
+      "window": [0.9, 0.9],
+      "frame": 0.09,
+      "reveal": 0.16,
+      "panes": 4,
+      "door": [0.9, 1.95],
+      "note": "Frames stand off the logs by a settling gap covered with a board. Sill with fall. Solid shutters on iron straps. Door of planks with two straps and a wooden step"
+    },
+    "base": {
+      "source": ["nps-brief-26", "modelling-decision"],
+      "post": 0.25,
+      "stones": true,
+      "note": "Posts on flat stones, some wedges. Dark, dry space below with stored wood. Snow line and splashed earth on the lowest log"
+    },
+    "porch": {"source": "modelling-decision", "depth": 1.5, "posts": 0.16, "railing": 1.0},
+    "snow": {
+      "source": "modelling-decision",
+      "note": "If there is snow: 0.2 to 0.4 m on the ground, less on the steep roof, a ridge of slid snow 0.8 m high under the eaves, bare ring around the pipe, icicles only on the sunny side"
+    }
+  },
+  "stationDetails": {
+    "note": "Sizes of the whole are in antarctica.json and stay valid (modules 20 x 10 x 4.5, 4 m free below, legs 0.5 m, skis 6.0 x 1.2 x 0.35, links 4 x 2.5 x 2.8).",
+    "shell": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "bevelLower": {"angleDeg": 45, "height": 1.2},
+      "bevelUpper": {"angleDeg": 30, "height": 0.6},
+      "panel": [2.5, 1.5],
+      "joint": 0.02,
+      "cornerRadius": 0.25,
+      "note": "The lower edge is cut back at 40 to 50 degrees: wind speeds up below and clears the snow. Flat panels with visible joints and small covers over the bolts. No texture of planks or bricks"
+    },
+    "windows": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "size": [0.9, 0.9],
+      "pitch": 2.5,
+      "reveal": 0.12,
+      "note": "In one row, set back, with light frames. Some have blinds down"
+    },
+    "legs": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "diameter": 0.5,
+      "sleeve": {"diameter": 0.7, "height": 1.1},
+      "collar": 0.06,
+      "insetFromEdge": 1.2,
+      "note": "Bright rod below, painted sleeve above, large tapered bracket or box at the top where leg meets floor. Foot hinge on the ski. A shallow ring of hollow snow around each ski on the side of the wind"
+    },
+    "underside": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "note": "Flat panels with joints, seen from below: two main beams, cable trays, pipes with insulation and bands, lamps. Light comes from the snow below, so the underside is dark grey with soft reflections and all joints can be seen, not black"
+    },
+    "stairs": {
+      "source": ["osha-1910-25-stairs", "osha-1910-29-rails", "modelling-decision"],
+      "angleDeg": 40,
+      "riser": 0.2,
+      "tread": 0.24,
+      "width": 0.9,
+      "steps": 20,
+      "landingEvery": 10,
+      "railTop": 1.07,
+      "midRail": 0.53,
+      "post": {"diameter": 0.042, "pitch": 1.5},
+      "note": "Open grating treads, snow falls through. Galvanised steel, dull grey. Last step hangs above the snow or is buried"
+    },
+    "roof": {
+      "source": "modelling-decision",
+      "note": "Railing 1.1 m around the plant on the roof, round exhaust stacks with a faint plume, air inlets with hoods, masts with guys, lightning rod. Little snow: it blows off"
+    },
+    "links": {
+      "source": "modelling-decision",
+      "fold": 0.12,
+      "note": "Bellows with folds or a box with a soft joint at both ends. The line of modules is not perfectly straight: up to 0.3 degrees between neighbours"
+    },
+    "colour": {
+      "source": "modelling-decision",
+      "note": "Strong colours are real here, because people must find it in blowing snow. Faded on the sunny side, rime on the windward edges"
+    },
+    "snowSurface": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "sastrugi": {"height": [0.05, 0.3], "length": [1, 5], "width": [0.3, 1.2]},
+      "note": "Hard ridges with a steep, undercut nose against the wind and a long tail behind. Many small ones on few large ones, all in one direction within 15 degrees. Tracks of vehicles stay as raised ribs. Shadows blue"
+    },
+    "people": {
+      "source": "modelling-decision",
+      "note": "A person of 1.8 m, a barrel of 0.9 m or a flag pole of 2 m gives the scale. Without one the station reads as a toy"
+    }
+  },
+  "skyDetails": {
+    "colourNote": "Colours were read on photographs with a camera of unknown setting, behind a window of acrylic. They are not measurements of light. Use the order and the ratios: how much darker is the top than the horizon, how blue is the haze. Let the model of the atmosphere make the final colour.",
+    "cruise": {
+      "source": ["us-standard-atmosphere-1976", "photo-measurements", "modelling-decision"],
+      "altitude": 10668,
+      "horizon": {
+        "dipDeg": 3.31,
+        "dipWithRefractionDeg": 3.1,
+        "distanceKm": 369,
+        "note": "Calculated with a radius of 6,371 km. The horizon lies 3 degrees below eye level. Its curve is hardly visible: in a picture 60 degrees wide the middle stands only 0.5 degrees above the ends"
+      },
+      "air": {
+        "pressureRatio": 0.236,
+        "densityRatio": 0.311,
+        "temperatureC": -54.2,
+        "note": "From the table at 10,650 and 10,700 m. 24 % of the air lies above: the sky overhead has about a quarter of the blue light that it has at sea level and looks dark blue"
+      },
+      "colours": [
+        {"where": "high in the picture, 30 to 40 degrees above the horizon", "srgb": ["#00256a", "#102042", "#111c51"]},
+        {"where": "about 10 degrees above the horizon", "srgb": ["#1563c4", "#4360ab", "#22497c"]},
+        {"where": "pale band just above the horizon", "srgb": ["#85addc", "#88a3d0", "#698cdc"]},
+        {"where": "open sea below, steep view", "srgb": ["#083e8d", "#3e548e", "#355776"]},
+        {"where": "sunlit tops of cumulus", "srgb": ["#d5dfe9", "#d4d5d9"]}
+      ],
+      "gradient": {
+        "note": "Dark blue overhead, quickly lighter in the last 10 degrees, a pale blue to white band of 2 to 4 degrees at the horizon, then no sharp line: sea, haze and far clouds flow into one another. The band is lighter towards the sun"
+      },
+      "haze": {
+        "note": "Contrast of white clouds against the sea falls to a half at 80 to 120 km and nearly to zero at 250 to 300 km. Far clouds turn blue first, then pale. Our estimate from the photographs"
+      }
+    },
+    "ship": {
+      "source": ["photo-measurements", "modelling-decision"],
+      "eyeHeight": 42,
+      "horizon": {"dipDeg": 0.21, "distanceKm": 23.1, "note": "Calculated. At 2 m above the water 5.0 km"},
+      "colours": [
+        {"where": "sky some degrees above the horizon, sun behind the camera", "srgb": ["#5b85b1"]},
+        {"where": "deep open sea, sun behind the camera", "srgb": ["#053d5f", "#033c6f", "#0a4673"]},
+        {"where": "sea seen steeply from above, low sun", "srgb": ["#18241d", "#253c3a", "#224551"]}
+      ],
+      "note": "The line of the horizon is sharp in clear air, slightly darker than the sky. Cumulus near the horizon stand closer together and show only their sides; their flat bases line up at one height"
+    },
+    "sun": {
+      "source": "modelling-decision",
+      "glitter": "From 10.7 km the reflection of the sun is a wide, soft patch of 20 to 40 degrees, brightest where the sea is calm. Wakes, slicks and currents show in it and nearly nowhere else",
+      "glory": "Opposite the sun the shadow of the aircraft lies on a cloud layer with a ring of faint colours, 5 to 10 degrees wide"
+    }
+  },
+  "cloudDetails": {
+    "place": "The ship is at 38 N, 148 W, north of the trade winds. Broken stratocumulus with cumulus among it is plausible there in October. We opened no statistics for this place: an illustration, not the weather of a day",
+    "levels": {
+      "source": "wmo-cloud-levels",
+      "unit": "km",
+      "note": "Heights of the three levels of the WMO in the tropics: low 0 to 2, middle 2 to 8, high 6 to 18. In the temperate region: middle 2 to 7, high 5 to 13"
+    },
+    "layers": [
+      {
+        "type": "Fair-weather cumulus",
+        "source": ["wmo-cloud-levels", "modelling-decision"],
+        "base": [0.6, 0.8],
+        "top": [1.1, 2.2],
+        "width": [0.2, 2.0],
+        "cover": [0.15, 0.35],
+        "note": "The main cloud of the open Pacific in the trade winds. Flat bases at one height, round white tops that lean with the wind. In streets and groups, with clear lanes between. Many small ones, few large ones"
+      },
+      {
+        "type": "Stratocumulus",
+        "source": ["wmo-cloud-levels", "modelling-decision"],
+        "base": [0.6, 1.2],
+        "top": [1.0, 1.8],
+        "width": [1, 5],
+        "cover": [0.6, 0.95],
+        "note": "Towards the American coast. A sheet of cells with thin, darker gaps, wavy top. Sharp upper edge: dry air lies above"
+      },
+      {
+        "type": "Altocumulus",
+        "source": ["wmo-cloud-levels", "modelling-decision"],
+        "base": [3, 5],
+        "top": [3.2, 5.3],
+        "width": [0.1, 0.6],
+        "cover": [0, 0.2],
+        "note": "Thin, in patches. Gives depth between the low clouds and the aircraft"
+      },
+      {
+        "type": "Cirrus",
+        "source": ["wmo-cloud-levels", "modelling-decision"],
+        "base": [9, 12],
+        "top": [9.3, 13],
+        "width": [5, 100],
+        "cover": [0, 0.3],
+        "note": "Near or above the aircraft: streaks without an outline, never lumps. Stars and sun shine through"
+      },
+      {
+        "type": "Single tall cumulus",
+        "source": ["wmo-cloud-levels", "modelling-decision"],
+        "base": [0.6, 0.8],
+        "top": [4, 8],
+        "width": [2, 8],
+        "cover": [0, 0.02],
+        "note": "One or two in the distance. They give the scale. Leave out the anvil"
+      }
+    ],
+    "unit": "km",
+    "fromAbove": {
+      "source": "modelling-decision",
+      "note": "At 10.7 km a cloud 1 km wide, straight below, covers 6 degrees and drifts by at 1.5 degrees a second. Shadows lie beside the clouds on the sea, at a distance of height divided by the tangent of the sun height; they are soft and only a little darker than the sea. Tops are white, gaps and sides blue-grey, never black"
+    },
+    "light": {
+      "source": "modelling-decision",
+      "note": "Bright rim towards the sun, darker base. From above the bases are not visible. White stays below the maximum: keep some detail in the tops"
+    }
+  },
+  "seaDetails": {
+    "scene": {
+      "source": ["nws-beaufort", "spc-beaufort", "stewart-ocean-waves", "modelling-decision"],
+      "wind": 8.0,
+      "beaufort": 4,
+      "directionNote": "Wind from the side and a little from the front of the ship looks best and is usual",
+      "significantHeight": 1.4,
+      "peakPeriod": 6.0,
+      "peakWavelength": 56,
+      "note": "Moderate breeze, 11 to 16 knots. Height and length calculated for a fully grown sea: 0.22 U2 / g, and 0.877 g / (1.026 U) for the peak. 1.4 m is the mean of the highest third. Single waves reach 2 to 2.6 m"
+    },
+    "table": [
+      {"wind": 6, "height": 0.8, "period": 4.5, "length": 32},
+      {"wind": 7, "height": 1.1, "period": 5.2, "length": 43},
+      {"wind": 8, "height": 1.4, "period": 6.0, "length": 56},
+      {"wind": 9, "height": 1.8, "period": 6.7, "length": 71},
+      {"wind": 10, "height": 2.2, "period": 7.5, "length": 88}
+    ],
+    "tableNote": "wind at 10 m in m/s, significant height in m, period of the peak in s, its wavelength in m. Calculated from the same formulas",
+    "swell": {
+      "source": "modelling-decision",
+      "height": 1.2,
+      "period": 12,
+      "wavelength": 225,
+      "angleToWindDeg": 40,
+      "note": "Long, low, round waves from far away cross the wind sea. Wavelength from g T2 / 2 pi. They make the sea look like an ocean and not like a lake"
+    },
+    "spread": {
+      "source": "modelling-decision",
+      "note": "Waves run within 30 to 40 degrees on both sides of the wind, in groups of five to eight. Crests are short: two to four times as long as the waves are apart. Never parallel lines"
+    },
+    "whitecaps": {
+      "source": ["nws-beaufort", "ross-cardone-1972", "modelling-decision"],
+      "cover": 0.005,
+      "note": "Beaufort 4: \"fairly frequent white horses\". Each lives 2 to 5 s, 1 to 5 m wide, then a pale patch fades within 10 s. Thin streaks of foam along the wind begin only at 10 to 12.5 m/s: leave them out. The cover of half a percent is our choice"
+    },
+    "fromAbove": {
+      "source": ["rabaud-moisy-2013", "modelling-decision"],
+      "note": "At 10.7 km the ship of 334 m covers 1.8 degrees, a wave of 56 m 0.3 degrees, the wake 0.27 degrees in width. Single waves are just below what one sees; the sea is an even texture with slow changes of brightness over 1 to 20 km. White dots at the limit of sight. The wake is a pale thread, 5 to 20 km long"
+    },
+    "fromShip": {
+      "source": "modelling-decision",
+      "note": "Waves near by: dark blue faces, light sky in the flat parts. Reflection of the sky grows towards the horizon. A ship of this size hardly moves in this sea: less than 1 degree of roll, no visible pitch"
+    }
+  },
+  "dimensions": [
+    {
+      "object": "aircraft",
+      "part": "length of the fuselage",
+      "value": 64.0,
+      "unit": "m",
+      "tolerance": "62 to 66",
+      "source": "modelling-decision",
+      "reference": "Between 787-9 (62.00) and A350-900 (65.26)"
+    },
+    {
+      "object": "aircraft",
+      "part": "length over all, nose to tip of the tailplane",
+      "value": 65.2,
+      "unit": "m",
+      "tolerance": "derived",
+      "source": "modelling-decision",
+      "reference": "787-9 62.81, A350-900 66.80"
+    },
+    {
+      "object": "aircraft",
+      "part": "fuselage width",
+      "value": 5.88,
+      "unit": "m",
+      "tolerance": "5.77 to 5.96",
+      "source": "modelling-decision",
+      "reference": "787-9 5.77, A350-900 5.96, 777-9 6.20"
+    },
+    {
+      "object": "aircraft",
+      "part": "fuselage height",
+      "value": 6.02,
+      "unit": "m",
+      "tolerance": "5.94 to 6.09",
+      "source": "modelling-decision",
+      "reference": "787-9 5.94, A350-900 6.09, 777-9 6.20"
+    },
+    {
+      "object": "aircraft",
+      "part": "span",
+      "value": 62.6,
+      "unit": "m",
+      "tolerance": "60 to 65",
+      "source": "modelling-decision",
+      "reference": "787-9 60.12, A350-900 64.75, 777-9 71.76"
+    },
+    {
+      "object": "aircraft",
+      "part": "sweep of the wing leading edge",
+      "value": 34.2,
+      "unit": "degrees",
+      "tolerance": "32.7 to 34.8",
+      "source": "modelling-decision",
+      "reference": "Measured: 787-9 34.8, A350-900 35.0, 777-9 32.7. CRM: 35"
+    },
+    {
+      "object": "aircraft",
+      "part": "sweep of the wing trailing edge, outer part",
+      "value": 22.0,
+      "unit": "degrees",
+      "tolerance": "19 to 24",
+      "source": "modelling-decision",
+      "reference": "Measured: 787-9 23.2, A350-900 22.1, 777-9 19.4"
+    },
+    {
+      "object": "aircraft",
+      "part": "rise of the wing to the side, parked",
+      "value": 7.0,
+      "unit": "degrees",
+      "tolerance": "5 to 8",
+      "source": "modelling-decision",
+      "reference": "Measured on front views: 787-9 about 8, A350-900 5 to 8, 777-9 about 6"
+    },
+    {
+      "object": "aircraft",
+      "part": "bend of the wing in cruise at the tip, added to the parked shape",
+      "value": 1.5,
+      "unit": "m",
+      "tolerance": "1 to 3",
+      "source": "modelling-decision",
+      "reference": "No primary document found. The 1 g cruise shape of the NASA model rises only 2.2 m from body to tip. Our parked shape plus this value rises 6.2 m, as on photographs of long carbon-fibre wings"
+    },
+    {
+      "object": "aircraft",
+      "part": "height of the fin top above the axis",
+      "value": 11.55,
+      "unit": "m",
+      "tolerance": "11.5 to 13.6",
+      "source": "modelling-decision",
+      "reference": "Measured: 787-9 11.5, A350-900 11.5, 777-9 13.5"
+    },
+    {
+      "object": "aircraft",
+      "part": "sweep of the fin leading edge",
+      "value": 44.4,
+      "unit": "degrees",
+      "tolerance": "44 to 45",
+      "source": "onera-crm-fin",
+      "reference": "ONERA fin for the CRM: 44.5. Measured 787-9 44.5, A350-900 44.1"
+    },
+    {
+      "object": "aircraft",
+      "part": "span of the tailplane",
+      "value": 19.4,
+      "unit": "m",
+      "tolerance": "18.8 to 19.8",
+      "source": "modelling-decision",
+      "reference": "787-9 19.81, A350-900 18.79"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, distance from the centre line",
+      "value": 10.1,
+      "unit": "m",
+      "tolerance": "9.9 to 10.6",
+      "source": "modelling-decision",
+      "reference": "787-9 9.91, A350-900 10.50, 777-9 10.64"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, inlet ahead of the wing leading edge at the same place",
+      "value": 6.0,
+      "unit": "m",
+      "tolerance": "5.9 to 6.1",
+      "source": "modelling-decision",
+      "reference": "Measured on all three types"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, outside width of the nacelle",
+      "value": 3.86,
+      "unit": "m",
+      "tolerance": "3.8 to 4.2",
+      "source": "modelling-decision",
+      "reference": "A350-900 3.94, 777-9 4.17"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, inlet lip to fan nozzle",
+      "value": 5.8,
+      "unit": "m",
+      "tolerance": "5.6 to 6.1",
+      "source": "modelling-decision",
+      "reference": "A350-900 6.06. 787-9 measured 5.6"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, fan diameter",
+      "value": 2.9,
+      "unit": "m",
+      "tolerance": "2.8 to 3.0",
+      "source": "modelling-decision",
+      "reference": "GEnx-1B 2.82 (maker), Trent XWB 3.00 (EASA)"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, fan blades",
+      "value": 18,
+      "unit": "blades",
+      "tolerance": "18 to 22",
+      "source": "ge-genx-page",
+      "reference": "GEnx 18. Model fan of NASA: 22"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, hub of the fan, share of the tip radius",
+      "value": 0.29,
+      "unit": "",
+      "tolerance": "0.27 to 0.32",
+      "source": "nasa-sdt-fan",
+      "reference": "Model fan: 0.30"
+    },
+    {
+      "object": "aircraft",
+      "part": "engine, speed of the fan at 100 %",
+      "value": 2700,
+      "unit": "rpm",
+      "tolerance": "cruise is lower",
+      "source": "easa-e111",
+      "reference": "Trent XWB"
+    },
+    {
+      "object": "aircraft",
+      "part": "wing, thickness in the mean",
+      "value": "10.8",
+      "unit": "% of chord",
+      "tolerance": "",
+      "source": "nasa-crm-paper",
+      "reference": "Research model, exposed wing"
+    },
+    {
+      "object": "aircraft",
+      "part": "floor of the cabin, above the axis",
+      "value": -0.34,
+      "unit": "m",
+      "tolerance": "-0.35 to -0.2",
+      "source": "boeing-787-planning",
+      "reference": "Door sill of the 787-9 on the side view"
+    },
+    {
+      "object": "aircraft",
+      "part": "keel above the ground, parked",
+      "value": 2.05,
+      "unit": "m",
+      "tolerance": "1.75 to 2.3",
+      "source": "modelling-decision",
+      "reference": "787-9 1.75 to 1.85"
+    },
+    {
+      "object": "aircraft",
+      "part": "nacelle above the ground, parked",
+      "value": 0.72,
+      "unit": "m",
+      "tolerance": "0.61 to 0.86",
+      "source": "modelling-decision",
+      "reference": "787-9 0.61 to 0.79, A350-900 0.60 to 0.79, 777-9 0.84 to 0.86"
+    },
+    {
+      "object": "aircraft",
+      "part": "attitude in cruise, nose up",
+      "value": 2.0,
+      "unit": "degrees",
+      "tolerance": "1 to 3",
+      "source": "modelling-decision",
+      "reference": "CRM design point: 2.2 degrees at lift coefficient 0.50 (ONERA report)"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "seats across, economy",
+      "value": "3-3-3",
+      "unit": "seats",
+      "tolerance": "8 to 9 at this width",
+      "source": "airbus-a350-planning",
+      "reference": "A350: nine across is the baseline. 787: nine across"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "seat pitch, economy",
+      "value": 0.81,
+      "unit": "m",
+      "tolerance": "0.76 to 0.84",
+      "source": "boeing-787-planning",
+      "reference": "787-8, -9, -10: 32 in. A350: 30 to 33 in"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "triple seat, width",
+      "value": 1.53,
+      "unit": "m",
+      "tolerance": "1.51 to 1.53",
+      "source": "airbus-a350-planning",
+      "reference": "A350 1.53, 787 and 777-9 1.51"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "seat cushion between armrests",
+      "value": 0.46,
+      "unit": "m",
+      "tolerance": "0.43 to 0.46",
+      "source": "airbus-a350-planning",
+      "reference": "A350, 18 in"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "armrest, width",
+      "value": 0.04,
+      "unit": "m",
+      "tolerance": "0.04 to 0.05",
+      "source": "airbus-a350-planning",
+      "reference": "1.5 in"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "aisle between seats",
+      "value": 0.46,
+      "unit": "m",
+      "tolerance": "0.45 to 0.56",
+      "source": "airbus-a350-planning",
+      "reference": "A350 18.1 in, 787 18 in"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "aisle, least width by rule, below and above 25 in (0.635 m) from the floor",
+      "value": "0.38 and 0.51",
+      "unit": "m",
+      "tolerance": "minimum",
+      "source": "far-25-815-aisle",
+      "reference": "15 in and 20 in, for more than 19 passengers"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "top of the seat back above the floor",
+      "value": 1.19,
+      "unit": "m",
+      "tolerance": "1.1 to 1.2",
+      "source": "airbus-a350-planning",
+      "reference": "Measured by us on the section"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "ceiling over the aisle above the floor",
+      "value": 2.45,
+      "unit": "m",
+      "tolerance": "2.4 to 2.5",
+      "source": "airbus-a350-planning",
+      "reference": "Measured by us on the section: 2.46 to 2.51"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "underside of the middle bins above the floor",
+      "value": 1.94,
+      "unit": "m",
+      "tolerance": "1.9 to 2.0",
+      "source": "airbus-a350-planning",
+      "reference": "Measured by us on the section: 1.95"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "crown of the fuselage above the floor",
+      "value": 3.35,
+      "unit": "m",
+      "tolerance": "3.33 to 3.40",
+      "source": "modelling-decision",
+      "reference": "Measured: 787 3.33, A350 3.40"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "lining to outer skin at the height of the armrests",
+      "value": 0.17,
+      "unit": "m",
+      "tolerance": "0.12 to 0.18",
+      "source": "airbus-a350-planning",
+      "reference": "Measured by us on the section: 0.16 to 0.17. The 787 drawing shows about 0.12"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "floor, thickness with beams not counted",
+      "value": 0.09,
+      "unit": "m",
+      "tolerance": "",
+      "source": "airbus-a350-planning",
+      "reference": "Measured by us on the section: 0.08"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "door opening type A, at least",
+      "value": "1.07 x 1.83",
+      "unit": "m",
+      "tolerance": "minimum",
+      "source": "far-25-807-exits",
+      "reference": "42 x 72 in, corner radius at most 7 in"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "pitch of the fuselage frames",
+      "value": 0.61,
+      "unit": "m",
+      "tolerance": "0.53 to 0.64",
+      "source": "modelling-decision",
+      "reference": "Equal to our window pitch. NASA/Boeing study: 21 in (0.53 m) nominal"
+    },
+    {
+      "object": "aircraft cabin",
+      "part": "spacing of the stringers",
+      "value": 0.25,
+      "unit": "m",
+      "tolerance": "0.20 to 0.36",
+      "source": "modelling-decision",
+      "reference": "NASA/Boeing study of a composite fuselage: 14 in in the crown, 12 to 17 in during the work. We take it closer, as in metal aircraft"
+    },
+    {
+      "object": "ship",
+      "part": "wake, half angle of the wedge",
+      "value": 19.47,
+      "unit": "degrees",
+      "tolerance": "19 to 20",
+      "source": "rabaud-moisy-2013",
+      "reference": "Valid up to a Froude number of about 0.5. A cargo ship in the paper at 0.15 shows 20 degrees; ours has 0.157"
+    },
+    {
+      "object": "ship",
+      "part": "wake, length of the waves behind the ship at 9 m/s",
+      "value": 51.9,
+      "unit": "m",
+      "tolerance": "",
+      "source": "rabaud-moisy-2013",
+      "reference": "Calculated with 2 pi V2 / g"
+    },
+    {
+      "object": "ship",
+      "part": "container 40 ft, length x width x height",
+      "value": "12.192 x 2.438 x 2.591",
+      "unit": "m",
+      "tolerance": "high cube 2.896",
+      "source": "hapag-lloyd-containers",
+      "reference": "ISO 668, as given by a carrier"
+    },
+    {
+      "object": "ship",
+      "part": "container 20 ft, length",
+      "value": 6.058,
+      "unit": "m",
+      "tolerance": "",
+      "source": "hapag-lloyd-containers",
+      "reference": "ISO 668, as given by a carrier"
+    },
+    {
+      "object": "ship",
+      "part": "corrugation of the wall, pitch x depth",
+      "value": "0.28 x 0.036",
+      "unit": "m",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Estimated from photographs and common drawings; no primary document opened"
+    },
+    {
+      "object": "ship",
+      "part": "corner casting",
+      "value": "0.178 x 0.162 x 0.118",
+      "unit": "m",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Common size after ISO 1161; the standard is not free to read and was not opened"
+    },
+    {
+      "object": "ship",
+      "part": "hull, test case on which the lines are based",
+      "value": "372.8 x 51.0, depth 30.15",
+      "unit": "m",
+      "tolerance": "",
+      "source": "dtc-hull",
+      "reference": "Measured by us in the published geometry. Depth at the bow 31.75"
+    },
+    {
+      "object": "ship",
+      "part": "foam along the side, width",
+      "value": "4 to 14",
+      "unit": "m",
+      "tolerance": "",
+      "source": "photo-measurements",
+      "reference": "Estimated on a photograph from above with the beam of the ship as scale"
+    },
+    {
+      "object": "ship",
+      "part": "lashing bridge, thickness along the ship",
+      "value": 0.95,
+      "unit": "m",
+      "tolerance": "0.8 to 1.2",
+      "source": "modelling-decision",
+      "reference": "Has to fit into a gap of 2.0 m"
+    },
+    {
+      "object": "satellite",
+      "part": "foil, layers of mirrored film",
+      "value": "15 to 20",
+      "unit": "layers",
+      "tolerance": "",
+      "source": "nasa-mli-guidelines",
+      "reference": "For long flights in low orbit"
+    },
+    {
+      "object": "satellite",
+      "part": "foil, outer film of coated cloth, thickness",
+      "value": 0.02,
+      "unit": "cm",
+      "tolerance": "",
+      "source": "nasa-mli-guidelines",
+      "reference": "Table 1, glass cloth with PTFE"
+    },
+    {
+      "object": "satellite",
+      "part": "foil, creases",
+      "value": "15, 50 and 180",
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Judged on the photographs"
+    },
+    {
+      "object": "satellite",
+      "part": "radiator, tile",
+      "value": "0.15 x 0.15",
+      "unit": "m",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Judged on the photograph of a geostationary satellite before launch"
+    },
+    {
+      "object": "satellite",
+      "part": "solar cell",
+      "value": "40 x 80",
+      "unit": "mm",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "Common size of cells for spacecraft; no document opened"
+    },
+    {
+      "object": "cabin",
+      "part": "log, diameter",
+      "value": "0.20 to 0.25",
+      "unit": "m",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "As in homes.json"
+    },
+    {
+      "object": "cabin",
+      "part": "corner joints in use",
+      "value": "saddle, V, full dovetail, half dovetail, square",
+      "unit": "",
+      "tolerance": "",
+      "source": "nps-brief-26",
+      "reference": "Figure 10. Saddle notch leaves the log ends standing out"
+    },
+    {
+      "object": "cabin",
+      "part": "roof of historic log houses",
+      "value": "shingles, later standing seam metal",
+      "unit": "",
+      "tolerance": "",
+      "source": "nps-brief-26",
+      "reference": "Page 7"
+    },
+    {
+      "object": "cabin",
+      "part": "base",
+      "value": "flat stones, stone piers, log posts",
+      "unit": "",
+      "tolerance": "",
+      "source": "nps-brief-26",
+      "reference": "Page 7"
+    },
+    {
+      "object": "station",
+      "part": "stairs, angle",
+      "value": 40,
+      "unit": "degrees",
+      "tolerance": "30 to 50",
+      "source": "osha-1910-25-stairs",
+      "reference": "Standard stairs in work places, United States"
+    },
+    {
+      "object": "station",
+      "part": "stairs, height of a step",
+      "value": 0.2,
+      "unit": "m",
+      "tolerance": "at most 0.24",
+      "source": "osha-1910-25-stairs",
+      "reference": "9.5 in"
+    },
+    {
+      "object": "station",
+      "part": "stairs, depth of a step",
+      "value": 0.24,
+      "unit": "m",
+      "tolerance": "at least 0.24",
+      "source": "osha-1910-25-stairs",
+      "reference": "9.5 in"
+    },
+    {
+      "object": "station",
+      "part": "stairs, clear width",
+      "value": 0.9,
+      "unit": "m",
+      "tolerance": "at least 0.56",
+      "source": "osha-1910-25-stairs",
+      "reference": "22 in"
+    },
+    {
+      "object": "station",
+      "part": "railing, height",
+      "value": 1.07,
+      "unit": "m",
+      "tolerance": "0.99 to 1.14",
+      "source": "osha-1910-29-rails",
+      "reference": "42 in plus or minus 3 in"
+    },
+    {
+      "object": "sky and sea",
+      "part": "horizon below eye level at 10,668 m",
+      "value": 3.31,
+      "unit": "degrees",
+      "tolerance": "3.1 with refraction",
+      "source": "modelling-decision",
+      "reference": "Calculated: arccos(R / (R + h)), R 6,371 km"
+    },
+    {
+      "object": "sky and sea",
+      "part": "distance to the horizon at 10,668 m",
+      "value": 369,
+      "unit": "km",
+      "tolerance": "395 with refraction",
+      "source": "modelling-decision",
+      "reference": "Calculated"
+    },
+    {
+      "object": "sky and sea",
+      "part": "pressure at 10,668 m, share of sea level",
+      "value": 0.236,
+      "unit": "",
+      "tolerance": "",
+      "source": "us-standard-atmosphere-1976",
+      "reference": "Table I, between 10,650 m (0.2366) and 10,700 m (0.2348)"
+    },
+    {
+      "object": "sky and sea",
+      "part": "density at 10,668 m, share of sea level",
+      "value": 0.311,
+      "unit": "",
+      "tolerance": "",
+      "source": "us-standard-atmosphere-1976",
+      "reference": "Table I, 0.3113 and 0.3093"
+    },
+    {
+      "object": "sky and sea",
+      "part": "temperature at 10,668 m",
+      "value": -54.2,
+      "unit": "degrees C",
+      "tolerance": "",
+      "source": "us-standard-atmosphere-1976",
+      "reference": "Table I, -54.1 and -54.4. Standard air, the real day differs"
+    },
+    {
+      "object": "sky and sea",
+      "part": "low clouds, level",
+      "value": "0 to 2",
+      "unit": "km",
+      "tolerance": "",
+      "source": "wmo-cloud-levels",
+      "reference": "Level of cumulus and stratocumulus bases"
+    },
+    {
+      "object": "sky and sea",
+      "part": "high clouds, level in the tropics",
+      "value": "6 to 18",
+      "unit": "km",
+      "tolerance": "",
+      "source": "wmo-cloud-levels",
+      "reference": ""
+    },
+    {
+      "object": "sky and sea",
+      "part": "fair-weather cumulus, base and top",
+      "value": "0.6 to 0.8 and 1.1 to 2.2",
+      "unit": "km",
+      "tolerance": "",
+      "source": "modelling-decision",
+      "reference": "No primary document opened: a study of the inversion near Hawaii did not load"
+    },
+    {
+      "object": "sky and sea",
+      "part": "wind sea at 8 m/s, significant height",
+      "value": 1.4,
+      "unit": "m",
+      "tolerance": "0.3 to 1.2 for Beaufort 4",
+      "source": "stewart-ocean-waves",
+      "reference": "Calculated, equation 16.33, for a fully grown sea. The scale of the weather service gives 1 to 4 ft [spc-beaufort]"
+    },
+    {
+      "object": "sky and sea",
+      "part": "wind at which streaks of foam begin",
+      "value": "10 to 12.5",
+      "unit": "m/s",
+      "tolerance": "",
+      "source": "ross-cardone-1972",
+      "reference": "Introduction"
+    }
+  ]
+}

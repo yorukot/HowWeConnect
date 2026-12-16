@@ -1,0 +1,794 @@
+[
+  {
+    "id": "itu-ff2026-internet-use",
+    "title": "Measuring digital development: Facts and Figures 2026 (PDF): Internet use",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+    "published": "2026-11-03",
+    "retrieved": "2026-12-16",
+    "locator": "Internet use: pp. 1-2 (PDF 7-8). Urban and rural: p. 7 (PDF 13). Data availability: p. 28 (PDF 34). Method: pp. 31-32 (PDF 37-38)",
+    "values": [
+      {
+        "quantity": "Individuals using the Internet, world, 2026",
+        "value": 6.3,
+        "unit": "billion people",
+        "note": "76 percent of the population"
+      },
+      {
+        "quantity": "People offline, world, 2026",
+        "value": 2,
+        "unit": "billion people",
+        "note": "Rounded by ITU"
+      },
+      {
+        "quantity": "High-income economies, 2026",
+        "value": 93,
+        "unit": "percent of the population",
+        "note": ""
+      },
+      {
+        "quantity": "Low-income economies, 2026",
+        "value": 32,
+        "unit": "percent of the population",
+        "note": ""
+      },
+      {
+        "quantity": "Urban and rural, 2026",
+        "value": "82 and 63",
+        "unit": "percent of the population",
+        "note": ""
+      },
+      {
+        "quantity": "Economies with official Internet use data for 2023 or later",
+        "value": 94,
+        "unit": "economies of 197",
+        "note": "48 percent"
+      }
+    ],
+    "definition": "Individuals who used the Internet, from any place and on any device, in the last three months (definition in itu-hh-manual-2020).",
+    "license": "CC BY-NC-SA 3.0 IGO (https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)",
+    "redistributable": true,
+    "limitations": [
+      "All 2026 values are nowcasts. ITU models countries without surveys from subscriptions, prices, income and other indicators.",
+      "Surveys rarely include children under five, and ITU says the total should therefore \"be interpreted with caution\" (p. 32).",
+      "No error range is given.",
+      "Same report as itu-ff2026-pdf in internet-traffic.json, which covers traffic.",
+      "Reuse is limited to non-commercial purposes, with citation and without the ITU logo."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-aggregates-nov-2026-people",
+    "title": "Key ICT indicators for the world and special regions (workbook, version November 2026): individuals and subscriptions",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Sheet 'Global and regional totals': Internet use rows 224-242, mobile subscriptions row 46, coverage row 126, notes rows 264-276. Sheet 'Breakdown by urban-rural area': rows 88-107",
+    "values": [
+      {
+        "quantity": "Individuals using the Internet, world, 2026",
+        "value": 6303.6,
+        "unit": "million people",
+        "note": "Cell W226; 76.3 percent, cell AT226"
+      },
+      {
+        "quantity": "Individuals using the Internet, world, 2025, revised",
+        "value": 6068.3,
+        "unit": "million people",
+        "note": "Cell V226; 74.1 percent"
+      },
+      {
+        "quantity": "Mobile-cellular telephone subscriptions, world, 2026",
+        "value": 9489.8,
+        "unit": "million subscriptions",
+        "note": "Cell W46; excludes M2M by definition"
+      },
+      {
+        "quantity": "Population covered by at least 3G, 2026",
+        "value": 96.6,
+        "unit": "percent of the population",
+        "note": "Cell AT126"
+      }
+    ],
+    "definition": "Income groups follow the World Bank classification of July 2026.",
+    "license": "No licence statement in the file. Values are cited as facts.",
+    "redistributable": false,
+    "limitations": [
+      "Note in the file: \"All data are ITU estimates\".",
+      "The population behind the percentages is not printed. Number and share imply about 8.26 billion, slightly under the UN's 8.30 billion.",
+      "Same file as itu-aggregates-nov-2026 in internet-traffic.json."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-ff2025-internet-use",
+    "title": "Facts and Figures 2025: Internet use (online chapter) and workbook of November 2025",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use/",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "First paragraph; workbook ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2025.xlsx, first sheet, row 127",
+    "values": [
+      {
+        "quantity": "Individuals using the Internet, world, 2025, first estimate",
+        "value": 6,
+        "unit": "billion people",
+        "note": "Workbook 6047.4 million; 74 percent. Now 6068.3 million"
+      },
+      {
+        "quantity": "Low-income economies, 2025, first estimate",
+        "value": 23,
+        "unit": "percent of the population",
+        "note": "Now 29.3 percent, after revisions and a new country grouping"
+      }
+    ],
+    "definition": null,
+    "license": "The online chapter belongs to a report licensed CC BY-NC-SA 3.0 IGO (https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Workbook: no licence statement.",
+    "redistributable": false,
+    "limitations": [
+      "Superseded by the 2026 edition. Used only to measure revisions."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-hh-manual-2020",
+    "title": "Manual for Measuring ICT Access and Use by Households and Individuals, 2020 edition",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/publications/manual/ITUManualHouseholds2020_E.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "Indicator HH7: pp. 81-82 (PDF 95-96)",
+    "values": [],
+    "definition": "HH7: \"the proportion of individuals who used the Internet from any location in the last three months\", by fixed or mobile network and \"irrespective of the device used\".",
+    "license": "CC BY-NC-SA 3.0 IGO (https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)",
+    "redistributable": true,
+    "limitations": [
+      "Countries may use another reference period or age range."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "itu-handbook-2026-m2m",
+    "title": "Handbook for the collection of administrative data on telecommunications/ICT, 2026 edition: M2M and mobile subscriptions",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-HCADTI-2026-PDF-E.pdf",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "i271m2m: pp. 75-77 (PDF 87-89). Mobile-cellular subscriptions: p. 62 (PDF 74)",
+    "values": [],
+    "definition": "i271m2m: mobile-cellular subscriptions \"assigned for use in machines and devices (cars, smart meters, consumer electronics)\" that are not part of a consumer subscription. Ordinary mobile-cellular subscriptions exclude them.",
+    "license": "CC BY-NC-SA 3.0 IGO (https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)",
+    "redistributable": true,
+    "limitations": [
+      "Counts only licensed mobile networks. Devices on Wi-Fi or other free spectrum are missing.",
+      "ITU publishes no world total for this indicator in its aggregates workbook."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "un-wpp-2024",
+    "title": "World Population Prospects 2024, demographic indicators, medium variant",
+    "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+    "url": "https://population.un.org/wpp/",
+    "published": "2024-07",
+    "retrieved": "2026-12-16",
+    "locator": "WPP2024_Demographic_Indicators_Medium.csv.gz, Location 'World', columns TPopulation1Jan and TPopulation1July",
+    "values": [
+      {
+        "quantity": "World population, 1 July 2026",
+        "value": 8300.678396,
+        "unit": "million people",
+        "note": "Projection"
+      },
+      {
+        "quantity": "World population, 1 January 2027",
+        "value": 8335.1115,
+        "unit": "million people",
+        "note": "Projection; used for the end of 2026"
+      }
+    ],
+    "definition": "De facto population, projected from 2024 under the medium variant.",
+    "license": "No licence statement seen on the pages or in the file read. Values are cited as facts with the source.",
+    "redistributable": false,
+    "limitations": [
+      "The site still offered the 2024 edition on the retrieval date; no 2026 edition was found."
+    ],
+    "verifiedBy": "computed from downloaded file"
+  },
+  {
+    "id": "ericsson-mobility-report-nov-2026-devices",
+    "title": "Ericsson Mobility Report, November 2026 (PDF): key figures, method and glossary",
+    "publisher": "Ericsson",
+    "url": "https://www.ericsson.com/4ae700/assets/local/reports-papers/mobility-report/documents/2026/ericsson-mobility-report-november-2026.pdf",
+    "published": "2026-11-30",
+    "retrieved": "2026-12-16",
+    "locator": "Global key figures: p. 34. Regional: pp. 34-35. Method: p. 32. Glossary: p. 33. Comparison with the 2019 outlook: p. 4",
+    "values": [
+      {
+        "quantity": "Mobile subscriptions, world, December 2026",
+        "value": 9040,
+        "unit": "million subscriptions",
+        "note": ""
+      },
+      {
+        "quantity": "Smartphone subscriptions, world, December 2026",
+        "value": 7740,
+        "unit": "million subscriptions",
+        "note": ""
+      },
+      {
+        "quantity": "Mobile data traffic, world, December 2026",
+        "value": 173,
+        "unit": "EB/month",
+        "note": "Without fixed wireless access"
+      },
+      {
+        "quantity": "Of which smartphones",
+        "value": 170,
+        "unit": "EB/month",
+        "note": "Mobile PCs and routers 1.6, tablets 1.4"
+      }
+    ],
+    "definition": "\"All estimates in the Ericsson Mobility Report are for the month of December each year\" (p. 32). Short-range IoT: unlicensed radio with a typical range of up to 100 metres. Wide-area IoT: cellular, or low-power networks such as Sigfox and LoRa (p. 33).",
+    "license": "\"© Ericsson 2026\" (PDF back cover). The report allows publication only of charts and data exported from its Mobility Visualizer, with an Ericsson source attribution (p. 32). Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The December 2026 values were published before the month began.",
+      "Built from many sources, Ericsson's own measurements in about 100 networks, and assumptions. No error range.",
+      "Does not say whether IoT is part of mobile subscriptions. The arithmetic of the table shows that it is not (see connected.md).",
+      "The traffic table has no row for IoT and no remark about it.",
+      "Scripted download gives HTTP 403. The PDF was served to the research tool's ordinary page reader; nothing was changed to get it."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ericsson-iot-outlook-nov-2026",
+    "title": "IoT connections outlook (Ericsson Mobility Report, November 2026)",
+    "publisher": "Ericsson",
+    "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook",
+    "published": "2026-11-30",
+    "retrieved": "2026-12-16",
+    "locator": "Table 'IoT connections (billion)' and its note",
+    "values": [
+      {
+        "quantity": "Cellular IoT, December 2026",
+        "value": 5.0,
+        "unit": "billion connections",
+        "note": "Part of wide-area IoT"
+      },
+      {
+        "quantity": "Wide-area IoT, December 2026",
+        "value": 5.4,
+        "unit": "billion connections",
+        "note": ""
+      },
+      {
+        "quantity": "Short-range IoT, December 2026",
+        "value": 21.3,
+        "unit": "billion connections",
+        "note": ""
+      },
+      {
+        "quantity": "Total IoT, December 2026",
+        "value": 26.7,
+        "unit": "billion connections",
+        "note": "Forecast for 2032: 52.1"
+      }
+    ],
+    "definition": "Terms are defined in the glossary of the report (p. 33). The page does not list which devices count as IoT.",
+    "license": "\"© Ericsson 2026\" (PDF back cover). The report allows publication only of charts and data exported from its Mobility Visualizer, with an Ericsson source attribution (p. 32). Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The table is not in the PDF of the report.",
+      "Short-range IoT is a model result, not a count.",
+      "Read through a fetch tool that returns quoted passages, twice with the same values. The sums agree (5.4 + 21.3 = 26.7)."
+    ],
+    "verifiedBy": "read on page (through a fetch tool)"
+  },
+  {
+    "id": "ericsson-genai-nov-2026",
+    "title": "GenAI traffic share grows 5 times, while uplink share also rises (Ericsson Mobility Report, November 2026)",
+    "publisher": "Ericsson",
+    "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/articles/generative-ai-traffic-in-advanced-market",
+    "published": "2026-11-30",
+    "retrieved": "2026-12-16",
+    "locator": "Report PDF p. 31, with the method box",
+    "values": [
+      {
+        "quantity": "Generative AI apps, share of mobile data traffic",
+        "value": 0.31,
+        "unit": "percent",
+        "note": "About 0.06 percent 18 months earlier"
+      },
+      {
+        "quantity": "Downlink to uplink, generative AI",
+        "value": "70:30",
+        "unit": "ratio",
+        "note": "All mobile traffic is about 90:10"
+      }
+    ],
+    "definition": "Traffic of 29 named AI apps in one operator's network during one week in late September and early October 2026.",
+    "license": "\"© Ericsson 2026\" (PDF back cover). The report allows publication only of charts and data exported from its Mobility Visualizer, with an Ericsson source attribution (p. 32). Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "One unnamed operator in an advanced market. Ericsson's press release says the growth \"should not be assumed to apply across all service providers\".",
+      "AI features inside search, social networks or office software are not counted.",
+      "Mobile network only, without home broadband.",
+      "Says nothing about traffic between data centres."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "iot-analytics-state-of-iot-2026",
+    "title": "State of IoT 2026: 23.8 billion connected IoT devices",
+    "publisher": "IoT Analytics",
+    "url": "https://iot-analytics.com/number-connected-iot-devices/",
+    "published": "2026-12-09",
+    "retrieved": "2026-12-16",
+    "locator": "Section 'Connected IoT device market update 2026 and outlook to 2035', with 'Methodology'",
+    "values": [
+      {
+        "quantity": "Connected IoT devices, end of 2025",
+        "value": 21.0,
+        "unit": "billion connections",
+        "note": ""
+      },
+      {
+        "quantity": "Connected IoT devices, end of 2026",
+        "value": 23.8,
+        "unit": "billion connections",
+        "note": "Forecast"
+      },
+      {
+        "quantity": "Cellular IoT, end of 2025",
+        "value": 4.7,
+        "unit": "billion connections",
+        "note": ""
+      }
+    ],
+    "definition": "Active devices or gateways, not every sensor behind a gateway. Excludes computers, laptops, fixed phones, cell phones and consumer tablets, and one-way technologies such as RFID. Smart TVs and speakers are named as examples.",
+    "license": "\"Copyright © 2026 IoT Analytics GmbH. All rights reserved.\" Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "A market model. The full report is sold and was not read.",
+      "Counts 5.1 billion Bluetooth devices for 2025. Our remark: many of these reach the Internet only through another device, or not at all.",
+      "The publisher revises its series: 11.7 billion for 2020 became 11.3 billion."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "iot-analytics-state-of-iot-2020",
+    "title": "State of the IoT 2020: 12 billion IoT connections, surpassing non-IoT for the first time",
+    "publisher": "IoT Analytics",
+    "url": "https://iot-analytics.com/state-of-the-iot-2020-12-billion-iot-connections-surpassing-non-iot-for-the-first-time/",
+    "published": "2020-11-19",
+    "retrieved": "2026-12-16",
+    "locator": "Second paragraph",
+    "values": [
+      {
+        "quantity": "IoT connections, end of 2020",
+        "value": 11.7,
+        "unit": "billion connections",
+        "note": "54 percent of the total; since revised to 11.3"
+      },
+      {
+        "quantity": "All active connected devices, end of 2020",
+        "value": 21.7,
+        "unit": "billion connections",
+        "note": ""
+      }
+    ],
+    "definition": "Non-IoT: smartphones, laptops and computers.",
+    "license": "All rights reserved. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Six years old and since revised. Not recommended for the site."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cisco-annual-internet-report-2020",
+    "title": "Cisco Annual Internet Report (2018-2023), white paper",
+    "publisher": "Cisco",
+    "url": "https://www.cisco.com/c/en/us/solutions/collateral/executive-perspectives/annual-internet-report/white-paper-c11-741490.html",
+    "published": "2020-03-09",
+    "retrieved": "2026-12-16",
+    "locator": "Executive summary; section 'Shifts in mix of devices and connections'",
+    "values": [
+      {
+        "quantity": "Networked devices, 2023",
+        "value": 29.3,
+        "unit": "billion devices",
+        "note": "Forecast"
+      },
+      {
+        "quantity": "M2M connections, 2023",
+        "value": 14.7,
+        "unit": "billion connections",
+        "note": "Forecast; 50 percent of the total"
+      }
+    ],
+    "definition": "Devices and connections on IP networks. M2M covers home automation, video surveillance, cars, meters and tracking; connected TVs are a category of their own.",
+    "license": "No open licence seen; treat as all rights reserved and cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "A forecast made in early 2020 for 2023. No later edition was found.",
+      "The page gives no amount of M2M traffic. It says that it \"has been less\" than that of phones, TVs and PCs."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "miit-communique-2025",
+    "title": "2025年通信业统计公报 (Statistical communiqué on the telecommunications industry 2025)",
+    "publisher": "Ministry of Industry and Information Technology (MIIT), China; reprinted by China News Service",
+    "url": "https://www.chinanews.com.cn/gn/2026/01-28/10560597.shtml",
+    "published": "2026-01-28",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2, (1) and (3)",
+    "values": [
+      {
+        "quantity": "Mobile IoT terminal users, end of 2025",
+        "value": 2.888,
+        "unit": "billion connections",
+        "note": "28.88亿户"
+      },
+      {
+        "quantity": "Mobile phone users, end of 2025",
+        "value": 1.827,
+        "unit": "billion subscriptions",
+        "note": "18.27亿户"
+      },
+      {
+        "quantity": "Mobile IoT, share of mobile network terminal connections",
+        "value": 61.3,
+        "unit": "percent",
+        "note": "Printed by the ministry"
+      }
+    ],
+    "definition": "Mobile IoT: connections of China Telecom, China Mobile and China Unicom over cellular networks. The 2024 edition writes 移动物联网（蜂窝）.",
+    "license": "No open licence seen. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Read in a full reprint, because the ministry's site refuses automated access (HTTP 403). The 2024 edition was read on the government's site and has the same table and wording.",
+      "Preliminary figures, without Hong Kong, Macao and Taiwan.",
+      "Operators' own counts. How inactive IoT cards are treated is not stated."
+    ],
+    "verifiedBy": "read on page (reprint)"
+  },
+  {
+    "id": "miit-communique-2024",
+    "title": "2024年通信业统计公报 (Statistical communiqué on the telecommunications industry 2024)",
+    "publisher": "Ministry of Industry and Information Technology (MIIT), China; on the central government's site",
+    "url": "https://www.gov.cn/lianbo/bumen/202501/content_7003010.htm",
+    "published": "2025-01",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2, (3); notes at the end",
+    "values": [
+      {
+        "quantity": "Mobile IoT (cellular) users, end of 2024",
+        "value": 2.656,
+        "unit": "billion connections",
+        "note": "26.56亿户"
+      },
+      {
+        "quantity": "Mobile IoT, share of mobile network terminal connections",
+        "value": 59.7,
+        "unit": "percent",
+        "note": ""
+      }
+    ],
+    "definition": "As miit-communique-2025.",
+    "license": "No open licence seen. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Superseded by the 2025 edition. Used to confirm its definition."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "miit-monthly-2026-10",
+    "title": "2026年前10个月通信业经济运行情况 (Telecommunications industry, January to October 2026)",
+    "publisher": "Ministry of Industry and Information Technology (MIIT), China; reprinted by IT Home on ifeng.com",
+    "url": "https://tech.ifeng.com/c/8yOCT3Obwxn",
+    "published": "2026-11-27",
+    "retrieved": "2026-12-16",
+    "locator": "Section 2",
+    "values": [
+      {
+        "quantity": "Mobile IoT terminal users, end of October 2026",
+        "value": 3.118,
+        "unit": "billion connections",
+        "note": "31.18亿户"
+      },
+      {
+        "quantity": "Mobile phone users, end of October 2026",
+        "value": 1.854,
+        "unit": "billion subscriptions",
+        "note": "18.54亿户"
+      }
+    ],
+    "definition": "As miit-communique-2025. Phone users now include China Broadnet.",
+    "license": "No open licence seen. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Read in two reprints with the same numbers (ifeng.com and https://finance.eastmoney.com/a/202611273941492975.html).",
+      "Prints no share. 62.7 percent is our calculation, and the two counts cover three and four operators."
+    ],
+    "verifiedBy": "read on page (two reprints)"
+  },
+  {
+    "id": "bnetza-annual-report-2025",
+    "title": "Jahresbericht Telekommunikation 2025 and its data workbook",
+    "publisher": "Bundesnetzagentur (Federal Network Agency), Germany",
+    "url": "https://data.bundesnetzagentur.de/Bundesnetzagentur/SharedDocs/Mediathek/Jahresberichte/JB2025TK.pdf",
+    "published": null,
+    "retrieved": "2026-12-16",
+    "locator": "p. 25; workbook 25_Daten_TK.xlsx, sheet 'SIM-Profile', cells I5 and I11, sheet 'Disclaimer'",
+    "values": [
+      {
+        "quantity": "Actively used SIM profiles without M2M, end of 2025",
+        "value": 106.4,
+        "unit": "million SIM profiles",
+        "note": ""
+      },
+      {
+        "quantity": "SIM profiles for M2M use, end of 2025",
+        "value": 86.1,
+        "unit": "million SIM profiles",
+        "note": "73.7 a year earlier"
+      }
+    ],
+    "definition": "Active: communicated or billed in the last three months. M2M: data communication between machines.",
+    "license": "Workbook: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), credit \"Bundesnetzagentur\". PDF: no statement seen.",
+    "redistributable": true,
+    "limitations": [
+      "One country.",
+      "Gives no separate data volume for M2M."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "bipt-market-2024",
+    "title": "Communication du Conseil de l'IBPT du 10 juillet 2025 concernant la situation du marché des communications électroniques et de la télévision (2024)",
+    "publisher": "Belgian Institute for Postal Services and Telecommunications (BIPT/IBPT)",
+    "url": "https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/84f369d0e336dabc92907e4c66c63cf11c3623e3/communication-situation-marche-communications-electroniques-et-de-television-2024.pdf",
+    "published": "2025-07-10",
+    "retrieved": "2026-12-16",
+    "locator": "SIM cards: p. 39. IoT and M2M: pp. 42-43. Mobile data: pp. 48-49. M2M traffic: p. 50 and figure 64, p. 51",
+    "values": [
+      {
+        "quantity": "M2M traffic, 2024",
+        "value": 3.72,
+        "unit": "million GB/year",
+        "note": ""
+      },
+      {
+        "quantity": "Mobile data traffic without M2M, 2024",
+        "value": 1318,
+        "unit": "million GB/year",
+        "note": ""
+      },
+      {
+        "quantity": "M2M SIM cards, end of 2024",
+        "value": 8.54,
+        "unit": "million SIM cards",
+        "note": ""
+      },
+      {
+        "quantity": "Active SIM cards without M2M, end of 2024",
+        "value": 12.71,
+        "unit": "million SIM cards",
+        "note": ""
+      }
+    ],
+    "definition": "M2M: data passes automatically between equipment and applications \"sans ou avec peu d'interaction humaine\" (without or with little human interaction). The regulator collects the data from the main operators.",
+    "license": "\"Unless stated otherwise, the information found on the www.bipt.be website is exempt from copyright\" and free to use with the source, but the same sentence limits use to strictly personal use. Cite figures only; ask BIPT before reusing more.",
+    "redistributable": false,
+    "limitations": [
+      "One country.",
+      "Mobile networks only. Machines on home or office Wi-Fi are not in it.",
+      "The 2025 edition prints no M2M traffic and revised the 2024 count of IoT connections down by 7 percent.",
+      "Says nothing about what the machines are."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "bipt-market-2025",
+    "title": "Mededeling: status van de elektronische-communicatie- en tv-markt 2025",
+    "publisher": "Belgian Institute for Postal Services and Telecommunications (BIPT/IBPT)",
+    "url": "https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/0e56f103b2eff289e54f35848a8653edcff91f88/mededeling-status-elektronische-communicatie-en-tv-markt-2025.pdf",
+    "published": "2026-07-10",
+    "retrieved": "2026-12-16",
+    "locator": "IoT: p. 47. Mobile data: p. 52",
+    "values": [
+      {
+        "quantity": "IoT connections, end of 2024, revised",
+        "value": 8.414,
+        "unit": "million connections",
+        "note": "9.065 in the 2024 edition"
+      },
+      {
+        "quantity": "IoT connections, end of 2025",
+        "value": 9.231,
+        "unit": "million connections",
+        "note": ""
+      },
+      {
+        "quantity": "Mobile data traffic without M2M, 2025",
+        "value": 1559,
+        "unit": "million GB/year",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "As bipt-market-2024.",
+    "redistributable": false,
+    "limitations": [
+      "No M2M traffic and no number of M2M SIM cards in this edition. Used only to check the 2024 figures."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "sandvine-gipr-2024-iot",
+    "title": "The Global Internet Phenomena Report, March 2024: the rows IoT and Machine to Machine",
+    "publisher": "Sandvine (now AppLogic Networks)",
+    "url": "https://www.sandvine.com/hubfs/Sandvine_Redesign_2019/Downloads/2024/GIPR/GIPR%202024.pdf",
+    "published": "2024-03",
+    "retrieved": "2026-12-16",
+    "locator": "Downstream: Tables 2-5, p. 11 (PDF 6). Upstream: Tables 12-15, p. 15 (PDF 8). Apps in the IoT category: Tables 9-10, p. 13 (PDF 7). Text: p. 12 (PDF 7)",
+    "values": [
+      {
+        "quantity": "IoT, share of fixed downstream",
+        "value": 0.03,
+        "unit": "percent",
+        "note": "4 MB of 14.5 GB per subscriber per day"
+      },
+      {
+        "quantity": "IoT, share of fixed upstream",
+        "value": 1,
+        "unit": "percent",
+        "note": "15 MB of 1.2 GB"
+      },
+      {
+        "quantity": "IoT, share of mobile downstream",
+        "value": 0.02,
+        "unit": "percent",
+        "note": "238 KB of 1.6 GB"
+      },
+      {
+        "quantity": "Machine to Machine, share of fixed downstream",
+        "value": 0.01,
+        "unit": "percent",
+        "note": "2 MB; a content category"
+      }
+    ],
+    "definition": "Traffic of applications the vendor files under IoT. Its examples are Nest, Amazon Alexa, EasyN cameras, Apple Siri, Arlo and Tesla. Neither row is defined.",
+    "license": "\"Copyright ©2024 Sandvine Corporation. All rights reserved. Any unauthorized reproduction prohibited.\" (back cover). Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "Siri mostly runs on phones and computers, so the row is not purely machines.",
+      "Smart TVs, game consoles, software updates and backups are in other rows.",
+      "Counts traffic per household or phone subscriber. The report does not say whether machines with their own SIM card are in the sample.",
+      "Same report as sandvine-gipr-2024-traffic-mix."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eurostat-generative-ai-2025",
+    "title": "Individuals - use of generative AI tools (dataset isoc_ai_iaiu) and news release of 16 December 2025",
+    "publisher": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251216-3",
+    "published": "2025-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Dataset at https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ai_iaiu, EU27_2020, 2025, updated 2026-06-05. Metadata isoc_i_esms",
+    "values": [
+      {
+        "quantity": "Used generative AI tools in the last three months, EU, aged 16 to 74",
+        "value": 32.66,
+        "unit": "percent of people",
+        "note": "News release: 32.7"
+      },
+      {
+        "quantity": "The same, of Internet users",
+        "value": 34.82,
+        "unit": "percent of Internet users",
+        "note": ""
+      },
+      {
+        "quantity": "For private purposes",
+        "value": 25.49,
+        "unit": "percent of people",
+        "note": "News release: 25.1"
+      },
+      {
+        "quantity": "For work",
+        "value": 15.36,
+        "unit": "percent of people",
+        "note": "News release: 15.1"
+      }
+    ],
+    "definition": "Official survey of households and individuals, mostly in the first quarter of the year; about 330,000 people aged 16 to 74 in the EU in 2025.",
+    "license": "CC BY 4.0 for editorial content; reuse of statistics is free with the source (https://ec.europa.eu/eurostat/web/main/help/copyright-notice).",
+    "redistributable": true,
+    "limitations": [
+      "European Union only. Not a world figure.",
+      "Says who used such tools at least once in three months, not how often or how much data."
+    ],
+    "verifiedBy": "computed from downloaded file; news release read on page"
+  },
+  {
+    "id": "openai-how-people-use-chatgpt-2025",
+    "title": "How People Use ChatGPT (working paper, also NBER w34255)",
+    "publisher": "OpenAI; A. Chatterji, D. Deming and others",
+    "url": "https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf",
+    "published": "2025-09-15",
+    "retrieved": "2026-12-16",
+    "locator": "Section 4 and footnote 20, p. 10 (PDF 11); p. 1 (PDF 2)",
+    "values": [
+      {
+        "quantity": "Weekly active users, consumer plans, end of July 2025",
+        "value": "more than 700",
+        "unit": "million",
+        "note": "Nearly 10 percent of the world's adults, according to the paper"
+      },
+      {
+        "quantity": "Messages a week, July 2025",
+        "value": 18,
+        "unit": "billion",
+        "note": ""
+      }
+    ],
+    "definition": "Distinct login addresses, plus distinct browser cookies for people who are not logged in. Free, Plus and Pro plans.",
+    "license": "No licence statement seen. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "The company's own logs; nobody outside can check them.",
+      "The authors expect more accounts than people.",
+      "Business and education plans are not included."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "openai-scaling-ai-2026",
+    "title": "Scaling AI for everyone",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/scaling-ai-for-everyone/",
+    "published": "2026-02-27",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph that begins 'ChatGPT is where people start with AI'",
+    "values": [
+      {
+        "quantity": "Weekly active users",
+        "value": "more than 900",
+        "unit": "million",
+        "note": "No method stated"
+      }
+    ],
+    "definition": null,
+    "license": "No open licence seen. Cite figures only.",
+    "redistributable": false,
+    "limitations": [
+      "An announcement of new investment. No definition and no method. Not recommended."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "microsoft-ai-user-share-2025",
+    "title": "Measuring AI Diffusion: A Population-Normalized Metric for Tracking Global AI Usage (arXiv 2511.02781)",
+    "publisher": "Microsoft",
+    "url": "https://arxiv.org/abs/2511.02781",
+    "published": "2025-11-04",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract",
+    "values": [],
+    "definition": "AI User Share: estimated share of working-age people who use AI tools, from Microsoft telemetry adjusted for device access and mobile use, in 147 economies.",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "redistributable": true,
+    "limitations": [
+      "The authors name the reliance on Microsoft's own telemetry as a possible bias.",
+      "Only the abstract was read. The current report page showed no values to the tools used, so no figure is recorded."
+    ],
+    "verifiedBy": "read on page (abstract only)"
+  }
+]

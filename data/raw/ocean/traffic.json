@@ -1,0 +1,316 @@
+{
+  "title": "Traffic of submarine cables: what is measured and what is not",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16.",
+  "decision": {
+    "step": "leave out of the guided tour",
+    "singleCable": "No public, comparable measurement of the traffic of single cables was found.",
+    "corridor": "No public data set compares the traffic of the world's corridors. The only open comparison is lit capacity of cables that touch the United States.",
+    "panel": "Explain the limit of the data. The lit capacity may be shown there with its scope."
+  },
+  "conventions": [
+    "source is an id in data/sources/ocean-records.json.",
+    "design: what a system could carry when fully equipped. lit or activated: equipment is switched on. sold or used bandwidth: capacity taken by networks. traffic: data carried in a period. These are four different things.",
+    "Never turn a capacity into traffic.",
+    "1 Tbps = 1,000 Gbps."
+  ],
+  "exactWordingIfNeeded": {
+    "sentence": "Between the United States and other countries, more capacity is switched on across the Atlantic than across the Pacific.",
+    "label": "667 and 535 terabits per second, end of 2025",
+    "population": "Cables between the United States and other countries; reports of licensees and common carriers",
+    "source": "fcc-capacity-2025",
+    "mustBeSaid": [
+      "switched-on capacity, not traffic",
+      "only cables that touch the United States",
+      "end of 2025"
+    ]
+  },
+  "series": {
+    "quantity": "Activated (lit) capacity",
+    "unit": "Gbps",
+    "date": "31 December",
+    "population": "Cables between the United States and other countries; reports of licensees and common carriers",
+    "regions": [
+      "Atlantic",
+      "Pacific",
+      "Americas"
+    ],
+    "definition": "fcc-manual-2026",
+    "values": {
+      "2020": [
+        243706,
+        210137,
+        86077
+      ],
+      "2021": [
+        256367,
+        233516,
+        114567
+      ],
+      "2022": [
+        338203,
+        283489,
+        159593
+      ],
+      "2023": [
+        479275,
+        297550,
+        190937
+      ],
+      "2024": [
+        696614,
+        335758,
+        220755
+      ],
+      "2025": [
+        666847.7,
+        535116.1,
+        322279.1
+      ]
+    },
+    "sources": {
+      "2020": "fcc-capacity-2020",
+      "2021": "fcc-capacity-2021",
+      "2022": "fcc-capacity-2022",
+      "2023": "fcc-capacity-2023",
+      "2024": "fcc-capacity-2024",
+      "2025": "fcc-capacity-2025"
+    },
+    "calculated": {
+      "sharePercent2025": {
+        "Atlantic": 43.7,
+        "Pacific": 35.1,
+        "Americas": 21.1
+      },
+      "atlanticToPacific": {
+        "2020": 1.16,
+        "2021": 1.1,
+        "2022": 1.19,
+        "2023": 1.61,
+        "2024": 2.07,
+        "2025": 1.25
+      }
+    },
+    "limits": [
+      "Atlantic means United States to Europe, with Iceland, the Azores, Bermuda and Canada. Cables to Latin America and the Caribbean are in Americas.",
+      "Pacific also holds cables between Guam, Hawaii and Asia or Oceania.",
+      "Europe to Asia and traffic inside Asia are not included.",
+      "Includes spare capacity that could be used at once.",
+      "The rules of reporting changed in 2025."
+    ]
+  },
+  "facts": [
+    {
+      "id": "held-atlantic-2025",
+      "quantity": "Net capacity held, Atlantic",
+      "value": 1140105.6,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Cables between the United States and other countries; reports of licensees and common carriers",
+      "source": "fcc-capacity-2025",
+      "reference": "Table 2",
+      "notes": "58.5 percent activated"
+    },
+    {
+      "id": "held-pacific-2025",
+      "quantity": "Net capacity held, Pacific",
+      "value": 1599835.4,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Cables between the United States and other countries; reports of licensees and common carriers",
+      "source": "fcc-capacity-2025",
+      "reference": "Table 2",
+      "notes": "33.4 percent activated. Ranked by this quantity the Pacific comes first."
+    },
+    {
+      "id": "held-americas-2025",
+      "quantity": "Net capacity held, Americas",
+      "value": 4541320.5,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Cables between the United States and other countries; reports of licensees and common carriers",
+      "source": "fcc-capacity-2025",
+      "reference": "Table 2",
+      "notes": "7.1 percent activated. Ranked by this quantity the Americas come first."
+    },
+    {
+      "id": "marea-available-2024",
+      "quantity": "Available capacity of MAREA",
+      "value": 178000,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2024-12-31",
+      "population": "One cable",
+      "source": "fcc-capacity-2024",
+      "reference": "Table 3",
+      "notes": "Not traffic. Most other cables in the table are withheld. The table was dropped for 2025."
+    },
+    {
+      "id": "used-international-2024",
+      "quantity": "Used international bandwidth, world",
+      "value": 6400,
+      "unit": "Tbps",
+      "status": "published",
+      "period": "2024",
+      "population": "World, all routes",
+      "source": "tg-used-2025",
+      "reference": "text",
+      "notes": "\"surpassing 6.4 Pbps\". Capacity in use by networks, not traffic. No value by route."
+    },
+    {
+      "id": "utilization-2026",
+      "quantity": "Share of the possible capacity in use on major routes",
+      "value": 50,
+      "unit": "percent",
+      "status": "published",
+      "period": "2026",
+      "population": "Major cable routes, not named",
+      "source": "tg-investment-2026",
+      "reference": "text",
+      "notes": "\"only recently exceeded 50%\". Not a value for one cable."
+    },
+    {
+      "id": "transpacific-2022",
+      "quantity": "Trans-Pacific used bandwidth",
+      "value": 250,
+      "unit": "Tbps",
+      "status": "published",
+      "period": "2022",
+      "population": "Trans-Pacific route",
+      "source": "tg-content-2023",
+      "reference": "text",
+      "notes": "\"just over 250 Tbps\". No public value for another route in the same year."
+    },
+    {
+      "id": "kenya-seacom",
+      "quantity": "Lit or equipped capacity in Kenya, SEACOM",
+      "value": 9950,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": ""
+    },
+    {
+      "id": "kenya-eassy",
+      "quantity": "Lit or equipped capacity in Kenya, EASSy",
+      "value": 6520,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": ""
+    },
+    {
+      "id": "kenya-teams",
+      "quantity": "Lit or equipped capacity in Kenya, TEAMS",
+      "value": 4063,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": ""
+    },
+    {
+      "id": "kenya-peace",
+      "quantity": "Lit or equipped capacity in Kenya, PEACE",
+      "value": 3948,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": ""
+    },
+    {
+      "id": "kenya-dare1",
+      "quantity": "Lit or equipped capacity in Kenya, DARE1",
+      "value": 2320,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": ""
+    },
+    {
+      "id": "kenya-lion2",
+      "quantity": "Lit or equipped capacity in Kenya, LION2",
+      "value": 1119,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": ""
+    },
+    {
+      "id": "kenya-2africa",
+      "quantity": "Lit or equipped capacity in Kenya, 2Africa",
+      "value": 1030,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-04 to 2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 14",
+      "notes": "Shows that the cable is in use there."
+    },
+    {
+      "id": "kenya-sold",
+      "quantity": "Capacity sold, all cables",
+      "value": 19431.742,
+      "unit": "Gbps",
+      "status": "published",
+      "period": "2026-06",
+      "population": "Kenya",
+      "source": "kenya-q4-2026",
+      "reference": "Table 15",
+      "notes": "Not given per cable."
+    }
+  ],
+  "statements": [
+    {
+      "id": "no-per-cable-capacity",
+      "text": "TeleGeography gives the capacity of single cables to subscribers only.",
+      "source": "tg-faq-2026"
+    },
+    {
+      "id": "fcc-traffic-ended",
+      "text": "The FCC decided in 2017 to end its reports on international traffic and revenue. The reports on cable capacity remained.",
+      "source": "fcc-page"
+    },
+    {
+      "id": "fcc-withheld",
+      "text": "Data for single cables are withheld when the company asks for it.",
+      "source": "fcc-page"
+    },
+    {
+      "id": "capacity-is-not-traffic",
+      "text": "The industry report of 2026 says of the FCC data: \"It is not sold capacity or measured traffic\".",
+      "source": "stf-report-15-capacity"
+    },
+    {
+      "id": "no-ground-truth",
+      "text": "Researchers found no public data to check which links run on which cable.",
+      "source": "nautilus-2023"
+    },
+    {
+      "id": "private-networks",
+      "text": "Private traffic of large companies \"remains entirely invisible to carrier networks\".",
+      "source": "comsoc-2026"
+    }
+  ]
+}

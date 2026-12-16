@@ -1,0 +1,652 @@
+{
+	"title": "Container ship for Part 06: facts and dimensions for modelling",
+	"retrieved": "2026-12-16",
+	"state": "Second version, complete. Edit .work/part-06/agent-c/build_models.py, not this file.",
+	"conventions": [
+		"basis says where a value comes from: 'published' (read in the source), 'calculated' (by us, the way is in the note), 'our decision' (chosen for the model; no source gives it and it must not be quoted as a fact).",
+		"source is an id in data/sources/remote-places.json.",
+		"Frame of the models: x forward, y up, z to starboard, metres. Origins as in .work/part-06/ARCHITECTURE.md.",
+		"Product data sheets serve to get the size right. The models are generic: no maker's shape, name or logo."
+	],
+	"model": [
+		{
+			"object": "ship, hull",
+			"part": "Length overall",
+			"value": 334.0,
+			"unit": "m",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "Reference: a class of 8,238 TEU with one deckhouse. x from -167 (stern) to +167 (bow)."
+		},
+		{
+			"object": "ship, hull",
+			"part": "Beam",
+			"value": 42.8,
+			"unit": "m",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "z from -21.4 to +21.4."
+		},
+		{
+			"object": "ship, hull",
+			"part": "Depth, keel to main deck at the side",
+			"value": 24.6,
+			"unit": "m",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": ""
+		},
+		{
+			"object": "ship, hull",
+			"part": "Design draught",
+			"value": 13.0,
+			"unit": "m",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "Keel at y = -13.0. Use this, or 12 to 13."
+		},
+		{
+			"object": "ship, hull",
+			"part": "Main deck above the waterline",
+			"value": 11.6,
+			"unit": "m",
+			"basis": "calculated",
+			"source": "marinelink-hugo-2004",
+			"note": "24.6 - 13.0."
+		},
+		{
+			"object": "ship, hull",
+			"part": "Length between perpendiculars",
+			"value": 319,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Rudder stock at about x = -155, forward perpendicular at about x = +164."
+		},
+		{
+			"object": "ship, hull",
+			"part": "Forecastle deck above the waterline",
+			"value": 15.0,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "x from +142 to +167, bulwark 1.2 m, breakwater in front of the first bay. Strong flare, bulbous bow just under the surface at this draught."
+		},
+		{
+			"object": "ship, hull",
+			"part": "Hull below the waterline",
+			"value": null,
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Red-brown antifouling, seen only as a narrow band at the waterline with draught marks at bow, middle and stern."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Rows on deck",
+			"value": 17,
+			"unit": "rows",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "Across the beam. 15 rows in the hold."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Tiers on deck, most",
+			"value": 7,
+			"unit": "tiers",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "Lashed up to 4, 5, 6 or 7 tiers."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Bays in front of the deckhouse",
+			"value": 30,
+			"unit": "bays of 20 ft",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "15 stacks of 40 ft one behind the other. 7 holds."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Bays behind the deckhouse",
+			"value": 8,
+			"unit": "bays of 20 ft",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": "4 stacks of 40 ft. 2 holds."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Hatch cover panels per hatch, across",
+			"value": 3,
+			"unit": "panels",
+			"basis": "published",
+			"source": "marinelink-hugo-2004",
+			"note": ""
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Distance from one 40 ft bay to the next",
+			"value": 14.2,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "12.192 m container, the rest for the lashing bridge or the gap. Lashing bridges stand between the 40 ft bays."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Underside of the lowest container above the waterline",
+			"value": 13.6,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Main deck + coaming and hatch cover of about 2 m."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Container, 40 ft",
+			"value": [
+				12.192,
+				2.438,
+				2.591
+			],
+			"unit": "m (length, width, height)",
+			"basis": "published",
+			"source": "wikipedia-iso-668",
+			"note": "High cube: height 2.896 m. Mix both."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Container, 20 ft",
+			"value": [
+				6.058,
+				2.438,
+				2.591
+			],
+			"unit": "m (length, width, height)",
+			"basis": "published",
+			"source": "wikipedia-iso-668",
+			"note": ""
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Pitch of the rows",
+			"value": 2.5,
+			"unit": "m",
+			"basis": "calculated",
+			"source": null,
+			"note": "17 × 2.438 m = 41.4 m; with gaps 42.5 m on 42.8 m of beam."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Tiers per bay in our picture",
+			"value": "5 in the first two bays, 6 in bays 3 to 5, 7 behind them, 5 to 7 behind the deckhouse; a few stacks lower",
+			"unit": null,
+			"basis": "calculated",
+			"source": null,
+			"note": "Follows from the line of sight from the bridge (below). Uneven tops look right."
+		},
+		{
+			"object": "ship, cargo",
+			"part": "Rows per bay near the bow",
+			"value": "11, 13, 15, then 17",
+			"unit": "rows",
+			"basis": "our decision",
+			"source": null,
+			"note": "The deck narrows there."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Position",
+			"value": "x from -86 to -71; casing and funnel x from -101 to -87",
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Stern: mooring deck -167 to -158, four bays to -101. Front: fifteen bays from -71 to +142, then the forecastle."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Block",
+			"value": [
+				15,
+				30
+			],
+			"unit": "m (along, across)",
+			"basis": "our decision",
+			"source": null,
+			"note": "White. Decks every 2.9 m. Windows small, in rows. Free-fall or side lifeboats beside it."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Floor of the bridge above the waterline",
+			"value": 40.4,
+			"unit": "m",
+			"basis": "calculated",
+			"source": null,
+			"note": "So that the line of sight over the containers is kept, see eye height."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Eye height on the bridge above the waterline",
+			"value": 42.0,
+			"unit": "m",
+			"basis": "calculated",
+			"source": "us-cfr-33-164-15",
+			"note": "The sea surface has to be visible from 500 m in front of the bow at most. From x = -72 the line passes over the first bay (x = +142) at 29.8 m: room for 5 tiers."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Width over the bridge wings",
+			"value": 42.8,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Full beam. Wings closed or open, 3 m deep."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Roof of the wheelhouse above the waterline",
+			"value": 43.4,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Railing 1.1 m around it. This is where the satellite antennas and the mast stand."
+		},
+		{
+			"object": "ship, deckhouse",
+			"part": "Funnel top above the waterline",
+			"value": 46,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Plain colour, no mark."
+		},
+		{
+			"object": "ship, masts",
+			"part": "Top of the main mast above the waterline",
+			"value": 54,
+			"unit": "m",
+			"basis": "our decision",
+			"source": "wikipedia-panamax",
+			"note": "Below the 57.91 m that the Panama Canal permits."
+		},
+		{
+			"object": "ship, masts",
+			"part": "Main mast",
+			"value": 10.6,
+			"unit": "m",
+			"basis": "calculated",
+			"source": null,
+			"note": "From the roof of the wheelhouse. Steel lattice or a plated post with two cross-trees, white or buff."
+		},
+		{
+			"object": "ship, masts",
+			"part": "Radar antenna, 9 GHz",
+			"value": 2.55,
+			"unit": "m wide",
+			"basis": "published",
+			"source": "furuno-far-2xx8",
+			"note": "A bar on a gearbox, 0.57 m high together. 24 turns a minute. One on the main mast. Shorter bars of 2.04 m exist."
+		},
+		{
+			"object": "ship, masts",
+			"part": "Radar antenna, 3 GHz",
+			"value": 3.82,
+			"unit": "m wide",
+			"basis": "published",
+			"source": "furuno-far-2xx8",
+			"note": "Below or beside the first. 0.77 m high with its gearbox, 24 turns a minute. Two independent radars are required on a ship of this size (us-cfr-33-164-37)."
+		},
+		{
+			"object": "ship, masts",
+			"part": "Foremast",
+			"value": 12,
+			"unit": "m above the forecastle",
+			"basis": "our decision",
+			"source": null,
+			"note": "With the forward masthead light."
+		},
+		{
+			"object": "ship, masts",
+			"part": "Whip antennas",
+			"value": "6 to 9",
+			"unit": "m long",
+			"basis": "our decision",
+			"source": null,
+			"note": "Three or four on the rail of the roof: VHF, MF/HF."
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Radome",
+			"value": [
+				1.458,
+				1.379
+			],
+			"unit": "m (height, diameter)",
+			"basis": "published",
+			"source": "intellian-v100nx",
+			"note": "White, smooth, upright egg shape with a flat base. Two of them, one on each side of the mast."
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Reflector inside",
+			"value": 1.05,
+			"unit": "m diameter",
+			"basis": "published",
+			"source": "intellian-v100nx",
+			"note": "On a stabilised three-axis pedestal."
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Mass",
+			"value": 113,
+			"unit": "kg",
+			"basis": "published",
+			"source": "intellian-v100nx",
+			"note": ""
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Smaller type",
+			"value": [
+				0.93,
+				0.86
+			],
+			"unit": "m (height, diameter)",
+			"basis": "published",
+			"source": "intellian-v60e",
+			"note": "Reflector 0.6 m class."
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Pedestal post",
+			"value": [
+				2.5,
+				0.22
+			],
+			"unit": "m (height, diameter)",
+			"basis": "published",
+			"source": "sailor-900-manual",
+			"note": "Steel tube with 5 mm wall and a flange. THREE BRACES of 0.08 m at 30 to 40° are required at this length (without braces at most 1 m, 0.27 m thick). Ladder rungs. The radome stands above the rail and clear of the mast."
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Distance from the radar",
+			"value": "not in the beam: at least 15° above or below the radar antenna",
+			"unit": null,
+			"basis": "published",
+			"source": "sailor-900-manual",
+			"note": "So the radomes stand lower than the radar bars and to the side. The radome is never painted, so it stays white and clean."
+		},
+		{
+			"object": "ship, satellite antenna under a radome",
+			"part": "Place",
+			"value": "roof of the wheelhouse, z = -9 and z = +9, x = -80",
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Two antennas, because the mast hides a part of the sky from each."
+		},
+		{
+			"object": "ship, flat terminal",
+			"part": "Size",
+			"value": [
+				0.575,
+				0.511,
+				0.041
+			],
+			"unit": "m (length, width, thickness)",
+			"basis": "published",
+			"source": "starlink-flat-hp-spec",
+			"note": "White face, fixed, tilted by 8° so that rain runs off."
+		},
+		{
+			"object": "ship, flat terminal",
+			"part": "Other type",
+			"value": [
+				0.97,
+				0.5,
+				0.13
+			],
+			"unit": "m",
+			"basis": "published",
+			"source": "intellian-ow11fm",
+			"note": ""
+		},
+		{
+			"object": "ship, flat terminal",
+			"part": "Place",
+			"value": "on a short pole at the rail of the same roof, z = +13",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "One or two. Free view to all sides."
+		},
+		{
+			"object": "ship, safety terminal",
+			"part": "Dome",
+			"value": [
+				0.17,
+				0.15
+			],
+			"unit": "m (diameter, height)",
+			"basis": "our decision",
+			"source": null,
+			"note": "Two small domes on the mast or the rail. Narrow-band: text, distress messages, position."
+		},
+		{
+			"object": "ship, motion",
+			"part": "Speed in our picture",
+			"value": 9,
+			"unit": "m/s",
+			"basis": "our decision",
+			"source": null,
+			"note": "17.5 knots."
+		}
+	],
+	"position": {
+		"lat": 38.0,
+		"lon": -148.0,
+		"basis": "our decision",
+		"note": "An invented ship. Plausible place for a route that keeps south because of the weather. The shortest line from East Asia to Los Angeles passes near 45° N here."
+	},
+	"sentenceNote": "verdict: keep, keep with a condition, or change. use is the wording that the evidence supports.",
+	"facts": [
+		{
+			"id": "ship-coast",
+			"source": "natural-earth-10m",
+			"quantity": "Distance from the ship to the nearest coast",
+			"value": "2035",
+			"unit": "km",
+			"status": "calculated",
+			"reference": "Coast of Haida Gwaii, 52.0° N 131.1° W",
+			"period": null,
+			"population": "Natural Earth 10 m coastline, spherical Earth",
+			"notes": "No point of the north-east Pacific is farther from a coast in our one-degree grid."
+		},
+		{
+			"id": "route-ever-smart",
+			"source": "maib-ever-smart-2020",
+			"quantity": "Real passage Taipei to Los Angeles",
+			"value": "6056",
+			"unit": "nautical miles",
+			"status": "published",
+			"reference": "Report p. 8; change of course p. 3",
+			"period": "2017-10-26 to 2017-11-08",
+			"population": "One container ship of 7,024 TEU",
+			"notes": "Planned on a great circle from the south of Japan. The weather service advised a more southerly course, and the ship took it."
+		},
+		{
+			"id": "route-g-washington",
+			"source": "maib-g-washington-2020",
+			"quantity": "Track advised for Xiamen to Los Angeles at 148° W",
+			"value": "39.1",
+			"unit": "° N",
+			"status": "calculated",
+			"reference": "Great circle from 34° N 172° E to Los Angeles, report p. 13",
+			"period": "January 2018",
+			"population": "One container ship",
+			"notes": "The report gives the two ends, we calculated the crossing. Later advice was 120 nautical miles farther south, about 37° N here. Our ship at 38° N lies between the two."
+		},
+		{
+			"id": "route-shortest",
+			"source": "own-calculation-places",
+			"quantity": "Latitude of the shortest line at 148° W",
+			"value": "45",
+			"unit": "° N",
+			"status": "calculated",
+			"reference": "Great circles Kaohsiung to Long Beach 45.3°, Yokohama to Long Beach 44.8°",
+			"period": null,
+			"population": null,
+			"notes": "So the shortest route does not pass our ship."
+		},
+		{
+			"id": "geo-elevation-ship",
+			"source": "own-calculation-places",
+			"quantity": "Height of a geostationary satellite at 150° W above the horizon, seen from the ship",
+			"value": "45.9",
+			"unit": "°",
+			"status": "calculated",
+			"reference": null,
+			"period": null,
+			"population": null,
+			"notes": "The longitude is our choice. The highest possible is 46.0°."
+		},
+		{
+			"id": "radome-size",
+			"source": "intellian-v100nx",
+			"quantity": "Radome of a common size of ship antenna, height × diameter",
+			"value": "1.46 × 1.38",
+			"unit": "m",
+			"status": "published",
+			"reference": "Specifications",
+			"period": null,
+			"population": "One product, reflector of 1.05 m",
+			"notes": "Other sizes: 0.93 × 0.86 m (0.6 m class) and 4.31 × 3.91 m (2.4 m reflector)."
+		},
+		{
+			"id": "flat-size",
+			"source": "starlink-flat-hp-spec",
+			"quantity": "Flat terminal, length × width × thickness",
+			"value": "0.575 × 0.511 × 0.041",
+			"unit": "m",
+			"status": "published",
+			"reference": "Specifications",
+			"period": null,
+			"population": "One product",
+			"notes": null
+		},
+		{
+			"id": "crew",
+			"source": "maib-ever-smart-2020",
+			"quantity": "Crew of a real container ship",
+			"value": "19",
+			"unit": "persons",
+			"status": "published",
+			"reference": "Report p. 8",
+			"period": "October 2017",
+			"population": "One ship",
+			"notes": null
+		},
+		{
+			"id": "mlc-date",
+			"source": "ilo-mlc-dates",
+			"quantity": "Social connectivity for seafarers in force since",
+			"value": "2024-12-23",
+			"unit": null,
+			"status": "published",
+			"reference": "Amendments of 2022 to the Maritime Labour Convention",
+			"period": null,
+			"population": "States that ratified the convention",
+			"notes": null
+		}
+	],
+	"statements": [
+		{
+			"id": "stabilised",
+			"topic": "Antenna",
+			"text": "The dish stands on a motor-driven mount under a radome. The mount cancels the movement of the ship, so the dish keeps pointing at the satellite.",
+			"source": "sailor-900-manual",
+			"reference": "Introduction and p. 25"
+		},
+		{
+			"id": "place",
+			"topic": "Place",
+			"text": "The antenna stands high on the deckhouse, on a post or the mast, because masts, funnel and cargo hide the satellite.",
+			"source": "sailor-900-manual",
+			"reference": "PDF p. 25-26: \"as much 360° free line of sight to the satellite as possible\""
+		},
+		{
+			"id": "both",
+			"topic": "Kinds",
+			"text": "There are steered dishes for high and for low satellites, and flat antennas without moving parts. Which of them a ship carries differs from ship to ship.",
+			"source": "intellian-ow70m",
+			"reference": "Product pages of dishes and flat terminals"
+		},
+		{
+			"id": "safety",
+			"topic": "Safety",
+			"text": "Distress messages do not depend on the broadband link. Ships of this kind carry separate radio equipment for them: short wave, VHF, a satellite terminal and a beacon.",
+			"source": "us-cfr-47-80-gmdss",
+			"reference": "80.1085(a), 80.1091"
+		},
+		{
+			"id": "crew-right",
+			"topic": "Crew",
+			"text": "Since December 2024 the Maritime Labour Convention names \"social connectivity\" among the facilities for all seafarers. Its guideline asks shipowners to provide internet access \"so far as is reasonably practicable\", at a reasonable price if there is one.",
+			"source": "ilo-mlc-compendium-2026",
+			"reference": "Standard A3.1.17, Guideline B3.1.11.8"
+		},
+		{
+			"id": "crew-reality",
+			"topic": "Crew",
+			"text": "In a survey of the third quarter of 2026 seafarers complain about data limits, speed and price rather than about a missing connection.",
+			"source": "seafarers-happiness-q3-2026",
+			"reference": "p. 8; people who chose to answer, not a random sample"
+		}
+	],
+	"sentences": [
+		{
+			"spec": "9",
+			"sentence": "But what if you're not on a plane?",
+			"verdict": "keep",
+			"use": null,
+			"reason": "A question. Nothing to prove."
+		},
+		{
+			"spec": "9",
+			"sentence": "What if you're in the middle of nowhere?",
+			"verdict": "keep",
+			"use": null,
+			"reason": "Figure of speech."
+		},
+		{
+			"spec": "9.1",
+			"sentence": "Thousands of kilometers from the nearest coastline.",
+			"verdict": "change",
+			"use": "Two thousand kilometers from the nearest coast.",
+			"reason": "The ship is 2,035 km from the nearest coast (calculated). \"Thousands\" promises more, and no place in the north-east Pacific is farther away."
+		},
+		{
+			"spec": "9.1",
+			"sentence": "Still connected.",
+			"verdict": "keep",
+			"use": "Still connected.",
+			"reason": "True for this ship. Never: all ships are connected."
+		}
+	],
+	"neverSay": [
+		"That the ship, its route or its position is real.",
+		"That the shortest route from Asia to Los Angeles passes here.",
+		"That every ship or every crew has internet, or that it is free or unlimited.",
+		"That the broadband antenna is the safety equipment.",
+		"The name of an operator, a maker or a satellite system in the tour."
+	],
+	"open": [
+		"Height of the bridge and air draught of a ship of this size: no source found. Our values follow from the rule on the view over the bow.",
+		"Size of the small domes of the safety terminals: our decision.",
+		"Share of ships with broadband: no independent figure found."
+	]
+}

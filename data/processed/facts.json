@@ -1,0 +1,213 @@
+{
+  "year": 2026,
+  "updated": "2026-12-16",
+  "measurements": {
+    "traffic.fixed": {
+      "value": "7.5",
+      "unit": "ZB/year",
+      "source": "itu-ff2026-pdf",
+      "note": "Fixed broadband Internet traffic, 2026 estimate"
+    },
+    "traffic.mobile": {
+      "value": "1.7",
+      "unit": "ZB/year",
+      "source": "itu-ff2026-pdf",
+      "note": "Mobile broadband Internet traffic, 2026 estimate"
+    },
+    "hdd.height": {
+      "value": "0.01999",
+      "unit": "m",
+      "source": "seagate-barracuda-datasheet-ds2131-2",
+      "note": "Data sheet maximum"
+    },
+    "hdd.width": {
+      "value": "0.1016",
+      "unit": "m",
+      "source": "seagate-barracuda-datasheet-ds2131-2",
+      "note": ""
+    },
+    "hdd.depth": {
+      "value": "0.14699",
+      "unit": "m",
+      "source": "seagate-barracuda-datasheet-ds2131-2",
+      "note": ""
+    },
+    "hdd.capacity": {
+      "value": "1000000000000",
+      "unit": "B",
+      "source": "seagate-barracuda-manual-100804187-rev-h",
+      "note": "1 TB is one trillion bytes"
+    },
+    "usb.length": {
+      "value": "0.0673",
+      "unit": "m",
+      "source": "kingston-dtx-datasheet",
+      "note": "Cap and loop included"
+    },
+    "usb.width": {
+      "value": "0.02104",
+      "unit": "m",
+      "source": "kingston-dtx-datasheet",
+      "note": ""
+    },
+    "usb.thickness": {
+      "value": "0.01014",
+      "unit": "m",
+      "source": "kingston-dtx-datasheet",
+      "note": ""
+    },
+    "usb.capacity": {
+      "value": "128000000000",
+      "unit": "B",
+      "source": "kingston-flash-memory-guide",
+      "note": "1 GB is one billion bytes"
+    },
+    "person.height": {
+      "value": "1.75",
+      "unit": "m",
+      "source": "cdc-nchs-body-measurements",
+      "note": "Mean height of adult men in the United States"
+    },
+    "building.height": {
+      "value": "20",
+      "unit": "m",
+      "source": "nsw-apartment-design-guide-part-4",
+      "note": "3.7 m + 5 × 3.1 m storeys + 0.8 m parapet"
+    },
+    "taipei101.height": {
+      "value": "508",
+      "unit": "m",
+      "source": "cvu-taipei-101",
+      "note": "Architectural height"
+    },
+    "airliner.altitude": {
+      "value": "11000",
+      "unit": "m",
+      "source": "nasa-descent-fuel-cruise-altitude",
+      "note": "Representative; about flight level 360"
+    },
+    "airliner.length": {
+      "value": "37.57",
+      "unit": "m",
+      "source": "airbus-a320neo",
+      "note": "A320neo"
+    },
+    "iss.altitude": {
+      "value": "400000",
+      "unit": "m",
+      "source": "nasa-iss-facts-and-figures",
+      "note": "Representative; the orbit varies"
+    },
+    "space.altitude": {
+      "value": "2000000",
+      "unit": "m",
+      "source": "esa-types-of-orbits",
+      "note": "Conventional upper limit of low Earth orbit"
+    },
+    "earth.radius": {
+      "value": "6371000",
+      "unit": "m",
+      "source": "nssdca-earth-fact-sheet",
+      "note": "Volumetric mean radius"
+    },
+    "moon.radius": {
+      "value": "1737400",
+      "unit": "m",
+      "source": "nssdca-moon-fact-sheet",
+      "note": "Volumetric mean radius"
+    },
+    "moon.distance": {
+      "value": "384400000",
+      "unit": "m",
+      "source": "nasa-space-place-moon-distance",
+      "note": "Mean, centre to centre"
+    },
+    "orbit.starlink": {
+      "value": "550000",
+      "unit": "m",
+      "source": "space-com-starlink-lowering",
+      "note": "Altitude before the 2026 lowering"
+    },
+    "orbit.oneweb": {
+      "value": "1200000",
+      "unit": "m",
+      "source": "newspaceeconomy-constellations-2026",
+      "note": ""
+    },
+    "orbit.o3b": {
+      "value": "8000000",
+      "unit": "m",
+      "source": "ses-o3b-mpower-factsheet",
+      "note": ""
+    },
+    "orbit.geo": {
+      "value": "35786000",
+      "unit": "m",
+      "source": "esa-types-of-orbits",
+      "note": ""
+    }
+  },
+  "derived": {
+    "traffic.zettabytes": "9.2",
+    "traffic.bytes": "9200000000000000000000",
+    "traffic.gigabytes": "9200000000000",
+    "traffic.secondsInYear": "31536000",
+    "traffic.bytesPerSecond": "2.91730086251e+14",
+    "traffic.terabytesPerSecond": "291.730086251",
+    "traffic.gigabytesPerSecond": "291730.086251",
+    "hdd.count": "1000000000",
+    "hdd.stack": "19990000",
+    "hdd.stackEarthDiameters": "1.56882749961",
+    "hdd.countYear": "9200000000",
+    "hdd.stackYear": "183908000",
+    "usb.count": "7812500000",
+    "usb.chain": "525781250",
+    "usb.chainMoon": "1.36779721644",
+    "usb.countYear": "71875000000",
+    "usb.chainYear": "4837187500",
+    "usb.chainYearMoon": "12.5837343913",
+    "moon.surfaceDistance": "376291600"
+  },
+  "milestones": [
+    {
+      "id": "one",
+      "drives": 1,
+      "height": "0.01999"
+    },
+    {
+      "id": "person",
+      "drives": 100,
+      "height": "1.999"
+    },
+    {
+      "id": "building",
+      "drives": 1000,
+      "height": "19.99"
+    },
+    {
+      "id": "taipei101",
+      "drives": 25413,
+      "height": "508.00587"
+    },
+    {
+      "id": "airliner",
+      "drives": 550276,
+      "height": "11000.01724"
+    },
+    {
+      "id": "iss",
+      "drives": 20010006,
+      "height": "400000.01994"
+    },
+    {
+      "id": "orbit",
+      "drives": 100050026,
+      "height": "2000000.01974"
+    },
+    {
+      "id": "earth",
+      "drives": 1000000000,
+      "height": "19990000"
+    }
+  ]
+}

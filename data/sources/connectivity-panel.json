@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nist-speed-of-light",
+    "title": "CODATA value: speed of light in vacuum",
+    "publisher": "National Institute of Standards and Technology (NIST), United States",
+    "url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+    "published": "2022",
+    "retrieved": "2026-12-16",
+    "locator": "Numerical value; source line: 2022 CODATA recommended values",
+    "values": [
+      {
+        "quantity": "Speed of light in vacuum",
+        "value": 299792458,
+        "unit": "m/s",
+        "note": "Exact, because the metre is defined by it. Record light-speed in data/raw/connectivity/panel.json"
+      }
+    ],
+    "definition": "Speed in empty space. Light in a fibre and signals in a copper cable are slower.",
+    "license": "Work of the U.S. government; not stated on the page. The number is quoted.",
+    "redistributable": false,
+    "limitations": [
+      "Gives only the shortest possible time. The speed in the cables shown was not looked up."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

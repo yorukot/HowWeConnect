@@ -1,0 +1,631 @@
+{
+  "title": "How much of the Internet travels through space: what is counted and what is not",
+  "retrieved": "2026-12-17",
+  "state": "Complete as of 2026-12-17.",
+  "decision": {
+    "globalShareOfTraffic": "No. We found no published volume of data through satellites, neither worldwide nor for Starlink.",
+    "recommended": "starlink-requests-share-2026",
+    "sentence": "Out of every 1,000 web requests that reached Cloudflare in 2026, about 5 came from Starlink.",
+    "label": "Requests, not bytes. Counted by one large network, IPv4 only. Source: Cloudflare Radar.",
+    "mustBeSaid": [
+      "requests, not data volume",
+      "seen by Cloudflare, not the whole Internet",
+      "Starlink, not all satellites",
+      "IPv4 only"
+    ],
+    "both": "Each of these requests also came down to the ground and went on through cables."
+  },
+  "conventions": [
+    "source is an id in data/sources/space-traffic.json, or in internet-traffic.json, machines-connected.json, ocean-records.json and ocean-statistics.json of the same directory.",
+    "kind says what sort of statement a value is.",
+    "capacity: what could be carried. bandwidth in use: capacity sold or switched on. traffic: data carried in a period. requests: how often something was asked for. These are four different things.",
+    "Decimal units: 1 EB = 10^18 bytes, 1 ZB = 1,000 EB, 1 Tbps = 10^12 bit/s."
+  ],
+  "facts": [
+    {
+      "id": "starlink-requests-share-2026",
+      "quantity": "Share of Starlink in all IPv4 HTTP requests to Cloudflare",
+      "value": 0.525,
+      "unit": "percent",
+      "kind": "observed",
+      "period": "2026",
+      "population": "World; websites that use Cloudflare; IPv4 only",
+      "countedWhat": "HTTP requests",
+      "countedBy": "Cloudflare",
+      "source": "cf-yir2026-ipv4-networks",
+      "reference": "rank 20",
+      "notes": "The number for the screen. Bots are not excluded."
+    },
+    {
+      "id": "cloudflare-half-networks-2026",
+      "quantity": "Networks that together send half of these requests",
+      "value": 96,
+      "unit": "networks",
+      "kind": "observed",
+      "period": "2026",
+      "population": "As above",
+      "countedWhat": "HTTP requests",
+      "countedBy": "Cloudflare",
+      "source": "cf-yir2026-ipv4-networks",
+      "reference": "length of the list",
+      "notes": ""
+    },
+    {
+      "id": "starlink-top-five-2026",
+      "quantity": "Places where Starlink is one of the five largest networks",
+      "value": 114,
+      "unit": "countries and territories",
+      "kind": "observed",
+      "period": "week of 2026-11-23",
+      "population": "Human requests; access networks with at least 1 percent of the users of the country, plus Starlink",
+      "countedWhat": "HTTP requests",
+      "countedBy": "Cloudflare",
+      "source": "cf-yir2026-starlink",
+      "reference": "infra-story-starlink-top5.json",
+      "notes": "84 in the week of 2026-01-12"
+    },
+    {
+      "id": "starlink-growth-2023",
+      "quantity": "Growth of Starlink requests in the year",
+      "value": "more than 3",
+      "unit": "times",
+      "kind": "observed",
+      "period": "2023",
+      "population": "Network AS14593 (Starlink), world",
+      "countedWhat": "HTTP requests",
+      "countedBy": "Cloudflare",
+      "source": "cf-yir-starlink-growth",
+      "reference": "2023 edition",
+      "notes": ""
+    },
+    {
+      "id": "starlink-growth-2024",
+      "quantity": "Growth of Starlink requests in the year",
+      "value": 3.3,
+      "unit": "times",
+      "kind": "observed",
+      "period": "2024",
+      "population": "Network AS14593 (Starlink), world",
+      "countedWhat": "HTTP requests",
+      "countedBy": "Cloudflare",
+      "source": "cf-yir-starlink-growth",
+      "reference": "2024 edition",
+      "notes": ""
+    },
+    {
+      "id": "starlink-growth-2025",
+      "quantity": "Growth of Starlink requests in the year",
+      "value": 2.3,
+      "unit": "times",
+      "kind": "observed",
+      "period": "2025",
+      "population": "Network AS14593 (Starlink), world",
+      "countedWhat": "HTTP requests",
+      "countedBy": "Cloudflare",
+      "source": "cf-yir-starlink-growth",
+      "reference": "2025 edition",
+      "notes": "All human traffic at Cloudflare grew by 19 percent in the same year."
+    },
+    {
+      "id": "starlink-users-apnic",
+      "quantity": "People who use Starlink",
+      "value": 47846455,
+      "unit": "people",
+      "kind": "estimate of a measurement organization",
+      "period": "60 days to 2026-12-14",
+      "population": "World, 206 countries and territories",
+      "countedWhat": "Advertisements shown, scaled to Internet users",
+      "countedBy": "APNIC Labs",
+      "source": "apnic-aspop-2026-12-14",
+      "reference": "sum of the rows AS14593",
+      "notes": "Our sum. Uncertainty of 20 percent or more."
+    },
+    {
+      "id": "all-users-apnic",
+      "quantity": "People behind all networks in the same table",
+      "value": 4584151725,
+      "unit": "people",
+      "kind": "estimate of a measurement organization",
+      "period": "60 days to 2026-12-14",
+      "population": "World",
+      "countedWhat": "As above",
+      "countedBy": "APNIC Labs",
+      "source": "apnic-aspop-2026-12-14",
+      "reference": "sum of all rows",
+      "notes": "Our sum. Lower than the 6.3 billion of the ITU."
+    },
+    {
+      "id": "starlink-lines-2023",
+      "quantity": "Starlink subscribers",
+      "value": 2.3,
+      "unit": "million lines",
+      "kind": "claim of an operator",
+      "period": "2023-12-31",
+      "population": "World, without contracts for aviation, shipping, governments",
+      "countedWhat": "Service lines",
+      "countedBy": "SpaceX",
+      "source": "spacex-s1a-2026",
+      "reference": "summary data",
+      "notes": ""
+    },
+    {
+      "id": "starlink-lines-2024",
+      "quantity": "Starlink subscribers",
+      "value": 4.4,
+      "unit": "million lines",
+      "kind": "claim of an operator",
+      "period": "2024-12-31",
+      "population": "As above",
+      "countedWhat": "Service lines",
+      "countedBy": "SpaceX",
+      "source": "spacex-s1a-2026",
+      "reference": "summary data",
+      "notes": ""
+    },
+    {
+      "id": "starlink-lines-2025",
+      "quantity": "Starlink subscribers",
+      "value": 8.9,
+      "unit": "million lines",
+      "kind": "claim of an operator",
+      "period": "2025-12-31",
+      "population": "As above",
+      "countedWhat": "Service lines",
+      "countedBy": "SpaceX",
+      "source": "spacex-s1a-2026",
+      "reference": "summary data",
+      "notes": ""
+    },
+    {
+      "id": "starlink-lines-2026-03",
+      "quantity": "Starlink subscribers",
+      "value": 10.3,
+      "unit": "million lines",
+      "kind": "claim of an operator",
+      "period": "2026-03-31",
+      "population": "As above",
+      "countedWhat": "Service lines",
+      "countedBy": "SpaceX",
+      "source": "spacex-s1a-2026",
+      "reference": "summary data",
+      "notes": ""
+    },
+    {
+      "id": "starlink-lines-2026-06",
+      "quantity": "Starlink subscribers",
+      "value": 12.0,
+      "unit": "million lines",
+      "kind": "claim of an operator",
+      "period": "2026-06-30",
+      "population": "As above",
+      "countedWhat": "Service lines",
+      "countedBy": "SpaceX",
+      "source": "spacex-10q-2026q2",
+      "reference": "Connectivity",
+      "notes": ""
+    },
+    {
+      "id": "starlink-lines-2026-09",
+      "quantity": "Starlink consumer subscribers",
+      "value": 13.6,
+      "unit": "million lines",
+      "kind": "claim of an operator",
+      "period": "2026-09-30",
+      "population": "As above",
+      "countedWhat": "Service lines",
+      "countedBy": "SpaceX",
+      "source": "spacex-10q-2026q3",
+      "reference": "page 39",
+      "notes": ""
+    },
+    {
+      "id": "fixed-broadband-2026",
+      "quantity": "Fixed-broadband subscriptions",
+      "value": 1741.0,
+      "unit": "million subscriptions",
+      "kind": "estimate of a statistical body",
+      "period": "2026",
+      "population": "World",
+      "countedWhat": "Subscriptions at a fixed place, satellites included",
+      "countedBy": "ITU",
+      "source": "itu-aggregates-nov-2026-regions",
+      "reference": "row 26",
+      "notes": ""
+    },
+    {
+      "id": "itu-traffic-2026",
+      "quantity": "Internet traffic, fixed plus mobile",
+      "value": 9241.6,
+      "unit": "EB per year",
+      "kind": "estimate of a statistical body",
+      "period": "2026",
+      "population": "World, at the access of the users",
+      "countedWhat": "Data down and up",
+      "countedBy": "ITU",
+      "source": "itu-aggregates-nov-2026",
+      "reference": "rows 186 and 206; sum by us",
+      "notes": "7,508.8 and 1,732.8. See research/internet-traffic. Satellites at a fixed place belong to fixed broadband by definition (our reading). No value for them alone."
+    },
+    {
+      "id": "starlink-capacity-2026",
+      "quantity": "Downlink capacity of all satellites together",
+      "value": "more than 700",
+      "unit": "Tbps",
+      "kind": "claim of an operator",
+      "period": "2026-03-31",
+      "population": "About 9,600 satellites",
+      "countedWhat": "Sum of the capacity of the satellites",
+      "countedBy": "SpaceX",
+      "source": "spacex-s1a-2026",
+      "reference": "Business",
+      "notes": "Not traffic, not peak throughput."
+    },
+    {
+      "id": "starlink-capacity-added-2025",
+      "quantity": "Capacity added in the year",
+      "value": "more than 270",
+      "unit": "Tbps",
+      "kind": "claim of an operator",
+      "period": "2025",
+      "population": "World",
+      "countedWhat": "As above",
+      "countedBy": "SpaceX",
+      "source": "starlink-progress-2025",
+      "reference": "pages 10 and 48",
+      "notes": ""
+    },
+    {
+      "id": "laser-links-2024",
+      "quantity": "Data over all links between satellites",
+      "value": "more than 42",
+      "unit": "PB per day",
+      "kind": "claim of an operator",
+      "period": "2024-01",
+      "population": "Starlink, about 9,000 lasers",
+      "countedWhat": "Data on the links; not said whether one byte counts on every link it crosses",
+      "countedBy": "SpaceX, second-hand",
+      "source": "hackaday-laser-2024",
+      "reference": "page text",
+      "notes": ""
+    },
+    {
+      "id": "kenya-satellite-bandwidth",
+      "quantity": "International bandwidth in use by satellite",
+      "value": 0.332,
+      "unit": "Gbps",
+      "kind": "official statistic",
+      "period": "April to June 2026",
+      "population": "Kenya; without Starlink customers (our reading)",
+      "countedWhat": "Bandwidth sold",
+      "countedBy": "Communications Authority of Kenya",
+      "source": "kenya-satellite-q4-2026",
+      "reference": "Table 15",
+      "notes": ""
+    },
+    {
+      "id": "kenya-total-bandwidth",
+      "quantity": "International bandwidth in use, total",
+      "value": 19432.074,
+      "unit": "Gbps",
+      "kind": "official statistic",
+      "period": "April to June 2026",
+      "population": "Kenya",
+      "countedWhat": "Bandwidth sold",
+      "countedBy": "Communications Authority of Kenya",
+      "source": "kenya-satellite-q4-2026",
+      "reference": "Table 15",
+      "notes": ""
+    },
+    {
+      "id": "us-satellite-2015",
+      "quantity": "Satellite circuits to other countries",
+      "value": 85535,
+      "unit": "circuits of 64 kbps",
+      "kind": "official statistic",
+      "period": "2015-12-31",
+      "population": "United States; common carriers and satellite operators",
+      "countedWhat": "Circuits in service",
+      "countedBy": "FCC",
+      "source": "fcc-capacity-2015",
+      "reference": "Table 3",
+      "notes": ""
+    },
+    {
+      "id": "us-cable-2015",
+      "quantity": "Activated capacity of submarine cables to other countries",
+      "value": 90653.8,
+      "unit": "Gbps",
+      "kind": "official statistic",
+      "period": "2015-12-31",
+      "population": "United States; holders of capacity",
+      "countedWhat": "Capacity switched on, reserve included",
+      "countedBy": "FCC",
+      "source": "fcc-capacity-2015",
+      "reference": "Table 5",
+      "notes": ""
+    }
+  ],
+  "unitedStates": {
+    "quantity": "Active circuits between the United States and other countries",
+    "unit": "circuits of 64 kbps",
+    "date": "31 December",
+    "population": "US common carriers; voice, private lines and data. Satellite companies that sell directly to users are missing.",
+    "kind": "official statistic, capacity in service, not traffic",
+    "years": {
+      "2000": {
+        "cable": 1333024,
+        "satellite": 92716,
+        "satelliteShareOfCableAndSatellitePercent": 6.503,
+        "source": "fcc-csr-2003"
+      },
+      "2001": {
+        "cable": 1724367,
+        "satellite": 82080,
+        "satelliteShareOfCableAndSatellitePercent": 4.544,
+        "source": "fcc-csr-2003"
+      },
+      "2002": {
+        "cable": 2157358,
+        "satellite": 80309,
+        "satelliteShareOfCableAndSatellitePercent": 3.589,
+        "source": "fcc-csr-2003"
+      },
+      "2003": {
+        "cable": 3055950,
+        "satellite": 50095,
+        "satelliteShareOfCableAndSatellitePercent": 1.613,
+        "source": "fcc-csr-2003"
+      },
+      "2010": {
+        "cable": 21154844,
+        "satellite": 8398,
+        "satelliteShareOfCableAndSatellitePercent": 0.04,
+        "source": "fcc-csr-2013"
+      },
+      "2011": {
+        "cable": 24384301,
+        "satellite": 7889,
+        "satelliteShareOfCableAndSatellitePercent": 0.032,
+        "source": "fcc-csr-2013"
+      },
+      "2012": {
+        "cable": 34693151,
+        "satellite": 7268,
+        "satelliteShareOfCableAndSatellitePercent": 0.021,
+        "source": "fcc-csr-2013"
+      },
+      "2013": {
+        "cable": 37673619,
+        "satellite": 7144,
+        "satelliteShareOfCableAndSatellitePercent": 0.019,
+        "source": "fcc-csr-2013"
+      }
+    },
+    "allCircuits2013": {
+      "total": 43762270,
+      "cablePercent": 86.09,
+      "landPercent": 13.9,
+      "satellitePercent": 0.02,
+      "source": "fcc-csr-2013"
+    },
+    "allCircuits2007": {
+      "cablePercent": 86.9,
+      "landPercent": 12.9,
+      "satellitePercent": 0.2,
+      "source": "fcc-csr-2007"
+    },
+    "notes": "satelliteShareOfCableAndSatellitePercent is our calculation; land circuits are left out because they go to Canada, Mexico and Central America."
+  },
+  "calculated": [
+    {
+      "id": "requests-per-thousand",
+      "formula": "0.525 / 100 × 1,000",
+      "value": 5.25,
+      "unit": "requests of every 1,000",
+      "kind": "derived by us",
+      "use": "screen: \"about 5\""
+    },
+    {
+      "id": "share-of-people",
+      "formula": "47,846,455 / 4,584,151,725",
+      "value": 1.04,
+      "unit": "percent of the people in the table of APNIC",
+      "kind": "derived by us",
+      "use": "panel: \"about 1 percent\"",
+      "notes": "1.15 with the column \"% of Internet\", which adds up to 109.6."
+    },
+    {
+      "id": "share-of-lines",
+      "formula": "13.6 million / 1,741.0 million",
+      "value": 0.78,
+      "unit": "percent",
+      "kind": "derived by us",
+      "use": "panel",
+      "notes": "Starlink lines on 2026-09-30 against fixed-broadband subscriptions in 2026. Starlink also counts lines for travel, which the ITU leaves out."
+    },
+    {
+      "id": "growth-2023-to-2025",
+      "formula": "3 × 3.3 × 2.3",
+      "value": 22.8,
+      "unit": "times, at least",
+      "kind": "derived by us",
+      "use": "panel: \"more than 20 times in three years\"",
+      "notes": "Chained yearly factors of one network. Each is measured within its own year."
+    },
+    {
+      "id": "volume-model",
+      "formula": "average lines January to September 2026 × data per line and year / 9,241.6 EB",
+      "value": {
+        "averageLinesMillion": 11.18,
+        "if100GBperMonth": [
+          13.4,
+          0.15
+        ],
+        "ifWorldAverage359GBperMonth": [
+          48.2,
+          0.52
+        ],
+        "if600GBperMonth": [
+          80.5,
+          0.87
+        ],
+        "if1000GBperMonth": [
+          134.2,
+          1.45
+        ]
+      },
+      "unit": "[EB per year, percent of the ITU total]",
+      "kind": "teaching model",
+      "use": "none. Not for screen or panel",
+      "notes": "Nobody publishes the data per Starlink line, so every row is an assumption. Contracts for aircraft, ships and governments are missing."
+    },
+    {
+      "id": "capacity-ceiling",
+      "formula": "700 × 10^12 bit/s / 8 × 31,536,000 s",
+      "value": 2.76,
+      "unit": "ZB per year",
+      "kind": "physical calculation",
+      "use": "none",
+      "notes": "30 percent of 9.24 ZB. A ceiling that cannot be reached, because satellites over empty oceans count in full. It only shows that capacity does not answer the question."
+    },
+    {
+      "id": "laser-average",
+      "formula": "42 × 10^15 B × 8 / 86,400 s",
+      "value": 3.89,
+      "unit": "Tbps",
+      "kind": "physical calculation",
+      "use": "none",
+      "notes": "Over a year 15.3 EB, or 0.21 percent of the 7,257.5 EB of the ITU for 2024. Not a share of traffic: another boundary."
+    },
+    {
+      "id": "us-satellite-share-2015",
+      "formula": "85,535 × 64 kbps = 5.47 Gbps; 5.47 / (90,653.8 + 5.47)",
+      "value": 0.006,
+      "unit": "percent of activated cable plus satellite capacity",
+      "kind": "derived by us",
+      "use": "panel",
+      "notes": "Last official value that we found. Satellite operators no longer report."
+    },
+    {
+      "id": "kenya-satellite-share",
+      "formula": "0.332 / 19,432.074",
+      "value": 0.0017,
+      "unit": "percent",
+      "kind": "derived by us",
+      "use": "panel",
+      "notes": "One country."
+    }
+  ],
+  "claim99": [
+    {
+      "year": "2009",
+      "wording": "\"well over 95 per cent\"",
+      "scope": "international communications",
+      "source": "unep-icpc-2009"
+    },
+    {
+      "year": "2010",
+      "wording": "\"only 1 percent\" by satellite, \"as of 2006\"",
+      "scope": "international traffic",
+      "source": "wikipedia-cable-2010"
+    },
+    {
+      "year": "2011",
+      "wording": "more than 95 percent",
+      "scope": "transoceanic voice and data traffic",
+      "source": "icpc-2011"
+    },
+    {
+      "year": "2016 at the latest",
+      "wording": "\"99 percent\"",
+      "scope": "all transoceanic data traffic",
+      "source": "newsweek-99"
+    },
+    {
+      "year": "2023",
+      "wording": "over 99 percent, \"We can confirm that this is true\"",
+      "scope": "intercontinental data traffic",
+      "source": "tg-myth-99"
+    },
+    {
+      "year": "2025",
+      "wording": "over 99 percent",
+      "scope": "global intercontinental data",
+      "source": "icpc-biodiversity-2025-share"
+    },
+    {
+      "year": "2025",
+      "wording": "\"are estimated to carry 99%\"",
+      "scope": "intercontinental Internet traffic",
+      "source": "fcc-25-49"
+    },
+    {
+      "year": "2026",
+      "wording": "\"over 99 per cent\"",
+      "scope": "intercontinental data traffic",
+      "source": "itu-iab-2026"
+    },
+    {
+      "year": "2026",
+      "wording": "99 percent",
+      "scope": "the Internet traffic of the world",
+      "source": "itu-backgrounder"
+    }
+  ],
+  "offline": {
+    "period": "2026",
+    "kind": "estimate of a statistical body",
+    "source": "itu-ff2026-regions",
+    "worldOfflineBillion": 2,
+    "worldOnlinePercent": 76.3,
+    "worldOfflinePercent": 23.7,
+    "worldOfflineMillionCalculated": 1958,
+    "sameAsPart03": true,
+    "regions": {
+      "Africa": {
+        "onlineMillion": 524.5,
+        "onlinePercent": 41.6,
+        "onlinePercentInReport": 42,
+        "offlineMillionCalculated": 736.0,
+        "shareOfOfflinePercentCalculated": 38.0
+      },
+      "Americas": {
+        "onlineMillion": 919.6,
+        "onlinePercent": 87.3,
+        "onlinePercentInReport": 87,
+        "offlineMillionCalculated": 134.0,
+        "shareOfOfflinePercentCalculated": 7.0
+      },
+      "Arab States": {
+        "onlineMillion": 371.4,
+        "onlinePercent": 74.2,
+        "onlinePercentInReport": 74,
+        "offlineMillionCalculated": 129.0,
+        "shareOfOfflinePercentCalculated": 7.0
+      },
+      "Asia-Pacific": {
+        "onlineMillion": 3587.8,
+        "onlinePercent": 80.2,
+        "onlinePercentInReport": 80,
+        "offlineMillionCalculated": 886.0,
+        "shareOfOfflinePercentCalculated": 45.0
+      },
+      "CIS": {
+        "onlineMillion": 232.0,
+        "onlinePercent": 92.7,
+        "onlinePercentInReport": 93,
+        "offlineMillionCalculated": 18.0,
+        "shareOfOfflinePercentCalculated": 1.0
+      },
+      "Europe": {
+        "onlineMillion": 640.7,
+        "onlinePercent": 92.6,
+        "onlinePercentInReport": 93,
+        "offlineMillionCalculated": 51.0,
+        "shareOfOfflinePercentCalculated": 3.0
+      }
+    },
+    "regionsSource": "itu-aggregates-nov-2026-regions",
+    "notes": "Offline by region is our calculation: online / share − online. The regions add up to 1954 million. The whole percentages are also printed in the report, which is under CC BY-NC-SA 3.0 IGO."
+  }
+}

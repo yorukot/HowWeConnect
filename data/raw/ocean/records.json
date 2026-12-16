@@ -1,0 +1,891 @@
+{
+  "title": "Submarine cable records: length and number of countries",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Newest statement found on the construction of 2Africa: May 2026. The map of the consortium is of November 2025.",
+  "conventions": [
+    "source and sources are ids in data/sources/ocean-records.json.",
+    "Codes are ISO 3166-1 alpha-2.",
+    "Towns without a landing report of their own come from the list in [wiki-2africa].",
+    "landed: the end of the cable has come ashore. It does not mean that the landing is in service.",
+    "planned: announced, no landing found.",
+    "Towns only. No position, no name of a building.",
+    "status of a length: published by the owner, the operator or the press. None of the lengths is measured by us.",
+    "timesEquator: value / 40,075.017 km, calculated by us.",
+    "Never add planned and landed countries without saying so."
+  ],
+  "recommended": {
+    "length": {
+      "onScreen": "2Africa, 45,000 km, complete project",
+      "source": "meta-2025",
+      "why": "The only single system with a published length above the equator. The number belongs to the complete project, which is not finished."
+    },
+    "countries": {
+      "onScreen": "31 countries reached, 3 more planned",
+      "landed": 31,
+      "planned": 3,
+      "continents": 3,
+      "why": "Every country has a documented landing. The number in service is not published."
+    },
+    "recordWording": [
+      "\"Its owners call it the world's longest open access subsea cable system.\"",
+      "\"Among the cable systems recorded in this project, none has come ashore in more countries.\""
+    ],
+    "doNotUse": [
+      "33 countries in service",
+      "37,000 km for what is in use today",
+      "45,000 km for the core system",
+      "longest cable in service, 45,000 km",
+      "most countries in the world"
+    ]
+  },
+  "lengths": [
+    {
+      "id": "waterworth-planned",
+      "system": "Project Waterworth",
+      "scope": "Planned project of several cables",
+      "value": 50000,
+      "unit": "km",
+      "bound": "more than",
+      "status": "planned",
+      "publishedBy": "Meta",
+      "period": "2025-02-14",
+      "timesEquator": 1.248,
+      "source": "meta-waterworth-2025",
+      "notes": "Several cables [tg-trends-2026], so it is not one system to compare. No date of service found."
+    },
+    {
+      "id": "2africa-complete",
+      "system": "2Africa",
+      "scope": "Complete announced project: core, branches and Pearls",
+      "value": 45000,
+      "unit": "km",
+      "bound": "more than (2021); 45,000 (2025)",
+      "status": "partly in service",
+      "publishedBy": "Meta and the consortium",
+      "period": "2021-09-28; repeated 2025-11-17",
+      "timesEquator": 1.123,
+      "source": "meta-2025",
+      "notes": "The southern Red Sea and parts of Pearls are not finished."
+    },
+    {
+      "id": "smw3",
+      "system": "SEA-ME-WE 3",
+      "scope": "Complete system",
+      "value": 39000,
+      "unit": "km",
+      "bound": "exact as printed",
+      "status": "retired 2024-12",
+      "publishedBy": "Consortium",
+      "period": "2012",
+      "timesEquator": 0.973,
+      "source": "smw3-operator",
+      "notes": "The longest system that was complete and in service, by published length."
+    },
+    {
+      "id": "2africa-core-2020",
+      "system": "2Africa",
+      "scope": "Core system as announced, without the branches of 2021",
+      "value": 37000,
+      "unit": "km",
+      "bound": "exact as printed",
+      "status": "core declared complete 2025-11; southern Red Sea not laid",
+      "publishedBy": "Meta",
+      "period": "2020-05-13",
+      "timesEquator": 0.923,
+      "source": "meta-2020",
+      "notes": "Not updated after the branches of 2021 or at completion. Not the length in use."
+    },
+    {
+      "id": "eac-c2c",
+      "system": "EAC-C2C",
+      "scope": "Network of two systems joined in 2007",
+      "value": 36800,
+      "unit": "km",
+      "bound": "exact as printed",
+      "status": "in service",
+      "publishedBy": "Operator, through Wikipedia",
+      "period": "2007",
+      "timesEquator": 0.918,
+      "source": "wiki-eac-c2c",
+      "notes": "Not built as one system."
+    },
+    {
+      "id": "southern-cross",
+      "system": "Southern Cross",
+      "scope": "Network of two cables",
+      "value": 28900,
+      "unit": "km",
+      "bound": "exact as printed",
+      "status": "in service",
+      "publishedBy": "Wikipedia",
+      "period": "read 2026-12-16",
+      "timesEquator": 0.721,
+      "source": "wiki-southern-cross",
+      "notes": "Submarine part only."
+    },
+    {
+      "id": "flag-ea",
+      "system": "FLAG",
+      "scope": "Sea cable with two land crossings",
+      "value": 28000,
+      "unit": "km",
+      "bound": "exact as printed",
+      "status": "not checked by us",
+      "publishedBy": "Wikipedia",
+      "period": "read 2026-12-16",
+      "timesEquator": 0.699,
+      "source": "wiki-flag",
+      "notes": "The same page also gives 27,000 km."
+    },
+    {
+      "id": "aae1",
+      "system": "AAE-1",
+      "scope": "Complete system",
+      "value": 25000,
+      "unit": "km",
+      "bound": "exact as printed",
+      "status": "in service",
+      "publishedBy": "Consortium, through Lightwave",
+      "period": "2017-07-03",
+      "timesEquator": 0.624,
+      "source": "lightwave-aae1",
+      "notes": ""
+    }
+  ],
+  "equator": {
+    "value": 40075.017,
+    "unit": "km",
+    "source": "epsg-7030-equator",
+    "complete2AfricaMinusEquator": 4925.0,
+    "ratio": 1.123
+  },
+  "townSource": "wiki-2africa",
+  "sections2Africa": [
+    {
+      "section": "Egypt, land crossing",
+      "status": "finished December 2020",
+      "sources": [
+        "2africa-site"
+      ]
+    },
+    {
+      "section": "East: South Africa, Tanzania, Kenya",
+      "status": "in service since June 2024",
+      "sources": [
+        "dcd-east-2024"
+      ]
+    },
+    {
+      "section": "West: United Kingdom to South Africa",
+      "status": "part of the core declared complete in November 2025; most landings ready for service",
+      "sources": [
+        "meta-2025",
+        "2africa-site",
+        "te-2025",
+        "vodafone-2025"
+      ]
+    },
+    {
+      "section": "Mediterranean: Spain, France, Italy, Greece, Egypt",
+      "status": "part of the core declared complete in November 2025",
+      "sources": [
+        "meta-2025",
+        "land-gr"
+      ]
+    },
+    {
+      "section": "Southern Red Sea, with Sudan and the Saudi west coast",
+      "status": "not laid; on hold",
+      "since": "late 2025 (paused); missing since 2024",
+      "why": "Attacks on ships, permits for Yemeni waters",
+      "sources": [
+        "tg-redsea-2024",
+        "dcd-core-2025",
+        "totaltele-2026",
+        "tg-hormuz-2026",
+        "businessday-2026"
+      ]
+    },
+    {
+      "section": "Pearls: Persian Gulf",
+      "landingsAnnounced": "stf-pearls-2021",
+      "status": "largely laid, several landing stations not connected; work stopped",
+      "since": "March 2026",
+      "why": "War; the contractor declared force majeure",
+      "sources": [
+        "capacity-pearls-2026",
+        "tg-trends-2026"
+      ]
+    },
+    {
+      "section": "Pearls: United Arab Emirates",
+      "status": "landing activated by the local operator, February 2026",
+      "sources": [
+        "eand-2026"
+      ]
+    },
+    {
+      "section": "Pearls: Pakistan",
+      "status": "landed December 2024; not in use in November 2026",
+      "sources": [
+        "land-pk",
+        "dawn-2026"
+      ]
+    },
+    {
+      "section": "Pearls: India",
+      "status": "landed March 2025; no report of service found",
+      "sources": [
+        "land-in"
+      ]
+    }
+  ],
+  "targets2Africa": [
+    {
+      "published": "2021-08-16",
+      "target": "late 2023",
+      "source": "stf-branches-2021"
+    },
+    {
+      "published": "2022-04",
+      "target": "2024",
+      "source": "2africa-site"
+    },
+    {
+      "published": "2025-11-17",
+      "target": "core complete; Pearls in 2026",
+      "source": "meta-2025"
+    },
+    {
+      "published": "2026-05-04",
+      "target": "\"When installation of these systems can resume is unclear.\"",
+      "source": "tg-trends-2026"
+    }
+  ],
+  "countingRule": [
+    "One country counts once, however many landings it has.",
+    "A country counts when a landing is documented: the end of the cable has come ashore.",
+    "Planned landings form a second number.",
+    "Dependent territories and special administrative regions with their own ISO code are listed apart and not counted: Hong Kong, Macao.",
+    "Parts of a country far from its mainland belong to the country: Canary Islands to Spain.",
+    "Berbera (Somaliland) is counted under SO, Taiwan under TW, as in ISO 3166-1. This is a rule for counting, not a statement on sovereignty.",
+    "A country that the cable passes, or that is reached over land, does not count: Singapore for AAE-1, Mali and Niger for ACE.",
+    "Systems are counted with all their landings, whether or not each landing is in use."
+  ],
+  "countries2Africa": [
+    {
+      "code": "GB",
+      "country": "United Kingdom",
+      "towns": "Bude",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-gb"
+      ],
+      "note": "Vodafone wrote in June 2024 that it carried traffic on part of the system."
+    },
+    {
+      "code": "FR",
+      "country": "France",
+      "towns": "Marseille",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-fr"
+      ],
+      "note": ""
+    },
+    {
+      "code": "ES",
+      "country": "Spain",
+      "towns": "Barcelona; Canary Islands",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-es"
+      ],
+      "note": "The Canary Islands are part of Spain and do not count again."
+    },
+    {
+      "code": "PT",
+      "country": "Portugal",
+      "towns": "Carcavelos",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-pt"
+      ],
+      "note": ""
+    },
+    {
+      "code": "IT",
+      "country": "Italy",
+      "towns": "Genoa",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-it"
+      ],
+      "note": "First landing of the system, April 2022."
+    },
+    {
+      "code": "GR",
+      "country": "Greece",
+      "towns": "Tympaki, Crete",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "land-gr"
+      ],
+      "note": "Not on the map of the consortium. Reported by Vodafone, a member."
+    },
+    {
+      "code": "EG",
+      "country": "Egypt",
+      "towns": "Ras Ghareb; Port Said",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-eg"
+      ],
+      "note": "The land crossing joins them."
+    },
+    {
+      "code": "SN",
+      "country": "Senegal",
+      "towns": "Dakar",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-sn"
+      ],
+      "note": ""
+    },
+    {
+      "code": "CI",
+      "country": "Côte d'Ivoire",
+      "towns": "Abidjan",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-ci"
+      ],
+      "note": ""
+    },
+    {
+      "code": "GH",
+      "country": "Ghana",
+      "towns": "Accra",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-gh"
+      ],
+      "note": ""
+    },
+    {
+      "code": "NG",
+      "country": "Nigeria",
+      "towns": "Lagos; Akwa Ibom",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-gh",
+        "land-ng"
+      ],
+      "note": ""
+    },
+    {
+      "code": "CG",
+      "country": "Republic of the Congo",
+      "towns": "Pointe-Noire",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-cg"
+      ],
+      "note": "Sources disagree on whether it is in use."
+    },
+    {
+      "code": "CD",
+      "country": "Democratic Republic of the Congo",
+      "towns": "Muanda",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-cd"
+      ],
+      "note": ""
+    },
+    {
+      "code": "AO",
+      "country": "Angola",
+      "towns": "Luanda",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-ao"
+      ],
+      "note": ""
+    },
+    {
+      "code": "ZA",
+      "country": "South Africa",
+      "towns": "Yzerfontein; Duynefontein; KwaZulu-Natal coast",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-za",
+        "land-ke"
+      ],
+      "note": "In use since June 2024."
+    },
+    {
+      "code": "MZ",
+      "country": "Mozambique",
+      "towns": "Maputo",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-mz"
+      ],
+      "note": ""
+    },
+    {
+      "code": "MG",
+      "country": "Madagascar",
+      "towns": "Mahajanga",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-mg"
+      ],
+      "note": ""
+    },
+    {
+      "code": "KM",
+      "country": "Comoros",
+      "towns": "not named",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site"
+      ],
+      "note": "Only the map of the consortium."
+    },
+    {
+      "code": "TZ",
+      "country": "Tanzania",
+      "towns": "Dar es Salaam",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-ke"
+      ],
+      "note": "In use since June 2024."
+    },
+    {
+      "code": "KE",
+      "country": "Kenya",
+      "towns": "Mombasa",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-ke"
+      ],
+      "note": "In use since June 2024."
+    },
+    {
+      "code": "SO",
+      "country": "Somalia",
+      "towns": "Berbera; a landing in the south",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-so"
+      ],
+      "note": "Berbera lies in Somaliland. The second landing is known from the map."
+    },
+    {
+      "code": "SC",
+      "country": "Seychelles",
+      "towns": "not named",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-sc"
+      ],
+      "note": ""
+    },
+    {
+      "code": "DJ",
+      "country": "Djibouti",
+      "towns": "Djibouti City",
+      "state": "landed",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "land-dj"
+      ],
+      "note": ""
+    },
+    {
+      "code": "OM",
+      "country": "Oman",
+      "towns": "Salalah; Barka",
+      "state": "landed",
+      "part": "core and Pearls",
+      "sources": [
+        "2africa-site"
+      ],
+      "note": "Only the map of the consortium. Salalah lies on the core route, Barka on the extension."
+    },
+    {
+      "code": "SA",
+      "country": "Saudi Arabia",
+      "towns": "Al Khobar",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site",
+        "land-sa"
+      ],
+      "note": "The map marks Al Khobar as completed and the three landings on the Red Sea as planned. A press report of 2023 says that Jeddah and Yanbu had been reached."
+    },
+    {
+      "code": "AE",
+      "country": "United Arab Emirates",
+      "towns": "Kalba; Abu Dhabi",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site",
+        "eand-2026"
+      ],
+      "note": "Landing activated in February 2026."
+    },
+    {
+      "code": "QA",
+      "country": "Qatar",
+      "towns": "Doha",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site"
+      ],
+      "note": "Only the map of the consortium."
+    },
+    {
+      "code": "BH",
+      "country": "Bahrain",
+      "towns": "Manama",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site",
+        "land-bh"
+      ],
+      "note": ""
+    },
+    {
+      "code": "KW",
+      "country": "Kuwait",
+      "towns": "Kuwait City",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site"
+      ],
+      "note": "Only the map of the consortium."
+    },
+    {
+      "code": "PK",
+      "country": "Pakistan",
+      "towns": "Karachi",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site",
+        "land-pk",
+        "dawn-2026"
+      ],
+      "note": "Not among the cables in use in Pakistan in November 2026."
+    },
+    {
+      "code": "IN",
+      "country": "India",
+      "towns": "Mumbai",
+      "state": "landed",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site",
+        "land-in"
+      ],
+      "note": ""
+    },
+    {
+      "code": "GA",
+      "country": "Gabon",
+      "towns": "Libreville",
+      "state": "planned",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "meta-2025"
+      ],
+      "note": "Planned on the map; Meta names Gabon among the landings."
+    },
+    {
+      "code": "SD",
+      "country": "Sudan",
+      "towns": "Port Sudan",
+      "state": "planned",
+      "part": "core",
+      "sources": [
+        "2africa-site",
+        "dcd-core-2025"
+      ],
+      "note": "\"Yet to land\" in November 2025."
+    },
+    {
+      "code": "IQ",
+      "country": "Iraq",
+      "towns": "Al-Faw",
+      "state": "planned",
+      "part": "Pearls",
+      "sources": [
+        "2africa-site",
+        "plan-iq"
+      ],
+      "note": ""
+    }
+  ],
+  "counts2Africa": {
+    "landed": 31,
+    "planned": 3,
+    "wholeProject": 34,
+    "landedByContinent": {
+      "Africa": 17,
+      "Europe": 6,
+      "Asia": 8
+    },
+    "continentRule": "Egypt is counted in Africa.",
+    "landedOnTheMapOfTheConsortium": 30,
+    "landedOnlyByTheMap": [
+      "KM",
+      "OM",
+      "QA",
+      "KW"
+    ],
+    "inService": null,
+    "published": [
+      {
+        "value": 23,
+        "scope": "core as announced",
+        "date": "2020-05-13",
+        "source": "meta-2020"
+      },
+      {
+        "value": 26,
+        "scope": "with the branches of 2021",
+        "date": "2021-08-16",
+        "source": "stf-branches-2021"
+      },
+      {
+        "value": 33,
+        "scope": "whole project with Pearls",
+        "date": "2021-09-28",
+        "source": "meta-2021"
+      },
+      {
+        "value": 33,
+        "scope": "\"current reach\"",
+        "date": "2025-11-17",
+        "source": "meta-2025"
+      }
+    ],
+    "why33Not34": "The consortium does not list Greece on its map. Its 33 equal our 34 without Greece. Our reading."
+  },
+  "rivals": [
+    {
+      "id": "smw3",
+      "name": "SEA-ME-WE 3",
+      "status": "retired 2024-12",
+      "countries": [
+        "DE",
+        "BE",
+        "GB",
+        "FR",
+        "PT",
+        "MA",
+        "IT",
+        "GR",
+        "TR",
+        "CY",
+        "EG",
+        "SA",
+        "DJ",
+        "OM",
+        "AE",
+        "PK",
+        "IN",
+        "LK",
+        "MM",
+        "TH",
+        "MY",
+        "ID",
+        "SG",
+        "AU",
+        "BN",
+        "VN",
+        "PH",
+        "CN",
+        "TW",
+        "KR",
+        "JP"
+      ],
+      "countryCount": 31,
+      "territories": [
+        "HK",
+        "MO"
+      ],
+      "lengthKm": 39000,
+      "publishedCount": 33,
+      "sources": [
+        "smw3-operator",
+        "wiki-smw3",
+        "dcd-smw3-2024"
+      ],
+      "notes": "The published 33 counts Hong Kong and Macao."
+    },
+    {
+      "id": "ace",
+      "name": "ACE",
+      "status": "in service",
+      "countries": [
+        "FR",
+        "PT",
+        "ES",
+        "MR",
+        "SN",
+        "GM",
+        "GW",
+        "GN",
+        "SL",
+        "LR",
+        "CI",
+        "GH",
+        "BJ",
+        "NG",
+        "GQ",
+        "GA",
+        "ST",
+        "ZA"
+      ],
+      "countryCount": 18,
+      "territories": [],
+      "lengthKm": 17000,
+      "publishedCount": 20,
+      "sources": [
+        "project-cables",
+        "ace-operator"
+      ],
+      "notes": "The operator prints 20 and 24 countries on one page; both include countries without a coast. Cameroon is not drawn as connected."
+    },
+    {
+      "id": "aae1",
+      "name": "AAE-1",
+      "status": "in service",
+      "countries": [
+        "FR",
+        "IT",
+        "GR",
+        "EG",
+        "SA",
+        "DJ",
+        "YE",
+        "OM",
+        "AE",
+        "QA",
+        "PK",
+        "IN",
+        "MM",
+        "TH",
+        "MY",
+        "KH",
+        "VN"
+      ],
+      "countryCount": 17,
+      "territories": [
+        "HK"
+      ],
+      "lengthKm": 25000,
+      "publishedCount": null,
+      "sources": [
+        "wiki-aae1",
+        "lightwave-aae1"
+      ],
+      "notes": "Singapore is reached over land."
+    },
+    {
+      "id": "smw5",
+      "name": "SEA-ME-WE 5",
+      "status": "in service",
+      "countries": [
+        "FR",
+        "IT",
+        "TR",
+        "EG",
+        "SA",
+        "YE",
+        "DJ",
+        "OM",
+        "AE",
+        "PK",
+        "LK",
+        "MM",
+        "BD",
+        "ID",
+        "MY",
+        "SG"
+      ],
+      "countryCount": 16,
+      "territories": [],
+      "lengthKm": 20000,
+      "publishedCount": null,
+      "sources": [
+        "wiki-smw5"
+      ],
+      "notes": ""
+    }
+  ],
+  "comparison": {
+    "population": 587,
+    "populationNote": "Records with landings in data/raw/cables on 2026-12-16; all are systems in service. The collection still changes: count again before printing a number.",
+    "source": "project-cables",
+    "highestInService": "2Africa",
+    "landed": 31,
+    "next": "ACE, 18",
+    "absoluteRecord": "Not supported: no complete list of cables with their landings was open to us, and the retired SEA-ME-WE 3 reached as many."
+  }
+}

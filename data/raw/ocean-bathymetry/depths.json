@@ -1,0 +1,259 @@
+{
+	"about": "Published depths at drill sites of the Ocean Drilling Program near the course, against the two models at the same positions. Depths in meters.",
+	"retrieved": "2026-12-16",
+	"publisher": "Ocean Drilling Program, Janus database, https://web.iodp.tamu.edu/janusweb/coring_summaries/sitesumm.cgi",
+	"sites": [
+		{
+			"leg": 190,
+			"site": 1173,
+			"lat": 32.2444,
+			"lon": 135.0251,
+			"published": 4790.7,
+			"gebco2026": 4792,
+			"etopo2022": 4784
+		},
+		{
+			"leg": 190,
+			"site": 1174,
+			"lat": 32.3423,
+			"lon": 134.9565,
+			"published": 4751.2,
+			"gebco2026": 4751,
+			"etopo2022": 4754
+		},
+		{
+			"leg": 190,
+			"site": 1175,
+			"lat": 32.5981,
+			"lon": 134.6446,
+			"published": 2997.5,
+			"gebco2026": 2999,
+			"etopo2022": 3006
+		},
+		{
+			"leg": 190,
+			"site": 1176,
+			"lat": 32.5783,
+			"lon": 134.6657,
+			"published": 3020.5,
+			"gebco2026": 3026,
+			"etopo2022": 3052
+		},
+		{
+			"leg": 190,
+			"site": 1177,
+			"lat": 31.6525,
+			"lon": 134.0119,
+			"published": 4844.3,
+			"gebco2026": 4844,
+			"etopo2022": 4843
+		},
+		{
+			"leg": 190,
+			"site": 1178,
+			"lat": 32.731,
+			"lon": 134.4795,
+			"published": 1741.7,
+			"gebco2026": 1727,
+			"etopo2022": 1736
+		},
+		{
+			"leg": 186,
+			"site": 1150,
+			"lat": 39.1819,
+			"lon": 143.3319,
+			"published": 2680.8,
+			"gebco2026": 2669,
+			"etopo2022": 2674
+		},
+		{
+			"leg": 186,
+			"site": 1151,
+			"lat": 38.752,
+			"lon": 143.3344,
+			"published": 2182.2,
+			"gebco2026": 2205,
+			"etopo2022": 2187
+		},
+		{
+			"leg": 145,
+			"site": 881,
+			"lat": 47.1023,
+			"lon": 161.4915,
+			"published": 5531.1,
+			"gebco2026": null,
+			"etopo2022": 5537
+		},
+		{
+			"leg": 145,
+			"site": 882,
+			"lat": 50.3633,
+			"lon": 167.6,
+			"published": 3243.8,
+			"gebco2026": null,
+			"etopo2022": 3264
+		},
+		{
+			"leg": 145,
+			"site": 883,
+			"lat": 51.1983,
+			"lon": 167.7688,
+			"published": 2407.0,
+			"gebco2026": null,
+			"etopo2022": 2422
+		},
+		{
+			"leg": 145,
+			"site": 884,
+			"lat": 51.4504,
+			"lon": 168.3371,
+			"published": 3826.6,
+			"gebco2026": null,
+			"etopo2022": 3825
+		},
+		{
+			"leg": 145,
+			"site": 885,
+			"lat": 44.6883,
+			"lon": 168.272,
+			"published": 5708.5,
+			"gebco2026": 5678,
+			"etopo2022": 5676
+		},
+		{
+			"leg": 145,
+			"site": 886,
+			"lat": 44.6897,
+			"lon": -168.24,
+			"published": 5713.4,
+			"gebco2026": null,
+			"etopo2022": 5710
+		},
+		{
+			"leg": 145,
+			"site": 887,
+			"lat": 54.3654,
+			"lon": -148.446,
+			"published": 3631.2,
+			"gebco2026": null,
+			"etopo2022": 3650
+		},
+		{
+			"leg": 167,
+			"site": 1010,
+			"lat": 29.965,
+			"lon": -118.1008,
+			"published": 3464.5,
+			"gebco2026": null,
+			"etopo2022": 3488
+		},
+		{
+			"leg": 167,
+			"site": 1011,
+			"lat": 31.2804,
+			"lon": -117.633,
+			"published": 2021.6,
+			"gebco2026": null,
+			"etopo2022": 2035
+		},
+		{
+			"leg": 167,
+			"site": 1012,
+			"lat": 32.2828,
+			"lon": -118.383,
+			"published": 1773.3,
+			"gebco2026": null,
+			"etopo2022": 1772
+		},
+		{
+			"leg": 167,
+			"site": 1013,
+			"lat": 32.8007,
+			"lon": -118.898,
+			"published": 1564.4,
+			"gebco2026": null,
+			"etopo2022": 1565
+		},
+		{
+			"leg": 167,
+			"site": 1014,
+			"lat": 32.8332,
+			"lon": -119.981,
+			"published": 1164.8,
+			"gebco2026": null,
+			"etopo2022": 1166
+		},
+		{
+			"leg": 167,
+			"site": 1015,
+			"lat": 33.7154,
+			"lon": -118.819,
+			"published": 900.8,
+			"gebco2026": null,
+			"etopo2022": 903
+		},
+		{
+			"leg": 167,
+			"site": 1016,
+			"lat": 34.5403,
+			"lon": -122.276,
+			"published": 3834.3,
+			"gebco2026": null,
+			"etopo2022": 3860
+		},
+		{
+			"leg": 167,
+			"site": 1017,
+			"lat": 34.5348,
+			"lon": -121.107,
+			"published": 955.6,
+			"gebco2026": null,
+			"etopo2022": 961
+		},
+		{
+			"leg": 167,
+			"site": 1018,
+			"lat": 36.9883,
+			"lon": -123.277,
+			"published": 2477.4,
+			"gebco2026": null,
+			"etopo2022": 2503
+		},
+		{
+			"leg": 167,
+			"site": 1019,
+			"lat": 41.6828,
+			"lon": -124.933,
+			"published": 980.1,
+			"gebco2026": null,
+			"etopo2022": 973
+		},
+		{
+			"leg": 167,
+			"site": 1020,
+			"lat": 41.009,
+			"lon": -126.434,
+			"published": 3041.6,
+			"gebco2026": null,
+			"etopo2022": 3068
+		},
+		{
+			"leg": 167,
+			"site": 1021,
+			"lat": 39.0875,
+			"lon": -127.783,
+			"published": 4215.0,
+			"gebco2026": null,
+			"etopo2022": 4256
+		},
+		{
+			"leg": 167,
+			"site": 1022,
+			"lat": 40.0808,
+			"lon": -125.342,
+			"published": 1927.0,
+			"gebco2026": null,
+			"etopo2022": 1942
+		}
+	]
+}

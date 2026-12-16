@@ -1,0 +1,13 @@
+pnpm-lock.yaml
+pnpm-workspace.yaml
+/.svelte-kit/
+/build/
+/.work/
+/.venv/
+/static/
+/data/
+/research/
+/src/lib/data/
+/scripts/**/*.json
+*.md
+/src/lib/travel/layout/city.json

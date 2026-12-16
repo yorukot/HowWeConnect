@@ -1,0 +1,1478 @@
+[
+  {
+    "id": "mcdowell-starlink-2026-12-14",
+    "title": "Starlink: statistics of the constellation",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/star/stats.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table by mission, bottom rows with the sums",
+    "values": [
+      {
+        "quantity": "Launched",
+        "value": 13122,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In orbit",
+        "value": 11153,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Working",
+        "value": 11138,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In operational orbit",
+        "value": 9284,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Direct-to-cell satellites in orbit",
+        "value": 636,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "Part of the sums above; 619 on station"
+      },
+      {
+        "quantity": "Third generation (V3)",
+        "value": [
+          72,
+          20,
+          52
+        ],
+        "unit": "launched, failed to orbit, in orbit",
+        "kind": "observed",
+        "note": "None on station"
+      }
+    ],
+    "definition": "'Total Working': in orbit minus satellites screened out and failed. 'Operational orbit': on station in an operational shell.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Judged from public tracking data, not told by the operator.",
+      "Satellites outside the operational orbit may also give service.",
+      "Changes from week to week: quote the date.",
+      "The sums leave out 58 dummies and 2 other objects."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-oneweb-2026-12-14",
+    "title": "OneWeb: statistics of the constellation",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/ow/stats.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table by mission, bottom rows with the sums",
+    "values": [
+      {
+        "quantity": "Launched",
+        "value": 688,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In orbit",
+        "value": 686,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Working",
+        "value": 683,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In operational orbit",
+        "value": 637,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "'Total Working': in orbit minus satellites screened out and failed. 'Operational orbit': on station in an operational shell.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Judged from public tracking data, not told by the operator.",
+      "Satellites outside the operational orbit may also give service.",
+      "Changes from week to week: quote the date.",
+      "Leaves out 4 dummies."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-leo-2026-12-14",
+    "title": "Amazon Leo: statistics of the constellation",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/kp/stats.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table by mission, bottom rows with the sums",
+    "values": [
+      {
+        "quantity": "Launched",
+        "value": 474,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In orbit",
+        "value": 428,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Working",
+        "value": 428,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In operational orbit",
+        "value": 384,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Lost in the launch of 2026-11-15",
+        "value": 40,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "'Total Working': in orbit minus satellites screened out and failed. 'Operational orbit': on station in an operational shell.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Judged from public tracking data, not told by the operator.",
+      "Satellites outside the operational orbit may also give service.",
+      "Changes from week to week: quote the date.",
+      "Contains 2 prototypes."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-qianfan-2026-12-14",
+    "title": "Qianfan: statistics of the constellation",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/qf/stats.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table by mission, bottom rows with the sums",
+    "values": [
+      {
+        "quantity": "Launched",
+        "value": 276,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In orbit",
+        "value": 276,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Working",
+        "value": 254,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In operational orbit",
+        "value": 197,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Failed, orbit decaying",
+        "value": 22,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "16 of them from the second launch, October 2024"
+      }
+    ],
+    "definition": "'Total Working': in orbit minus satellites screened out and failed. 'Operational orbit': on station in an operational shell.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Judged from public tracking data, not told by the operator.",
+      "Satellites outside the operational orbit may also give service.",
+      "Changes from week to week: quote the date.",
+      "Contains 1 satellite for phones and 1 test satellite."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-guowang-2026-12-14",
+    "title": "Xingwang (Guowang): statistics of the constellation",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/xw/stats.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table by mission, bottom rows with the sums",
+    "values": [
+      {
+        "quantity": "Launched",
+        "value": 258,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In orbit",
+        "value": 258,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Working",
+        "value": 258,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "In operational orbit",
+        "value": 229,
+        "unit": "satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "With test satellites",
+        "value": [
+          297,
+          292,
+          291,
+          259
+        ],
+        "unit": "launched, in orbit, working, operational orbit",
+        "kind": "observed",
+        "note": "4 failed to orbit"
+      }
+    ],
+    "definition": "'Total Working': in orbit minus satellites screened out and failed. 'Operational orbit': on station in an operational shell.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Judged from public tracking data, not told by the operator.",
+      "Satellites outside the operational orbit may also give service.",
+      "Changes from week to week: quote the date.",
+      "The first four values are for the operational series only (HWD, \"Hulianwang Digui\")."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "mcdowell-conlist-2026-12-14",
+    "title": "Satellite constellations: list of shells, all networks",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/conlist.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Header line of each constellation; columns Perigee, Apogee, Inclination, Sats on stn",
+    "values": [
+      {
+        "quantity": "Starlink, 53.2 degrees, on station",
+        "value": [
+          [
+            462.7,
+            3433
+          ],
+          [
+            470.7,
+            255
+          ],
+          [
+            465.3,
+            17
+          ]
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink, 43 degrees, on station",
+        "value": [
+          [
+            483,
+            3147
+          ]
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink, 70 degrees, on station",
+        "value": [
+          [
+            474.5,
+            492
+          ],
+          [
+            477,
+            14
+          ]
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink, 97.3 degrees, on station",
+        "value": [
+          [
+            465.5,
+            1293
+          ]
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink direct to cell, on station",
+        "value": [
+          [
+            359,
+            53.2,
+            292
+          ],
+          [
+            353,
+            43,
+            327
+          ]
+        ],
+        "unit": "km, degrees, satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Planned networks",
+        "value": [
+          [
+            "Guowang",
+            12992
+          ],
+          [
+            "Qianfan",
+            16000
+          ],
+          [
+            "Telesat Lightspeed",
+            300
+          ]
+        ],
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": "Plans as collected by the author; Telesat has launched none"
+      }
+    ],
+    "definition": "Altitudes found from published tracking data.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Same page as mcdowell-constellations-2026-12-14 (remote-satellites.json); here with the numbers of satellites."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "celestrak-copy-2026-12-16",
+    "title": "Active satellites, the groups oneweb, kuiper, qianfan and hulianwang, and the satellite catalogue (SATCAT)",
+    "publisher": "CelesTrak (T. S. Kelso)",
+    "url": "https://celestrak.org/NORAD/elements/",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Addresses, times and checksums of all files in data/raw/space/catalog/manifest.json. Only the list \"active\" is kept there",
+    "values": [
+      {
+        "quantity": "Objects in the list \"active\"",
+        "value": 16963,
+        "unit": "objects",
+        "kind": "observed",
+        "note": "16,961 payloads and 2 rocket stages"
+      },
+      {
+        "quantity": "Named STARLINK",
+        "value": 11149,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Group oneweb",
+        "value": 683,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Group kuiper",
+        "value": 427,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Group qianfan",
+        "value": 275,
+        "unit": "objects",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Group hulianwang",
+        "value": 257,
+        "unit": "objects",
+        "kind": "observed",
+        "note": "One satellite of the series is missing in the group: S101417"
+      }
+    ],
+    "definition": "\"Active\" holds the status codes +, P, B, S and X of the catalogue. It is not a list of working satellites.",
+    "license": "Orbital elements: redistribution approved by the US Space Command, with citation. Groups and status codes: no terms stated, so those files are not kept (fetch_catalog.py)",
+    "redistributable": false,
+    "limitations": [
+      "Fetched once by scripts/part-07/fetch_catalog.py. Not fetched again for this file.",
+      "The catalogue leaves out or names only roughly some secret satellites."
+    ],
+    "verifiedBy": "counted in the fetched files; the networks again by classify_satellites.py and prepare_operators.py"
+  },
+  {
+    "id": "eutelsat-oneweb-page",
+    "title": "Eutelsat's OneWeb LEO constellation",
+    "publisher": "Eutelsat",
+    "url": "https://www.eutelsat.com/satellite-network/oneweb-leo-constellation",
+    "published": "",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction; \"Built for enterprise\"; questions and answers",
+    "values": [
+      {
+        "quantity": "Satellites",
+        "value": "more than 600",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Planes",
+        "value": 12,
+        "unit": "planes",
+        "kind": "claim of an operator",
+        "note": "\"12 synchronised orbital planes\""
+      },
+      {
+        "quantity": "Altitude",
+        "value": 1200,
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": "\"approximately\""
+      }
+    ],
+    "definition": "\"Unlike consumer-focused satellite services, the network is engineered for enterprise, government, telecom, maritime and aviation customers.\"",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No date on the page.",
+      "Says nothing about links between satellites."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eutelsat-renewal-2026-12-07",
+    "title": "Eutelsat successfully launches 32 new satellites, opening a new chapter for its global connectivity network",
+    "publisher": "Eutelsat",
+    "url": "https://www.eutelsat.com/media-press/media-centre/news/eutelsat-successfully-launches-32-new-satellites-opening-a-new",
+    "published": "2026-12-07",
+    "retrieved": "2026-12-16",
+    "locator": "First three paragraphs",
+    "values": [
+      {
+        "quantity": "Satellites launched on 2026-12-07",
+        "value": 32,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Renewal programme",
+        "value": 669,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "Planned. They replace old ones, they are not added"
+      },
+      {
+        "quantity": "Already in orbit",
+        "value": "more than 600",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "\"already delivering global LEO connectivity across a wide range of markets, including government, aviation, maritime and enterprise\"",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No statement on links between the new satellites."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "eutelsat-renewal-2026-10-02",
+    "title": "Eutelsat's OneWeb renewal moves toward launch as first new satellites ship",
+    "publisher": "Eutelsat",
+    "url": "https://www.eutelsat.com/media-press/media-centre/news/eutelsats-oneweb-renewal-moves-toward-launch-first-new-satellites",
+    "published": "2026-10-02",
+    "retrieved": "2026-12-16",
+    "locator": "Second paragraph",
+    "values": [
+      {
+        "quantity": "Planned new satellites",
+        "value": 669,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "\"progressively replace those reaching the end of their operational lives\""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-17-77",
+    "title": "Order and Declaratory Ruling FCC 17-77, OneWeb",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-17-77A1.pdf",
+    "published": "2017-06-23",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 1 and 2",
+    "values": [
+      {
+        "quantity": "System for which access to the US market was granted",
+        "value": 720,
+        "unit": "satellites",
+        "kind": "regulatory document",
+        "note": "18 near-polar planes; authorized by the United Kingdom"
+      }
+    ],
+    "definition": "Access to the market of the United States. The licence itself is British.",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "Plan of 2017. The network was built with 12 planes."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "oneweb-bmw-2020",
+    "title": "Low Earth Orbit Satellites Provide Continuous Enterprise Data Connectivity",
+    "publisher": "Authors from OneWeb and BMW, arXiv 2007.12748",
+    "url": "https://arxiv.org/abs/2007.12748",
+    "published": "2020-07-24",
+    "retrieved": "2026-12-17",
+    "locator": "Figure 1 and its text, PDF pages 2 and 3",
+    "values": [
+      {
+        "quantity": "Architecture",
+        "value": "bent pipe",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "\"OneWeb bent pipe generation 1 system architecture\""
+      }
+    ],
+    "definition": "Bent pipe: the satellite sends the signal of the user straight down to a ground station.",
+    "license": "arXiv licence of the authors; facts quoted with a link",
+    "redistributable": false,
+    "limitations": [
+      "First generation only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-oneweb-2026",
+    "title": "Eutelsat OneWeb",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
+    "published": "",
+    "retrieved": "2026-12-16",
+    "locator": "Section on the satellites",
+    "values": [
+      {
+        "quantity": "Links between satellites, first generation",
+        "value": "none",
+        "unit": "",
+        "kind": "report by others",
+        "note": "\"The first-generation satellites do not have inter-satellite data links, so can only provide a user service when also in the range of a gateway ground station.\""
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source. Agrees with oneweb-bmw-2020."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "amazon-leo-name-2025-11-13",
+    "title": "Project Kuiper becomes Amazon Leo",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/amazon-leo/project-kuiper-becomes-amazon-leo",
+    "published": "2025-11-13",
+    "retrieved": "2026-12-16",
+    "locator": "Whole page",
+    "values": [
+      {
+        "quantity": "Name",
+        "value": "Amazon Leo",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "Before: Project Kuiper"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "amazon-leo-updates-2026-12-09",
+    "title": "Amazon Leo mission updates",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+    "published": "2026-12-09",
+    "retrieved": "2026-12-16",
+    "locator": "Second paragraph; list of missions",
+    "values": [
+      {
+        "quantity": "Launched to date",
+        "value": "more than 400",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "The missions listed there add up to 432, and 40 lost"
+      }
+    ],
+    "definition": "\"making it the third-largest constellation in orbit\"",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "First published 2025-06-10, updated 2026-12-09."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "amazon-leo-blue-origin-2026-12-03",
+    "title": "Amazon and Blue Origin sign 120-launch contract to deploy more than 5,000 next-generation Leo satellites",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal",
+    "published": "2026-12-03",
+    "retrieved": "2026-12-16",
+    "locator": "Text below the key points",
+    "values": [
+      {
+        "quantity": "In orbit",
+        "value": "over 400",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Built",
+        "value": "more than 1,000",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "\"Amazon Leo is preparing to roll out initial service in the coming weeks\"",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "amazon-leo-faq",
+    "title": "What is Amazon Leo? (questions and answers)",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper",
+    "published": "",
+    "retrieved": "2026-12-16",
+    "locator": "Answer on low Earth orbit",
+    "values": [
+      {
+        "quantity": "Altitude",
+        "value": [
+          590,
+          630
+        ],
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": "\"will orbit between 590 and 630 kilometers\""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No date taken from the page.",
+      "The title is given in our words."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "amazon-leo-uzbekistan-2026-09-22",
+    "title": "Amazon Leo and Uztelecom to power satellite internet in Uzbekistan",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-uzbekistan",
+    "published": "2026-09-22",
+    "retrieved": "2026-12-16",
+    "locator": "Last part, on the state of the service",
+    "values": [
+      {
+        "quantity": "State of the service",
+        "value": "private preview",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "\"testing the service with employees and with select enterprise customers as part of a private preview\""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "amazon-oisl-2023-12-14",
+    "title": "Amazon's Project Kuiper completes successful test of space lasers",
+    "publisher": "Amazon",
+    "url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update",
+    "published": "2023-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Summary and paragraphs 1 to 3",
+    "values": [
+      {
+        "quantity": "Rate of the link in the test",
+        "value": 100,
+        "unit": "Gbps",
+        "kind": "claim of an operator",
+        "note": "Between two prototypes, November 2023"
+      },
+      {
+        "quantity": "Distance",
+        "value": 1000,
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": "\"nearly 621 miles (1,000 kilometers)\""
+      }
+    ],
+    "definition": "\"Project Kuiper will include laser links on every satellite in its constellation\"",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A plan of 2023. No later statement found that the links of the present satellites carry data of users."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ars-fcc-waiver-2026-06-08",
+    "title": "FCC lifts looming deadline for Amazon Leo satellite broadband constellation",
+    "publisher": "Ars Technica",
+    "url": "https://arstechnica.com/space/2026/06/fcc-lifts-looming-deadline-for-amazon-leo-satellite-broadband-constellation/",
+    "published": "2026-06-08",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs 1 to 5",
+    "values": [
+      {
+        "quantity": "First generation",
+        "value": 3232,
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": ""
+      },
+      {
+        "quantity": "Deadline for all of them",
+        "value": "2029-07-30",
+        "unit": "",
+        "kind": "report by others",
+        "note": "The half-way date, 2026-07-30, was waived"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Report about an order of the FCC that was not opened."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cnbc-leo-4500-2026-02-10",
+    "title": "Amazon gets FCC approval to launch 4,500 Leo internet satellites",
+    "publisher": "CNBC",
+    "url": "https://www.cnbc.com/2026/02/10/amazon-gets-fcc-approval-to-launch-4500-leo-internet-satellites.html",
+    "published": "2026-02-10",
+    "retrieved": "2026-12-16",
+    "locator": "Summary and first paragraphs",
+    "values": [
+      {
+        "quantity": "More satellites approved",
+        "value": 4500,
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": "Half by 2032-02-10, all by 2035-02-10"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Rounded. The order of the FCC was not opened. J. McDowell lists 4,504."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "csiro-sniffles-2026",
+    "title": "SNIFFLES I: emission and radiation from low-Earth orbiting satellites impacting radio astronomy from 1 to 26 GHz",
+    "publisher": "B. Indermuehle and L. Lourenco, CSIRO; Monthly Notices of the Royal Astronomical Society 550",
+    "url": "https://doi.org/10.1093/mnras/stag1133",
+    "published": "2026-06-17",
+    "retrieved": "2026-12-17",
+    "locator": "Abstract; section 3.1; section 5; read as arXiv 2608.12999",
+    "values": [
+      {
+        "quantity": "Observations with a radio telescope",
+        "value": 4629,
+        "unit": "observations",
+        "kind": "observed",
+        "note": "375.9 hours, since April 2024"
+      },
+      {
+        "quantity": "Networks with detected signals",
+        "value": [
+          "Starlink",
+          "OneWeb",
+          "Guowang"
+        ],
+        "unit": "",
+        "kind": "observed",
+        "note": "Intended signals and unintended radiation together"
+      },
+      {
+        "quantity": "Amazon Leo",
+        "value": 0,
+        "unit": "detections",
+        "kind": "observed",
+        "note": "\"consistent with it not yet being operational\""
+      }
+    ],
+    "definition": "An independent observation that satellites of a network send out radio signals. Not a proof of service to customers.",
+    "license": "Not checked; facts quoted with a link",
+    "redistributable": false,
+    "limitations": [
+      "Accepted on 2026-05-25: older than the counts.",
+      "Qianfan was not observed."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "spacenews-qianfan-2024-08-06",
+    "title": "China launches first satellites for Thousand Sails megaconstellation",
+    "publisher": "SpaceNews",
+    "url": "https://spacenews.com/china-launches-first-satellites-for-thousand-sails-megaconstellation/",
+    "published": "2024-08-06",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 2 to 4",
+    "values": [
+      {
+        "quantity": "First stage",
+        "value": 1296,
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": "Planned"
+      },
+      {
+        "quantity": "By the end of 2025",
+        "value": 648,
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": "Planned. Not reached"
+      },
+      {
+        "quantity": "Complete network",
+        "value": "more than 14,000",
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": "Planned"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "spacenews-g60-2023-12-29",
+    "title": "First satellite for Chinese G60 megaconstellation rolls off assembly line",
+    "publisher": "SpaceNews",
+    "url": "https://spacenews.com/first-satellite-for-chinese-g60-megaconstellation-rolls-off-assembly-line/",
+    "published": "2023-12-29",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 6 and 7",
+    "values": [
+      {
+        "quantity": "Filing with the ITU",
+        "value": [
+          36,
+          36,
+          1296
+        ],
+        "unit": "planes, satellites per plane, satellites",
+        "kind": "report by others",
+        "note": "\"likely pertaining to\" this project"
+      },
+      {
+        "quantity": "Frequency bands",
+        "value": "Ku, Q, V",
+        "unit": "",
+        "kind": "report by others",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Report on a filing that we did not open."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "spacenews-measat-2025-02-07",
+    "title": "Chinese constellation operator Spacesail signs agreement with Measat of Malaysia",
+    "publisher": "SpaceNews",
+    "url": "https://spacenews.com/chinese-constellation-operator-spacesail-signs-agreement-with-measat-of-malaysia/",
+    "published": "2025-02-07",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 1 to 3",
+    "values": [
+      {
+        "quantity": "Operator",
+        "value": "Shanghai Spacesail Technologies Co. Ltd.",
+        "unit": "",
+        "kind": "report by others",
+        "note": "Also: Shanghai Spacecom Satellite Technology (SSST)"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "xinhua-telebras-2024-11-21",
+    "title": "中企将为巴西提供低轨卫星服务 (a Chinese company will offer satellite service in Brazil)",
+    "publisher": "Global Times, on the site of Xinhua",
+    "url": "http://www.news.cn/milpro/20241121/9354c069438844569e7845bd0b946f72/c.html",
+    "published": "2024-11-21",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 1 to 4",
+    "values": [
+      {
+        "quantity": "Plan for Brazil",
+        "value": 2026,
+        "unit": "year",
+        "kind": "claim of an operator",
+        "note": "Memorandum: commercial service in Brazil in 2026"
+      },
+      {
+        "quantity": "Complete network",
+        "value": "more than 15,000",
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "Planned"
+      },
+      {
+        "quantity": "In orbit at that time",
+        "value": 36,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "\"operating\"; later counts show most of the second 18 failed"
+      }
+    ],
+    "definition": "The operator speaks of broadband that works in tests.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "W",
+      "e",
+      " ",
+      "f",
+      "o",
+      "u",
+      "n",
+      "d",
+      " ",
+      "n",
+      "o",
+      " ",
+      "l",
+      "a",
+      "t",
+      "e",
+      "r",
+      " ",
+      "r",
+      "e",
+      "p",
+      "o",
+      "r",
+      "t",
+      " ",
+      "t",
+      "h",
+      "a",
+      "t",
+      " ",
+      "t",
+      "h",
+      "e",
+      " ",
+      "s",
+      "e",
+      "r",
+      "v",
+      "i",
+      "c",
+      "e",
+      " ",
+      "i",
+      "n",
+      " ",
+      "B",
+      "r",
+      "a",
+      "z",
+      "i",
+      "l",
+      " ",
+      "b",
+      "e",
+      "g",
+      "a",
+      "n",
+      "."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "xinhua-qianfan-2026-11-03",
+    "title": "力箭二号遥二运载火箭发射成功 (launch of the polar group 21 of Qianfan)",
+    "publisher": "Xinhua",
+    "url": "https://www.news.cn/20261103/48f0ce2e97cd4eb88e6bb4909b808be1/c.html",
+    "published": "2026-11-03",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraph",
+    "values": [
+      {
+        "quantity": "Last launch found",
+        "value": "2026-11-03",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Gives no number of satellites."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "spacenews-guowang-2021",
+    "title": "China is developing plans for a 13,000-satellite communications megaconstellation",
+    "publisher": "SpaceNews",
+    "url": "https://spacenews.com/china-is-developing-plans-for-a-13000-satellite-communications-megaconstellation/",
+    "published": "2021-04-21",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 3 to 5",
+    "values": [
+      {
+        "quantity": "Filed with the ITU in September 2020",
+        "value": 12992,
+        "unit": "satellites",
+        "kind": "report by others",
+        "note": "Planned; two systems, 500 to 1,145 km, 30 to 85 degrees"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Report on filings with the ITU that we did not open."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ars-guowang-2025-08-20",
+    "title": "China's Guowang megaconstellation is more than another version of Starlink",
+    "publisher": "Ars Technica",
+    "url": "https://arstechnica.com/space/2025/08/china-may-have-taken-an-early-lead-in-the-race-for-a-military-megaconstellation/",
+    "published": "2025-08-20",
+    "retrieved": "2026-12-16",
+    "locator": "Text after the first picture",
+    "values": [
+      {
+        "quantity": "Operator",
+        "value": "China SatNet, founded by the government in 2021",
+        "unit": "",
+        "kind": "report by others",
+        "note": "No website"
+      }
+    ],
+    "definition": "\"Chinese officials have not detailed any of the satellites' capabilities or signaled any intention to market the services to consumers.\"",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Names a possible military use. That is the judgement of others, not a statement of the operator."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "miit-satellite-internet-2026-11-20",
+    "title": "我国成功发射卫星互联网低轨30组卫星 (launch of the low-orbit group 30 of the Satellite Internet)",
+    "publisher": "Ministry of Industry and Information Technology, China",
+    "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_c63eba46dc034cb5a4771282c9264936.html",
+    "published": "2026-11-23",
+    "retrieved": "2026-12-16",
+    "locator": "Second paragraph",
+    "values": [
+      {
+        "quantity": "Permission",
+        "value": "licences for space radio stations and for frequencies, given in batches",
+        "unit": "",
+        "kind": "regulatory document",
+        "note": ""
+      }
+    ],
+    "definition": "Official name of the satellites: Satellite Internet (low orbit).",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Gives no number of satellites and no operator."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ses-meo-page",
+    "title": "Medium Earth orbit",
+    "publisher": "SES",
+    "url": "https://www.ses.com/network-and-technology/meo",
+    "published": "",
+    "retrieved": "2026-12-16",
+    "locator": "Table that compares both systems; facts on the orbit",
+    "values": [
+      {
+        "quantity": "First system (O3b)",
+        "value": 20,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "O3b mPOWER",
+        "value": 13,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": ""
+      },
+      {
+        "quantity": "Altitude",
+        "value": 8000,
+        "unit": "km",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No date on the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-o3b-mpower-2026",
+    "title": "O3b mPOWER",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/O3b_mPOWER",
+    "published": "2026-09-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table of launches",
+    "values": [
+      {
+        "quantity": "Launch of satellites 11 to 13",
+        "value": "2026-09-13",
+        "unit": "",
+        "kind": "report by others",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "viasat-3-page",
+    "title": "ViaSat-3",
+    "publisher": "Viasat",
+    "url": "https://www.viasat.com/about/technology/satellite-fleet/viasat-3/",
+    "published": "",
+    "retrieved": "2026-12-17",
+    "locator": "Text on each satellite",
+    "values": [
+      {
+        "quantity": "In service",
+        "value": 3,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "F1 since 2024 for airlines, F2 since 2026 for the Americas, F3 since 2026 for Asia and the Pacific"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No date on the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "hughes-jupiter-page",
+    "title": "JUPITER GEO satellites",
+    "publisher": "Hughes",
+    "url": "https://www.hughes.com/what-we-offer/satellite-services/jupiter-geo-satellites",
+    "published": "",
+    "retrieved": "2026-12-16",
+    "locator": "Text on each satellite",
+    "values": [
+      {
+        "quantity": "Satellites",
+        "value": 3,
+        "unit": "satellites",
+        "kind": "claim of an operator",
+        "note": "JUPITER 1, 2 and 3"
+      },
+      {
+        "quantity": "Region",
+        "value": "the Americas",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No date on the page."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cht-oneweb-2023-11-22",
+    "title": "Chunghwa Telecom selects Eutelsat OneWeb for low Earth orbit satellite services",
+    "publisher": "Announcement of both companies, printed by Cyprus Shipping News",
+    "url": "https://cyprusshippingnews.com/2023/11/22/chunghwa-telecom-selects-eutelsat-oneweb-for-low-earth-orbit-leo-satellite-services/",
+    "published": "2023-11-22",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs 1 to 4",
+    "values": [
+      {
+        "quantity": "Agreement",
+        "value": "exclusive distribution in Taiwan",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tvbs-oneweb-licence-2025-06",
+    "title": "Taiwan firm gains approval for low-Earth-orbit satellite ops",
+    "publisher": "TVBS World Taiwan",
+    "url": "https://t.media/2891162",
+    "published": "2025-06-04",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraph 1",
+    "values": [
+      {
+        "quantity": "Permission for commercial fixed service over OneWeb",
+        "value": "2025-06-03",
+        "unit": "",
+        "kind": "report by others",
+        "note": "Given to Chunghwa Telecom"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cht-annual-report-2025-satellite",
+    "title": "Annual report 2025 (English)",
+    "publisher": "Chunghwa Telecom",
+    "url": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/annual-report/2025/2025_annual-report_en_v2.pdf?sc_lang=zh-tw",
+    "published": "2026",
+    "retrieved": "2026-12-17",
+    "locator": "Letter to the shareholders, PDF page 5; business review, PDF page 133",
+    "values": [
+      {
+        "quantity": "Income from OneWeb and SES in 2025",
+        "value": "yes",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "\"encouraged to see revenue contributions from OneWeb's low Earth orbit satellites and SES's medium Earth orbit satellites\""
+      },
+      {
+        "quantity": "Licences",
+        "value": "GEO, MEO and LEO",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "ST-2, Inmarsat, OneWeb and SES"
+      }
+    ],
+    "definition": "",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Linked openly from the investor pages. The exact day of publication was not looked up.",
+      "Says nothing about homes as customers."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "moda-ngso-programme",
+    "title": "Program for the Digital Resilience Validation of Emerging Technologies for Contingency or Wartime Applications",
+    "publisher": "Ministry of Digital Affairs, Taiwan",
+    "url": "https://moda.gov.tw/en/digital-affairs/communications-cyber-resilience/programs/4187",
+    "published": "2024-03-27",
+    "retrieved": "2026-12-17",
+    "locator": "Paragraphs on the plan",
+    "values": [
+      {
+        "quantity": "Planned sites by the end of 2024",
+        "value": [
+          700,
+          70,
+          3
+        ],
+        "unit": "terminals, base stations, abroad",
+        "kind": "claim of an operator",
+        "note": "A plan, not a result"
+      }
+    ],
+    "definition": "Tests satellites in orbits that are not geostationary as a reserve for emergencies.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Names no satellite operator."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "starlink-map-2026-12-17",
+    "title": "Starlink availability map",
+    "publisher": "SpaceX",
+    "url": "https://starlink.com/map",
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "Map with the legend \"Available\" and \"Coming soon\"",
+    "values": [
+      {
+        "quantity": "State for Taiwan",
+        "value": "Coming soon",
+        "unit": "",
+        "kind": "claim of an operator",
+        "note": "Colour of the island in the picture, the same as in the legend"
+      }
+    ],
+    "definition": "\"Coming soon\" is not service today. The map gives no date here.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Drawn in the browser; read from the colours of a picture.",
+      "The address may show other things in other places and on other days."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-starlink-taiwan",
+    "title": "Starlink",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Starlink",
+    "published": "",
+    "retrieved": "2026-12-16",
+    "locator": "Sections on supply chain and on availability",
+    "values": [
+      {
+        "quantity": "Taiwan",
+        "value": "not available in 2024",
+        "unit": "",
+        "kind": "report by others",
+        "note": "Quotes Reuters, The Guardian (2024) and Bloomberg (July 2023)"
+      }
+    ],
+    "definition": "",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source and two years old."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

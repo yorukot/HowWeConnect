@@ -1,0 +1,1347 @@
+{
+  "title": "Optical links between satellites, and the parts of one communication satellite",
+  "retrieved": "2026-12-17",
+  "state": "Complete as of 2026-12-17.",
+  "decision": {
+    "generation": "Starlink V2 Mini (launched on Falcon 9 since 2023)",
+    "why": "Sizes in a public filing; number and rate of the lasers, antennas, thruster and wheels given by the operator for this generation; two pictures taken in orbit by others.",
+    "notShown": "V1.5, V3, and the V2 Mini variants with an extra antenna for telephones.",
+    "inside": "The inside of the terminal is a teaching model after a NASA terminal.",
+    "screen": {
+      "facts": [
+        "lasers-per-satellite",
+        "laser-rate"
+      ],
+      "sentence": "Three lasers. Up to 200 gigabits per second each, says the operator.",
+      "label": "Starlink V2 Mini. Highest rate of one link, not measured by others and not the speed of a user. Source: operator, 2025."
+    }
+  },
+  "conventions": [
+    "source is an id in data/sources/space-optical.json, otherSources are more of them; for parts of the model it is a list.",
+    "kind is one of the seven kinds of Part 07. For parts of the model, basis says: published, measured by us, or our estimate.",
+    "Frame of the model: x along the wings, y away from the Earth, z towards the thruster edge. y = 0 is the Earth side of the body. Sizes are x, y, z in metres.",
+    "Rate of a link, capacity of a satellite, capacity of the network, speed of a user and data really carried are five different things."
+  ],
+  "facts": [
+    {
+      "id": "lasers-per-satellite",
+      "quantity": "Laser terminals on one satellite",
+      "value": 3,
+      "unit": "terminals",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2023 to 2026",
+      "population": "One satellite of the Starlink V2 Mini generation",
+      "source": "starlink-technology",
+      "reference": "section Optical Space Lasers; report p. 32",
+      "otherSources": [
+        "starlink-progress-2024"
+      ],
+      "notes": "Not the first generation (none at first) and not V3 (six)."
+    },
+    {
+      "id": "laser-rate",
+      "quantity": "Highest rate of one laser terminal",
+      "value": 200,
+      "unit": "Gbit/s",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2023 to 2026",
+      "population": "One satellite of the Starlink V2 Mini generation",
+      "source": "starlink-technology",
+      "reference": "section Optical Space Lasers; report p. 32",
+      "otherSources": [
+        "starlink-progress-2024"
+      ],
+      "notes": "\"Up to\". One magazine writes about 100 Gbit/s for links in use [ieee-spectrum-2025]."
+    },
+    {
+      "id": "user-capacity",
+      "quantity": "Capacity to users of one satellite",
+      "value": 96,
+      "unit": "Gbit/s",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2024",
+      "population": "One satellite of the Starlink V2 Mini generation",
+      "source": "starlink-progress-2024",
+      "reference": "report p. 26 and 27",
+      "otherSources": [],
+      "notes": "Capacity, not traffic. Radio, not laser."
+    },
+    {
+      "id": "backhaul-radio",
+      "quantity": "Radio capacity to gateways of one satellite",
+      "value": "less than 150",
+      "unit": "Gbit/s",
+      "kind": "derived by us",
+      "status": "derived by us",
+      "period": "2026",
+      "population": "One satellite of the Starlink V2 Mini generation",
+      "source": "starlink-v3",
+      "reference": "paragraph on backhaul",
+      "otherSources": [],
+      "notes": "V3 has 1.2 Tbit/s, \"more than 8 times\" as much: 1,200 / 8 = 150."
+    },
+    {
+      "id": "user-speed",
+      "quantity": "Median download speed of a user at peak hours",
+      "value": "about 200",
+      "unit": "Mbit/s",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2025-07",
+      "population": "Starlink users in the United States",
+      "source": "starlink-network-update-2025",
+      "reference": "text of the article",
+      "otherSources": [],
+      "notes": "Same digits as the laser rate, but a thousand times less. Never show both without units."
+    },
+    {
+      "id": "lasers-in-network",
+      "quantity": "Lasers in the network",
+      "value": "more than 13,000",
+      "unit": "lasers (the source also says links)",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2024",
+      "population": "Starlink",
+      "source": "starlink-progress-2024",
+      "reference": "report p. 30 and 32",
+      "otherSources": [],
+      "notes": "Not for the screen: the source contradicts itself by a factor of two."
+    },
+    {
+      "id": "laser-data-per-day",
+      "quantity": "Data over all lasers",
+      "value": 42,
+      "unit": "petabytes per day",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2024-01",
+      "population": "Starlink, more than 9,000 lasers",
+      "source": "advtv-lasers-2024",
+      "reference": "text of the article",
+      "otherSources": [],
+      "notes": "On average 3.9 Tbit/s for the whole network, about 0.4 Gbit/s per laser: 0.2 % of 200 Gbit/s. Shows that capacity is not use. Second hand."
+    },
+    {
+      "id": "v3-lasers",
+      "quantity": "Laser terminals on one V3 satellite",
+      "value": 6,
+      "unit": "terminals",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2026",
+      "population": "Starlink V3, first 26 deployed end of September 2026",
+      "source": "starlink-v3",
+      "reference": "paragraph on lasers",
+      "otherSources": [
+        "starlink-updates-2026-10"
+      ],
+      "notes": "400 Gbit/s each. Another generation: do not mix."
+    },
+    {
+      "id": "longest-link",
+      "quantity": "Longest link held between two satellites",
+      "value": 5400,
+      "unit": "km",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2024-01",
+      "population": "Starlink",
+      "source": "advtv-lasers-2024",
+      "reference": "text of the article",
+      "otherSources": [],
+      "notes": "A record, not the usual distance. It broke when the path came down to 30 km above the ground."
+    },
+    {
+      "id": "kuiper-test",
+      "quantity": "Rate and distance between two prototypes",
+      "value": "100 Gbit/s over nearly 1,000 km",
+      "unit": "as written",
+      "kind": "claim of an operator",
+      "status": "claim of an operator",
+      "period": "2023-11",
+      "population": "Project Kuiper, now Amazon Leo",
+      "source": "amazon-oisl-2023",
+      "reference": "text of the article",
+      "otherSources": [],
+      "notes": "Designed for up to 2,600 km."
+    },
+    {
+      "id": "edrs",
+      "quantity": "Optical link from low orbit to a geostationary relay",
+      "value": "1.8 Gbit/s over up to 45,000 km",
+      "unit": "as written",
+      "kind": "published hardware specification",
+      "status": "published hardware specification",
+      "period": "since 2016",
+      "population": "EDRS, two relays",
+      "source": "esa-edrs",
+      "reference": "overview; table of terminals",
+      "otherSources": [
+        "eoportal-edrs"
+      ],
+      "notes": "Wavelength 1,064 nm."
+    },
+    {
+      "id": "first-link",
+      "quantity": "First laser data link between two satellites",
+      "value": "50 Mbit/s, Artemis and SPOT 4",
+      "unit": "as written",
+      "kind": "observed",
+      "status": "observed",
+      "period": "2001-11",
+      "population": "ESA",
+      "source": "esa-silex-2001",
+      "reference": "text of the article",
+      "otherSources": [],
+      "notes": ""
+    },
+    {
+      "id": "leo-leo-test",
+      "quantity": "First fast laser link between two low satellites",
+      "value": "5.625 Gbit/s over 3,700 to 4,700 km",
+      "unit": "as written",
+      "kind": "observed",
+      "status": "observed",
+      "period": "2008",
+      "population": "TerraSAR-X and NFIRE",
+      "source": "eoportal-terrasar",
+      "reference": "entry January/February 2008",
+      "otherSources": [],
+      "notes": "About 20 minutes per contact; less than 25 s to lock on."
+    },
+    {
+      "id": "iridium",
+      "quantity": "Links between satellites by radio",
+      "value": 4,
+      "unit": "links per satellite",
+      "kind": "published hardware specification",
+      "status": "published hardware specification",
+      "period": "2026",
+      "population": "Iridium NEXT",
+      "source": "eoportal-iridium-next",
+      "reference": "section on the payload",
+      "otherSources": [],
+      "notes": "The example that such links need not be optical."
+    },
+    {
+      "id": "oneweb",
+      "quantity": "Payload without a link between satellites",
+      "value": "\"bent-pipe\"",
+      "unit": "as written",
+      "kind": "published hardware specification",
+      "status": "published hardware specification",
+      "period": "2026",
+      "population": "OneWeb, first generation",
+      "source": "eoportal-oneweb",
+      "reference": "description of the payload",
+      "otherSources": [],
+      "notes": "The source names no such link."
+    }
+  ],
+  "calculations": [
+    {
+      "id": "line-of-sight",
+      "quantity": "Longest straight line between two satellites at the same height, 80 km above the ground",
+      "formula": "2 * sqrt((R+h)^2 - (R+80)^2), R = 6371 km",
+      "values": [
+        {
+          "heightKm": 480,
+          "value": 4613,
+          "unit": "km"
+        },
+        {
+          "heightKm": 550,
+          "value": 5014,
+          "unit": "km"
+        }
+      ],
+      "kind": "physical calculation",
+      "notes": "chaudhry-2021 has 5,016 km for 550 km. Real links are usually chosen much shorter; the usual distance is not published."
+    },
+    {
+      "id": "look-down",
+      "quantity": "Angle of the beam below the local horizontal, both satellites at 480 km",
+      "formula": "asin(d / (2 (R+h)))",
+      "values": [
+        {
+          "distanceKm": 1000,
+          "value": 4.2,
+          "unit": "degree"
+        },
+        {
+          "distanceKm": 2000,
+          "value": 8.4,
+          "unit": "degree"
+        },
+        {
+          "distanceKm": 3000,
+          "value": 12.6,
+          "unit": "degree"
+        }
+      ],
+      "kind": "physical calculation",
+      "notes": "The head of a terminal therefore looks nearly sideways, a little down. Use this in the model."
+    },
+    {
+      "id": "light-time",
+      "quantity": "Time of light for 1,000 km in empty space",
+      "value": 3.34,
+      "unit": "ms",
+      "kind": "physical calculation"
+    },
+    {
+      "id": "beam-width",
+      "quantity": "Width of the beam (half power) after 1,000 km, from an opening of 0.08 m at 1,550 nm",
+      "formula": "1.03 * wavelength / D * distance",
+      "value": 20,
+      "unit": "m",
+      "kind": "physical calculation",
+      "notes": "20 microradian. 40 m after 2,000 km. Opening measured by us, wavelength assumed: so this is an example for a terminal of this size, not a value of the product."
+    },
+    {
+      "id": "point-ahead",
+      "quantity": "Lead needed to hit a moving partner, at most",
+      "formula": "2 * v_rel / c, v_rel up to 2 * 7.6 km/s",
+      "value": 102,
+      "unit": "microradian",
+      "kind": "physical calculation",
+      "notes": "Several times the width of the beam. 51 microradian towards the ground. Much less for neighbours in one plane."
+    },
+    {
+      "id": "not-the-sum",
+      "quantity": "Three times 200 Gbit/s",
+      "value": 600,
+      "unit": "Gbit/s",
+      "kind": "derived by us",
+      "notes": "Never show. It is neither the throughput of the satellite (96 Gbit/s to users) nor used capacity. Data that is passed on arrives by one laser and leaves by another."
+    }
+  ],
+  "notKnown": [
+    "Which satellites a given satellite is connected to at a moment.",
+    "Which way the data of a user takes. Satellites do not answer a traceroute [mohan-2024].",
+    "The usual distance and the usual rate of a link.",
+    "Wavelength, power and inside of the operator’s terminal.",
+    "How many lasers are switched on at a time."
+  ],
+  "mustNotBeSaid": [
+    "Every satellite has lasers.",
+    "200 Gbit/s as measured or typical.",
+    "600 Gbit/s per satellite.",
+    "200 gigabits as the speed of a user.",
+    "13,000 links (the source says both lasers and links).",
+    "Each satellite is connected to four neighbours (this generation has three lasers).",
+    "A real route, or which neighbour is connected.",
+    "A beam that can be seen.",
+    "The inside of the terminal as the real product.",
+    "The use of the plates, of the box and of the oval plate.",
+    "A span of 30 m as a measured value."
+  ],
+  "model": {
+    "about": "Representative communication satellite with the sizes of one generation. No name, no logo.",
+    "frame": "x along the wings, y away from the Earth, z towards the thruster edge; y = 0 on the Earth side of the body; metres",
+    "overall": {
+      "span": {
+        "value": 35.0,
+        "range": [
+          34,
+          36
+        ],
+        "basis": "measured by us",
+        "source": [
+          "heo-v2mini-2023",
+          "vantor-v2mini-2025",
+          "spacex-fcc-2022-10"
+        ],
+        "notes": "Free space between the wings is 0.74 and 0.77 of a wing in two pictures from orbit: 9.4 and 9.8 m. The operator’s drawing gives about 8.2 m. We use 9.4 m. 2 x 12.8 + 9.4 = 35.0."
+      },
+      "length": {
+        "value": 5.25,
+        "basis": "measured by us",
+        "notes": "z from -2.5 to 2.75"
+      },
+      "depth": {
+        "value": 0.3,
+        "basis": "measured by us",
+        "notes": "Body with equipment, without posts and wings"
+      },
+      "mass": {
+        "value": 800,
+        "unit": "kg",
+        "basis": "published",
+        "source": [
+          "spacex-fcc-2022-10"
+        ],
+        "notes": "From a debris calculation; the original was probably about 740 kg (575 / 0.78)."
+      }
+    },
+    "method": "Two drawings of the operator show the same body from two sides. We fitted both cameras and 36 points together, with the sizes 2.7 x 4.1 m from the filing. Mean error 1 pixel (about 0.01 m). Only the arrangement with the wings on the 4.1 m sides fits. Error of positions about 0.05 m, of hidden or soft edges 0.1 m; of the wing gap 0.5 m; of terminal sizes 20 %.",
+    "measurement": {
+      "about": "Points read by us in two drawings on the operator’s technology page, each shown 900 x 420 pixels wide and high. First pair: technology_v2mini_primary_carousel_d, second pair: technology_v2mini_antennas_carousel_d. x to the right, y down. The drawings themselves are not kept.",
+      "fit": "Two cameras with equal focal length, centre of the picture as optical centre, least squares; seams held in the plane y = 0. Focal length 4,427 pixels, mean error 1.0 pixel.",
+      "corners": {
+        "x-1.35 z+2.05": [
+          [
+            256,
+            139
+          ],
+          [
+            436,
+            177
+          ]
+        ],
+        "x+1.35 z+2.05": [
+          [
+            626,
+            139
+          ],
+          [
+            714,
+            333
+          ]
+        ],
+        "x+1.35 z-2.05": [
+          [
+            607,
+            363
+          ],
+          [
+            446,
+            391
+          ]
+        ],
+        "x-1.35 z-2.05": [
+          [
+            275,
+            363
+          ],
+          [
+            185,
+            251
+          ]
+        ]
+      },
+      "points": {
+        "wall top L": [
+          [
+            256,
+            131
+          ],
+          [
+            441,
+            161
+          ]
+        ],
+        "wall top R": [
+          [
+            626,
+            131
+          ],
+          [
+            717,
+            324
+          ]
+        ],
+        "seam1 L": [
+          [
+            264,
+            216
+          ],
+          [
+            345,
+            203
+          ]
+        ],
+        "seam1 R": [
+          [
+            620,
+            216
+          ],
+          [
+            620,
+            353
+          ]
+        ],
+        "seam2 L": [
+          [
+            269,
+            287
+          ],
+          [
+            271,
+            226
+          ]
+        ],
+        "seam2 R": [
+          [
+            613,
+            287
+          ],
+          [
+            536,
+            371
+          ]
+        ],
+        "thruster": [
+          [
+            440,
+            81
+          ],
+          [
+            632,
+            227
+          ]
+        ],
+        "plate TL": [
+          [
+            416,
+            70
+          ],
+          [
+            614,
+            205
+          ]
+        ],
+        "plate TR": [
+          [
+            464,
+            70
+          ],
+          [
+            650,
+            224
+          ]
+        ],
+        "plate BR": [
+          [
+            464,
+            100
+          ],
+          [
+            640,
+            252
+          ]
+        ],
+        "plate BL": [
+          [
+            416,
+            100
+          ],
+          [
+            606,
+            232
+          ]
+        ],
+        "column L": [
+          [
+            373.5,
+            129
+          ],
+          [
+            538,
+            223
+          ]
+        ],
+        "column R": [
+          [
+            507,
+            130
+          ],
+          [
+            638,
+            281
+          ]
+        ],
+        "dish A": [
+          [
+            79,
+            143
+          ],
+          [
+            274,
+            84
+          ]
+        ],
+        "dish B": [
+          [
+            131,
+            336
+          ],
+          [
+            83,
+            168
+          ]
+        ],
+        "dish C": [
+          [
+            782,
+            141
+          ],
+          [
+            813,
+            387
+          ]
+        ],
+        "knee L z+": [
+          [
+            79,
+            182
+          ],
+          [
+            189,
+            70
+          ]
+        ],
+        "knee L z-": [
+          [
+            86,
+            222
+          ],
+          [
+            147,
+            83
+          ]
+        ],
+        "knee R z+": [
+          [
+            802,
+            182
+          ],
+          [
+            745,
+            380
+          ]
+        ],
+        "knee R z-": [
+          [
+            797,
+            222
+          ],
+          [
+            697,
+            391
+          ]
+        ],
+        "plate A tip": [
+          [
+            140,
+            178
+          ],
+          [
+            284,
+            124
+          ]
+        ],
+        "plate A in": [
+          [
+            179,
+            217
+          ],
+          [
+            270,
+            150
+          ]
+        ],
+        "plate C out z+": [
+          [
+            695,
+            151
+          ],
+          [
+            745,
+            357
+          ]
+        ],
+        "plate C out z-": [
+          [
+            690,
+            202
+          ],
+          [
+            682,
+            370
+          ]
+        ],
+        "plate D out z+": [
+          [
+            699,
+            297
+          ],
+          [
+            577,
+            400
+          ]
+        ],
+        "plate D out z-": [
+          [
+            675,
+            354
+          ],
+          [
+            513,
+            415
+          ]
+        ],
+        "plate B out z+": [
+          [
+            202,
+            285
+          ],
+          [
+            205,
+            187
+          ]
+        ],
+        "plate B out z-": [
+          [
+            207,
+            331
+          ],
+          [
+            157,
+            202
+          ]
+        ],
+        "term 1 base": [
+          [
+            317,
+            135
+          ],
+          [
+            503,
+            202
+          ]
+        ],
+        "term 2 base": [
+          [
+            568,
+            136
+          ],
+          [
+            693,
+            312
+          ]
+        ],
+        "term 1 top": [
+          [
+            318,
+            97
+          ],
+          [
+            503,
+            173
+          ]
+        ],
+        "term 2 top": [
+          [
+            570,
+            98
+          ],
+          [
+            693,
+            281
+          ]
+        ],
+        "star 1 rim": [
+          [
+            274,
+            106
+          ],
+          [
+            472,
+            158
+          ]
+        ],
+        "star 2 rim": [
+          [
+            617,
+            117
+          ],
+          [
+            721,
+            313
+          ]
+        ],
+        "box in corner z+ x+": [
+          [
+            511,
+            298
+          ],
+          [
+            455,
+            337
+          ]
+        ],
+        "box z+ x-": [
+          [
+            459,
+            298
+          ],
+          [
+            414,
+            318
+          ]
+        ]
+      }
+    },
+    "parts": [
+      {
+        "number": "1",
+        "part": "Flat chassis",
+        "size": [
+          2.7,
+          0.1,
+          4.1
+        ],
+        "position": [
+          0,
+          0.05,
+          0
+        ],
+        "material": "Matt black and dark grey metal; thin light edge around the Earth side",
+        "basis": "published",
+        "source": [
+          "spacex-fcc-2022-10",
+          "starlink-technology"
+        ],
+        "notes": "Depth 0.10 measured (0.07 to 0.12)."
+      },
+      {
+        "number": "2",
+        "part": "Antennas to users, five full fields",
+        "size": [
+          1.3,
+          0.012,
+          1.35
+        ],
+        "position": [
+          [
+            -0.66,
+            0,
+            1.36
+          ],
+          [
+            0.66,
+            0,
+            1.36
+          ],
+          [
+            -0.66,
+            0,
+            0.065
+          ],
+          [
+            0.66,
+            0,
+            0.065
+          ],
+          [
+            -0.66,
+            0,
+            -1.305
+          ]
+        ],
+        "material": "Flat, covered by a grey-blue mirror film; light metal strips between the fields",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology",
+          "spacex-brightness-guide",
+          "starlink-gen2-paper-2023"
+        ],
+        "notes": "Lengths along z: 1.32, 1.23, 1.43. Number and band published."
+      },
+      {
+        "number": "3",
+        "part": "Sixth field with a box",
+        "size": [
+          0.42,
+          0.09,
+          1.46
+        ],
+        "position": [
+          0.35,
+          -0.045,
+          -1.32
+        ],
+        "material": "Light grey box, dark gap beside it; film on the rest of the field (x 0.56 to 1.31)",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Use not stated. Do not label."
+      },
+      {
+        "number": "4",
+        "part": "Optical terminals, three",
+        "size": [
+          0.37,
+          0.28,
+          0.3
+        ],
+        "position": [
+          [
+            -0.9,
+            0.07,
+            2.22
+          ],
+          [
+            0.9,
+            0.07,
+            2.22
+          ],
+          [
+            -0.9,
+            0.07,
+            -2.25
+          ]
+        ],
+        "material": "Dark grey to black castings; one glass window",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Number published. Details under terminal."
+      },
+      {
+        "number": "5",
+        "part": "Dishes to gateways, three",
+        "size": [
+          0.7,
+          0.12,
+          0.7
+        ],
+        "position": [
+          [
+            -2.67,
+            0.18,
+            1.62
+          ],
+          [
+            -2.51,
+            0.18,
+            -1.94
+          ],
+          [
+            2.51,
+            0.18,
+            1.8
+          ]
+        ],
+        "material": "Matt black reflector; small round sub-reflector 0.19 m; six-sided plate 0.82 m behind it",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology",
+          "spacex-brightness-guide"
+        ],
+        "notes": "Number and bands published. Dishes face the Earth."
+      },
+      {
+        "number": "6",
+        "part": "Arms of the dishes",
+        "size": [
+          0.1,
+          0.1,
+          0.6
+        ],
+        "position": "from plates A, B and C to the dish, rising to y = 0.28",
+        "material": "Black, two joints",
+        "basis": "our estimate",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": ""
+      },
+      {
+        "number": "7",
+        "part": "Four flat plates A to D",
+        "size": "A about 0.88 x 1.10; B 0.50 x 0.88; C 0.50 x 0.86; D 0.68 x 0.98; 0.02 thick",
+        "position": [
+          [
+            -1.8,
+            0.15,
+            0.96
+          ],
+          [
+            -1.63,
+            0.14,
+            -1.29
+          ],
+          [
+            1.62,
+            0.08,
+            1.27
+          ],
+          [
+            1.71,
+            0.1,
+            -1.49
+          ]
+        ],
+        "material": "Plain light grey, matt",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Use not stated. Corners in modelling-spacecraft.md."
+      },
+      {
+        "number": "8",
+        "part": "Argon Hall thruster on its plate",
+        "size": "plate 0.34 x 0.24 x 0.03; thruster 0.11 across, 0.08 deep",
+        "position": [
+          0,
+          0.13,
+          2.7
+        ],
+        "material": "Black plate with round corners on struts; thruster with a pale ceramic ring",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "One. Unlit in the model."
+      },
+      {
+        "number": "9",
+        "part": "Cylinder across the body, seen at both ends",
+        "size": "0.18 across, 4.7 long, end ring 0.23",
+        "position": [
+          0,
+          0.12,
+          0
+        ],
+        "material": "Glossy black, dark dome",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology",
+          "starlink-gen2-paper-2023"
+        ],
+        "notes": "We read it as the gas tank. Whether it is one piece is not stated."
+      },
+      {
+        "number": "10",
+        "part": "Tubes for the stack, four, with cross beams",
+        "size": "0.12 across, 0.28 high; beam 0.11 wide",
+        "position": [
+          [
+            -0.485,
+            0.14,
+            2.19
+          ],
+          [
+            0.485,
+            0.14,
+            2.19
+          ],
+          [
+            -0.485,
+            0.14,
+            -2.19
+          ],
+          [
+            0.485,
+            0.14,
+            -2.19
+          ]
+        ],
+        "material": "Black; bare metal ring at the end",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": ""
+      },
+      {
+        "number": "11",
+        "part": "Reaction wheels, four",
+        "size": "0.35 across, 0.10 deep, tilted by about 30 degrees",
+        "position": [
+          [
+            -0.31,
+            0.19,
+            2.36
+          ],
+          [
+            0.31,
+            0.19,
+            2.36
+          ],
+          [
+            -0.31,
+            0.19,
+            -2.36
+          ],
+          [
+            0.31,
+            0.19,
+            -2.36
+          ]
+        ],
+        "material": "Dark grey covers with six ribs",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Number published; tilt estimated."
+      },
+      {
+        "number": "12",
+        "part": "Star trackers, two",
+        "size": "tube 0.11 across, about 0.15 long",
+        "position": [
+          [
+            -1.21,
+            0.17,
+            2.24
+          ],
+          [
+            1.28,
+            0.13,
+            2.18
+          ]
+        ],
+        "material": "Black inside and outside",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Look away from the Earth and sideways."
+      },
+      {
+        "number": "13",
+        "part": "Drives of the wings, two",
+        "size": "post 0.10 x 0.14, up to y = 0.6",
+        "position": [
+          [
+            -1.41,
+            0.35,
+            0
+          ],
+          [
+            1.41,
+            0.35,
+            0
+          ]
+        ],
+        "material": "Dark grey",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Turns the wing around x."
+      },
+      {
+        "number": "14",
+        "part": "Folding lattice, two",
+        "size": "two arms crossing every 3.15 m, 0.74 wide, bars 0.05",
+        "position": [
+          [
+            -2.8,
+            0.55,
+            0
+          ],
+          [
+            2.8,
+            0.55,
+            0
+          ]
+        ],
+        "material": "Dark grey, openwork",
+        "basis": "measured by us",
+        "source": [
+          "starlink-technology"
+        ],
+        "notes": "Knees at x = 2.80, 5.95, 9.10, 12.25, 15.40."
+      },
+      {
+        "number": "15",
+        "part": "Wings, two",
+        "size": [
+          12.8,
+          0.01,
+          4.1
+        ],
+        "position": [
+          [
+            -11.1,
+            0.68,
+            0
+          ],
+          [
+            11.1,
+            0.68,
+            0
+          ]
+        ],
+        "material": "Cells: very dark blue, nearly black. Back: pale grey, matt",
+        "basis": "published",
+        "source": [
+          "spacex-fcc-2022-10",
+          "spacex-brightness-guide"
+        ],
+        "notes": "Length and width published. Inner edge at x = 4.70 measured (see span). Thickness and colours estimated."
+      }
+    ],
+    "terminal": {
+      "frame": "as it stands at the edge with the thruster, window towards +z",
+      "opening": 0.08,
+      "lookDownDegrees": [
+        4,
+        20
+      ],
+      "parts": [
+        {
+          "number": "a",
+          "part": "Base plate with feet",
+          "size": [
+            0.24,
+            0.02,
+            0.2
+          ],
+          "position": "away from the Earth",
+          "material": "Dark casting; feet to 0.30 x 0.22",
+          "basis": "measured by us",
+          "source": [
+            "starlink-technology"
+          ],
+          "notes": ""
+        },
+        {
+          "number": "b",
+          "part": "Drum that turns the head",
+          "size": [
+            0.18,
+            0.035,
+            0.18
+          ],
+          "position": "under a",
+          "material": "Dark grey",
+          "basis": "measured by us",
+          "source": [
+            "starlink-technology"
+          ],
+          "notes": ""
+        },
+        {
+          "number": "c",
+          "part": "Upper drum",
+          "size": [
+            0.09,
+            0.035,
+            0.09
+          ],
+          "position": "under b",
+          "material": "Dark grey",
+          "basis": "measured by us",
+          "source": [
+            "starlink-technology"
+          ],
+          "notes": ""
+        },
+        {
+          "number": "d",
+          "part": "Head with cover and telescope housing",
+          "size": [
+            0.37,
+            0.17,
+            0.26
+          ],
+          "position": "under c; housing lies sideways",
+          "material": "Black cover, lighter housing",
+          "basis": "measured by us",
+          "source": [
+            "starlink-technology"
+          ],
+          "notes": ""
+        },
+        {
+          "number": "e",
+          "part": "Window in a ring",
+          "size": [
+            0.08,
+            0.08,
+            0.01
+          ],
+          "position": "front of d, centre 0.08 off the middle",
+          "material": "Dark glass with a weak mirror; ring 0.11 with four screws",
+          "basis": "measured by us",
+          "source": [
+            "starlink-technology"
+          ],
+          "notes": ""
+        },
+        {
+          "number": "f",
+          "part": "Oval plate with ribs and a slot",
+          "size": [
+            0.27,
+            0.03,
+            0.19
+          ],
+          "position": "Earth side of d",
+          "material": "Light grey",
+          "basis": "measured by us",
+          "source": [
+            "starlink-technology"
+          ],
+          "notes": "Use not stated."
+        },
+        {
+          "number": "1-3",
+          "part": "Telescope: main mirror 0.08, small mirror 0.02, fold mirror",
+          "size": "",
+          "position": "inside d",
+          "material": "Glass with a thin metal coat",
+          "basis": "our estimate",
+          "source": [
+            "nasa-mascot-2021",
+            "carrasco-casado-2020"
+          ],
+          "notes": "Teaching model after a NASA terminal."
+        },
+        {
+          "number": "4-9",
+          "part": "Optical bench: fast mirror, second mirror, dividers, detector, two fibre ends",
+          "size": [
+            0.2,
+            0.03,
+            0.15
+          ],
+          "position": "in the base or in the body",
+          "material": "Mirrors of 0.015 to 0.02; black painted bench",
+          "basis": "our estimate",
+          "source": [
+            "nasa-mascot-2021",
+            "carrasco-casado-2020"
+          ],
+          "notes": "Teaching model."
+        },
+        {
+          "number": "10",
+          "part": "Electronics: laser, amplifier, modem",
+          "size": [
+            0.25,
+            0.1,
+            0.2
+          ],
+          "position": "in the chassis",
+          "material": "Plain dark box, yellow fibre",
+          "basis": "our estimate",
+          "source": [
+            "mynaric-condor-mk3",
+            "tesat-scot"
+          ],
+          "notes": "Size of the same order as boxes sold by others."
+        }
+      ]
+    },
+    "drawings": [
+      "research/part-07/modelling-spacecraft-plan.svg",
+      "research/part-07/modelling-spacecraft-side.svg",
+      "research/part-07/modelling-spacecraft-terminal.svg"
+    ],
+    "attitude": "How the satellite flies is not documented for this generation. The thrust must point along the orbit to raise it, so z along the flight and the wings across it is a reasonable choice, not a fact."
+  }
+}

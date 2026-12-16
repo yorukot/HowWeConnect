@@ -1,0 +1,50 @@
+[
+	{
+		"id": "gebco-2026",
+		"title": "The GEBCO_2026 Grid: a continuous terrain model for oceans and land at 15 arc-second intervals",
+		"publisher": "GEBCO Bathymetric Compilation Group 2026",
+		"url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid",
+		"published": "2026-04",
+		"retrieved": "2026-12-16",
+		"locator": "Whole page; doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa",
+		"values": [],
+		"definition": "Heights of land and sea floor in meters on a grid of 15 arc-seconds. The base data join measured depths with estimates that are predicted from the gravity that satellites measure. A second grid says for each cell where its depth comes from.",
+		"license": "Public domain; asks for an acknowledgment and that nothing suggests an endorsement by GEBCO, IHO or IOC",
+		"redistributable": true,
+		"limitations": ["\"should NOT be used for navigation or for any other purpose involving safety at sea\""],
+		"verifiedBy": "opened on 2026-12-16; read on the page"
+	},
+	{
+		"id": "noaa-ocean-light",
+		"title": "How far does light travel in the ocean?",
+		"publisher": "National Ocean Service, NOAA",
+		"url": "https://oceanservice.noaa.gov/facts/light_travel.html",
+		"published": "2026-09-23",
+		"retrieved": "2026-12-16",
+		"locator": "Whole page; the date is that of the last update",
+		"values": [
+			{ "quantity": "Depth below which there is rarely significant light", "value": 200, "unit": "m", "note": "\"rarely any significant light beyond 200 meters\"" },
+			{ "quantity": "Depth to which light may be detected", "value": 1000, "unit": "m", "note": "\"as far as 1,000 meters down\", under the right conditions" }
+		],
+		"definition": "Sunlight in the open ocean.",
+		"license": "Work of the United States government",
+		"redistributable": true,
+		"limitations": ["Round values. The true depth depends on the water and the position of the Sun."],
+		"verifiedBy": "opened on 2026-12-16; read on the page"
+	},
+	{
+		"id": "pope-fry-1997",
+		"title": "Absorption spectrum (380–700 nm) of pure water. II. Integrating cavity measurements",
+		"publisher": "R. M. Pope and E. S. Fry, Applied Optics 36; table at the Oregon Medical Laser Center",
+		"url": "https://omlc.org/spectra/water/data/pope97.txt",
+		"published": "1997",
+		"retrieved": "2026-12-16",
+		"locator": "Header and table; used by scripts/data/build_ocean_optics.py",
+		"values": [],
+		"definition": "Measured loss of light in pure water per centimeter, for each wavelength. Red light is lost fastest.",
+		"license": "Published measurements; the table is not copied to the site",
+		"redistributable": false,
+		"limitations": ["Pure water. Particles and dissolved matter of sea water are added from a model."],
+		"verifiedBy": "opened on 2026-12-16; header and columns read"
+	}
+]

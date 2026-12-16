@@ -1,0 +1,9 @@
+{
+	"requests": {
+		"whole": 1000,
+		"count": 5,
+		"sharePercent": "0.525",
+		"year": 2026,
+		"source": "cf-yir2026-ipv4-networks"
+	}
+}

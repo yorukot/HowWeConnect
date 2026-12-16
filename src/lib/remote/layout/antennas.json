@@ -1,0 +1,459 @@
+{
+	"about": "Satellite antennas on the crown of the aircraft and the antenna for ground networks on its belly. Written by scripts/assets/build_antennas.py --layout; do not edit by hand. Sizes: data/raw/remote/aircraft.json. What is published and what is our choice: research/part-06/modelling-antennas.md.",
+	"file": "static/assets/models/antennas-1k.glb",
+	"frame": {
+		"axes": "x forward, y up, z to starboard, metres",
+		"origin": "on the outer skin at the crown, below the middle of the radome",
+		"at": [-4.72, 3.01, 0.0],
+		"rule": "`at` is the origin in the frame of the aircraft (layout/aircraft.json, radome.at). No turn and no scale. All parts are in the file at their assembled place in this frame."
+	},
+	"explode": {
+		"rule": "Position of a layer = assembled place + direction × distance × share (0 assembled, 1 apart). Start from above: the radome leaves first, the layer of lowest order last. `touch` is the point for a leader line at the assembled place; add the same shift. `key` names the text, which is written elsewhere. Parts with the same order belong together.",
+		"camera": {
+			"rule": "Direction from the assembly to the camera for which the distances were chosen: from front and starboard, slightly above.",
+			"azimuth": 42,
+			"elevation": 16,
+			"from": [0.714, 0.276, 0.643]
+		}
+	},
+	"steered": {
+		"layers": [
+			{
+				"part": "radome",
+				"order": 7,
+				"direction": [0, 1, 0],
+				"distance": 2.2,
+				"key": "radome",
+				"touch": [0.6324, 0.3436, 0.2515]
+			},
+			{
+				"part": "antenna-panel",
+				"order": 6,
+				"direction": [0, 1, 0],
+				"distance": 1.5,
+				"key": "panel",
+				"touch": [0.179, 0.214, 0.3],
+				"pivot": [0.15, 0.184, 0.0],
+				"axis": [0, 0, 1]
+			},
+			{
+				"part": "turning-frame",
+				"order": 5,
+				"direction": [0, 1, 0],
+				"distance": 1.16,
+				"key": "turning-frame",
+				"touch": [0.15, 0.184, 0.4432],
+				"pivot": [0.15, 0.055, 0.0],
+				"axis": [0, 1, 0]
+			},
+			{
+				"part": "antenna-base",
+				"order": 4,
+				"direction": [0, 1, 0],
+				"distance": 0.86,
+				"key": "azimuth-bearing",
+				"touch": [0.25, 0.0745, 0.107],
+				"pivot": [0.15, 0.055, 0.0]
+			},
+			{
+				"part": "adapter-plate",
+				"order": 3,
+				"direction": [0, 1, 0],
+				"distance": 0.5,
+				"key": "adapter-plate",
+				"touch": [0.86, 0.055, 0.2]
+			},
+			{
+				"part": "antenna-cables",
+				"order": 3,
+				"direction": [0, 1, 0],
+				"distance": 0.5,
+				"key": "coaxial-cables",
+				"touch": [-0.17, 0.0617, 0.15],
+				"note": "lies on adapter-plate and moves with it"
+			},
+			{
+				"part": "mounting-fittings",
+				"order": 2,
+				"direction": [0, 1, 0],
+				"distance": 0.2,
+				"key": "fittings",
+				"touch": [0.805, 0.0465, 0.287]
+			},
+			{
+				"part": "fuselage-skin",
+				"order": 1,
+				"direction": [0, 1, 0],
+				"distance": 0,
+				"key": "fuselage-skin",
+				"touch": [1.2, -0.0434, 0.4976]
+			},
+			{
+				"part": "fuselage-frames",
+				"order": 1,
+				"direction": [0, 1, 0],
+				"distance": 0,
+				"key": "frames",
+				"touch": [1.46, -0.0774, 0.392]
+			}
+		],
+		"azimuth": {
+			"parts": [
+				"turning-frame",
+				"antenna-panel"
+			],
+			"pivot": [0.15, 0.055, 0.0],
+			"axis": [0, 1, 0],
+			"range": null,
+			"rule": "Heading a in degrees, 0 forward, positive to starboard: turn both parts about the vertical line through `pivot` by −a about +y. Turns without end."
+		},
+		"elevation": {
+			"parts": [
+				"antenna-panel"
+			],
+			"pivot": [0.15, 0.184, 0.0],
+			"axis": [0, 0, 1],
+			"range": [-10, 90],
+			"rule": "Elevation e in degrees above the horizon: turn the panel about the line along z through `pivot` by +e about +z, before the turn in azimuth. At e = 0 it looks forward."
+		},
+		"panelFace": {
+			"at": [0.18, 0.184, 0.0],
+			"normal": [1, 0, 0],
+			"width": 0.83,
+			"height": 0.165
+		}
+	},
+	"radome": {
+		"length": 2.44,
+		"width": 1.12,
+		"height": 0.391,
+		"shell": 0.01,
+		"parts": [
+			"radome",
+			"radome-section"
+		],
+		"section": {
+			"part": "radome-section",
+			"direction": [0.451, 0.35, 0.821],
+			"distance": 0.5,
+			"rule": "A piece of the shell that fits exactly into `radome`. Closed it moves with the radome. Taken out, it shows the honeycomb core at the cut and the inside."
+		},
+		"outline": {
+			"columns": [
+				"x",
+				"top",
+				"half width"
+			],
+			"rule": "Height of the centre line above the crown and half width at the edge on the skin, for other models of the same radome.",
+			"stations": [
+				[-1.22, -0.0, 0.0],
+				[-1.18, 0.0368, 0.151],
+				[-1.1, 0.0817, 0.2423],
+				[-0.95, 0.1296, 0.3434],
+				[-0.8, 0.1772, 0.4129],
+				[-0.6, 0.2434, 0.4794],
+				[-0.4, 0.3062, 0.5241],
+				[-0.2, 0.3541, 0.5504],
+				[0.0, 0.3831, 0.56],
+				[0.2, 0.3903, 0.5566],
+				[0.4, 0.39, 0.5423],
+				[0.6, 0.3815, 0.5123],
+				[0.8, 0.3435, 0.4598],
+				[0.95, 0.2729, 0.3966],
+				[1.05, 0.1924, 0.3341],
+				[1.14, 0.0949, 0.2479],
+				[1.2, 0.0244, 0.1394],
+				[1.22, 0.0, 0.0]
+			]
+		}
+	},
+	"flat": {
+		"layers": [
+			{
+				"part": "flat-radome",
+				"order": 8,
+				"direction": [0, 1, 0],
+				"distance": 1.95,
+				"key": "flat-radome",
+				"touch": [0.4469, 0.097, 0.226]
+			},
+			{
+				"part": "flat-cover",
+				"order": 7,
+				"direction": [0, 1, 0],
+				"distance": 1.4,
+				"key": "cover",
+				"touch": [0.7, 0.083, 0.2]
+			},
+			{
+				"part": "flat-elements",
+				"order": 6,
+				"direction": [0, 1, 0],
+				"distance": 1.17,
+				"key": "radiating-elements",
+				"touch": [0.7, 0.075, 0.2]
+			},
+			{
+				"part": "flat-board",
+				"order": 5,
+				"direction": [0, 1, 0],
+				"distance": 0.94,
+				"key": "board",
+				"touch": [0.7, 0.0523, 0.2]
+			},
+			{
+				"part": "flat-cooling",
+				"order": 4,
+				"direction": [0, 1, 0],
+				"distance": 0.71,
+				"key": "cooling-plate",
+				"touch": [0.7, 0.049, 0.2]
+			},
+			{
+				"part": "flat-housing",
+				"order": 3,
+				"direction": [0, 1, 0],
+				"distance": 0.48,
+				"key": "housing",
+				"touch": [0.792, 0.055, 0.2]
+			},
+			{
+				"part": "flat-unit",
+				"order": 2,
+				"direction": [0, 1, 0],
+				"distance": 0.25,
+				"key": "second-panel",
+				"touch": [-0.1, 0.083, 0.28],
+				"note": "the second panel stays closed and moves with flat-plate"
+			},
+			{
+				"part": "flat-plate",
+				"order": 2,
+				"direction": [0, 1, 0],
+				"distance": 0.25,
+				"key": "flat-plate",
+				"touch": [0.8, 0.0285, 0.3]
+			},
+			{
+				"part": "flat-cables",
+				"order": 2,
+				"direction": [0, 1, 0],
+				"distance": 0.25,
+				"key": "cables",
+				"touch": [-0.2, 0.041, 0.345],
+				"note": "moves with flat-plate"
+			},
+			{
+				"part": "fuselage-skin",
+				"order": 1,
+				"direction": [0, 1, 0],
+				"distance": 0,
+				"key": "fuselage-skin",
+				"touch": [1.2, -0.0434, 0.4976]
+			},
+			{
+				"part": "fuselage-frames",
+				"order": 1,
+				"direction": [0, 1, 0],
+				"distance": 0,
+				"key": "frames",
+				"touch": [1.46, -0.0774, 0.392]
+			}
+		],
+		"units": [
+			{
+				"use": "receive",
+				"at": [0.411, 0.0, 0.0],
+				"opens": true
+			},
+			{
+				"use": "transmit",
+				"at": [-0.411, 0, 0],
+				"opens": false
+			}
+		],
+		"face": {
+			"at": [0.411, 0.083, 0],
+			"normal": [0, 1, 0],
+			"length": 0.762,
+			"width": 0.625
+		},
+		"rule": "Nothing turns. Show the direction of the beam as a direction that swings above `face`, never as a moving part. The layers are representative: cover, elements, board, cooling plate, housing."
+	},
+	"belly": {
+		"part": "belly-antenna",
+		"size": {
+			"length": 0.383,
+			"width": 0.115,
+			"height": 0.198
+		},
+		"places": [
+			{
+				"name": "ground-fore",
+				"at": [17.6, -3.01, 0.0]
+			},
+			{
+				"name": "ground-aft",
+				"at": [-11.3, -3.009, 0.0]
+			}
+		],
+		"key": "ground-antenna",
+		"touch": [0.02, -0.12, 0.012],
+		"rule": "Modelled at the origin with its foot on y = 0, hanging down. Put it at `at` in the frame of the aircraft, no turn."
+	},
+	"passages": {
+		"openings": [
+			{
+				"name": "starboard",
+				"at": [-0.44, -0.02, 0.335],
+				"length": 0.22,
+				"width": 0.1,
+				"for": "two coaxial cables, transmit and receive"
+			},
+			{
+				"name": "port",
+				"at": [-0.365, -0.02, -0.34],
+				"length": 0.22,
+				"width": 0.1,
+				"for": "power and control"
+			}
+		],
+		"plugs": {
+			"transmit": [-0.4, -0.0196, 0.335],
+			"receive": [-0.48, -0.0196, 0.335],
+			"power": [-0.32, -0.0208, -0.345],
+			"control": [-0.41, -0.0196, -0.335]
+		},
+		"rule": "`plugs` are the points on the outer skin where each cable goes through a sealed plug. Inside the aircraft the cables go on from 0.06 m below these points."
+	},
+	"cables": {
+		"transmit": {
+			"diameter": 0.009,
+			"bend": 0.04,
+			"points": [
+				[0.1137, 0.0617, 0.0169],
+				[0.02, 0.0617, 0.06],
+				[-0.17, 0.0617, 0.15],
+				[-0.29, 0.0617, 0.315],
+				[-0.4, 0.0737, 0.335],
+				[-0.4, 0.0144, 0.335]
+			]
+		},
+		"receive": {
+			"diameter": 0.009,
+			"bend": 0.04,
+			"points": [
+				[0.1101, 0.0617, 0.0035],
+				[0.0, 0.0617, 0.03],
+				[-0.21, 0.0617, 0.115],
+				[-0.36, 0.0617, 0.295],
+				[-0.48, 0.0737, 0.335],
+				[-0.48, 0.0144, 0.335]
+			]
+		},
+		"power": {
+			"diameter": 0.01,
+			"bend": 0.04,
+			"points": [
+				[0.1124, 0.0622, -0.0137],
+				[0.02, 0.0622, -0.06],
+				[-0.12, 0.0622, -0.17],
+				[-0.215, 0.0622, -0.335],
+				[-0.32, 0.0742, -0.345],
+				[-0.32, 0.0132, -0.345]
+			]
+		},
+		"control": {
+			"diameter": 0.013,
+			"bend": 0.04,
+			"points": [
+				[0.1227, 0.0637, -0.0293],
+				[0.0, 0.0637, -0.085],
+				[-0.16, 0.0637, -0.2],
+				[-0.275, 0.0637, -0.315],
+				[-0.41, 0.0757, -0.335],
+				[-0.41, 0.0144, -0.335]
+			]
+		},
+		"rule": "From the fixed half of the rotary joint to the plug in the skin, with the layer adapter-plate. Round the corners with `bend`, as `rounded` in src/lib/travel/path.ts does."
+	},
+	"signal": {
+		"rule": "Way of a signal from the satellite to the cabin, piece by piece. Shift every piece with its part (explode, azimuth, elevation). The other direction uses `transmit` backwards.",
+		"receive": [
+			{
+				"part": "antenna-panel",
+				"points": [
+					[0.179, 0.184, 0.0],
+					[0.13, 0.184, 0.0],
+					[0.13, 0.184, 0.335],
+					[0.132, 0.18, 0.378],
+					[0.144, 0.184, 0.4105],
+					[0.15, 0.184, 0.4205]
+				]
+			},
+			{
+				"part": "turning-frame",
+				"points": [
+					[0.15, 0.184, 0.4205],
+					[0.044, 0.166, 0.4135],
+					[0.026, 0.158, 0.405],
+					[0.008, 0.135, 0.36],
+					[0.01, 0.15, 0.29],
+					[0.006, 0.128, 0.2],
+					[0.008, 0.15, 0.12],
+					[0.028, 0.13, 0.045],
+					[0.03, 0.0934, 0.03],
+					[0.075, 0.0924, 0.012],
+					[0.126, 0.0924, 0.004],
+					[0.15, 0.0905, 0.0]
+				]
+			},
+			{
+				"part": "antenna-base",
+				"points": [
+					[0.15, 0.0905, 0.0],
+					[0.15, 0.0637, 0.0],
+					[0.1101, 0.0617, 0.0035]
+				]
+			},
+			{
+				"part": "antenna-cables",
+				"points": [
+					[0.1101, 0.0617, 0.0035],
+					[0.0, 0.0617, 0.03],
+					[-0.21, 0.0617, 0.115],
+					[-0.36, 0.0617, 0.295],
+					[-0.48, 0.0737, 0.335],
+					[-0.48, 0.0144, 0.335]
+				]
+			},
+			{
+				"part": "fuselage-skin",
+				"points": [
+					[-0.48, 0.0144, 0.335],
+					[-0.48, -0.0796, 0.335]
+				]
+			}
+		],
+		"transmit": [
+			{
+				"part": "antenna-cables",
+				"points": [
+					[0.1137, 0.0617, 0.0169],
+					[0.02, 0.0617, 0.06],
+					[-0.17, 0.0617, 0.15],
+					[-0.29, 0.0617, 0.315],
+					[-0.4, 0.0737, 0.335],
+					[-0.4, 0.0144, 0.335]
+				]
+			},
+			{
+				"part": "fuselage-skin",
+				"points": [
+					[-0.4, 0.0144, 0.335],
+					[-0.4, -0.0796, 0.335]
+				]
+			}
+		]
+	}
+}

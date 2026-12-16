@@ -1,0 +1,515 @@
+{
+	"distributions": {
+		"people-online": {
+			"source": "itu-aggregates-nov-2026-people",
+			"period": "2026",
+			"observed": "2026",
+			"kind": "estimate",
+			"digits": 1,
+			"units": 100,
+			"shares": [
+				[
+					"online",
+					76.3
+				],
+				[
+					"offline",
+					23.7
+				]
+			],
+			"rows": {
+				"online": {
+					"record": "people-online-2026-share",
+					"source": "itu-aggregates-nov-2026-people",
+					"reference": "Sheet 'Global and regional totals', cell AT226",
+					"amount": null
+				},
+				"offline": {
+					"record": null,
+					"source": null,
+					"reference": null,
+					"amount": null
+				}
+			}
+		},
+		"mobile-connections": {
+			"source": "ericsson-mobility-report-nov-2026-devices",
+			"period": "2026",
+			"observed": "December 2026, estimated in November 2026",
+			"kind": "estimate",
+			"digits": 0,
+			"units": 100,
+			"shares": [
+				[
+					"personal",
+					64.3874643875
+				],
+				[
+					"machines",
+					35.6125356125
+				]
+			],
+			"rows": {
+				"personal": {
+					"record": "mobile-subscriptions-2026",
+					"source": "ericsson-mobility-report-nov-2026-devices",
+					"reference": "Global key figures, p. 34; method p. 32",
+					"amount": {
+						"value": 9040000000,
+						"scale": 1000000000,
+						"digits": 2
+					}
+				},
+				"machines": {
+					"record": "iot-cellular-2026",
+					"source": "ericsson-iot-outlook-nov-2026",
+					"reference": "Table 'IoT connections (billion)', column 2026",
+					"amount": {
+						"value": 5000000000,
+						"scale": 1000000000,
+						"digits": 1
+					}
+				}
+			}
+		},
+		"belgium-sims": {
+			"source": "bipt-market-2024",
+			"period": "2024",
+			"observed": "End of 2024",
+			"kind": "measured",
+			"digits": 0,
+			"units": 100,
+			"shares": [
+				[
+					"machines",
+					40.1882352941
+				],
+				[
+					"personal",
+					59.8117647059
+				]
+			],
+			"rows": {
+				"machines": {
+					"record": "belgium-m2m-sims-2024",
+					"source": "bipt-market-2024",
+					"reference": "Paragraph 67, p. 42",
+					"amount": {
+						"value": 8540000,
+						"scale": 1000000,
+						"digits": 2
+					}
+				},
+				"personal": {
+					"record": "belgium-sims-2024",
+					"source": "bipt-market-2024",
+					"reference": "Paragraph 60, p. 39",
+					"amount": {
+						"value": 12710000,
+						"scale": 1000000,
+						"digits": 2
+					}
+				}
+			}
+		},
+		"belgium-data": {
+			"source": "bipt-market-2024",
+			"period": "2024",
+			"observed": "2024",
+			"kind": "measured",
+			"digits": 2,
+			"units": 1000,
+			"shares": [
+				[
+					"machines",
+					0.28145144206
+				],
+				[
+					"personal",
+					99.7185485579
+				]
+			],
+			"rows": {
+				"machines": {
+					"record": "belgium-m2m-traffic-2024",
+					"source": "bipt-market-2024",
+					"reference": "Paragraph 85, p. 50; figure 64, p. 51",
+					"amount": {
+						"value": 3720000,
+						"scale": 1000000,
+						"digits": 2
+					}
+				},
+				"personal": {
+					"record": "belgium-mobile-traffic-2024",
+					"source": "bipt-market-2024",
+					"reference": "Paragraph 79 and figure 57, p. 48",
+					"amount": {
+						"value": 1318000000,
+						"scale": 1000000,
+						"digits": 0
+					}
+				}
+			}
+		},
+		"page-requests": {
+			"source": "cloudflare-radar-2025-year-in-review-bots",
+			"period": "2025",
+			"observed": "2025-01-01 to 2025-12-02",
+			"kind": "measured",
+			"digits": 1,
+			"units": 100,
+			"shares": [
+				[
+					"people",
+					43.5
+				],
+				[
+					"other-bots",
+					47.9
+				],
+				[
+					"googlebot",
+					4.5
+				],
+				[
+					"ai-bots",
+					4.2
+				]
+			],
+			"rows": {
+				"people": {
+					"record": "cf-2025-html-human",
+					"source": "cloudflare-radar-2025-year-in-review-bots",
+					"reference": "Section \"While other AI bots accounted for 4.2%...\", chart \"AI bot traffic share worldwide\"",
+					"amount": null
+				},
+				"other-bots": {
+					"record": "cf-2025-html-non-ai-bot",
+					"source": "cloudflare-radar-2025-year-in-review-bots",
+					"reference": "Section \"While other AI bots accounted for 4.2%...\", chart \"AI bot traffic share worldwide\"",
+					"amount": null
+				},
+				"googlebot": {
+					"record": "cf-2025-html-googlebot",
+					"source": "cloudflare-radar-2025-year-in-review-bots",
+					"reference": "Section \"While other AI bots accounted for 4.2%...\", chart \"AI bot traffic share worldwide\"",
+					"amount": null
+				},
+				"ai-bots": {
+					"record": "cf-2025-html-ai-bot",
+					"source": "cloudflare-radar-2025-year-in-review-bots",
+					"reference": "Section \"While other AI bots accounted for 4.2%...\", chart \"AI bot traffic share worldwide\"",
+					"amount": null
+				}
+			}
+		},
+		"all-requests": {
+			"source": "cloudflare-who-is-crawling-2025",
+			"period": "2025",
+			"observed": "About 2025-07-01 (\"today\")",
+			"kind": "measured",
+			"digits": 0,
+			"units": 100,
+			"shares": [
+				[
+					"machines",
+					30
+				],
+				[
+					"people",
+					70
+				]
+			],
+			"rows": {
+				"machines": {
+					"record": "cf-2025-all-bots",
+					"source": "cloudflare-who-is-crawling-2025",
+					"reference": "Fifth paragraph; cites Cloudflare Radar",
+					"amount": null
+				},
+				"people": {
+					"record": null,
+					"source": null,
+					"reference": null,
+					"amount": null
+				}
+			}
+		},
+		"crawler-purpose": {
+			"source": "cloudflare-crawl-to-click-2025",
+			"period": "2024–2025",
+			"observed": "12 months to July 2025",
+			"kind": "measured",
+			"digits": 0,
+			"units": 100,
+			"shares": [
+				[
+					"training",
+					80
+				],
+				[
+					"search",
+					18
+				],
+				[
+					"user-action",
+					2
+				]
+			],
+			"rows": {
+				"training": {
+					"record": "cf-2025-purpose-training",
+					"source": "cloudflare-crawl-to-click-2025",
+					"reference": "Section \"Crawling by purpose: training dominates\"",
+					"amount": null
+				},
+				"search": {
+					"record": "cf-2025-purpose-search",
+					"source": "cloudflare-crawl-to-click-2025",
+					"reference": "Section \"Crawling by purpose: training dominates\"",
+					"amount": null
+				},
+				"user-action": {
+					"record": "cf-2025-purpose-user-action",
+					"source": "cloudflare-crawl-to-click-2025",
+					"reference": "Section \"Crawling by purpose: training dominates\"",
+					"amount": null
+				}
+			}
+		}
+	},
+	"figures": {
+		"peopleOnline": 6303600000,
+		"peopleOffline": 2000000000
+	},
+	"context": {
+		"online-high-income": {
+			"value": 93.2,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"people-online-2026-high-share"
+			],
+			"sources": [
+				"itu-aggregates-nov-2026-people"
+			]
+		},
+		"online-upper-middle-income": {
+			"value": 88.4,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"people-online-2026-upper-middle-share"
+			],
+			"sources": [
+				"itu-aggregates-nov-2026-people"
+			]
+		},
+		"online-lower-middle-income": {
+			"value": 67.3,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"people-online-2026-lower-middle-share"
+			],
+			"sources": [
+				"itu-aggregates-nov-2026-people"
+			]
+		},
+		"online-low-income": {
+			"value": 32.3,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"people-online-2026-low-share"
+			],
+			"sources": [
+				"itu-aggregates-nov-2026-people"
+			]
+		},
+		"covered": {
+			"value": 96.6,
+			"unit": "percent",
+			"digits": 1,
+			"scale": 1,
+			"records": [
+				"people-covered-3g-2026"
+			],
+			"sources": [
+				"itu-aggregates-nov-2026-people"
+			]
+		},
+		"surveyed": {
+			"value": 48,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"people-survey-reporting"
+			],
+			"sources": [
+				"itu-ff2026-internet-use"
+			]
+		},
+		"other-subscriptions": {
+			"value": 940000000,
+			"unit": "count",
+			"digits": 0,
+			"scale": 1000000,
+			"records": [
+				"mobile-subscriptions-2026",
+				"smartphone-subscriptions-2026",
+				"mobile-pc-tablet-router-2026"
+			],
+			"sources": [
+				"ericsson-mobility-report-nov-2026-devices"
+			]
+		},
+		"machines-germany": {
+			"value": 44.7272727273,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"germany-sim-m2m-2025",
+				"germany-sim-people-2025"
+			],
+			"sources": [
+				"bnetza-annual-report-2025"
+			]
+		},
+		"machines-china": {
+			"value": 62.7111826227,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"china-iot-2026-10",
+				"china-phones-2026-10"
+			],
+			"sources": [
+				"miit-monthly-2026-10"
+			]
+		},
+		"things-iot-analytics": {
+			"value": 23800000000,
+			"unit": "count",
+			"digits": 1,
+			"scale": 1000000000,
+			"records": [
+				"iot-analytics-2026"
+			],
+			"sources": [
+				"iot-analytics-state-of-iot-2026"
+			]
+		},
+		"things-ericsson": {
+			"value": 26700000000,
+			"unit": "count",
+			"digits": 1,
+			"scale": 1000000000,
+			"records": [
+				"iot-total-2026"
+			],
+			"sources": [
+				"ericsson-iot-outlook-nov-2026"
+			]
+		},
+		"belgium-revised": {
+			"value": 38.4107035746,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"belgium-m2m-sims-2024",
+				"belgium-sims-2024"
+			],
+			"sources": [
+				"bipt-market-2024"
+			]
+		},
+		"data-per-machine": {
+			"value": 36.299765808,
+			"unit": "megabyte",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"belgium-m2m-traffic-2024",
+				"belgium-m2m-sims-2024"
+			],
+			"sources": [
+				"bipt-market-2024"
+			]
+		},
+		"data-per-other-card": {
+			"value": 8.6414896407,
+			"unit": "gigabyte",
+			"digits": 1,
+			"scale": 1,
+			"records": [
+				"belgium-mobile-traffic-2024",
+				"belgium-sims-2024"
+			],
+			"sources": [
+				"bipt-market-2024"
+			]
+		},
+		"machines-pages": {
+			"value": 56.6,
+			"unit": "percent",
+			"digits": 1,
+			"scale": 1,
+			"records": [
+				"cf-2025-html-non-ai-bot",
+				"cf-2025-html-googlebot",
+				"cf-2025-html-ai-bot"
+			],
+			"sources": [
+				"cloudflare-radar-2025-year-in-review-bots"
+			]
+		},
+		"wikimedia-people": {
+			"value": 42.7399182253,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"wikimedia-2026h2-user",
+				"wikimedia-2026h2-spider",
+				"wikimedia-2026h2-automated"
+			],
+			"sources": [
+				"wikimedia-pageviews-api"
+			]
+		},
+		"training-2026": {
+			"value": 51.8,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"cf-2026-purpose-training"
+			],
+			"sources": [
+				"cloudflare-content-independence-2026"
+			]
+		},
+		"user-action-fastly": {
+			"value": 15,
+			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"records": [
+				"fastly-2026-05-ai-fetchers"
+			],
+			"sources": [
+				"fastly-ai-traffic-2026-06"
+			]
+		}
+	}
+}

@@ -1,0 +1,799 @@
+[
+  {
+    "id": "cf-yir2026-ipv4-networks",
+    "title": "Year in Review 2026, file ipv4-large-asn.json: the networks that together carry 50% of all 2026 IPv4 HTTP requests to Cloudflare",
+    "publisher": "Cloudflare Radar",
+    "url": "https://radar.cloudflare.com/year-in-review/2026/data/ipv4-large-asn.json",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Entry with rank 20, AS 14593. Definition in ipv4-large-asn.schema.json at the same address",
+    "values": [
+      {
+        "quantity": "Share of Space Exploration Technologies Corporation (AS14593, Starlink)",
+        "value": 0.525,
+        "unit": "percent of IPv4 HTTP requests",
+        "note": "Rank 20 of 96 networks"
+      },
+      {
+        "quantity": "Networks in the list",
+        "value": 96,
+        "unit": "networks",
+        "note": "Together 50 percent of the requests"
+      }
+    ],
+    "definition": "In the words of the schema: \"% of all 2026 IPv4 requests from this AS.\"",
+    "license": "CC BY-NC 4.0 (data files of the page)",
+    "redistributable": true,
+    "limitations": [
+      "Requests, not bytes. Video services that do not use Cloudflare are not seen.",
+      "IPv4 only. IPv6 requests are not in the file.",
+      "The file does not say that bots are left out, and the top of the list is cloud companies. The share among people is therefore probably higher.",
+      "AS14593 is Starlink only. Other satellite operators are not among the 96 networks.",
+      "The file does not give its last day. Another file of the same page runs to 1 December 2026."
+    ],
+    "verifiedBy": "file and schema downloaded",
+    "sha256": "6a4992f3db691370ec5509db5d06c3459c8475c0f35dd70c89acdbf9484c78bb"
+  },
+  {
+    "id": "cf-yir2026-starlink",
+    "title": "Year in Review 2026, Starlink deep dive: infra-story-starlink-top5.json and infra-story-starlink-growth.json",
+    "publisher": "Cloudflare Radar",
+    "url": "https://radar.cloudflare.com/year-in-review/2026",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Section on Starlink; both files under /year-in-review/2026/data/",
+    "values": [
+      {
+        "quantity": "Countries and territories where Starlink is one of the five largest networks, week of 23 November 2026",
+        "value": 114,
+        "unit": "countries and territories",
+        "note": "84 in the week of 12 January 2026"
+      },
+      {
+        "quantity": "Of these, where it is the largest",
+        "value": 14,
+        "unit": "countries and territories",
+        "note": "Counted by us in the file"
+      },
+      {
+        "quantity": "Starlink, share in Kenya, week of 23 November 2026",
+        "value": 2.86,
+        "unit": "percent of human requests of the counted networks",
+        "note": "3.49 in January"
+      }
+    ],
+    "definition": "\"Counted networks are access networks with at least 1% of the country's users, plus Starlink.\" Shares are human requests of a network divided by the human requests of all counted networks.",
+    "license": "CC BY-NC 4.0 (data files); CC BY 4.0 (charts and images)",
+    "redistributable": true,
+    "limitations": [
+      "Shares by country. The page gives no worldwide share of human requests.",
+      "Requests, not bytes and not subscribers."
+    ],
+    "verifiedBy": "files downloaded, definitions read on the page through a fetch tool",
+    "sha256": "7b875194c66af6aa68681eabe47a17d3c3fe00a4754336e78587dbb7e771633d"
+  },
+  {
+    "id": "cf-yir-starlink-growth",
+    "title": "Year in Review 2023, 2024 and 2025: Starlink traffic",
+    "publisher": "Cloudflare",
+    "url": "https://blog.cloudflare.com/radar-2025-year-in-review/",
+    "published": "2025-12",
+    "retrieved": "2026-12-17",
+    "locator": "Sections on Starlink; also https://blog.cloudflare.com/radar-2024-year-in-review/ and https://blog.cloudflare.com/radar-2023-year-in-review/",
+    "values": [
+      {
+        "quantity": "Growth of worldwide Starlink requests in 2023",
+        "value": "more than 3",
+        "unit": "times",
+        "note": "\"Globally, we saw Starlink traffic more than triple this year.\""
+      },
+      {
+        "quantity": "Growth in 2024",
+        "value": 3.3,
+        "unit": "times",
+        "note": "\"Global traffic from Starlink grew 3.3x in 2024\""
+      },
+      {
+        "quantity": "Growth in 2025",
+        "value": 2.3,
+        "unit": "times",
+        "note": "\"total request volume up 2.3x across the year\""
+      },
+      {
+        "quantity": "Growth of all human traffic at Cloudflare in 2025",
+        "value": 19,
+        "unit": "percent",
+        "note": ""
+      }
+    ],
+    "definition": "Request volume from the primary autonomous system of Starlink (AS14593), seven-day trailing average, within each calendar year.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Growth of requests at one network. It also rises when more websites use Cloudflare.",
+      "No absolute value is published.",
+      "No worldwide factor was found for 2026."
+    ],
+    "verifiedBy": "read on page through a fetch tool"
+  },
+  {
+    "id": "apnic-aspop-2026-12-14",
+    "title": "Customer Populations (Est.) per Network",
+    "publisher": "APNIC Labs",
+    "url": "https://stats.labs.apnic.net/aspop/",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Table of all networks, 206 rows with AS14593; window of 60 days",
+    "values": [
+      {
+        "quantity": "People behind AS14593 (Starlink), all countries",
+        "value": 47846455,
+        "unit": "people (estimate)",
+        "note": "Our sum of 206 rows"
+      },
+      {
+        "quantity": "People behind all networks in the table",
+        "value": 4584151725,
+        "unit": "people (estimate)",
+        "note": "Our sum of 46,189 rows"
+      },
+      {
+        "quantity": "Starlink, sum of the column \"% of Internet\"",
+        "value": 1.15,
+        "unit": "percent",
+        "note": "The column adds up to 109.6 percent, not 100"
+      },
+      {
+        "quantity": "Ads seen behind Starlink",
+        "value": 16433080,
+        "unit": "samples",
+        "note": ""
+      }
+    ],
+    "definition": "Ads placed through Google are counted by network and country, then scaled to the Internet users of each country (method: apnic-method-2024).",
+    "license": "No licence on the page. Facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "People, not traffic.",
+      "APNIC states an uncertainty of about 20 percent for a network, and more where few ads are shown. Yemen, Sudan, Myanmar and Niger have a large part of the Starlink sum.",
+      "One network per person is assumed, so people who also use a mobile network are not separated."
+    ],
+    "verifiedBy": "page downloaded, rows added up by us",
+    "sha256": "b03c14e4f2c70d20fa7dbff3248ea42a18a2d860fccabb0532f03239e20c3ec1"
+  },
+  {
+    "id": "apnic-method-2024",
+    "title": "How we measure: ISP user counts",
+    "publisher": "APNIC",
+    "url": "https://blog.apnic.net/2024/11/11/how-we-measure-isp-user-counts/",
+    "published": "2024-11-11",
+    "retrieved": "2026-12-17",
+    "locator": "Page text",
+    "values": [
+      {
+        "quantity": "Uncertainty of the users of one provider",
+        "value": 20,
+        "unit": "percent",
+        "note": "\"an overall uncertainty of about 20% in our estimates of users per ISP\""
+      }
+    ],
+    "definition": "Method behind apnic-aspop-2026-12-14: UN population, Internet users by country, about 25 million ads a day.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page through a fetch tool"
+  },
+  {
+    "id": "salamatian-2024",
+    "title": "What's in the Dataset? Unboxing the APNIC per AS User Population Dataset",
+    "publisher": "ACM Internet Measurement Conference 2024",
+    "url": "https://par.nsf.gov/servlets/purl/10587222",
+    "published": "2024-11-04",
+    "retrieved": "2026-12-17",
+    "locator": "Abstract",
+    "values": [
+      {
+        "quantity": "Countries where APNIC agrees closely with the user counts of a content network",
+        "value": 51.2,
+        "unit": "percent of countries",
+        "note": ""
+      },
+      {
+        "quantity": "Countries where it agrees closely with the traffic volume of that network",
+        "value": 36.5,
+        "unit": "percent of countries",
+        "note": "91.0 percent for larger networks only"
+      }
+    ],
+    "definition": "Independent test of the APNIC estimates against one content network.",
+    "license": "© the authors, rights licensed to ACM. Quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Shows that a share of users is not a share of traffic."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "spacex-10q-2026q3",
+    "title": "Form 10-Q for the quarter ended 30 September 2026",
+    "publisher": "Space Exploration Technologies Corp., filed with the SEC",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+    "published": "2026-10-22",
+    "retrieved": "2026-12-16",
+    "locator": "Management's discussion, Connectivity, page 39",
+    "values": [
+      {
+        "quantity": "Starlink consumer subscribers, 2026-09-30",
+        "value": 13.6,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "The same, 2025-09-30",
+        "value": 7.2,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "Countries, territories and other markets",
+        "value": 174,
+        "unit": "markets",
+        "note": ""
+      }
+    ],
+    "definition": "\"a unique service line that is directly assigned to a Starlink.com account\". Contracts for aviation, shipping and governments are not included.",
+    "license": "Public filing; facts quoted with a link",
+    "redistributable": false,
+    "limitations": [
+      "Lines, not people.",
+      "The filing gives no traffic volume."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "spacex-10q-2026q2",
+    "title": "Form 10-Q for the quarter ended 30 June 2026",
+    "publisher": "Space Exploration Technologies Corp., filed with the SEC",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052535/spcx-20260630.htm",
+    "published": "2026-08-04",
+    "retrieved": "2026-12-16",
+    "locator": "Management's discussion, Connectivity",
+    "values": [
+      {
+        "quantity": "Starlink subscribers, 2026-06-30",
+        "value": 12.0,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "The same, 2025-06-30",
+        "value": 6.0,
+        "unit": "million service lines",
+        "note": ""
+      }
+    ],
+    "definition": "As in spacex-10q-2026q3.",
+    "license": "Public filing; facts quoted with a link",
+    "redistributable": false,
+    "limitations": [
+      "No traffic volume."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "spacex-s1a-2026",
+    "title": "Form S-1, amendment no. 2",
+    "publisher": "Space Exploration Technologies Corp., filed with the SEC",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026040364/spaceexplorationtechnologib.htm",
+    "published": "2026-06-03",
+    "retrieved": "2026-12-16",
+    "locator": "Summary financial data, Connectivity; Business: \"Increase the capacity of our constellations\"; Industry: \"Consumer demand for data\"",
+    "values": [
+      {
+        "quantity": "Starlink subscribers, end of 2023",
+        "value": 2.3,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "End of 2024",
+        "value": 4.4,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "End of 2025",
+        "value": 8.9,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "2026-03-31",
+        "value": 10.3,
+        "unit": "million service lines",
+        "note": ""
+      },
+      {
+        "quantity": "Downlink capacity of the constellation, \"over\"",
+        "value": 700,
+        "unit": "Tbps",
+        "note": "\"support over 700 Tbps of cumulative downlink capacity\"; about 9,600 satellites"
+      },
+      {
+        "quantity": "Data generated worldwide per day, 2025, quoted from IDC",
+        "value": 585,
+        "unit": "EB per day",
+        "note": "Data created, not data sent over the Internet"
+      }
+    ],
+    "definition": "Subscribers: service lines as in spacex-10q-2026q3. Capacity: sum over the satellites, also over oceans.",
+    "license": "Public filing; facts quoted with a link",
+    "redistributable": false,
+    "limitations": [
+      "A claim of the operator in a filing that it is liable for.",
+      "No traffic volume and no peak throughput in the whole document.",
+      "Capacity is not traffic: a satellite over an empty ocean counts in full."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "starlink-progress-2025",
+    "title": "Starlink Progress 2025",
+    "publisher": "SpaceX",
+    "url": "https://starlink.com/public-files/starlinkProgressReport_2025.pdf",
+    "published": "2026-01",
+    "retrieved": "2026-12-16",
+    "locator": "Pages 3, 8, 10, 11 of the PDF",
+    "values": [
+      {
+        "quantity": "Customers",
+        "value": "more than 9",
+        "unit": "million",
+        "note": ""
+      },
+      {
+        "quantity": "Capacity added in 2025, \"more than\"",
+        "value": 270,
+        "unit": "Tbps",
+        "note": ""
+      }
+    ],
+    "definition": "\"Cumulative capacity\" launched, shown as a chart up to about 600 Tbps at the end of 2025.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "No traffic volume in 75 pages.",
+      "Marketing document."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "4473c208c371358426348bba4dad84ea08e3f46e8f88ccf2083d448acea6deef"
+  },
+  {
+    "id": "hackaday-laser-2024",
+    "title": "Starlink's Inter-Satellite Laser Links Are Setting New Record With 42 Million GB Per Day",
+    "publisher": "Hackaday, on a talk by Travis Brashears (SpaceX) at SPIE Photonics West, reported by PCMag",
+    "url": "https://hackaday.com/2024/02/05/starlinks-inter-satellite-laser-links-are-setting-new-record-with-42-million-gb-per-day/",
+    "published": "2024-02-05",
+    "retrieved": "2026-12-17",
+    "locator": "Page text",
+    "values": [
+      {
+        "quantity": "Data over all laser links, \"over\"",
+        "value": 42,
+        "unit": "PB per day",
+        "note": "\"over 42 PB per day across its over 9000 space lasers\""
+      },
+      {
+        "quantity": "Throughput given beside it",
+        "value": 5.6,
+        "unit": "Tbps",
+        "note": ""
+      }
+    ],
+    "definition": "Statement of an engineer of the operator, 30 January 2024.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Second-hand: we could not open the report of PCMag.",
+      "Not said whether data that crosses several links is counted several times.",
+      "Traffic between satellites, not of customers. 42 PB per day is 3.9 Tbps on average, so 5.6 Tbps is probably a peak. That is our reading.",
+      "Old: the network had about a quarter of its present subscribers."
+    ],
+    "verifiedBy": "read on page through a fetch tool"
+  },
+  {
+    "id": "fcc-csr-2003",
+    "title": "Section 43.82 Circuit Status Data, December 31, 2003 (DOC-255737A1), and news release (DOC-255739A1)",
+    "publisher": "Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-255737A1.pdf",
+    "published": "2004-12-23",
+    "retrieved": "2026-12-17",
+    "locator": "Table 2, pages 12 and 13; Table 3, pages 18 and 19; text page 3",
+    "values": [
+      {
+        "quantity": "Active circuits by cable, 2000 / 2001 / 2002 / 2003",
+        "value": "1,333,024 / 1,724,367 / 2,157,358 / 3,055,950",
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      },
+      {
+        "quantity": "Active circuits by satellite, the same years",
+        "value": "92,716 / 82,080 / 80,309 / 50,095",
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      },
+      {
+        "quantity": "Share of satellites in all active circuits, the same years",
+        "value": "5 / 3 / 3 / 1",
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "Share of cables, the same years",
+        "value": "67 / 72 / 76 / 80",
+        "unit": "percent",
+        "note": "The rest is on land, mostly to Canada and Mexico"
+      }
+    ],
+    "definition": "Circuits between the United States and other countries that are in service, reported by US common carriers. Voice, private lines and data.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Capacity in service, not traffic.",
+      "One country.",
+      "Satellite companies that sell directly to users did not report. The FCC says so (page 5)."
+    ],
+    "verifiedBy": "read in the document, tables seen as images",
+    "sha256": "aa8c01536d9c92acaaf47aca7358a53e179f64f0e420449e4bd8201697dc0de1"
+  },
+  {
+    "id": "fcc-csr-2007",
+    "title": "International Bureau Releases 2007 Year-End Circuit Status Report (DOC-289304A1)",
+    "publisher": "Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-289304A1.pdf",
+    "published": "2009-03-17",
+    "retrieved": "2026-12-17",
+    "locator": "Page 1, \"By transmission type\"",
+    "values": [
+      {
+        "quantity": "Undersea cables / land / satellite, 2007",
+        "value": "86.9 / 12.9 / 0.2",
+        "unit": "percent of active circuits",
+        "note": ""
+      },
+      {
+        "quantity": "Active circuits, 2007",
+        "value": 8403971,
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      }
+    ],
+    "definition": "As in fcc-csr-2003.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "As in fcc-csr-2003."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "161b39b4d89987b4f0d3776d6c1c1bfd948093caf4597389ead66bb4d80d5ea0"
+  },
+  {
+    "id": "fcc-csr-2013",
+    "title": "2013 Section 43.82 Circuit Status Data (DOC-334397A2)",
+    "publisher": "Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-334397A2.pdf",
+    "published": "2015-07-16",
+    "retrieved": "2026-12-17",
+    "locator": "Tables 2, 3, 4 and 5, pages 12, 18, 24 and 30; footnote 13, page 3",
+    "values": [
+      {
+        "quantity": "Active circuits by cable, 2010 / 2011 / 2012 / 2013",
+        "value": "21,154,844 / 24,384,301 / 34,693,151 / 37,673,619",
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      },
+      {
+        "quantity": "Active circuits by satellite, the same years",
+        "value": "8,398 / 7,889 / 7,268 / 7,144",
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      },
+      {
+        "quantity": "Active circuits on land, 2013",
+        "value": 6081507,
+        "unit": "circuits of 64 kbps",
+        "note": "All to North and Central America"
+      },
+      {
+        "quantity": "All active circuits, 2013",
+        "value": 43762270,
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      },
+      {
+        "quantity": "Shares in 2013: cable / land / satellite",
+        "value": "86.09 / 13.90 / 0.02",
+        "unit": "percent",
+        "note": ""
+      }
+    ],
+    "definition": "As in fcc-csr-2003. Last report with satellites, cables and land in one table.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "\"The satellite data understate the actual amount of satellite capacity in use because satellite operators frequently provide capacity directly to end-users\" (footnote 13).",
+      "Capacity in service, not traffic. One country."
+    ],
+    "verifiedBy": "read in the document, tables seen as images",
+    "sha256": "9f27448f11a40a0f3ab089dd406252afaa716ba094106636a85a6ef917587ad1"
+  },
+  {
+    "id": "fcc-capacity-2015",
+    "title": "2015 U.S. International Circuit Capacity Report (DOC-346376A2)",
+    "publisher": "Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-346376A2.pdf",
+    "published": "2017-08-28",
+    "retrieved": "2026-12-17",
+    "locator": "Page 3; Table 3, page T-4; Table 5, page T-9",
+    "values": [
+      {
+        "quantity": "Satellite circuits between the United States and other countries, 2015-12-31",
+        "value": 85535,
+        "unit": "circuits of 64 kbps",
+        "note": "Now with satellite operators that are not common carriers"
+      },
+      {
+        "quantity": "Submarine cable capacity, activated, the same day",
+        "value": 90653.8,
+        "unit": "Gbps",
+        "note": ""
+      },
+      {
+        "quantity": "Circuits on land",
+        "value": 33228707,
+        "unit": "circuits of 64 kbps",
+        "note": ""
+      }
+    ],
+    "definition": "First rules that also ask satellite operators outside the common carriers. World totals only.",
+    "license": "US government work; generally not subject to copyright in the United States",
+    "redistributable": true,
+    "limitations": [
+      "Capacity in service, not traffic. One country.",
+      "Two different kinds of filers for cable and satellite.",
+      "We found no later value for satellites. Satellite operators no longer report (tg-myth-99 in ocean-statistics.json)."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "5e7171336940b08b7b7daf8a5b65e0d0a128cfe4d1add21d49583417aec8158e"
+  },
+  {
+    "id": "kenya-satellite-q4-2026",
+    "title": "Fourth Quarter Sector Statistics Report for the Financial Year 2025/2026 (1 April to 30 June 2026): satellites",
+    "publisher": "Communications Authority of Kenya",
+    "url": "https://www.ca.go.ke/sites/default/files/2026-09/Sector%20Statistics%20Report%20Q4%202025-2026_0.pdf",
+    "published": "2026-09",
+    "retrieved": "2026-12-17",
+    "locator": "Table 11, page 15; Tables 14 and 15, page 18",
+    "values": [
+      {
+        "quantity": "Utilized international bandwidth by satellite, April to June 2026",
+        "value": 0.332,
+        "unit": "Gbps",
+        "note": ""
+      },
+      {
+        "quantity": "Utilized international bandwidth, total",
+        "value": 19432.074,
+        "unit": "Gbps",
+        "note": "Sold in Kenya and in other countries"
+      },
+      {
+        "quantity": "Fixed subscriptions by satellite, June 2026",
+        "value": 27695,
+        "unit": "subscriptions",
+        "note": "of 2,838,656"
+      }
+    ],
+    "definition": "Utilized bandwidth: capacity sold. The report explains the fall of satellite capacity with \"growing migration from VSAT to LEO technology\", so Starlink is evidently not in the 0.332 Gbps.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "One country. Same document as kenya-q4-2026 in ocean-records.json.",
+      "Sold capacity, not traffic."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "56e916a97fda0b5ed34f8ed2e30ca50ce3db03ff8e0737327e818a0c0332be3c"
+  },
+  {
+    "id": "itu-handbook-2026-satellite",
+    "title": "Handbook for the collection of administrative data on telecommunications/ICT, 2026 edition: satellites in the indicators",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-HCADTI-2026-PDF-E.pdf",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "i271s, page 39 (PDF 51); paragraph 152, page 139 (PDF 151); i4214u, page 143 (PDF 155)",
+    "values": [],
+    "definition": "Satellite subscriptions at a fixed place belong to fixed broadband. The capacity of low satellites \"is not to be summed to international bandwidth or domestic bandwidth indicators because they are mostly an access network or last-mile connectivity solution\".",
+    "license": "CC BY-NC-SA 3.0 IGO",
+    "redistributable": true,
+    "limitations": [
+      "Says how to count. It has no values for satellites.",
+      "Same document as itu-handbook-2026 in internet-traffic.json."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "itu-ff2026-regions",
+    "title": "Measuring digital development: Facts and Figures 2026: Internet use by region",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+    "published": "2026-11-03",
+    "retrieved": "2026-12-16",
+    "locator": "Page 2 (PDF 8), chart and text; people offline: page 1 (PDF 7)",
+    "values": [
+      {
+        "quantity": "People offline, 2026",
+        "value": 2,
+        "unit": "billion people",
+        "note": "\"2 billion people remain offline\""
+      },
+      {
+        "quantity": "Online in Africa / Americas / Arab States / Asia-Pacific / CIS / Europe, 2026",
+        "value": "42 / 87 / 74 / 80 / 93 / 93",
+        "unit": "percent of the population",
+        "note": ""
+      }
+    ],
+    "definition": "Individuals who used the Internet in the last three months. Regions of the ITU.",
+    "license": "CC BY-NC-SA 3.0 IGO",
+    "redistributable": true,
+    "limitations": [
+      "Nowcasts without an error range.",
+      "The regions are those of the ITU, not continents: the Arab States include North Africa.",
+      "Same document as itu-ff2026-internet-use in machines-connected.json."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "itu-aggregates-nov-2026-regions",
+    "title": "Key ICT indicators for the world and special regions (workbook, version November 2026): Internet use by region, fixed-broadband subscriptions",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+    "published": "2026-11",
+    "retrieved": "2026-12-16",
+    "locator": "Sheet 'Global and regional totals': rows 226 to 233 (Internet use), row 26 (fixed broadband), rows 186 and 206 (traffic)",
+    "values": [
+      {
+        "quantity": "People online: Africa / Americas / Arab States / Asia-Pacific / CIS / Europe, 2026",
+        "value": "524.5 / 919.6 / 371.4 / 3,587.8 / 232.0 / 640.7",
+        "unit": "million people",
+        "note": ""
+      },
+      {
+        "quantity": "The same in percent",
+        "value": "41.6 / 87.3 / 74.2 / 80.2 / 92.7 / 92.6",
+        "unit": "percent of the population",
+        "note": ""
+      },
+      {
+        "quantity": "Fixed-broadband subscriptions, world, 2026",
+        "value": 1741.0,
+        "unit": "million subscriptions",
+        "note": "1,644.5 in 2025"
+      },
+      {
+        "quantity": "Fixed-broadband traffic per subscription, 2026",
+        "value": 4312.9,
+        "unit": "GB per year",
+        "note": ""
+      }
+    ],
+    "definition": "\"All data are ITU estimates\".",
+    "license": "No licence statement in the file. Values are cited as facts",
+    "redistributable": false,
+    "limitations": [
+      "Same file as itu-aggregates-nov-2026 in internet-traffic.json.",
+      "The people offline are our calculation from number and share."
+    ],
+    "verifiedBy": "read in the file that Part 03 downloaded",
+    "sha256": "f9a4f91991981105f05f536873ca6b6519a19b3bf57a92ffc4061bdc1dc5e0c7"
+  },
+  {
+    "id": "icpc-2011",
+    "title": "About Submarine Telecommunications Cables",
+    "publisher": "International Cable Protection Committee (ICPC)",
+    "url": "https://www.iscpc.org/documents/?id=1753",
+    "published": "2011-10",
+    "retrieved": "2026-12-16",
+    "locator": "Slide 15",
+    "values": [
+      {
+        "quantity": "Share of cables, \"more than\"",
+        "value": 95,
+        "unit": "percent of transoceanic voice and data traffic",
+        "note": "Satellites: less than 5 percent"
+      }
+    ],
+    "definition": "No source on the slide.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Read in the copy that Part 05 downloaded."
+    ],
+    "verifiedBy": "read in the document"
+  },
+  {
+    "id": "icpc-biodiversity-2025-share",
+    "title": "Submarine cables and marine biodiversity",
+    "publisher": "ICPC and UNEP-WCMC",
+    "url": "https://www.iscpc.org/documents/?id=4266",
+    "published": "2025",
+    "retrieved": "2026-12-16",
+    "locator": "PDF page 16",
+    "values": [
+      {
+        "quantity": "Share of cables, \"over\"",
+        "value": 99,
+        "unit": "percent of global intercontinental data",
+        "note": "Cites \"Burnett and Carter 2017\""
+      }
+    ],
+    "definition": "A citation of an earlier book, not a measurement.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Read in the copy that Part 05 downloaded.",
+      "Same document as icpc-biodiversity-2025 in ocean-cable.json."
+    ],
+    "verifiedBy": "read in the document",
+    "sha256": "d6f87a2562b4c501b420b8ffd2049a426c6b058a3651e0ab4e78ff3e2cd00e91"
+  },
+  {
+    "id": "wikipedia-cable-2010",
+    "title": "Submarine communications cable, version 404481515 of 27 December 2010",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/w/index.php?title=Submarine_communications_cable&oldid=404481515",
+    "published": "2010-12-27",
+    "retrieved": "2026-12-17",
+    "locator": "Section on the importance of cables",
+    "values": [
+      {
+        "quantity": "Share of satellites in 2006",
+        "value": 1,
+        "unit": "percent of international traffic",
+        "note": "\"As of 2006, overseas satellite links accounted for only 1 percent of international traffic, while the remainder was carried by undersea cable.\""
+      }
+    ],
+    "definition": "A sentence without a source, seen in the versions of December 2010, 2012, 2014 and 2016. Not in the version of 26 December 2008. By 2016 an article of Newsweek was added as its source.",
+    "license": "CC BY-SA 3.0",
+    "redistributable": true,
+    "limitations": [
+      "Used here as a trace of the history only, not as evidence."
+    ],
+    "verifiedBy": "read through the interface of Wikipedia"
+  },
+  {
+    "id": "newsweek-99",
+    "title": "Undersea Cables Transport 99 Percent of International Data",
+    "publisher": "Newsweek",
+    "url": "https://www.newsweek.com/undersea-cables-transport-99-percent-international-communications-319072",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Page text",
+    "values": [
+      {
+        "quantity": "Share of cables",
+        "value": 99,
+        "unit": "percent of all transoceanic data traffic",
+        "note": "\"99 percent of all transoceanic data traffic goes through undersea cables\""
+      }
+    ],
+    "definition": "From an article around an interview with Nicole Starosielski. No measurement named.",
+    "license": "All rights reserved by the publisher. Facts and short quotations with a link only",
+    "redistributable": false,
+    "limitations": [
+      "The page shows no date to us. Wikipedia cited it in November 2016."
+    ],
+    "verifiedBy": "read on page through a fetch tool"
+  }
+]

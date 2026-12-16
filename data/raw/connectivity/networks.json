@@ -1,0 +1,879 @@
+{
+  "title": "Provider networks, interconnection and the equipment room: facts and dimensions",
+  "retrieved": "2026-12-16",
+  "state": "Complete as of 2026-12-16. Replaces the first version. Changed: the optical distribution frame now has a data sheet with the same size; depth, aisle and heights that we chose are marked.",
+  "conventions": [
+    "source is an id in data/sources/connectivity-networks.json. 'modelling-decision' marks a value that we chose: never quote it as a fact.",
+    "value is in the unit given. Lists follow the order named in part.",
+    "tolerance 'not stated': the source prints one number without a tolerance.",
+    "Products are examples for size only. Do not copy a maker's design, name or mark, and do not say that a provider uses them.",
+    "Counts of networks and exchanges change daily: quote the period."
+  ],
+  "facts": [
+    {
+      "id": "as-visible-ipv4",
+      "quantity": "Autonomous systems visible in the global routing table",
+      "value": 80171,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "IPv4 table at one observation point",
+      "source": "cidr-report-2026-12-16",
+      "reference": "AS Summary",
+      "notes": "Figure to quote: 'about 80,000'."
+    },
+    {
+      "id": "as-visible-ris",
+      "quantity": "Autonomous systems seen by the RIPE route collectors",
+      "value": 89078,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "All RIPE RIS collectors",
+      "source": "ripestat-ris-asns",
+      "reference": "counts.total",
+      "notes": ""
+    },
+    {
+      "id": "as-visible-ipv6",
+      "quantity": "Autonomous systems visible in the IPv6 table",
+      "value": 38442,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "IPv6 table at one observation point",
+      "source": "cidr-report-v6-2026-12-16",
+      "reference": "AS Summary",
+      "notes": "Mostly the same networks as in IPv4. Do not add."
+    },
+    {
+      "id": "as-assigned",
+      "quantity": "Autonomous system numbers assigned",
+      "value": 123630,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "World, five regional registries",
+      "source": "nro-delegated-stats-2026-12-16",
+      "reference": "asn, status assigned",
+      "notes": "Assigned, not necessarily in use."
+    },
+    {
+      "id": "as-holders",
+      "quantity": "Distinct holders of assigned AS numbers",
+      "value": 82619,
+      "unit": "holder identifiers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "World",
+      "source": "nro-delegated-stats-2026-12-16",
+      "reference": "column 8",
+      "notes": "Undercounts where a national registry stands between."
+    },
+    {
+      "id": "as-edge-only",
+      "quantity": "Networks that only appear at the end of a path",
+      "value": 68451,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "of 80,171",
+      "source": "potaroo-bgp-table-2026-12-16",
+      "reference": "Origin only ASes",
+      "notes": "85 percent: most networks do not carry traffic for others."
+    },
+    {
+      "id": "isp-carriers-2021",
+      "quantity": "Networks of providers and carriers",
+      "value": 10200,
+      "unit": "networks",
+      "status": "published",
+      "period": "2021",
+      "population": "World",
+      "source": "pch-survey-2021",
+      "reference": "p. 1",
+      "notes": ""
+    },
+    {
+      "id": "as-tw-assigned",
+      "quantity": "AS numbers registered with country code TW",
+      "value": 479,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "Taiwan by registration",
+      "source": "nro-delegated-stats-2026-12-16",
+      "reference": "country TW",
+      "notes": "RIPEstat: 480 on 2026-12-14."
+    },
+    {
+      "id": "as-tw-routed",
+      "quantity": "of these visible in routing",
+      "value": 305,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "2026-12-14",
+      "population": "Taiwan by registration",
+      "source": "ripestat-country-asns-tw",
+      "reference": "stats.routed",
+      "notes": ""
+    },
+    {
+      "id": "as-twnic",
+      "quantity": "AS numbers assigned through TWNIC",
+      "value": 331,
+      "unit": "AS numbers",
+      "status": "count",
+      "period": "read 2026-12-16",
+      "population": "TWNIC table",
+      "source": "twnic-asn-list",
+      "reference": "rows",
+      "notes": ""
+    },
+    {
+      "id": "as-twnic-orgs",
+      "quantity": "Organisations in the TWNIC table",
+      "value": 211,
+      "unit": "organisations",
+      "status": "count",
+      "period": "read 2026-12-16",
+      "population": "TWNIC table",
+      "source": "twnic-asn-list",
+      "reference": "different names",
+      "notes": ""
+    },
+    {
+      "id": "ixp-pch",
+      "quantity": "Active Internet exchange points (PCH)",
+      "value": 911,
+      "unit": "exchange points",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "161 countries and territories",
+      "source": "pch-ixp-directory",
+      "reference": "Countries with IXPs",
+      "notes": "Figure to quote: 'about 900'."
+    },
+    {
+      "id": "ixp-peeringdb",
+      "quantity": "Exchange records (PeeringDB)",
+      "value": 1334,
+      "unit": "records",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "World",
+      "source": "peeringdb-ix-2026-12-16",
+      "reference": "all",
+      "notes": "1,251 with at least one network, 1,099 with at least three."
+    },
+    {
+      "id": "ixp-ixpdb",
+      "quantity": "Exchange records (IXP Database)",
+      "value": 1148,
+      "unit": "records",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "World",
+      "source": "ixpdb-2026-12-16",
+      "reference": "all",
+      "notes": ""
+    },
+    {
+      "id": "ixp-tw-pch",
+      "quantity": "Active Internet exchange points in Taiwan (PCH)",
+      "value": 4,
+      "unit": "exchange points",
+      "status": "count",
+      "period": "2026-12-16",
+      "population": "Taiwan",
+      "source": "pch-ixp-directory",
+      "reference": "Taiwan",
+      "notes": ""
+    },
+    {
+      "id": "tpix-members",
+      "quantity": "Rows in the member list of TPIX",
+      "value": 155,
+      "unit": "rows, 153 AS numbers",
+      "status": "count",
+      "period": "read 2026-12-16",
+      "population": "TPIX",
+      "source": "tpix-members",
+      "reference": "table",
+      "notes": "PeeringDB: 167 networks."
+    },
+    {
+      "id": "twix-members",
+      "quantity": "Members of TWIX",
+      "value": 26,
+      "unit": "companies",
+      "status": "published",
+      "period": "read 2026-12-16",
+      "population": "TWIX",
+      "source": "cht-twix",
+      "reference": "成員資訊",
+      "notes": "PeeringDB: 24 networks."
+    },
+    {
+      "id": "gpon-split",
+      "quantity": "Subscribers on one fibre, realistic in the GPON standard",
+      "value": "up to 64",
+      "unit": "subscribers",
+      "status": "standard",
+      "period": "2008",
+      "population": "Standard",
+      "source": "itu-t-g984-1-networks",
+      "reference": "clause 12",
+      "notes": ""
+    },
+    {
+      "id": "gpon-reach",
+      "quantity": "Distance between exchange and subscriber in the GPON standard",
+      "value": "10 or 20",
+      "unit": "km",
+      "status": "standard",
+      "period": "2008",
+      "population": "Standard",
+      "source": "itu-t-g984-1-networks",
+      "reference": "clause 9",
+      "notes": ""
+    },
+    {
+      "id": "olt-ports",
+      "quantity": "GPON ports on one large optical line terminal",
+      "value": 272,
+      "unit": "ports",
+      "status": "data sheet",
+      "period": "read 2026-12-16",
+      "population": "Huawei MA5800-X17, example",
+      "source": "huawei-ma5800",
+      "reference": "GPON ports",
+      "notes": "272 x 64 = 17,408 subscribers is arithmetic, an upper limit on paper. Do not show it as a real load."
+    },
+    {
+      "id": "hinet-pops",
+      "quantity": "Points of presence of HiNet",
+      "value": 23,
+      "unit": "points",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Taiwan's largest provider",
+      "source": "cht-20f-2025",
+      "reference": "PDF p. 33",
+      "notes": ""
+    },
+    {
+      "id": "hinet-core",
+      "quantity": "Routers in the HiNet core",
+      "value": [
+        14,
+        36
+      ],
+      "unit": "sets, inner and outer core",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "HiNet",
+      "source": "cht-20f-2025",
+      "reference": "PDF p. 33",
+      "notes": "Supports the picture of access, outer core and inner core."
+    },
+    {
+      "id": "cht-fibre",
+      "quantity": "Fibre of Chunghwa Telecom",
+      "value": [
+        2.97,
+        13.68
+      ],
+      "unit": "million fibre kilometres, trunking and local loop",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Chunghwa Telecom",
+      "source": "cht-20f-2025",
+      "reference": "PDF p. 31",
+      "notes": "Counts every fibre in a cable. It is not the length of the cables."
+    },
+    {
+      "id": "cht-wavelength",
+      "quantity": "Highest rate of one wavelength in the transport network",
+      "value": 400,
+      "unit": "Gbit/s",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Chunghwa Telecom",
+      "source": "cht-20f-2025",
+      "reference": "PDF p. 32",
+      "notes": ""
+    },
+    {
+      "id": "hinet-resale",
+      "quantity": "Broadband customers on the company's lines who also use its Internet service",
+      "value": 85.2,
+      "unit": "percent",
+      "status": "published",
+      "period": "2025-12-31",
+      "population": "Chunghwa Telecom broadband customers",
+      "source": "cht-20f-2025",
+      "reference": "PDF p. 26",
+      "notes": ""
+    },
+    {
+      "id": "twaren-backbone",
+      "quantity": "Bandwidth between the main nodes of the research network",
+      "value": 1.6,
+      "unit": "Tbit/s",
+      "status": "published",
+      "period": "read 2026-12-16",
+      "population": "TWAREN",
+      "source": "twaren-architecture",
+      "reference": "超高速寬頻骨幹",
+      "notes": "Several routes together."
+    },
+    {
+      "id": "us-shared-conduits",
+      "quantity": "Long-haul conduits used by at least two providers",
+      "value": 89.67,
+      "unit": "percent",
+      "status": "measured",
+      "period": "2015",
+      "population": "542 conduits in the United States",
+      "source": "intertubes-2015",
+      "reference": "section 4.2",
+      "notes": ""
+    },
+    {
+      "id": "tra-fibre-plan",
+      "quantity": "Planned railway fibre round Taiwan",
+      "value": 2000,
+      "unit": "km",
+      "status": "plan",
+      "period": "January 2000",
+      "population": "Two rings along the tracks",
+      "source": "businesstoday-2000-tra-fibre",
+      "reference": "paragraph on the plan",
+      "notes": "A plan, not a measurement and not today's state."
+    }
+  ],
+  "dimensions": [
+    {
+      "object": "ETSI rack",
+      "part": "height, with covers and feet",
+      "value": 2200,
+      "unit": "mm",
+      "tolerance": "shall be; feet adjust by at least 25",
+      "source": "etsi-en-300-119-2",
+      "reference": "clause 3.1"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "width",
+      "value": 600,
+      "unit": "mm",
+      "tolerance": "150, 300, 600 or 900 permitted",
+      "source": "etsi-en-300-119-2",
+      "reference": "clause 3.2"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "depth, equipment reached from the front only",
+      "value": 300,
+      "unit": "mm",
+      "tolerance": "300 or 600 permitted; includes doors and cables",
+      "source": "etsi-en-300-119-2",
+      "reference": "clause 3.3"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "depth, equipment with front and rear access",
+      "value": 600,
+      "unit": "mm",
+      "tolerance": "300 or 600 permitted",
+      "source": "etsi-en-300-119-2",
+      "reference": "clause 3.3"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "open door, reach into the aisle",
+      "value": 150,
+      "unit": "mm",
+      "tolerance": "maximum",
+      "source": "etsi-en-300-119-2",
+      "reference": "clause 3.3"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "subrack width over flanges",
+      "value": 535,
+      "unit": "mm",
+      "tolerance": "coordination dimension",
+      "source": "etsi-en-300-119-4",
+      "reference": "table 1, W1"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "distance between the mounting holes, left to right",
+      "value": 515,
+      "unit": "mm",
+      "tolerance": "actual dimension",
+      "source": "etsi-en-300-119-4",
+      "reference": "table 1, W3"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "vertical hole pitch",
+      "value": 25,
+      "unit": "mm",
+      "tolerance": "actual dimension, multiples of 25",
+      "source": "etsi-en-300-119-4",
+      "reference": "table 1, S"
+    },
+    {
+      "object": "ETSI rack",
+      "part": "cable space at each side of the subrack, cross-section",
+      "value": 6000,
+      "unit": "mm2",
+      "tolerance": "minimum",
+      "source": "etsi-en-300-119-3",
+      "reference": "clause 7"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "front panel width",
+      "value": 482.6,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "EIA-310-D, IEC 60297-3-100 as reported"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "opening between the posts",
+      "value": 450.85,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "section on mounting"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "post width",
+      "value": 15.88,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "section on mounting"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "distance between the mounting holes, left to right",
+      "value": 465,
+      "unit": "mm",
+      "tolerance": "464.2 to 465.8",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "section on mounting"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "height unit, 1U",
+      "value": 44.45,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "EIA-310-D as reported"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "hole centres in one unit, from its edge",
+      "value": [
+        6.35,
+        22.25,
+        38.1
+      ],
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "section on mounting"
+    },
+    {
+      "object": "19-inch rack",
+      "part": "panel height for n units",
+      "value": "44.45 n - 0.794",
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "section on equipment"
+    },
+    {
+      "object": "19-inch cabinet",
+      "part": "outer width",
+      "value": 600,
+      "unit": "mm",
+      "tolerance": "600 or 800 common, not standardised",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "four-post racks"
+    },
+    {
+      "object": "19-inch cabinet",
+      "part": "outer depth for deep routers",
+      "value": 1200,
+      "unit": "mm",
+      "tolerance": "choice",
+      "source": "modelling-decision",
+      "reference": "The router below is 940 deep. The source names 600, 800 and 1010 as common depths, too short for router plus cables"
+    },
+    {
+      "object": "19-inch cabinet",
+      "part": "outer height, 42U",
+      "value": 2000,
+      "unit": "mm",
+      "tolerance": "choice; 2200 gives one line with ETSI racks",
+      "source": "modelling-decision",
+      "reference": "42 x 44.45 = 1867 inside, plus base and top"
+    },
+    {
+      "object": "Optical line terminal, large",
+      "part": "body width",
+      "value": 493,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "huawei-ma5800",
+      "reference": "MA5800-X17, specifications"
+    },
+    {
+      "object": "Optical line terminal, large",
+      "part": "body depth",
+      "value": 287,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "huawei-ma5800",
+      "reference": "MA5800-X17, specifications"
+    },
+    {
+      "object": "Optical line terminal, large",
+      "part": "body height",
+      "value": 486,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "huawei-ma5800",
+      "reference": "MA5800-X17, specifications"
+    },
+    {
+      "object": "Optical line terminal, large",
+      "part": "width with ETSI ears",
+      "value": 535,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "huawei-ma5800",
+      "reference": "MA5800-X17, specifications"
+    },
+    {
+      "object": "Optical line terminal, large",
+      "part": "upright boards side by side",
+      "value": 17,
+      "unit": "boards",
+      "tolerance": "not stated",
+      "source": "huawei-ma5800",
+      "reference": "service slots 1 to 8 and 11 to 19; two control boards between them"
+    },
+    {
+      "object": "Optical line terminal, large",
+      "part": "optical ports on one board",
+      "value": 16,
+      "unit": "ports",
+      "tolerance": "not stated",
+      "source": "huawei-ma5800",
+      "reference": "272 ports on 17 boards, calculated"
+    },
+    {
+      "object": "Optical line terminal, small",
+      "part": "body width x depth x height",
+      "value": [
+        442,
+        268.7,
+        88.1
+      ],
+      "unit": "mm",
+      "tolerance": "482.6 wide with 19-inch ears",
+      "source": "huawei-ma5800",
+      "reference": "MA5800-X2, specifications"
+    },
+    {
+      "object": "Core router, 4 line cards",
+      "part": "height x width x depth",
+      "value": [
+        436,
+        441,
+        940
+      ],
+      "unit": "mm",
+      "tolerance": "rounded by the maker to 1 mm",
+      "source": "arista-7800r3",
+      "reference": "physical characteristics, given in cm"
+    },
+    {
+      "object": "Core router, 4 line cards",
+      "part": "rack units",
+      "value": 10,
+      "unit": "U",
+      "tolerance": "not stated",
+      "source": "arista-7800r3",
+      "reference": "physical characteristics"
+    },
+    {
+      "object": "Core router, 8 line cards",
+      "part": "height x width x depth",
+      "value": [
+        703,
+        441,
+        940
+      ],
+      "unit": "mm",
+      "tolerance": "rounded by the maker to 1 mm",
+      "source": "arista-7800r3",
+      "reference": "physical characteristics, given in cm"
+    },
+    {
+      "object": "Core router, 8 line cards",
+      "part": "rack units",
+      "value": 16,
+      "unit": "U",
+      "tolerance": "not stated",
+      "source": "arista-7800r3",
+      "reference": "physical characteristics"
+    },
+    {
+      "object": "Core router, 16 line cards",
+      "part": "height x width x depth",
+      "value": [
+        1413,
+        441,
+        940
+      ],
+      "unit": "mm",
+      "tolerance": "rounded by the maker to 1 mm",
+      "source": "arista-7800r3",
+      "reference": "physical characteristics, given in cm"
+    },
+    {
+      "object": "Core router, 16 line cards",
+      "part": "rack units",
+      "value": 32,
+      "unit": "U",
+      "tolerance": "not stated",
+      "source": "arista-7800r3",
+      "reference": "physical characteristics"
+    },
+    {
+      "object": "Optical distribution frame",
+      "part": "height",
+      "value": 2200,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "hubersuhner-ngr-900",
+      "reference": "mechanical data"
+    },
+    {
+      "object": "Optical distribution frame",
+      "part": "width",
+      "value": 900,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "hubersuhner-ngr-900",
+      "reference": "mechanical data"
+    },
+    {
+      "object": "Optical distribution frame",
+      "part": "depth",
+      "value": 300,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "hubersuhner-ngr-900",
+      "reference": "mechanical data"
+    },
+    {
+      "object": "Optical distribution frame",
+      "part": "inside height",
+      "value": 46,
+      "unit": "U",
+      "tolerance": "not stated",
+      "source": "hubersuhner-ngr-900",
+      "reference": "mechanical data"
+    },
+    {
+      "object": "Optical distribution frame",
+      "part": "fibres per height unit",
+      "value": 72,
+      "unit": "fibres",
+      "tolerance": "maximum; 36 duplex LC ports",
+      "source": "hubersuhner-lisa-chassis",
+      "reference": "key features"
+    },
+    {
+      "object": "Optical distribution frame",
+      "part": "chassis height",
+      "value": 311,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "hubersuhner-lisa-chassis",
+      "reference": "7U x 44.45, calculated"
+    },
+    {
+      "object": "Patch panel, 19-inch",
+      "part": "height, 1U panel",
+      "value": 43.7,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "44.45 - 0.794, calculated"
+    },
+    {
+      "object": "Patch panel, 19-inch",
+      "part": "width",
+      "value": 482.6,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "wikipedia-19-inch-rack",
+      "reference": "front panel width"
+    },
+    {
+      "object": "Fibre channel above the racks",
+      "part": "nominal width x height",
+      "value": [
+        305,
+        102
+      ],
+      "unit": "mm",
+      "tolerance": "nominal",
+      "source": "panduit-fiberrunner-12x4",
+      "reference": "12 in x 4 in, converted"
+    },
+    {
+      "object": "Fibre channel above the racks",
+      "part": "underside above the floor",
+      "value": 2300,
+      "unit": "mm",
+      "tolerance": "choice, 2250 to 2400",
+      "source": "modelling-decision",
+      "reference": "Just above 2200 racks"
+    },
+    {
+      "object": "Cable ladder above the racks",
+      "part": "width",
+      "value": 304.8,
+      "unit": "mm",
+      "tolerance": "other widths exist",
+      "source": "chatsworth-cable-runway",
+      "reference": "specifications"
+    },
+    {
+      "object": "Cable ladder above the racks",
+      "part": "height of the side rail",
+      "value": 38.1,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "chatsworth-cable-runway",
+      "reference": "specifications"
+    },
+    {
+      "object": "Cable ladder above the racks",
+      "part": "thickness of the side rail",
+      "value": 9.53,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "chatsworth-cable-runway",
+      "reference": "specifications"
+    },
+    {
+      "object": "Cable ladder above the racks",
+      "part": "distance between rungs",
+      "value": 300,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "chatsworth-cable-runway",
+      "reference": "12 in, as printed"
+    },
+    {
+      "object": "Cable ladder above the racks",
+      "part": "length of one piece",
+      "value": 3035,
+      "unit": "mm",
+      "tolerance": "not stated",
+      "source": "chatsworth-cable-runway",
+      "reference": "specifications"
+    },
+    {
+      "object": "Cable ladder above the racks",
+      "part": "underside above the floor",
+      "value": 2500,
+      "unit": "mm",
+      "tolerance": "choice, 2400 to 2700",
+      "source": "modelling-decision",
+      "reference": "Above the fibre channel"
+    },
+    {
+      "object": "Aisle",
+      "part": "clear width, smallest",
+      "value": 750,
+      "unit": "mm",
+      "tolerance": "minimum reference value",
+      "source": "etsi-en-300-119-2",
+      "reference": "clause 3.3"
+    },
+    {
+      "object": "Aisle",
+      "part": "clear width, drawn in the cutaway",
+      "value": 1200,
+      "unit": "mm",
+      "tolerance": "choice",
+      "source": "modelling-decision",
+      "reference": "The standard allows any larger width. 1200 leaves room for the camera and for a 940 deep router"
+    },
+    {
+      "object": "300 deep racks, back to back",
+      "part": "gap between the backs",
+      "value": 200,
+      "unit": "mm",
+      "tolerance": "example in the standard, to improve cooling; 0 is also permitted",
+      "source": "etsi-en-300-119-2",
+      "reference": "figure A.3"
+    },
+    {
+      "object": "Raised floor",
+      "part": "panel",
+      "value": [
+        610,
+        610
+      ],
+      "unit": "mm",
+      "tolerance": "usual",
+      "source": "wikipedia-raised-floor",
+      "reference": "2 ft x 2 ft"
+    },
+    {
+      "object": "Raised floor",
+      "part": "height above the slab",
+      "value": 400,
+      "unit": "mm",
+      "tolerance": "choice; leave the raised floor out if cables run overhead",
+      "source": "modelling-decision",
+      "reference": "The source gives 51 to 1200"
+    },
+    {
+      "object": "Equipment room",
+      "part": "clear height",
+      "value": 3500,
+      "unit": "mm",
+      "tolerance": "choice, 3200 to 4000",
+      "source": "modelling-decision",
+      "reference": "No source for Taiwan found. 2200 rack, channel, ladder and air space above"
+    },
+    {
+      "object": "Equipment room",
+      "part": "air temperature",
+      "value": 25,
+      "unit": "degrees Celsius",
+      "tolerance": "for exchanges in Taiwan; humidity below 70 percent",
+      "source": "tpix-site",
+      "reference": "Principle of Internet Exchange Operation, 1.2"
+    }
+  ]
+}

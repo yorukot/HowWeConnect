@@ -1,0 +1,509 @@
+{
+	"title": "Antarctic research station for Part 06: facts and dimensions for modelling",
+	"retrieved": "2026-12-16",
+	"state": "Second version, complete. Edit .work/part-06/agent-c/build_models.py, not this file.",
+	"conventions": [
+		"basis says where a value comes from: 'published' (read in the source), 'calculated' (by us, the way is in the note), 'our decision' (chosen for the model; no source gives it and it must not be quoted as a fact).",
+		"source is an id in data/sources/remote-places.json.",
+		"Frame of the models: x forward, y up, z to starboard, metres. Origins as in .work/part-06/ARCHITECTURE.md.",
+		"Product data sheets serve to get the size right. The models are generic: no maker's shape, name or logo."
+	],
+	"model": [
+		{
+			"object": "setting",
+			"part": "Position",
+			"value": [
+				-77.6,
+				-155.0
+			],
+			"unit": "° latitude, longitude",
+			"basis": "our decision",
+			"source": null,
+			"note": "Edward VII Peninsula, Marie Byrd Land: ice that rests on land, about 270 m above the sea, 32 km from the coast. No station stands there. NOT on an ice shelf: the land mask of our globe counts ice shelves as sea, also the first draft at 78.5° S, 165° W."
+		},
+		{
+			"object": "setting",
+			"part": "Ground",
+			"value": "snow plain, slope under 1°",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "White. Dry snow with wind ridges, no bare blue ice: ice looks blue where light goes a long way through it (usgs-blue-ice), not on a snow surface. Shadows blue-grey."
+		},
+		{
+			"object": "setting",
+			"part": "Horizon",
+			"value": "empty; in the south a few dark specks, at most 0.2° high",
+			"unit": null,
+			"basis": "calculated",
+			"source": "wikipedia-rockefeller-mountains",
+			"note": "Low peaks 44 km away that stand out of the snow by a few hundred feet. No high mountains."
+		},
+		{
+			"object": "setting",
+			"part": "Wind",
+			"value": "from the east",
+			"unit": null,
+			"basis": "our decision",
+			"source": "comnap-catalogue-2017",
+			"note": "Published for a station on another coast. For our site we found no source. The line of modules therefore runs north to south."
+		},
+		{
+			"object": "setting",
+			"part": "Temperature",
+			"value": "about -24 °C in the mean of the year",
+			"unit": null,
+			"basis": "published",
+			"source": "rice-2018",
+			"note": "Measured about 250 km away. People wear thick clothing; breath and exhaust can be seen."
+		},
+		{
+			"object": "setting",
+			"part": "Sun",
+			"value": [
+				17.4,
+				33
+			],
+			"unit": "° elevation, ° azimuth",
+			"basis": "calculated",
+			"source": null,
+			"note": "10 October, 20:00 UTC. At the same moment it is day at the ship (39.6°, azimuth 147°) and at the cabin (31.3°, azimuth 186°)."
+		},
+		{
+			"object": "station, modules",
+			"part": "Module",
+			"value": [
+				20,
+				10
+			],
+			"unit": "m (length, width)",
+			"basis": "published",
+			"source": "hba-halley-vi",
+			"note": "Size of the modules of one real station on an ice shelf. Our station is invented."
+		},
+		{
+			"object": "station, modules",
+			"part": "Height of a module",
+			"value": 4.5,
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "One storey with rounded or bevelled edges. One module with two storeys, 8 m."
+		},
+		{
+			"object": "station, modules",
+			"part": "Number",
+			"value": "5: four alike, one larger in the middle",
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "In one straight line across the prevailing wind, so that the wind clears the snow from below."
+		},
+		{
+			"object": "station, modules",
+			"part": "Free height under the modules",
+			"value": 4,
+			"unit": "m",
+			"basis": "our decision",
+			"source": "awi-neumayer-iii",
+			"note": "A real station on a platform keeps about 6 m (published)."
+		},
+		{
+			"object": "station, modules",
+			"part": "Legs",
+			"value": 4,
+			"unit": "per module",
+			"basis": "our decision",
+			"source": null,
+			"note": "Hydraulic steel legs, 0.5 m thick, each on a ski."
+		},
+		{
+			"object": "station, modules",
+			"part": "Ski",
+			"value": [
+				6.0,
+				1.2,
+				0.35
+			],
+			"unit": "m (length, width, thickness)",
+			"basis": "our decision",
+			"source": null,
+			"note": "Steel, half buried in wind-packed snow."
+		},
+		{
+			"object": "station, modules",
+			"part": "Link between modules",
+			"value": [
+				4,
+				2.5,
+				2.8
+			],
+			"unit": "m (length, width, height)",
+			"basis": "our decision",
+			"source": null,
+			"note": "Closed, flexible bellows or a plain box."
+		},
+		{
+			"object": "station, modules",
+			"part": "Cladding",
+			"value": null,
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Insulated panels of fibre-reinforced plastic on steel frames (published for one real station: hba-halley-vi), joints every 2.5 m, satin, no text, no flag. Walls light grey, the middle module muted red. Strong colours are common, because a building has to be found in drifting snow (reason: our explanation)."
+		},
+		{
+			"object": "station, modules",
+			"part": "Windows",
+			"value": [
+				0.9,
+				0.9
+			],
+			"unit": "m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Small, triple glazed; one large window in the middle module."
+		},
+		{
+			"object": "station, modules",
+			"part": "Stairs",
+			"value": null,
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Steel grating, one at each end and one at the middle, railing 1.1 m, down to the snow."
+		},
+		{
+			"object": "station, antennas",
+			"part": "Radome of the fixed or stabilised dish",
+			"value": [
+				4.31,
+				3.91
+			],
+			"unit": "m (height, diameter)",
+			"basis": "published",
+			"source": "intellian-v240mt",
+			"note": "Reflector of 2.4 m inside. On its own steel stand at the end of the line, 3 m above the snow, with a free view. Data sheet of a product for ships, used for the size. For a geostationary satellite the dish would look only 3.7° above the horizon, to the north."
+		},
+		{
+			"object": "station, antennas",
+			"part": "Flat terminal",
+			"value": [
+				0.609,
+				0.396,
+				0.04
+			],
+			"unit": "m",
+			"basis": "published",
+			"source": "starlink-performance-spec",
+			"note": "Type for cold: down to -40 °C in service (advertised). Two, on a mast, nearly flat. Colder days occur at stations (published lowest value of one: -56 °C)."
+		},
+		{
+			"object": "station, antennas",
+			"part": "Mast of the flat terminals",
+			"value": 6,
+			"unit": "m above the snow",
+			"basis": "our decision",
+			"source": null,
+			"note": "With guy wires, 15 m from the last module, windward side free."
+		},
+		{
+			"object": "station, antennas",
+			"part": "Whip and wire antennas",
+			"value": null,
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "Two thin masts of 10 m with a wire between them (HF), short VHF whips on the roof."
+		},
+		{
+			"object": "station, around",
+			"part": "Flag line",
+			"value": 5,
+			"unit": "m between bamboo poles of 2 m",
+			"basis": "our decision",
+			"source": null,
+			"note": "Marks the way to the antennas. Cloth small, muted red or black."
+		},
+		{
+			"object": "station, around",
+			"part": "Vehicles",
+			"value": null,
+			"unit": null,
+			"basis": "our decision",
+			"source": null,
+			"note": "One tracked snow vehicle, two sledges with containers of 20 ft, drums. No more."
+		},
+		{
+			"object": "station, around",
+			"part": "Snow tail behind the station",
+			"value": [
+				60,
+				1.5
+			],
+			"unit": "m (length, height)",
+			"basis": "our decision",
+			"source": null,
+			"note": "Low drift downwind (west) of the line. Scoured hollow under the modules."
+		},
+		{
+			"object": "station, around",
+			"part": "Sastrugi",
+			"value": [
+				0.1,
+				0.3
+			],
+			"unit": "m high, 1 to 5 m long",
+			"basis": "our decision",
+			"source": null,
+			"note": "Ridges along the wind. Two sizes."
+		}
+	],
+	"position": {
+		"lat": -77.6,
+		"lon": -155.0,
+		"basis": "our decision",
+		"note": "Representative, invented station on ice that rests on land, 32 km from the coast. No station stands there."
+	},
+	"sentenceNote": "verdict: keep, keep with a condition, or change. use is the wording that the evidence supports.",
+	"facts": [
+		{
+			"id": "geo-station",
+			"source": "own-calculation-places",
+			"quantity": "Highest geostationary satellite above the horizon at our station",
+			"value": "3.7",
+			"unit": "°",
+			"status": "calculated",
+			"reference": null,
+			"period": null,
+			"population": null,
+			"notes": "McMurdo 3.5°, Halley 5.8°, Neumayer 10.8°. Beyond 81.3° S none is above the horizon; at the South Pole they stand 8.6° below it."
+		},
+		{
+			"id": "low-53",
+			"source": "own-calculation-places",
+			"quantity": "Southernmost latitude at which a satellite in a 53° orbit at 480 km is above the horizon",
+			"value": "74.6",
+			"unit": "°",
+			"status": "calculated",
+			"reference": null,
+			"period": null,
+			"population": null,
+			"notes": "At least 25° high only up to 60.6°. Our station needs satellites in orbits near the poles."
+		},
+		{
+			"id": "gateway-nz",
+			"source": "own-calculation-places",
+			"quantity": "Distance from the station to a ground station in New Zealand",
+			"value": "4030",
+			"unit": "km",
+			"status": "calculated",
+			"reference": "44° S 171° E, our choice",
+			"period": null,
+			"population": null,
+			"notes": "A satellite at 560 km half way would stand 5.7° above both horizons. Therefore the picture passes the signal between satellites."
+		},
+		{
+			"id": "sun",
+			"source": "own-calculation-places",
+			"quantity": "Sun at the station on 10 October, 20:00 UTC",
+			"value": "17.4° high, azimuth 33°",
+			"unit": null,
+			"status": "calculated",
+			"reference": null,
+			"period": null,
+			"population": null,
+			"notes": "At the same moment 39.6° at the ship and 31.3° at the cabin."
+		},
+		{
+			"id": "neumayer-legs",
+			"source": "awi-neumayer-iii",
+			"quantity": "Height of a real station platform above the snow",
+			"value": "about 6",
+			"unit": "m",
+			"status": "published",
+			"reference": null,
+			"period": null,
+			"population": "Neumayer Station III",
+			"notes": "16 hydraulic legs."
+		},
+		{
+			"id": "halley-snow",
+			"source": "hba-halley-vi",
+			"quantity": "Rise of the snow at a real station",
+			"value": "1",
+			"unit": "m a year",
+			"status": "published",
+			"reference": null,
+			"period": null,
+			"population": "Halley VI",
+			"notes": "Reason for legs on skis."
+		},
+		{
+			"id": "temp",
+			"source": "rice-2018",
+			"quantity": "Mean temperature of the year, about 250 km from our site",
+			"value": "-23.5",
+			"unit": "°C",
+			"status": "measured",
+			"reference": "Roosevelt Island",
+			"period": null,
+			"population": null,
+			"notes": null
+		},
+		{
+			"id": "mcmurdo-low",
+			"source": "nsf-morale-2023",
+			"quantity": "McMurdo and Palmer: low satellites around the clock since",
+			"value": "winter 2023",
+			"unit": null,
+			"status": "published",
+			"reference": "Statement of 4 August 2023",
+			"period": null,
+			"population": "Two stations of the United States",
+			"notes": "Not at the South Pole, because of possible interference with science."
+		},
+		{
+			"id": "scott-low",
+			"source": "antarctica-nz-2023",
+			"quantity": "Scott Base: low satellites since",
+			"value": "March 2023",
+			"unit": null,
+			"status": "published",
+			"reference": "Statement of 28 April 2023",
+			"period": null,
+			"population": "One station of New Zealand",
+			"notes": "In addition to geostationary satellites."
+		},
+		{
+			"id": "rothera-low",
+			"source": "bas-rothera-2024",
+			"quantity": "Rothera: trial with low satellites since",
+			"value": "January 2024",
+			"unit": null,
+			"status": "published",
+			"reference": "Press release of 10 April 2024",
+			"period": null,
+			"population": "One station of the United Kingdom",
+			"notes": "Ground station at Punta Arenas, Chile."
+		}
+	],
+	"statements": [
+		{
+			"id": "legs",
+			"topic": "Building",
+			"text": "Stations on ice stand on legs, so that the wind carries the snow away below them and the building can be raised as the snow grows.",
+			"source": "hba-halley-vi",
+			"reference": "Whole page; also awi-neumayer-iii, nsf-south-pole"
+		},
+		{
+			"id": "skis",
+			"topic": "Building",
+			"text": "One station stands on skis and has been built to be towed, because the ice shelf below it moves.",
+			"source": "hba-halley-vi",
+			"reference": "Whole page"
+		},
+		{
+			"id": "cable",
+			"topic": "Connection",
+			"text": "No submarine cable reaches Antarctica. A cable from New Zealand has been studied.",
+			"source": "antarctic-cable-workshop-2021",
+			"reference": "PDF p. 5-6; also wikipedia-telecom-antarctica"
+		},
+		{
+			"id": "high-low",
+			"topic": "Connection",
+			"text": "High satellites stand just above the northern horizon here, or below it. Low satellites in orbits that pass near the poles can stand high in the sky.",
+			"source": "own-calculation-places",
+			"reference": "Geometry"
+		},
+		{
+			"id": "differs",
+			"topic": "Connection",
+			"text": "Stations differ: some use high satellites, some low ones, some both. The South Pole had a connection for only a few hours a day in 2023.",
+			"source": "brr-south-pole-2023",
+			"reference": "Account of one worker; also nsf-morale-2023, aad-satellite-history"
+		},
+		{
+			"id": "way-out",
+			"topic": "Connection",
+			"text": "The signal comes down at a ground station on another continent, for example in Chile, and goes on through cables.",
+			"source": "bas-rothera-2024",
+			"reference": "Ground station at Punta Arenas"
+		}
+	],
+	"sentences": [
+		{
+			"spec": "9.4",
+			"sentence": "Even in Antarctica.",
+			"verdict": "keep",
+			"use": "Even in Antarctica.",
+			"reason": "True for stations named in the sources. Not: everywhere in Antarctica, not: at every moment."
+		},
+		{
+			"spec": "10",
+			"sentence": "Across oceans.",
+			"verdict": "keep",
+			"use": null,
+			"reason": "Aircraft and ship in the picture."
+		},
+		{
+			"spec": "10",
+			"sentence": "Above the clouds.",
+			"verdict": "keep",
+			"use": null,
+			"reason": "Aircraft in the picture."
+		},
+		{
+			"spec": "10",
+			"sentence": "Beyond the reach of cables.",
+			"verdict": "keep with a condition",
+			"use": "Beyond the reach of cables.",
+			"reason": "The picture has to show ground stations, fibre and submarine cables at the other end. The places are beyond cables, the connection is not."
+		}
+	],
+	"beyondCables": {
+		"note": "For the last picture. Short, no count, no share of the surface.",
+		"items": [
+			{
+				"place": "the open ocean",
+				"what": "ships",
+				"source": "natural-earth-10m"
+			},
+			{
+				"place": "the air above it",
+				"what": "aircraft far from land",
+				"source": "natural-earth-10m"
+			},
+			{
+				"place": "Antarctica",
+				"what": "the only continent without a fibre connection (2021)",
+				"source": "antarctic-cable-workshop-2021"
+			},
+			{
+				"place": "thinly settled mountains, forests and deserts",
+				"what": "places with few people; an estimated 312 million people, 4 % of the world population, live outside the reach of a 3G or better mobile signal (2025)",
+				"source": "itu-coverage-2025"
+			},
+			{
+				"place": "some small islands",
+				"what": "for example one with 221 people whose internet comes by satellite",
+				"source": "wikipedia-tristan"
+			}
+		]
+	},
+	"neverSay": [
+		"That low satellites cover every place in Antarctica all the time.",
+		"That all stations have broadband, or the same system.",
+		"That a geostationary satellite stands high above a station near the pole; also not that they miss all of Antarctica.",
+		"That Neumayer or Halley uses a certain low-orbit service: no source found.",
+		"That our station or its place is real.",
+		"That the 312 million people are all people without internet."
+	],
+	"open": [
+		"Prevailing wind at our site: no source. East is assumed.",
+		"Connection of Halley, Neumayer, Syowa and the Australian stations in 2026: not found.",
+		"Whether a cable to McMurdo has been decided since 2021: not found.",
+		"Depth, form and colour of snow at our site: general knowledge and sources for other places."
+	]
+}

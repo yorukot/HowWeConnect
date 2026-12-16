@@ -1,0 +1,86 @@
+import { expect, test, type Page } from '@playwright/test';
+import { accent } from '../support/pseudo';
+import { finish, open } from './helpers';
+
+/** Interactive things must stay on screen, be big enough to touch and not cover one another. */
+async function controls(page: Page) {
+	const boxes = await page.evaluate(() =>
+		[...document.querySelectorAll<HTMLElement>('.scene button, .scene a')]
+			.filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+			.map((e) => {
+				const { left, top, right, bottom, width, height } = e.getBoundingClientRect();
+				return { name: e.getAttribute('aria-label') ?? e.innerText, left, top, right, bottom, width, height };
+			})
+	);
+	const { width, height } = page.viewportSize()!;
+	for (const b of boxes) {
+		expect(b.left, `${b.name} left`).toBeGreaterThanOrEqual(0);
+		expect(b.right, `${b.name} right`).toBeLessThanOrEqual(width + 0.5);
+		expect(b.top, `${b.name} top`).toBeGreaterThanOrEqual(0);
+		expect(b.bottom, `${b.name} bottom`).toBeLessThanOrEqual(height + 0.5);
+	}
+	for (const [i, a] of boxes.entries())
+		for (const b of boxes.slice(i + 1)) {
+			const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+			const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+			expect(w > 12 && h > 12, `${a.name} covers ${b.name}`).toBe(false);
+		}
+	return boxes;
+}
+
+const SIZES = [
+	[1920, 1080],
+	[1440, 900],
+	[1280, 800],
+	[768, 1024],
+	[390, 844],
+	[375, 812],
+	[844, 390]
+] as const;
+
+for (const [width, height] of SIZES)
+	test.describe(`${width}×${height}`, () => {
+		test.use({ viewport: { width, height }, hasTouch: width < 1000 });
+		test('controls fit and text stays on the page', async ({ page }) => {
+			await open(page);
+			await controls(page);
+			await page.evaluate(() => window.hwc.start());
+			for (let i = 0; i < 7; i++) {
+				await finish(page);
+				for (const b of await controls(page))
+					if (width < 1000) expect(b.height, b.name).toBeGreaterThanOrEqual(44);
+				const overflow = await page.evaluate(() =>
+					[
+						...document.querySelectorAll<HTMLElement>(
+							'.captions p, .readout dd, [data-testid=counter] p:not(.visually-hidden)'
+						)
+					]
+						.filter((e) => e.checkVisibility({ opacityProperty: true }))
+						.some((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1)
+				);
+				expect(overflow, `text of step ${i}`).toBe(false);
+				if (i < 6) await page.evaluate(() => window.hwc.next());
+			}
+			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+		});
+	});
+
+test('leaves room for languages that need more of it', async ({ page }) => {
+	await open(page);
+	await page.getByTestId('start').click();
+	await finish(page);
+	const texts = await page.evaluate(() => {
+		const walker = document.createTreeWalker(document.querySelector('.scene')!, NodeFilter.SHOW_TEXT);
+		const nodes: Text[] = [];
+		while (walker.nextNode())
+			if (walker.currentNode.textContent!.trim()) nodes.push(walker.currentNode as Text);
+		(window as unknown as { nodes: Text[] }).nodes = nodes;
+		return nodes.map((n) => n.textContent!);
+	});
+	await page.evaluate(
+		(longer) =>
+			(window as unknown as { nodes: Text[] }).nodes.forEach((n, i) => (n.textContent = longer[i]!)),
+		texts.map((s) => (/[a-z]{3}/i.test(s) ? accent(s) : s))
+	);
+	await controls(page);
+});
