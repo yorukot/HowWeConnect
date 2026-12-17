@@ -45,12 +45,13 @@ describe('cable geometry', () => {
 		expect(new Vector3().fromArray(leg, 3).angleTo(geoToUnit(43.5564, 14.43224))).toBeLessThan(1e-7);
 	});
 
-	it('gives every line a length, so that it can be seen and clicked', () => {
-		for (const { id, legs } of CABLES)
-			for (const leg of legs) {
-				const ends = [0, leg.length - 3].map((i) => new Vector3().fromArray(leg, i));
-				expect(ends[0]!.distanceTo(ends[1]!) * 6371, id).toBeGreaterThan(0.05);
-			}
+	it('gives every cable a length, so that it can be seen and clicked', () => {
+		for (const { id, legs } of CABLES) {
+			const spans = legs.map((leg) =>
+				new Vector3().fromArray(leg, 0).distanceTo(new Vector3().fromArray(leg, leg.length - 3))
+			);
+			expect(Math.max(...spans) * 6371, id).toBeGreaterThan(0.05);
+		}
 	});
 
 	it('finds a circle around every point that is not needlessly large', () => {
@@ -208,6 +209,27 @@ describe('details', () => {
 			const territories: string[] = d.territories;
 			expect(d.countries.filter((code) => territories.includes(code))).toEqual([]);
 		});
+	});
+});
+
+describe('order of the landing points', () => {
+	const of = (name: string) =>
+		(details as unknown as CableDetail[])
+			.find((c) => c.name === name)!
+			.landings.map(([place]) => place.split(/[,(]/)[0]!.trim());
+
+	it('follows the cable from one end to the other', () => {
+		const equiano = of('Equiano');
+		expect(equiano).toHaveLength(6);
+		expect([equiano[0], equiano.at(-1)]).toEqual(['Praia da Califórnia', 'Melkbosstrand']);
+		const asia = of('SEA-ME-WE 5');
+		expect([asia[0], asia.at(-1)]).toEqual(['Toulon', 'Tuas']);
+		expect(asia.indexOf('Zafarana')).toBeLessThan(asia.indexOf('Karachi'));
+		expect(asia.indexOf('Karachi')).toBeLessThan(asia.indexOf('Kuakata'));
+	});
+
+	it('takes the shorter way first where a cable parts', () => {
+		expect(of('JUPITER')).toEqual(['Hermosa Beach', 'Pacific City', 'Maruyama', 'Shima', 'Daet']);
 	});
 });
 

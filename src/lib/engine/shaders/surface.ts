@@ -57,6 +57,8 @@ vec3 surfaceColor(vec2 base, vec2 delta, out float landOut) {
 		vec2 uv = (base - uBox2.xy) * s + delta * s;
 		float k2 = insideBox(uv) * uInset.y;
 		vec4 r = readMap(uCoast2, uRelief2, uHeight2, uv, dx * s, dy * s);
+		// This sheet knows heights on land only. The depth of the sea stays that of the region.
+		if (r.x < 0.0) r.z = min(m.z, 0.5);
 		m = mix(m, r, k2);
 	}
 
@@ -85,12 +87,15 @@ vec3 surfaceColor(vec2 base, vec2 delta, out float landOut) {
 
 	// The sea floor in four flat tints, as on a printed chart.
 	float depth = h * h * 11000.0 * step(h, 0.0);
-	float soft = max(fwidth(depth), 1.0);
+	// From close by, a cell of the depths covers many pixels. Sharp steps would show these cells, so they melt.
+	float near = smoothstep(1500.0, 300.0, length(dy) * 6.371e6);
+	float fine = max(fwidth(depth), 1.0);
+	vec2 soft = max(vec2(fine), near * vec2(195.0, 800.0));
 	float steps = 0.0;
-	steps += smoothstep(200.0 - soft, 200.0 + soft, depth) * 0.34;
-	steps += smoothstep(2500.0 - soft, 2500.0 + soft, depth) * 0.22;
-	steps += smoothstep(4300.0 - soft, 4300.0 + soft, depth) * 0.24;
-	steps += smoothstep(5800.0 - soft, 5800.0 + soft, depth) * 0.20;
+	steps += smoothstep(200.0 - soft.x, 200.0 + soft.x, depth) * 0.34;
+	steps += smoothstep(2500.0 - soft.y, 2500.0 + soft.y, depth) * 0.22;
+	steps += smoothstep(4300.0 - soft.y, 4300.0 + soft.y, depth) * 0.24;
+	steps += smoothstep(5800.0 - soft.y, 5800.0 + soft.y, depth) * 0.20;
 	vec3 sea = mix(uShallow, uDeep, steps) * (1.0 + relief * 0.42);
 
 	vec3 color = mix(sea, ground, land);

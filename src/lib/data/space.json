@@ -1,4 +1,28 @@
 {
+	"catalog": {
+		"date": "2026-12-16",
+		"active": 16963,
+		"drawn": 16962,
+		"withoutElements": 728,
+		"purposes": {
+			"navigation": 276,
+			"weather": 233,
+			"observation": 1144,
+			"science": 170,
+			"communications": 14274,
+			"broadband": 12891
+		},
+		"networks": {
+			"starlink": 11149,
+			"oneweb": 683,
+			"amazon-leo": 427,
+			"qianfan": 274,
+			"guowang": 258
+		},
+		"largest": "starlink",
+		"largestPercent": "65.7",
+		"source": "celestrak-copy-2026-12-16"
+	},
 	"requests": {
 		"whole": 1000,
 		"count": 5,

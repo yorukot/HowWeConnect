@@ -12,13 +12,6 @@ export interface World {
 	drivesOpacity: number;
 	/** People, buildings and aircraft standing beside the stack. */
 	references: number;
-	/** log10 of the number of USB drives laid end to end. */
-	sticks: number;
-	sticksOpacity: number;
-	/** 0 = cap beside the first USB drive, 1 = cap on. */
-	cap: number;
-	/** How many one-zettabyte chains are laid out. */
-	chains: number;
 	/** Seconds' worth of traffic standing on the ground as blocks of drives. */
 	blocks: number;
 	/** Drives missing from the first block, because they are shown somewhere else. */
@@ -40,12 +33,8 @@ export const REST: World = {
 	satellites: 1,
 	graticule: 0.16,
 	drives: 0,
-	drivesOpacity: 1,
+	drivesOpacity: 0,
 	references: 0,
-	sticks: 0,
-	sticksOpacity: 1,
-	cap: 1,
-	chains: 1,
 	blocks: 0,
 	taken: 0,
 	haze: 0,
@@ -54,6 +43,9 @@ export const REST: World = {
 	split: 0,
 	lit: 0
 };
+
+/** The stack of drives reaches so far that the Earth is small beside it. */
+export const standsTall = ({ drives, drivesOpacity }: World): boolean => drivesOpacity > 0.01 && drives > 8.5;
 
 export function blendWorld(a: World, b: World, t: number, out: World): World {
 	for (const key of Object.keys(b) as (keyof World)[])

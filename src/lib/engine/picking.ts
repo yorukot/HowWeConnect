@@ -16,7 +16,10 @@ const _p = new Vector3();
 const _a = new Vector3();
 const _s = new Vector3();
 
-/** Finds the hub, satellite or cable closest to the pointer, in that order of preference. */
+/**
+ * What is meant by a point of the window: a cable if one passes within reach, for only a cable can be
+ * opened, and cities lie exactly where most of them meet. Then a city, then a satellite.
+ */
 export function pick(
 	view: View,
 	satellites: readonly Satellite[],
@@ -24,6 +27,8 @@ export function pick(
 	y: number,
 	reach: number
 ): Pick | null {
+	const cable = cableAt(view, x, y, reach * 0.8);
+	if (cable) return cable;
 	const seen = (dir: Vector3, out: Vector3) => {
 		_p.copy(dir).multiplyScalar(EARTH_RADIUS * 1.0005);
 		if (_a.copy(view.position).sub(_p).dot(dir) < 0) return false;
@@ -44,8 +49,7 @@ export function pick(
 		const d = Math.hypot(_s.x - x, _s.y - y);
 		if (d < best) [best, found] = [d, { kind: 'satellite', shell: s.shell }];
 	}
-	if (found) return found;
-	return cableAt(view, x, y, reach * 0.7);
+	return found;
 }
 
 /** The cable whose line passes closest to a point of the window, if one does within `reach` pixels. */

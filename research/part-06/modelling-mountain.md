@@ -62,3 +62,77 @@ answered our search with "429 too many requests". We stopped using it.
   get darker and more vivid. Grey solar panels looked navy, and blue is kept for the signal. The pictures therefore
   carry the inverse of the curve (`answer` in the script).
 - **The terminal** has the published size 0.594 × 0.383 × 0.040 m and leans 20° to the north. It has no name and no logo.
+- **A layer of turf** lies 5 cm above the ground along the camera's way and around the cabin (`land-turf`). Its picture
+  shows grass and heath from above, with gaps, and comes again every 7.5 m. Where the ground is rock, snow or path, the
+  layer dips below it. The ground gives the colour, the picture only says by how much a blade differs from it. So the
+  ground gets sharp detail without a larger picture of the land.
+- **The far forest is the same picture, thirty times as large** (`land-crowns`). At 1 to 3 km the bunches of grass are
+  crowns with light on them. A model of a tree is only a speck there. This layer is a part of its own, because the
+  compressed file places points in steps of 1/16,383 of the size of a part. In one part with the forest, the grass
+  near the cabin had steps of 40 cm.
+- **Far versions of the trees are pictures of the good model.** The script draws each tree from the side and puts the
+  picture on two crossed cards. The nearer middle version has the boughs of the good model, but fewer of them.
+- **The router is smaller than its model.** `homes.json` gives 0.299 × 0.120 × 0.043 m for the published device. In
+  the picture it looked like a piece of furniture. The model has two thirds of that size, 0.199 × 0.080 × 0.029 m.
+  This is our own decision and not the size of a router that we know.
+- **Wood in the room has its own pictures** with fine grain and few knots: one for logs, one for floor boards, one for
+  shelves and chair. The floor runs across the room, the table is painted. So the three do not run into each other.
+- **Low plants show one side only.** They have their own material, `brush`. `three.js` turns the normal on the back of
+  a two-sided card, and these plants went black there.
+
+- **From high up the land is a picture.** The model ends 50 km from the cabin, and a camera that rises to space sees
+  far more. `peaks.webp` and `peaks-height.webp` (`scripts/assets/build_peaks.py`) hold 850 km in every direction, with
+  the same heights, rules of colour and sun. Around and below the model they are drawn from the first moment on. The
+  model goes over into them while the camera is 50 to 105 km high, and they go over into the map of the globe between
+  110 and 600 km. Both pictures show more detail the nearer a place is to the cabin. Beyond 90 km the heights are
+  those of NOAA ETOPO 2022.
+
+## What we compared and changed
+
+The story's views were drawn in the engine's own way (`three.js`, neutral tone mapping, one sun with shadows) from the
+compressed file, and set beside the photographs. First drafts were drawn in Blender.
+
+| Round | Weaker than the photographs | Change |
+| --- | --- | --- |
+| 1 (land only) | Snow in spots near the cabin, stripes at the rim, smooth rock | Snow follows hollows and height, zoom levels blend, gullies and ledges |
+| 2 | Meadow like camouflage, trees like cones with fins, crown of one smooth body, snow on the roof in blocks | Finer mix of grass and heath, skirts of hanging twigs and more boughs, snow with a drawn edge |
+| 3 | Low plants half black, solar panels navy, stones with a red tint | Own one-sided material, inverse of the tone curve, neutral stone colours |
+| 4 | Log ends of the gable walls through the roof, trees up to 4 m above the ground near the cabin, roof seams through the snow | Logs end under the roof, everything stands on the surface that is drawn, deeper snow |
+| 5 | Low plants from above only strips, jagged stones under the porch | Cards show their upper side, plain stones |
+| 6 | In the router view grass outside showed at the foot of the wall, the room was too dark, the low version had a bare bar instead of the porch roof | Sill under the end walls, floor up to the logs, lighter baked shade in the room, underside and posts for the low version |
+| 7 (review in the site) | Smeared ground on the way down, black cones beside good trees, specks on the far slope, a white dead trunk like a pole, large wood grain in the room, flat snow with hard edges | Layer of turf, more low plants and stones, wider path, far trees drawn from the good model, layer of crowns, no dead trunk, fine grain, painted table, smaller router, rounded snow 5 to 8 cm thick |
+
+Checks with `.work/part-06/mountain/check.py` on the exported model: middle and size of the radiating face of the
+terminal, distance of the cable to its line in the layout, height of every tree, rock and plant above the land. With
+`leak.py`: 240,000 rays from four points in the room, none of which leaves the house without touching it, in all three
+versions.
+
+## Numbers
+
+| | Full | Middle | Low |
+| --- | --- | --- | --- |
+| Triangles with everything on show | 286,683 | 106,506 | 41,442 |
+
+48 parts, 8 materials, 2,744,152 bytes after compression. The limit of the project is 2,750,000. Two pictures of
+4096 × 1024 for the land, one of 512 × 512 for the turf, one of 1024 × 1024 for the plants, one of 1536 × 1024 for the
+house, one strip for roughness.
+
+## Simplified or still weak
+
+- Seen from 8 to 30 km up, the ranges beside the model are softer than the model: the picture has 100 to 260 m for
+  each pixel there.
+- Shapes under about 24 m are invented. A climber would not find these ledges.
+- The ground beside the cabin has one colour value per 10 cm. Where no turf lies, as on the path, on rock and within
+  about 1 m of the walls, it looks soft from 4 m.
+- The turf reaches about 70 m to each side of the camera's way. Beyond it, the ground has only its picture, which is
+  soft while the camera is still 400 m away.
+- The rock slopes above the far forest (1 to 3 km away) are softer than in a photograph. A sharper picture of them does
+  not fit into the size limit.
+- The far forest is flat against the slope. Its upper edge shows single dark crowns, but no trunks and no silhouettes.
+- The snow on the north side of the roof is only in the full version, the snow on the south side in the full and the
+  middle one.
+- The shadows of the mountains do not move. More than about 15° away from the painted sun they are wrong.
+- Trees are cards with gaps. They hold from about 5 m. Closer, the boughs look like cut paper.
+- Tree species, heath and autumn colours are typical of the height, not surveyed at the place.
+- The path, the shed, the wood pile and the rain barrel are invented. The model shows no road. That says nothing about
+  the place: a rough track runs in the valley (`remote-connectivity.md`).

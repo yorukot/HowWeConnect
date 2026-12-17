@@ -48,6 +48,8 @@ export const pseudoCatalog: Catalog = {
 export const pseudoLocale: LocaleDefinition = {
 	code: 'en-XA',
 	name: 'Pseudo',
+	word: 'Ļåñgüågë',
 	dir: 'ltr',
+	fonts: false,
 	load: async () => pseudoCatalog
 };

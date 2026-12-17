@@ -41,3 +41,19 @@ describe('blending of the state of space', () => {
 		expect(blendSpace(a, b, 0.3, a)).toEqual(apart);
 	});
 });
+
+describe('day and night during a flight', () => {
+	const dark = { ...SPACE_STILL, night: 1, stars: 1, sky: { ...SPACE_STILL.sky, presence: 1 } };
+	it('breaks while the camera is still high above the ground', () => {
+		expect(between(dark, SPACE_STILL, 0.1).night).toBeGreaterThan(0.5);
+		for (const t of [0.3, 0.6, 1])
+			expect(between(dark, SPACE_STILL, t)).toMatchObject({ night: 0, stars: 0, sky: { presence: 0 } });
+	});
+	it('falls only when it is high up again', () => {
+		for (const t of [0, 0.4, 0.7]) expect(between(SPACE_STILL, dark, t).night).toBeCloseTo(0, 9);
+		expect(between(SPACE_STILL, dark, 1).night).toBe(1);
+	});
+	it('stays as it is from night to night', () => {
+		for (const t of [0.1, 0.5, 0.9]) expect(between(dark, dark, t).night).toBe(1);
+	});
+});

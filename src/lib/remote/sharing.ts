@@ -9,14 +9,14 @@
  * Seats are known by their rank, the order in which they become active. Everything is a
  * function of time: the whole deal can be worked out again from the beginning.
  */
-import { clamp, easeInOut, saturate } from '../world/math';
+import { clamp, saturate } from '../world/math';
 
 /** Megabits per second into the aircraft. Chosen for the example; no measured or promised value. */
 export const CAPACITY = 200;
 /** Units of data that enter the aircraft each second, and what one of them stands for. */
 export const UNITS_PER_SECOND = 40;
 export const MEGABITS_PER_UNIT = CAPACITY / UNITS_PER_SECOND;
-/** Numbers of active passengers that are shown one after the other. */
+/** Numbers of active passengers that one can choose. */
 export const STATES = [1, 10, 50, 100, 200] as const;
 
 /** Megabits per second for each of `n` active passengers. */
@@ -57,41 +57,6 @@ export function orderOf(seats: readonly Seat[], first: number): number[] {
 /** How brightly the device of a rank glows when `active` are; a fraction is one on its way. */
 export const glowOf = (rank: number, active: number): number => saturate(active - rank);
 
-// ── How many are active when ────────────────────────────────────────────────
-
-/** From a moment on, this many are active. */
-export interface Stage {
-	readonly from: number;
-	readonly active: number;
-}
-/** Stages in the order of time. */
-export type Schedule = readonly Stage[];
-
-/** Seconds that it takes to go from one number to the next. */
-export const PASSAGE = 1.6;
-
-/** The demonstration of the tour, which takes 24 seconds. */
-export const DEMONSTRATION: Schedule = STATES.map((active, i) => ({ from: [0, 4, 8, 12, 16][i]!, active }));
-
-/** Number of active passengers at a moment. It grows by equal ratios in equal times. */
-export function activeAt(schedule: Schedule, t: number): number {
-	let value = schedule[0]!.active;
-	for (let i = 1; i < schedule.length && schedule[i]!.from <= t; i++) {
-		const { from, active } = schedule[i]!;
-		// A passage that is cut short by the next stage ends where it has come to.
-		const until = Math.min(t, schedule[i + 1]?.from ?? Infinity);
-		const k = easeInOut((until - from) / PASSAGE);
-		value = k > 1 - 1e-9 ? active : value * (active / value) ** k;
-	}
-	return value;
-}
-
-/** The schedule with another number from a moment on; for visitors who choose it themselves. */
-export const withActive = (schedule: Schedule, t: number, active: number): Schedule => [
-	...schedule.filter((s, i) => i === 0 || s.from < t),
-	{ from: t, active }
-];
-
 // ── The flow ────────────────────────────────────────────────────────────────
 
 /** Metres per second at which units are shown, the same for all of them. */
@@ -108,29 +73,20 @@ export interface Unit {
 
 /** Units of data on their way from the antenna to the devices. */
 export class Flow {
-	readonly schedule: Schedule;
-	/** Metres from the beginning of the line to the device of each rank. */
+	/** Devices that are active, and metres from the beginning of the line to the device of each rank. */
+	readonly active: number;
 	readonly reach: readonly number[];
 	readonly #longest: number;
-	/** Who gets unit 0, 1, 2 …; continued when later ones are asked for. */
-	readonly #deal: number[] = [];
-	#next = 0;
 
-	constructor(schedule: Schedule, reach: readonly number[]) {
-		this.schedule = schedule;
+	constructor(active: number, reach: readonly number[]) {
+		this.active = clamp(Math.floor(active), 1, reach.length);
 		this.reach = reach;
 		this.#longest = Math.max(...reach);
 	}
 
-	/** The device that a unit is for. */
+	/** The device that a unit is for: everybody in turn. */
 	rankOf(unit: number): number {
-		while (this.#deal.length <= unit) {
-			const active = activeAt(this.schedule, this.#deal.length / UNITS_PER_SECOND);
-			const among = clamp(Math.floor(active + 1e-9), 1, this.reach.length);
-			if (this.#next >= among) this.#next = 0;
-			this.#deal.push(this.#next++);
-		}
-		return this.#deal[unit]!;
+		return unit % this.active;
 	}
 
 	/** Units that have entered the aircraft by a moment. The first one enters at 0. */

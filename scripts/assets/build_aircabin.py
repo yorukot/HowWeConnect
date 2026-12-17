@@ -53,7 +53,7 @@ PITCH = 4 * BAY / 3
 ROW_ONE = -7.35
 ROWS = 13
 STORY = 4  # index of the row with the device
-COLUMNS = (-1.99, 0.0, 1.99)  # middle of the groups: port, centre, starboard
+COLUMNS = (-1.96, 0.0, 1.96)  # middle of the groups: port, centre, starboard
 SEAT = 0.4975  # between the middles of neighbouring seats
 # How far each layer is taken away on starboard, from the front of the opening.
 CUT_FLOOR = -9.36
@@ -228,8 +228,9 @@ def layout():
             "crown-systems": cut([0, 2.0, 0], 0, 0.5, 0.2, 0.5, "air ducts and wires above the ceiling"),
             "frames-more": cut([0, 2.4, 0], 0.1, 0.6, 0.3, 0.6, "all frames but those that carry access points and cables"),
             "partition-fore": cut([0, 1.7, 0], 0.5, 1, 0.7, 1, "only if seats in front of the opening are shown"),
+            "partition-aft": cut([0, 1.7, 0], 0.5, 1, 0.7, 1, "stands in the way of a view from the tail"),
         },
-        "wideRule": "A second opening, 0 to 1, that also takes away what `cuts` leaves behind as a stepped section. For the scene in which all seats are seen.",
+        "wideRule": "A second opening, 0 to 1, that also takes away what `cuts` leaves behind as a stepped section. For the scene in which all seats are seen. The frames that carry access points and cables stay. A picture with more seats than the 117 of the opening also needs seats.aircraft.middle and the object cabin-beyond; hide then the aircraft itself, whose opening ends in a wall, and frames, equipment-rails, access-point, antenna-power-unit and the cables. Rows 1 to 22 from the tail are 198 seats.",
         "steps": {
             "floor": CUT_FLOOR,
             "lining": CUT_LINING,
@@ -813,6 +814,8 @@ def lining(M, k0, k1, back=False):
     for k in range(k0, k1):
         x1, x0 = bay(k), bay(k + 1)
         xw = (x0 + x1) / 2
+        if M.level == 0 and not far:
+            q = 10 if abs(xw + 10.21) < 0.7 else 6
         a, b = x0 + (0.002 if k % 2 else 0), x1 - (0.002 if k % 2 == 0 else 0)
         ya, yb = 0.36, 1.09  # part of the wall that holds the window
         hole = reveal(xw, 0.42, 0.62, 0.19, 0.155, q)
@@ -855,7 +858,7 @@ def lining(M, k0, k1, back=False):
         M.quad(lo[1], lo[0], hi[0], hi[1], "pic:grille" if M.level < 2 else "lining-low", (0, 0, -1))
         M.grid([z(y, 0.006) for y in ys[2:]], "shell-dark", (0, 0, -1))
         if k % 2 == 1 and M.level < 2 and k + 1 < N:
-            M.grid([[(x, y, lining_z(x, y) + 0.004) for x in (x0 - 0.02, x0 + 0.02)] for y in steps(TOP_WALL, FLOOR, 0.2)], "joint", (0, 0, -1))
+            M.grid([[(x, y, lining_z(x, y) + 0.004) for x in (x0 - 0.01, x0 + 0.01)] for y in [*steps(TOP_WALL, yb, 0.05)[:-1], *steps(yb, FLOOR, 0.12)]], "joint", (0, 0, -1))
         window(M, xw, q)
         if back:
             lining_back(M, rings, outer, rows, a, b, k, q)
@@ -1218,7 +1221,8 @@ def stringer(M, xs, a):
     if M.level == 2:
         return
     w = np.array([-0.036, -0.018, -0.012, 0.012, 0.018, 0.036]) / 2.94
-    d = np.array([0.0062, 0.0075, 0.036, 0.036, 0.0075, 0.0062])
+    # The shell of the aircraft is a mesh: between its corners it lies up to 11 mm inside the true skin.
+    d = np.array([0.015, 0.0165, 0.041, 0.041, 0.0165, 0.015])
     if M.level:
         w, d = w[[0, 2, 3, 5]], d[[0, 2, 3, 5]]
     for e, deeper in ((True, 0.0), (False, 0.002)):
@@ -1397,7 +1401,7 @@ def layout_places(name):
 
 
 # ── Floor and lower deck ───────────────────────────────────────────────────────
-TRACKS = (-2.44, -1.54, -0.45, 0.45, 1.54, 2.44)
+TRACKS = (-2.41, -1.51, -0.45, 0.45, 1.51, 2.41)
 
 
 def floor_piece(M, x0, x1, z0, z1, edges=""):
@@ -1488,7 +1492,7 @@ def lower_deck(M):
             for k in range(k1):
                 a, b = bay(k + 1) + 0.004, bay(k) - 0.004
                 rows = []
-                for y in np.linspace(y0, y1, n):
+                for y in np.linspace(y0 - 0.1, y1, n):
                     rows.append([rim(x, angle_at(x, y), 0.07 + 0.03 * np.sin(np.pi * (x - a) / (b - a))) for x in a + (b - a) * across])
                 M.grid(rows, "foil", (0, 0, -1), 60)
     y0, y1 = HOLD, FLOOR - 0.015
@@ -1756,7 +1760,7 @@ def seat(M, dz, fine, table=True):
             M.box(0.02, 0.45, 0.3, 0.335, -0.2, 0.2, "graphite", skip="t")
     with M.at(back_frame(dz)):
         # Front: the cushion of the back with darker borders, then the head rest.
-        outline = plan(-0.02, 0.805, 0.452, 0.085, q)
+        outline = plan(-0.02, 0.805, 0.426, 0.085, q)
         if fine:
             pad(M, outline, [(0.012, -0.03), (0, -0.018), (0, 0.016), (0.005, 0.031), (0.016, 0.041), (0.021, 0.0405), (0.026, 0.0435), (0.05, 0.05), (0.1, 0.055), (0.15, 0.056)], ["cloth:seat-side"] * 5 + ["cloth:seat"] * 5)
         elif M.level == 0:
@@ -1766,7 +1770,7 @@ def seat(M, dz, fine, table=True):
         head(M, q, fine)
         if M.level == 2:
             with M.at(np.diag([1.0, -1, 1, 1])):
-                pad(M, plan(0.0, 0.78, 0.43, 0.08, q), [(0, 0.02), (0.015, 0.052)], "shell", 50, False)
+                pad(M, plan(0.0, 0.78, 0.405, 0.08, q), [(0, 0.02), (0.015, 0.052)], "shell", 50, False)
                 M.box(0.5, 0.67, 0.052, 0.0535, -0.135, 0.135, "screen", skip="b")
             return
         rear(M, q, fine, table)
@@ -1797,7 +1801,7 @@ def head(M, q, fine):
 def rear(M, q, fine, table):
     """Back of a seat: shell, screen, table, pocket. Mirrored, so that y points to the rear."""
     with M.at(np.diag([1.0, -1, 1, 1])):
-        outline = plan(0.0, 0.775, 0.425, 0.075, q)
+        outline = plan(0.0, 0.775, 0.402, 0.075, q)
         if fine:
             pad(M, outline, [(0, 0.016), (0, 0.034), (0.004, 0.044), (0.012, 0.0505), (0.022, 0.053)], "shell", 50, False)
         else:
@@ -1811,7 +1815,7 @@ def rear(M, q, fine, table):
         if table:
             folded_table(M, q, fine)
         else:
-            pad(M, plan(0.2, 0.425, 0.395, 0.02, 4), [(0, 0.0535), (0.004, 0.0505)], "shell-dark", 30, False)
+            pad(M, plan(0.2, 0.425, 0.378, 0.02, 4), [(0, 0.0535), (0.004, 0.0505)], "shell-dark", 30, False)
         # Pocket for papers.
         outline = plan(0.015, 0.165, 0.36, 0.03, 2 if not fine else 5)
         pad(M, outline, [(0, 0.05), (0.004, 0.066), (0.03, 0.074)] if M.level == 0 else [(0, 0.05), (0.01, 0.07)], "cloth:seat-side", 60, False)
@@ -1829,12 +1833,12 @@ def rear(M, q, fine, table):
 
 
 def folded_table(M, q, fine):
-    outline = plan(0.2, 0.425, 0.4, 0.022, 4 if fine else 2 if M.level == 0 else 1)
+    outline = plan(0.2, 0.425, 0.382, 0.022, 4 if fine else 2 if M.level == 0 else 1)
     pad(M, outline, [(0, 0.053), (0, 0.064), (0.003, 0.0675)] if fine else [(0, 0.052), (0.003, 0.067)], "unit", 40, False)
     if M.level == 0:
         M.box(0.428, 0.452, 0.053, 0.0665, -0.018, 0.018, "shell-dark", 0.003 if fine else 0)
     if fine:
-        ring = plan(0.212, 0.413, 0.376, 0.016, 4)
+        ring = plan(0.212, 0.413, 0.358, 0.016, 4)
         M.grid([[(a, 0.0677, b) for a, b in ring], [(a, 0.0677, b) for a, b in inset(ring, 0.0016)]], "shell", (0, 1, 0), wrap=True)
 
 
@@ -2053,7 +2057,7 @@ def partition_aft(M):
 
 def cabin_beyond(M):
     """Floor for the rows between the second and the third doors, for the scene with all seats."""
-    xs = steps(FORE + 0.05, 12.8, M.pick(0.61, 1.22, 4))
+    xs = steps(FORE, 12.8, M.pick(0.61, 1.22, 4))
     for a, b, key in ((-2.74, -1.225, "cloth:carpet"), (-1.225, -0.765, "cloth:aisle"), (-0.765, 0.765, "cloth:carpet"), (0.765, 1.225, "cloth:aisle"), (1.225, 2.74, "cloth:carpet")):
         M.grid([[(x, FLOOR, a), (x, FLOOR, b)] for x in xs], key, (0, 1, 0))
     for e in (-1, 1):
@@ -2419,6 +2423,8 @@ def main():
                 own = own + others
         light = 1 - strength * (1 - measure(M, around + own, distance, samples))
         light = np.round(light * 24) / 24
+        if (level == 2 and name.startswith("floor")) or (level and name == "cabin-beyond"):
+            light[:] = light.mean()  # too few corners: the shade of the seats would become blotches
         if name in REPEATED:
             M.v = rest
         if level:

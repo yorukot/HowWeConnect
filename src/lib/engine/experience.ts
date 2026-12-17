@@ -1,21 +1,29 @@
 import { Vector3 } from 'three';
 import { metresPerPixel } from '../world/pose';
 import { EARTH_RADIUS } from '../physics/facts';
+import { presentRemote } from '../remote/state';
 import { inQuarter } from '../travel/place';
 import { geoToUnit } from '../world/math';
 import { COUNTER_AT, SEQUENCE, type SubjectId } from '../tour/sequence';
 import { annotate, type Note } from './annotations';
 import { CABLES } from './cables';
+import { asset } from '$app/paths';
+import { type Details, DETAILS_FILE, loadDetails as loadFacts } from '../space/catalog';
+import type { Pace } from '../space/watch';
 import { loadDetails } from './details';
 import { cablePose } from './framing';
 import { firstView, isTopic, type TopicId, viewOfId } from '../tour/explore';
 import { Director, type Place } from './director';
 import { pick, type Pick } from './picking';
+import { COUNTRY_SET, facePose, groundAt } from '../earth/atlas';
+import { networkAt } from '../divide/graph-explore';
+import { NETWORK_MAP, NETWORK_PICK } from '../tour/network-explore';
 import { DYE, UNIT } from '../stats/field';
 import { fromFloor } from '../stats/floor';
 import type { UnitGroup } from '../stats/plate';
+import type { UiKey } from '../i18n/types';
 import type { Measures } from '../tour/figures';
-import type { Where } from '../tour/step';
+import type { Flat, Side, Where } from '../tour/step';
 import { canPick, isUsers, type Look } from '../tour/looks';
 import type { Box } from '../ui/labels';
 import { type Anchor, makeAnchor } from './actors/units';
@@ -31,13 +39,16 @@ export interface Status {
 	mode: 'explore' | 'tour';
 	/** Current step, or −1 if the tour has not been started. */
 	index: number;
+	/** The finished picture of the step that the tour shows or is on its way to. */
+	stop: number;
 	paused: boolean;
 	autoplay: boolean;
-	/** The current step has finished playing. */
+	/** That picture is there, and the tour waits. */
 	settled: boolean;
 	/** Ids of the texts on show. */
 	cues: string;
-	readout: '' | 'stack' | 'chain';
+	/** Whether the height of the stack and its drives are counted beside it. */
+	readout: boolean;
 	/** The session counter has been introduced and belongs to this view. */
 	counter: boolean;
 	subject: SubjectId;
@@ -50,13 +61,23 @@ export interface Status {
 	view: string;
 	/** What has been chosen in that view, as `name:value` pairs. */
 	choices: string;
+	/** The points of the view are satellites that can be chosen: which one is, how time runs, and whether the camera goes with it. */
+	catalog: boolean;
+	satellite: number;
+	pace: Pace;
+	following: boolean;
+	/** The camera is so near to it that its orbit is out of the picture, and a model may stand there. */
+	close: boolean;
 	/** There is a wider view to go back to. */
 	deeper: boolean;
 	/** What happens in the view has come to its end. */
 	played: boolean;
 	flying: boolean;
-	/** The picture is so dark that text on it has to be light. */
+	/** The picture is so dark that text on it has to be light; `night` if that is the dark of space. */
 	deep: boolean;
+	night: boolean;
+	/** Between paper and the dark of space: a piece of paper would stand out. */
+	dusk: boolean;
 	/** Waiting for assets of the next scene. */
 	waiting: boolean;
 	failed: boolean;
@@ -89,6 +110,24 @@ export interface Tag {
 	box: Box;
 }
 
+export interface Name extends Mark {
+	id: string;
+	/**
+	 * The text of the name. It comes with the place, because the interface may draw a frame once more
+	 * after the scene that it belonged to has been left.
+	 */
+	text: UiKey;
+	/** It can be chosen and leads to another view. */
+	door: boolean;
+	/** It stands on its thing, not on a pole above it. */
+	flat?: Flat;
+	/** It stands beside its thing, at the end of a line to this side, so many times as long as usual. */
+	side?: Side;
+	reach?: number;
+	/** It belongs only to windows of this shape. */
+	on?: 'wide' | 'tall';
+}
+
 /** Figures that change continuously, read by the overlay every frame. */
 export interface Live {
 	notes: Note[];
@@ -97,15 +136,18 @@ export interface Live {
 	drivesAt: (Box | null)[];
 	/** One for each landing of the chosen cable, in the order of its details. */
 	landings: Mark[];
-	/** Names of things in the neighbourhood that are on show, and where the things are. */
-	marks: (Mark & { id: string })[];
+	/** Names of things that are on show, and where the things are. */
+	marks: Name[];
 	drives: number;
-	sticks: number;
-	chains: number;
+	/** 0 where the picture is a diagram. */
 	metresPerPixel: number;
+	/** Some of the Earth is in the picture. */
+	earth: boolean;
 	time: number;
 	/** Numbers beside the scene. */
 	measures: Measures;
+	/** The time on show in a view of the catalogue: seconds after its epoch. */
+	clock: number;
 }
 
 export interface ExperienceOptions {
@@ -144,11 +186,11 @@ export class Experience {
 		landings: [],
 		marks: [],
 		drives: 0,
-		sticks: 0,
-		chains: 1,
 		metresPerPixel: 1,
+		earth: true,
 		time: 0,
-		measures: {}
+		measures: {},
+		clock: 0
 	};
 	readonly #listeners = new AbortController();
 	#frameCost = 0;
@@ -158,8 +200,11 @@ export class Experience {
 		const { canvas } = options;
 		const rect = canvas.getBoundingClientRect();
 		this.director = new Director(rect.width, rect.height);
+		// The tour plays on by itself unless the visitor switches that off.
+		this.director.machine.wantsAutoplay = true;
 		this.director.setReduced(options.reduced);
 		this.director.onCut = () => (this.#cut ??= 'wanted');
+		this.director.locate = (index, clock, out) => this.#stage.satelliteTo(index, clock, out);
 		const tier = options.quality === 'auto' ? initialTier(deviceHints(options.mobile)) : options.quality;
 		this.quality = new AdaptiveQuality(tier, (t) => this.#applyTier(t));
 		this.quality.setting = options.quality;
@@ -240,6 +285,11 @@ export class Experience {
 	}
 
 	start = () => this.#tour(() => this.director.machine.start());
+	/** The tour from its beginning, without what its last part had loaded. */
+	startAgain = () => {
+		this.#stage.releaseDivide();
+		this.start();
+	};
 	next = () => this.#tour(() => this.director.machine.next());
 	previous = () => this.#tour(() => this.director.machine.previous());
 	replay = () => this.#tour(() => this.director.machine.replay());
@@ -255,29 +305,22 @@ export class Experience {
 		this.#after();
 	};
 
-	/** Opens a step directly, for links into the sequence. */
-	goTo = (index: number) =>
-		this.#tour(() => {
-			const { machine } = this.director;
-			machine.start();
-			for (let i = 0; i < index; i++) machine.next();
-		});
+	/** Plays a step from its beginning, or shows one of its pictures at once. */
+	goTo = (index: number, stop?: number) => this.#tour(() => this.director.machine.go(index, stop));
 
 	visit = (place: Place) => {
 		this.#want(
 			place === 'drive'
 				? ['site']
-				: place === 'chain'
-					? ['chain']
-					: place === 'system'
-						? ['moon']
-						: place === 'plates'
-							? ['site', 'units']
-							: place === 'users'
-								? ['site', 'units', 'users']
-								: isTopic(place)
-									? firstView(place).packs
-									: []
+				: place === 'system'
+					? ['moon']
+					: place === 'plates'
+						? ['site', 'units']
+						: place === 'users'
+							? ['site', 'units', 'users']
+							: isTopic(place)
+								? firstView(place).packs
+								: []
 		);
 		this.#command(() => {
 			this.#choose(-1);
@@ -295,7 +338,47 @@ export class Experience {
 	};
 	back = () => this.#command(() => this.director.back());
 	choose = (id: string, value: number) => this.#command(() => this.director.choose(id, value));
+
+	/** Opens the map of networks of Explore (`tour/network-explore.ts`), from the tour or from anywhere in Explore. */
+	exploreNetwork = () => this.open(NETWORK_MAP);
+	/** In the map of networks: chooses one by its row, or none with −1; `go` takes the camera to it. */
+	pickNetwork = (row: number, go = false) => this.#command(() => this.director.choose(NETWORK_PICK, row, go));
+	/** In the map of networks: the row of the network under a point of the window, or −1. */
+	networkAt(x: number, y: number, reach: number): number {
+		const { director } = this;
+		if (director.topic !== 'networks' || director.flying) return -1;
+		return networkAt(this.#stage.view, director.layers.divide.graph, x, y, reach);
+	}
 	replayView = () => this.#command(() => this.director.replayView());
+
+	#facts: Promise<Details> | null = null;
+	/** Names and data of all satellites. They are only loaded when somebody looks at the satellites. */
+	satellites = (): Promise<Details> => {
+		const sky = this.#stage.catalogue;
+		if (!sky) return Promise.reject(new Error('the catalogue is not loaded'));
+		return (this.#facts ??= loadFacts(asset(DETAILS_FILE as Parameters<typeof asset>[0]), sky).catch(
+			(error: unknown) => {
+				this.#facts = null;
+				throw error;
+			}
+		));
+	};
+
+	/** Which moment the catalogue is from, and how far around it one can go; null while it is not loaded. */
+	get catalogue(): { readonly epoch: number; readonly window: number } | null {
+		return this.#stage.catalogue;
+	}
+
+	/** Goes to one satellite of the catalogue; −1 lets it go, and `home` then returns to all of them. */
+	pickOut = (index: number, home = true) => this.#command(() => this.director.pickOut(index, home));
+	follow = (on: boolean) => this.#command(() => (this.director.watch.following = on));
+	run = (pace: Pace) => this.#command(() => this.director.watch.run(pace));
+	seek = (clock: number) => this.#command(() => this.director.watch.seek(clock));
+
+	/** The satellite under a point of the window, or −1. */
+	satelliteAt(x: number, y: number, reach: number): number {
+		return this.director.view?.catalog && !this.director.flying ? this.#stage.satelliteAt(x, y, reach) : -1;
+	}
 
 	/** The name in the picture that belongs to a point of the window. */
 	doorAt(x: number, y: number, reach: number): string | null {
@@ -304,7 +387,7 @@ export class Experience {
 		let id: string | null = null;
 		for (const mark of this.#live.marks) {
 			const away = Math.hypot(mark.x - x, mark.y - y);
-			if (mark.visible && away < best) [best, id] = [away, mark.id];
+			if (mark.door && mark.visible && away < best) [best, id] = [away, mark.id];
 		}
 		return id;
 	}
@@ -430,6 +513,7 @@ export class Experience {
 		if (this.director.machine.state.mode === 'tour' || this.director.flying) this.director.take();
 		this.director.held = true;
 		this.director.controls.dragging = true;
+		this.director.turning();
 		this.director.controls.drag(dx, dy, dt, this.director.pose);
 		this.#after();
 	}
@@ -450,6 +534,7 @@ export class Experience {
 	nudge(yaw: number, pitch: number): void {
 		this.#framed = false;
 		this.director.held = true;
+		this.director.turning();
 		this.director.controls.nudge(yaw, pitch);
 		this.#after();
 	}
@@ -461,11 +546,32 @@ export class Experience {
 			s.mode === 'tour' ||
 			this.director.topic !== null ||
 			this.director.controls.subject !== 'earth' ||
-			this.director.pose.dist > 1.2e8
+			this.director.pose.dist > 1.2e8 ||
+			// Hidden cables, and their cities, cannot be chosen.
+			this.director.world.activity < 0.05
 		)
 			return null;
-		return pick(this.#stage.view, this.#stage.satellites.list, x, y, reach);
+		const few = this.director.world.satellites > 0.05 ? this.#stage.satellites.list : [];
+		return pick(this.#stage.view, few, x, y, reach);
 	}
+
+	/** At the Earth home: the latitude and longitude under a point of the window, if the Earth is there. */
+	groundAt(x: number, y: number): { lat: number; lon: number } | null {
+		const s = this.director.machine.state;
+		if (!this.#ready || s.mode === 'tour' || this.director.topic !== null) return null;
+		return this.director.controls.subject === 'earth' ? groundAt(this.#stage.view, x, y) : null;
+	}
+
+	/** At the Earth home: turns the globe to a point, with what is switched on there (`earth/atlas.ts`). */
+	face = (lat: number, lon: number) =>
+		this.#command(() => this.director.show(facePose(this.director.frame, this.director.pose, lat, lon)));
+
+	/** The Earth home with its countries colored: by Internet use, unless one of their colorings is on already. */
+	exploreCountries = () =>
+		this.#command(() => {
+			this.#choose(-1);
+			this.director.visitHome((on) => (on[COUNTRY_SET.id] ? on : { ...on, [COUNTRY_SET.id]: 1 }));
+		});
 
 	resize(width: number, height: number): void {
 		if (!width || !height) return;
@@ -514,7 +620,10 @@ export class Experience {
 			if (next) for (const pack of next.packs) if (!this.#stage.has(pack)) this.#preload(pack);
 		} else {
 			const view = director.view;
+			const waited = this.#waiting;
 			this.#waiting = !this.#failed && view !== null && !this.#want(view.packs);
+			if (view?.catalog) director.watch.span = this.#stage.catalogue?.window ?? Infinity;
+			if (waited && !this.#waiting) this.director.arrived();
 		}
 
 		const held = this.#covered || this.#waiting;
@@ -545,31 +654,52 @@ export class Experience {
 		this.#stage.render(pose, world, layers, dt, this.#clock, exhibit.field, exhibit.opacity);
 		const live = this.#live;
 		annotate(this.#stage.view, world, frame.portrait, live.notes);
+		// "Earth" and "Moon" belong to the first part. Later ones look from as far, at something else.
+		if (presentRemote(layers.remote) || layers.space.night > 0.01)
+			for (const note of live.notes) note.opacity = 0;
 		const { view } = this.#stage;
 		live.landings = this.#landings.map((at) => {
 			view.project(at, _p);
 			return { x: _p.x, y: _p.y, visible: _p.z > 0 && !view.behindEarth(at) };
 		});
 		const { marks, doors } = this.director;
-		const names = doors.length ? doors.map(({ to, at }) => ({ id: to, at })) : marks;
-		live.marks = names.map(({ id, at }) => {
-			if (!this.#where(at, _q)) return { id, x: 0, y: 0, visible: false };
+		// Those that lead to other views come first, and so find room first.
+		const names: typeof marks = [...doors.map(({ to, at }) => ({ id: to, at })), ...marks];
+		// The others are those of the part of the tour to which the topic of the view belongs.
+		const part = this.director.topic ?? this.director.step?.chapter;
+		live.marks = names.map(({ id, at, flat, side, reach, on }, i) => {
+			const door = i < doors.length;
+			const text = `${door ? 'view' : part}.${id}` as UiKey;
+			const name = { id, text, door, flat, side, reach, on };
+			_q.set(0, 0, 0);
+			const there = this.#where(at, _q);
+			// What has just gone may still say where it was, so that its name can fade at its side.
+			if (!there && _q.lengthSq() === 0) return { ...name, x: 0, y: 0, visible: false };
 			view.project(_q, _p);
 			// Near the ground nothing is far enough away to lie behind the horizon.
 			const hidden = view.dist > 1e5 && view.behindEarth(_q);
-			return { id, x: _p.x, y: _p.y, visible: _p.z > 0 && !hidden };
+			return { ...name, x: _p.x, y: _p.y, visible: there && _p.z > 0 && !hidden };
 		});
 		const { tags } = exhibit;
 		live.drivesAt = tags.length ? this.#drivesOnScreen() : [];
 		live.tags = this.#tags(tags, live.drivesAt);
 		live.drives = world.drives;
-		live.sticks = world.sticks;
-		live.chains = world.chains;
 		// Looking at the globe, the scale is that of the ground in the middle, not of the plane behind it.
 		const ground = pose.focus.lengthSq() < 1 && pose.dist > EARTH_RADIUS ? EARTH_RADIUS : 0;
 		live.metresPerPixel = metresPerPixel(pose.dist - ground, frame.height);
+		// A diagram has no scale, nor has the drawing of light in glass; the opened coast is drawn steeper than it is.
+		const { water } = layers.ocean;
+		const { presence, quiet } = layers.interconnect;
+		const drawn =
+			Math.max(presence, quiet) > 0.3 ||
+			layers.space.links.lanes > 0.05 ||
+			layers.divide.addresses.presence > 0.3 ||
+			layers.divide.graph.presence > 0.3;
+		if (drawn || water.presence * water.cut > 0.05) live.metresPerPixel = 0;
+		live.earth = view.earthInSight;
 		live.time = time;
 		live.measures = this.director.measures;
+		live.clock = layers.space.clock;
 		this.#o.onLive(live);
 	}
 
@@ -641,13 +771,24 @@ export class Experience {
 		const { director } = this;
 		const s = this.#scheduler;
 		const on = this.#ready && !this.#covered && !this.#lost;
-		const orbiting = director.subject === 'earth' && director.pose.dist < 1.2e8;
-		s.setLane('interaction', on && director.controls.active && director.machine.state.mode === 'explore');
-		s.setLane('transition', on && (director.transitioning || this.#waiting || this.#stage.fading));
+		const watch = director.view?.catalog ? director.watch : null;
+		const orbiting =
+			(director.subject === 'earth' && director.pose.dist < 1.2e8) ||
+			(watch !== null && watch.pace > 0) ||
+			director.running;
+		const along = watch !== null && watch.following && watch.pace > 1;
+		s.setLane(
+			'interaction',
+			on && (director.controls.active || along) && director.machine.state.mode === 'explore'
+		);
+		s.setLane(
+			'transition',
+			on && (director.transitioning || this.#waiting || this.#stage.fading || (watch?.fading ?? false))
+		);
 		s.setLane('demo', on && director.demonstrating);
 		// Satellites and the slow turn of the globe; a still picture needs no frames at all.
-		s.setLane('passive', on && orbiting && !director.reduced);
-		// Text cues and reduced-motion stills still need the clock.
+		s.setLane('passive', on && orbiting && (!director.reduced || (watch?.pace ?? 0) > 0));
+		// Text cues and the rests of automatic playback need the clock.
 		s.setLane(
 			'decorative',
 			on &&
@@ -659,22 +800,24 @@ export class Experience {
 
 	#describe(): Status {
 		const { director } = this;
-		const { mode, index, paused, autoplay } = director.machine.state;
+		const { mode, index, stop, paused, autoplay } = director.machine.state;
 		const step = director.step;
 		const t = director.time;
+		const { arriving } = director.machine;
 		const cues =
-			mode === 'tour' && step
+			mode === 'tour' && step && !arriving
 				? step.cues.filter((c) => t >= c.from && (c.to === undefined || t < c.to)).map((c) => c.id)
 				: [];
 		return {
 			ready: this.#ready,
 			mode,
 			index,
+			stop,
 			paused,
 			autoplay,
 			settled: mode === 'tour' && !!step && !director.machine.animating && !paused,
 			cues: cues.join(' '),
-			readout: mode === 'tour' && step?.readout && t >= step.readout.from ? step.readout.kind : '',
+			readout: mode === 'tour' && !arriving && step?.readout !== undefined && t >= step.readout.from,
 			counter: this.#counterShown(mode, index, t),
 			subject: director.subject,
 			cable: this.#cable,
@@ -684,10 +827,17 @@ export class Experience {
 			choices: Object.entries(director.choices)
 				.map(([id, value]) => `${id}:${value}`)
 				.join(' '),
+			catalog: director.view?.catalog ?? false,
+			satellite: director.view?.catalog ? director.watch.chosen : -1,
+			pace: director.watch.pace,
+			following: director.watch.following,
+			close: director.watch.guest >= 0 && director.pose.dist < 2e4,
 			deeper: director.deeper,
 			played: !director.flying && !director.demonstrating,
 			flying: director.flying,
 			deep: Math.max(director.layers.ocean.shade, director.layers.space.night) > 0.5,
+			night: director.layers.space.night > 0.5,
+			dusk: Math.abs(director.layers.space.night - 0.5) < 0.48,
 			waiting: this.#waiting,
 			failed: this.#failed,
 			tier: this.quality.tier,
@@ -706,7 +856,8 @@ export class Experience {
 			if (here) this.#counterKnown = true;
 			return here;
 		}
-		return this.#counterKnown && this.director.subject === 'earth' && this.#cable < 0;
+		const { subject, topic } = this.director;
+		return this.#counterKnown && subject === 'earth' && topic === null && this.#cable < 0;
 	}
 
 	#publish(): void {

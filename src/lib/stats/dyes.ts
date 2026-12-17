@@ -3,8 +3,8 @@
  * and leave the surface itself alone.
  *
  * Colour is rationed. The three largest families of a table get a clear hue, the next few a
- * greyed one, and everything smaller the same blue-grey, because names and places tell those
- * apart better than a rainbow would. What a table leaves unnamed stays plain metal, however
+ * greyed one, and everything smaller a blue-grey, dark, middle and light in turn, because names
+ * and places tell those apart better than a rainbow would. What a table leaves unnamed stays plain metal, however
  * much of it there is. A family keeps its hue in every scene and on both networks, and its
  * members are lighter and darker shades of it.
  *
@@ -45,7 +45,7 @@ export function dye(hex: string, strength = 1, haze = 0): number[] {
 	return out;
 }
 
-/** Order in which hues are handed out; every family beyond it takes the last one. */
+/** Order in which hues are handed out; every family beyond it takes a shade of the last one. */
 export const ORDER: readonly Family[] = ['indigo', 'copper', 'teal', 'ochre', 'plum', 'slate'];
 
 /**
@@ -58,8 +58,11 @@ export function dyeFamilies(
 ): Map<string, string> {
 	const out = new Map<string, string>();
 	families.forEach((members, f) => {
-		const shades = DYES[order[Math.min(f, order.length - 1)]!];
-		members.forEach((id, i) => out.set(id, shades[Math.min(i, shades.length - 1)]!));
+		const last = order.length - 1;
+		const shades = DYES[order[Math.min(f, last)]!];
+		members.forEach((id, i) =>
+			out.set(id, shades[f > last ? (f - last + i) % shades.length : Math.min(i, shades.length - 1)]!)
+		);
 	});
 	return out;
 }

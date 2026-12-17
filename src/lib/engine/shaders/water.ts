@@ -13,6 +13,7 @@
 import { Color, Material, Matrix3, Matrix4, Vector2, Vector3, Vector4 } from 'three';
 import {
 	clarityAt,
+	DARKEST,
 	FROM_ABOVE,
 	GREEN_LEFT,
 	type Rgb,
@@ -22,7 +23,7 @@ import {
 	VEIL_LEFT,
 	WATER_COLOR
 } from '../../ocean/optics';
-import { BLOCK, fromEarth, WAY } from '../../ocean/way';
+import { BLOCK, blockFor, fromEarth, SHORE, WAY } from '../../ocean/way';
 import { DEG, lerp, saturate, smoothstep } from '../../world/math';
 import { FOV_DEG } from '../../world/pose';
 import { color } from '../palette';
@@ -64,7 +65,12 @@ const CHOP = [
 ] as const;
 
 /** The low waves on the beach: seconds from one to the next, and metres that they run up on average. */
-const SURF = { beat: 12.5, reach: 3.1 } as const;
+const SWASH = { beat: 12.5, reach: 3.1 } as const;
+
+/** How many times less far one sees near the beach than in the open sea: in the water, and from the air. */
+const TURBID = [3.4, 10] as const;
+/** Share of that which is sand, and has no color of its own. */
+const SANDY = 0.6;
 
 /** Height and reach of the lamp against the distance of the camera from its subject. */
 const LAMP_AT = new Vector3(-0.3, 0.62, -0.5);
@@ -108,26 +114,36 @@ export type WaterUniforms = ReturnType<typeof waterUniforms>;
 
 const _m4 = new Matrix4();
 const _v = new Vector3();
+const _w = new Vector3();
 
 /** Call once a frame, before the actors that use these numbers. */
 export function setWater(u: WaterUniforms, view: View, sea: Sea, time = 0): void {
 	const eye = fromEarth(view.position, u.uEye.value);
 	u.uToWay.value.setFromMatrix4(_m4.makeRotationFromQuaternion(WAY.quat)).transpose();
 	u.uMetre.value = view.nearUnit;
-	// Into the stirred water of the beach one does not see far from the air.
-	const clear = clarityAt(view.dist * view.lens) / lerp(1, 9, smoothstep(0, 1.2, eye.y) * (1 - sea.cut));
-	u.uSight.value.fromArray(SIGHT_LOSS as unknown as number[]).divideScalar(clear);
-	u.uSightUp.value.fromArray(SIGHT_LOSS as unknown as number[]).divideScalar(Math.min(clear, clarityAt(8)));
+	// The water of the beach is stirred: one does not see far in it, and least from the air.
+	const stirred =
+		eye.y > 0
+			? lerp(TURBID[0], TURBID[1], smoothstep(0, 1.2, eye.y))
+			: lerp(1, TURBID[0], smoothstep(-40, -5, eye.y));
+	const clear = clarityAt(view.dist * view.lens) / lerp(stirred, 1, sea.cut);
+	// Sand in the water takes all colors, not the red first.
+	const gray = SANDY * smoothstep(-45, -3, eye.y) * (1 - sea.cut);
+	const loss = _v.fromArray(SIGHT_LOSS as unknown as number[]);
+	loss.lerp(_w.setScalar((loss.x + loss.y + loss.z) / 3), gray);
+	u.uSight.value.copy(loss).divideScalar(clear);
+	u.uSightUp.value.copy(loss).divideScalar(Math.min(clear, clarityAt(8)));
 	u.uCut.value = cutAt(sea.cut);
 	if (sea.cut > 0.001) {
 		// While it closes, its ends move out of the picture.
-		const grow = 1 / (sea.cut * sea.cut);
-		const [middle, half] = [(BLOCK.from + BLOCK.to) / 2, ((BLOCK.to - BLOCK.from) / 2) * grow];
-		u.uBlock.value.set(middle - half - eye.x, middle + half - eye.x, 1, BLOCK.back * grow);
+		const grow = 1 / sea.cut ** 4;
+		const { from, to, back } = blockFor(view.width < 0.95 * view.height);
+		const [middle, half] = [(from + to) / 2, ((to - from) / 2) * grow];
+		u.uBlock.value.set(middle - half - eye.x, middle + half - eye.x, 1, back * grow);
 	} else u.uBlock.value.set(0, 0, 0, 0);
 	// From higher up one sees farther. The opened block is a drawing without air.
-	u.uHaze.value.set(Math.max(90, 50 * eye.y), 1 - smoothstep(0, 1, sea.cut));
-	u.uSurf.value = time / SURF.beat;
+	u.uHaze.value.set(Math.max(9, 50 * eye.y), 1 - smoothstep(0.8, 1, sea.cut));
+	u.uSurf.value = time / SWASH.beat;
 	u.uShown.value.fromArray(SHOWN_LOSS as unknown as number[]).multiplyScalar(lerp(1, 0.2, sea.cut));
 	u.uPresence.value = sea.presence;
 	u.uPaperShare.value = sea.paper;
@@ -167,6 +183,20 @@ export function setRays(view: View, toWay: Matrix3, middle: Vector3, across: Vec
 		.addScaledVector(up, -2 * view.shiftY);
 }
 
+/**
+ * `float seaShift(float x, float z)`: what `fromShore` in way.ts adds to x, because the line of the
+ * beach does not lie square to the way. Places in metres of the way.
+ */
+export const SEA_SHIFT = /* glsl */ `
+#ifndef SEA_SHIFT
+#define SEA_SHIFT
+float seaShift(float x, float z) {
+	float shift = ${SHORE.turn.toFixed(3)} * z * (1.0 - smoothstep(${SHORE.from.toFixed(1)}, ${SHORE.to.toFixed(1)}, x));
+	return shift < 0.0 ? max(shift, min(x, ${SHORE.plain.toFixed(1)}) - x) : shift;
+}
+#endif
+`;
+
 const v3 = (c: Rgb) => `vec3(${c.map((x) => x.toFixed(6)).join(', ')})`;
 
 /**
@@ -183,11 +213,13 @@ const v3 = (c: Rgb) => `vec3(${c.map((x) => x.toFixed(6)).join(', ')})`;
  * - `vec3 toScreen(vec3 linear)`: from light to the values of the screen.
  */
 export const WATER = /* glsl */ `
+${SEA_SHIFT}
 uniform vec3 uEye, uSight, uSightUp, uPaper, uShown;
 uniform float uCut, uPresence, uPaperShare, uPixel;
 uniform vec4 uLamp, uLampTo, uMiddle, uBlock;
 const vec3 WATER_COLOR = ${v3(WATER_COLOR)};
 const float FOOT = ${BLOCK.foot.toFixed(1)};
+const vec3 DARKEST = ${v3(DARKEST)};
 const float FROM_ABOVE = ${FROM_ABOVE.toFixed(3)};
 const vec3 LEFT = vec3(${RED_LEFT.toFixed(3)}, ${GREEN_LEFT.toFixed(3)}, 0.0);
 const vec3 VEIL_LEFT = ${v3(VEIL_LEFT)};
@@ -226,7 +258,7 @@ vec3 waterLight(float depth, float down, float s, vec3 sight) {
 	vec3 light = exp(-uShown * depth) * gathered(sight + uShown * down, s);
 	vec3 blue = exp(-uShown.b * depth) * gathered(sight + uShown.b * down, s);
 	// More light comes from above than from the side, and least from below.
-	return WATER_COLOR * sight * mix(light, blue, VEIL_LEFT) * exp(-FROM_ABOVE * down);
+	return DARKEST * (1.0 - exp(-sight * s)) + WATER_COLOR * sight * mix(light, blue, VEIL_LEFT) * exp(-FROM_ABOVE * down);
 }
 vec3 sightOn(float up) { return mix(uSight, uSightUp, smoothstep(0.0, 0.25, up)); }
 /** Distances between which a line of sight of length s is under water. */
@@ -257,20 +289,20 @@ vec3 submerged(vec3 shaded, vec3 p, vec3 n) {
 }
 uniform vec4 uChop[${CHOP.length}];
 float dapple(vec2 d, float depth, float grain) {
-	float bend = 0.254 * min(depth, 5.0);
+	float bend = 0.254 * min(depth * 1.7, 11.0);
 	float a = 0.0, b = 0.0, c = 0.0;
 	for (int i = 0; i < ${CHOP.length}; i++) {
 		vec4 w = uChop[i];
 		float k = length(w.xy);
 		// Every ripple is a lens; deeper down only the long ones still draw a picture.
-		float h = w.z / k * cos(dot(w.xy, d) + w.w) * exp(-0.035 * k * depth) * (1.0 - smoothstep(0.5, 1.6, grain * k));
+		float h = w.z / k * cos(dot(w.xy, d) + w.w) * exp(-0.028 * k * depth) * (1.0 - smoothstep(0.35, 1.3, grain * k));
 		a -= h * w.x * w.x;
 		b -= h * w.y * w.y;
 		c -= h * w.x * w.y;
 	}
 	float area = (1.0 + bend * a) * (1.0 + bend * b) - bend * bend * c * c;
 	float light = 1.0 / max(abs(area), 0.32);
-	return 1.0 + (min(light, 2.6) - 1.12) * 0.34 * exp(-depth / 11.0) * smoothstep(0.1, 0.9, depth);
+	return 1.0 + (min(light, 2.3) - 1.1) * 0.72 * exp(-depth / 17.0) * smoothstep(0.1, 0.9, depth);
 }
 /** Outside the opened block, 0 to 1. Its edges are as sharp as one pixel. */
 float beyondBlock(vec3 p) {
@@ -278,7 +310,8 @@ float beyondBlock(vec3 p) {
 	float s = length(p), pixel = uPixel * s;
 	float ends = max(uBlock.x - p.x, p.x - uBlock.y) / (pixel * 1.4);
 	float back = (uCut - uEye.z - p.z - uBlock.w) * max(abs(p.y) / s, 0.03) / pixel;
-	float foot = (FOOT - uEye.y - p.y) / pixel;
+	// Nothing shows under the foot, also where its edge covers a part of a pixel.
+	float foot = (FOOT - uEye.y - p.y) / pixel + 2.0;
 	return clamp(max(max(ends, back), foot) + 0.5, 0.0, 1.0);
 }
 /** What the air leaves of a place over the sea: 0 all of its colour, towards 1 only paper. */
@@ -289,12 +322,12 @@ float paperAt(vec3 p) {
 	return smoothstep(0.0, 1.0, clamp(uPaperShare * 1.9 - 0.9 * (1.0 - away), 0.0, 1.0));
 }
 float gone(vec3 p) {
-	float paper = paperAt(p);
-	if (uBlock.z <= 0.0) return paper;
-	// What lies in the water ends where one looks into it, not where it is itself.
+	if (uBlock.z <= 0.0) return paperAt(p);
+	// What lies in the water of the block ends where one looks into it, not where it is itself.
 	float s = length(p);
 	vec2 w = wetPart(p / s, s);
-	return max(paper, beyondBlock(w.y > w.x ? p * (w.x / s) : p));
+	if (w.y > w.x) p *= w.x / s;
+	return max(paperAt(p), beyondBlock(p));
 }
 vec3 toScreen(vec3 linear) {
 	vec3 c = clamp(linear, 0.0, 1.0);
@@ -312,7 +345,7 @@ vec3 toScreen(vec3 linear) {
  * Two low waves follow each other. Each comes in as a thin line of foam, runs up the sand and
  * drains back, and the farthest place that it has reached stays marked for a while.
  */
-export const SHORE = /* glsl */ `
+export const SURF = /* glsl */ `
 uniform float uSurf;
 float chanceOf(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float softly(float x, float y) {
@@ -335,6 +368,7 @@ float threads(vec2 p) {
 }
 vec4 surfAt(vec2 d, vec2 grain) {
 	float x = uEye.x + d.x, z = uEye.z + d.y;
+	x += seaShift(x, z);
 	if (x > 26.0 || x < -14.0) return vec4(0.0, 0.0, x < 0.0 ? 0.0 : 1.0, 9.0);
 	float foam = 0.0, film = 0.0, run = 9.0;
 	float uneven = softly(z / 2.3, 3.0) - 0.5, small = softly(z / 0.52, 9.0) - 0.5;
@@ -342,10 +376,10 @@ vec4 surfAt(vec2 d, vec2 grain) {
 	for (int i = 0; i < 2; i++) {
 		float turn = uSurf + float(i) * 0.5 + 0.16 * softly(z / 13.0, 5.0 + float(i));
 		float n = floor(turn), t = turn - n, own = chanceOf(vec2(n, float(i) * 7.0 + 3.0));
-		float reach = ${SURF.reach.toFixed(2)} * (0.72 + 0.5 * own) + 2.2 * (softly(z / 7.1 + own * 40.0, n * 3.0) - 0.5) + 0.8 * uneven + 0.22 * small;
+		float reach = ${SWASH.reach.toFixed(2)} * (0.72 + 0.5 * own) + 2.2 * (softly(z / 7.1 + own * 40.0, n * 3.0) - 0.5) + 0.8 * uneven + 0.16 * small;
 		// It comes in, runs up and drains back.
 		float front = t < 0.45 ? mix(17.0, 0.4, sqrt(t / 0.45)) + 1.6 * uneven + 0.3 * small
-			: mix(0.4 + 1.6 * uneven * (1.0 - smoothstep(0.45, 0.6, t)), -reach, sin(1.5708 * min((t - 0.45) / 0.21, 1.0)) * (1.0 - smoothstep(0.68, 0.99, t)));
+			: mix(0.4 + (1.6 * uneven + 0.3 * small) * (1.0 - smoothstep(0.45, 0.6, t)), -reach, sin(1.5708 * min((t - 0.45) / 0.21, 1.0)) * (1.0 - smoothstep(0.68, 0.99, t)));
 		float there = smoothstep(0.1, 0.4, t) * (1.0 - smoothstep(0.66, 0.9, t));
 		float wide = mix(0.16, 0.75, smoothstep(0.3, 0.62, t)) * (0.6 + 0.8 * softly(z / 1.1, n + 2.0));
 		float behind = x - front;

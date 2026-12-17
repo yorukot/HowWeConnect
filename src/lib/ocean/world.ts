@@ -10,16 +10,28 @@ import network from '../data/network.json';
 import { CABLES, type Cable } from '../engine/cables';
 import { type Atlas, atlasOf } from './atlas';
 import { Line } from './course';
+import { timesEquator } from './lengths';
 import { PACIFIC_CABLE, PACIFIC_COURSE, PACIFIC_LINE } from './pacific';
-import { standingOf, type Told, type Whole, wholeOf } from './records';
+import { drawnLength } from './regions';
+import { standingOf, type Told, type Whole, wholeLength, wholeOf } from './records';
 
 /** The longest system, see research/submarine-cable-records. */
 export const LONGEST = '2africa';
+
+/** Countries on its way that are named in the picture: the id of the text, and the name in the data. */
+export const NAMED = [
+	['portugal', 'Portugal'],
+	['nigeria', 'Nigeria'],
+	['south-africa', 'South Africa'],
+	['india', 'India']
+] as const;
 
 /** A system with its way from its beginning to its farthest end. */
 export interface Shown extends Whole {
 	told: Told | undefined;
 	line: Line;
+	/** How often the complete system goes round the equator, by its length as published. */
+	trips: number;
 }
 
 let details: readonly Told[] | null = null;
@@ -52,7 +64,8 @@ export function systemCalled(id: string): Shown | null {
 		if (cable) {
 			const told = toldOf(cable);
 			const whole = wholeOf(cable, told);
-			found = { ...whole, told, line: new Line(whole.course, whole.course.farthest) };
+			const trips = timesEquator(wholeLength(told, drawnLength(whole.course) * 6371));
+			found = { ...whole, told, trips, line: new Line(whole.course, whole.course.farthest) };
 		} else found = null;
 		systems.set(id, found);
 	}

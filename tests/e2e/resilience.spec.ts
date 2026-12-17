@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { finish, inked, open, state, stats } from './helpers';
+import { finish, inked, nextStep, open, state, stats, where } from './helpers';
 
 test('draws nothing when nothing changes, and nothing in a hidden tab', async ({ page }) => {
 	await open(page);
 	await page.getByTestId('start').click();
-	await page.getByTestId('next').click();
+	await nextStep(page);
 	await finish(page);
 	await page.waitForTimeout(700);
 	const still = await stats(page);
@@ -40,7 +40,7 @@ test('limits the resting globe to 24 frames per second', async ({ page }) => {
 test('recovers the same scene after the graphics context is lost', async ({ page }) => {
 	await open(page);
 	await page.getByTestId('start').click();
-	await page.getByTestId('next').click();
+	await nextStep(page);
 	await finish(page);
 	const before = await inked(page);
 	await page.evaluate(() => {
@@ -62,7 +62,8 @@ test('says so when a scene cannot be loaded, and tries again', async ({ page }) 
 	await page.route(/models\/hdd/, (route) => (blocked ? route.abort() : route.continue()));
 	await open(page);
 	await page.getByTestId('start').click();
-	await page.getByTestId('next').click();
+	// Into the step of the drive, which cannot be loaded: its index changes only once it is there.
+	await nextStep(page, undefined, false);
 	const notice = page.getByRole('alert');
 	await expect(notice).toBeVisible();
 	blocked = false;
@@ -95,19 +96,21 @@ test.describe('with reduced motion', () => {
 		const resting = await stats(page);
 		expect(resting.limit).toBe(0);
 		await page.getByTestId('start').click();
-		await page.getByTestId('next').click();
-		await page.getByTestId('next').click();
+		await nextStep(page);
+		await nextStep(page);
+		// Through every picture of the stack; each is there at once, and nothing grows between them.
 		const seen = new Set<number>();
-		await expect
-			.poll(
-				async () => {
-					seen.add(Math.round(10 ** (await page.evaluate(() => window.hwc.director.world.drives))));
-					return (await state(page)).settled;
-				},
-				{ timeout: 90_000, intervals: [300] }
-			)
-			.toBe(true);
-		expect([...seen].filter((n) => n > 1).length).toBeLessThanOrEqual(9);
+		const look = async () => {
+			seen.add(Math.round(10 ** (await page.evaluate(() => window.hwc.director.world.drives))));
+			return (await state(page)).settled;
+		};
+		const { stops } = await where(page);
+		for (let stop = 0; stop < stops; stop++) {
+			if (stop) await page.getByTestId('next').click();
+			await expect.poll(async () => (await where(page)).stop).toBe(stop);
+			await expect.poll(look, { timeout: 90_000, intervals: [300] }).toBe(true);
+		}
+		expect([...seen].filter((n) => n > 1).length).toBeLessThanOrEqual(stops);
 		expect(seen).toContain(1_000_000_000);
 	});
 });

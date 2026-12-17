@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { accent } from '../support/pseudo';
 import {
 	arrive,
@@ -10,14 +10,19 @@ import {
 	drives,
 	everySentence,
 	foreign,
+	go,
 	goTo,
 	holdings,
+	hurry,
+	idsOf,
+	lines,
 	look,
-	names,
+	nextStep,
 	open,
 	part,
-	place,
+	pictureAt,
 	pose,
+	previousStep,
 	pseudo,
 	rest,
 	resume,
@@ -26,45 +31,20 @@ import {
 	settled,
 	state,
 	stats,
-	type Telling,
+	tab,
+	telling,
 	thereAndBack,
+	toldAt,
 	uncatalogued,
 	untidy,
 	watchLoops,
 	whole
 } from './helpers';
 
-const STEPS: Telling = [
-	['sample', ['Imagine 100 GB of mobile downloads.', 'Each drive now represents 1% of that data.'], []],
-	[
-		'streaming',
-		['Nearly two-thirds of those downloads are streaming.', '64%', 'Most of it is watched on demand.'],
-		['57% On-demand streaming', '7% Live streaming']
-	],
-	[
-		'remaining',
-		['And the remaining 36 GB?', 'Messaging accounts for just 2%.'],
-		['57% On-demand streaming', '11% File delivery', '1.8% Messaging', '1.2% Voice calls', '10% Other']
-	],
-	[
-		'apps',
-		['Three apps account for more than a third of the downloads in this sample.', '39%'],
-		['15% YouTube', '13% Facebook', '11% TikTok', '5% Netflix']
-	],
-	[
-		'companies',
-		['Apps from just three companies account for nearly half of the downloads in this sample.', '45%'],
-		['19% Meta', '15% Alphabet', '11% ByteDance']
-	],
-	[
-		'networks',
-		['And social media takes a larger share on mobile networks.'],
-		['34% Social media', '17% Social media']
-	],
-	['asking', ['We’ve seen what travels across the Internet.', 'But who is actually using it?'], []]
-];
-const IDS = STEPS.map(([id]) => id);
-const linesOf = (id: string) => [...STEPS.find((s) => s[0] === id)![1]!];
+const CHAPTER = 'online';
+/** The page says what belongs to the end of this step. */
+const said = async (page: Page, id: string) =>
+	expect.poll(() => sentences(page)).toEqual(lines((await toldAt(page, CHAPTER, id)).cues));
 
 test('tells the second part forwards and backwards', async ({ page }) => {
 	test.slow();
@@ -74,14 +54,14 @@ test('tells the second part forwards and backwards', async ({ page }) => {
 	await open(page);
 	await page.getByTestId('start').click();
 	await part(page, 'What we do online').click();
-	await thereAndBack(page, STEPS);
+	await thereAndBack(page, await telling(page, CHAPTER));
 	expect(errors).toEqual([]);
 });
 
 test('says every sentence of the part at its time', async ({ page }) => {
 	test.slow();
 	await open(page);
-	await everySentence(page, IDS);
+	await everySentence(page, await idsOf(page, CHAPTER));
 });
 
 test('can be followed with the keyboard alone', async ({ page }) => {
@@ -93,10 +73,11 @@ test('can be followed with the keyboard alone', async ({ page }) => {
 	await page.keyboard.press('Enter');
 	expect(await current(page)).toBe('sample');
 	await page.locator('canvas').focus();
-	await page.keyboard.press('ArrowRight');
-	await page.keyboard.press('Space');
+	// Both keys go on from picture to picture, until the next step.
+	await nextStep(page, () => page.keyboard.press('ArrowRight'));
+	await nextStep(page, () => page.keyboard.press('Space'));
 	expect(await current(page)).toBe('remaining');
-	await page.keyboard.press('ArrowLeft');
+	await previousStep(page, () => page.keyboard.press('ArrowLeft'));
 	expect(await current(page)).toBe('streaming');
 	await arrive(page);
 	await expect.poll(() => sentences(page)).toContain('64%');
@@ -104,9 +85,9 @@ test('can be followed with the keyboard alone', async ({ page }) => {
 	await page.keyboard.press('Escape');
 	expect(await state(page)).toMatchObject({ mode: 'explore', subject: 'plates' });
 	const tables = page.getByTestId('tables');
-	await tables.getByRole('button', { name: 'By app' }).focus();
+	await tables.getByRole('button', { name: tab('apps') }).focus();
 	await page.keyboard.press('Enter');
-	await expect(tables.getByRole('button', { name: 'By app' })).toHaveAttribute('aria-pressed', 'true');
+	await expect(tables.getByRole('button', { name: tab('apps') })).toHaveAttribute('aria-pressed', 'true');
 	await tables.getByRole('button', { name: 'TikTok' }).focus();
 	await page.keyboard.press('Space');
 	expect(await look(page)).toMatchObject({ by: 'apps' });
@@ -134,7 +115,7 @@ test('the buttons for the parts start each from its beginning and show where one
 	await online.click();
 	expect(await current(page)).toBe('sample');
 	await arrive(page);
-	await expect.poll(() => sentences(page)).toEqual(linesOf('sample'));
+	await said(page, 'sample');
 	await scale.click();
 	expect(await current(page)).toBe('traffic');
 	await expect(scale).toHaveAttribute('aria-current', 'step');
@@ -146,16 +127,12 @@ test('survives impatient visitors and ends where it was sent', async ({ page }) 
 	await goTo(page, 'streaming');
 	await arrive(page);
 	await page.locator('canvas').focus();
-	for (const key of ['Right', 'Right', 'Left', 'Right', 'Right', 'Left', 'Left', 'Right'])
-		await page.keyboard.press(`Arrow${key}`, { delay: 60 });
-	expect(await current(page)).toBe('apps');
-	await arrive(page);
-	await expect.poll(() => sentences(page)).toEqual(linesOf('apps'));
-	await expect.poll(() => names(page)).toContain('15% YouTube');
+	// Each key goes one picture on or back, from step to step.
+	const to = await hurry(page, ['Right', 'Right', 'Left', 'Right', 'Right', 'Left', 'Left', 'Right']);
+	await rest(page);
 	const hurried = await drives(page);
-	await goTo(page, 'apps');
-	await arrive(page);
-	expect(await drives(page)).toEqual(hurried);
+	// The drives are where they are when that picture is shown directly.
+	expect((await pictureAt(page, to, new Map())).drives).toEqual(hurried);
 	expect(await page.evaluate(() => window.hwc.director.exhibit.opacity)).toBe(1);
 });
 
@@ -172,7 +149,7 @@ test('a link into the notes opens them over a scene, and closing them returns to
 	await expect(panel).toBeHidden();
 	await expect.poll(time).not.toBe(held);
 	await arrive(page);
-	await expect.poll(() => sentences(page)).toEqual(linesOf('companies'));
+	await said(page, 'companies');
 
 	const [before, camera] = [await drives(page), await pose(page)];
 	await page.getByTestId('info').click();
@@ -184,7 +161,7 @@ test('a link into the notes opens them over a scene, and closing them returns to
 	expect(await current(page)).toBe('companies');
 	expect(await drives(page)).toEqual(before);
 	expect(await pose(page)).toEqual(camera);
-	await expect.poll(() => sentences(page)).toEqual(linesOf('companies'));
+	await said(page, 'companies');
 });
 
 test('draws nothing while a distribution is being read', async ({ page }) => {
@@ -222,11 +199,11 @@ test('can be entered and left again and again without leaving anything behind', 
 			await arrive(page);
 		}
 		await page.getByTestId('exit').click();
-		await choice(page, 'By company').click();
+		await choice(page, tab('owners')).click();
 		await rest(page);
-		await choice(page, 'Group again').click();
+		await choice(page, tab('regroup')).click();
 		await rest(page);
-		await place(page, 'Earth').click();
+		await go(page, 'Earth');
 		await page.waitForFunction(() => !window.hwc.state.flying, null, { timeout: 120_000, polling: 100 });
 		await resume(page);
 		await arrive(page);
@@ -249,7 +226,7 @@ for (const [width, height] of [
 		test('nothing in the part covers anything else or is cut off', async ({ page }) => {
 			test.slow();
 			await open(page);
-			expect(await crowded(page, IDS)).toEqual({});
+			expect(await crowded(page, await idsOf(page, CHAPTER))).toEqual({});
 			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 		});
 	});
@@ -259,7 +236,7 @@ test.describe('with reduced motion', () => {
 	test('shows the same states as still pictures, one after the other', async ({ page }) => {
 		test.slow();
 		await open(page);
-		await asStills(page, STEPS);
+		await asStills(page, await telling(page, CHAPTER, true));
 	});
 });
 
@@ -267,11 +244,11 @@ test.describe('in a language that needs more room', () => {
 	test('every text comes from the catalogs', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		expect(await uncatalogued(page, STEPS)).toEqual({});
+		expect(await uncatalogued(page, await telling(page, CHAPTER))).toEqual({});
 		await goTo(page, 'networks');
 		await arrive(page);
 		await page.getByTestId('exit').click();
-		await choice(page, accent('By company')).click();
+		await choice(page, accent(tab('owners'))).click();
 		await row(page, accent('Meta')).getByRole('button').click();
 		await rest(page);
 		expect(await foreign(page)).toEqual([]);
@@ -279,12 +256,12 @@ test.describe('in a language that needs more room', () => {
 	test('nothing in the part covers anything else or is cut off', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		expect(await crowded(page, IDS)).toEqual({});
+		expect(await crowded(page, await idsOf(page, CHAPTER))).toEqual({});
 	});
 	test('nothing covers anything else in any table', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		await place(page, accent('What we do online')).click();
+		await go(page, accent('What we do online'));
 		const found: Record<string, string[]> = {};
 		for (const [by, network] of [
 			['content', 'mobile'],

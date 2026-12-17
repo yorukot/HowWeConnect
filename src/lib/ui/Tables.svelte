@@ -12,6 +12,17 @@
 	const panel = $derived(panelOf(t, look));
 	const focus = $derived(look.focus?.[0]);
 
+	let rows: HTMLElement | undefined = $state();
+	let height = $state(0);
+	let more = $state(false);
+	/** Rows below the edge have to announce themselves: the last one in sight fades. */
+	const measure = () =>
+		(more = rows !== undefined && rows.scrollHeight - rows.scrollTop - rows.clientHeight > 4);
+	$effect(() => {
+		void [panel, focus, height];
+		measure();
+	});
+
 	const pickOut = (id: string | null) =>
 		tour.look({ ...look, focus: id === null || id === focus ? [] : [id] });
 	const inspect = () => {
@@ -34,7 +45,7 @@
 			<button aria-pressed={on} onclick={() => tour.look(look)}>{t.ui(label)}</button>
 		{/each}
 	</div>
-	{#if panel.variants.length}
+	{#if panel.variants.length > 1}
 		<div class="choice small" role="group" aria-label={t.ui(panel.differ)}>
 			{#each panel.variants as { label, on, look } (label)}
 				<button aria-pressed={on} onclick={() => tour.look(look)}>{t.ui(label)}</button>
@@ -42,44 +53,46 @@
 		</div>
 	{/if}
 	{#if panel.about}<p class="about">{panel.about}</p>{/if}
-	<div class="rows">
-		<table>
-			<caption class="visually-hidden">
-				{[...panel.tables, ...panel.variants]
-					.filter((o) => o.on)
-					.map((o) => t.ui(o.label))
-					.join(', ')}. {t.ui(panel.caption)}
-			</caption>
-			<thead class:visually-hidden={panel.columns.length < 2}>
-				<tr>
-					<th scope="col"><span class="visually-hidden">{t.ui('table.group')}</span></th>
-					{#each panel.columns as { id, label } (id)}<th scope="col">{t.ui(label)}</th>{/each}
-				</tr>
-			</thead>
-			<tbody>
-				{#each panel.rows as { id, name, shares, printed, notes } (id)}
-					<tr class:chosen={focus === id} class:rest={focus !== undefined && focus !== id}>
-						<th scope="row">
-							{#if panel.pick}
-								<button aria-pressed={focus === id} onclick={() => pickOut(id)}>{name}</button>
-							{:else}
-								<span>{name}</span>
-							{/if}
-							{#if focus === id || !panel.pick}
-								{#each notes as line (line)}<p>{line}</p>{/each}
-							{/if}
-						</th>
-						{#each shares as share, i (i)}
-							<td title={share === null ? t.ui(panel.unlisted) : undefined}>
-								<span aria-hidden={share === null}>{printed[i]}</span>
-								{#if share === null}<span class="visually-hidden">{t.ui(panel.unlisted)}</span>{/if}
-							</td>
-						{/each}
+	{#if panel.rows.length}
+		<div class="rows" class:more bind:this={rows} bind:clientHeight={height} onscroll={measure}>
+			<table>
+				<caption class="visually-hidden">
+					{[...panel.tables, ...panel.variants]
+						.filter((o) => o.on)
+						.map((o) => `${t.ui(o.label)}. `)
+						.join('')}{t.ui(panel.caption)}
+				</caption>
+				<thead class:visually-hidden={panel.columns.length < 2}>
+					<tr>
+						<th scope="col"><span class="visually-hidden">{t.ui('table.group')}</span></th>
+						{#each panel.columns as { id, label } (id)}<th scope="col">{t.ui(label)}</th>{/each}
 					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
+				</thead>
+				<tbody>
+					{#each panel.rows as { id, name, shares, printed, notes } (id)}
+						<tr class:chosen={focus === id} class:rest={focus !== undefined && focus !== id}>
+							<th scope="row">
+								{#if panel.pick}
+									<button aria-pressed={focus === id} onclick={() => pickOut(id)}>{name}</button>
+								{:else}
+									<span>{name}</span>
+								{/if}
+								{#if focus === id || !panel.pick}
+									{#each notes as line (line)}<p>{line}</p>{/each}
+								{/if}
+							</th>
+							{#each shares as share, i (i)}
+								<td title={share === null ? t.ui(panel.unlisted) : undefined}>
+									<span aria-hidden={share === null}>{printed[i]}</span>
+									{#if share === null}<span class="visually-hidden">{t.ui(panel.unlisted)}</span>{/if}
+								</td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	{/if}
 	<div class="tools">
 		{#if panel.pick}
 			{#if !reduced}
@@ -89,7 +102,7 @@
 			{/if}
 			<button onclick={inspect}>{t.ui('table.inspect')}</button>
 		{/if}
-		<button onclick={tour.recompose}>{t.ui('table.whole')}</button>
+		<button onclick={tour.recompose}>{t.ui(panel.whole)}</button>
 	</div>
 </section>
 
@@ -107,8 +120,10 @@
 		pointer-events: none;
 		text-shadow: 0 0 6px var(--paper);
 	}
+	/* Only the rows give way where there is little room, however long the words above them are. */
 	.column > * {
 		pointer-events: auto;
+		flex: none;
 	}
 	@keyframes arrive {
 		from {
@@ -117,11 +132,12 @@
 	}
 	.choice {
 		display: flex;
-		gap: 16px;
+		flex-wrap: wrap;
+		column-gap: 14px;
 	}
 	.choice button {
 		min-height: 40px;
-		font-size: 15px;
+		font-size: 14px;
 		color: var(--ink-2);
 		white-space: nowrap;
 		border-bottom: 1px solid transparent;
@@ -143,14 +159,20 @@
 		text-decoration-thickness: 1px;
 		text-underline-offset: 6px;
 	}
+	.column > .rows {
+		flex: 0 1 auto;
+		min-height: 96px;
+	}
 	.rows {
 		margin-top: 10px;
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		scrollbar-width: thin;
 		scrollbar-color: var(--rule) transparent;
-		mask-image: linear-gradient(to top, transparent, black 20px);
 		padding-bottom: 16px;
+	}
+	.more {
+		mask-image: linear-gradient(to top, transparent, black 44px);
 	}
 	table {
 		width: 100%;
@@ -176,6 +198,8 @@
 		min-height: 31px;
 		text-align: start;
 		width: 100%;
+		/* Long words of other languages give way, not the columns of numbers. */
+		overflow-wrap: anywhere;
 	}
 	.about {
 		margin: 2px 0 4px;
@@ -212,7 +236,8 @@
 	.tools {
 		display: flex;
 		width: max-content;
-		max-width: calc(100vw - var(--edge-l) - var(--edge-r));
+		/* As wide as the space that the names in the picture leave (`bounds` in Tags.svelte). */
+		max-width: calc(326px - var(--edge-l));
 		flex-wrap: wrap;
 		column-gap: 18px;
 		margin-top: 6px;
@@ -235,6 +260,9 @@
 			width: auto;
 			height: 47dvh;
 			padding: 30px var(--edge-r) calc(var(--edge-b) + 50px) var(--edge-l);
+		}
+		.tools {
+			max-width: 100%;
 		}
 		.choice,
 		.choice.small,
@@ -261,11 +289,34 @@
 		.column {
 			padding-top: 52px;
 			padding-bottom: 46px;
+			padding-inline-end: 22px;
 			width: 330px;
 		}
+		.tools {
+			max-width: calc(298px - var(--edge-l));
+			margin-top: 2px;
+		}
+		.choice {
+			column-gap: 10px;
+		}
 		.choice button,
-		.choice.small button {
+		.choice.small button,
+		.tools button {
 			min-height: 32px;
+			font-size: 13px;
+		}
+		.choice.small {
+			min-height: 32px;
+		}
+		.about {
+			max-width: none;
+		}
+		.rows {
+			margin-top: 4px;
+			padding-bottom: 8px;
+		}
+		.column > .rows {
+			min-height: 62px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

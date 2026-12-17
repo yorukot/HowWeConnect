@@ -1,0 +1,158 @@
+[
+  {
+    "id": "geonames-cities500",
+    "title": "GeoNames Gazetteer extract, cities500.zip: settlements with more than 500 people or seats of administration",
+    "publisher": "GeoNames",
+    "url": "https://download.geonames.org/export/dump/",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "cities500.zip, 13,957,825 bytes, SHA-256 6083a3621e21cfbfaddcae58afdbca580d363a2e87aee452c83438c815a988aa; meaning of the columns and licence: readme.txt in the same folder",
+    "values": [
+      {
+        "quantity": "Entries",
+        "value": 237833,
+        "unit": "settlements",
+        "note": "All of feature class P"
+      },
+      {
+        "quantity": "Entries with a population that we count",
+        "value": 196233,
+        "unit": "settlements",
+        "note": "Without sections of settlements and those that are abandoned, historical or destroyed (PPLX, PPLQ, PPLH, PPLW, PPLCH)"
+      },
+      {
+        "quantity": "Part of a larger one in the same list, left out",
+        "value": 3420,
+        "unit": "settlements",
+        "note": "Found by us from distance and district codes"
+      },
+      {
+        "quantity": "Share of the people of the world who live in the settlements we use",
+        "value": 50.3,
+        "unit": "%",
+        "note": "Calculated by us against the national totals"
+      }
+    ],
+    "definition": "\"all cities with a population > 500 or seats of adm div down to PPLA4\"",
+    "license": "CC BY 4.0 (readme.txt: \"This work is licensed under a Creative Commons Attribution 4.0 License\"; \"provided 'as is' without warranty or any representation of accuracy, timeliness or completeness\")",
+    "redistributable": true,
+    "limitations": [
+      "The file gives no year for a population. They are of different years and definitions, some for a city and some for its whole district.",
+      "In some countries it lists nearly everyone, in others less than a seventh. Some provinces list every village and others only their towns.",
+      "The national totals of other sources decide how many people a country has. This file decides where in the country they stand."
+    ],
+    "verifiedBy": "file downloaded; counted by scripts/data/build_people.py"
+  },
+  {
+    "id": "worldbank-internet-users",
+    "title": "Individuals using the Internet (% of population), indicator IT.NET.USER.ZS, World Development Indicators",
+    "publisher": "World Bank; original data: International Telecommunication Union (ITU)",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=2000:2026",
+    "published": "2026-11-11",
+    "retrieved": "2026-12-17",
+    "locator": "Latest value of every economy that is not empty; metadata at https://api.worldbank.org/v2/indicator/IT.NET.USER.ZS?format=json",
+    "values": [
+      {
+        "quantity": "Economies with a value",
+        "value": 210,
+        "unit": "economies",
+        "note": "Without the aggregates of the World Bank"
+      },
+      {
+        "quantity": "Of these, latest value for 2024 or 2025",
+        "value": 182,
+        "unit": "economies",
+        "note": "172 for 2024, 10 for 2025"
+      },
+      {
+        "quantity": "Oldest value used",
+        "value": 2004,
+        "unit": "year",
+        "note": "Dem. People's Rep. of Korea, 0 percent"
+      }
+    ],
+    "definition": "\"Internet users are individuals who have used the Internet (from any location) in the last 3 months.\"",
+    "license": "CC BY 4.0, the default licence for datasets of the World Bank (https://datacatalog.worldbank.org/public-licenses)",
+    "redistributable": true,
+    "limitations": [
+      "The years differ from economy to economy. ITU's numbers for the regions are for 2026, so the shares are moved before use: see research/part-07/people.md.",
+      "Values without a survey are estimates of the ITU.",
+      "Says nothing about a place within an economy."
+    ],
+    "verifiedBy": "file downloaded; values in data/raw/space/people.json"
+  },
+  {
+    "id": "worldbank-population",
+    "title": "Population, total, indicator SP.POP.TOTL, World Development Indicators",
+    "publisher": "World Bank",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=2000&date=2023:2026",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "Values for 2025",
+    "values": [
+      {
+        "quantity": "Economies with a value for 2025",
+        "value": 217,
+        "unit": "economies",
+        "note": "Without the aggregates of the World Bank"
+      }
+    ],
+    "definition": null,
+    "license": "CC BY 4.0, the default licence for datasets of the World Bank (https://datacatalog.worldbank.org/public-licenses)",
+    "redistributable": true,
+    "limitations": [
+      "2025, not 2026. The regions are brought to the population that follows from ITU's numbers; that moves them by 1.3 percent at most.",
+      "Taiwan is not in the list."
+    ],
+    "verifiedBy": "file downloaded; values in data/raw/space/people.json"
+  },
+  {
+    "id": "itu-regions",
+    "title": "Country classifications: ITU regions",
+    "publisher": "International Telecommunication Union (ITU)",
+    "url": "https://www.itu.int/en/ITU-D/Statistics/Pages/definitions/regions.aspx",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "The whole list",
+    "values": [
+      {
+        "quantity": "Economies in six regions",
+        "value": 197,
+        "unit": "economies",
+        "note": "Africa 44, the Americas 35, Arab States 22, Asia and the Pacific 41, CIS 9, Europe 46; counted by us"
+      }
+    ],
+    "definition": "Regional grouping of the Telecommunication Development Bureau of the ITU.",
+    "license": "No licence on the page. The membership is cited as a fact.",
+    "redistributable": false,
+    "limitations": [
+      "The regions are not continents: Egypt and Sudan belong to the Arab States, Georgia and Israel to Europe.",
+      "Economies that are not in the list, such as Taiwan, Puerto Rico and Kosovo, are in ITU's total for the world but in none of its regions."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "natural-earth-countries",
+    "title": "Natural Earth 1:10m, admin 0 countries",
+    "publisher": "Natural Earth",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "The whole file",
+    "values": [
+      {
+        "quantity": "Shapes",
+        "value": 258,
+        "unit": "shapes",
+        "note": ""
+      }
+    ],
+    "definition": null,
+    "license": "Public domain",
+    "redistributable": true,
+    "limitations": [
+      "Used only for the continent of each economy, with which the tests compare the points. No border is drawn or used."
+    ],
+    "verifiedBy": "read from the file"
+  }
+]

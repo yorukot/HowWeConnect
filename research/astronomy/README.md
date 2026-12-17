@@ -17,7 +17,6 @@ Retrieved 2026-12-16.
    15 December 2026. It was then at about 424 km, not 400 km.
 4. **"Starlink at 550 km" is out of date.** SpaceX planned to lower about 4,400
    satellites to about 480 km during 2026. Completion was not confirmed.
-5. **The USB chain does pass the Moon's far side**, by 146,014.85 km.
 
 ## Values to use
 
@@ -47,12 +46,9 @@ For satellites, label the low orbit "about 500 km" or give the year with 550 km.
 | Comparison | Result |
 | --- | --- |
 | 10⁹ drives at 19.99 mm | 19,990 km = 1.569 mean Earth diameters |
-| USB chain, 525,781.25 km | 1.3678 × 384,400 km |
-| 4,837,187.5 km | 12.5837 × 384,400 km |
 | Earth's surface to the Moon's far side | 379,766.4 km |
-| USB chain beyond the far side | 146,014.85 km; 124,914.85 km at mean apogee |
 
-The last two rows assume a straight line through both centres, starting on the
+The last row assumes a straight line through both centres, starting on the
 side of Earth that faces the Moon. 384,400 km is the semi-major axis. Averaged
 over time the distance is about 384,979 km, which is why some NASA text says
 385,000 km.

@@ -15,10 +15,18 @@ import {
 	Vector3,
 	Vector4
 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { smoothstep } from '../../world/math';
 import type { Model } from '../models';
 import type { AirUniforms } from '../shaders/haze';
-import { type Dress, dressRemote, type LookUniforms, packLook, remoteDepth } from '../shaders/remote';
+import {
+	type Dress,
+	dressRemote,
+	IN_TURN,
+	type LookUniforms,
+	packLook,
+	remoteDepth
+} from '../shaders/remote';
 import type { View } from '../view';
 import { Assembly, type Copy, type Thing } from './assembly';
 
@@ -44,6 +52,28 @@ export type Detail = readonly [number, number];
 /** Half of the stretch over which two versions take turns, as a share of the threshold. */
 const BAND = 0.09;
 
+/**
+ * The same model with one mesh for every material of a part. A batch knows a part by its name, so
+ * that of two meshes with the same name and material only the last one would be drawn.
+ */
+export function joined(model: Model): Model {
+	const out: Model = new Map();
+	for (const [name, list] of model) {
+		const same = new Map<(typeof list)[number]['material'], (typeof list)[number][]>();
+		for (const part of list) same.set(part.material, [...(same.get(part.material) ?? []), part]);
+		out.set(
+			name,
+			[...same.values()].map((parts) => {
+				if (parts.length < 2) return parts[0]!;
+				const geometry = mergeGeometries(parts.map((p) => p.geometry));
+				if (!geometry) throw new Error(`cannot join the meshes of ${name}`);
+				return { ...parts[0]!, geometry };
+			})
+		);
+	}
+	return out;
+}
+
 const _at = new Vector3();
 const _turn = new Quaternion();
 const _look = new Vector4();
@@ -59,6 +89,7 @@ export class Kit {
 	#perMetre = 1;
 	#stamp = 0;
 	#leaves: MeshDepthMaterial | null = null;
+	#own: MeshDepthMaterial | null = null;
 
 	constructor(
 		parent: Object3D,
@@ -72,7 +103,14 @@ export class Kit {
 		many: RegExp | null = null
 	) {
 		const twice = copies.flatMap((c) => (many?.test(c.thing) ? [c] : [c, c]));
-		this.#assembly = new Assembly(parent, model, twice, (m) => dressRemote(m, look, air, dress), depth);
+		if (dress.roof) depth = this.#own = remoteDepth(null, 0, dress.roof, look);
+		this.#assembly = new Assembly(
+			parent,
+			joined(model),
+			twice,
+			(m) => dressRemote(m, look, air, dress),
+			depth
+		);
 		const { things, meshes } = this.#assembly;
 		for (const mesh of meshes) {
 			const { map, alphaTest } = mesh.material as MeshStandardMaterial;
@@ -122,8 +160,17 @@ export class Kit {
 		this.#finest = finest;
 		this.#smallest = smallest;
 		this.#stamp++;
+		this.inTurn = false;
 		this.visible = true;
 	}
+
+	/** For things that change their version at other distances than the rest, until it is set again. */
+	set detail(detail: Detail) {
+		this.#detail = detail;
+	}
+
+	/** Whether another, simpler model is drawn where this one is left out. */
+	inTurn = false;
 
 	/** Camera in the axes of the package. */
 	get eye(): Vector3 {
@@ -131,7 +178,7 @@ export class Kit {
 	}
 
 	/**
-	 * @param solid share that has not dissolved; below 0 what the same number above 0 leaves out
+	 * @param solid share that has not dissolved
 	 * @param haze how far it has faded into the paper
 	 * @param matrix where it is, if not at its own place
 	 */
@@ -159,8 +206,17 @@ export class Kit {
 				share = smoothstep(1 - BAND, 1 + BAND, pixel / edge);
 			}
 		level = Math.max(level, finest);
-		this.#put(now, level, other < 0 ? solid : 1 - share, haze, matrix);
+		this.#put(now, level, other < 0 ? solid : IN_TURN + 1 - share, haze, matrix);
 		if (next) this.#put(next, other, -share, haze, matrix);
+	}
+
+	/** Draws a thing where it stands in one given version, as pieces need that meet at their edges. */
+	drawAs(item: Item, level: number, solid = 1, haze = 0): void {
+		if (Math.abs(solid) < 0.004) return;
+		item.stamp = this.#stamp;
+		const [now, next] = item.shown as [Shown, Shown?];
+		this.#put(now, level, solid, haze, item.base);
+		if (next) this.#put(next, -1, 0, haze, item.base);
 	}
 
 	/** Draws all copies of a thing where they stand. */
@@ -177,6 +233,7 @@ export class Kit {
 		const { thing } = shown;
 		const { meshes } = this.#assembly;
 		if (Math.abs(solid) < 0.004) level = -1;
+		if (this.inTurn && solid > 0 && solid < 1) solid += IN_TURN;
 		if (level !== thing.level) {
 			for (const { batch, instance, shapes } of thing.pieces) {
 				const shape = level < 0 ? -1 : shapes[level]!;
@@ -208,8 +265,15 @@ export class Kit {
 		for (const mesh of this.#assembly.meshes) mesh.castShadow = on;
 	}
 
+	/** Leaves out the shadows of one kind of material until `castShadow` is set again. */
+	shadowless(material: RegExp): void {
+		for (const mesh of this.#assembly.meshes)
+			if (material.test((mesh.material as MeshStandardMaterial).name)) mesh.castShadow = false;
+	}
+
 	dispose(): void {
 		this.#leaves?.dispose();
+		this.#own?.dispose();
 		this.#assembly.dispose();
 	}
 }

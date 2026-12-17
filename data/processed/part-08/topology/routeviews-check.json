@@ -1,0 +1,19 @@
+{
+ "file": "https://archive.routeviews.org/route-views2/bgpdata/2026.12/RIBS/rib.20261201.0000.bz2",
+ "licence": "CC BY 4.0, RouteViews, DOI 10.7264/1y7v-2d90",
+ "collector_peers": 28,
+ "collector_peer_ases": 28,
+ "prefixes": 1174109,
+ "rib_entries": 18689772,
+ "distinct_as_paths": 2286860,
+ "links": 173699,
+ "ases": 81356,
+ "links_also_in_caida": 173303,
+ "caida_bgp_links_seen_here": 0.3351,
+ "links_not_in_caida": 396,
+ "as15169_neighbours_here": 51,
+ "as15169_neighbours_caida": 318,
+ "as15169_neighbours_both": 51,
+ "as15169_neighbours_only_here": [],
+ "seconds": 98.4
+}

@@ -16,7 +16,7 @@
  */
 import { Color, Material, Vector3 } from 'three';
 import { EARTH_RADIUS } from '../../physics/facts';
-import { naturalOf, sunOf, type Surroundings } from '../../remote/surroundings';
+import { mountainous, naturalOf, sunOf, type Surroundings } from '../../remote/surroundings';
 import { clamp, lerp, loglerp, smoothstep } from '../../world/math';
 import type { View } from '../view';
 
@@ -27,6 +27,9 @@ export const MIST_SCALE = 1300;
 const THIN = [0.45, 0.24, 0] as const;
 /** Scattering of clean air at sea level for red, green and blue, per metre. */
 const CLEAR = [8.8e-6, 16.9e-6, 26e-6] as const;
+/** What is left of clean air and of haze where one looks down on land from high up, and how steeply that is. */
+const THINNED = [0.24, 0.5] as const;
+const STEEP = [0.03, 0.42] as const;
 
 export const airUniforms = () => ({
 	/** Straight up at the camera, and towards the sun, in the axes of the scene. */
@@ -39,6 +42,8 @@ export const airUniforms = () => ({
 	uAirHaze: { value: 1e-4 },
 	/** 0 paper, 1 nature. */
 	uAirNatural: { value: 0 },
+	/** How much thinner the air is for who looks down on land from high up. */
+	uAirThin: { value: 0 },
 	/** Light that endless clean air and endless haze would send, and what is behind the air. */
 	uAirClear: { value: new Color() },
 	uAirMist: { value: new Color() },
@@ -59,6 +64,8 @@ export function setAir(u: AirUniforms, view: View, s: Surroundings): void {
 	u.uAirMetre.value = view.nearUnit;
 	u.uAirHaze.value = loglerp(1.6e-5, 4.2e-4, clamp(s.haze, 0, 1));
 	u.uAirNatural.value = naturalOf(s, view.altitude - s.level);
+	// Dark valleys under all of the blue would look like water.
+	u.uAirThin.value = s.land * mountainous(s) * smoothstep(4000, 14_000, view.altitude);
 	// A low sun is warmer and weaker; the blue of the sky stays.
 	const high = smoothstep(0, 32, s.sunHeight);
 	const day = smoothstep(-5, 22, s.sunHeight);
@@ -147,7 +154,9 @@ export function throughAir(u: AirUniforms, tint: Color, offset: Vector3, out = n
 				? airColumn(scale, there, -muThere) - airColumn(scale, h, -mu)
 				: airColumn(scale, h, mu) - airColumn(scale, there, muThere)
 		);
-	const faded = scattered(u, ray, between(CLEAR_SCALE), between(MIST_SCALE), tint, out);
+	const thin = u.uAirThin.value * smoothstep(...STEEP, -mu);
+	const [clear, mist] = [lerp(1, THINNED[0], thin), lerp(1, THINNED[1], thin)];
+	const faded = scattered(u, ray, clear * between(CLEAR_SCALE), mist * between(MIST_SCALE), tint, out);
 	const k = u.uAirNatural.value;
 	return out.setRGB(lerp(tint.r, faded.r, k), lerp(tint.g, faded.g, k), lerp(tint.b, faded.b, k));
 }
@@ -169,7 +178,7 @@ const f = (x: number) => (Number.isInteger(x) ? x.toFixed(1) : String(x));
  */
 export const HAZE = /* glsl */ `
 uniform vec3 uAirUp, uAirSun, uAirClear, uAirMist, uAirSpace, uSunLight, uSkyLight;
-uniform float uAirHeight, uAirMetre, uAirHaze, uAirNatural;
+uniform float uAirHeight, uAirMetre, uAirHaze, uAirNatural, uAirThin;
 const float EARTH = ${f(EARTH_RADIUS)};
 const vec3 AIR_BLUE = vec3(${CLEAR.map(f).join(', ')});
 float airColumn(float scale, float h, float mu) {
@@ -217,6 +226,7 @@ vec3 airTo(vec3 offset, out vec3 left) {
 		: vec2(airColumn(${f(CLEAR_SCALE)}, h, mu) - airColumn(${f(CLEAR_SCALE)}, there, muThere),
 			airColumn(${f(MIST_SCALE)}, h, mu) - airColumn(${f(MIST_SCALE)}, there, muThere));
 	between = max(between, 0.0);
+	between *= mix(vec2(1.0), vec2(${THINNED.map(f).join(', ')}), uAirThin * smoothstep(${STEEP.map(f).join(', ')}, -mu));
 	return airLight(ray, between.x, between.y, left);
 }
 vec3 throughAir(vec3 color, vec3 offset) {

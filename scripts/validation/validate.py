@@ -7,6 +7,7 @@ Run:  python3 scripts/validation/validate.py              everything
 
 import ast
 import datetime
+import hashlib
 import json
 import math
 import pathlib
@@ -61,6 +62,8 @@ def check_sources(facts):
         check(m["source"] in shown, f"{mid}: its source {m['source']} is not listed on the site")
 
     info = (ROOT / "src/lib/i18n/locales/en/info.ts").read_text()
+    # The notes of Part 08 are kept in one file for each scene.
+    info += "".join(p.read_text() for p in sorted((ROOT / "src/lib/i18n/locales/en/divide").glob("*.ts")))
     cited = set(re.findall(r"\]\(source:([a-z0-9-]+)\)", info))
     listed = {i for group in re.findall(r"sources:\s*\[(.*?)\]", info, re.S) for i in re.findall(r"'([a-z0-9-]+)'", group)}
     for sid in cited | listed:
@@ -79,6 +82,67 @@ def _records(node):
     elif isinstance(node, list):
         for v in node:
             yield from _records(v)
+
+
+PART08_KINDS = {"measured", "estimated", "modelled", "published-offer", "calculated", "illustrative"}
+
+
+def check_part08_sources(facts):
+    """Part 08 keeps its records in data/sources/part08-*.json, outside the manifest. Each record has the
+    repository's fields, and every source named in data/processed/part-08 has a record."""
+    today = datetime.date.fromisoformat(facts["updated"])
+    others = {}
+    for p in sorted((ROOT / "data/sources").glob("*.json")):
+        if p.name != "manifest.json" and not p.name.startswith("part08-"):
+            for r in _records(json.loads(p.read_text())):
+                others[r["id"]] = r
+    records = {}
+    for p in sorted((ROOT / "data/sources").glob("part08-*.json")):
+        for r in json.loads(p.read_text()):
+            sid = r.get("id")
+            check(sid not in records, f"{p.name}: {sid} is recorded twice in Part 08")
+            records[sid] = r
+            if sid in others:
+                check(others[sid]["url"] == r.get("url"), f"{p.name}: {sid} has another address than in the other source files")
+            for key in ("title", "publisher", "retrieved", "license", "verifiedBy", "kind"):
+                check(r.get(key), f"{p.name}: {sid} has no {key}")
+            for key in ("url", "published", "period"):
+                check(key in r, f"{p.name}: {sid} has no {key} (null if unknown)")
+            check(isinstance(r.get("redistributable"), bool), f"{p.name}: {sid} does not say whether it may be redistributed")
+            check(r.get("kind") in PART08_KINDS, f"{p.name}: {sid} has an unknown kind {r.get('kind')}")
+            own = r.get("kind") in ("calculated", "modelled", "illustrative") or str(r.get("license", "")).startswith("Ours")
+            check(own or str(r.get("url", "")).startswith(("https://", "http://")), f"{p.name}: {sid} has no web address")
+            retrieved = str(r.get("retrieved", ""))[:10]
+            check(re.fullmatch(r"\d{4}-\d{2}-\d{2}", retrieved) and datetime.date.fromisoformat(retrieved) <= today,
+                  f"{p.name}: {sid} has no retrieval date on or before {today}")
+
+    known = set(records) | set(others) | {"calculated"}
+    cited = {}
+    for p in sorted((ROOT / "data/processed/part-08").rglob("*")):
+        if p.suffix == ".csv":
+            rows = list(__import__("csv").DictReader(p.open(encoding="utf-8")))
+            for row in rows:
+                for column in ("source", "sources"):
+                    for token in (row.get(column) or "").split(";"):
+                        if token.strip():
+                            cited.setdefault(token.strip(), p)
+        elif p.suffix == ".json":
+            stack = [json.loads(p.read_text())]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, dict):
+                    for k, v in node.items():
+                        if k in ("source", "sources") and isinstance(v, str):
+                            for token in v.split(";"):
+                                if re.fullmatch(r"[a-z0-9][a-z0-9.-]+", token.strip()):
+                                    cited.setdefault(token.strip(), p)
+                        else:
+                            stack.append(v)
+                elif isinstance(node, list):
+                    stack.extend(node)
+    for token, p in sorted(cited.items()):
+        check(token in known, f"{p.relative_to(ROOT)}: unknown source {token}")
+    return len(records)
 
 
 # ── Arithmetic ───────────────────────────────────────────────────────────────
@@ -140,9 +204,8 @@ def check_arithmetic(facts):
     # What the sentences say, checked against the numbers rather than against themselves.
     check(values["traffic.zettabytes"] == F("9.2"), "text: 9.2 zettabytes")
     check(values["hdd.count"] == 10**9, "text: one billion hard drives")
-    check(F("7.8e9") < values["usb.count"] < F("7.9e9"), "text: more than 7.8 billion flash drives")
     check(F("0.99") < values["hdd.stack"] / 20_000_000 < 1, "text: nearly 20,000 kilometers")
-    check(values["usb.chainMoon"] > 1 and values["usb.chain"] > F(405_500_000), "text: past the Moon, also at its farthest")
+    check(values["hdd.countYear"] == F("9.2e9") and values["hdd.stackYear"] == F("183908e3"), "text: 9.2 billion drives, 183,908 kilometers")
     check(F(291) < values["traffic.terabytesPerSecond"] < 292, "text: nearly 292 terabytes every second")
 
     site = load("src/lib/data/facts.json")
@@ -885,7 +948,8 @@ def check_network():
         check(not set(d["countries"]) & set(d["territories"]) and d["countries"] + d["territories"], f"{who}: countries {d['countries']}, territories {d['territories']}")
         check(all(re.fullmatch("[A-Z]{2}", x) for x in d["countries"] + d["territories"]), f"{who}: not a country code")
         places = [[p["place"], round(p["lat"], 4), round(p["lon"], 4), p["precision"]] for p in record["landings"] if p.get("state") != "planned"]
-        check(d["landings"] == places, f"{who}: other landing points than its record")
+        # The page lists them in the order in which one meets them along the cable.
+        check(sorted(d["landings"]) == sorted(places), f"{who}: other landing points than its record")
         check(len(places) >= 2, f"{who}: fewer than two landing points")
         lines = [decoded(leg, c.get("per", 1000)) for leg in c["legs"]]
         check(bool(lines) and all(len(p) >= 2 for p in lines), f"{who}: a part without a line")
@@ -982,28 +1046,55 @@ def check_models(facts):
         for level in ("hdd-mid-", "hdd-"):
             own = [b for n, b in parts.items() if n.startswith(level) and (level == "hdd-mid-" or "mid" not in n)]
             compare(f"{file} {level}*", size(own), [m["hdd.height"], m["hdd.width"], m["hdd.depth"]])
-    usb = bounds(f"{models}/usb.glb")
-    want = [m["usb.length"], m["usb.width"], m["usb.thickness"]]
-    compare("usb", size([b for n, b in usb.items() if n != "usb-low"]), want)
-    compare("usb-low", size([usb["usb-low"]]), want)
     references = bounds(f"{models}/references.glb")
     for name, key in (("person", "person.height"), ("building", "building.height"), ("tower", "taipei101.height")):
         compare(name, [size([references[name]])[1]], [m[key]])
     compare("airliner", [size([references["airliner"]])[0]], [m["airliner.length"]])
 
 
-BUDGET = {"textures": 1_200_000, "models": 1_000_000}
+# Bytes. Each of these files is loaded with the scene that needs it, while the scene before plays.
+# What a visitor downloads before the first view is measured by measure_load.mjs.
+BUDGET = {"textures": 1_200_000, "models": 2_750_000}
+LARGE = 3_500_000
 
 
 def check_files():
-    for folder, limit in BUDGET.items():
+    for folder, most in BUDGET.items():
         for f in (ROOT / "static/assets" / folder).iterdir():
+            limit = LARGE if folder == "models" and f.stem.endswith("-2k") else most
             check(f.stat().st_size <= limit, f"{f.name}: {f.stat().st_size:,} bytes is over the limit of {limit:,}")
+
+
+def check_people():
+    """The points for the people of the world: the shipped file is the one described, and ITU's totals hold."""
+    told, itu = load("data/processed/space/people.json"), load("data/raw/space/traffic.json")["offline"]
+    data = (ROOT / "static/data/space/people.bin").read_bytes()
+    check(len(data) == told["file"]["bytes"] and hashlib.sha256(data).hexdigest() == told["file"]["sha256"], "people.bin is not the file of people.json. Run build_people.py")
+    check(told["offline"] == itu["worldOfflineMillionCalculated"], "people: the points offline are not ITU's total")
+    for row in told["regionsOfItu"]:
+        of = itu["regions"].get(row["region"])
+        check(not of or row["pointsOffline"] == of["offlineMillionCalculated"] and abs(row["pointsOnline"] - of["onlineMillion"]) < 1, f"people: {row['region']} has other numbers than ITU")
+    check(sum(e["points"] for e in told["economies"]) == told["count"], "people: the points of the countries do not add up")
+    check(told["checks"]["pointsInTheSea"] == 0, "people: a point in the sea")
+    return told["count"]
+
+
+def check_delhi():
+    """The built-up land around Delhi: the shipped cells are those that were counted, and all users stand on them or at the middle."""
+    told, drawn = load("data/processed/space/delhi.json"), load("src/lib/space/layout/delhi.json")
+    rows, users = drawn["rows"], [tuple(map(float, u.split())) for u in drawn["users"]]
+    check(told["cells"] == sum(c != "." for row in rows for c in row) and told["users"] == len(users), "delhi.json is not the file that was counted. Run build_delhi.py")
+    check(all(len(row) == len(rows) for row in rows), "delhi: the cells are not a square")
+    half, cell = len(rows) / 2, drawn["cellKm"]
+    # A user at the edge of a cell may be rounded into the next one.
+    near = lambda v: {int(v / cell + half + d) for d in (-0.03, 0.03)}
+    check(all(any(rows[r][c] != "." for r in near(-north) for c in near(east)) for east, north in users[1:]), "delhi: a user in the open country")
+    check(told["input"]["sha256"] in json.dumps(load("data/sources/space-people.json")), "delhi: made from another file than the source says")
 
 
 def main():
     facts = load("data/processed/facts.json")
-    parts = {"sources": lambda: check_sources(facts), "facts": lambda: check_arithmetic(facts), "mix": check_mix, "users": check_users, "travel": check_travel, "ocean": lambda: check_panel("ocean"), "remote": lambda: check_panel("remote"), "network": check_network}
+    parts = {"sources": lambda: check_sources(facts), "facts": lambda: check_arithmetic(facts), "mix": check_mix, "users": check_users, "travel": check_travel, "ocean": lambda: check_panel("ocean"), "remote": lambda: check_panel("remote"), "network": check_network, "people": check_people, "delhi": check_delhi, "part08": lambda: check_part08_sources(facts)}
     if sys.argv[1:]:
         for name in sys.argv[1:]:
             parts[name]()
@@ -1015,10 +1106,13 @@ def main():
     travel = check_travel()
     panel = check_panel("ocean") + check_panel("remote")
     cables, hubs = check_network()
+    people = check_people()
+    check_delhi()
+    part08 = check_part08_sources(facts)
     check_models(facts)
     check_files()
     print(f"{passed} checks passed: {sources} sources, {len(facts['measurements'])} measurements, "
-          f"{len(facts['derived'])} derived values, {shares} shares, {travel} figures and dimensions of the neighbourhood, {panel} figures of the ocean and of places without cables, {cables} cables, {hubs} hubs")
+          f"{len(facts['derived'])} derived values, {shares} shares, {travel} figures and dimensions of the neighbourhood, {panel} figures of the ocean and of places without cables, {cables} cables, {hubs} hubs, {people:,} points for people, {part08} Part 08 source records")
     finish()
 
 

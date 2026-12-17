@@ -1,0 +1,7226 @@
+{
+ "title": "Largest IPv4 holder records of the RIRs, with RDAP checks",
+ "definition": "registered = sum of the allocated and assigned IPv4 records with one opaque-id in one RIR's delegated-extended file (16 December 2026). The RIR format says all records with one opaque-id are registered to the same resource holder. In APNIC's file a holder can be a National Internet Registry (JPNIC, KRNIC, CNNIC, TWNIC ...) that registers the space further, so such records are not one organisation.",
+ "countriesCompared": 239,
+ "organisations": [
+  {
+   "organisation": "US Department of Defense",
+   "holderRecords": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "registered": 300150784,
+     "handles": [
+      "DNIC",
+      "HEADQU-3",
+      "NNICN-1",
+      "UNOC"
+     ],
+     "samples": 21
+    }
+   ],
+   "registered": 300150784,
+   "checkedRecordByRecord": 218171648,
+   "checkedRecords": 21,
+   "countriesWithLess": 237,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN"
+   ],
+   "note": "Lower bound: only the holder records among the largest that RDAP tied to this organisation."
+  },
+  {
+   "organisation": "Amazon",
+   "holderRecords": [
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "registered": 102036224,
+     "handles": [
+      "AMAZO-4"
+     ],
+     "samples": 9
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "registered": 76046336,
+     "handles": [
+      "AT-88-Z"
+     ],
+     "samples": 9
+    }
+   ],
+   "registered": 178082560,
+   "checkedRecordByRecord": 14783488,
+   "checkedRecords": 18,
+   "countriesWithLess": 236,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP"
+   ],
+   "note": "Lower bound: only the holder records among the largest that RDAP tied to this organisation."
+  }
+ ],
+ "holders": [
+  {
+   "rank": 1,
+   "registry": "arin",
+   "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+   "registered": 300150784,
+   "records": 2259,
+   "countryOfRegistration": {
+    "US": 300150784
+   },
+   "holderHandle": "HEADQU-3",
+   "holderName": "Headquarters, USAISC",
+   "registrantHandlesSeen": [
+    "DNIC",
+    "HEADQU-3",
+    "NNICN-1",
+    "UNOC"
+   ],
+   "samplesAgree": false,
+   "organisation": "US Department of Defense",
+   "samples": [
+    {
+     "record": "6.0.0.0 +16777216",
+     "query": "6.0.0.0/8",
+     "date": "19940201",
+     "rdap": {
+      "network": "NET-6-0-0-0-2",
+      "name": "CONUS-YPG-NET",
+      "range": "6.0.0.0 - 6.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "HEADQU-3",
+       "name": "Headquarters, USAISC"
+      },
+      "registered": "2025-08-25T23:26:32-04:00",
+      "url": "https://rdap.arin.net/registry/ip/6.0.0.0/8",
+      "retrieved": "2026-12-17T05:14:54+00:00"
+     }
+    },
+    {
+     "record": "7.0.0.0 +16777216",
+     "query": "7.0.0.0/8",
+     "date": "19971124",
+     "rdap": {
+      "network": "NET-7-0-0-0-2",
+      "name": "DISANET7",
+      "range": "7.0.0.0 - 7.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:39:39-04:00",
+      "url": "https://rdap.arin.net/registry/ip/7.0.0.0/8",
+      "retrieved": "2026-12-17T05:14:56+00:00"
+     }
+    },
+    {
+     "record": "11.0.0.0 +16777216",
+     "query": "11.0.0.0/8",
+     "date": "19840119",
+     "rdap": {
+      "network": "NET-11-0-0-0-2",
+      "name": "DODIIS",
+      "range": "11.0.0.0 - 11.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-08-27T15:41:37-04:00",
+      "url": "https://rdap.arin.net/registry/ip/11.0.0.0/8",
+      "retrieved": "2026-12-17T05:14:58+00:00"
+     }
+    },
+    {
+     "record": "21.0.0.0 +16777216",
+     "query": "21.0.0.0/8",
+     "date": "19910701",
+     "rdap": {
+      "network": "NET-21-0-0-0-2",
+      "name": "DNIC-SNET-021",
+      "range": "21.0.0.0 - 21.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:15:42-04:00",
+      "url": "https://rdap.arin.net/registry/ip/21.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:01+00:00"
+     }
+    },
+    {
+     "record": "22.0.0.0 +16777216",
+     "query": "22.0.0.0/8",
+     "date": "19890626",
+     "rdap": {
+      "network": "NET-22-0-0-0-2",
+      "name": "DNIC-SNET-022",
+      "range": "22.0.0.0 - 22.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:31:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/22.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:03+00:00"
+     }
+    },
+    {
+     "record": "26.0.0.0 +16777216",
+     "query": "26.0.0.0/8",
+     "date": "19950501",
+     "rdap": {
+      "network": "NET-26-0-0-0-2",
+      "name": "DISANET26",
+      "range": "26.0.0.0 - 26.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:32:30-04:00",
+      "url": "https://rdap.arin.net/registry/ip/26.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:05+00:00"
+     }
+    },
+    {
+     "record": "28.0.0.0 +16777216",
+     "query": "28.0.0.0/8",
+     "date": "19960311",
+     "rdap": {
+      "network": "NET-28-0-0-0-2",
+      "name": "DNIC-NET-028",
+      "range": "28.0.0.0 - 28.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:33:46-04:00",
+      "url": "https://rdap.arin.net/registry/ip/28.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:07+00:00"
+     }
+    },
+    {
+     "record": "29.0.0.0 +16777216",
+     "query": "29.0.0.0/8",
+     "date": "19910701",
+     "rdap": {
+      "network": "NET-29-0-0-0-2",
+      "name": "DNIC-SNET-029",
+      "range": "29.0.0.0 - 29.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:35:14-04:00",
+      "url": "https://rdap.arin.net/registry/ip/29.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:09+00:00"
+     }
+    },
+    {
+     "record": "30.0.0.0 +16777216",
+     "query": "30.0.0.0/8",
+     "date": "19910701",
+     "rdap": {
+      "network": "NET-30-0-0-0-2",
+      "name": "DNIC-NET-030",
+      "range": "30.0.0.0 - 30.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:36:41-04:00",
+      "url": "https://rdap.arin.net/registry/ip/30.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:11+00:00"
+     }
+    },
+    {
+     "record": "33.0.0.0 +16777216",
+     "query": "33.0.0.0/8",
+     "date": "19910101",
+     "rdap": {
+      "network": "NET-33-0-0-0-2",
+      "name": "DISN-IP-LEGACY",
+      "range": "33.0.0.0 - 33.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:38:03-04:00",
+      "url": "https://rdap.arin.net/registry/ip/33.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:13+00:00"
+     }
+    },
+    {
+     "record": "55.0.0.0 +16777216",
+     "query": "55.0.0.0/8",
+     "date": "19961026",
+     "rdap": {
+      "network": "NET-55-0-0-0-2",
+      "name": "CONUS-RCAS",
+      "range": "55.0.0.0 - 55.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "HEADQU-3",
+       "name": "Headquarters, USAISC"
+      },
+      "registered": "2025-08-20T15:59:12-04:00",
+      "url": "https://rdap.arin.net/registry/ip/55.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:15+00:00"
+     }
+    },
+    {
+     "record": "214.0.0.0 +16777216",
+     "query": "214.0.0.0/8",
+     "date": "19980327",
+     "rdap": {
+      "network": "NET-214-0-0-0-2",
+      "name": "DNIC-NET-214",
+      "range": "214.0.0.0 - 214.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:17:08-04:00",
+      "url": "https://rdap.arin.net/registry/ip/214.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:18+00:00"
+     }
+    },
+    {
+     "record": "215.0.0.0 +16777216",
+     "query": "215.0.0.0/8",
+     "date": "19980605",
+     "rdap": {
+      "network": "NET-215-0-0-0-2",
+      "name": "DNIC-NET-215",
+      "range": "215.0.0.0 - 215.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:21:27-04:00",
+      "url": "https://rdap.arin.net/registry/ip/215.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:20+00:00"
+     }
+    },
+    {
+     "record": "199.10.172.0 +256",
+     "query": "199.10.172.0/24",
+     "date": "19940221",
+     "rdap": {
+      "network": "NET-199-10-172-0-2",
+      "name": "DNIC-RNET-199-010-172",
+      "range": "199.10.172.0 - 199.10.172.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-11T16:12:21-04:00",
+      "url": "https://rdap.arin.net/registry/ip/199.10.172.0/24",
+      "retrieved": "2026-12-17T05:15:22+00:00"
+     }
+    },
+    {
+     "record": "192.153.254.0 +256",
+     "query": "192.153.254.0/24",
+     "date": "19920415",
+     "rdap": {
+      "network": "NET-192-153-254-0-2",
+      "name": "GUARDIAN",
+      "range": "192.153.254.0 - 192.153.254.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "NNICN-1",
+       "name": "Navy Network Information Center (NNIC)"
+      },
+      "registered": "2025-08-15T10:21:34-04:00",
+      "url": "https://rdap.arin.net/registry/ip/192.153.254.0/24",
+      "retrieved": "2026-12-17T05:22:59+00:00"
+     }
+    },
+    {
+     "record": "192.26.17.0 +256",
+     "query": "192.26.17.0/24",
+     "date": "19860925",
+     "rdap": {
+      "network": "NET-192-26-17-0-2",
+      "name": "DNIC-RNET-192-026-017",
+      "range": "192.26.17.0 - 192.26.17.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-09T14:28:01-04:00",
+      "url": "https://rdap.arin.net/registry/ip/192.26.17.0/24",
+      "retrieved": "2026-12-17T05:23:02+00:00"
+     }
+    },
+    {
+     "record": "192.101.122.0 +256",
+     "query": "192.101.122.0/24",
+     "date": "19910627",
+     "rdap": {
+      "network": "NET-192-101-122-0-2",
+      "name": "CPOINTNET2",
+      "range": "192.101.122.0 - 192.101.122.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-04T12:44:57-04:00",
+      "url": "https://rdap.arin.net/registry/ip/192.101.122.0/24",
+      "retrieved": "2026-12-17T05:23:04+00:00"
+     }
+    },
+    {
+     "record": "199.10.206.0 +512",
+     "query": "199.10.206.0/23",
+     "date": "19920307",
+     "rdap": {
+      "network": "NET-199-10-206-0-2",
+      "name": "NETBLK-MALS26NALCOMIS",
+      "range": "199.10.206.0 - 199.10.209.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "UNOC",
+       "name": "MARINE CORPS CYBERSPACE OPERATIONS GROUP"
+      },
+      "registered": "2025-08-13T16:57:43-04:00",
+      "url": "https://rdap.arin.net/registry/ip/199.10.206.0/23",
+      "retrieved": "2026-12-17T05:23:06+00:00"
+     }
+    },
+    {
+     "record": "150.137.0.0 +65536",
+     "query": "150.137.0.0/16",
+     "date": "19910514",
+     "rdap": {
+      "network": "NET-150-137-0-0-2",
+      "name": "SCHOFIELDNET",
+      "range": "150.137.0.0 - 150.137.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "HEADQU-3",
+       "name": "Headquarters, USAISC"
+      },
+      "registered": "2025-08-22T17:24:16-04:00",
+      "url": "https://rdap.arin.net/registry/ip/150.137.0.0/16",
+      "retrieved": "2026-12-17T05:23:08+00:00"
+     }
+    },
+    {
+     "record": "199.114.6.0 +256",
+     "query": "199.114.6.0/24",
+     "date": "19940125",
+     "rdap": {
+      "network": "NET-199-114-2-0-2",
+      "name": "DNIC-RNET-199-114-002",
+      "range": "199.114.2.0 - 199.114.6.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-08-26T17:09:17-04:00",
+      "url": "https://rdap.arin.net/registry/ip/199.114.6.0/24",
+      "retrieved": "2026-12-17T05:23:11+00:00"
+     }
+    },
+    {
+     "record": "192.86.170.0 +512",
+     "query": "192.86.170.0/23",
+     "date": "19901212",
+     "rdap": {
+      "network": "NET-192-86-170-0-2",
+      "name": "DNIC-SNET-192-086-170",
+      "range": "192.86.170.0 - 192.86.225.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-08-26T15:43:58-04:00",
+      "url": "https://rdap.arin.net/registry/ip/192.86.170.0/23",
+      "retrieved": "2026-12-17T05:23:13+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 237,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN"
+   ]
+  },
+  {
+   "rank": 2,
+   "registry": "arin",
+   "opaqueId": "81e05477cc28a48ed3088e3408139c2a",
+   "registered": 107344896,
+   "records": 451,
+   "countryOfRegistration": {
+    "US": 107344896
+   },
+   "holderHandle": "AEL-360",
+   "holderName": "AT&T Enterprises, LLC",
+   "registrantHandlesSeen": [
+    "AEL-360"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "12.0.0.0 +16777216",
+     "query": "12.0.0.0/8",
+     "date": "19830823",
+     "rdap": {
+      "network": "NET-12-0-0-0-1",
+      "name": "ATT",
+      "range": "12.0.0.0 - 12.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "1983-08-23T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/12.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:24+00:00"
+     }
+    },
+    {
+     "record": "69.148.0.0 +262144",
+     "query": "69.148.0.0/14",
+     "date": "20031224",
+     "rdap": {
+      "network": "NET-69-148-0-0-1",
+      "name": "SBCIS-SIS80",
+      "range": "69.148.0.0 - 69.155.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2003-12-24T13:57:31-05:00",
+      "url": "https://rdap.arin.net/registry/ip/69.148.0.0/14",
+      "retrieved": "2026-12-17T05:23:15+00:00"
+     }
+    },
+    {
+     "record": "75.48.0.0 +1048576",
+     "query": "75.48.0.0/12",
+     "date": "20060228",
+     "rdap": {
+      "network": "NET-75-47-192-0-1",
+      "name": "SBCIS-SBIS-6BLK",
+      "range": "75.47.192.0 - 75.63.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2006-02-28T16:08:27-05:00",
+      "url": "https://rdap.arin.net/registry/ip/75.48.0.0/12",
+      "retrieved": "2026-12-17T05:23:17+00:00"
+     }
+    },
+    {
+     "record": "70.234.0.0 +131072",
+     "query": "70.234.0.0/15",
+     "date": "20050322",
+     "rdap": {
+      "network": "NET-70-232-128-0-1",
+      "name": "SBCIS-SIS80",
+      "range": "70.232.128.0 - 70.235.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2005-03-22T17:02:24-05:00",
+      "url": "https://rdap.arin.net/registry/ip/70.234.0.0/15",
+      "retrieved": "2026-12-17T05:23:20+00:00"
+     }
+    },
+    {
+     "record": "70.133.0.0 +65536",
+     "query": "70.133.0.0/16",
+     "date": "20050415",
+     "rdap": {
+      "network": "NET-70-132-64-0-1",
+      "name": "SBCIS-SIS80",
+      "range": "70.132.64.0 - 70.143.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2005-04-15T11:52:16-04:00",
+      "url": "https://rdap.arin.net/registry/ip/70.133.0.0/16",
+      "retrieved": "2026-12-17T05:23:22+00:00"
+     }
+    },
+    {
+     "record": "198.228.136.0 +2048",
+     "query": "198.228.136.0/21",
+     "date": "20250401",
+     "rdap": {
+      "network": "NET-198-228-132-0-1",
+      "name": "AEL-360",
+      "range": "198.228.132.0 - 198.228.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2025-04-01T16:07:38-04:00",
+      "url": "https://rdap.arin.net/registry/ip/198.228.136.0/21",
+      "retrieved": "2026-12-17T05:23:24+00:00"
+     }
+    },
+    {
+     "record": "99.78.64.0 +16384",
+     "query": "99.78.64.0/18",
+     "date": "20080225",
+     "rdap": {
+      "network": "NET-99-78-64-0-1",
+      "name": "SBCIS-SBIS",
+      "range": "99.78.64.0 - 99.78.127.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2008-02-25T14:09:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/99.78.64.0/18",
+      "retrieved": "2026-12-17T05:23:26+00:00"
+     }
+    },
+    {
+     "record": "74.228.0.0 +65536",
+     "query": "74.228.0.0/16",
+     "date": "20060117",
+     "rdap": {
+      "network": "NET-74-228-0-0-1",
+      "name": "BELLSNET-BLK18",
+      "range": "74.228.0.0 - 74.228.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2006-01-17T15:03:05-05:00",
+      "url": "https://rdap.arin.net/registry/ip/74.228.0.0/16",
+      "retrieved": "2026-12-17T05:23:28+00:00"
+     }
+    },
+    {
+     "record": "70.242.0.0 +131072",
+     "query": "70.242.0.0/15",
+     "date": "20040225",
+     "rdap": {
+      "network": "NET-70-240-128-0-1",
+      "name": "SBCIS-SIS80",
+      "range": "70.240.128.0 - 70.251.63.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "2004-02-25T17:00:53-05:00",
+      "url": "https://rdap.arin.net/registry/ip/70.242.0.0/15",
+      "retrieved": "2026-12-17T05:23:30+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 233,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR"
+   ]
+  },
+  {
+   "rank": 3,
+   "registry": "arin",
+   "opaqueId": "e220ed812a4c17f6a76b9b930dae7f50",
+   "registered": 103814656,
+   "records": 732,
+   "countryOfRegistration": {
+    "US": 103814656
+   },
+   "holderHandle": "MCICS",
+   "holderName": "Verizon Business",
+   "registrantHandlesSeen": [
+    "MCICS"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "97.128.0.0 +8388608",
+     "query": "97.128.0.0/9",
+     "date": "20080414",
+     "rdap": {
+      "network": "NET-97-128-0-0-1",
+      "name": "WIRELESSDATANETWORK",
+      "range": "97.128.0.0 - 97.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MCICS",
+       "name": "Verizon Business"
+      },
+      "registered": "2008-04-14T14:36:18-04:00",
+      "url": "https://rdap.arin.net/registry/ip/97.128.0.0/9",
+      "retrieved": "2026-12-17T05:15:29+00:00"
+     }
+    },
+    {
+     "record": "206.124.64.0 +8192",
+     "query": "206.124.64.0/19",
+     "date": "19950914",
+     "rdap": {
+      "network": "NET-206-124-64-0-1",
+      "name": "GTEN-206-124",
+      "range": "206.124.64.0 - 206.124.95.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MCICS",
+       "name": "Verizon Business"
+      },
+      "registered": "1995-09-14T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/206.124.64.0/19",
+      "retrieved": "2026-12-17T05:23:33+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 233,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR"
+   ]
+  },
+  {
+   "rank": 4,
+   "registry": "arin",
+   "opaqueId": "20c786e8edd815cc245070645e265298",
+   "registered": 102036224,
+   "records": 1807,
+   "countryOfRegistration": {
+    "US": 102036224
+   },
+   "holderHandle": "AMAZO-4",
+   "holderName": "Amazon.com, Inc.",
+   "registrantHandlesSeen": [
+    "AMAZO-4"
+   ],
+   "samplesAgree": true,
+   "organisation": "Amazon",
+   "samples": [
+    {
+     "record": "44.192.0.0 +4194304",
+     "query": "44.192.0.0/10",
+     "date": "20190718",
+     "rdap": {
+      "network": "NET-44-192-0-0-1",
+      "name": "AMAZO-4",
+      "range": "44.192.0.0 - 44.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2019-07-18T10:19:02-04:00",
+      "url": "https://rdap.arin.net/registry/ip/44.192.0.0/10",
+      "retrieved": "2026-12-17T05:15:34+00:00"
+     }
+    },
+    {
+     "record": "216.230.78.0 +512",
+     "query": "216.230.78.0/23",
+     "date": "20240920",
+     "rdap": {
+      "network": "NET-216-230-77-0-1",
+      "name": "AMAZO-4",
+      "range": "216.230.77.0 - 216.230.79.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2024-09-20T16:49:49-04:00",
+      "url": "https://rdap.arin.net/registry/ip/216.230.78.0/23",
+      "retrieved": "2026-12-17T05:23:35+00:00"
+     }
+    },
+    {
+     "record": "148.154.0.0 +65536",
+     "query": "148.154.0.0/16",
+     "date": "20230629",
+     "rdap": {
+      "network": "NET-148-154-0-0-1",
+      "name": "AMAZO-4",
+      "range": "148.154.0.0 - 148.154.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2023-06-29T17:31:54-04:00",
+      "url": "https://rdap.arin.net/registry/ip/148.154.0.0/16",
+      "retrieved": "2026-12-17T05:23:37+00:00"
+     }
+    },
+    {
+     "record": "167.234.40.0 +2048",
+     "query": "167.234.40.0/21",
+     "date": "20240830",
+     "rdap": {
+      "network": "NET-167-234-40-0-1",
+      "name": "AMAZO-4",
+      "range": "167.234.40.0 - 167.234.47.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2024-08-30T09:56:55-04:00",
+      "url": "https://rdap.arin.net/registry/ip/167.234.40.0/21",
+      "retrieved": "2026-12-17T05:23:40+00:00"
+     }
+    },
+    {
+     "record": "202.80.168.0 +256",
+     "query": "202.80.168.0/24",
+     "date": "20250106",
+     "rdap": {
+      "network": "NET-202-80-168-0-1",
+      "name": "AMAZO-4",
+      "range": "202.80.168.0 - 202.80.168.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2025-01-06T14:37:29-05:00",
+      "url": "https://rdap.arin.net/registry/ip/202.80.168.0/24",
+      "retrieved": "2026-12-17T05:23:42+00:00"
+     }
+    },
+    {
+     "record": "69.0.168.0 +1024",
+     "query": "69.0.168.0/22",
+     "date": "20240830",
+     "rdap": {
+      "network": "NET-69-0-167-0-1",
+      "name": "AMAZO-4",
+      "range": "69.0.167.0 - 69.0.173.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2024-08-30T09:49:07-04:00",
+      "url": "https://rdap.arin.net/registry/ip/69.0.168.0/22",
+      "retrieved": "2026-12-17T05:23:45+00:00"
+     }
+    },
+    {
+     "record": "205.172.176.0 +1024",
+     "query": "205.172.176.0/22",
+     "date": "20230809",
+     "rdap": {
+      "network": "NET-205-172-176-0-1",
+      "name": "AMAZO-4",
+      "range": "205.172.176.0 - 205.172.179.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2023-08-09T18:18:29-04:00",
+      "url": "https://rdap.arin.net/registry/ip/205.172.176.0/22",
+      "retrieved": "2026-12-17T05:23:47+00:00"
+     }
+    },
+    {
+     "record": "93.78.128.0 +32768",
+     "query": "93.78.128.0/17",
+     "date": "20240116",
+     "rdap": {
+      "network": "NET-93-78-128-0-1",
+      "name": "AMAZO-4",
+      "range": "93.78.128.0 - 93.79.127.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2024-01-16T10:09:21-05:00",
+      "url": "https://rdap.arin.net/registry/ip/93.78.128.0/17",
+      "retrieved": "2026-12-17T05:23:50+00:00"
+     }
+    },
+    {
+     "record": "40.150.0.0 +65536",
+     "query": "40.150.0.0/16",
+     "date": "20231204",
+     "rdap": {
+      "network": "NET-40-150-0-0-1",
+      "name": "AMAZO-4",
+      "range": "40.150.0.0 - 40.150.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2023-12-04T17:25:08-05:00",
+      "url": "https://rdap.arin.net/registry/ip/40.150.0.0/16",
+      "retrieved": "2026-12-17T05:23:52+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 233,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR"
+   ]
+  },
+  {
+   "rank": 5,
+   "registry": "arin",
+   "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+   "registered": 76046336,
+   "records": 177,
+   "countryOfRegistration": {
+    "US": 76046336
+   },
+   "holderHandle": "AT-88-Z",
+   "holderName": "Amazon Technologies Inc.",
+   "registrantHandlesSeen": [
+    "AT-88-Z"
+   ],
+   "samplesAgree": true,
+   "organisation": "Amazon",
+   "samples": [
+    {
+     "record": "3.0.0.0 +8388608",
+     "query": "3.0.0.0/9",
+     "date": "20171220",
+     "rdap": {
+      "network": "NET-3-0-0-0-1",
+      "name": "AT-88-Z",
+      "range": "3.0.0.0 - 3.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2017-12-20T15:57:53-05:00",
+      "url": "https://rdap.arin.net/registry/ip/3.0.0.0/9",
+      "retrieved": "2026-12-17T05:15:40+00:00"
+     }
+    },
+    {
+     "record": "158.141.0.0 +65536",
+     "query": "158.141.0.0/16",
+     "date": "20200720",
+     "rdap": {
+      "network": "NET-158-141-0-0-1",
+      "name": "AT-88-Z",
+      "range": "158.141.0.0 - 158.141.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2020-07-20T16:57:25-04:00",
+      "url": "https://rdap.arin.net/registry/ip/158.141.0.0/16",
+      "retrieved": "2026-12-17T05:23:54+00:00"
+     }
+    },
+    {
+     "record": "52.64.0.0 +1048576",
+     "query": "52.64.0.0/12",
+     "date": "19911219",
+     "rdap": {
+      "network": "NET-52-0-0-0-1",
+      "name": "AT-88-Z",
+      "range": "52.0.0.0 - 52.79.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "1991-12-19T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/52.64.0.0/12",
+      "retrieved": "2026-12-17T05:23:57+00:00"
+     }
+    },
+    {
+     "record": "15.164.0.0 +262144",
+     "query": "15.164.0.0/14",
+     "date": "20180927",
+     "rdap": {
+      "network": "NET-15-164-0-0-1",
+      "name": "AT-88-Z",
+      "range": "15.164.0.0 - 15.172.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2018-09-27T10:53:04-04:00",
+      "url": "https://rdap.arin.net/registry/ip/15.164.0.0/14",
+      "retrieved": "2026-12-17T05:23:59+00:00"
+     }
+    },
+    {
+     "record": "136.12.0.0 +262144",
+     "query": "136.12.0.0/14",
+     "date": "20200714",
+     "rdap": {
+      "network": "NET-136-11-0-0-1",
+      "name": "AT-88-Z",
+      "range": "136.11.0.0 - 136.16.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2020-07-14T15:28:41-04:00",
+      "url": "https://rdap.arin.net/registry/ip/136.12.0.0/14",
+      "retrieved": "2026-12-17T05:24:02+00:00"
+     }
+    },
+    {
+     "record": "15.184.0.0 +262144",
+     "query": "15.184.0.0/14",
+     "date": "20210128",
+     "rdap": {
+      "network": "NET-15-179-0-0-1",
+      "name": "AT-88-Z",
+      "range": "15.179.0.0 - 15.188.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2021-01-28T14:18:31-05:00",
+      "url": "https://rdap.arin.net/registry/ip/15.184.0.0/14",
+      "retrieved": "2026-12-17T05:24:04+00:00"
+     }
+    },
+    {
+     "record": "155.38.0.0 +65536",
+     "query": "155.38.0.0/16",
+     "date": "20200827",
+     "rdap": {
+      "network": "NET-155-38-0-0-1",
+      "name": "AT-88-Z",
+      "range": "155.38.0.0 - 155.38.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2020-08-27T16:59:48-04:00",
+      "url": "https://rdap.arin.net/registry/ip/155.38.0.0/16",
+      "retrieved": "2026-12-17T05:24:07+00:00"
+     }
+    },
+    {
+     "record": "159.209.0.0 +65536",
+     "query": "159.209.0.0/16",
+     "date": "20210323",
+     "rdap": {
+      "network": "NET-159-209-0-0-1",
+      "name": "AT-88-Z",
+      "range": "159.209.0.0 - 159.209.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2021-03-23T16:19:51-04:00",
+      "url": "https://rdap.arin.net/registry/ip/159.209.0.0/16",
+      "retrieved": "2026-12-17T05:24:09+00:00"
+     }
+    },
+    {
+     "record": "161.188.254.0 +256",
+     "query": "161.188.254.0/24",
+     "date": "20201229",
+     "rdap": {
+      "network": "NET-161-188-240-0-1",
+      "name": "AT-88-Z",
+      "range": "161.188.240.0 - 161.188.254.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2020-12-29T17:21:56-05:00",
+      "url": "https://rdap.arin.net/registry/ip/161.188.254.0/24",
+      "retrieved": "2026-12-17T05:24:12+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 231,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR"
+   ]
+  },
+  {
+   "rank": 6,
+   "registry": "arin",
+   "opaqueId": "3a7b40ab58f6de4849b12c87e5806b7c",
+   "registered": 70055424,
+   "records": 98,
+   "countryOfRegistration": {
+    "US": 70055424
+   },
+   "holderHandle": "CCCS",
+   "holderName": "Comcast Cable Communications, LLC",
+   "registrantHandlesSeen": [
+    "CCCS"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "73.0.0.0 +16777216",
+     "query": "73.0.0.0/8",
+     "date": "20050419",
+     "rdap": {
+      "network": "NET-73-0-0-0-1",
+      "name": "CABLE-1",
+      "range": "73.0.0.0 - 73.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CCCS",
+       "name": "Comcast Cable Communications, LLC"
+      },
+      "registered": "2005-04-19T18:51:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/73.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:45+00:00"
+     }
+    },
+    {
+     "record": "96.112.0.0 +524288",
+     "query": "96.112.0.0/13",
+     "date": "20080221",
+     "rdap": {
+      "network": "NET-96-64-0-0-1",
+      "name": "CABLE-1",
+      "range": "96.64.0.0 - 96.124.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CCCS",
+       "name": "Comcast Cable Communications, LLC"
+      },
+      "registered": "2008-02-21T13:42:12-05:00",
+      "url": "https://rdap.arin.net/registry/ip/96.112.0.0/13",
+      "retrieved": "2026-12-17T05:24:14+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 231,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR"
+   ]
+  },
+  {
+   "rank": 7,
+   "registry": "arin",
+   "opaqueId": "2ae6f8bcdd0f9609c92d2b8c3415737c",
+   "registered": 56716032,
+   "records": 376,
+   "countryOfRegistration": {
+    "US": 56716032
+   },
+   "holderHandle": "CC04",
+   "holderName": "Charter Communications LLC",
+   "registrantHandlesSeen": [
+    "CC04"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "76.32.0.0 +2097152",
+     "query": "76.32.0.0/11",
+     "date": "20060705",
+     "rdap": {
+      "network": "NET-76-32-0-0-1",
+      "name": "RRPRI",
+      "range": "76.32.0.0 - 76.63.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CC04",
+       "name": "Charter Communications LLC"
+      },
+      "registered": "2006-07-05T18:32:54-04:00",
+      "url": "https://rdap.arin.net/registry/ip/76.32.0.0/11",
+      "retrieved": "2026-12-17T05:15:49+00:00"
+     }
+    },
+    {
+     "record": "50.84.0.0 +65536",
+     "query": "50.84.0.0/16",
+     "date": "20101111",
+     "rdap": {
+      "network": "NET-50-84-0-0-1",
+      "name": "RCSW",
+      "range": "50.84.0.0 - 50.84.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CC04",
+       "name": "Charter Communications LLC"
+      },
+      "registered": "2010-11-11T13:23:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/50.84.0.0/16",
+      "retrieved": "2026-12-17T05:24:16+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 230,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA"
+   ]
+  },
+  {
+   "rank": 8,
+   "registry": "apnic",
+   "opaqueId": "A92DDC30",
+   "registered": 46177024,
+   "records": 163,
+   "countryOfRegistration": {
+    "KR": 46177024
+   },
+   "holderHandle": "ORG-APNI3-AP",
+   "holderName": "Asia Pacific Network Information Center, Pty. Ltd.",
+   "registrantHandlesSeen": [
+    "ORG-APNI3-AP"
+   ],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "175.192.0.0 +4194304",
+     "query": "175.192.0.0/10",
+     "date": "20100127",
+     "rdap": {
+      "network": "175.0.0.0 - 175.255.255.255",
+      "name": "APNIC-AP",
+      "range": "175.0.0.0 - 175.255.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-APNI3-AP",
+       "name": "Asia Pacific Network Information Center, Pty. Ltd."
+      },
+      "registered": "2008-09-04T06:51:29Z",
+      "url": "https://rdap.apnic.net/ip/175.192.0.0/10",
+      "retrieved": "2026-12-17T05:15:53+00:00"
+     }
+    },
+    {
+     "record": "61.251.64.0 +4096",
+     "query": "61.251.64.0/20",
+     "date": "20010321",
+     "rdap": {
+      "network": "61.251.64.0 - 61.251.79.255",
+      "name": "KORNET-KR",
+      "range": "61.251.64.0 - 61.251.79.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/61.251.64.0/20",
+      "retrieved": "2026-12-17T05:15:55+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 228,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL"
+   ]
+  },
+  {
+   "rank": 9,
+   "registry": "arin",
+   "opaqueId": "b004b3ecde24c85e32c1923f10d3fb62",
+   "registered": 45692416,
+   "records": 148,
+   "countryOfRegistration": {
+    "US": 45692416
+   },
+   "holderHandle": "MSFT",
+   "holderName": "Microsoft Corporation",
+   "registrantHandlesSeen": [
+    "MSFT"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "20.64.0.0 +4194304",
+     "query": "20.64.0.0/10",
+     "date": "20171018",
+     "rdap": {
+      "network": "NET-20-33-0-0-1",
+      "name": "MSFT",
+      "range": "20.33.0.0 - 20.128.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MSFT",
+       "name": "Microsoft Corporation"
+      },
+      "registered": "2017-10-18T13:17:25-04:00",
+      "url": "https://rdap.arin.net/registry/ip/20.64.0.0/10",
+      "retrieved": "2026-12-17T05:15:57+00:00"
+     }
+    },
+    {
+     "record": "20.176.0.0 +262144",
+     "query": "20.176.0.0/14",
+     "date": "20171018",
+     "rdap": {
+      "network": "NET-20-176-0-0-1",
+      "name": "MSFT",
+      "range": "20.176.0.0 - 20.179.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MSFT",
+       "name": "Microsoft Corporation"
+      },
+      "registered": "2017-10-18T13:17:25-04:00",
+      "url": "https://rdap.arin.net/registry/ip/20.176.0.0/14",
+      "retrieved": "2026-12-17T05:24:18+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 227,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU"
+   ]
+  },
+  {
+   "rank": 10,
+   "registry": "apnic",
+   "opaqueId": "A914EAE4",
+   "registered": 44151040,
+   "records": 266,
+   "countryOfRegistration": {
+    "CN": 44151040
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "183.0.0.0 +4194304",
+     "query": "183.0.0.0/10",
+     "date": "20091009",
+     "rdap": {
+      "network": "183.0.0.0 - 183.63.255.255",
+      "name": "CHINANET-GD",
+      "range": "183.0.0.0 - 183.63.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2009-10-09T02:00:43Z",
+      "url": "https://rdap.apnic.net/ip/183.0.0.0/10",
+      "retrieved": "2026-12-17T05:16:01+00:00"
+     }
+    },
+    {
+     "record": "113.248.0.0 +262144",
+     "query": "113.248.0.0/14",
+     "date": "20081216",
+     "rdap": {
+      "network": "113.248.0.0 - 113.251.255.255",
+      "name": "CHINANET-CQ",
+      "range": "113.248.0.0 - 113.251.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2008-12-16T06:25:42Z",
+      "url": "https://rdap.apnic.net/ip/113.248.0.0/14",
+      "retrieved": "2026-12-17T05:24:19+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 226,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU"
+   ]
+  },
+  {
+   "rank": 11,
+   "registry": "apnic",
+   "opaqueId": "A9153AE1",
+   "registered": 42891776,
+   "records": 83,
+   "countryOfRegistration": {
+    "JP": 42891776
+   },
+   "holderHandle": "ORG-SC4-AP",
+   "holderName": "SOFTBANK Corp.",
+   "registrantHandlesSeen": [
+    "ORG-SC4-AP"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "126.64.0.0 +4194304",
+     "query": "126.64.0.0/10",
+     "date": "20050208",
+     "rdap": {
+      "network": "126.64.0.0 - 126.127.255.255",
+      "name": "BBTEC",
+      "range": "126.64.0.0 - 126.127.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-SC4-AP",
+       "name": "SOFTBANK Corp."
+      },
+      "registered": "2023-07-12T22:54:51Z",
+      "url": "https://rdap.apnic.net/ip/126.64.0.0/10",
+      "retrieved": "2026-12-17T05:16:05+00:00"
+     }
+    },
+    {
+     "record": "126.212.0.0 +262144",
+     "query": "126.212.0.0/14",
+     "date": "20050208",
+     "rdap": {
+      "network": "126.212.0.0 - 126.215.255.255",
+      "name": "BBTEC",
+      "range": "126.212.0.0 - 126.215.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-SC4-AP",
+       "name": "SOFTBANK Corp."
+      },
+      "registered": "2023-07-12T22:54:51Z",
+      "url": "https://rdap.apnic.net/ip/126.212.0.0/14",
+      "retrieved": "2026-12-17T05:24:21+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 226,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU"
+   ]
+  },
+  {
+   "rank": 12,
+   "registry": "ripencc",
+   "opaqueId": "fdeef8c6-4adb-4a31-b489-543334780bc1",
+   "registered": 38073088,
+   "records": 293,
+   "countryOfRegistration": {
+    "GB": 38073088
+   },
+   "holderHandle": "ORG-MA42-RIPE",
+   "holderName": "Microsoft Limited",
+   "registrantHandlesSeen": [
+    "ORG-MA42-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "107.32.0.0 +2097152",
+     "query": "107.32.0.0/11",
+     "date": "20101110",
+     "rdap": {
+      "network": "107.32.0.0 - 107.63.255.255",
+      "name": "UK-MICROSOFT-20101110",
+      "range": "107.32.0.0 - 107.63.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-MA42-RIPE",
+       "name": "Microsoft Limited"
+      },
+      "registered": "2025-04-14T13:59:02Z",
+      "url": "https://rdap.db.ripe.net/ip/107.32.0.0/11",
+      "retrieved": "2026-12-17T05:16:09+00:00"
+     }
+    },
+    {
+     "record": "138.242.0.0 +65536",
+     "query": "138.242.0.0/16",
+     "date": "19900611",
+     "rdap": {
+      "network": "138.242.0.0 - 138.242.255.255",
+      "name": "UK-MICROSOFT-19900611",
+      "range": "138.242.0.0 - 138.242.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-MA42-RIPE",
+       "name": "Microsoft Limited"
+      },
+      "registered": "2024-07-15T13:21:19Z",
+      "url": "https://rdap.db.ripe.net/ip/138.242.0.0/16",
+      "retrieved": "2026-12-17T05:24:24+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 225,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN"
+   ]
+  },
+  {
+   "rank": 13,
+   "registry": "arin",
+   "opaqueId": "37fe01d6d02717856c541c3a2f43c826",
+   "registered": 37615872,
+   "records": 264,
+   "countryOfRegistration": {
+    "US": 37615872
+   },
+   "holderHandle": "COGC",
+   "holderName": "Cogent Communications, LLC",
+   "registrantHandlesSeen": [
+    "COGC"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "38.0.0.0 +16777216",
+     "query": "38.0.0.0/8",
+     "date": "19910416",
+     "rdap": {
+      "network": "NET-38-0-0-0-1",
+      "name": "COGENT-A",
+      "range": "38.0.0.0 - 38.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "COGC",
+       "name": "Cogent Communications, LLC"
+      },
+      "registered": "1991-04-16T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/38.0.0.0/8",
+      "retrieved": "2026-12-17T05:16:13+00:00"
+     }
+    },
+    {
+     "record": "130.117.0.0 +65536",
+     "query": "130.117.0.0/16",
+     "date": "19880808",
+     "rdap": {
+      "network": "NET-130-117-0-0-1",
+      "name": "COGENT-EUROPEAN-OPERATIONS-001",
+      "range": "130.117.0.0 - 130.117.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "COGC",
+       "name": "Cogent Communications, LLC"
+      },
+      "registered": "1988-08-08T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/130.117.0.0/16",
+      "retrieved": "2026-12-17T05:24:26+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 225,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN"
+   ]
+  },
+  {
+   "rank": 14,
+   "registry": "apnic",
+   "opaqueId": "A91D5F3D",
+   "registered": 34992128,
+   "records": 65,
+   "countryOfRegistration": {
+    "CN": 34992128
+   },
+   "holderHandle": "ORG-CM1-AP",
+   "holderName": "China Mobile Communications Group Co., Ltd",
+   "registrantHandlesSeen": [
+    "ORG-CM1-AP"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "36.128.0.0 +4194304",
+     "query": "36.128.0.0/10",
+     "date": "20110124",
+     "rdap": {
+      "network": "36.128.0.0 - 36.191.255.255",
+      "name": "CMNET",
+      "range": "36.128.0.0 - 36.191.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-CM1-AP",
+       "name": "China Mobile Communications Group Co., Ltd"
+      },
+      "registered": "2026-05-22T03:50:58Z",
+      "url": "https://rdap.apnic.net/ip/36.128.0.0/10",
+      "retrieved": "2026-12-17T05:16:18+00:00"
+     }
+    },
+    {
+     "record": "103.205.116.0 +1024",
+     "query": "103.205.116.0/22",
+     "date": "20151230",
+     "rdap": {
+      "network": "103.205.116.0 - 103.205.119.255",
+      "name": "CMNET",
+      "range": "103.205.116.0 - 103.205.119.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-CM1-AP",
+       "name": "China Mobile Communications Group Co., Ltd"
+      },
+      "registered": "2015-12-30T02:22:48Z",
+      "url": "https://rdap.apnic.net/ip/103.205.116.0/22",
+      "retrieved": "2026-12-17T05:24:27+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 224,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW"
+   ]
+  },
+  {
+   "rank": 15,
+   "registry": "arin",
+   "opaqueId": "e5e3b9c13678dfc483fb1f819d70883c",
+   "registered": 33098752,
+   "records": 313,
+   "countryOfRegistration": {
+    "US": 33098752
+   },
+   "holderHandle": "LPL-141",
+   "holderName": "Level 3 Parent, LLC",
+   "registrantHandlesSeen": [
+    "LPL-141"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "4.0.0.0 +8388608",
+     "query": "4.0.0.0/9",
+     "date": "19921201",
+     "rdap": {
+      "network": "NET-4-0-0-0-1",
+      "name": "LVLT-ORG-4-8",
+      "range": "4.0.0.0 - 4.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "LPL-141",
+       "name": "Level 3 Parent, LLC"
+      },
+      "registered": "1992-12-01T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/4.0.0.0/9",
+      "retrieved": "2026-12-17T05:16:21+00:00"
+     }
+    },
+    {
+     "record": "192.187.167.0 +256",
+     "query": "192.187.167.0/24",
+     "date": "19920717",
+     "rdap": {
+      "network": "NET-192-187-167-0-1",
+      "name": "NETCOM70",
+      "range": "192.187.167.0 - 192.187.167.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "LPL-141",
+       "name": "Level 3 Parent, LLC"
+      },
+      "registered": "1992-07-17T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/192.187.167.0/24",
+      "retrieved": "2026-12-17T05:24:29+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 224,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW"
+   ]
+  },
+  {
+   "rank": 16,
+   "registry": "arin",
+   "opaqueId": "cdb7d42057bd214092d6080308ab9a85",
+   "registered": 29730048,
+   "records": 431,
+   "countryOfRegistration": {
+    "US": 29730048
+   },
+   "holderHandle": "CCL-534",
+   "holderName": "CenturyLink Communications, LLC",
+   "registrantHandlesSeen": [
+    "CCL-534"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "65.128.0.0 +2097152",
+     "query": "65.128.0.0/11",
+     "date": "20000823",
+     "rdap": {
+      "network": "NET-65-128-0-0-1",
+      "name": "CENTURYLINK-LEGACY-QWEST-INET-18",
+      "range": "65.128.0.0 - 65.159.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CCL-534",
+       "name": "CenturyLink Communications, LLC"
+      },
+      "registered": "2000-08-23T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/65.128.0.0/11",
+      "retrieved": "2026-12-17T05:16:26+00:00"
+     }
+    },
+    {
+     "record": "69.29.0.0 +65536",
+     "query": "69.29.0.0/16",
+     "date": "20030310",
+     "rdap": {
+      "network": "NET-69-29-0-0-1",
+      "name": "CENTURYLINK-LEGACY-CENTURYTEL-NETBLOCK6",
+      "range": "69.29.0.0 - 69.29.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CCL-534",
+       "name": "CenturyLink Communications, LLC"
+      },
+      "registered": "2003-03-10T17:27:28-05:00",
+      "url": "https://rdap.arin.net/registry/ip/69.29.0.0/16",
+      "retrieved": "2026-12-17T05:24:32+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 222,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE"
+   ]
+  },
+  {
+   "rank": 17,
+   "registry": "ripencc",
+   "opaqueId": "98ef1ad5-8334-4d42-bda8-d9a2478e5895",
+   "registered": 29044736,
+   "records": 41,
+   "countryOfRegistration": {
+    "DE": 29044736
+   },
+   "holderHandle": "ORG-DTA2-RIPE",
+   "holderName": "Deutsche Telekom AG",
+   "registrantHandlesSeen": [
+    "ORG-DTA2-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "79.192.0.0 +4194304",
+     "query": "79.192.0.0/10",
+     "date": "20070606",
+     "rdap": {
+      "network": "79.192.0.0 - 79.255.255.255",
+      "name": "DE-TELEKOM-20070606",
+      "range": "79.192.0.0 - 79.255.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-DTA2-RIPE",
+       "name": "Deutsche Telekom AG"
+      },
+      "registered": "2007-06-06T08:59:35Z",
+      "url": "https://rdap.db.ripe.net/ip/79.192.0.0/10",
+      "retrieved": "2026-12-17T05:16:31+00:00"
+     }
+    },
+    {
+     "record": "212.185.0.0 +65536",
+     "query": "212.185.0.0/16",
+     "date": "19990216",
+     "rdap": {
+      "network": "212.184.0.0 - 212.185.255.255",
+      "name": "DE-TELEKOM-981119",
+      "range": "212.184.0.0 - 212.185.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-DTA2-RIPE",
+       "name": "Deutsche Telekom AG"
+      },
+      "registered": "2001-12-17T10:18:48Z",
+      "url": "https://rdap.db.ripe.net/ip/212.185.0.0/16",
+      "retrieved": "2026-12-17T05:24:34+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 221,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG"
+   ]
+  },
+  {
+   "rank": 18,
+   "registry": "apnic",
+   "opaqueId": "A922DADB",
+   "registered": 25666048,
+   "records": 182,
+   "countryOfRegistration": {
+    "JP": 25666048
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "153.128.0.0 +4194304",
+     "query": "153.128.0.0/10",
+     "date": "20110228",
+     "rdap": {
+      "network": "153.128.0.0 - 153.253.255.255",
+      "name": "OCN-CIDR-BLK-JP",
+      "range": "153.128.0.0 - 153.253.255.255",
+      "type": null,
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/153.128.0.0/10",
+      "retrieved": "2026-12-17T05:16:35+00:00"
+     }
+    },
+    {
+     "record": "220.150.202.0 +512",
+     "query": "220.150.202.0/23",
+     "date": "20040122",
+     "rdap": {
+      "network": "220.150.201.0 - 220.150.204.255",
+      "name": "OCN-CIDR-BLK-JP",
+      "range": "220.150.201.0 - 220.150.204.255",
+      "type": null,
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/220.150.202.0/23",
+      "retrieved": "2026-12-17T05:24:36+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 219,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA"
+   ]
+  },
+  {
+   "rank": 19,
+   "registry": "arin",
+   "opaqueId": "5cb965e996bfa9c1ee6fd8370c9b2c37",
+   "registered": 24155904,
+   "records": 100,
+   "countryOfRegistration": {
+    "US": 24155904
+   },
+   "holderHandle": "GOOGL-2",
+   "holderName": "Google LLC",
+   "registrantHandlesSeen": [
+    "GOOGL-2"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "34.64.0.0 +4194304",
+     "query": "34.64.0.0/10",
+     "date": "20180928",
+     "rdap": {
+      "network": "NET-34-64-0-0-1",
+      "name": "GOOGL-2",
+      "range": "34.64.0.0 - 34.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "GOOGL-2",
+       "name": "Google LLC"
+      },
+      "registered": "2018-09-28T10:45:37-04:00",
+      "url": "https://rdap.arin.net/registry/ip/34.64.0.0/10",
+      "retrieved": "2026-12-17T05:16:39+00:00"
+     }
+    },
+    {
+     "record": "146.148.0.0 +32768",
+     "query": "146.148.0.0/17",
+     "date": "20140326",
+     "rdap": {
+      "network": "NET-146-148-0-0-1",
+      "name": "GOOGLE-CLOUD",
+      "range": "146.148.0.0 - 146.148.127.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "GOOGL-2",
+       "name": "Google LLC"
+      },
+      "registered": "2014-03-26T12:09:03-04:00",
+      "url": "https://rdap.arin.net/registry/ip/146.148.0.0/17",
+      "retrieved": "2026-12-17T05:24:38+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 219,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA"
+   ]
+  },
+  {
+   "rank": 20,
+   "registry": "ripencc",
+   "opaqueId": "6926e373-7208-4881-acd4-bb192d0f1ae0",
+   "registered": 23301632,
+   "records": 90,
+   "countryOfRegistration": {
+    "FR": 23301632
+   },
+   "holderHandle": "ORG-FT2-RIPE",
+   "holderName": "Orange S.A.",
+   "registrantHandlesSeen": [
+    "ORG-FT2-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "90.0.0.0 +4194304",
+     "query": "90.0.0.0/10",
+     "date": "20060302",
+     "rdap": {
+      "network": "90.0.0.0 - 90.71.255.255",
+      "name": "FR-TELECOM-20060302",
+      "range": "90.0.0.0 - 90.71.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-FT2-RIPE",
+       "name": "Orange S.A."
+      },
+      "registered": "2024-07-22T11:04:09Z",
+      "url": "https://rdap.db.ripe.net/ip/90.0.0.0/10",
+      "retrieved": "2026-12-17T05:16:43+00:00"
+     }
+    },
+    {
+     "record": "83.192.0.0 +1048576",
+     "query": "83.192.0.0/12",
+     "date": "20031212",
+     "rdap": {
+      "network": "83.192.0.0 - 83.207.255.255",
+      "name": "FR-TELECOM-20031212",
+      "range": "83.192.0.0 - 83.207.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-FT2-RIPE",
+       "name": "Orange S.A."
+      },
+      "registered": "2003-12-12T13:11:01Z",
+      "url": "https://rdap.db.ripe.net/ip/83.192.0.0/12",
+      "retrieved": "2026-12-17T05:24:41+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 218,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG"
+   ]
+  },
+  {
+   "rank": 21,
+   "registry": "apnic",
+   "opaqueId": "A9143CB3",
+   "registered": 23159808,
+   "records": 209,
+   "countryOfRegistration": {
+    "CN": 23159808
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "112.224.0.0 +2097152",
+     "query": "112.224.0.0/11",
+     "date": "20090211",
+     "rdap": {
+      "network": "112.224.0.0 - 112.255.255.255",
+      "name": "UNICOM-SD",
+      "range": "112.224.0.0 - 112.255.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2009-02-11T00:50:46Z",
+      "url": "https://rdap.apnic.net/ip/112.224.0.0/11",
+      "retrieved": "2026-12-17T05:16:48+00:00"
+     }
+    },
+    {
+     "record": "219.158.128.0 +32768",
+     "query": "219.158.128.0/17",
+     "date": "20020321",
+     "rdap": {
+      "network": "219.158.128.0 - 219.158.255.255",
+      "name": "UNICOM-BJ",
+      "range": "219.158.128.0 - 219.158.255.255",
+      "type": "ASSIGNED NON-PORTABLE",
+      "registrant": null,
+      "registered": "2008-09-04T06:53:44Z",
+      "url": "https://rdap.apnic.net/ip/219.158.128.0/17",
+      "retrieved": "2026-12-17T05:24:42+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 217,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH"
+   ]
+  },
+  {
+   "rank": 22,
+   "registry": "lacnic",
+   "opaqueId": "124137",
+   "registered": 22619136,
+   "records": 277,
+   "countryOfRegistration": {
+    "BR": 22619136
+   },
+   "holderHandle": "02558157000162",
+   "holderName": "TELEF\u00d4NICA BRASIL S.A",
+   "registrantHandlesSeen": [
+    "02558157000162"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "152.240.0.0 +524288",
+     "query": "152.240.0.0/13",
+     "date": "20140424",
+     "rdap": {
+      "network": "152.240.0.0/13",
+      "name": "340984",
+      "range": "152.240.0.0 - 152.247.255.255",
+      "type": "ALLOCATED",
+      "registrant": {
+       "handle": "02558157000162",
+       "name": "TELEF\u00d4NICA BRASIL S.A"
+      },
+      "registered": "2014-04-24T14:24:54Z",
+      "url": "https://rdap.lacnic.net/rdap/ip/152.240.0.0/13",
+      "retrieved": "2026-12-17T05:16:55+00:00"
+     }
+    },
+    {
+     "record": "200.206.128.0 +32768",
+     "query": "200.206.128.0/17",
+     "date": "20030826",
+     "rdap": {
+      "network": "200.206.128.0/17",
+      "name": "39355",
+      "range": "200.206.128.0 - 200.206.255.255",
+      "type": "ALLOCATED",
+      "registrant": {
+       "handle": "02558157000162",
+       "name": "TELEF\u00d4NICA BRASIL S.A"
+      },
+      "registered": "2003-08-26T12:00:00Z",
+      "url": "https://rdap.lacnic.net/rdap/ip/200.206.128.0/17",
+      "retrieved": "2026-12-17T05:24:46+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 217,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH"
+   ]
+  },
+  {
+   "rank": 23,
+   "registry": "apnic",
+   "opaqueId": "A91A7381",
+   "registered": 21586944,
+   "records": 329,
+   "countryOfRegistration": {
+    "JP": 21586944
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "219.96.0.0 +2097152",
+     "query": "219.96.0.0/11",
+     "date": "20020307",
+     "rdap": {
+      "network": "219.96.0.0 - 219.127.255.255",
+      "name": "JPNIC-NET-JP",
+      "range": "219.96.0.0 - 219.127.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2008-09-04T06:51:16Z",
+      "url": "https://rdap.apnic.net/ip/219.96.0.0/11",
+      "retrieved": "2026-12-17T05:17:01+00:00"
+     }
+    },
+    {
+     "record": "192.51.245.0 +256",
+     "query": "192.51.245.0/24",
+     "date": "19930806",
+     "rdap": {
+      "network": "192.51.245.0 - 192.51.245.255",
+      "name": "BANYU6",
+      "range": "192.51.245.0 - 192.51.245.255",
+      "type": "ASSIGNED PORTABLE",
+      "registrant": null,
+      "registered": "2008-09-04T06:58:16Z",
+      "url": "https://rdap.apnic.net/ip/192.51.245.0/24",
+      "retrieved": "2026-12-17T05:24:48+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 217,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH"
+   ]
+  },
+  {
+   "rank": 24,
+   "registry": "arin",
+   "opaqueId": "ce4419bfa21e3437eeb38a61702b7326",
+   "registered": 17059328,
+   "records": 10,
+   "countryOfRegistration": {
+    "US": 17059328
+   },
+   "holderHandle": "FORDMO",
+   "holderName": "Ford Motor Company",
+   "registrantHandlesSeen": [
+    "FORDMO"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "19.0.0.0 +16777216",
+     "query": "19.0.0.0/8",
+     "date": "19880615",
+     "rdap": {
+      "network": "NET-19-0-0-0-1",
+      "name": "FINET",
+      "range": "19.0.0.0 - 19.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-06-15T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/19.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:05+00:00"
+     }
+    },
+    {
+     "record": "128.5.0.0 +65536",
+     "query": "128.5.0.0/16",
+     "date": "19880801",
+     "rdap": {
+      "network": "NET-128-5-0-0-1",
+      "name": "FORDNET",
+      "range": "128.5.0.0 - 128.5.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-08-01T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/128.5.0.0/16",
+      "retrieved": "2026-12-17T05:24:50+00:00"
+     }
+    },
+    {
+     "record": "192.28.100.0 +1024",
+     "query": "192.28.100.0/22",
+     "date": "19880216",
+     "rdap": {
+      "network": "NET-192-28-100-0-1",
+      "name": "FORD-SUBNETS",
+      "range": "192.28.100.0 - 192.28.109.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-02-16T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/192.28.100.0/22",
+      "retrieved": "2026-12-17T05:24:52+00:00"
+     }
+    },
+    {
+     "record": "192.28.108.0 +512",
+     "query": "192.28.108.0/23",
+     "date": "19880216",
+     "rdap": {
+      "network": "NET-192-28-100-0-1",
+      "name": "FORD-SUBNETS",
+      "range": "192.28.100.0 - 192.28.109.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-02-16T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/192.28.108.0/23",
+      "retrieved": "2026-12-17T05:24:54+00:00"
+     }
+    },
+    {
+     "record": "136.133.0.0 +65536",
+     "query": "136.133.0.0/16",
+     "date": "19890822",
+     "rdap": {
+      "network": "NET-136-133-0-0-1",
+      "name": "FORD-NETS",
+      "range": "136.133.0.0 - 136.133.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1989-08-22T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/136.133.0.0/16",
+      "retrieved": "2026-12-17T05:17:07+00:00"
+     }
+    },
+    {
+     "record": "136.131.0.0 +65536",
+     "query": "136.131.0.0/16",
+     "date": "19890822",
+     "rdap": {
+      "network": "NET-136-131-0-0-1",
+      "name": "FORD-NETS",
+      "range": "136.131.0.0 - 136.131.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1989-08-22T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/136.131.0.0/16",
+      "retrieved": "2026-12-17T05:24:57+00:00"
+     }
+    },
+    {
+     "record": "192.28.104.0 +1024",
+     "query": "192.28.104.0/22",
+     "date": "19880216",
+     "rdap": {
+      "network": "NET-192-28-100-0-1",
+      "name": "FORD-SUBNETS",
+      "range": "192.28.100.0 - 192.28.109.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-02-16T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/192.28.104.0/22",
+      "retrieved": "2026-12-17T05:24:59+00:00"
+     }
+    },
+    {
+     "record": "130.249.0.0 +65536",
+     "query": "130.249.0.0/16",
+     "date": "19881027",
+     "rdap": {
+      "network": "NET-130-249-0-0-1",
+      "name": "FOENET",
+      "range": "130.249.0.0 - 130.249.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-10-27T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/130.249.0.0/16",
+      "retrieved": "2026-12-17T05:25:01+00:00"
+     }
+    },
+    {
+     "record": "192.28.140.0 +1024",
+     "query": "192.28.140.0/22",
+     "date": "19880216",
+     "rdap": {
+      "network": "NET-192-28-140-0-1",
+      "name": "FORD-SUBNETS1",
+      "range": "192.28.140.0 - 192.28.143.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-02-16T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/192.28.140.0/22",
+      "retrieved": "2026-12-17T05:25:03+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 213,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO"
+   ]
+  },
+  {
+   "rank": 25,
+   "registry": "apnic",
+   "opaqueId": "A92E7281",
+   "registered": 16980224,
+   "records": 13,
+   "countryOfRegistration": {
+    "JP": 16980224
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "133.0.0.0 +16777216",
+     "query": "133.0.0.0/8",
+     "date": "19970301",
+     "rdap": {
+      "network": "133.0.0.0 - 133.255.255.255",
+      "name": "JPNIC-NET-JP-ERX",
+      "range": "133.0.0.0 - 133.255.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2022-11-01T04:33:10Z",
+      "url": "https://rdap.apnic.net/ip/133.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:09+00:00"
+     }
+    },
+    {
+     "record": "163.56.0.0 +65536",
+     "query": "163.56.0.0/16",
+     "date": "19920724",
+     "rdap": {
+      "network": "163.56.0.0 - 163.56.255.255",
+      "name": "JPNIC-NET-JP",
+      "range": "163.56.0.0 - 163.56.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2008-09-04T06:52:28Z",
+      "url": "https://rdap.apnic.net/ip/163.56.0.0/16",
+      "retrieved": "2026-12-17T05:25:05+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 213,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO"
+   ]
+  },
+  {
+   "rank": 26,
+   "registry": "ripencc",
+   "opaqueId": "2b929477-8cdc-4f2a-b50e-9ae6823e3a81",
+   "registered": 16842752,
+   "records": 2,
+   "countryOfRegistration": {
+    "DE": 16842752
+   },
+   "holderHandle": "ORG-DA474-RIPE",
+   "holderName": "Mercedes-Benz Group AG",
+   "registrantHandlesSeen": [
+    "ORG-DA474-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "53.0.0.0 +16777216",
+     "query": "53.0.0.0/8",
+     "date": "19920317",
+     "rdap": {
+      "network": "53.0.0.0 - 53.255.255.255",
+      "name": "MERCEDES-BENZ-NET1",
+      "range": "53.0.0.0 - 53.255.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-DA474-RIPE",
+       "name": "Mercedes-Benz Group AG"
+      },
+      "registered": "1970-01-01T00:00:00Z",
+      "url": "https://rdap.db.ripe.net/ip/53.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:13+00:00"
+     }
+    },
+    {
+     "record": "141.113.0.0 +65536",
+     "query": "141.113.0.0/16",
+     "date": "19900716",
+     "rdap": {
+      "network": "141.113.0.0 - 141.113.255.255",
+      "name": "MERCEDES-BENZ-NET2",
+      "range": "141.113.0.0 - 141.113.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-DA474-RIPE",
+       "name": "Mercedes-Benz Group AG"
+      },
+      "registered": "1970-01-01T00:00:00Z",
+      "url": "https://rdap.db.ripe.net/ip/141.113.0.0/16",
+      "retrieved": "2026-12-17T05:17:15+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 213,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO"
+   ]
+  },
+  {
+   "rank": 27,
+   "registry": "ripencc",
+   "opaqueId": "45f7e8d5-4fa1-4cd1-a775-c4439a626e0d",
+   "registered": 16785408,
+   "records": 2,
+   "countryOfRegistration": {
+    "GB": 16785408
+   },
+   "holderHandle": "ORG-DMoD1-RIPE",
+   "holderName": "UK Ministry of Defence",
+   "registrantHandlesSeen": [
+    "ORG-DMoD1-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "25.0.0.0 +16777216",
+     "query": "25.0.0.0/8",
+     "date": "19950101",
+     "rdap": {
+      "network": "25.0.0.0 - 25.255.255.255",
+      "name": "UK-MOD-19850128",
+      "range": "25.0.0.0 - 25.255.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-DMoD1-RIPE",
+       "name": "UK Ministry of Defence"
+      },
+      "registered": "2005-08-23T10:27:23Z",
+      "url": "https://rdap.db.ripe.net/ip/25.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:17+00:00"
+     }
+    },
+    {
+     "record": "195.130.0.0 +8192",
+     "query": "195.130.0.0/19",
+     "date": "19960823",
+     "rdap": {
+      "network": "195.130.0.0 - 195.130.31.255",
+      "name": "UK-MOD-960823",
+      "range": "195.130.0.0 - 195.130.31.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-DMoD1-RIPE",
+       "name": "UK Ministry of Defence"
+      },
+      "registered": "1970-01-01T00:00:00Z",
+      "url": "https://rdap.db.ripe.net/ip/195.130.0.0/19",
+      "retrieved": "2026-12-17T05:17:20+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 212,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR"
+   ]
+  },
+  {
+   "rank": 28,
+   "registry": "arin",
+   "opaqueId": "c1e8d3f619ee04e379582a4ec734391d",
+   "registered": 16777984,
+   "records": 4,
+   "countryOfRegistration": {
+    "US": 16777984
+   },
+   "holderHandle": "APPLEC-1-Z",
+   "holderName": "Apple Inc.",
+   "registrantHandlesSeen": [
+    "APPLEC-1-Z"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "17.0.0.0 +16777216",
+     "query": "17.0.0.0/8",
+     "date": "19900416",
+     "rdap": {
+      "network": "NET-17-0-0-0-1",
+      "name": "APPLE-WWNET",
+      "range": "17.0.0.0 - 17.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "APPLEC-1-Z",
+       "name": "Apple Inc."
+      },
+      "registered": "1990-04-16T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/17.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:23+00:00"
+     }
+    },
+    {
+     "record": "204.79.190.0 +256",
+     "query": "204.79.190.0/24",
+     "date": "19941214",
+     "rdap": {
+      "network": "NET-204-79-190-0-1",
+      "name": "APPLE-COMPUTER1",
+      "range": "204.79.190.0 - 204.79.190.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "APPLEC-1-Z",
+       "name": "Apple Inc."
+      },
+      "registered": "1994-12-14T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/204.79.190.0/24",
+      "retrieved": "2026-12-17T05:17:25+00:00"
+     }
+    },
+    {
+     "record": "192.42.249.0 +256",
+     "query": "192.42.249.0/24",
+     "date": "19881104",
+     "rdap": {
+      "network": "NET-192-42-249-0-1",
+      "name": "APPLE",
+      "range": "192.42.249.0 - 192.42.249.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "APPLEC-1-Z",
+       "name": "Apple Inc."
+      },
+      "registered": "1988-11-04T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/192.42.249.0/24",
+      "retrieved": "2026-12-17T05:25:07+00:00"
+     }
+    },
+    {
+     "record": "192.12.74.0 +256",
+     "query": "192.12.74.0/24",
+     "date": "19850607",
+     "rdap": {
+      "network": "NET-192-12-74-0-1",
+      "name": "APPLE-ETHER",
+      "range": "192.12.74.0 - 192.12.74.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "APPLEC-1-Z",
+       "name": "Apple Inc."
+      },
+      "registered": "1985-06-07T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/192.12.74.0/24",
+      "retrieved": "2026-12-17T05:25:10+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 212,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR"
+   ]
+  },
+  {
+   "rank": 29,
+   "registry": "apnic",
+   "opaqueId": "A92860B7",
+   "registered": 16634624,
+   "records": 217,
+   "countryOfRegistration": {
+    "KR": 16634624
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [
+    "ORG-APNI3-AP"
+   ],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "1.240.0.0 +1048576",
+     "query": "1.240.0.0/12",
+     "date": "20100719",
+     "rdap": {
+      "network": "1.240.0.0 - 1.255.255.255",
+      "name": "broadNnet-KR",
+      "range": "1.240.0.0 - 1.255.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/1.240.0.0/12",
+      "retrieved": "2026-12-17T05:17:27+00:00"
+     }
+    },
+    {
+     "record": "61.102.128.0 +32768",
+     "query": "61.102.128.0/17",
+     "date": "20010321",
+     "rdap": {
+      "network": "61.0.0.0 - 61.255.255.255",
+      "name": "APNIC-AP",
+      "range": "61.0.0.0 - 61.255.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-APNI3-AP",
+       "name": "Asia Pacific Network Information Center, Pty. Ltd."
+      },
+      "registered": "2008-09-04T06:51:29Z",
+      "url": "https://rdap.apnic.net/ip/61.102.128.0/17",
+      "retrieved": "2026-12-17T05:25:12+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 212,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR"
+   ]
+  },
+  {
+   "rank": 30,
+   "registry": "ripencc",
+   "opaqueId": "36c53c50-ead2-492f-965d-77bd0255e63b",
+   "registered": 16322816,
+   "records": 123,
+   "countryOfRegistration": {
+    "FR": 16322816
+   },
+   "holderHandle": "ORG-VF1-RIPE",
+   "holderName": "Societe Francaise Du Radiotelephone - SFR SA",
+   "registrantHandlesSeen": [
+    "ORG-VF1-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "77.128.0.0 +2097152",
+     "query": "77.128.0.0/11",
+     "date": "20100831",
+     "rdap": {
+      "network": "77.128.0.0 - 77.159.255.255",
+      "name": "FR-SFR-20100831",
+      "range": "77.128.0.0 - 77.159.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-VF1-RIPE",
+       "name": "Societe Francaise Du Radiotelephone - SFR SA"
+      },
+      "registered": "2010-08-31T06:24:57Z",
+      "url": "https://rdap.db.ripe.net/ip/77.128.0.0/11",
+      "retrieved": "2026-12-17T05:17:31+00:00"
+     }
+    },
+    {
+     "record": "88.136.0.0 +524288",
+     "query": "88.136.0.0/13",
+     "date": "20050916",
+     "rdap": {
+      "network": "88.136.0.0 - 88.143.255.255",
+      "name": "FR-SFR-20050916",
+      "range": "88.136.0.0 - 88.143.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-VF1-RIPE",
+       "name": "Societe Francaise Du Radiotelephone - SFR SA"
+      },
+      "registered": "2005-09-16T13:18:37Z",
+      "url": "https://rdap.db.ripe.net/ip/88.136.0.0/13",
+      "retrieved": "2026-12-17T05:25:14+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 211,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN"
+   ]
+  },
+  {
+   "rank": 31,
+   "registry": "arin",
+   "opaqueId": "c4fef8e680d3d4be78a82e66d8b111b3",
+   "registered": 16295936,
+   "records": 60,
+   "countryOfRegistration": {
+    "US": 16295936
+   },
+   "holderHandle": "TMOBI",
+   "holderName": "T-Mobile USA, Inc.",
+   "registrantHandlesSeen": [
+    "TMOBI"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "100.128.0.0 +8388608",
+     "query": "100.128.0.0/9",
+     "date": "20120227",
+     "rdap": {
+      "network": "NET-100-128-0-0-1",
+      "name": "CORE2",
+      "range": "100.128.0.0 - 100.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "TMOBI",
+       "name": "T-Mobile USA, Inc."
+      },
+      "registered": "2012-02-27T14:42:50-05:00",
+      "url": "https://rdap.arin.net/registry/ip/100.128.0.0/9",
+      "retrieved": "2026-12-17T05:25:16+00:00"
+     }
+    },
+    {
+     "record": "198.8.8.0 +2048",
+     "query": "198.8.8.0/21",
+     "date": "19921215",
+     "rdap": {
+      "network": "NET-198-8-8-0-1",
+      "name": "NETBLK-USCELLULAR",
+      "range": "198.8.8.0 - 198.8.15.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "TMOBI",
+       "name": "T-Mobile USA, Inc."
+      },
+      "registered": "1992-12-15T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/198.8.8.0/21",
+      "retrieved": "2026-12-17T05:25:18+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 211,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN"
+   ]
+  },
+  {
+   "rank": 32,
+   "registry": "lacnic",
+   "opaqueId": "21461",
+   "registered": 15839488,
+   "records": 46,
+   "countryOfRegistration": {
+    "MX": 15839488
+   },
+   "holderHandle": "MX-USCV4-LACNIC",
+   "holderName": "Uninet S.A. de C.V.",
+   "registrantHandlesSeen": [
+    "MX-USCV4-LACNIC"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "187.192.0.0 +2097152",
+     "query": "187.192.0.0/11",
+     "date": "20110606",
+     "rdap": {
+      "network": "187.192.0.0/11",
+      "name": "187.192.0.0 - 187.223.255.255",
+      "range": "187.192.0.0 - 187.223.255.255",
+      "type": "ALLOCATED",
+      "registrant": {
+       "handle": "MX-USCV4-LACNIC",
+       "name": "Uninet S.A. de C.V."
+      },
+      "registered": "2011-06-06T12:34:28Z",
+      "url": "https://rdap.lacnic.net/rdap/ip/187.192.0.0/11",
+      "retrieved": "2026-12-17T05:25:21+00:00"
+     }
+    },
+    {
+     "record": "148.223.0.0 +65536",
+     "query": "148.223.0.0/16",
+     "date": "20000410",
+     "rdap": {
+      "network": "148.223.0.0/16",
+      "name": "148.223.0.0 - 148.223.255.255",
+      "range": "148.223.0.0 - 148.223.255.255",
+      "type": "ALLOCATED",
+      "registrant": {
+       "handle": "MX-USCV4-LACNIC",
+       "name": "Uninet S.A. de C.V."
+      },
+      "registered": "2000-04-10T12:00:00Z",
+      "url": "https://rdap.lacnic.net/rdap/ip/148.223.0.0/16",
+      "retrieved": "2026-12-17T05:25:23+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 210,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK"
+   ]
+  },
+  {
+   "rank": 33,
+   "registry": "apnic",
+   "opaqueId": "A92D830B",
+   "registered": 15204352,
+   "records": 32,
+   "countryOfRegistration": {
+    "JP": 15204352
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "106.128.0.0 +4194304",
+     "query": "106.128.0.0/10",
+     "date": "20110315",
+     "rdap": {
+      "network": "106.128.0.0 - 106.191.255.255",
+      "name": "KDDI-CIDR-BLK-JP",
+      "range": "106.128.0.0 - 106.191.255.255",
+      "type": null,
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/106.128.0.0/10",
+      "retrieved": "2026-12-17T05:25:25+00:00"
+     }
+    },
+    {
+     "record": "125.48.0.0 +524288",
+     "query": "125.48.0.0/13",
+     "date": "20050810",
+     "rdap": {
+      "network": "125.48.0.0 - 125.55.255.255",
+      "name": "KDDI-CIDR-BLK-JP",
+      "range": "125.48.0.0 - 125.55.255.255",
+      "type": null,
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/125.48.0.0/13",
+      "retrieved": "2026-12-17T05:25:27+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 209,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO"
+   ]
+  },
+  {
+   "rank": 34,
+   "registry": "apnic",
+   "opaqueId": "A921511A",
+   "registered": 13961216,
+   "records": 11,
+   "countryOfRegistration": {
+    "CN": 13961216
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "36.192.0.0 +2097152",
+     "query": "36.192.0.0/11",
+     "date": "20110111",
+     "rdap": {
+      "network": "36.192.0.0 - 36.223.255.255",
+      "name": "CTTNET",
+      "range": "36.192.0.0 - 36.223.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2011-01-11T00:48:30Z",
+      "url": "https://rdap.apnic.net/ip/36.192.0.0/11",
+      "retrieved": "2026-12-17T05:25:28+00:00"
+     }
+    },
+    {
+     "record": "103.3.128.0 +1024",
+     "query": "103.3.128.0/22",
+     "date": "20110429",
+     "rdap": {
+      "network": "103.3.128.0 - 103.3.131.255",
+      "name": "CTTNET",
+      "range": "103.3.128.0 - 103.3.131.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2011-04-28T23:41:26Z",
+      "url": "https://rdap.apnic.net/ip/103.3.128.0/22",
+      "retrieved": "2026-12-17T05:25:30+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 209,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO"
+   ]
+  },
+  {
+   "rank": 35,
+   "registry": "apnic",
+   "opaqueId": "A91EA198",
+   "registered": 13830144,
+   "records": 8,
+   "countryOfRegistration": {
+    "SG": 13830144
+   },
+   "holderHandle": "ORG-ASEP1-AP",
+   "holderName": "Alibaba Cloud (Singapore) Private Limited",
+   "registrantHandlesSeen": [
+    "ORG-ASEP1-AP"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "43.0.0.0 +8388608",
+     "query": "43.0.0.0/9",
+     "date": "19890221",
+     "rdap": {
+      "network": "43.0.0.0 - 43.127.255.255",
+      "name": "ASEPL-SG",
+      "range": "43.0.0.0 - 43.127.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-ASEP1-AP",
+       "name": "Alibaba Cloud (Singapore) Private Limited"
+      },
+      "registered": "2020-08-04T00:53:59Z",
+      "url": "https://rdap.apnic.net/ip/43.0.0.0/9",
+      "retrieved": "2026-12-17T05:25:32+00:00"
+     }
+    },
+    {
+     "record": "103.206.40.0 +1024",
+     "query": "103.206.40.0/22",
+     "date": "20160112",
+     "rdap": {
+      "network": "103.206.40.0 - 103.206.43.255",
+      "name": "ASEPL-SG",
+      "range": "103.206.40.0 - 103.206.43.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-ASEP1-AP",
+       "name": "Alibaba Cloud (Singapore) Private Limited"
+      },
+      "registered": "2016-01-12T01:28:30Z",
+      "url": "https://rdap.apnic.net/ip/103.206.40.0/22",
+      "retrieved": "2026-12-17T05:25:33+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 208,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI"
+   ]
+  },
+  {
+   "rank": 36,
+   "registry": "apnic",
+   "opaqueId": "A916A983",
+   "registered": 13819648,
+   "records": 121,
+   "countryOfRegistration": {
+    "AU": 13819648
+   },
+   "holderHandle": "ORG-TC6-AP",
+   "holderName": "Telstra Limited",
+   "registrantHandlesSeen": [
+    "ORG-TC6-AP"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "1.128.0.0 +2097152",
+     "query": "1.128.0.0/11",
+     "date": "20100518",
+     "rdap": {
+      "network": "1.128.0.0 - 1.159.255.255",
+      "name": "TELSTRAINTERNET49-AU",
+      "range": "1.128.0.0 - 1.159.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-TC6-AP",
+       "name": "Telstra Limited"
+      },
+      "registered": "2010-05-18T00:37:21Z",
+      "url": "https://rdap.apnic.net/ip/1.128.0.0/11",
+      "retrieved": "2026-12-17T05:25:35+00:00"
+     }
+    },
+    {
+     "record": "192.74.144.0 +4096",
+     "query": "192.74.144.0/20",
+     "date": "19900326",
+     "rdap": {
+      "network": "192.74.139.0 - 192.74.208.255",
+      "name": "TELSTRAINTERNET40-AU",
+      "range": "192.74.139.0 - 192.74.208.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": {
+       "handle": "ORG-TC6-AP",
+       "name": "Telstra Limited"
+      },
+      "registered": "2008-09-04T06:58:17Z",
+      "url": "https://rdap.apnic.net/ip/192.74.144.0/20",
+      "retrieved": "2026-12-17T05:25:37+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 208,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI"
+   ]
+  },
+  {
+   "rank": 37,
+   "registry": "arin",
+   "opaqueId": "8ff74c5691c818cd2db99b8ed9aa3604",
+   "registered": 13390592,
+   "records": 58,
+   "countryOfRegistration": {
+    "US": 13390592
+   },
+   "holderHandle": "AKAMAI",
+   "holderName": "Akamai Technologies, Inc.",
+   "registrantHandlesSeen": [
+    "AKAMAI",
+    "LINOD"
+   ],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "104.64.0.0 +4194304",
+     "query": "104.64.0.0/10",
+     "date": "20140422",
+     "rdap": {
+      "network": "NET-104-64-0-0-1",
+      "name": "AKAMAI",
+      "range": "104.64.0.0 - 104.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AKAMAI",
+       "name": "Akamai Technologies, Inc."
+      },
+      "registered": "2014-04-22T10:39:22-04:00",
+      "url": "https://rdap.arin.net/registry/ip/104.64.0.0/10",
+      "retrieved": "2026-12-17T05:25:39+00:00"
+     }
+    },
+    {
+     "record": "23.92.16.0 +4096",
+     "query": "23.92.16.0/20",
+     "date": "20130813",
+     "rdap": {
+      "network": "NET-23-92-16-0-2",
+      "name": "LINODE",
+      "range": "23.92.16.0 - 23.92.31.255",
+      "type": "ASSIGNMENT",
+      "registrant": {
+       "handle": "LINOD",
+       "name": "Linode"
+      },
+      "registered": "2022-12-21T10:14:09-05:00",
+      "url": "https://rdap.arin.net/registry/ip/23.92.16.0/20",
+      "retrieved": "2026-12-17T05:25:41+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 208,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI"
+   ]
+  },
+  {
+   "rank": 38,
+   "registry": "apnic",
+   "opaqueId": "A92267EE",
+   "registered": 12846080,
+   "records": 13,
+   "countryOfRegistration": {
+    "CN": 12846080
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "36.96.0.0 +2097152",
+     "query": "36.96.0.0/11",
+     "date": "20110117",
+     "rdap": {
+      "network": "36.96.0.0 - 36.127.255.255",
+      "name": "CHINANET-ZJ",
+      "range": "36.96.0.0 - 36.127.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2011-01-17T00:45:25Z",
+      "url": "https://rdap.apnic.net/ip/36.96.0.0/11",
+      "retrieved": "2026-12-17T05:25:43+00:00"
+     }
+    },
+    {
+     "record": "125.104.0.0 +524288",
+     "query": "125.104.0.0/13",
+     "date": "20050826",
+     "rdap": {
+      "network": "125.104.0.0 - 125.111.255.255",
+      "name": "CHINANET-ZJ",
+      "range": "125.104.0.0 - 125.111.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": "2008-09-04T07:02:29Z",
+      "url": "https://rdap.apnic.net/ip/125.104.0.0/13",
+      "retrieved": "2026-12-17T05:25:44+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 208,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI"
+   ]
+  },
+  {
+   "rank": 39,
+   "registry": "arin",
+   "opaqueId": "e9ea915e56a04caaf7012512396c7b44",
+   "registered": 12582912,
+   "records": 2,
+   "countryOfRegistration": {
+    "US": 12582912
+   },
+   "holderHandle": "ARDC",
+   "holderName": "Amateur Radio Digital Communications",
+   "registrantHandlesSeen": [
+    "ARDC"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "44.0.0.0 +8388608",
+     "query": "44.0.0.0/9",
+     "date": "19920701",
+     "rdap": {
+      "network": "NET-44-0-0-0-1",
+      "name": "AMPRNET",
+      "range": "44.0.0.0 - 44.191.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ARDC",
+       "name": "Amateur Radio Digital Communications"
+      },
+      "registered": "1992-07-01T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/44.0.0.0/9",
+      "retrieved": "2026-12-17T05:25:46+00:00"
+     }
+    },
+    {
+     "record": "44.128.0.0 +4194304",
+     "query": "44.128.0.0/10",
+     "date": "19920701",
+     "rdap": {
+      "network": "NET-44-0-0-0-1",
+      "name": "AMPRNET",
+      "range": "44.0.0.0 - 44.191.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ARDC",
+       "name": "Amateur Radio Digital Communications"
+      },
+      "registered": "1992-07-01T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/44.128.0.0/10",
+      "retrieved": "2026-12-17T05:25:49+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 208,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI"
+   ]
+  },
+  {
+   "rank": 40,
+   "registry": "arin",
+   "opaqueId": "7347b13c724c8b0935df1a619b509d87",
+   "registered": 12404224,
+   "records": 159,
+   "countryOfRegistration": {
+    "US": 12404224
+   },
+   "holderHandle": "ATTSE-Z",
+   "holderName": "AT&T Services, Inc.",
+   "registrantHandlesSeen": [
+    "ATTSE-Z"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "135.40.0.0 +524288",
+     "query": "135.40.0.0/13",
+     "date": "19960430",
+     "rdap": {
+      "network": "NET-135-40-0-0-1",
+      "name": "ATT-135-40-54-B",
+      "range": "135.40.0.0 - 135.52.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ATTSE-Z",
+       "name": "AT&T Services, Inc."
+      },
+      "registered": "1996-04-30T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/135.40.0.0/13",
+      "retrieved": "2026-12-17T05:25:51+00:00"
+     }
+    },
+    {
+     "record": "135.182.0.0 +65536",
+     "query": "135.182.0.0/16",
+     "date": "19960430",
+     "rdap": {
+      "network": "NET-135-182-0-0-1",
+      "name": "ATT-135-182-0-0-B",
+      "range": "135.182.0.0 - 135.182.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ATTSE-Z",
+       "name": "AT&T Services, Inc."
+      },
+      "registered": "1996-04-30T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/135.182.0.0/16",
+      "retrieved": "2026-12-17T05:25:53+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 208,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI"
+   ]
+  },
+  {
+   "rank": 41,
+   "registry": "arin",
+   "opaqueId": "4cad11d184825cbd212b245d06b69b64",
+   "registered": 11899648,
+   "records": 33,
+   "countryOfRegistration": {
+    "US": 11899648
+   },
+   "holderHandle": "CXA",
+   "holderName": "Cox Communications, LLC",
+   "registrantHandlesSeen": [
+    "CXA"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "70.160.0.0 +2097152",
+     "query": "70.160.0.0/11",
+     "date": "20040721",
+     "rdap": {
+      "network": "NET-70-160-0-0-1",
+      "name": "NETBLK-COX-ATLANTA-10",
+      "range": "70.160.0.0 - 70.191.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CXA",
+       "name": "Cox Communications, LLC"
+      },
+      "registered": "2004-07-21T18:01:34-04:00",
+      "url": "https://rdap.arin.net/registry/ip/70.160.0.0/11",
+      "retrieved": "2026-12-17T05:25:55+00:00"
+     }
+    },
+    {
+     "record": "69.63.96.0 +8192",
+     "query": "69.63.96.0/19",
+     "date": "20030721",
+     "rdap": {
+      "network": "NET-69-63-96-0-1",
+      "name": "COXNE-COMM",
+      "range": "69.63.96.0 - 69.63.127.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CXA",
+       "name": "Cox Communications, LLC"
+      },
+      "registered": "2003-07-21T17:28:51-04:00",
+      "url": "https://rdap.arin.net/registry/ip/69.63.96.0/19",
+      "retrieved": "2026-12-17T05:25:58+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 205,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK"
+   ]
+  },
+  {
+   "rank": 42,
+   "registry": "ripencc",
+   "opaqueId": "236b565f-abe7-4d08-93af-25872ebd9dde",
+   "registered": 11484672,
+   "records": 137,
+   "countryOfRegistration": {
+    "US": 11484672
+   },
+   "holderHandle": "ORG-ARI3-RIPE",
+   "holderName": "A100 ROW Inc",
+   "registrantHandlesSeen": [
+    "ORG-ARI3-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "51.24.0.0 +524288",
+     "query": "51.24.0.0/13",
+     "date": "19930901",
+     "rdap": {
+      "network": "51.20.0.0 - 51.32.255.255",
+      "name": "US-A100ROW-19930901",
+      "range": "51.20.0.0 - 51.32.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-ARI3-RIPE",
+       "name": "A100 ROW Inc"
+      },
+      "registered": "2026-04-20T09:59:17Z",
+      "url": "https://rdap.db.ripe.net/ip/51.24.0.0/13",
+      "retrieved": "2026-12-17T05:26:00+00:00"
+     }
+    },
+    {
+     "record": "152.134.0.0 +65536",
+     "query": "152.134.0.0/16",
+     "date": "19910821",
+     "rdap": {
+      "network": "152.134.0.0 - 152.134.255.255",
+      "name": "US-A100ROW-19910821",
+      "range": "152.134.0.0 - 152.134.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-ARI3-RIPE",
+       "name": "A100 ROW Inc"
+      },
+      "registered": "2004-02-02T16:21:01Z",
+      "url": "https://rdap.db.ripe.net/ip/152.134.0.0/16",
+      "retrieved": "2026-12-17T05:26:03+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 205,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK"
+   ]
+  },
+  {
+   "rank": 43,
+   "registry": "ripencc",
+   "opaqueId": "6d8ba8c7-f43b-4d2a-ae3b-8bc1ca7a34a4",
+   "registered": 11351808,
+   "records": 52,
+   "countryOfRegistration": {
+    "GB": 11351808
+   },
+   "holderHandle": "ORG-BPIS1-RIPE",
+   "holderName": "British Telecommunications Limited",
+   "registrantHandlesSeen": [
+    "ORG-BPIS1-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "86.128.0.0 +4194304",
+     "query": "86.128.0.0/10",
+     "date": "20050207",
+     "rdap": {
+      "network": "86.128.0.0 - 86.191.255.255",
+      "name": "UK-BT-20050207",
+      "range": "86.128.0.0 - 86.191.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-BPIS1-RIPE",
+       "name": "British Telecommunications Limited"
+      },
+      "registered": "2005-02-07T16:00:08Z",
+      "url": "https://rdap.db.ripe.net/ip/86.128.0.0/10",
+      "retrieved": "2026-12-17T05:26:05+00:00"
+     }
+    },
+    {
+     "record": "194.75.0.0 +65536",
+     "query": "194.75.0.0/16",
+     "date": "19961016",
+     "rdap": {
+      "network": "194.72.0.0 - 194.75.255.255",
+      "name": "UK-BT-961016",
+      "range": "194.72.0.0 - 194.75.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-BPIS1-RIPE",
+       "name": "British Telecommunications Limited"
+      },
+      "registered": "2002-09-10T14:24:48Z",
+      "url": "https://rdap.db.ripe.net/ip/194.75.0.0/16",
+      "retrieved": "2026-12-17T05:26:08+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 205,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK"
+   ]
+  },
+  {
+   "rank": 44,
+   "registry": "ripencc",
+   "opaqueId": "9c8a65ae-4f97-46a0-bd55-226176024905",
+   "registered": 11190016,
+   "records": 499,
+   "countryOfRegistration": {
+    "RU": 11190016
+   },
+   "holderHandle": "ORG-JR8-RIPE",
+   "holderName": "PJSC Rostelecom",
+   "registrantHandlesSeen": [
+    "ORG-JR8-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "5.136.0.0 +524288",
+     "query": "5.136.0.0/13",
+     "date": "20120703",
+     "rdap": {
+      "network": "5.136.0.0 - 5.143.255.255",
+      "name": "RU-RTK-20120703",
+      "range": "5.136.0.0 - 5.143.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-JR8-RIPE",
+       "name": "PJSC Rostelecom"
+      },
+      "registered": "2012-07-03T07:47:08Z",
+      "url": "https://rdap.db.ripe.net/ip/5.136.0.0/13",
+      "retrieved": "2026-12-17T05:26:10+00:00"
+     }
+    },
+    {
+     "record": "95.106.0.0 +32768",
+     "query": "95.106.0.0/17",
+     "date": "20081202",
+     "rdap": {
+      "network": "95.106.0.0 - 95.107.127.255",
+      "name": "RU-RTK-20081202",
+      "range": "95.106.0.0 - 95.107.127.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-JR8-RIPE",
+       "name": "PJSC Rostelecom"
+      },
+      "registered": "2011-07-06T14:13:40Z",
+      "url": "https://rdap.db.ripe.net/ip/95.106.0.0/17",
+      "retrieved": "2026-12-17T05:26:13+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 204,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA"
+   ]
+  },
+  {
+   "rank": 45,
+   "registry": "ripencc",
+   "opaqueId": "61bdfece-0812-49c7-9da7-ef64c4598d3c",
+   "registered": 10806016,
+   "records": 43,
+   "countryOfRegistration": {
+    "ES": 10806016
+   },
+   "holderHandle": "ORG-TDE1-RIPE",
+   "holderName": "TELEFONICA DE ESPANA S.A.U.",
+   "registrantHandlesSeen": [
+    "ORG-TDE1-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "88.0.0.0 +2097152",
+     "query": "88.0.0.0/11",
+     "date": "20050713",
+     "rdap": {
+      "network": "88.0.0.0 - 88.31.255.255",
+      "name": "ES-TELEFONICA-20050713",
+      "range": "88.0.0.0 - 88.31.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-TDE1-RIPE",
+       "name": "TELEFONICA DE ESPANA S.A.U."
+      },
+      "registered": "2005-07-13T09:46:09Z",
+      "url": "https://rdap.db.ripe.net/ip/88.0.0.0/11",
+      "retrieved": "2026-12-17T05:26:15+00:00"
+     }
+    },
+    {
+     "record": "195.76.0.0 +65536",
+     "query": "195.76.0.0/16",
+     "date": "19960510",
+     "rdap": {
+      "network": "195.76.0.0 - 195.77.255.255",
+      "name": "ES-TELEFONICA-960610",
+      "range": "195.76.0.0 - 195.77.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-TDE1-RIPE",
+       "name": "TELEFONICA DE ESPANA S.A.U."
+      },
+      "registered": "2002-03-26T10:41:55Z",
+      "url": "https://rdap.db.ripe.net/ip/195.76.0.0/16",
+      "retrieved": "2026-12-17T05:26:17+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 202,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA",
+    "AT",
+    "IR"
+   ]
+  },
+  {
+   "rank": 46,
+   "registry": "arin",
+   "opaqueId": "01ded2cfbf925b607a18e340b391b0db",
+   "registered": 10449408,
+   "records": 153,
+   "countryOfRegistration": {
+    "US": 10449408
+   },
+   "holderHandle": "IBM-1-Z",
+   "holderName": "IBM",
+   "registrantHandlesSeen": [
+    "IBM-1-Z"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "9.64.0.0 +4194304",
+     "query": "9.64.0.0/10",
+     "date": "19881216",
+     "rdap": {
+      "network": "NET-9-9-10-0-1",
+      "name": "IBM",
+      "range": "9.9.10.0 - 9.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "IBM-1-Z",
+       "name": "IBM"
+      },
+      "registered": "1988-12-16T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/9.64.0.0/10",
+      "retrieved": "2026-12-17T05:26:20+00:00"
+     }
+    },
+    {
+     "record": "129.34.0.0 +65536",
+     "query": "129.34.0.0/16",
+     "date": "19881115",
+     "rdap": {
+      "network": "NET-129-34-0-0-1",
+      "name": "IBM-WATSON",
+      "range": "129.34.0.0 - 129.34.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "IBM-1-Z",
+       "name": "IBM"
+      },
+      "registered": "1988-11-15T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/129.34.0.0/16",
+      "retrieved": "2026-12-17T05:26:22+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 202,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA",
+    "AT",
+    "IR"
+   ]
+  },
+  {
+   "rank": 47,
+   "registry": "ripencc",
+   "opaqueId": "1fe904a6-6022-4939-8965-b6376778bb77",
+   "registered": 10423808,
+   "records": 34,
+   "countryOfRegistration": {
+    "NL": 10423808
+   },
+   "holderHandle": "ORG-Sb3-RIPE",
+   "holderName": "SURF B.V.",
+   "registrantHandlesSeen": [
+    "ORG-Sb3-RIPE"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "145.134.0.0 +2752512",
+     "query": "145.134.0.0/15",
+     "date": "19930901",
+     "rdap": {
+      "network": "145.134.0.0 - 145.175.255.255",
+      "name": "SURF-PARENT-BLOCK-II",
+      "range": "145.134.0.0 - 145.175.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-Sb3-RIPE",
+       "name": "SURF B.V."
+      },
+      "registered": "2026-08-05T09:13:43Z",
+      "url": "https://rdap.db.ripe.net/ip/145.134.0.0/15",
+      "retrieved": "2026-12-17T05:26:24+00:00"
+     }
+    },
+    {
+     "record": "195.169.0.0 +65536",
+     "query": "195.169.0.0/16",
+     "date": "19970616",
+     "rdap": {
+      "network": "195.169.0.0 - 195.169.255.255",
+      "name": "NL-SURF-970616",
+      "range": "195.169.0.0 - 195.169.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-Sb3-RIPE",
+       "name": "SURF B.V."
+      },
+      "registered": "2002-01-21T12:40:57Z",
+      "url": "https://rdap.db.ripe.net/ip/195.169.0.0/16",
+      "retrieved": "2026-12-17T05:26:27+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 202,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA",
+    "AT",
+    "IR"
+   ]
+  },
+  {
+   "rank": 48,
+   "registry": "lacnic",
+   "opaqueId": "99822",
+   "registered": 10342400,
+   "records": 68,
+   "countryOfRegistration": {
+    "BR": 10342400
+   },
+   "holderHandle": "66970229000167",
+   "holderName": "Claro NXT Telecomunicacoes Ltda",
+   "registrantHandlesSeen": [
+    "66970229000167"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "181.216.0.0 +524288",
+     "query": "181.216.0.0/13",
+     "date": "20140602",
+     "rdap": {
+      "network": "181.216.0.0/13",
+      "name": "230236",
+      "range": "181.216.0.0 - 181.223.255.255",
+      "type": "ALLOCATED",
+      "registrant": {
+       "handle": "66970229000167",
+       "name": "Claro NXT Telecomunicacoes Ltda"
+      },
+      "registered": "2014-06-02T12:54:59Z",
+      "url": "https://rdap.lacnic.net/rdap/ip/181.216.0.0/13",
+      "retrieved": "2026-12-17T05:26:30+00:00"
+     }
+    },
+    {
+     "record": "186.218.0.0 +65536",
+     "query": "186.218.0.0/16",
+     "date": "20100716",
+     "rdap": {
+      "network": "186.218.0.0/16",
+      "name": "370040",
+      "range": "186.218.0.0 - 186.218.255.255",
+      "type": "ALLOCATED",
+      "registrant": {
+       "handle": "66970229000167",
+       "name": "Claro NXT Telecomunicacoes Ltda"
+      },
+      "registered": "2010-07-16T17:46:53Z",
+      "url": "https://rdap.lacnic.net/rdap/ip/186.218.0.0/16",
+      "retrieved": "2026-12-17T05:26:34+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 202,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA",
+    "AT",
+    "IR"
+   ]
+  },
+  {
+   "rank": 49,
+   "registry": "apnic",
+   "opaqueId": "A92C5932",
+   "registered": 9700352,
+   "records": 15,
+   "countryOfRegistration": {
+    "KR": 9700352
+   },
+   "holderHandle": null,
+   "holderName": null,
+   "registrantHandlesSeen": [],
+   "samplesAgree": false,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "49.160.0.0 +1048576",
+     "query": "49.160.0.0/12",
+     "date": "20101201",
+     "rdap": {
+      "network": "49.160.0.0 - 49.175.255.255",
+      "name": "Xpeed-KR",
+      "range": "49.160.0.0 - 49.175.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/49.160.0.0/12",
+      "retrieved": "2026-12-17T05:26:35+00:00"
+     }
+    },
+    {
+     "record": "112.144.0.0 +1048576",
+     "query": "112.144.0.0/12",
+     "date": "20090210",
+     "rdap": {
+      "network": "112.144.0.0 - 112.159.255.255",
+      "name": "Xpeed-KR",
+      "range": "112.144.0.0 - 112.159.255.255",
+      "type": "ALLOCATED PORTABLE",
+      "registrant": null,
+      "registered": null,
+      "url": "https://rdap.apnic.net/ip/112.144.0.0/12",
+      "retrieved": "2026-12-17T05:26:37+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 201,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA",
+    "AT",
+    "IR",
+    "IE"
+   ]
+  },
+  {
+   "rank": 50,
+   "registry": "arin",
+   "opaqueId": "6c065d5b54b877781f05e7d30ebfff28",
+   "registered": 9321984,
+   "records": 217,
+   "countryOfRegistration": {
+    "US": 9321984
+   },
+   "holderHandle": "WINDS-6",
+   "holderName": "Windstream Communications LLC",
+   "registrantHandlesSeen": [
+    "WINDS-6"
+   ],
+   "samplesAgree": true,
+   "organisation": null,
+   "samples": [
+    {
+     "record": "98.16.0.0 +524288",
+     "query": "98.16.0.0/13",
+     "date": "20070205",
+     "rdap": {
+      "network": "NET-98-16-0-0-1",
+      "name": "WINDSTREAM",
+      "range": "98.16.0.0 - 98.23.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "WINDS-6",
+       "name": "Windstream Communications LLC"
+      },
+      "registered": "2007-02-05T12:53:08-05:00",
+      "url": "https://rdap.arin.net/registry/ip/98.16.0.0/13",
+      "retrieved": "2026-12-17T05:26:39+00:00"
+     }
+    },
+    {
+     "record": "67.140.0.0 +131072",
+     "query": "67.140.0.0/15",
+     "date": "20031118",
+     "rdap": {
+      "network": "NET-67-140-0-0-1",
+      "name": "WINDSTREAM-COMMUNICATIONS",
+      "range": "67.140.0.0 - 67.141.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "WINDS-6",
+       "name": "Windstream Communications LLC"
+      },
+      "registered": "2003-11-18T11:41:16-05:00",
+      "url": "https://rdap.arin.net/registry/ip/67.140.0.0/15",
+      "retrieved": "2026-12-17T05:26:41+00:00"
+     }
+    }
+   ],
+   "countriesWithLess": 199,
+   "countriesWithMoreOrEqual": [
+    "US",
+    "CN",
+    "JP",
+    "GB",
+    "DE",
+    "KR",
+    "FR",
+    "BR",
+    "CA",
+    "IT",
+    "NL",
+    "AU",
+    "RU",
+    "IN",
+    "TW",
+    "ES",
+    "SE",
+    "SG",
+    "MX",
+    "ZA",
+    "EG",
+    "CH",
+    "PL",
+    "AR",
+    "ID",
+    "CO",
+    "TR",
+    "VN",
+    "HK",
+    "NO",
+    "FI",
+    "BE",
+    "MA",
+    "DK",
+    "SA",
+    "AT",
+    "IR",
+    "IE",
+    "CL",
+    "CZ"
+   ]
+  }
+ ],
+ "legacySlash8": [
+  {
+   "prefix": "3.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "3.0.0.0",
+      "size": 8388608,
+      "date": "20171220",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-3-0-0-0-1",
+      "name": "AT-88-Z",
+      "range": "3.0.0.0 - 3.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2017-12-20T15:57:53-05:00",
+      "url": "https://rdap.arin.net/registry/ip/3.0.0.0/9",
+      "retrieved": "2026-12-17T05:15:40+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "General Electric Company",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 4,
+     "addresses": 16777216,
+     "first": "2017-12-20",
+     "last": "2018-09-13"
+    }
+   ],
+   "transfersCount": 4
+  },
+  {
+   "prefix": "6.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "6.0.0.0",
+      "size": 16777216,
+      "date": "19940201",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-6-0-0-0-2",
+      "name": "CONUS-YPG-NET",
+      "range": "6.0.0.0 - 6.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "HEADQU-3",
+       "name": "Headquarters, USAISC"
+      },
+      "registered": "2025-08-25T23:26:32-04:00",
+      "url": "https://rdap.arin.net/registry/ip/6.0.0.0/8",
+      "retrieved": "2026-12-17T05:14:54+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "7.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "7.0.0.0",
+      "size": 16777216,
+      "date": "19971124",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-7-0-0-0-2",
+      "name": "DISANET7",
+      "range": "7.0.0.0 - 7.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:39:39-04:00",
+      "url": "https://rdap.arin.net/registry/ip/7.0.0.0/8",
+      "retrieved": "2026-12-17T05:14:56+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "9.0.0.0/8",
+   "holderGroupsInside": 22,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "01ded2cfbf925b607a18e340b391b0db",
+     "addressesInThisSlash8": 10092288,
+     "largestRecord": {
+      "start": "9.64.0.0",
+      "size": 4194304,
+      "date": "19881216",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-9-9-10-0-1",
+      "name": "IBM",
+      "range": "9.9.10.0 - 9.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "IBM-1-Z",
+       "name": "IBM"
+      },
+      "registered": "1988-12-16T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/9.64.0.0/10",
+      "retrieved": "2026-12-17T05:26:20+00:00"
+     }
+    },
+    {
+     "registry": "ripencc",
+     "opaqueId": "fdeef8c6-4adb-4a31-b489-543334780bc1",
+     "addressesInThisSlash8": 2490368,
+     "largestRecord": {
+      "start": "9.158.0.0",
+      "size": 131072,
+      "date": "19981216",
+      "country": "GB"
+     },
+     "rdap": {
+      "network": "9.157.0.0 - 9.160.255.255",
+      "name": "UK-MICROSOFT-19881216",
+      "range": "9.157.0.0 - 9.160.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-MA42-RIPE",
+       "name": "Microsoft Limited"
+      },
+      "registered": "2025-05-20T12:57:34Z",
+      "url": "https://rdap.db.ripe.net/ip/9.158.0.0/15",
+      "retrieved": "2026-12-17T05:26:53+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "59b4650cc92714e09516b0baf54392b9",
+     "addressesInThisSlash8": 524288,
+     "largestRecord": {
+      "start": "9.138.0.0",
+      "size": 131072,
+      "date": "20250328",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-9-138-0-0-1",
+      "name": "BRIGHTSPEED-BLOCK11",
+      "range": "9.138.0.0 - 9.139.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CHIL-10",
+       "name": "Brightspeed"
+      },
+      "registered": "2025-03-28T14:14:58-04:00",
+      "url": "https://rdap.arin.net/registry/ip/9.138.0.0/15",
+      "retrieved": "2026-12-17T05:26:56+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "IBM",
+     "to": "Microsoft Limited",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 37,
+     "addresses": 2490368,
+     "first": "2023-12-06",
+     "last": "2025-05-20"
+    },
+    {
+     "from": null,
+     "to": "Microsoft Limited",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 35,
+     "addresses": 2490368,
+     "first": "2023-12-06",
+     "last": "2025-05-20"
+    }
+   ],
+   "transfersCount": 162
+  },
+  {
+   "prefix": "11.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "11.0.0.0",
+      "size": 16777216,
+      "date": "19840119",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-11-0-0-0-2",
+      "name": "DODIIS",
+      "range": "11.0.0.0 - 11.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-08-27T15:41:37-04:00",
+      "url": "https://rdap.arin.net/registry/ip/11.0.0.0/8",
+      "retrieved": "2026-12-17T05:14:58+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "12.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "81e05477cc28a48ed3088e3408139c2a",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "12.0.0.0",
+      "size": 16777216,
+      "date": "19830823",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-12-0-0-0-1",
+      "name": "ATT",
+      "range": "12.0.0.0 - 12.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AEL-360",
+       "name": "AT&T Enterprises, LLC"
+      },
+      "registered": "1983-08-23T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/12.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:24+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "AT&T Services, Inc.",
+     "to": "AT&T Enterprises, LLC",
+     "type": "MERGER_ACQUISITION",
+     "entries": 1,
+     "addresses": 16777216,
+     "first": "2025-03-18",
+     "last": "2025-03-18"
+    }
+   ],
+   "transfersCount": 1
+  },
+  {
+   "prefix": "13.0.0.0/8",
+   "holderGroupsInside": 10,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 6029312,
+     "largestRecord": {
+      "start": "13.32.0.0",
+      "size": 1048576,
+      "date": "20200805",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-13-24-0-0-1",
+      "name": "AT-88-Z",
+      "range": "13.24.0.0 - 13.59.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2020-08-05T16:56:41-04:00",
+      "url": "https://rdap.arin.net/registry/ip/13.32.0.0/12",
+      "retrieved": "2026-12-17T05:27:01+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "efe0f73dfd0d72364bf64f417b803f18",
+     "addressesInThisSlash8": 3145728,
+     "largestRecord": {
+      "start": "13.0.0.0",
+      "size": 1048576,
+      "date": "19860425",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-13-0-0-0-1",
+      "name": "XEROX-NET",
+      "range": "13.0.0.0 - 13.23.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "XEROX-16-Z",
+       "name": "Xerox Corporation"
+      },
+      "registered": "1986-04-25T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/13.0.0.0/12",
+      "retrieved": "2026-12-17T05:27:04+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "b004b3ecde24c85e32c1923f10d3fb62",
+     "addressesInThisSlash8": 2883584,
+     "largestRecord": {
+      "start": "13.64.0.0",
+      "size": 2097152,
+      "date": "20150326",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-13-64-0-0-1",
+      "name": "MSFT",
+      "range": "13.64.0.0 - 13.107.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MSFT",
+       "name": "Microsoft Corporation"
+      },
+      "registered": "2015-03-26T13:58:18-04:00",
+      "url": "https://rdap.arin.net/registry/ip/13.64.0.0/11",
+      "retrieved": "2026-12-17T05:27:06+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Xerox Corporation",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 19,
+     "addresses": 6029312,
+     "first": "2016-08-09",
+     "last": "2020-08-05"
+    },
+    {
+     "from": "Xerox Corporation",
+     "to": "Microsoft Corporation",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 3,
+     "addresses": 2883584,
+     "first": "2015-03-26",
+     "last": "2015-03-26"
+    },
+    {
+     "from": "Xerox Corporation",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 15,
+     "addresses": 2359296,
+     "first": "2021-09-28",
+     "last": "2023-08-17"
+    },
+    {
+     "from": "Xerox Corporation",
+     "to": null,
+     "type": "RESOURCE_TRANSFER",
+     "entries": 6,
+     "addresses": 2097152,
+     "first": "2015-12-28",
+     "last": "2015-12-28"
+    },
+    {
+     "from": null,
+     "to": "SoftLayer Technologies, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 8,
+     "addresses": 2097152,
+     "first": "2015-12-28",
+     "last": "2015-12-28"
+    }
+   ],
+   "transfersCount": 52
+  },
+  {
+   "prefix": "15.0.0.0/8",
+   "holderGroupsInside": 13,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a34b9f7ce6e1363e9d6fc2870fe4a2f",
+     "addressesInThisSlash8": 6750208,
+     "largestRecord": {
+      "start": "15.0.0.0",
+      "size": 4194304,
+      "date": "19940701",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-15-0-0-0-1",
+      "name": "HP-INTERNET",
+      "range": "15.0.0.0 - 15.102.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "HPINC-Z",
+       "name": "HP Inc."
+      },
+      "registered": "1994-07-01T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/15.0.0.0/10",
+      "retrieved": "2026-12-17T05:27:09+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 5963776,
+     "largestRecord": {
+      "start": "15.144.0.0",
+      "size": 262144,
+      "date": "20210128",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-15-144-0-0-1",
+      "name": "AT-88-Z",
+      "range": "15.144.0.0 - 15.147.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2021-01-28T14:18:30-05:00",
+      "url": "https://rdap.arin.net/registry/ip/15.144.0.0/14",
+      "retrieved": "2026-12-17T05:27:12+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "1e6aecf0160086bdb629590393726889",
+     "addressesInThisSlash8": 1572864,
+     "largestRecord": {
+      "start": "15.112.0.0",
+      "size": 1048576,
+      "date": "19940701",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-15-104-0-0-1",
+      "name": "HPE-15-Z-INTERNET",
+      "range": "15.104.0.0 - 15.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "HPE-15-Z",
+       "name": "HEWLETT PACKARD ENTERPRISE COMPANY"
+      },
+      "registered": "1994-07-01T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/15.112.0.0/12",
+      "retrieved": "2026-12-17T05:27:14+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Hewlett-Packard Company",
+     "to": "HEWLETT PACKARD ENTERPRISE COMPANY",
+     "type": "MERGER_ACQUISITION",
+     "entries": 3,
+     "addresses": 9961472,
+     "first": "2017-06-07",
+     "last": "2017-06-07"
+    },
+    {
+     "from": "HEWLETT PACKARD ENTERPRISE COMPANY",
+     "to": "Enterprise Services Latin America Corporation",
+     "type": "MERGER_ACQUISITION",
+     "entries": 1,
+     "addresses": 8388608,
+     "first": "2018-09-14",
+     "last": "2018-09-14"
+    },
+    {
+     "from": "Hewlett-Packard Company",
+     "to": "HP Inc.",
+     "type": "MERGER_ACQUISITION",
+     "entries": 3,
+     "addresses": 6815744,
+     "first": "2022-04-04",
+     "last": "2022-04-04"
+    },
+    {
+     "from": "DXC US Latin America Corporation",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 45,
+     "addresses": 3080192,
+     "first": "2021-01-28",
+     "last": "2021-01-28"
+    },
+    {
+     "from": "Enterprise Services Latin America Corporation",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 43,
+     "addresses": 2818048,
+     "first": "2018-09-27",
+     "last": "2020-03-25"
+    },
+    {
+     "from": "DXC US Latin America Corporation",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 32,
+     "addresses": 2097152,
+     "first": "2022-07-11",
+     "last": "2023-11-09"
+    }
+   ],
+   "transfersCount": 158
+  },
+  {
+   "prefix": "16.0.0.0/8",
+   "holderGroupsInside": 4,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "addressesInThisSlash8": 10289152,
+     "largestRecord": {
+      "start": "16.24.0.0",
+      "size": 524288,
+      "date": "20201221",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-16-20-0-0-1",
+      "name": "AMAZO-4",
+      "range": "16.20.0.0 - 16.31.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2020-12-21T14:09:10-05:00",
+      "url": "https://rdap.arin.net/registry/ip/16.24.0.0/13",
+      "retrieved": "2026-12-17T05:27:17+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "f211308926985b9b3c0c90e0c80638f0",
+     "addressesInThisSlash8": 5898240,
+     "largestRecord": {
+      "start": "16.32.0.0",
+      "size": 1048576,
+      "date": "19890518",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-16-32-0-0-1",
+      "name": "HPE-15",
+      "range": "16.32.0.0 - 16.47.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "HPE-15",
+       "name": "HEWLETT PACKARD ENTERPRISE COMPANY"
+      },
+      "registered": "1989-05-18T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/16.32.0.0/12",
+      "retrieved": "2026-12-17T05:27:19+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "2ae6f8bcdd0f9609c92d2b8c3415737c",
+     "addressesInThisSlash8": 458752,
+     "largestRecord": {
+      "start": "16.14.0.0",
+      "size": 65536,
+      "date": "20180724",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-16-14-0-0-1",
+      "name": "CC04",
+      "range": "16.14.0.0 - 16.14.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "CC04",
+       "name": "Charter Communications LLC"
+      },
+      "registered": "2018-07-24T12:12:09-04:00",
+      "url": "https://rdap.arin.net/registry/ip/16.14.0.0/16",
+      "retrieved": "2026-12-17T05:27:21+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Hewlett-Packard Company",
+     "to": "HEWLETT PACKARD ENTERPRISE COMPANY",
+     "type": "MERGER_ACQUISITION",
+     "entries": 1,
+     "addresses": 16777216,
+     "first": "2017-06-07",
+     "last": "2017-06-07"
+    },
+    {
+     "from": "HEWLETT PACKARD ENTERPRISE COMPANY",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 142,
+     "addresses": 9306112,
+     "first": "2019-04-04",
+     "last": "2024-04-04"
+    }
+   ],
+   "transfersCount": 182
+  },
+  {
+   "prefix": "17.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "c1e8d3f619ee04e379582a4ec734391d",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "17.0.0.0",
+      "size": 16777216,
+      "date": "19900416",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-17-0-0-0-1",
+      "name": "APPLE-WWNET",
+      "range": "17.0.0.0 - 17.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "APPLEC-1-Z",
+       "name": "Apple Inc."
+      },
+      "registered": "1990-04-16T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/17.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:23+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "18.0.0.0/8",
+   "holderGroupsInside": 2,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 14680064,
+     "largestRecord": {
+      "start": "18.128.0.0",
+      "size": 8388608,
+      "date": "20191007",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-18-32-0-0-1",
+      "name": "AT-88-Z",
+      "range": "18.32.0.0 - 18.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2019-10-07T13:34:55-04:00",
+      "url": "https://rdap.arin.net/registry/ip/18.128.0.0/9",
+      "retrieved": "2026-12-17T05:27:26+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "d98c567cda2db06e693f2b574eafe848",
+     "addressesInThisSlash8": 2097152,
+     "largestRecord": {
+      "start": "18.0.0.0",
+      "size": 2097152,
+      "date": "19940101",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-18-0-0-0-1",
+      "name": "MIT",
+      "range": "18.0.0.0 - 18.31.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MIT-2",
+       "name": "Massachusetts Institute of Technology"
+      },
+      "registered": "1994-01-01T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/18.0.0.0/11",
+      "retrieved": "2026-12-17T05:27:28+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Massachusetts Institute of Technology",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 206,
+     "addresses": 16384000,
+     "first": "2017-04-18",
+     "last": "2019-10-07"
+    }
+   ],
+   "transfersCount": 206
+  },
+  {
+   "prefix": "19.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "ce4419bfa21e3437eeb38a61702b7326",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "19.0.0.0",
+      "size": 16777216,
+      "date": "19880615",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-19-0-0-0-1",
+      "name": "FINET",
+      "range": "19.0.0.0 - 19.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "FORDMO",
+       "name": "Ford Motor Company"
+      },
+      "registered": "1988-06-15T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/19.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:05+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "20.0.0.0/8",
+   "holderGroupsInside": 3,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "b004b3ecde24c85e32c1923f10d3fb62",
+     "addressesInThisSlash8": 15794176,
+     "largestRecord": {
+      "start": "20.64.0.0",
+      "size": 4194304,
+      "date": "20171018",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-20-33-0-0-1",
+      "name": "MSFT",
+      "range": "20.33.0.0 - 20.128.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MSFT",
+       "name": "Microsoft Corporation"
+      },
+      "registered": "2017-10-18T13:17:25-04:00",
+      "url": "https://rdap.arin.net/registry/ip/20.64.0.0/10",
+      "retrieved": "2026-12-17T05:15:57+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "d421c651a84f448b307b2312411647ca",
+     "addressesInThisSlash8": 786432,
+     "largestRecord": {
+      "start": "20.132.0.0",
+      "size": 131072,
+      "date": "19890904",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-20-132-0-0-1",
+      "name": "CSC-68-20-131",
+      "range": "20.132.0.0 - 20.134.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ESLAC-Z",
+       "name": "DXC US Latin America Corporation"
+      },
+      "registered": "1989-09-04T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/20.132.0.0/15",
+      "retrieved": "2026-12-17T05:27:33+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "addressesInThisSlash8": 196608,
+     "largestRecord": {
+      "start": "20.129.0.0",
+      "size": 65536,
+      "date": "20220711",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-20-129-0-0-1",
+      "name": "AMAZO-4",
+      "range": "20.129.0.0 - 20.129.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2022-07-11T15:05:53-04:00",
+      "url": "https://rdap.arin.net/registry/ip/20.129.0.0/16",
+      "retrieved": "2026-12-17T05:27:36+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Computer Sciences Corporation",
+     "to": "Microsoft Corporation",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 24,
+     "addresses": 15794176,
+     "first": "2017-02-22",
+     "last": "2017-10-18"
+    }
+   ],
+   "transfersCount": 38
+  },
+  {
+   "prefix": "21.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "21.0.0.0",
+      "size": 16777216,
+      "date": "19910701",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-21-0-0-0-2",
+      "name": "DNIC-SNET-021",
+      "range": "21.0.0.0 - 21.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:15:42-04:00",
+      "url": "https://rdap.arin.net/registry/ip/21.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:01+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "22.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "22.0.0.0",
+      "size": 16777216,
+      "date": "19890626",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-22-0-0-0-2",
+      "name": "DNIC-SNET-022",
+      "range": "22.0.0.0 - 22.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:31:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/22.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:03+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "25.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "ripencc",
+     "opaqueId": "45f7e8d5-4fa1-4cd1-a775-c4439a626e0d",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "25.0.0.0",
+      "size": 16777216,
+      "date": "19950101",
+      "country": "GB"
+     },
+     "rdap": {
+      "network": "25.0.0.0 - 25.255.255.255",
+      "name": "UK-MOD-19850128",
+      "range": "25.0.0.0 - 25.255.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-DMoD1-RIPE",
+       "name": "UK Ministry of Defence"
+      },
+      "registered": "2005-08-23T10:27:23Z",
+      "url": "https://rdap.db.ripe.net/ip/25.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:17+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "26.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "26.0.0.0",
+      "size": 16777216,
+      "date": "19950501",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-26-0-0-0-2",
+      "name": "DISANET26",
+      "range": "26.0.0.0 - 26.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:32:30-04:00",
+      "url": "https://rdap.arin.net/registry/ip/26.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:05+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "28.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "28.0.0.0",
+      "size": 16777216,
+      "date": "19960311",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-28-0-0-0-2",
+      "name": "DNIC-NET-028",
+      "range": "28.0.0.0 - 28.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:33:46-04:00",
+      "url": "https://rdap.arin.net/registry/ip/28.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:07+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "29.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "29.0.0.0",
+      "size": 16777216,
+      "date": "19910701",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-29-0-0-0-2",
+      "name": "DNIC-SNET-029",
+      "range": "29.0.0.0 - 29.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:35:14-04:00",
+      "url": "https://rdap.arin.net/registry/ip/29.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:09+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "30.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "30.0.0.0",
+      "size": 16777216,
+      "date": "19910701",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-30-0-0-0-2",
+      "name": "DNIC-NET-030",
+      "range": "30.0.0.0 - 30.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:36:41-04:00",
+      "url": "https://rdap.arin.net/registry/ip/30.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:11+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "33.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "33.0.0.0",
+      "size": 16777216,
+      "date": "19910101",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-33-0-0-0-2",
+      "name": "DISN-IP-LEGACY",
+      "range": "33.0.0.0 - 33.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:38:03-04:00",
+      "url": "https://rdap.arin.net/registry/ip/33.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:13+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "34.0.0.0/8",
+   "holderGroupsInside": 3,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "5cb965e996bfa9c1ee6fd8370c9b2c37",
+     "addressesInThisSlash8": 12582400,
+     "largestRecord": {
+      "start": "34.64.0.0",
+      "size": 4194304,
+      "date": "20180928",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-34-64-0-0-1",
+      "name": "GOOGL-2",
+      "range": "34.64.0.0 - 34.127.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "GOOGL-2",
+       "name": "Google LLC"
+      },
+      "registered": "2018-09-28T10:45:37-04:00",
+      "url": "https://rdap.arin.net/registry/ip/34.64.0.0/10",
+      "retrieved": "2026-12-17T05:16:39+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 4194304,
+     "largestRecord": {
+      "start": "34.192.0.0",
+      "size": 4194304,
+      "date": "20160912",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-34-192-0-0-1",
+      "name": "AT-88-Z",
+      "range": "34.192.0.0 - 34.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2016-09-12T15:01:56-04:00",
+      "url": "https://rdap.arin.net/registry/ip/34.192.0.0/10",
+      "retrieved": "2026-12-17T05:27:50+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "9d99e3f7d38d1b8026f2ebbea4017c9f",
+     "addressesInThisSlash8": 512,
+     "largestRecord": {
+      "start": "34.3.3.0",
+      "size": 256,
+      "date": "20220506",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-34-3-3-0-1",
+      "name": "GOGL",
+      "range": "34.3.3.0 - 34.3.3.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "GOGL",
+       "name": "Google LLC"
+      },
+      "registered": "2022-05-06T13:11:52-04:00",
+      "url": "https://rdap.arin.net/registry/ip/34.3.3.0/24",
+      "retrieved": "2026-12-17T05:27:53+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Halliburton Company",
+     "to": "Google LLC",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 27,
+     "addresses": 12582912,
+     "first": "2018-09-28",
+     "last": "2022-05-09"
+    },
+    {
+     "from": "Halliburton Company",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 1,
+     "addresses": 4194304,
+     "first": "2016-09-12",
+     "last": "2016-09-12"
+    }
+   ],
+   "transfersCount": 28
+  },
+  {
+   "prefix": "35.0.0.0/8",
+   "holderGroupsInside": 9,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 4767744,
+     "largestRecord": {
+      "start": "35.80.0.0",
+      "size": 1048576,
+      "date": "20190415",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-35-80-0-0-1",
+      "name": "AMAZON-ZPDX",
+      "range": "35.80.0.0 - 35.95.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-47",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2020-09-28T09:14:28-04:00",
+      "url": "https://rdap.arin.net/registry/ip/35.80.0.0/12",
+      "retrieved": "2026-12-17T05:27:56+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "5cb965e996bfa9c1ee6fd8370c9b2c37",
+     "addressesInThisSlash8": 4456448,
+     "largestRecord": {
+      "start": "35.192.0.0",
+      "size": 1048576,
+      "date": "20170321",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-35-192-0-0-1",
+      "name": "GOOGLE-CLOUD",
+      "range": "35.192.0.0 - 35.207.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "GOOGL-2",
+       "name": "Google LLC"
+      },
+      "registered": "2017-03-21T09:15:46-04:00",
+      "url": "https://rdap.arin.net/registry/ip/35.192.0.0/12",
+      "retrieved": "2026-12-17T05:27:59+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "7d6edd7066f0ccd5298837f9e7d877f2",
+     "addressesInThisSlash8": 2729984,
+     "largestRecord": {
+      "start": "35.0.0.0",
+      "size": 1048576,
+      "date": "19940401",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-35-0-0-0-1",
+      "name": "MICH-1",
+      "range": "35.0.0.0 - 35.16.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MICH-Z",
+       "name": "Merit Network Inc."
+      },
+      "registered": "1994-04-01T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/35.0.0.0/12",
+      "retrieved": "2026-12-17T05:28:01+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Merit Network Inc.",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 9,
+     "addresses": 5816320,
+     "first": "2016-08-09",
+     "last": "2019-04-15"
+    },
+    {
+     "from": "Merit Network Inc.",
+     "to": "Google Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 5,
+     "addresses": 4194304,
+     "first": "2016-10-11",
+     "last": "2017-09-29"
+    },
+    {
+     "from": "Merit Network Inc.",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 30,
+     "addresses": 1982464,
+     "first": "2024-02-08",
+     "last": "2024-02-08"
+    },
+    {
+     "from": "Merit Network Inc.",
+     "to": "Charter Communications",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 5,
+     "addresses": 1507328,
+     "first": "2017-06-30",
+     "last": "2017-06-30"
+    },
+    {
+     "from": "Amazon Technologies Inc.",
+     "to": "Amazon Technologies Inc.",
+     "type": "MERGER_ACQUISITION",
+     "entries": 1,
+     "addresses": 1048576,
+     "first": "2024-02-01",
+     "last": "2024-02-01"
+    }
+   ],
+   "transfersCount": 57
+  },
+  {
+   "prefix": "38.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "37fe01d6d02717856c541c3a2f43c826",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "38.0.0.0",
+      "size": 16777216,
+      "date": "19910416",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-38-0-0-0-1",
+      "name": "COGENT-A",
+      "range": "38.0.0.0 - 38.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "COGC",
+       "name": "Cogent Communications, LLC"
+      },
+      "registered": "1991-04-16T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/38.0.0.0/8",
+      "retrieved": "2026-12-17T05:16:13+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "PSINet, Inc.",
+     "to": "Cogent Communications",
+     "type": "MERGER_ACQUISITION",
+     "entries": 1,
+     "addresses": 16777216,
+     "first": "2025-09-23",
+     "last": "2025-09-23"
+    }
+   ],
+   "transfersCount": 1
+  },
+  {
+   "prefix": "40.0.0.0/8",
+   "holderGroupsInside": 12,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "ec8e1bc9e1dcf09b7e55c61e58f20ae0",
+     "addressesInThisSlash8": 6455296,
+     "largestRecord": {
+      "start": "40.0.0.0",
+      "size": 1048576,
+      "date": "19910423",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-40-0-0-0-1",
+      "name": "LILLY-NET",
+      "range": "40.0.0.0 - 40.16.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ELILIL-Z",
+       "name": "Eli Lilly and Company"
+      },
+      "registered": "1991-04-23T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/40.0.0.0/12",
+      "retrieved": "2026-12-17T05:28:08+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "b004b3ecde24c85e32c1923f10d3fb62",
+     "addressesInThisSlash8": 4472832,
+     "largestRecord": {
+      "start": "40.80.0.0",
+      "size": 1048576,
+      "date": "20150223",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-40-74-0-0-1",
+      "name": "MSFT",
+      "range": "40.74.0.0 - 40.125.127.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MSFT",
+       "name": "Microsoft Corporation"
+      },
+      "registered": "2015-02-23T14:30:24-05:00",
+      "url": "https://rdap.arin.net/registry/ip/40.80.0.0/12",
+      "retrieved": "2026-12-17T05:28:10+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "addressesInThisSlash8": 2952192,
+     "largestRecord": {
+      "start": "40.164.0.0",
+      "size": 262144,
+      "date": "20220218",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-40-163-0-0-1",
+      "name": "AMAZO-4",
+      "range": "40.163.0.0 - 40.168.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2022-02-18T14:07:09-05:00",
+      "url": "https://rdap.arin.net/registry/ip/40.164.0.0/14",
+      "retrieved": "2026-12-17T05:28:13+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Eli Lilly and Company",
+     "to": "Microsoft Corporation",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 8,
+     "addresses": 4653056,
+     "first": "2015-02-23",
+     "last": "2023-09-29"
+    },
+    {
+     "from": "Eli Lilly and Company",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 48,
+     "addresses": 2949120,
+     "first": "2021-09-22",
+     "last": "2024-02-21"
+    },
+    {
+     "from": "Eli Lilly and Company",
+     "to": "Windstream Communications LLC",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 1,
+     "addresses": 1048576,
+     "first": "2012-11-13",
+     "last": "2012-11-13"
+    }
+   ],
+   "transfersCount": 112
+  },
+  {
+   "prefix": "44.0.0.0/8",
+   "holderGroupsInside": 2,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "e9ea915e56a04caaf7012512396c7b44",
+     "addressesInThisSlash8": 12582912,
+     "largestRecord": {
+      "start": "44.0.0.0",
+      "size": 8388608,
+      "date": "19920701",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-44-0-0-0-1",
+      "name": "AMPRNET",
+      "range": "44.0.0.0 - 44.191.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "ARDC",
+       "name": "Amateur Radio Digital Communications"
+      },
+      "registered": "1992-07-01T00:00:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/44.0.0.0/9",
+      "retrieved": "2026-12-17T05:25:46+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "addressesInThisSlash8": 4194304,
+     "largestRecord": {
+      "start": "44.192.0.0",
+      "size": 4194304,
+      "date": "20190718",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-44-192-0-0-1",
+      "name": "AMAZO-4",
+      "range": "44.192.0.0 - 44.255.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2019-07-18T10:19:02-04:00",
+      "url": "https://rdap.arin.net/registry/ip/44.192.0.0/10",
+      "retrieved": "2026-12-17T05:15:34+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Amateur Radio Digital Communications",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 1,
+     "addresses": 4194304,
+     "first": "2019-07-18",
+     "last": "2019-07-18"
+    }
+   ],
+   "transfersCount": 1
+  },
+  {
+   "prefix": "48.0.0.0/8",
+   "holderGroupsInside": 7,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "e338a2e24ad45dad6ce07038f6313b40",
+     "addressesInThisSlash8": 6553600,
+     "largestRecord": {
+      "start": "48.0.0.0",
+      "size": 2097152,
+      "date": "19901207",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-48-0-0-0-1",
+      "name": "PRU48",
+      "range": "48.0.0.0 - 48.43.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "PICA-3-Z",
+       "name": "The Prudential Insurance Company of America"
+      },
+      "registered": "1990-12-07T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/48.0.0.0/11",
+      "retrieved": "2026-12-17T05:28:18+00:00"
+     }
+    },
+    {
+     "registry": "ripencc",
+     "opaqueId": "fdeef8c6-4adb-4a31-b489-543334780bc1",
+     "addressesInThisSlash8": 6291456,
+     "largestRecord": {
+      "start": "48.160.0.0",
+      "size": 1048576,
+      "date": "19901207",
+      "country": "GB"
+     },
+     "rdap": {
+      "network": "48.160.0.0 - 48.255.255.255",
+      "name": "UK-MICROSOFT-19901207",
+      "range": "48.160.0.0 - 48.255.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-MA42-RIPE",
+       "name": "Microsoft Limited"
+      },
+      "registered": "2025-12-29T14:19:57Z",
+      "url": "https://rdap.db.ripe.net/ip/48.160.0.0/12",
+      "retrieved": "2026-12-17T05:28:21+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "375c0a9925713d975bbbd3ca6ee7868b",
+     "addressesInThisSlash8": 3145728,
+     "largestRecord": {
+      "start": "48.128.0.0",
+      "size": 2097152,
+      "date": "20260617",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-48-128-0-0-1",
+      "name": "COREW-1",
+      "range": "48.128.0.0 - 48.159.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "COREW-1",
+       "name": "CoreWeave, Inc"
+      },
+      "registered": "2026-06-17T19:59:29-04:00",
+      "url": "https://rdap.arin.net/registry/ip/48.128.0.0/11",
+      "retrieved": "2026-12-17T05:28:23+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "The Prudential Insurance Company of America",
+     "to": "Microsoft Limited [ORG-MA42-RIPE]",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 12,
+     "addresses": 6291456,
+     "first": "2023-10-02",
+     "last": "2025-12-29"
+    },
+    {
+     "from": null,
+     "to": "Microsoft Limited",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 12,
+     "addresses": 6291456,
+     "first": "2023-10-02",
+     "last": "2025-12-29"
+    },
+    {
+     "from": "The Prudential Insurance Company of America",
+     "to": "CoreWeave, Inc",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 2,
+     "addresses": 3145728,
+     "first": "2026-06-17",
+     "last": "2026-06-17"
+    }
+   ],
+   "transfersCount": 31
+  },
+  {
+   "prefix": "51.0.0.0/8",
+   "holderGroupsInside": 31,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "ripencc",
+     "opaqueId": "236b565f-abe7-4d08-93af-25872ebd9dde",
+     "addressesInThisSlash8": 8151040,
+     "largestRecord": {
+      "start": "51.24.0.0",
+      "size": 524288,
+      "date": "19930901",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "51.20.0.0 - 51.32.255.255",
+      "name": "US-A100ROW-19930901",
+      "range": "51.20.0.0 - 51.32.255.255",
+      "type": "ALLOCATED PA",
+      "registrant": {
+       "handle": "ORG-ARI3-RIPE",
+       "name": "A100 ROW Inc"
+      },
+      "registered": "2026-04-20T09:59:17Z",
+      "url": "https://rdap.db.ripe.net/ip/51.24.0.0/13",
+      "retrieved": "2026-12-17T05:26:00+00:00"
+     }
+    },
+    {
+     "registry": "ripencc",
+     "opaqueId": "fdeef8c6-4adb-4a31-b489-543334780bc1",
+     "addressesInThisSlash8": 2621440,
+     "largestRecord": {
+      "start": "51.54.0.0",
+      "size": 393216,
+      "date": "19930901",
+      "country": "GB"
+     },
+     "rdap": {
+      "network": "51.54.0.0 - 51.59.255.255",
+      "name": "UK-Microsoft",
+      "range": "51.54.0.0 - 51.59.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-MA42-RIPE",
+       "name": "Microsoft Limited"
+      },
+      "registered": "2016-10-06T10:59:35Z",
+      "url": "https://rdap.db.ripe.net/ip/51.54.0.0/15",
+      "retrieved": "2026-12-17T05:28:27+00:00"
+     }
+    },
+    {
+     "registry": "ripencc",
+     "opaqueId": "4a57724b-fd77-49d7-a62f-13f505e47662",
+     "addressesInThisSlash8": 1441792,
+     "largestRecord": {
+      "start": "51.65.0.0",
+      "size": 196608,
+      "date": "19930901",
+      "country": "GB"
+     },
+     "rdap": {
+      "network": "51.65.0.0 - 51.65.255.255",
+      "name": "UK-DWP",
+      "range": "51.65.0.0 - 51.65.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "DWP-MNT",
+       "name": "DWP-MNT"
+      },
+      "registered": "2021-12-01T13:11:20Z",
+      "url": "https://rdap.db.ripe.net/ip/51.65.0.0/16",
+      "retrieved": "2026-12-17T05:28:30+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 18
+  },
+  {
+   "prefix": "52.0.0.0/8",
+   "holderGroupsInside": 115,
+   "registeredInside": 16776960,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 8208384,
+     "largestRecord": {
+      "start": "52.0.0.0",
+      "size": 4194304,
+      "date": "19911219",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-52-0-0-0-1",
+      "name": "AT-88-Z",
+      "range": "52.0.0.0 - 52.79.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "1991-12-19T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/52.0.0.0/10",
+      "retrieved": "2026-12-17T05:28:34+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "b004b3ecde24c85e32c1923f10d3fb62",
+     "addressesInThisSlash8": 7733248,
+     "largestRecord": {
+      "start": "52.160.0.0",
+      "size": 2097152,
+      "date": "20151124",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-52-145-0-0-1",
+      "name": "MSFT",
+      "range": "52.145.0.0 - 52.191.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MSFT",
+       "name": "Microsoft Corporation"
+      },
+      "registered": "2015-11-24T13:09:07-05:00",
+      "url": "https://rdap.arin.net/registry/ip/52.160.0.0/11",
+      "retrieved": "2026-12-17T05:28:36+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "5dba07179e25a73d43d54891314c2bbe",
+     "addressesInThisSlash8": 196608,
+     "largestRecord": {
+      "start": "52.116.0.0",
+      "size": 131072,
+      "date": "20150427",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-52-116-0-0-1",
+      "name": "SOFTLAYER-4-19",
+      "range": "52.116.0.0 - 52.118.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "IBMC-24",
+       "name": "IBM Cloud"
+      },
+      "registered": "2015-04-27T14:43:00-04:00",
+      "url": "https://rdap.arin.net/registry/ip/52.116.0.0/15",
+      "retrieved": "2026-12-17T05:28:38+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "E.I. du Pont de Nemours and Co., Inc.",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 12,
+     "addresses": 12713984,
+     "first": "2015-01-21",
+     "last": "2016-08-09"
+    },
+    {
+     "from": "E.I. du Pont de Nemours and Co., Inc.",
+     "to": "Microsoft Corporation",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 14,
+     "addresses": 7864320,
+     "first": "2015-11-24",
+     "last": "2015-11-24"
+    }
+   ],
+   "transfersCount": 189
+  },
+  {
+   "prefix": "53.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "ripencc",
+     "opaqueId": "2b929477-8cdc-4f2a-b50e-9ae6823e3a81",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "53.0.0.0",
+      "size": 16777216,
+      "date": "19920317",
+      "country": "DE"
+     },
+     "rdap": {
+      "network": "53.0.0.0 - 53.255.255.255",
+      "name": "MERCEDES-BENZ-NET1",
+      "range": "53.0.0.0 - 53.255.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-DA474-RIPE",
+       "name": "Mercedes-Benz Group AG"
+      },
+      "registered": "1970-01-01T00:00:00Z",
+      "url": "https://rdap.db.ripe.net/ip/53.0.0.0/8",
+      "retrieved": "2026-12-17T05:17:13+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "54.0.0.0/8",
+   "holderGroupsInside": 7,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "4a8a91b5b89d3f900098ebf73ca0b118",
+     "addressesInThisSlash8": 9306112,
+     "largestRecord": {
+      "start": "54.64.0.0",
+      "size": 2097152,
+      "date": "20140620",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-54-64-0-0-1",
+      "name": "AMAZON-2011L",
+      "range": "54.64.0.0 - 54.95.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AT-88-Z",
+       "name": "Amazon Technologies Inc."
+      },
+      "registered": "2014-06-20T11:04:13-04:00",
+      "url": "https://rdap.arin.net/registry/ip/54.64.0.0/11",
+      "retrieved": "2026-12-17T05:28:45+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "addressesInThisSlash8": 3735552,
+     "largestRecord": {
+      "start": "54.6.0.0",
+      "size": 131072,
+      "date": "20211227",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-54-5-0-0-1",
+      "name": "AMAZO-4",
+      "range": "54.5.0.0 - 54.8.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2021-12-27T15:36:56-05:00",
+      "url": "https://rdap.arin.net/registry/ip/54.6.0.0/15",
+      "retrieved": "2026-12-17T05:28:48+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "be93f006e4f9bd9a5704b0739bc0780b",
+     "addressesInThisSlash8": 2686976,
+     "largestRecord": {
+      "start": "54.48.0.0",
+      "size": 262144,
+      "date": "19920317",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-54-48-0-0-1",
+      "name": "MERCK2",
+      "range": "54.48.0.0 - 54.53.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "MERCKA",
+       "name": "Merck and Co., Inc."
+      },
+      "registered": "1992-03-17T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/54.48.0.0/14",
+      "retrieved": "2026-12-17T05:28:50+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "Merck and Co., Inc.",
+     "to": "Amazon Technologies Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 12,
+     "addresses": 9306112,
+     "first": "2011-12-09",
+     "last": "2014-10-23"
+    },
+    {
+     "from": "Merck and Co., Inc.",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 57,
+     "addresses": 3735552,
+     "first": "2021-12-27",
+     "last": "2023-06-27"
+    }
+   ],
+   "transfersCount": 94
+  },
+  {
+   "prefix": "55.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "55.0.0.0",
+      "size": 16777216,
+      "date": "19961026",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-55-0-0-0-2",
+      "name": "CONUS-RCAS",
+      "range": "55.0.0.0 - 55.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "HEADQU-3",
+       "name": "Headquarters, USAISC"
+      },
+      "registered": "2025-08-20T15:59:12-04:00",
+      "url": "https://rdap.arin.net/registry/ip/55.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:15+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "56.0.0.0/8",
+   "holderGroupsInside": 2,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "20c786e8edd815cc245070645e265298",
+     "addressesInThisSlash8": 13762560,
+     "largestRecord": {
+      "start": "56.20.0.0",
+      "size": 262144,
+      "date": "20250418",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-56-20-0-0-1",
+      "name": "AMAZO-4",
+      "range": "56.20.0.0 - 56.26.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "AMAZO-4",
+       "name": "Amazon.com, Inc."
+      },
+      "registered": "2025-04-18T12:45:57-04:00",
+      "url": "https://rdap.arin.net/registry/ip/56.20.0.0/14",
+      "retrieved": "2026-12-17T05:28:56+00:00"
+     }
+    },
+    {
+     "registry": "arin",
+     "opaqueId": "7bfe7160b82a7801909804dfa050e3bb",
+     "addressesInThisSlash8": 3014656,
+     "largestRecord": {
+      "start": "56.140.0.0",
+      "size": 262144,
+      "date": "19921102",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-56-140-0-0-1",
+      "name": "USPS1",
+      "range": "56.140.0.0 - 56.143.255.255",
+      "type": "DIRECT ALLOCATION",
+      "registrant": {
+       "handle": "USPS-3-Z",
+       "name": "United States Postal Service"
+      },
+      "registered": "1992-11-02T00:00:00-05:00",
+      "url": "https://rdap.arin.net/registry/ip/56.140.0.0/14",
+      "retrieved": "2026-12-17T05:28:58+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "United States Postal Service.",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 175,
+     "addresses": 11468800,
+     "first": "2022-01-05",
+     "last": "2024-11-25"
+    },
+    {
+     "from": "United States Postal Service",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 35,
+     "addresses": 2293760,
+     "first": "2025-04-18",
+     "last": "2025-04-18"
+    }
+   ],
+   "transfersCount": 210
+  },
+  {
+   "prefix": "57.0.0.0/8",
+   "holderGroupsInside": 20,
+   "registeredInside": 16776704,
+   "largestHolders": [
+    {
+     "registry": "ripencc",
+     "opaqueId": "fdeef8c6-4adb-4a31-b489-543334780bc1",
+     "addressesInThisSlash8": 3670016,
+     "largestRecord": {
+      "start": "57.150.0.0",
+      "size": 1703936,
+      "date": "19930621",
+      "country": "GB"
+     },
+     "rdap": {
+      "network": "57.150.0.0 - 57.175.255.255",
+      "name": "GB-MICROSOFT",
+      "range": "57.150.0.0 - 57.175.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-MA42-RIPE",
+       "name": "Microsoft Limited"
+      },
+      "registered": "2022-08-01T06:45:54Z",
+      "url": "https://rdap.db.ripe.net/ip/57.150.0.0/15",
+      "retrieved": "2026-12-17T05:29:03+00:00"
+     }
+    },
+    {
+     "registry": "ripencc",
+     "opaqueId": "fa328ea0-94fa-48cc-b333-9bac1841a55a",
+     "addressesInThisSlash8": 3210752,
+     "largestRecord": {
+      "start": "57.8.0.0",
+      "size": 327680,
+      "date": "19930621",
+      "country": "CH"
+     },
+     "rdap": {
+      "network": "57.8.0.0 - 57.12.255.255",
+      "name": "SITA_Sarl_CH_8_12",
+      "range": "57.8.0.0 - 57.12.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-SSS101-RIPE",
+       "name": "SITA Switzerland Sarl"
+      },
+      "registered": "2025-01-20T10:27:52Z",
+      "url": "https://rdap.db.ripe.net/ip/57.8.0.0/14",
+      "retrieved": "2026-12-17T05:29:05+00:00"
+     }
+    },
+    {
+     "registry": "ripencc",
+     "opaqueId": "3e4bd3c1-d8b7-44d9-bcaf-4d336fd93341",
+     "addressesInThisSlash8": 3080192,
+     "largestRecord": {
+      "start": "57.207.0.0",
+      "size": 1114112,
+      "date": "19930621",
+      "country": "IE"
+     },
+     "rdap": {
+      "network": "57.207.0.0 - 57.223.255.255",
+      "name": "OBS_SITA-INTERNET",
+      "range": "57.207.0.0 - 57.223.255.255",
+      "type": "LEGACY",
+      "registrant": {
+       "handle": "ORG-ENSI1-RIPE",
+       "name": "Orange Business Communications Technology Limited"
+      },
+      "registered": "2020-02-04T16:48:52Z",
+      "url": "https://rdap.db.ripe.net/ip/57.207.0.0/16",
+      "retrieved": "2026-12-17T05:29:07+00:00"
+     }
+    }
+   ],
+   "transfers": [
+    {
+     "from": "SITA Switzerland Sarl",
+     "to": null,
+     "type": "RESOURCE_TRANSFER",
+     "entries": 24,
+     "addresses": 1638912,
+     "first": "2022-02-03",
+     "last": "2024-01-25"
+    },
+    {
+     "from": "SITA Switzerland Sarl",
+     "to": "Amazon.com, Inc.",
+     "type": "RESOURCE_TRANSFER",
+     "entries": 17,
+     "addresses": 1310720,
+     "first": "2022-08-22",
+     "last": "2024-01-25"
+    }
+   ],
+   "transfersCount": 54
+  },
+  {
+   "prefix": "214.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "214.0.0.0",
+      "size": 16777216,
+      "date": "19980327",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-214-0-0-0-2",
+      "name": "DNIC-NET-214",
+      "range": "214.0.0.0 - 214.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:17:08-04:00",
+      "url": "https://rdap.arin.net/registry/ip/214.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:18+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  },
+  {
+   "prefix": "215.0.0.0/8",
+   "holderGroupsInside": 1,
+   "registeredInside": 16777216,
+   "largestHolders": [
+    {
+     "registry": "arin",
+     "opaqueId": "45fe880b68a8f2850ebdcfdc57b4556c",
+     "addressesInThisSlash8": 16777216,
+     "largestRecord": {
+      "start": "215.0.0.0",
+      "size": 16777216,
+      "date": "19980605",
+      "country": "US"
+     },
+     "rdap": {
+      "network": "NET-215-0-0-0-2",
+      "name": "DNIC-NET-215",
+      "range": "215.0.0.0 - 215.255.255.255",
+      "type": "ALLOCATION",
+      "registrant": {
+       "handle": "DNIC",
+       "name": "DoD Network Information Center"
+      },
+      "registered": "2025-09-05T15:21:27-04:00",
+      "url": "https://rdap.arin.net/registry/ip/215.0.0.0/8",
+      "retrieved": "2026-12-17T05:15:20+00:00"
+     }
+    }
+   ],
+   "transfers": [],
+   "transfersCount": 0
+  }
+ ],
+ "note": "Transfers: entries of the ARIN and RIPE NCC transfer logs that touch the /8, summed per (from, to, type); only pairs with at least 1,048,576 addresses are listed. Both logs list some inter-RIR transfers, and a range can be transferred more than once, so the sums can count an address twice. transfersCount counts all entries."
+}

@@ -86,6 +86,15 @@ export function standing(i: number, crowd: number, offline: number, online: numb
 	return out;
 }
 
+/**
+ * Where the name of a group stands: on the ground before the first row of those who are online,
+ * and above the heads of the last row of the others. Metres right, up and towards the viewer.
+ */
+export function nameOf(group: 'online' | 'offline'): [number, number, number] {
+	if (group === 'online') return [0, 0, -FIRST_ROW + 0.75];
+	return [0, 2.1, -FIRST_ROW - (PEOPLE / PER_ROW - 1) * PITCH.z - BACK];
+}
+
 /** Corners of the space the people take up, with those who are offline already back. */
 export function crowdCorners(): [number, number, number][] {
 	return CROWD.flatMap(({ x, z }, i): [number, number, number][] => {

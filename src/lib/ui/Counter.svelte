@@ -8,7 +8,8 @@
 	let figure: HTMLElement | undefined = $state();
 	let label = $state('');
 
-	const amount = () => Math.floor(transferredGigabytes(clock.elapsed(), BYTES_PER_SECOND));
+	/** Terabytes, like the sentence above it: one of them is one hard drive. */
+	const amount = () => Math.floor(transferredGigabytes(clock.elapsed(), BYTES_PER_SECOND) / 1000);
 
 	/** One cell per character, so running digits do not push their neighbours around. */
 	function write(el: HTMLElement, text: string) {
@@ -27,7 +28,7 @@
 		if (!visible || !figure) return;
 		const el = figure;
 		let timer = 0;
-		const draw = () => write(el, t.format.unit(amount(), 'gigabyte'));
+		const draw = () => write(el, t.format.unit(amount(), 'terabyte'));
 		const run = () => {
 			clearInterval(timer);
 			if (document.hidden) return;
@@ -35,7 +36,7 @@
 			timer = window.setInterval(draw, quiet ? 1000 : 1000 / 15);
 		};
 		const tell = () =>
-			(label = `${t.ui('counter.before')} ${t.format.unit(amount(), 'gigabyte', 'long')} ${t.ui('counter.after')}`);
+			(label = `${t.ui('counter.before')} ${t.format.unit(amount(), 'terabyte', 'long')} ${t.ui('counter.after')}`);
 		tell();
 		run();
 		document.addEventListener('visibilitychange', run);

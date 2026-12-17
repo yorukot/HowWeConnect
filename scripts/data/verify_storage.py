@@ -14,7 +14,6 @@ import sys
 from fractions import Fraction as F
 
 # --- Units (SI decimal prefixes, as both vendors use them for capacity) -----
-GB = 10**9
 TB = 10**12
 ZB = 10**21
 UM_PER_MM = 1_000
@@ -29,8 +28,6 @@ HDD_DEPTH = 146_990
 HDD_WIDTH = 101_600
 HDD_SECTORS = 1_953_525_168
 HDD_SECTOR_BYTES = 512
-USB_LENGTH = 67_300  # Kingston DTX data sheet, cap on, loop included
-USB_CAPACITY = 128 * GB
 
 MULTIPLIER = F(92, 10)  # the 9.2x versions
 
@@ -68,8 +65,6 @@ def main() -> int:
     print("1. Drive counts")
     drives = F(ZB, TB)
     check("1 ZB / 1 TB (drives)", drives, F(10**9))
-    sticks = F(ZB, USB_CAPACITY)
-    check("1 ZB / 128 GB (USB drives)", sticks, F(7_812_500_000))
 
     print("\n2. Capacity of one ST1000DM010")
     real_bytes = HDD_SECTORS * HDD_SECTOR_BYTES
@@ -100,19 +95,13 @@ def main() -> int:
         check(f"{name} at 19.99 mm", ceil_div(um, HDD_HEIGHT_DATASHEET), want_ds)
         check(f"{name} at 20.20 mm", ceil_div(um, HDD_HEIGHT_MANUAL_H), want_man)
 
-    print("\n5. Chain of 128 GB USB drives, end to end")
-    check("7,812,500,000 x 67.3 mm (km)", km(USB_LENGTH * int(sticks)), F(525_781_250, 1000))
-
-    print("\n6. The 9.2x versions")
+    print("\n5. The 9.2x versions")
     drives92 = drives * MULTIPLIER
     check("drives", drives92, F(9_200_000_000))
     check("stack at 19.99 mm (km)", km(HDD_HEIGHT_DATASHEET * drives92), F(183_908))
     check("stack at 20.20 mm (km)", km(HDD_HEIGHT_MANUAL_H * drives92), F(185_840))
-    sticks92 = sticks * MULTIPLIER
-    check("USB drives", sticks92, F(71_875_000_000))
-    check("chain at 67.3 mm (km)", km(USB_LENGTH * sticks92), F(4_837_187_500, 1000))
 
-    print("\n7. Geometry cross-checks (um)")
+    print("\n6. Geometry cross-checks (um)")
     check("5.787 in to um, rounded", round(F(5787, 1000) * 25_400), HDD_DEPTH)
     check("0.787 in to um, rounded to 10", round(F(787, 1000) * 2_540) * 10, HDD_HEIGHT_DATASHEET)
     check("1.122 in to um, rounded to 10 (manual prints 30.99 mm)",

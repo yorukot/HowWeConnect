@@ -9,6 +9,8 @@ import {
 	FrontSide,
 	InstancedBufferAttribute,
 	InstancedBufferGeometry,
+	InstancedInterleavedBuffer,
+	InterleavedBufferAttribute,
 	Mesh,
 	NearestFilter,
 	RedIntegerFormat,
@@ -31,11 +33,12 @@ import {
 	type Link,
 	linksTo,
 	PEOPLE,
-	satelliteOf,
+	deal,
 	usersAt,
 	widthOf
 } from '../../space/cover-views';
 import { EARTH_SPIN, positionsAt } from '../../space/orbit';
+import { builtUp, CELL, EAST, NORTH } from '../../space/delhi';
 import type { Coverage as State } from '../../space/state';
 import { ORIGIN } from '../../world/layout';
 import { clamp, DEG, lerp, saturate, smoothstep } from '../../world/math';
@@ -60,7 +63,9 @@ import {
 	SHARE_VERTEX,
 	SIGHT_FRAGMENT,
 	SIGHT_VERTEX,
-	SLOTS
+	SLOTS,
+	TOWN_FRAGMENT,
+	TOWN_VERTEX
 } from '../shaders/coverage';
 import { type Daylight, dusk, inkAt, NIGHT } from '../shaders/space';
 import type { View } from '../view';
@@ -68,6 +73,10 @@ import type { View } from '../view';
 const ALL = SATELLITES.length;
 const { perPlane } = TEACHING;
 const PLACE = PLACE_AT.clone().normalize();
+/** How dark built-up land is. */
+const TOWN = 0.42;
+/** Two lines to the place, one for each mark, and one more for each mark that two satellites share. */
+const LINES = 2 + PEOPLE.length + CREW.length;
 
 // ── Which satellites a piece of ground has to ask ───────────────────────────
 
@@ -187,13 +196,6 @@ function instanced(corners: readonly number[], count: number): InstancedBufferGe
 	return geometry;
 }
 
-const put = (out: Float32Array, i: number, x: number, y: number, z: number, w: number) => {
-	out[4 * i] = x;
-	out[4 * i + 1] = y;
-	out[4 * i + 2] = z;
-	out[4 * i + 3] = w;
-};
-
 /** The teaching constellation, the ground that sees it, and the people who share it. */
 export class Coverage {
 	readonly #xyz = new Float32Array(ALL * 3);
@@ -222,11 +224,17 @@ export class Coverage {
 	readonly #shares: Mesh;
 	readonly #people: Mesh;
 	readonly #sight: Mesh;
-	readonly #share = new InstancedBufferAttribute(new Float32Array((PEOPLE.length + 2) * 4), 4);
+	readonly #town: Mesh;
+	/** Where each line ends, and from which satellite it comes, how wide and how strong. */
+	readonly #home = new InstancedBufferAttribute(new Float32Array(LINES * 3), 3);
+	readonly #share = new InstancedBufferAttribute(new Float32Array(LINES * 4), 4);
 	readonly #person = new InstancedBufferAttribute(new Float32Array((PEOPLE.length + 1) * 2), 2);
 	/** People from one side of a beam to the other, for each satellite of the crew. */
 	readonly #orders = CREW.map(() => PEOPLE.map((_, i) => i));
 	readonly #screen = new Float32Array(PEOPLE.length * 2);
+	/** For each mark and each of the crew, how much of its line goes there. */
+	readonly #dealt = new Float32Array(PEOPLE.length * CREW.length);
+	#lines = 0;
 	readonly #shared;
 
 	constructor(scene: Scene, spec: TierSpec) {
@@ -320,15 +328,23 @@ export class Coverage {
 			uColor: this.#shared.uLine
 		});
 
-		// The place itself, and then everybody else; the lines have a second one for the place, which
-		// is needed while one satellite takes over from another.
-		const homes = new Float32Array((PEOPLE.length + 2) * 3);
-		PLACE.toArray(homes, 0);
-		PLACE.toArray(homes, 3);
-		PEOPLE.forEach((p, i) => i > 0 && p.toArray(homes, (i + 1) * 3));
-		const shares = instanced(QUAD, PEOPLE.length + 1);
+		const land = new InstancedInterleavedBuffer(builtUp(), 5);
+		const town = instanced(SQUARE, land.count);
+		town.setAttribute('aMiddle', new InterleavedBufferAttribute(land, 3, 0));
+		town.setAttribute('aTown', new InterleavedBufferAttribute(land, 2, 3));
+		this.#town = add(town, 1, TOWN_VERTEX, TOWN_FRAGMENT, {
+			uEast: { value: EAST },
+			uNorth: { value: NORTH },
+			uCell: { value: CELL },
+			uPixel: { value: 1 },
+			uStrength: { value: 0 },
+			uColor: this.#shared.uBody
+		});
+
+		const shares = instanced(QUAD, LINES);
+		this.#home.setUsage(DynamicDrawUsage);
 		this.#share.setUsage(DynamicDrawUsage);
-		shares.setAttribute('aHome', new InstancedBufferAttribute(homes, 3));
+		shares.setAttribute('aHome', this.#home);
 		shares.setAttribute('aShare', this.#share);
 		this.#shares = add(shares, 3, SHARE_VERTEX, SHARE_FRAGMENT, {
 			uCity: { value: PLACE },
@@ -420,6 +436,11 @@ export class Coverage {
 		tones.y *= back;
 		ground.uPixel!.value = dpr;
 		this.#ground.visible = state.area > 0.002;
+
+		const town = (this.#town.material as ShaderMaterial).uniforms;
+		town.uStrength!.value = TOWN * state.city * presence * ink.strength;
+		town.uPixel!.value = view.metresPerPixel(1) / dpr;
+		this.#town.visible = town.uStrength!.value > 0.002;
 
 		this.#drawOrbits(state, clock, dpr, ink.strength);
 		this.#drawSight(state, dpr);
@@ -534,17 +555,15 @@ export class Coverage {
 	#drawShares(view: View, state: State, small: boolean): void {
 		const { dpr } = view;
 		const { city, presence } = state;
-		const share = this.#share;
 		const person = this.#person;
-		const lines = share.array as Float32Array;
 		const marks = person.array as Float32Array;
-		lines.fill(0);
+		this.#lines = 0;
 		const links = linksTo(this.#satellites.image.data as Float32Array, Math.ceil(state.count), this.#links);
 		const thin = (small ? 1.4 : 1.7) * dpr;
 		const linked = links[0]!.strength + links[1]!.strength;
 		for (let i = 0; i < 2; i++) {
 			const { satellite, strength } = links[i]!;
-			put(lines, i, Math.max(0, satellite), 0, thin, strength * state.place * presence * (1 - city));
+			this.#line(PLACE, Math.max(0, satellite), 0, thin, strength * state.place * presence * (1 - city));
 		}
 
 		const people = city > 0.002 ? PEOPLE.length : 1;
@@ -560,7 +579,8 @@ export class Coverage {
 				marks[2 * i] = city * presence;
 				marks[2 * i + 1] = saturate(active - i);
 			}
-			for (let c = 0; c < CREW.length; c++) this.#drawBeam(view, c, state, active, width);
+			deal(active, state.added, this.#dealt);
+			for (let c = 0; c < CREW.length; c++) this.#drawBeam(view, c, state, width);
 		}
 		const u = (this.#people.material as ShaderMaterial).uniforms;
 		u.uMark!.value.set(1.15 * dpr, 1.7 * dpr, 2.4 * dpr, lerp(6.5, 5.5, city) * dpr);
@@ -569,16 +589,23 @@ export class Coverage {
 		u.uPlace!.value = state.place * presence;
 		u.uLinked!.value = lerp(saturate(linked), 1, city);
 		(this.#people.geometry as InstancedBufferGeometry).instanceCount = people;
-		(this.#shares.geometry as InstancedBufferGeometry).instanceCount = people + 1;
-		share.needsUpdate = true;
+		(this.#shares.geometry as InstancedBufferGeometry).instanceCount = this.#lines;
+		this.#home.needsUpdate = true;
+		this.#share.needsUpdate = true;
 		person.needsUpdate = true;
+	}
+
+	#line(home: Vector3, satellite: number, across: number, width: number, strength: number): void {
+		const i = this.#lines++;
+		home.toArray(this.#home.array, 3 * i);
+		this.#share.setXYZW(i, satellite, across, width, strength);
 	}
 
 	readonly #top = new Vector3();
 	readonly #foot = new Vector3();
 	readonly #key = new Float64Array(PEOPLE.length);
 	/** One satellite of the crew and everybody it serves, side by side in the order in which they are seen. */
-	#drawBeam(view: View, c: number, state: State, active: number, width: number): void {
+	#drawBeam(view: View, c: number, state: State, width: number): void {
 		const at = this.#satellites.image.data as Float32Array;
 		const i = CREW[c]! * 4;
 		const r = SATELLITES[0]!.radius;
@@ -600,17 +627,23 @@ export class Coverage {
 			for (; j >= 0 && key[order[j]!]! > v; j--) order[j + 1] = order[j]!;
 			order[j + 1] = p;
 		}
-		const lines = this.#share.array as Float32Array;
+		const dealt = this.#dealt;
+		const crew = CREW.length;
+		const share = this.#share;
+		const { city } = state;
+		const strength = city * state.presence;
 		let total = 0;
-		for (const p of order) total += width * saturate(active - p) * satelliteOf(p, state.added, c);
+		for (const p of order) total += width * dealt[p * crew + c]!;
 		let across = -total / 2;
 		for (const p of order) {
-			const part = satelliteOf(p, state.added, c);
-			const on = saturate(active - p) * part;
-			if (on <= 0) continue;
-			const wide = width * on;
-			put(lines, p === 0 ? 0 : p + 1, CREW[c]!, across + wide / 2, wide, state.city * state.presence);
+			const wide = width * dealt[p * crew + c]!;
+			if (wide <= 0) continue;
+			const middle = across + wide / 2;
 			across += wide;
+			if (p === 0 && share.getW(0) > 0 && share.getX(0) === CREW[c]!)
+				// The line that is there already, from this satellite to the place, grows into its share.
+				share.setXYZW(0, CREW[c]!, middle * city, lerp(share.getZ(0), wide, city), share.getW(0) + strength);
+			else this.#line(PEOPLE[p]!, CREW[c]!, middle, wide, strength);
 		}
 	}
 

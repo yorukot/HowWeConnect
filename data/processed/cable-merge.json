@@ -80,6 +80,11 @@
    "why": "The consortium names Fort-Dauphin as its landing in Madagascar: https://fibernet.ceb.mu/wp-content/uploads/2021/03/2021-03-17-MISE-EN-SERVICE-DU-CABLE-METISS.pdf"
   },
   {
+   "cable": "Pacific Light Cable Network (PLCN)",
+   "region": "east-asia-pacific",
+   "why": "The license (FCC, DA 22-141) puts the first branching unit 693 km of cable from Toucheng. This place is about as far from Toucheng along the line that we computed; the position itself is not published. The shortest branch would have left the trunk 40 km from Toucheng. The license also has a second branching unit farther on, 678 km of cable from Baler, whose place is not known. The branch is drawn as the shortest way by sea."
+  },
+  {
    "cable": "APCN-2",
    "region": "east-asia-pacific",
    "why": "Taiwan's Ministry of Digital Affairs expects it to be retired on 31 December 2026 (https://moda.gov.tw/major-policies/subseacable/fault/1749). In service on 16 December 2026; take it out for 2027."

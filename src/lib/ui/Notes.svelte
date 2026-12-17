@@ -2,13 +2,14 @@
 	import {
 		BUILDING,
 		CRUISE_ALTITUDE,
+		HDD_STACK,
 		ISS_ALTITUDE,
 		LOW_ORBIT_LIMIT,
 		MOON_DISTANCE,
 		PERSON,
 		TAIPEI_101
 	} from '../physics/facts';
-	import { MARKS, type NoteId } from '../engine/annotations';
+	import type { NoteId } from '../engine/annotations';
 	import { type LiveFeed, useTranslator } from './context';
 
 	const { feed }: { feed: LiveFeed } = $props();
@@ -24,9 +25,9 @@
 		{ id: 'airliner', name: t.ui('note.airliner'), value: km(CRUISE_ALTITUDE) },
 		{ id: 'station', name: t.ui('note.station'), value: km(ISS_ALTITUDE) },
 		{ id: 'orbit', name: t.ui('note.orbit'), value: km(LOW_ORBIT_LIMIT) },
+		{ id: 'zettabyte', name: t.ui('note.zettabyte'), value: km(HDD_STACK) },
 		{ id: 'earth', name: t.ui('note.earth'), value: '' },
-		{ id: 'moon', name: t.ui('note.moon'), value: km(MOON_DISTANCE) },
-		...MARKS.map((metres, i) => ({ id: `mark${i + 1}` as NoteId, name: '', value: km(metres) }))
+		{ id: 'moon', name: t.ui('note.moon'), value: km(MOON_DISTANCE) }
 	];
 	const elements: Partial<Record<NoteId, HTMLElement>> = $state({});
 
@@ -132,5 +133,14 @@
 		width: 1px;
 		height: 12px;
 		background: var(--rule-strong);
+	}
+	/* On a large screen the picture grows, and the words in it grow with it. */
+	@media (min-width: 1800px) and (min-height: 950px) {
+		.note {
+			font-size: 15px;
+		}
+		.value {
+			font-size: 14px;
+		}
 	}
 </style>

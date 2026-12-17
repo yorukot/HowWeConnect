@@ -517,7 +517,34 @@ def shrubs(k, level):
         for _ in range(int(a * b * (9 if level == 0 else 3.5 if level == 1 else 0))):
             q, d = r.uniform(0, 2 * np.pi), np.sqrt(r.random()) * 0.97
             at = shapely.affinity.rotate(shapely.Point(a * d * np.cos(q), b * d * np.sin(q)), -turn, origin=(0, 0))
-            c.leaves(k, r, (x + at.x, 0.36 - 0.12 * d, z + at.y), (0.16, 0.1, 0.16), 1, 0.34 if level == 0 else 0.6)
+            p, out = np.array([x + at.x, 0.34 - 0.1 * d, z + at.y]), (at.x / a * 0.6, 1, at.y / b * 0.6)
+            c.tuft(k, r, p, out, 0.2 if level == 0 else 0.5, tone=0.96)
+
+
+def hedge(k, r, x0, x1, z, fine):
+    """A clipped hedge: an uneven body with rounded edges, and small tufts close to its surface."""
+    half, high = 0.32, 0.62
+    # Half of its cross-section from the ground to the middle of the top, with the normals.
+    side = [((half, 0.02), (1, 0.1)), ((half * 1.04, high * 0.5), (1, 0.15)), ((half * 0.94, high * 0.88), (0.75, 0.65)), ((half * 0.6, high), (0.2, 1))]
+    ring = side + [((-a, y), (-n, m)) for (a, y), (n, m) in side[::-1]]
+    steps = max(2, round((x1 - x0) / (0.34 if fine else 1.6)))
+    bump = 0.028 if fine else 0.015
+    rows = []
+    for i in range(steps + 1):
+        x = x0 + (x1 - x0) * i / steps
+        rows.append([(np.array([x, y, z + a]) + np.array([0, *(r.uniform(-bump, bump) for _ in "yz")]), np.array([0, m, n]), r.uniform(0.78, 1.04) * (0.72 + 0.28 * y / high)) for (a, y), (n, m) in ring])
+    for p, q in zip(rows, rows[1:]):
+        for i in range(len(ring) - 1):
+            four = [p[i], q[i], q[i + 1], p[i + 1]]
+            k.face([e[0] for e in four], "leaf-dark", [e[2] for e in four], [e[1] for e in four])
+    for row, way in ((rows[0], -1), (rows[-1], 1)):
+        k.face([e[0] for e in (row if way > 0 else row[::-1])], "leaf-dark", 0.84, [(way, 0.9, 0)] * len(row))
+    for _ in range(int((x1 - x0) * 16) if fine else 0):
+        i = r.randrange(len(ring) - 1)
+        ((a, y), (n, m)), ((b, w), (o, h)) = ring[i], ring[i + 1]
+        s = r.random()
+        p = np.array([r.uniform(x0 + 0.05, x1 - 0.05), y + (w - y) * s, z + a + (b - a) * s])
+        c.tuft(k, r, p, (0, m + (h - m) * s, n + (o - n) * s), 0.07, ("leaf-dark",), 0.8 + 0.26 * p[1] / high, 0.3)
 
 
 def furniture(p, level):
@@ -590,12 +617,10 @@ def furniture(p, level):
     # Hedges along the street.
     r = random.Random(17)
     for x0, x1, z in S["park"]["hedges"]:
-        k.box(x0, x1, 0, 0.62, z - 0.32, z + 0.32, "leaf-dark", "d", 0.85)
-        if fine:
-            for i in range(int((x1 - x0) / 0.085)):
-                top = i % 2
-                q = (r.uniform(x0, x1), 0.6 if top else r.uniform(0.12, 0.6), z + (r.uniform(-0.32, 0.32) if top else 0.31))
-                c.leaves(k, r, q, (0.05, 0.03, 0.05), 1, 0.2)
+        if level == 2:
+            k.box(x0, x1, 0, 0.62, z - 0.32, z + 0.32, "leaf-dark", "d", 0.85)
+        else:
+            hedge(k, r, x0, x1, z, fine)
     return k
 
 

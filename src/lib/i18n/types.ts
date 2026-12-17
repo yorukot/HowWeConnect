@@ -37,6 +37,10 @@ export interface LocaleDefinition {
 	code: string;
 	/** Name in its own language. */
 	name: string;
+	/** The word for "language" in it, which names the menu of languages for those who hear it. */
+	word: string;
 	dir: 'ltr' | 'rtl';
+	/** Letters that Inter and Instrument Serif do not have come from `static/fonts/<code>/`. */
+	fonts: boolean;
 	load(): Promise<Catalog>;
 }

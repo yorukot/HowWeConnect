@@ -1,18 +1,28 @@
 # How We Connect
 
-How We Connect is an interactive 3D story about the amount of data that crosses the Internet, what
-it is used for, and who uses it: people, connected machines and bots. A guided tour leads through the
-scenes, and a notes panel gives the source and the calculation behind every number. The site is a set of static files: SvelteKit and three.js draw
-it in the browser, and Python scripts prepare the data and the models beforehand.
+How We Connect is an interactive 3D story about the Internet: how much data crosses it, what that data
+is, and how it gets from one place to another. A guided tour leads through the scenes, everything can
+also be explored freely, and one notes panel gives the source and the calculation behind every number.
 
-<!-- TODO(part-04): add a paragraph on "How data travels": the path from a home to the coast, and what its scenes need (models, packs, sources). -->
+| Part                  | What it shows                                                                  |
+| --------------------- | ------------------------------------------------------------------------------ |
+| One second            | One zettabyte as a stack of hard drives, and the traffic of one second         |
+| What we do online     | The same traffic as a hundred drives, sorted by content, app and company        |
+| Who is using it?      | People, connections, requests and crawlers                                      |
+| How data travels      | From a phone at home over the street, the provider and exchange points to the coast |
+| Beneath the ocean     | Down to a submarine cable, into one of its fibers, and all 593 systems on the map |
+| Beyond the reach of cables | Aircraft, ship, mountain cabin and polar station, linked by satellite      |
+| Internet from space   | 16,963 satellites at their calculated places, coverage, lasers, and a race between glass and space |
+
+The site is a set of static files. SvelteKit and three.js draw it in the browser, and Python scripts
+prepare the data and the models beforehand.
 
 ## Requirements and installation
 
 - Node.js 22.17 or later, and pnpm 11.9. Older versions of Node.js are refused.
 - Python 3 for checking and rebuilding the data. It needs no packages.
 - Python 3.11 in `.venv`, only for rebuilding maps and models. Blender's `bpy` 4.5 accepts no other
-  version. Install `scripts/assets/requirements.txt` and, in addition, `pyshp`.
+  version. Install `scripts/assets/requirements.txt`.
 - Chrome or Chromium for the end-to-end tests.
 
 ```sh
@@ -31,7 +41,7 @@ Useful addresses:
 
 | Address           | Effect                                                            |
 | ----------------- | ----------------------------------------------------------------- |
-| `/?step=<id>`     | Opens the tour at a step, such as `stack` or `apps`               |
+| `/?step=<id>`     | Opens the tour at a step, such as `stack`, `descent` or `paths`   |
 | `/?cable=<id>`    | Shows one submarine cable, by its `id` in `network.json`          |
 | `/?inspect`       | Exposes the running page as `window.hwc`, which the tests use     |
 | `/#<id>`          | Opens the notes panel at a section, such as `#sources`            |
@@ -42,6 +52,7 @@ Where things are:
 | ----------------------------- | ------------------------------------------------------------------- |
 | `src/lib/tour`                | Steps of the tour: timing, camera and state of the world            |
 | `src/lib/stats`               | Arrangements of the hundred drives, and of what stands beside them  |
+| `src/lib/travel`, `ocean`, `remote`, `space` | The physics, geometry and state of Parts 04 to 07   |
 | `src/lib/engine`              | Rendering, loading, frame scheduling, quality, camera control       |
 | `src/lib/ui`, `src/lib/i18n`  | Interface and texts                                                 |
 | `src/lib/data`                | Data for the site. Written by scripts, do not edit                  |
@@ -119,6 +130,11 @@ python3 scripts/validation/validate.py network
 
 See [research/cables/README.md](research/cables/README.md).
 
+The satellites come from the catalog of one day, and the page always says which one.
+`scripts/part-07/fetch_catalog.py --refresh` fetches a newer one. CelesTrak updates every two hours, and the
+script refuses to ask more often. The steps after it are in
+[research/part-07/satellite-catalog.md](research/part-07/satellite-catalog.md).
+
 ## Adding a sequence
 
 A chapter is a list of steps, and a step is a set of functions of time. See
@@ -148,16 +164,17 @@ English is the only language so far, and there is no language selector. See
 software. Transfer sizes, triangles and draw calls in it are valid in general. Frame times say nothing
 about real graphics hardware.
 
-The recorded run covers only the first chapter.
-
-<!-- TODO(part-04): measure again when the chapter is finished, and remove the sentence above. -->
+It plays every step at each quality level, and ends with an error when a picture costs more than its
+level allows. `node scripts/validation/measure_load.mjs --write` adds up what a visitor downloads before
+the first view (limit: 3 MB) and writes `research/verification/load.json`.
 
 ## Known limitations
 
 - Speed on real graphics hardware has not been measured.
 - Without WebGL 2 or without scripts, the page shows the story as text in place of the 3D view.
 - Only English is available. Languages written from right to left have not been tested.
-- The satellites are a small sample, and they move faster than in reality.
+- The few satellites around the globe in the first part are a sample and move faster than in reality. In
+  "Internet from space" all satellites of the catalog are shown, as of the day that the page names.
 - Not every submarine cable is shown, and most of their routes are computed and approximate. The shares
   are in [research/cables/README.md](research/cables/README.md).
 - The land polygons for the coast tiles must be downloaded by hand.

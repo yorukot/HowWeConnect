@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import region from '../../data/processed/ocean/region.json';
 import stored from '../../src/lib/data/ocean-profile.json';
 import { CABLES } from '../../src/lib/engine/cables';
 import {
@@ -25,6 +28,45 @@ import { DEG, geoToUnit } from '../../src/lib/world/math';
 
 const steps = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n);
 
+/**
+ * Depth below the course in the relief from Taiwan to the deep place. It comes from ETOPO 2022, the profile from
+ * GEBCO_2026, so each checks the other.
+ */
+const relief = (() => {
+	const file = readFileSync(new URL('../../data/processed/ocean/region.npz', import.meta.url));
+	const array = inflateRawSync(file.subarray(30 + file.readUInt16LE(26) + file.readUInt16LE(28)));
+	const start = 10 + array.readUInt16LE(8);
+	const [rows, columns] = region.shape as [number, number];
+	const perDegree = 3600 / region.cellArcSeconds;
+	return (km: number) => {
+		const { x, y, z } = PACIFIC_LINE.point(shareOfCourse(km));
+		const row = Math.floor((region.north - Math.asin(y) / DEG) * perDegree);
+		const column = Math.floor((Math.atan2(-z, x) / DEG - region.west) * perDegree);
+		expect(row >= 0 && row < rows && column >= 0 && column < columns).toBe(true);
+		return -array.readInt16LE(start + 2 * (row * columns + column)) * region.scale;
+	};
+})();
+
+/** The large forms on the way to the deep place, found in the relief: kilometers and depth. */
+const FORMS = (() => {
+	const all = Array.from({ length: Math.floor(DEEP.km / 2) }, (_, i) => ({
+		km: 2 * i,
+		depth: relief(2 * i)
+	}));
+	const most = (from: typeof all, sign: 1 | -1) =>
+		from.reduce((a, b) => (sign * b.depth > sign * a.depth ? b : a));
+	const trench = most(all, 1);
+	const ridge = most(
+		all.filter(({ km }) => km > 100 && km < trench.km),
+		-1
+	);
+	const trough = most(
+		all.filter(({ km }) => km < ridge.km),
+		1
+	);
+	return { trough, ridge, trench };
+})();
+
 describe('the stored profile', () => {
 	it('belongs to the course that the globe draws', () => {
 		expect(CABLES.some((c) => c.id === stored.cable)).toBe(true);
@@ -39,30 +81,53 @@ describe('the stored profile', () => {
 		const { km, depth } = PROFILE;
 		for (let i = 1; i < km.length; i++) expect(km[i]).toBeGreaterThan(km[i - 1]!);
 		expect(km.at(-1)).toBeCloseTo(LENGTH_KM, 0);
-		expect(depth[0]).toBeLessThan(0);
+		// The course begins on the beach, so there may be no land before the waterline.
+		expect(depth[0]).toBeLessThanOrEqual(0);
 		expect(Math.abs(depthAt(0))).toBeLessThan(3);
-		expect(depthAt(-1)).toBeLessThan(0);
+		expect(depthAt(-1)).toBeLessThanOrEqual(0);
 		expect(shareOfCourse(LENGTH_KM)).toBe(1);
 	});
 
-	it('agrees with what is known of the sea floor on the way', () => {
-		const most = (from: number, to: number) =>
-			Math.max(...PROFILE.km.flatMap((k, i) => (k >= from && k <= to ? PROFILE.depth[i]! : [])));
-		// Shelf off Yilan, southern Okinawa Trough, Shikoku Basin.
-		expect(depthAt(10)).toBeGreaterThan(40);
-		expect(depthAt(10)).toBeLessThan(120);
-		expect(most(0, 600)).toBeGreaterThan(1500);
-		expect(most(0, 600)).toBeLessThan(2300);
-		expect(DEEP.depth).toBeGreaterThan(4500);
-		expect(DEEP.depth).toBeLessThan(4900);
-		// The trench east of Japan is the deepest part of the course.
-		expect(most(0, LENGTH_KM)).toBeGreaterThan(6500);
-		expect(most(0, LENGTH_KM)).toBeLessThan(9000);
+	it('lies on the relief of the other model', () => {
+		const off = [];
+		for (let km = 60; km < DEEP.km; km += 5) off.push(Math.abs(depthAt(km) - relief(km)));
+		off.sort((a, b) => a - b);
+		expect(off[Math.floor(off.length / 2)]).toBeLessThan(30);
+		expect(off[Math.floor(off.length * 0.95)]).toBeLessThan(300);
 	});
 
-	it('is flat around the deep place', () => {
-		for (const km of [-8, -4, 4, 8]) expect(Math.abs(depthAt(DEEP.km + km) - DEEP.depth)).toBeLessThan(25);
-		expect(Math.abs(slopeAt(DEEP.km, 10))).toBeLessThan(0.004);
+	it('passes shelf, trough, ridge and trench, none of them smoothed away', () => {
+		const { trough, ridge, trench } = FORMS;
+		// Depth of a shelf.
+		expect(depthAt(8)).toBeGreaterThan(20);
+		expect(depthAt(8)).toBeLessThan(200);
+		// No deeper than the greatest depths published for the Okinawa Trough and the Ryukyu Trench.
+		expect(trough.depth).toBeGreaterThan(1500);
+		expect(trough.depth).toBeLessThan(2716);
+		expect(ridge.depth).toBeLessThan(1000);
+		expect(trench.depth).toBeGreaterThan(6000);
+		expect(trench.depth).toBeLessThan(7460);
+		for (const { km, depth } of [trough, ridge, trench]) {
+			const near = PROFILE.depth.filter((_, i) => Math.abs(PROFILE.km[i]! - km) < 15);
+			const closest = Math.min(...near.map((d) => Math.abs(d - depth)));
+			expect(closest, `km ${km}`).toBeLessThan(60);
+		}
+		expect(Math.max(...PROFILE.depth.filter((_, i) => PROFILE.km[i]! < DEEP.km))).toBeGreaterThan(
+			trench.depth - 60
+		);
+	});
+
+	it('has the deep place in the middle of a wide plain beyond the trench', () => {
+		expect(DEEP.km).toBeGreaterThan(FORMS.trench.km);
+		const depths = (from: number, to: number, of: (km: number) => number) =>
+			Array.from({ length: to - from + 1 }, (_, i) => of(DEEP.km + from + i));
+		for (const of of [depthAt, relief]) {
+			const plain = depths(-50, 50, of);
+			expect(Math.max(...plain) - Math.min(...plain)).toBeLessThan(300);
+			// Behind the plain the floor rises.
+			expect(Math.min(...depths(60, 100, of))).toBeLessThan(Math.min(...plain) - 300);
+		}
+		expect(Math.abs(slopeAt(DEEP.km, 10))).toBeLessThan(0.01);
 	});
 });
 
@@ -78,9 +143,11 @@ describe('firstAt', () => {
 	});
 
 	it('gives marks that the way really passes', () => {
-		expect(DEPTH_MARKS.map((m) => m.depth)).toEqual([0, 100, 500, 1000, 2000, 4000]);
-		for (const { depth, km } of DEPTH_MARKS) expect(Math.abs(depthAt(km) - depth)).toBeLessThan(3);
-		expect(firstAt(5000)!).toBeGreaterThan(DEEP.km);
+		expect(DEPTH_MARKS.map((m) => m.depth)).toEqual([0, 100, 500, 1000, 2000, 4000, 5000]);
+		for (const { depth, km } of DEPTH_MARKS) {
+			expect(Math.abs(depthAt(km) - depth)).toBeLessThan(3);
+			expect(km).toBeLessThan(DEEP.km);
+		}
 	});
 });
 
@@ -103,11 +170,14 @@ describe('the way down', () => {
 	});
 
 	it('says what it leaves out', () => {
-		const [arc] = LEFT_OUT;
-		// The rise over the Ryukyu Arc.
-		expect(arc!.toKm - arc!.fromKm).toBeGreaterThan(500);
-		expect(depthAt(arc!.fromKm)).toBeCloseTo(arc!.depth, 3);
-		expect(depthAt(arc!.toKm)).toBeCloseTo(arc!.depth, 3);
+		const over = (at: number) => LEFT_OUT.find((s) => s.fromKm < at && s.toKm > at)!;
+		const [trench, ridge] = [over(FORMS.trench.km), over(FORMS.ridge.km)];
+		expect(trench.toKm).toBe(DEEP.km);
+		expect(ridge.toKm).toBeLessThan(trench.fromKm);
+		for (const { fromKm, toKm, depth } of [trench, ridge]) {
+			expect(depthAt(fromKm)).toBeCloseTo(depth, 3);
+			expect(depthAt(toKm)).toBeCloseTo(depth, 3);
+		}
 		const gaps = LEFT_OUT.reduce((sum, s) => sum + s.toKm - s.fromKm, 0);
 		expect((COMPRESSION.shown / COMPRESSION.all) * DEEP.km).toBeCloseTo(DEEP.km - gaps, 0);
 	});

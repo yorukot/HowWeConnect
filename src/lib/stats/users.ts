@@ -12,7 +12,7 @@ import { apportion, type Share } from './apportion';
 import { type Act, type Change, dyeing, finish, makeAct, type Passage, play, travel } from './choreography';
 import { BLOCKS, LEAD, outermost } from './blocks';
 import { DYES } from './dyes';
-import { CAPACITY, copyField, type Field, makeField, PITCH } from './field';
+import { CAPACITY, copyField, DYE, type Field, makeField, PITCH } from './field';
 import { branch, type Branch, mirror, partition } from './partition';
 import {
 	AISLE,
@@ -233,9 +233,16 @@ export class Users {
 		return play(this.act(scene), time, out);
 	}
 
-	/** While people gather behind them, two plates become one again. */
+	/** The drives make way for the people: both plates fade into the paper. */
 	#gather(): Act {
-		const changes: Change[] = departure(this.start, this.#alone(this.start), 0.6);
+		const { dye, present } = this.start;
+		const faint = dye.slice();
+		for (let i = 0; i < CAPACITY; i++) faint[i * DYE + DYE - 1] = 1;
+		const units = [...present.keys()].filter((i) => present[i]! > 0.5);
+		const changes: Change[] = [
+			dyeing(faint, (i) => 0.3 + sweep(i) * 0.5, 1.1),
+			{ kind: 'leave', at: 2, units }
+		];
 		return { ...makeAct(this.start, changes), duration: DURATION.people };
 	}
 
@@ -246,11 +253,17 @@ export class Users {
 		return this.#plate('connections').set(field);
 	}
 
-	/** Personal connections and machines part, and the machines rise. */
+	/** One plate comes back; then personal connections and machines part, and the machines rise. */
 	#connect(labels: LabelCue[]): Act {
 		const plate = this.#plate('connections');
-		const changes = this.#part(plate, 5.6, { personal: PERSONAL, machines: THINGS }, ['machines'], labels);
-		return { ...makeAct(this.#plain(), changes), duration: DURATION.connections };
+		const plain = this.#plain();
+		const units = [...plain.present.keys()].filter((i) => plain.present[i]! > 0.5);
+		const changes: Change[] = [
+			{ kind: 'enter', at: 0.7, units, from: plain.at },
+			dyeing(plain.dye, (i) => 0.9 + sweep(i) * 0.6, 1.3),
+			...this.#part(plate, 5.6, { personal: PERSONAL, machines: THINGS }, ['machines'], labels)
+		];
+		return { ...makeAct(finish(this.act('people')), changes), duration: DURATION.connections };
 	}
 
 	/** Cuts a plate along its outermost groups; some of them rise a moment later. */
@@ -315,7 +328,7 @@ export class Users {
 				digits,
 				edge: { side: 'right', units: [unit], open: true }
 			},
-			from: lit + 0.9
+			from: lit + 0.8
 		});
 		return { ...makeAct(finish(this.act('connections')), changes), duration: DURATION.quiet };
 	}
@@ -451,9 +464,9 @@ export class Users {
 
 /** Seconds until everything in a scene, people, blocks and camera included, has come to rest. */
 export const DURATION: Readonly<Record<UsersSceneId, number>> = {
-	people: 11.2,
+	people: 9.4,
 	connections: 8.6,
-	quiet: 18.6,
+	quiet: 14.6,
 	pages: 10.4,
 	counting: 8,
 	crawlers: 9.6
@@ -462,12 +475,12 @@ export const DURATION: Readonly<Record<UsersSceneId, number>> = {
 /** Moments of the scene in which the drives are divided; the camera keeps to them as well. */
 export const QUIET = {
 	from: 0.2,
-	cut: 2.6,
-	close: 7,
-	loosen: 9,
-	first: 10.6,
-	all: 13,
-	lit: 16.4
+	cut: 3.4,
+	close: 6.6,
+	loosen: 8.4,
+	first: 9.6,
+	all: 10.9,
+	lit: 12.7
 } as const;
 
 /** People and blocks at a moment of a scene. */
@@ -475,16 +488,16 @@ export function usersWorld(scene: UsersSceneId, t: number): UsersWorld {
 	const ramp = (from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 	switch (scene) {
 		case 'people':
-			return { crowd: ramp(4.3, 7.6), offline: ramp(7.8, 10.8), split: 0, lit: 0 };
+			return { crowd: ramp(2.7, 5.7), offline: ramp(6, 9), split: 0, lit: 0 };
 		case 'connections':
-			return { crowd: 1 - ramp(0.2, 2.8), offline: 1, split: 0, lit: 0 };
+			return { crowd: 1 - ramp(0.1, 1.7), offline: 1, split: 0, lit: 0 };
 		case 'quiet': {
 			const { first, all, lit } = QUIET;
 			return {
 				crowd: 0,
 				offline: 1,
-				split: LEAD * ramp(first, first + 1.9) + (1 - LEAD) * ramp(all, all + 2.8),
-				lit: smoothstep(lit, lit + 1.4, t)
+				split: LEAD * ramp(first, first + 1.4) + (1 - LEAD) * ramp(all, all + 2.1),
+				lit: smoothstep(lit, lit + 1.3, t)
 			};
 		}
 		case 'pages':

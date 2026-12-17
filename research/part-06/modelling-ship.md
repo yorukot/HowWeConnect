@@ -66,6 +66,16 @@ again. All pictures above were found through Openverse and Flickr.
 - Containers that cannot be seen are left out. One part, `cargo-core`, closes the space behind the others.
 - No container has the blue that the site keeps for the signal. There are no names, logos or numbers.
 
+## Numbers
+
+Triangles with everything on show, all copies counted. The file is 2,034 kB (budget 2.5 MB).
+
+| Version | Triangles |
+| --- | --- |
+| Full (budget 220,000) | 185,313 |
+| Middle, `-mid` | 44,496 |
+| Simple, `-low` | 15,790 |
+
 ## What we compared and changed
 
 Test pictures were made in Blender on a plain sea, from the distances of the story.
@@ -86,6 +96,10 @@ Test pictures were made in Blender on a plain sea, from the distances of the sto
 
 The dish was turned through elevations from −20° to 95° and up to 30° to either side in the second axis. The
 least room between it and the cover was 5 cm (`clear2.py`).
+
+The compressed file was unpacked and looked at again on 2026-12-17, in the full and the middle version close to
+the house and in the simple version from a distance. A test sends about 55,000 rays at the ship from outside.
+In the full version 0.3 % of them met the back of a face, mostly in the narrow gaps between containers.
 
 ## What is simplified
 

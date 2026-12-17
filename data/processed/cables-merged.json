@@ -25302,7 +25302,7 @@
   ],
   "status": "in service",
   "readyForService": "2020",
-  "lengthKm": 11806,
+  "lengthKm": 13177,
   "sourceUrl": "https://docs.fcc.gov/public/attachments/DA-22-141A1.pdf",
   "sourceKind": "regulator",
   "landings": [
@@ -25338,11 +25338,15 @@
     "between": [
      0,
      1
+    ],
+    "at": [
+     26.12,
+     128.37
     ]
    }
   ],
   "confidence": "high",
-  "note": "The link between Taiwan and California has been in use since 2020: the US regulator allowed commercial operation on 8 April 2020 (FCC, DA 21-1128), and the Taiwanese ministry states that the branch to Taiwan was approved and put into use in May 2020. 2022, the year in most lists, is that of the US license (26 January 2022). 11,806 km is the length of the main trunk only, from California to the branching unit for the Philippines; the branches to Taiwan (693 km) and to the Philippines (678 km) come on top. Only the ends in Taiwan and the Philippines are licensed; the planned Hong Kong landing was dropped. Toucheng is given as a town on purpose: the point lies on the shore beside the town and is not the place where the cable really lands. Sources: data/raw/ocean/pacific-light.json.",
+  "note": "The link between Taiwan and California has been in use since 2020: the US regulator allowed commercial operation on 8 April 2020 (FCC, DA 21-1128), and the Taiwanese ministry states that the branch to Taiwan was approved and put into use in May 2020. 2022, the year in most lists, is that of the US license (26 January 2022). The length is our sum of the published parts: 11,806 km of main trunk from California to the branching unit for the Philippines, and the branches to Taiwan (693 km) and to the Philippines (678 km). Only the ends in Taiwan and the Philippines are licensed; the planned Hong Kong landing was dropped. Toucheng is given as a town on purpose: the point lies on the shore beside the town and is not the place where the cable really lands. Sources: data/raw/ocean/pacific-light.json.",
   "links": [],
   "regions": [
    "east-asia-pacific"

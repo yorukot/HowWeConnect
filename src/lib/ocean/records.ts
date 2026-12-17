@@ -18,12 +18,12 @@ import { TWO_AFRICA } from './two-africa';
 
 /** Details of a cable with the fields that are being added; until they are there, they are absent. */
 export interface Told extends Pick<CableDetail, 'landings'> {
-	km?: number | null;
 	status?: string;
 	/** State of its parts, where they differ: numbers of legs. */
 	sections?: { status: string; legs: number[] }[];
-	/** Length as published, if any. */
+	/** Length as published, if any; and that of the complete project where parts of it are not finished. */
 	lengthKm?: number | null;
+	projectLengthKm?: number | null;
 	/** One of `REGIONS`. */
 	region?: string;
 }
@@ -252,6 +252,14 @@ export function wholeOf(cable: Cable, told: Told | undefined): Whole {
 	const landed = landings.filter(([, lat, lon]) => !isAnnounced(geoToUnit(lat, lon)));
 	return { course, planned: (leg) => broken[leg]!, marks: countriesAlong(course, landed) };
 }
+
+/**
+ * Length of a system with all its parts, in kilometers, for comparisons: as published, for the
+ * complete project if there is such a figure, because the drawing holds its unfinished parts too.
+ * Lines on a map are simplified and shorter, so they count only where nobody has published a length.
+ */
+export const wholeLength = (told: Told | undefined, drawnKm: number): number =>
+	told?.projectLengthKm ?? told?.lengthKm ?? drawnKm;
 
 /** Words for a section that carries traffic. All others, also an unknown state, are drawn broken. */
 const SERVES = /^(in service|operat|active)/i;

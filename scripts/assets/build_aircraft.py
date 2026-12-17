@@ -117,8 +117,8 @@ def layout():
             antenna("transponder-top", 20.4, 0.1, 0.16),
             antenna("navigation-1", 17.2, 0.025, 0.14),
             antenna("navigation-2", 15.8, 0.025, 0.14),
-            antenna("ground-fore", 17.6, 0.3, 0.25, True, use="air to ground"),
-            antenna("ground-aft", -11.3, 0.3, 0.25, True, use="air to ground"),
+            antenna("ground-fore", 17.6, 0.198, 0.27, True, use="air to ground"),
+            antenna("ground-aft", -11.3, 0.198, 0.27, True, use="air to ground"),
             antenna("distance-1", 20.6, 0.09, 0.14, True),
             antenna("distance-2", 15.0, 0.09, 0.14, True),
             antenna("vhf-belly", -13.1, 0.34, 0.4, True),
@@ -146,6 +146,7 @@ def layout():
 WHITE, BELLY, SLATE, BAND = (229, 229, 225), (196, 199, 200), (66, 77, 90), (146, 154, 161)
 WING, TAILPLANE, PYLON = (176, 181, 184), (186, 190, 192), (184, 188, 190)
 BARE = (232, 233, 234)
+PANEL = (230, 228, 223)  # the piece of skin below the antenna
 # Small parts: colour, roughness, metalness.
 PARTS = {
     "pane": ((26, 30, 35), 0.08, 0),
@@ -153,7 +154,7 @@ PARTS = {
     "dark": ((15, 16, 18), 0.9, 0),
     "panel": ((62, 65, 68), 0.8, 0),
     "seal": ((40, 42, 45), 0.55, 0),
-    "gap": ((70, 73, 76), 0.7, 0),
+    "gap": ((104, 108, 111), 0.7, 0),
     "line": ((96, 98, 100), 0.7, 0),
     "mark": ((163, 168, 171), 0.35, 0),
     "white": (WHITE, 0.32, 0),
@@ -174,6 +175,14 @@ PARTS = {
     "red": ((168, 34, 28), 0.15, 0),
     "green": ((28, 130, 84), 0.15, 0),
     "lens": ((222, 226, 228), 0.1, 0),
+    # The cover of the antenna and the skin round it, as they look in build_antennas.py: there a paint lies under a grain.
+    "cover": ((229, 228, 223), 0.333, 0),
+    "bead": ((121, 123, 123), 0.61, 0),
+    "strap": ((215, 217, 218), 0.33, 1),
+    "screw": ((47, 48, 52), 0.5, 0),
+    "vent": ((51, 53, 54), 0.6, 0),
+    "cut": ((206, 205, 201), 0.333, 0),
+    "rivet": ((194, 192, 188), 0.38, 0),
 }
 _names = list(PARTS)
 
@@ -297,6 +306,41 @@ def skin_normal(q):
 PASSAGE = {"starboard": (-5.16, 0.335), "port": (-5.085, 0.34)}
 
 
+# The detailed antenna of build_antennas.py stands at this station, on a piece of skin of its own.
+CROWN_AT = -4.72
+PANEL_JOINTS = (("gap", 0.0034), ("crease", 0.0024))  # what the two edges look like, and how wide
+
+
+def crown_panel():
+    """Half length, half width along the skin and corner radius: of the piece of skin, and of the doubler on it."""
+    import build_antennas as steered
+
+    return (steered.SKIN["x"][1], steered.SKIN["s"][1], 0.0), (1.15, 0.45, 0.07)
+
+
+def crown_rivets(M):
+    """The rivets of that piece of skin, in the same places. Those below the cover are left out."""
+    import build_antennas as steered
+    import shapely
+
+    (x0, x1), (s0, s1) = steered.SKIN["x"], steered.SKIN["s"]
+    plate = steered.rect(-1.15, -0.45, 1.15, 0.45, 0.07)
+    row = np.arange(x0 + 0.02, x1, 0.036)
+    inner = [np.column_stack([row, np.full(len(row), q)]) for q in steered.STRINGERS]
+    inner += [np.column_stack([np.full(48, q + 0.012), np.linspace(s0 + 0.02, s1 - 0.02, 48)]) for q in steered.INNER]
+    inner = np.concatenate(inner)
+    near = plate.buffer(0.012).difference(plate.buffer(-0.045))
+    inner = inner[~shapely.contains_xy(near, inner[:, 0], inner[:, 1])]
+    at = np.concatenate([inner, *[steered.along(plate.buffer(-d).exterior, 0.029, k * 0.5) for k, d in enumerate((0.014, 0.036))]])
+    w = np.linspace(0, 2 * np.pi, 121)[:-1]
+    rim = steered.disc_place(np.cos(w), np.sin(w), np.zeros(120))
+    below = shapely.Polygon(np.column_stack([rim[:, 0], steered.arc(rim[:, 2])])).buffer(0.012)
+    at = at[~shapely.contains_xy(below, at[:, 0], at[:, 1])]
+    angle = at[:, 1] / steered.HALF
+    n = np.column_stack([np.zeros(len(at)), np.cos(angle), np.sin(angle)])
+    studs(M, steered.skin_point(at[:, 0], at[:, 1]) + steered.AT, n, 0.0038, 0.0008, 6, "rivet")
+
+
 def passage_covers():
     """Covers over the two passages, for an aircraft that carries no antenna here."""
     M = s.Mesh("passage-covers")
@@ -305,8 +349,8 @@ def passage_covers():
         q = [x, np.arccos(z / 2.94) * R] + rounded_rect(0.28, 0.16, 0.05, 6)
         ring_strip(one, skin_at(q), skin_at(q, 0.003), "aircraft-skin", WHITE, uv=np.array(CLEAN))
         cap(one, skin_at(q, 0.003), skin_normal(q).mean(0), "aircraft-skin", WHITE, uv=np.array(CLEAN))
-        for k in [x, np.arccos(z / 2.94) * R] + rounded_rect(0.25, 0.13, 0.04, 2):
-            disc(one, skin_at(k, 0.003), skin_normal(k), 0.005, 0.0008, 6, "seal")
+        k = [x, np.arccos(z / 2.94) * R] + rounded_rect(0.25, 0.13, 0.04, 2)
+        studs(one, skin_at(k, 0.003), skin_normal(k), 0.005, 0.0008, 6, "seal")
         M.take(one if side == "starboard" else one.mirrored("cover"))
     return M
 
@@ -369,7 +413,9 @@ class Fairing:
     def out(self, x, angle):
         x, angle = np.broadcast_arrays(x, angle)
         inside = (x > self.x[0]) & (x < self.x[-1]) & (angle < self.angle[-1])
-        return np.where(inside, self.f(np.clip(x, self.x[0], self.x[-1]), np.clip(angle, -UP, 0.35), grid=False), 0)
+        # Bow and stern run out on the skin.
+        ends = s.smoother((x - self.x[0]) / 1.3) * s.smoother((self.x[-1] - x) / 1.6)
+        return np.where(inside, ends * self.f(np.clip(x, self.x[0], self.x[-1]), np.clip(angle, -UP, 0.35), grid=False), 0)
 
     def point(self, x, share):
         """Surface at station x, from the keel (0) to the upper edge (1)."""
@@ -405,6 +451,10 @@ def fairing(M, level):
         angle = FAIRING.top(x)
         b = s.skin(x, angle + 0.002, -0.002)
         ring_strip(M, a, b, part("line"), closed=False)
+        for end in (x[0], x[-1]):
+            a = FAIRING.point(np.full_like(k, end), k)
+            b = s.skin(np.full_like(k, end), -UP + k * (FAIRING.top(end) + UP), -0.002)
+            ring_strip(M, *((a, b) if end == x[0] else (b, a)), part("line"), closed=False)
 
 
 # ── Fuselage ───────────────────────────────────────────────────────────────────
@@ -446,7 +496,7 @@ def features(level, starboard):
     """Everything that is drawn into the skin of one side: lines, and areas with their meaning."""
     import shapely
 
-    c = lod(level, 6, 3, 1)
+    c = lod(level, 8, 3, 1)
     lines, areas = [], []
     poly = lambda q: shapely.Polygon(q)  # noqa: E731
 
@@ -463,6 +513,11 @@ def features(level, starboard):
     for pane in s.SHAPE["cockpitWindows"]["panes"]:
         area(("cockpit", pane["name"]), cockpit_outline(pane, level))
     if level == 0:
+        # The piece of skin that carries the antenna: its joint, and the edge of the doubler that lies on it.
+        for (a, b, rc), joint, inner in zip(crown_panel(), PANEL_JOINTS, ("panel", "panel")):
+            for grow, kind in ((joint[1], joint[0]), (0.0, inner)):
+                o = rounded_rect(2 * (a + grow), 2 * (b + grow), rc + grow if rc else 0, 5)
+                area((kind, "antenna"), o * [1, R / 2.94] + [CROWN_AT, UP * R], 0.06)
         x, z = PASSAGE["starboard" if starboard else "port"]
         area(("passage", x), [x, np.arccos(z / 2.94) * R] + rounded_rect(0.22, 0.1, 0.04, 5))
     if level < 2:
@@ -472,8 +527,9 @@ def features(level, starboard):
             rim = lambda d: on_side(*(rounded_rect(w + 2 * d, h + 2 * d, rc + d, lod(level, 8, 3)) + [x, y]).T)  # noqa: B023,E731
             area(("band", name), rim(0.085))
             area(("plain", name), rim(0.04))
-            if level == 0:
-                area(("gap", name), rim(0.008))
+            if level < 2:
+                # A gap narrower than a pixel breaks into dashes, so far versions have a wide pale one.
+                area(("gap", name), rim(lod(level, 0.01, 0.034)))
                 area(("leaf", name), rim(0.0))
                 o = rounded_rect(0.18, 0.28, 0.08, 7)
                 area(("door-window", x), on_side(x + o[:, 0], y + h / 2 - 0.55 + o[:, 1]))
@@ -491,8 +547,8 @@ def features(level, starboard):
         lines.append((np.stack([rear_line(a, shift), a * R], -1), False))
     x = np.arange(29.6, -27, -lod(level, 0.61, 1.22, 2.44))
     lines.append((np.vstack([[[29.7, -UP * R]], on_side(x, belly_line(x))]), False))
-    if level == 0:
-        for d in (-0.0035, 0.0035):
+    if level < 2:
+        for d in lod(level, (-0.0045, 0.0045), (-0.018, 0.018)):
             lean = 30.95 + d + np.tan(np.radians(4)) * s.skin(30.95, a)[:, 1]
             lines.append((np.stack([lean, a * R], -1), False))
     frames = np.array([FORE - k * s.PITCH for k in range(0, 21, lod(level, 1, 2, 4))])
@@ -545,6 +601,12 @@ def skin_half(level, starboard):
     edge += [(x, -UP * R) for x in xs[::-1]] + [(xs[0], t * R) for t in a[1:-1]]
     lines.append((np.array(edge), True))
     grid = np.array([(x, t * R) for x in xs[1:-1] for t in a[1:-1]])
+    if level == 0:
+        # As fine as the skin of the detailed antenna, so that the two surfaces lie on each other.
+        l, b, _ = crown_panel()[0]
+        x, v = np.meshgrid(CROWN_AT + np.linspace(-l, l, 11), UP * R - np.arange(0.0, b, 0.06) * R / 2.94)
+        on = (np.abs(grid[:, 0] - CROWN_AT) < l) & (grid[:, 1] > UP * R - b * R / 2.94)
+        grid = np.concatenate([grid[~on], np.column_stack([x.ravel(), v.ravel()])[len(x[0]) :]])
     p, t = tessellate(lo, hi, lines, grid, lod(level, 0.06, 0.12, 0.2))
     c = p[t].mean(1)
 
@@ -553,13 +615,13 @@ def skin_half(level, starboard):
     for tag, shape in areas:
         shapely.prepare(shape)
         inside = shapely.contains_xy(shape, c[:, 0], c[:, 1])
-        kind[inside] = tag[0] if tag[0] in ("gap", "band", "plain", "leaf") else "hole"
+        kind[inside] = tag[0] if tag[0] in ("gap", "crease", "band", "plain", "leaf", "panel") else "hole"
         if tag[0] in ("window", "cockpit", "door-window") and level:
-            kind[inside] = "pane" if tag[0] != "door-window" else "skin"
+            kind[inside] = "pane"
     kind[kind == "plain"] = "skin"
     seam = 30.95 + np.tan(np.radians(4)) * s.skin(30.95, c[:, 1] / R)[:, 1]
-    if level == 0:
-        kind[np.abs(c[:, 0] - seam) < 0.0032] = "gap"
+    if level < 2:
+        kind[np.abs(c[:, 0] - seam) < lod(level, 0.0042, 0.017)] = "gap"
 
     frames = np.array([FORE - k * s.PITCH for k in range(0, 21, lod(level, 1, 2, 4))])[::-1]
     high, low = (np.interp(c[:, 0], frames, on_side(frames, np.full_like(frames, s.CUT[k]))[:, 1]) for k in ("high", "low"))
@@ -575,7 +637,7 @@ def skin_half(level, starboard):
     colour = np.select([tail, stripe, belly], [1, 2, 3], 0)
     colours = np.array([WHITE, SLATE, BAND, BELLY], float)
     tile = np.floor((FORE - c[:, 0]) / TILE).astype(int)
-    cone = (c[:, 0] > seam) | np.isin(kind, ("leaf", "band"))
+    cone = (c[:, 0] > seam) | np.isin(kind, ("leaf", "band", "panel"))
     kind[kind == "leaf"] = "skin"
 
     # Nothing of the skin is seen below the fairing.
@@ -587,8 +649,8 @@ def skin_half(level, starboard):
             pick = (region == r_) & (kind == key[0]) & (colour == key[1]) & (tile == key[2]) & (cone == key[3]) & ~buried
             if not pick.any():
                 continue
-            if key[0] in ("gap", "pane"):
-                material, uv = part("gap" if key[0] == "gap" else "pane")
+            if key[0] in ("gap", "crease", "pane"):
+                material, uv = part({"gap": lod(level, "gap", "mark"), "crease": "mark"}.get(key[0], "pane"))
                 M.add(xyz, normal, uv, t[pick], material)
                 continue
             u = (p[:, 0] - (FORE - (key[2] + 1) * TILE)) / TILE
@@ -596,7 +658,7 @@ def skin_half(level, starboard):
             if key[3]:
                 # The cone of the weather radar and the doors are one piece each: a spot of the map without joints.
                 u, v = CLEAN[0] + 0.015 * (u - 0.5), CLEAN[1] + 0.012 * (p[:, 1] / R)
-            paint = colours[key[1]] if key[0] == "skin" else np.array((186, 190, 191))
+            paint = colours[key[1]] if key[0] == "skin" else np.array(PANEL if key[0] == "panel" else (186, 190, 191))
             M.add(xyz, normal, np.stack([u, v], -1), t[pick], "aircraft-skin", paint)
     # Tip of the nose.
     ring = np.array([(xs[0], t * R) for t in a])
@@ -736,6 +798,12 @@ def structure(M, a0, a1, window=False, ends=(True, True)):
             mask = ((mx > 0.139) & (mx < 0.471))[:, None] & ((m > lo) & (m < hi))[None]
         f = lambda u, v: surf(u, v, -pillow(u))  # noqa: E731
         loft(M, f, x, t, part("insulation"), flip=True, skip=None if mask is None else mask[:, ::-1])
+    if window:
+        # A frame around each window closes the corners of the hole in the insulation.
+        for k in range(20):
+            o = [rounded_rect(s.WINDOW["width"] + 2 * d, s.WINDOW["height"] + 2 * d, corner, 5) for d, corner in ((-0.012, 0.118), (0.09, 0.04))]
+            q = [on_side(FORE - (k + 0.5) * s.PITCH + e[:, 0], s.WINDOW["y"] + e[:, 1]) for e in o]
+            ring_strip(M, skin_at(q[0], -0.05), skin_at(q[1], -0.05), part("primer"))
     # Along the cuts: a longeron, and the edge of the skin itself.
     for a, sign in ((a0, 1), (a1, -1)):
         x = np.array(frames)
@@ -770,7 +838,7 @@ def opening():
     """What stays where the shell was: cut edges with their layers, end frames, and closures behind them."""
     M = s.Mesh("opening")
     low = float(s.angle_at(FORE, s.CUT["low"]))
-    arc = np.linspace(low - 0.35, np.pi - low + 0.35, 64)
+    arc = np.linspace(low - 0.35, np.pi - low + 0.35, 46)
 
     def at(x, t, out):
         p = s.skin(x, np.where(t > UP, np.pi - t, t), out)
@@ -788,7 +856,11 @@ def opening():
             side = wall[(wall[:, 1] <= HEADROOM) & (wall[:, 2] > 0)]
             top = np.array([wall[0, 0], HEADROOM, np.interp(HEADROOM, wall[:30, 1], wall[:30, 2])])
             wall = np.vstack([side, [top, top * [1, 1, -1]], side[::-1] * [1, 1, -1]])
-        ring = np.vstack([wall, wall[-1] * [1, 1, 0] + [0, -0.4, 0]])
+        # Down to the keel, because the cabin shows the hold as well.
+        low_t = np.linspace(s.angle_at(x, wall[-1, 1]), -np.pi - s.angle_at(x, wall[-1, 1]), 26)[1:-1]
+        under = s.skin(np.full(len(low_t), x + sign * 0.05), np.where(low_t < -UP, -np.pi - low_t, low_t), -0.15) * [1, 1, 1]
+        under[:, 2] *= np.where(low_t < -UP, 1, -1)
+        ring = np.vstack([wall, under])
         cap(M, ring if sign > 0 else ring[::-1], (-sign, 0, 0), part("lining"))
         for t in np.arange(low + 0.06, np.pi - low, 0.21 / R):
             stringer(M, at, x, -sign, t)
@@ -838,7 +910,7 @@ def blinds(side):
     M = s.Mesh("blind-starboard")
     for x in s.windows():
         if AFT < x < FORE:
-            q = on_side(*(rounded_rect(s.WINDOW["width"], s.WINDOW["height"], s.WINDOW["corner"], 6) + [x, s.WINDOW["y"]]).T)
+            q = on_side(*(rounded_rect(s.WINDOW["width"], s.WINDOW["height"], s.WINDOW["corner"], 8) + [x, s.WINDOW["y"]]).T)
             p, n = skin_at(q), skin_normal(q)
             t = np.roll(p, -1, 0) - np.roll(p, 1, 0)
             t /= np.linalg.norm(t, axis=1, keepdims=True)
@@ -865,12 +937,16 @@ def wing_uv(c, z):
 _root = {}
 
 
+def root_steps(level):
+    return ROOT_STEPS if level == 0 else ROOT_STEPS[[0, 1, 3, 5, 7, 9]] if level == 1 else ROOT_STEPS[[0, 1, 5, 9]]
+
+
 def root_rows(level):
     """The wing beside the body, with the fillet that grows out of it."""
     if level in _root:
         return _root[level]
     c = contour(level)
-    steps = ROOT_STEPS if level == 0 else ROOT_STEPS[[0, 1, 3, 5, 7, 9]] if level == 1 else ROOT_STEPS[[0, 1, 5, 9]]
+    steps = root_steps(level)
     xc = c * c
     # Wide around the nose of the wing and above, narrower below, running out at the trailing edge.
     radius = np.where(c > 0, 0.72 + 0.12 * s.smoother((xc - 0.1) / 0.4), 0.72 - 0.3 * s.smoother(xc / 0.12))
@@ -879,15 +955,15 @@ def root_rows(level):
     for t in steps:
         z = np.full_like(c, 3.0 + max(t, 0))
         # In front the fillet reaches far forward along the body, like a glove.
-        reach = radius * (1 + 1.5 * np.exp(-((c / 0.17) ** 2)))
-        lift = reach * (1 - np.sqrt(np.clip(1 - (1 - np.clip(t / radius, 0, 1)) ** 2, 0, 1)))
+        bend = 1 - np.sqrt(np.clip(1 - (1 - np.clip(t / radius, 0, 1)) ** 2, 0, 1))
+        lift, reach = radius * bend, 1.2 * np.exp(-((c / 0.2) ** 2)) * bend
         for _ in range(7):
             p = s.wing_point(c, z)
             e = 1e-3
             d = s.wing_point(np.clip(c + e, -1, 1), z) - s.wing_point(np.clip(c - e, -1, 1), z)
             n = np.stack([d[:, 1], -d[:, 0]], -1)
             n /= np.linalg.norm(n, axis=1, keepdims=True)
-            q = p[:, :2] + n * lift[:, None]
+            q = p[:, :2] + n * lift[:, None] + reach[:, None] * [1, 0]
             z = 0.4 * z + 0.6 * (FAIRING.wall(q[:, 0], q[:, 1]) + (t + 0.009 if t >= 0 else t))
         rows.append(np.column_stack([q, z]))
     _root[level] = c, np.array(rows)
@@ -915,6 +991,15 @@ def wing(M, level):
     p = np.array(grid)
     m = len(rows)
     nn = grid_normals(p)
+    # Where the fillet leaves the body it takes over the normals of the body, so that no edge shows.
+    for i, step in enumerate(root_steps(level)):
+        k = 1 - s.smoother(step / 0.16)
+        if k > 0:
+            x, y, h = p[i, :, 0], p[i, :, 1], 0.01
+            slope = [(FAIRING.wall(x + h, y) - FAIRING.wall(x - h, y)) / (2 * h), (FAIRING.wall(x, y + h) - FAIRING.wall(x, y - h)) / (2 * h)]
+            body = np.stack([-slope[0], -slope[1], np.ones_like(x)], -1)
+            nn[i] = nn[i] * (1 - k) + k * body / np.linalg.norm(body, axis=1, keepdims=True)
+            nn[i] /= np.linalg.norm(nn[i], axis=1, keepdims=True)
     # Away from the body the exact surface is known.
     e = 1e-3
     q = p[m:]
@@ -1111,7 +1196,7 @@ def cowl_uv(a, w):
 
 
 def nacelle(M, level):
-    around = np.linspace(0, 2 * np.pi, lod(level, 73, 49, 29))
+    around = np.linspace(0, 2 * np.pi, lod(level, 65, 49, 29))
     flex = float(s.flex(s.LIP[2]))
     q = np.linspace(0, 1, lod(level, 34, 22, 12))
     a = 5.8 * (0.55 * q**2.4 + 0.45 * q)
@@ -1273,42 +1358,86 @@ def fan(level):
 
 
 # ── What sits on the skin ──────────────────────────────────────────────────────
-RADOME_SQUARE = 3.4  # exponent of the plan: between an ellipse and a rectangle
+def radome(level=0):
+    """The shell over the antenna. Its origin is the point of the crown below its middle.
 
+    Shape, seal, screws and strips are those of build_antennas.py, which draws the same cover with
+    everything below it: in the tour the one takes the place of the other in a single frame."""
+    import build_antennas as steered
 
-def radome():
-    """The shell over the antenna. Its origin is the point of the crown below its middle."""
-    M = s.Mesh("radome")
-    d = json.loads(LAYOUT.read_text())["radome"]
-    length, width, height = d["length"], d["width"], d["height"]
-    half = float(s.outline(d["at"][0])[2])
-    drop = lambda z: 3.01 * (np.sqrt(np.clip(1 - (z / half) ** 2, 0, 1)) - 1)  # noqa: E731
-
-    def f(k, w, inset=0.0):
-        # Plan: blunt in front, longer behind. Rises steeply at the edge, is nearly flat above.
-        c, n = np.cos(w), np.sin(w)
-        e = 2 / RADOME_SQUARE
-        x0, z0 = np.sign(c) * np.abs(c) ** e, np.sign(n) * np.abs(n) ** e
-        narrow = 1 - 0.2 * np.clip(-x0, 0, 1) ** 1.6
-        x = x0 * (length / 2 - inset) * k + 0.1 * (1 - k * k)
-        z = z0 * (width / 2 - inset) * k * narrow
-        y = (height - inset) * (1 - k**2.7) ** 0.6 * (1 - 0.1 * np.clip(-x0 * k, 0, 1)) + drop(z) * 1.0
-        return np.stack([x, y, z], -1)
-
-    k = np.array([0.0, 0.12, 0.3, 0.48, 0.64, 0.77, 0.86, 0.92, 0.96, 0.985, 0.997, 1.0])
-    w = np.linspace(0, 2 * np.pi, 65)
-    clean = np.array(CLEAN)
-    loft(M, f, k, w, "aircraft-skin", clean, (231, 230, 225))
-    loft(M, lambda k, w: f(k, w, 0.011), k[::2].tolist() + [1.0], w[::2], part("lining"), flip=True)
-    rim = f(np.ones_like(w), w)[:-1]
-    low = f(np.ones_like(w), w, 0.011)[:-1]
-    ring_strip(M, low, rim, part("edge"))
-    # Fasteners along the edge.
-    for a in np.linspace(0, 2 * np.pi, 45)[:-1]:
-        p = f(np.float64(0.9925), np.float64(a))
-        n = np.cross(f(np.float64(0.9925), np.float64(a + 1e-3)) - p, f(np.float64(0.9905), np.float64(a)) - p)
-        disc(M, p, n / np.linalg.norm(n), 0.0065, 0.0012, 6, "seal")
+    M = s.Mesh("radome" + ("", "-mid", "-low")[level])
+    if level:
+        k = lod(level, None, [0.0, 0.3, 0.55, 0.75, 0.88, 0.96, 1.0], [0.0, 0.5, 0.85, 1.0])
+        k, w = np.meshgrid(k, np.linspace(0, 2 * np.pi, lod(level, 0, 25, 13)), indexing="ij")
+        M.add(steered.radome_point(k, w), steered.radome_normal(k, w), part("cover")[1], s.quads(*k.shape), "aircraft-parts")
+        return M
+    p, t = steered.mesh_disc(1, [], False)
+    k, w = np.hypot(*p.T), np.arctan2(p[:, 1], p[:, 0])
+    M.add(steered.disc_place(*p.T, np.zeros(len(p))), steered.radome_normal(k, w), part("cover")[1], t[:, ::-1], "aircraft-parts")
+    # Its inside, which throws the shadow.
+    inside = lambda k, w: steered.radome_point(k, w) - steered.radome_normal(k, w) * steered.SHELL  # noqa: E731
+    loft(M, inside, [0.02, 0.35, 0.6, 0.8, 0.92, 0.99], np.linspace(0, 2 * np.pi, 33), part("lining"), flip=True)
+    # The bead of sealant in the joint with the skin.
+    n = 80
+    w = np.arange(n) * 2 * np.pi / n
+    edge = steered.disc_place(np.cos(w), np.sin(w), np.zeros(n))
+    away = steered.radome_normal(np.full(n, 0.9995), w)
+    flat = away * [1, 0, 1]
+    flat /= np.linalg.norm(flat, axis=1, keepdims=True)
+    foot = lambda out, up: (lambda q: np.column_stack([q[:, 0], steered.ground_y(q[:, 0], q[:, 2]) + up, q[:, 2]]))(edge + flat * out)  # noqa: E731
+    lip = steered.lip_line(w, 0.020)
+    rows = np.stack([foot(0.009, 0.0006), foot(0.0082, 0.0035), foot(0.0045, 0.0085), lip + away * 0.0022, lip])
+    sides = np.cross(np.roll(rows[1:], -1, 1) - np.roll(rows[1:], 1, 1), rows[:-1] - rows[1:])
+    sides /= np.linalg.norm(sides, axis=2, keepdims=True)
+    round_ = np.concatenate([sides[:1], sides[:-1] + sides[1:], sides[-1:]])
+    M.add(rows, round_, part("bead")[1], s.quads(len(rows), n, wrap=True)[:, ::-1], "aircraft-parts")
+    # Strips that lead lightning to the metal below, the screws, and the openings that let the air out.
+    for w in steered.STRIPS:
+        k = np.concatenate([np.linspace(0.3, 0.93, 300), 1 - np.geomspace(0.07, 1e-5, 300)])
+        p = steered.radome_point(k, np.full(600, w))
+        k, p = (q[p[:, 1] > steered.skin_y(p[:, 2]) + 0.024] for q in (k, p))
+        n = steered.radome_normal(k, np.full(len(k), w))
+        way = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1) + 0.5 * np.linalg.norm(np.diff(n, axis=0), axis=1))])
+        k = np.interp(np.linspace(0, way[-1], 30), way, k)
+        p, n = steered.radome_point(k, np.full(30, w)), steered.radome_normal(k, np.full(30, w))
+        band(M, p + n * 0.0012, n, 0.0082, "strap")
+    studs(M, *steered.screw_line(), 0.0054, 0.0006, 8, "screw")
+    for side in (-1, 1):
+        w = side * np.radians(np.linspace(101, 121, 8))
+        p, k = steered.lip_line(w, 0.044, True)
+        studs(M, p, steered.radome_normal(k, w), 0.0122, 0.0009, 12, "vent")
+    # The joints of the piece that is cut out when the cover opens: a hair wide.
+    for step in (0.0, -0.024):
+        q = steered.window(step)[::3]
+        q = np.vstack([q, q[:1]])
+        n = steered.radome_normal(np.hypot(*q.T), np.arctan2(q[:, 1], q[:, 0]))
+        band(M, steered.disc_place(*q.T, np.zeros(len(q))) + n * 0.0006, n, 0.0012, "cut")
     return M
+
+
+def band(M, line, n, width, finish):
+    """A thin ribbon along a line that lies on a surface with the normals `n`."""
+    side = np.cross(n, np.gradient(line, axis=0))
+    side *= width / 2 / np.linalg.norm(side, axis=1, keepdims=True)
+    m = len(line)
+    M.add(np.concatenate([line + side, line - side]), np.concatenate([n, n]), part(finish)[1], quads_up(m), "aircraft-parts")
+
+
+def quads_up(m):
+    i = np.arange(m - 1)
+    return np.concatenate([np.stack([i, i + m, i + m + 1], -1), np.stack([i, i + m + 1, i + 1], -1)])
+
+
+def studs(M, at, n, radius, height, sides, finish):
+    """Many flat round heads at once."""
+    u = np.cross(n, np.where(np.abs(n[:, :1]) < 0.9, [[1.0, 0, 0]], [[0, 0, 1.0]]))
+    u /= np.linalg.norm(u, axis=1, keepdims=True)
+    v = np.cross(n, u)
+    a = np.arange(sides) * 2 * np.pi / sides
+    ring = np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * v[:, None]
+    p = (at + n * height)[:, None] + radius * ring
+    fan_ = np.stack([np.zeros(sides - 2, int), np.arange(1, sides - 1), np.arange(2, sides)], -1)
+    M.add(p.reshape(-1, 3), np.repeat(n, sides, 0), part(finish)[1], (fan_[None] + sides * np.arange(len(at))[:, None, None]).reshape(-1, 3), "aircraft-parts")
 
 
 def disc(M, at, n, radius, height, sides, finish, slope=1.0):
@@ -1325,39 +1454,35 @@ def disc(M, at, n, radius, height, sides, finish, slope=1.0):
 
 
 def radome_plate():
-    """The plate that carries the antenna: it stands on seven lugs and leaves the cables their way down."""
-    M = s.Mesh("radome-plate")
-    d = json.loads(LAYOUT.read_text())["radome"]
-    p = d["plate"]
-    top, under = p["top"], p["top"] - 0.014
-    w = np.linspace(0, 2 * np.pi, 49)[:-1]
-    e = 2 / RADOME_SQUARE
-    out = np.stack([np.sign(np.cos(w)) * np.abs(np.cos(w)) ** e, np.sign(np.sin(w)) * np.abs(np.sin(w)) ** e], -1)
-    out = out * [p["length"] / 2, p["width"] / 2] * np.stack([np.ones(48), 1 - 0.2 * np.clip(-out[:, 0], 0, 1) ** 1.6], -1)
-    holes = [rounded_rect(o["length"], o["width"], 0.04, 5) + [o["at"][0] - d["at"][0], -o["at"][2]] for o in d["openings"]]
-    flat = lambda q, y: np.column_stack([q[:, 0], np.broadcast_to(y, len(q)), -q[:, 1]])  # noqa: E731
-    grid = np.stack(np.meshgrid(np.linspace(-0.95, 0.95, 9), np.linspace(-0.35, 0.35, 4)), -1).reshape(-1, 2)
-    v, t = tessellate((-2, -2), (2, 2), [(out, True), *((h, True) for h in holes)], grid, 0.08)
-    c = v[t].mean(1)
+    """The plate that carries the antenna: it stands on seven lugs and leaves the cables their way down.
+
+    It is seen only where the cover is missing, so it is plain. Its outline keeps clear of the cover."""
+    import build_antennas as steered
     import shapely
 
+    M = s.Mesh("radome-plate")
+    d = json.loads(LAYOUT.read_text())["radome"]
+    top, under = d["plate"]["top"], d["plate"]["top"] - 0.014
+    rim = shapely.Polygon(steered.rim_at(top)[:, [0, 2]]).buffer(-0.012)
+    out = steered.along(shapely.geometry.polygon.orient(rim).exterior, rim.exterior.length / 48)
+    holes = [rounded_rect(o["length"], o["width"], 0.04, 5) + [o["at"][0] - d["at"][0], o["at"][2]] for o in d["openings"]]
+    flat = lambda q, y: np.column_stack([q[:, 0], np.broadcast_to(y, len(q)), q[:, 1]])  # noqa: E731
+    grid = np.stack(np.meshgrid(np.linspace(-0.9, 0.95, 5), np.linspace(-0.3, 0.3, 3)), -1).reshape(-1, 2)
+    v, t = tessellate((-2, -2), (2, 2), [(out, True), *((h, True) for h in holes)], grid, 0.08)
+    c = v[t].mean(1)
     keep = shapely.contains_xy(shapely.Polygon(out, holes), c[:, 0], c[:, 1])
-    M.add(flat(v, top), (0, 1, 0), part("edge")[1], t[keep], "aircraft-parts")
-    M.add(flat(v, under), (0, -1, 0), part("edge")[1], t[keep][:, ::-1], "aircraft-parts")
-    ring_strip(M, flat(out, under), flat(out, top), part("edge"))
+    M.add(flat(v, top), (0, 1, 0), part("edge")[1], t[keep][:, ::-1], "aircraft-parts")
+    M.add(flat(v, under), (0, -1, 0), part("edge")[1], t[keep], "aircraft-parts")
+    ring_strip(M, flat(out, top), flat(out, under), part("edge"))
     for hole in holes:
         # A collar around the cut in the skin, with the dark way down.
-        skin_y = s.outline(d["at"][0])[0] * (np.sqrt(1 - (hole[:, 1] / 2.94) ** 2) - 1)
+        skin_y = lambda q: steered.skin_y(q[:, 1])  # noqa: E731
         wide = (hole - hole.mean(0)) * 1.12 + hole.mean(0)
-        ring_strip(M, flat(hole, top), flat(hole, under), part("edge"))
-        ring_strip(M, flat(wide, skin_y), flat(wide, under), part("seal"))
-        ring_strip(M, flat(hole, under), flat(hole, skin_y - 0.002), part("seal"))
+        ring_strip(M, flat(hole, under), flat(hole, top), part("edge"))
+        ring_strip(M, flat(wide, under), flat(wide, skin_y(wide)), part("seal"))
+        ring_strip(M, flat(hole, skin_y(hole) - 0.002), flat(hole, under), part("seal"))
     for x, z in d["lugs"]:
-        at = np.array([x, -0.03, z])
-        disc(M, at, (0, 1, 0), 0.034, under + 0.03, 12, "metal", 1.08)
-        disc(M, at * [1, 0, 1] + [0, top, 0], (0, 1, 0), 0.016, 0.008, 6, "metal")
-    for x, z in out[::2] * 0.965:
-        disc(M, np.array([x, top, z]), (0, 1, 0), 0.007, 0.002, 6, "seal")
+        disc(M, np.array([x, -0.03, z]), (0, 1, 0), 0.034, under + 0.03, 8, "metal", 1.08)
     return M
 
 
@@ -1368,25 +1493,54 @@ def blade(M, at, up, height, chord, level=0, paint="white", sweep=0.45, thick=0.
 
     def f(k, c):
         x, _, half = s.tail_section(c)
+        close = np.sqrt(np.clip(1 - np.clip((k - 0.94) / 0.06, 0, 1) ** 2, 0.002, 1))
+        # The corner in front is round, the one behind a little.
+        bow = 1 - np.sqrt(np.clip(1 - np.clip((k - 0.8) / 0.2, 0, 1) ** 2, 0, 1))
         now = chord * (1 - 0.45 * k)
-        close = np.sqrt(np.clip(1 - np.clip((k - 0.94) / 0.06, 0, 1) ** 2, 0, 1))
-        dx = chord / 2 - height * sweep * k * 1.2 - x * now
+        dx = chord / 2 - height * sweep * k * 1.2 - x * now - (0.42 * (1 - x) - 0.12 * x) * now * bow
         return at + dx[..., None] * [1.0, 0, 0] + (height * k - 0.02 * (k == 0))[..., None] * up + (half * thick * chord * close)[..., None] * side
 
     c = contour(2)[:: lod(level, 1, 2)]
-    loft(M, f, np.array([0, 0.5, 0.94, 0.985, 1.0]) if level == 0 else np.array([0, 1.0]), c, part(paint), flip=True)
+    loft(M, f, np.array([0, 0.5, 0.8, 0.9, 0.96, 0.99, 1.0]) if level == 0 else np.array([0, 1.0]), c, part(paint), flip=True)
+    if level == 0 and height > 0.25:
+        # The foot, with its edge bedded in sealant.
+        q = rounded_rect(chord * 1.16, thick * chord * 2.6, thick * chord * 1.3, 6)
+        low, rim = (at + q[:, :1] * g * [1.0, 0, 0] + q[:, 1:] * g * side + h * up for g, h in ((1.0, -0.003), (0.97, 0.006)))
+        ring_strip(M, rim, low, part("bead"))
+        cap(M, rim[::-1], up, part(paint))
 
 
 def ground_antennas():
+    """The antennas for networks on the ground: the blade of build_antennas.py, size and shape, in fewer triangles."""
     M = s.Mesh("antenna-ground")
-    for a in json.loads(LAYOUT.read_text())["antennas"]:
-        if a["name"].startswith("ground"):
-            blade(M, np.array(a["at"]), (0, -1, 0), -a["height"], a["chord"])
-            q = rounded_rect(a["chord"] * 1.5, 0.15, 0.07, 5)
-            y = a["at"][1]
-            low = np.column_stack([a["at"][0] + q[:, 0], np.full(len(q), y + 0.004), q[:, 1]])
-            ring_strip(M, low, low * [1, 1, 0.94] - [0, 0.014, 0], part("white"))
-            cap(M, low * [1, 1, 0.94] - [0, 0.014, 0], (0, -1, 0), part("white"))
+    n, length, width, height, foot, tip = 32, 0.383, 0.115, 0.198, 0.011, 0.024
+    a = np.arange(n) * 2 * np.pi / n
+
+    def oval(half, wide, power, ahead=0.0):
+        c, q, e = np.cos(a), np.sin(a), 2 / power
+        return np.column_stack([np.sign(c) * np.abs(c) ** e * half + ahead, np.sign(q) * np.abs(q) ** e * wide])
+
+    def blade_ring(h, g, gz=None):
+        away = 0.02 * max(h - 0.03, 0) / height
+        q = oval(0.134 - away - g * 1.15, max(0.0235 - 0.1 * away - (g if gz is None else gz), 0.0004), 2.45, 0.004 - 0.022 * (h / height) ** 1.15)
+        return np.column_stack([q[:, 0], np.full(n, -h), q[:, 1]])
+
+    def foot_ring(y, g, power=1.75):
+        q = oval(length / 2 - g, width / 2 - g, power)
+        return np.column_stack([q[:, 0], y + 2.94 - np.sqrt(2.94**2 - q[:, 1] ** 2), q[:, 1]])
+
+    round_tip = [(height - tip + tip * np.sin(t), tip * (1 - np.cos(t))) for t in np.radians([0, 25, 48, 68, 83])]
+    blade_ = [blade_ring(h, -g) for h, g in ((foot, 0.011), (foot + 0.0022, 0.006), (foot + 0.012, 0.0), (0.1, 0.0))]
+    blade_ += [blade_ring(h, g, g * 0.97) for h, g in round_tip]
+    foot_ = [foot_ring(0.004, 0.0), foot_ring(-foot * 0.8, 0.0012), foot_ring(-foot, 0.0042)]
+    for at in (np.array(a["at"]) for a in json.loads(LAYOUT.read_text())["antennas"] if a["name"].startswith("ground")):
+        for rings, finish in ((foot_, "cover"), ([foot_[-1], blade_[0]], "cover"), (blade_, "cover"), ([foot_ring(0.002, -0.003), foot_ring(-0.0022, 0.0006)], "bead")):
+            p = np.stack(rings)
+            along_, around = np.gradient(p, axis=0), np.roll(p, -1, 1) - np.roll(p, 1, 1)
+            M.add(p + at, np.cross(around, along_), part(finish)[1], s.quads(len(p), n, wrap=True), "aircraft-parts")
+        cap(M, blade_[-1] + at, (0, -1, 0), part("cover"))
+        spots = np.array([(i * x, -foot + (2.94 - np.sqrt(2.94**2 - z * z)), k * z) for x, z in ((0.164, 0.0), (0.121, 0.0295), (0.045, 0.043)) for i in (-1, 1) for k in ((-1, 1) if z else (1,))])
+        studs(M, spots + at, np.broadcast_to([0.0, -1, 0], spots.shape), 0.006, 0.0006, 8, "screw")
     return M
 
 
@@ -1423,6 +1577,7 @@ def small_parts(M, level):
     dome(M, np.array([s.TAIL + 0.15, float(s.outline(s.TAIL + 0.15)[0]) - 0.01, 0]), (-0.4, 1, 0), 0.05, 0.05, "lens", level)
     if level:
         return
+    crown_rivets(M)
     for x, h in ((14.2, 0.2), (-14.6, 0.2)):
         blade(M, np.array([x, float(s.outline(x)[1]), 0.35]), (0, -1, 0.1), h, 0.16, 0, "edge", 0.6)
 
@@ -1542,18 +1697,26 @@ def tail_parts(M):
 def far():
     """The whole aircraft in one mesh of flat colours, for when it is a few dozen pixels long."""
     M = s.Mesh("aircraft-far")
-    x = np.array([31.9, 31.2, 30.0, 28.5, 26, 22, 10, -8, -14, -18, -22, -26, -29.5, s.TAIL])
-    a = np.linspace(-UP, 3 * UP, 13)
+    rows = np.array([31.9, 31.2, 30.0, 28.5, 26, 22, 10, -8, -14, -18])
 
-    def body(x, t):
-        p = s.skin(x, np.where(t > UP, np.pi - t, t))
+    def body(u, t):
+        # Rows of the front, then one on the line where the slate begins, then the tail.
+        fold = np.where(t > UP, np.pi - t, t)
+        line = rear_line(fold)
+        x = np.interp(u, np.arange(10), rows)
+        x = np.where(u > 9, rows[-1] + (line - rows[-1]) * (u - 9), x)
+        x = np.where(u > 10, line + (s.TAIL - line) * (u - 10) / 4, x)
+        p = s.skin(x, fold)
         return np.where((t > UP)[..., None], p * [1, 1, -1], p)
 
-    for i, (x0, x1) in enumerate(zip(x, x[1:])):
-        loft(M, body, [x1, x0], a, part("white" if x1 > -20 else "slate"), flip=True)
+    low = float(s.angle_at(0.0, -1.5))
+    for arc, finish in ((np.linspace(-UP, low, 4), "grey"), (np.linspace(low, np.pi - low, 9), "white"), (np.linspace(np.pi - low, 3 * UP, 4), "grey")):
+        loft(M, body, np.arange(11), arc, part(finish))
+        loft(M, body, np.arange(10, 15), arc, part("slate"))
     for side in (1, -1):
-        band = lambda u, k: s.skin(u, (0.16 + 0.15 * k), 0.015) * [1, 1, side]  # noqa: B023,E731
-        loft(M, band, [-20.5, 24.5], [0, 1], part("line"), flip=side > 0)
+        # The row of windows as one band in their mean brightness.
+        band = lambda u, k: s.skin(u, (0.18 + 0.155 * k), 0.03) * [1, 1, side]  # noqa: B023,E731
+        loft(M, band, [-18.8, -14, -8, 10, 22, 24.5], [0, 1], part("duct"), flip=side > 0)
         glass = lambda u, k: s.skin(u, (0.62 + 0.42 * k), 0.015) * [1, 1, side]  # noqa: B023,E731
         loft(M, glass, [28.9, 30.3], [0, 1], part("pane"), flip=side > 0)
         half = s.Mesh("half")
@@ -1610,10 +1773,10 @@ def skin_sheet():
     P.gap(ends, 0.008, 0.45, 0.001)
     for d in (0.03, 0.06):
         P.rivets(P.v, ends - d, 0.0305, 0.0055, 0.12)
-    # The frames press through as a trace, with the fasteners that hold them.
+    # The frames show in the fasteners that hold them. Their trace in the sheet would be a slope of one step
+    # of the normal map, and one step has ragged edges where the sun is reflected.
     across = np.abs((P.u + s.PITCH / 2) % s.PITCH - s.PITCH / 2)
     above = P.v > -2.3
-    P.h += 0.00035 * np.exp(-((across / 0.03) ** 2))
     P.rivets(P.v, np.where(above, across, 9), 0.0305, 0.005, 0.07)
     # Access panels low on the body.
     for u, v, w, h, kind in ((1.6, -2.9, 0.5, 0.32, 1), (4.4, -3.4, 0.36, 0.36, 1), (7.3, -2.55, 0.3, 0.22, 1), (9.9, -3.2, 0.62, 0.4, 1), (3.1, -1.05, 0.2, 0.14, 0), (8.5, -0.95, 0.16, 0.16, 0)):
@@ -1985,8 +2148,8 @@ def main():
         meshes.append(fans)
         if level == 0:
             meshes += [radome(), radome_plate(), ground_antennas(), blinds(1), blinds(-1), opening(), opening_deck(), passage_covers()]
-        elif level == 1:
-            pass
+        else:
+            meshes.append(radome(level))
         built = [(M, *build(M)) for M in meshes]
         # Where things stand while the shade is measured.
         stand_ins = []
@@ -2005,9 +2168,10 @@ def main():
             inside = M.name.startswith(("opening", "inside", "antenna-ground", "radome-plate"))
             for N, other, *_ in built:
                 # The radome comes off: it leaves no shade on the skin.
-                away = ("shell", "blind", "radome") if inside else ("opening", "inside") if M.name == "radome" else ("opening", "inside", "radome")
+                away = ("shell", "blind", "radome") if inside else ("opening", "inside", "radome")
                 other.hide_render = N is not M and (N.name.startswith(away) or N.name == "passage-covers")
-            if draft:
+            if draft or M.name in ("radome", "radome-mid", "radome-low"):
+                # The cover is as light as the detailed one, which has no baked shade.
                 light = np.ones(len(v))
             else:
                 t.shade([ob], 1.6, 1.0, 64 if level == 0 else 32)
@@ -2024,7 +2188,7 @@ def main():
             # Few steps on small parts, where nobody sees them, keep the file small.
             small = np.zeros(len(v), bool)
             small[faces[mat == mats.index("aircraft-parts")] if "aircraft-parts" in mats else []] = True
-            step = np.where(small, 10, 28)
+            step = np.where(small, 12, 32)
             colour = linear(paint / 255) * (np.round(light * step) / step)[:, None]
             layer = ob.data.color_attributes.new("shade", "BYTE_COLOR", "POINT")
             layer.data.foreach_set("color", np.column_stack([colour, np.ones(len(v))]).astype(np.float32).ravel())

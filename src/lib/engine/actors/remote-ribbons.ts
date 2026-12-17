@@ -8,8 +8,7 @@
  * line of its own, cut where its head and its tail are; the shader never sees a distance that
  * is much longer than the pulse.
  *
- * The list is drawn twice: what can be seen, and, fainter and broken as in a technical drawing,
- * what a model stands in front of.
+ * The list is drawn twice: what can be seen, and, fainter, what a model stands in front of.
  */
 import {
 	BufferAttribute,
@@ -29,8 +28,12 @@ import { DEG } from '../../world/math';
 import { FOV_DEG } from '../../world/pose';
 import { color } from '../palette';
 import { RIBBON } from '../shaders/line';
+import { PAPER, paperUniforms, setPaper } from '../shaders/paper';
 import type { View } from '../view';
 
+/** A camera below 3 km is close to the ground, in the units of `uAbove`; metres that count as near to it. */
+const LOW = 6000 / EARTH_RADIUS;
+const AMONG = 100_000;
 /** Where the Earth hides something: for shaders that know the way from the camera in Earth radii. */
 export const BEHIND_EARTH = /* glsl */ `
 uniform vec3 uCam;
@@ -39,6 +42,9 @@ uniform float uAbove;
 float beforeEarth(vec3 v) {
 	float a = dot(v, v), b = dot(uCam, v);
 	if (b >= 0.0) return 1.0;
+	// From close to the ground, what is near stands among models, which hide it themselves, and
+	// single precision would not be enough for it. What is far can still be below the horizon.
+	if (uAbove < ${LOW.toExponential(3)} && a < ${(AMONG / EARTH_RADIUS) ** 2}) return 1.0;
 	// How far above the ground the line of sight passes, in Earth radii.
 	float lowest = uAbove - b * b / a;
 	float soft = max(fwidth(lowest), 1e-9);
@@ -51,12 +57,10 @@ float beforeEarth(vec3 v) {
 
 /**
  * For `uAbove`: how far the camera is out, as |camera|² − 1 in Earth radii. The ground is taken a
- * little lower than it is, so that a line on it can be seen. For a camera close to the ground it is
- * left out: there models stand in front of things, and single precision would not be enough.
+ * little lower than it is, so that a line on it can be seen.
  */
 export function aboveGround(view: View): number {
 	const r = view.position.length() / EARTH_RADIUS;
-	if (view.altitude < 3000) return 10;
 	return (r - 1) * (r + 1) + (2 * (3 + 0.002 * Math.min(view.altitude, 4e6))) / EARTH_RADIUS;
 }
 
@@ -74,6 +78,8 @@ export interface Stroke {
 	through: number;
 	/** Length of the strokes of a broken line in metres, 0 for a whole one. */
 	dash: number;
+	/** The same in pixels, for straight lines that reach far away from the camera. */
+	dots: number;
 	/** 1 for a pulse, whose `run` goes from 0 at its head to 1 at the end of its tail. */
 	pulse: number;
 	/** Radius of the cable that it lies on, in metres. */
@@ -89,6 +95,7 @@ export const stroke = (s: Partial<Stroke> = {}): Stroke => {
 		aside: 0,
 		through: 0,
 		dash: 0,
+		dots: 0,
 		pulse: 0,
 		radius: 0,
 		...s
@@ -109,6 +116,7 @@ export class Ribbons {
 		uDpr: { value: 1 },
 		uBlue: { value: color('data') },
 		uInk: { value: color('steel') },
+		...paperUniforms(),
 		uCam: { value: new Vector3() },
 		uAbove: { value: 1 },
 		uRadii: { value: 1 }
@@ -159,8 +167,8 @@ export class Ribbons {
 				attribute vec4 aA, aB, aRun, aTone;
 				uniform float uFocal, uUnit, uDpr, uRadii;
 				varying float vEdge, vRun, vHalf, vAlpha;
-				varying vec3 vFrom;
-				flat varying vec4 vKind;
+				varying vec3 vFrom, vPlace;
+				flat varying vec4 vKind, vLine;
 				${RIBBON}
 				void main() {
 					vec3 a = (viewMatrix * vec4(aA.xyz, 1.0)).xyz;
@@ -188,14 +196,21 @@ export class Ribbons {
 					float depth = max(mix(pa.w, pb.w, end), 1e-5);
 					// aTone.z: half width, and a hundred times as much for ink; aTone.w: aside.
 					float ink = step(50.0, aTone.z);
-					vHalf = max((aTone.z - 100.0 * ink) * uDpr, radius * uFocal / depth * 0.88);
+					vHalf = max((aTone.z - 100.0 * ink) * uDpr, radius * uFocal / depth * 0.72);
 					vRun = mix(run.x, run.y, end);
 					vAlpha = mix(aTone.x, aTone.y, end);
+					vPlace = vec3(0.0);
 					vFrom = mix(fromA, fromB, end) * uRadii;
 					// Which kind: a pulse, the strokes, how much is seen through models, ink.
 					vKind = vec4(step(0.5, aRun.w), aRun.z, aB.w, ink);
-					float room = vHalf * (vKind.x > 0.5 ? 2.6 : 1.0) + (vKind.x > 0.5 ? 2.0 : 0.0) * uDpr;
-					gl_Position = ribbon(pa, pb, end, position.y, room, vEdge);
+					// Strokes that are as long everywhere on the screen are counted from the first end.
+					vec2 first = pa.xy / pa.w * uViewport * 0.5;
+					vLine = vec4(first, normalize(pb.xy / pb.w * uViewport * 0.5 - first + 1e-6));
+					// Room for the soft edge, without which a line that lies flat falls into pieces.
+					float room = vHalf * (vKind.x > 0.5 ? 2.4 : 1.0) + (vKind.x > 0.5 ? 2.5 : 1.0) * uDpr;
+					// It counts in half pixels.
+					gl_Position = ribbon(pa, pb, end, position.y, 2.0 * room, vEdge);
+					vEdge *= 0.5;
 					if (aTone.w != 0.0) {
 						vec2 dir = normalize(pb.xy / pb.w * uViewport - pa.xy / pa.w * uViewport + 1e-6);
 						gl_Position.xy += vec2(-dir.y, dir.x) * aTone.w * 2.0 * uDpr / uViewport * gl_Position.w;
@@ -209,12 +224,17 @@ export class Ribbons {
 			fragmentShader: /* glsl */ `
 				varying float vEdge, vRun, vHalf, vAlpha;
 				varying vec3 vFrom;
-				flat varying vec4 vKind;
+				flat varying vec4 vKind, vLine;
+				varying vec3 vPlace;
 				uniform vec3 uBlue, uInk;
+				uniform vec2 uViewport;
 				uniform float uDpr;
+				${PAPER}
 				${BEHIND_EARTH}
 				float strip(float halfWidth) {
-					return clamp((halfWidth - abs(vEdge)) / uDpr + 0.5, 0.0, 1.0);
+					// What is thinner than a pixel gets fainter, not narrower.
+					float wide = max(halfWidth, 0.5 * uDpr);
+					return clamp((wide - abs(vEdge)) / uDpr + 0.5, 0.0, 1.0) * halfWidth / wide;
 				}
 				void main() {
 					float alpha;
@@ -227,28 +247,32 @@ export class Ribbons {
 						float lit = rise * fade * sqrt(fade);
 						float core = (x - 0.063) / 0.12;
 						core = rise * exp(-core * core);
-						float wide = vHalf * mix(0.42, 1.0, lit) + core * 0.4 * uDpr;
-						float body = strip(wide) * smoothstep(0.0, 0.35, lit);
+						// Never thinner than two and a half pixels, and round at the head.
+						float wide = max(vHalf * mix(0.4, 1.0, lit), 1.25 * uDpr) + core * 0.5 * uDpr;
+						float round_ = x < 0.063 ? sqrt(max(1.0 - pow((0.063 - x) / 0.133, 2.0), 0.0)) : 1.0;
+						float body = strip(wide * round_) * smoothstep(0.0, 0.22, lit);
 						float beside = abs(vEdge) / (vHalf * 2.4 + 1.5 * uDpr);
-						float glow = 0.38 * core * pow(max(1.0 - beside, 0.0), 2.0);
+						float glow = 0.42 * core * pow(max(1.0 - beside, 0.0), 2.0);
 						alpha = max(body, glow);
-						float middle = core * (1.0 - smoothstep(wide * 0.1, wide * 0.62, abs(vEdge)));
-						c = mix(c, vec3(0.82, 0.88, 1.0), middle * 0.62);
+						// A thin light rim keeps it apart from the dark sea and from the ribs in front of it.
+						float rim = strip(wide * round_ + 1.3 * uDpr) * smoothstep(0.1, 0.5, lit) * 0.6;
+						c = mix(uPaper, c, alpha / max(max(alpha, rim), 1e-4));
+						alpha = max(alpha, rim);
 					} else {
 						alpha = strip(vHalf);
 						if (vKind.y > 0.0) {
 							float f = abs(fract(vRun / vKind.y) - 0.5);
 							float soft = max(fwidth(vRun / vKind.y), 1e-5);
 							alpha *= clamp((0.3 - f) / soft + 0.5, 0.0, 1.0);
+						} else if (vKind.y < 0.0) {
+							float s = dot(gl_FragCoord.xy - 0.5 * uViewport - vLine.xy, vLine.zw) / (-vKind.y * uDpr);
+							float f = abs(fract(s) - 0.5);
+							alpha *= clamp((0.31 - f) * -vKind.y + 0.5, 0.0, 1.0);
 						}
 					}
-					alpha *= vAlpha * beforeEarth(vFrom);
+					alpha *= vAlpha * beforeEarth(vFrom) * (1.0 - behindText());
 					#if HIDDEN
 						alpha *= vKind.z;
-						if (vKind.x < 0.5) {
-							vec2 at = gl_FragCoord.xy / (5.0 * uDpr);
-							alpha *= step(0.5, fract((at.x + at.y) * 0.5));
-						}
 					#endif
 					if (alpha < 0.004) discard;
 					gl_FragColor = vec4(c, alpha);
@@ -257,8 +281,10 @@ export class Ribbons {
 		});
 	}
 
-	begin(view: View): void {
+	/** @param margin how much they give way to the text */
+	begin(view: View, margin = 0): void {
 		this.#count = 0;
+		setPaper(this.#uniforms, view, 1, margin);
 		this.#eye.copy(view.position);
 		this.#unit = view.nearUnit;
 		const u = this.#uniforms;
@@ -280,8 +306,8 @@ export class Ribbons {
 		this.#a.setXYZW(i, (a.x - x) * k, (a.y - y) * k, (a.z - z) * k, s.radius * k);
 		this.#b.setXYZW(i, (b.x - x) * k, (b.y - y) * k, (b.z - z) * k, s.through);
 		// Long numbers are folded: only where a stroke begins matters.
-		const fold = s.dash > 0 && !s.pulse ? Math.floor(from / s.dash) * s.dash : 0;
-		this.#run.setXYZW(i, from - fold, to - fold, s.dash, s.pulse);
+		const fold = s.dash > 0 && !s.pulse && !s.dots ? Math.floor(from / s.dash) * s.dash : 0;
+		this.#run.setXYZW(i, from - fold, to - fold, s.dots ? -s.dots : s.dash, s.pulse);
 		this.#tone.setXYZW(i, s.alpha, s.toAlpha, s.half + (s.ink ? 100 : 0), s.aside);
 	}
 

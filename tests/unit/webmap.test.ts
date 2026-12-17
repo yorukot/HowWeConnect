@@ -1,7 +1,6 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import topology from '#lib/data/travel-topology.json';
-import { COAST_FRAME, shoreAt } from '#lib/engine/actors/coast.ts';
+import { COAST_FRAME } from '#lib/engine/actors/coast.ts';
 import { EARTH_RADIUS } from '#lib/physics/facts.ts';
 import { makeFrame, openingPose } from '#lib/tour/frame.ts';
 import {
@@ -15,33 +14,25 @@ import {
 import { inQuarter, QUARTER } from '#lib/travel/place.ts';
 import {
 	blendWeb,
-	DESTINATION,
-	EXCHANGE,
+	DISTRICTS,
 	geoToLocal,
 	geoToPlane,
-	LINKS,
 	localToGeo,
 	LOS_ANGELES,
 	METRO,
-	NETWORKS,
-	node,
-	NODES,
+	METRO_REACH,
+	metroLook,
 	OUTLINE,
-	PARTICIPANTS,
 	planeToLocal,
-	PORTS,
-	SHAPES,
 	SHORE,
-	SHORE_SHAPE,
 	TAIPEI,
 	type Web,
 	WEB_ROUTE_IDS,
 	WEB_ROUTES,
 	WEB_STILL,
-	webAnchor,
-	webPath,
 	webSignal
 } from '#lib/travel/topology.ts';
+import { geoToUnit } from '#lib/world/math.ts';
 import { FOV_DEG, type Pose } from '#lib/world/pose.ts';
 
 const FRAMES = [makeFrame(1440, 900), makeFrame(390, 844), makeFrame(844, 390)];
@@ -72,106 +63,41 @@ describe('places', () => {
 	});
 
 	it('measures the same on the plane as on the Earth, as far as the island reaches', () => {
-		for (const n of NODES) {
-			const at = localToGeo(planeToLocal(...geoToPlane(...cityOf(n.id))));
-			const [lat, lon] = cityOf(n.id);
-			expect(apart(at, { lat, lon })).toBeLessThan(1);
-		}
+		for (const [lat, lon] of [
+			[22.63, 120.3],
+			[24.15, 120.68],
+			[22.75, 121.15],
+			[25.17, 121.44]
+		] as const)
+			expect(apart(localToGeo(planeToLocal(...geoToPlane(lat, lon))), { lat, lon })).toBeLessThan(1);
 		const [x, y] = geoToPlane(SHORE.lat, SHORE.lon);
 		const real = apart(localToGeo(new Vector3()), SHORE);
 		expect(Math.abs(Math.hypot(x, y) - real) / real).toBeLessThan(0.002);
 	});
 
-	it('has the cities where they are', () => {
-		// Between the centres of the cities, in kilometres, to about five.
-		const km = (a: string, b: string) => {
-			const [p, q] = [cityOf(a), cityOf(b)];
-			return apart({ lat: p[0], lon: p[1] }, { lat: q[0], lon: q[1] }) / 1000;
-		};
-		expect(km('a-tpe-core', 'a-txg-core')).toBeGreaterThan(125);
-		expect(km('a-tpe-core', 'a-txg-core')).toBeLessThan(140);
-		expect(km('a-tpe-core', 'a-khh-core')).toBeGreaterThan(285);
-		expect(km('a-tpe-core', 'a-khh-core')).toBeLessThan(305);
+	it('has the two cities as far apart as they are', () => {
 		expect(apart(TAIPEI, LOS_ANGELES) / 1e6).toBeCloseTo(10.9, 0);
 	});
 
-	it('ends at a beach of Toucheng, at the same place in the map and in the model', () => {
+	it('ends at a beach of Toucheng, at the land of the next part', () => {
 		expect(SHORE.lat).toBeCloseTo(24.86, 1);
 		expect(SHORE.lon).toBeCloseTo(121.83, 1);
-		const [inMap, inModel] = [geoToLocal(SHORE.lat, SHORE.lon), shoreAt()];
-		expect(inQuarter(inMap.x, inMap.y, inMap.z).distanceTo(inModel)).toBeLessThan(30);
-		expect(COAST_FRAME.origin.distanceTo(inModel)).toBeLessThan(1500);
+		const shore = geoToLocal(SHORE.lat, SHORE.lon);
+		expect(COAST_FRAME.origin.distanceTo(inQuarter(shore.x, shore.y, shore.z))).toBeLessThan(1500);
 		// It is the end of the line, too.
-		expect(SHORE_SHAPE.physical.at(-1)!.distanceTo(inMap)).toBeLessThan(60);
-	});
-
-	it('puts labels where their places are', () => {
-		expect(webAnchor('taipei').length()).toBeCloseTo(EARTH_RADIUS, 0);
-		expect(webAnchor('los-angeles').angleTo(webAnchor('taipei')) * EARTH_RADIUS).toBeCloseTo(
-			apart(TAIPEI, LOS_ANGELES),
-			0
-		);
+		expect(WEB_ROUTES.coast.points.at(-1)!.distanceTo(shore)).toBeLessThan(60);
 	});
 });
 
-describe('the networks', () => {
-	it('is invented and says so', () => {
-		expect(topology.note).toMatch(/invented/i);
-		for (const n of topology.networks) expect(n.label).toMatch(/^Network [A-F]$/);
-	});
-
-	it.each(NETWORKS)('keeps network %s in one piece without help of the others', (id) => {
-		const own = NODES.filter((n) => n.network === id).map((n) => n.id);
-		const seen = new Set([own[0]!]);
-		for (let grew = true; grew;) {
-			grew = false;
-			for (const l of LINKS) {
-				if (l.relation !== 'internal' || seen.has(l.from) === seen.has(l.to)) continue;
-				seen.add(l.from).add(l.to);
-				grew = true;
-			}
-		}
-		expect([...seen].sort()).toEqual(own.sort());
-	});
-
-	it('joins different networks only where that is declared', () => {
-		for (const l of LINKS) {
-			const [a, b] = [node(l.from).network, node(l.to).network];
-			if (l.relation === 'internal') expect(a).toBe(b);
-			else if (l.relation === 'exchange-port') expect([a, b]).toContain(null);
-			else expect(a !== b && a !== null && b !== null).toBe(true);
-		}
-		const ports = LINKS.filter((l) => l.relation === 'exchange-port');
-		expect(ports.map((l) => node(l.from).network).sort()).toEqual([...PARTICIPANTS].sort());
-		expect(ports.every((l) => l.to === EXCHANGE.id)).toBe(true);
-		// Some meet beside the exchange, and one only reaches the rest through another.
-		expect(LINKS.some((l) => l.relation === 'private-interconnection')).toBe(true);
-		expect(LINKS.some((l) => l.relation === 'transit')).toBe(true);
-	});
-
-	it('gives every participant of the exchange one port', () => {
-		expect(PORTS.map((p) => p.network).sort()).toEqual([...PARTICIPANTS].sort());
-	});
-
-	it('draws both shapes of a link point for point between its two ends', () => {
-		for (const l of LINKS) {
-			const { physical, logical, share } = SHAPES.get(l.id)!;
-			expect(physical).toHaveLength(logical.length);
-			expect(share).toHaveLength(logical.length);
-			expect(share[0]).toBe(0);
-			expect(share.at(-1)).toBeCloseTo(1, 6);
-			expect(share.every((s, i) => i === 0 || s > share[i - 1]!)).toBe(true);
-			expect(logical[0]!.distanceTo(node(l.from).place)).toBeLessThan(1);
-			if (l.relation !== 'exchange-port')
-				expect(logical.at(-1)!.distanceTo(node(l.to).place)).toBeLessThan(1);
-		}
-	});
-
-	it('keeps every line on the land', () => {
-		// The outline is coarse, and harbour cities lie on it: a few kilometres are allowed.
+describe('the lines', () => {
+	it('stay on the land', () => {
+		// The outline is coarse: a few kilometres are allowed.
 		const lines: [string, readonly Vector3[]][] = [
-			...LINKS.map((l): [string, readonly Vector3[]] => [l.id, SHAPES.get(l.id)!.physical]),
-			['coast', SHORE_SHAPE.physical]
+			...METRO.map((l): [string, readonly Vector3[]] => [
+				`${l.from} to ${l.to}`,
+				l.course.map((p) => planeToLocal(...p))
+			]),
+			['coast', WEB_ROUTES.coast.points]
 		];
 		for (const [id, line] of lines)
 			for (let i = 1; i < line.length; i++)
@@ -197,28 +123,41 @@ describe('the networks', () => {
 		}
 		expect(METRO.some((l) => l.own)).toBe(true);
 	});
+
+	it('draws every line of the city in the end, and none beside the one to the sea', () => {
+		for (const l of METRO) {
+			const { ink, grown } = metroLook(l, { ...WEB_STILL, metro: 1 });
+			expect(ink).toBe(1);
+			expect(grown).toBeCloseTo(1, 6);
+			expect(metroLook(l, { ...WEB_STILL, metro: 1, backbone: 1 }).ink).toBe(0);
+			expect(l.start + l.length).toBeLessThanOrEqual(METRO_REACH);
+		}
+		expect(DISTRICTS).toHaveLength(METRO.filter((l) => l.load > 0).length);
+	});
 });
 
 describe('ways of the signal', () => {
-	it.each(WEB_ROUTE_IDS)('makes %s one line without leaps, on the land and above it', (id) => {
-		for (const logical of [0, 1]) {
-			const path = webPath(id, logical);
-			expect(path.length).toBeGreaterThan(1000);
-			const step = path.length / 400;
-			const last = path.point(0, new Vector3());
-			for (let i = 1; i <= 400; i++) {
-				const p = path.point(i * step, new Vector3());
-				expect(p.distanceTo(last)).toBeLessThan(step * 1.01);
-				last.copy(p);
-			}
+	it.each(WEB_ROUTE_IDS)('makes %s one line without leaps', (id) => {
+		const path = WEB_ROUTES[id];
+		expect(path.length).toBeGreaterThan(1000);
+		const step = path.length / 400;
+		const last = path.point(0, new Vector3());
+		for (let i = 1; i <= 400; i++) {
+			const p = path.point(i * step, new Vector3());
+			expect(p.distanceTo(last)).toBeLessThan(step * 1.01);
+			last.copy(p);
 		}
 	});
 
-	it('leads both possible ways to the same place, and takes the longer one', () => {
-		const end = (id: 'chosen' | 'other') => WEB_ROUTES[id].logical.at(-1)!;
-		expect(end('chosen').distanceTo(end('other'))).toBeLessThan(1);
-		expect(end('chosen').distanceTo(node(DESTINATION).place)).toBeLessThan(1);
-		expect(webPath('chosen', 1).length).toBeGreaterThan(webPath('other', 1).length);
+	it('leads from the exchange through the network, and from the city to the sea', () => {
+		const { home, coast } = WEB_ROUTES;
+		expect(home.points[0]!.length()).toBeLessThan(1000);
+		// The place that the map calls Taipei, and the line starts straight away towards the sea.
+		const city = geoToLocal(TAIPEI.lat, TAIPEI.lon);
+		expect(home.points.at(-1)!.distanceTo(city)).toBeLessThan(6000);
+		expect(coast.points[0]!.distanceTo(city)).toBeLessThan(60);
+		const shore = coast.points.at(-1)!;
+		expect(coast.length).toBeLessThan(shore.distanceTo(city) * 1.25);
 	});
 });
 
@@ -326,8 +265,8 @@ describe('the cameras', () => {
 	it.each(FRAMES)('ends with both cities on the visible side of the globe ($width × $height)', (frame) => {
 		const { pose, web } = MAP_SCENES.coast.compose(MAP_SCENES.coast.duration, frame);
 		const at = eye(pose);
-		for (const id of ['taipei', 'los-angeles'] as const) {
-			const p = webAnchor(id);
+		for (const { lat, lon } of [TAIPEI, LOS_ANGELES]) {
+			const p = geoToUnit(lat, lon).multiplyScalar(EARTH_RADIUS);
 			expect(at.clone().sub(p).dot(p)).toBeGreaterThan(0);
 			const q = p.clone().sub(at).applyQuaternion(pose.quat.clone().invert());
 			const tan = Math.tan((FOV_DEG / 2) * DEG);
@@ -342,14 +281,8 @@ describe('the cameras', () => {
 		// No line of any network is left on the globe beside the one that led to the sea.
 		expect(web.backbone).toBe(1);
 		expect(web.signals.every((s) => s.glow < 0.01)).toBe(true);
-		expect(web.shore).toBe(0);
 	});
 });
-
-function cityOf(id: string): [number, number] {
-	const n = topology.nodes.find((q) => q.id === id)!;
-	return [n.lat, n.lon];
-}
 
 /** Metres from the land; 0 on it. */
 function offshore([x, y]: [number, number]): number {

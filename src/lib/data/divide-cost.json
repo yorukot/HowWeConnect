@@ -1,0 +1,846 @@
+{
+	"checked": "2026-12-17",
+	"budget": {
+		"usd": 10,
+		"rateDate": "2026-12-11",
+		"sources": [
+			"fed-h10-2026-12-14"
+		]
+	},
+	"rule": {
+		"minDays": 28,
+		"sources": [
+			"itu-ipb-manual-2025"
+		]
+	},
+	"worldMedian": {
+		"usd": 10,
+		"year": 2025,
+		"economies": 217,
+		"below": 106,
+		"at": 3,
+		"above": 108,
+		"sources": [
+			"itu-ipb-2008-2025",
+			"itu-ipb-2025-baskets"
+		]
+	},
+	"ten": [
+		{
+			"iso3": "TWN",
+			"code": "TW",
+			"place": [
+				25.03,
+				121.56
+			],
+			"operator": "Chunghwa Telecom (中華電信), prepaid 如意卡",
+			"largest": true,
+			"url": "https://www.cht.com.tw/home/campaign/prepaidcard/recharge",
+			"retrieved": "2026-12-17",
+			"headline": {
+				"offer": "twn-5g-6gb",
+				"plan": "5G 計量6GB (5G metered 6 GB data pack)",
+				"gb": 6,
+				"days": 60,
+				"price": 300,
+				"currency": "TWD",
+				"usd": 9.07,
+				"tax": "not stated",
+				"daily": null
+			},
+			"next": null,
+			"short": null,
+			"sources": [
+				"twn-cht-prepaid-recharge-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "JPN",
+			"code": "JP",
+			"place": [
+				35.68,
+				139.69
+			],
+			"operator": "NTT Docomo (including ahamo)",
+			"largest": true,
+			"url": "https://ahamo.com/plan/",
+			"retrieved": "2026-12-17",
+			"headline": null,
+			"next": {
+				"offer": "jpn-ahamo-step1",
+				"plan": "ahamo, STEP1 (up to 40 GB)",
+				"gb": 40,
+				"days": 30,
+				"price": 3135,
+				"currency": "JPY",
+				"usd": 19.43,
+				"tax": "included",
+				"daily": null
+			},
+			"short": null,
+			"sources": [
+				"jpn-ahamo-plan-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "SGP",
+			"code": "SG",
+			"place": [
+				1.35,
+				103.82
+			],
+			"operator": "Singtel, prepaid brand hi! by Singtel",
+			"largest": true,
+			"url": "https://www.singtel.com/personal/products-services/mobile/hi",
+			"retrieved": "2026-12-17",
+			"headline": null,
+			"next": {
+				"offer": "sgp-hi-15",
+				"plan": "hi! $15 plan, 5G+ (30 days)",
+				"gb": 500,
+				"days": 30,
+				"price": 15,
+				"currency": "SGD",
+				"usd": 11.57,
+				"tax": "included",
+				"daily": null
+			},
+			"short": null,
+			"sources": [
+				"sgp-singtel-hi-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "IND",
+			"code": "IN",
+			"place": [
+				28.61,
+				77.21
+			],
+			"operator": "Reliance Jio",
+			"largest": true,
+			"url": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/",
+			"retrieved": "2026-12-17",
+			"headline": {
+				"offer": "ind-jio-899",
+				"plan": "Jio Prepaid Plan ₹899 (card label: FREE JIOHOTSTAR + CANVA PRO LITE)",
+				"gb": 200,
+				"days": 90,
+				"price": 899,
+				"currency": "INR",
+				"usd": 9.74,
+				"tax": "not stated",
+				"daily": {
+					"gb": 2,
+					"days": 90,
+					"once": 20
+				}
+			},
+			"next": null,
+			"short": null,
+			"sources": [
+				"ind-jio-prepaid-list-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "THA",
+			"code": "TH",
+			"place": [
+				13.75,
+				100.5
+			],
+			"operator": "True Corporation (TrueMove H)",
+			"largest": true,
+			"url": "https://package.true.th/th",
+			"retrieved": "2026-12-17",
+			"headline": {
+				"offer": "tha-up2u-10gb-30d",
+				"plan": "Up2U เน็ต 10GB 30วัน ฟรีคูปองแมคโดนัลด์ 200บาท (10 GB for 30 days, with a McDonald's discount code)",
+				"gb": 10,
+				"days": 30,
+				"price": 214,
+				"currency": "THB",
+				"usd": 6.3,
+				"tax": "included",
+				"daily": null
+			},
+			"next": {
+				"offer": "tha-50gb-20mbps-30d",
+				"plan": "เน็ต 20Mbps 50GB (FUP384Kbps) 30วัน (50 GB at up to 20 Mbps, then 384 kbps, 30 days)",
+				"gb": 50,
+				"days": 30,
+				"price": 352.03,
+				"currency": "THB",
+				"usd": 10.37,
+				"tax": "included",
+				"daily": null
+			},
+			"short": null,
+			"sources": [
+				"tha-true-package-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "ZAF",
+			"code": "ZA",
+			"place": [
+				-25.75,
+				28.19
+			],
+			"operator": "Vodacom",
+			"largest": true,
+			"url": "https://www.vodacom.co.za/vodacom/shopping/data/prepaid-data",
+			"retrieved": "2026-12-17",
+			"headline": {
+				"offer": "zaf-10gb-30d",
+				"plan": "Data once-off (Monthly): 10GB + 10GB Night owl for R149",
+				"gb": 10,
+				"days": 30,
+				"price": 149,
+				"currency": "ZAR",
+				"usd": 8.54,
+				"tax": "included",
+				"daily": null
+			},
+			"next": null,
+			"short": null,
+			"sources": [
+				"zaf-vodacom-prepaid-data-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "DEU",
+			"code": "DE",
+			"place": [
+				52.52,
+				13.4
+			],
+			"operator": "O2 (Telefónica Germany), O2 Prepaid",
+			"largest": true,
+			"url": "https://www.o2online.de/content/dam/o2/documents/preislisten/o2-prepaid-preisliste-mobilfunk.pdf",
+			"retrieved": "2026-12-17",
+			"headline": {
+				"offer": "deu-data-pack-s",
+				"plan": "O2 Data Pack S (Internet-Zusatzoption)",
+				"gb": 1,
+				"days": 28,
+				"price": 3.99,
+				"currency": "EUR",
+				"usd": 4.31,
+				"tax": "included",
+				"daily": null
+			},
+			"next": {
+				"offer": "deu-prepaid-s",
+				"plan": "O2 Prepaid S (Smartphone Pack)",
+				"gb": 20,
+				"days": 28,
+				"price": 9.99,
+				"currency": "EUR",
+				"usd": 10.78,
+				"tax": "included",
+				"daily": null
+			},
+			"short": null,
+			"sources": [
+				"deu-o2-prepaid-pricelist-2026-07",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "MEX",
+			"code": "MX",
+			"place": [
+				19.43,
+				-99.13
+			],
+			"operator": "Movistar México (Recarga Movistar)",
+			"largest": false,
+			"url": "https://www.movistar.com.mx/recarga-movistar",
+			"retrieved": "2026-12-17",
+			"headline": null,
+			"next": {
+				"offer": "mex-200",
+				"plan": "Recarga Movistar $200",
+				"gb": 4,
+				"days": 30,
+				"price": 200,
+				"currency": "MXN",
+				"usd": 10.08,
+				"tax": "not stated",
+				"daily": null
+			},
+			"short": {
+				"offer": "mex-150",
+				"plan": "Recarga Movistar $150",
+				"gb": 3,
+				"days": 25,
+				"price": 150,
+				"currency": "MXN",
+				"usd": 7.56,
+				"tax": "not stated",
+				"daily": null
+			},
+			"sources": [
+				"mex-movistar-recarga-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "BRA",
+			"code": "BR",
+			"place": [
+				-15.79,
+				-47.88
+			],
+			"operator": "Claro (Claro Pré, Prezão)",
+			"largest": false,
+			"url": "https://www.claro.com.br/celular/planos-pre/prezao",
+			"retrieved": "2026-12-17",
+			"headline": {
+				"offer": "bra-prezao-30",
+				"plan": "Prezão R$30 / 30 dias",
+				"gb": 17,
+				"days": 30,
+				"price": 30,
+				"currency": "BRL",
+				"usd": 5.24,
+				"tax": "not stated",
+				"daily": null
+			},
+			"next": null,
+			"short": null,
+			"sources": [
+				"bra-claro-prezao-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		},
+		{
+			"iso3": "USA",
+			"code": "US",
+			"place": [
+				38.9,
+				-77.04
+			],
+			"operator": "Verizon (Verizon Prepaid)",
+			"largest": true,
+			"url": "https://www.verizon.com/prepaid/plans/phone-plans/",
+			"retrieved": "2026-12-17",
+			"headline": null,
+			"next": {
+				"offer": "usa-2gb",
+				"plan": "Verizon Prepaid 2 GB",
+				"gb": 2,
+				"days": 30,
+				"price": 35,
+				"currency": "USD",
+				"usd": 35,
+				"tax": "excluded",
+				"daily": null
+			},
+			"short": null,
+			"sources": [
+				"usa-verizon-prepaid-plans-2026-12-17",
+				"fed-h10-2026-12-14"
+			]
+		}
+	],
+	"home": [
+		{
+			"iso3": "IND",
+			"code": "IN",
+			"place": [
+				28.61,
+				77.21
+			],
+			"mbps": 30,
+			"cap": null,
+			"usd": 5.43,
+			"installPct": 0,
+			"group": "10-99 Mbit/s; no cap",
+			"tier": {
+				"from": 10,
+				"to": 99
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "ZAF",
+			"code": "ZA",
+			"place": [
+				-25.75,
+				28.19
+			],
+			"mbps": 20,
+			"cap": null,
+			"usd": 17.03,
+			"installPct": 0,
+			"group": "10-99 Mbit/s; no cap",
+			"tier": {
+				"from": 10,
+				"to": 99
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "MEX",
+			"code": "MX",
+			"place": [
+				19.43,
+				-99.13
+			],
+			"mbps": 80,
+			"cap": null,
+			"usd": 17.09,
+			"installPct": 458.5,
+			"group": "10-99 Mbit/s; no cap",
+			"tier": {
+				"from": 10,
+				"to": 99
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "TWN",
+			"code": "TW",
+			"place": [
+				25.03,
+				121.56
+			],
+			"mbps": 16,
+			"cap": null,
+			"usd": 20.1,
+			"installPct": 230.8,
+			"group": "10-99 Mbit/s; no cap",
+			"tier": {
+				"from": 10,
+				"to": 99
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "DEU",
+			"code": "DE",
+			"place": [
+				52.52,
+				13.4
+			],
+			"mbps": 16,
+			"cap": null,
+			"usd": 34.65,
+			"installPct": 212.4,
+			"group": "10-99 Mbit/s; no cap",
+			"tier": {
+				"from": 10,
+				"to": 99
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "BRA",
+			"code": "BR",
+			"place": [
+				-15.79,
+				-47.88
+			],
+			"mbps": 350,
+			"cap": 5,
+			"usd": 17.09,
+			"installPct": 540.5,
+			"group": "100 Mbit/s or more; 5 GB entered (a cap, or an unlimited plan entered as 5 GB)",
+			"tier": null,
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "THA",
+			"code": "TH",
+			"place": [
+				13.75,
+				100.5
+			],
+			"mbps": 300,
+			"cap": null,
+			"usd": 15.72,
+			"installPct": 0,
+			"group": "100 Mbit/s or more; no cap",
+			"tier": {
+				"from": 100,
+				"to": null
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "JPN",
+			"code": "JP",
+			"place": [
+				35.68,
+				139.69
+			],
+			"mbps": 1000,
+			"cap": null,
+			"usd": 28.85,
+			"installPct": 575,
+			"group": "100 Mbit/s or more; no cap",
+			"tier": {
+				"from": 100,
+				"to": null
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "USA",
+			"code": "US",
+			"place": [
+				38.9,
+				-77.04
+			],
+			"mbps": 100,
+			"cap": null,
+			"usd": 54.44,
+			"installPct": 55.1,
+			"group": "100 Mbit/s or more; no cap",
+			"tier": {
+				"from": 100,
+				"to": null
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		},
+		{
+			"iso3": "SGP",
+			"code": "SG",
+			"place": [
+				1.35,
+				103.82
+			],
+			"mbps": 10240,
+			"cap": null,
+			"usd": 58.58,
+			"installPct": 77.3,
+			"group": "100 Mbit/s or more; no cap",
+			"tier": {
+				"from": 100,
+				"to": null
+			},
+			"year": 2025,
+			"sources": [
+				"itu-ipb-2008-2025",
+				"itu-ipb-2025-baskets"
+			]
+		}
+	],
+	"income": {
+		"year": 2026,
+		"units": 1000,
+		"basketGb": 5,
+		"fixedBasketGb": 5,
+		"economies": 202,
+		"groups": [
+			{
+				"id": "high",
+				"pct": 0.4,
+				"units": 4,
+				"ratio": 1,
+				"fixedPct": 0.9,
+				"fixedUnits": 9,
+				"sources": [
+					"itu-ff2026-affordability"
+				]
+			},
+			{
+				"id": "upperMiddle",
+				"pct": 1.2,
+				"units": 12,
+				"ratio": 3,
+				"fixedPct": 2.5,
+				"fixedUnits": 25,
+				"sources": [
+					"itu-ff2026-affordability"
+				]
+			},
+			{
+				"id": "lowerMiddle",
+				"pct": 2.8,
+				"units": 28,
+				"ratio": 7,
+				"fixedPct": 6.2,
+				"fixedUnits": 62,
+				"sources": [
+					"itu-ff2026-affordability"
+				]
+			},
+			{
+				"id": "low",
+				"pct": 8,
+				"units": 80,
+				"ratio": 20,
+				"fixedPct": 25.3,
+				"fixedUnits": 253,
+				"sources": [
+					"itu-ff2026-affordability"
+				]
+			}
+		],
+		"world": {
+			"pct": 1.2,
+			"sources": [
+				"itu-ff2026-affordability"
+			]
+		},
+		"ratio": {
+			"value": 20,
+			"min": 17.67,
+			"max": 23,
+			"sources": [
+				"itu-ff2026-affordability"
+			]
+		},
+		"target": {
+			"pct": 2,
+			"units": 20,
+			"meets": 138,
+			"of": 202,
+			"meetsFixed": 91,
+			"ofFixed": 192,
+			"sources": [
+				"itu-ff2026-affordability",
+				"broadband-commission-target-2"
+			]
+		}
+	},
+	"work": [
+		{
+			"iso3": "GBR",
+			"code": "GB",
+			"group": "High-income",
+			"gb": 8,
+			"price": 10,
+			"currency": "GBP",
+			"wage": 17.3,
+			"wageYear": 2025,
+			"minutes": 35,
+			"shown": 35,
+			"employeesPct": 86.8,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "IDN",
+			"code": "ID",
+			"group": "Upper-middle-income",
+			"gb": 5,
+			"price": 15000,
+			"currency": "IDR",
+			"wage": 12650.204,
+			"wageYear": 2024,
+			"minutes": 71,
+			"shown": 70,
+			"employeesPct": 47,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "USA",
+			"code": "US",
+			"group": "High-income",
+			"gb": 5,
+			"price": 43.52,
+			"currency": "USD",
+			"wage": 26.8,
+			"wageYear": 2025,
+			"minutes": 97,
+			"shown": 95,
+			"employeesPct": 94,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "BRA",
+			"code": "BR",
+			"group": "Upper-middle-income",
+			"gb": 10,
+			"price": 29,
+			"currency": "BRL",
+			"wage": 13.112,
+			"wageYear": 2025,
+			"minutes": 133,
+			"shown": 135,
+			"employeesPct": 69.4,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "IND",
+			"code": "IN",
+			"group": "Lower-middle-income",
+			"gb": 10,
+			"price": 175,
+			"currency": "INR",
+			"wage": 61.813,
+			"wageYear": 2025,
+			"minutes": 170,
+			"shown": 170,
+			"employeesPct": 25.3,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "PAK",
+			"code": "PK",
+			"group": "Lower-middle-income",
+			"gb": 6,
+			"price": 594,
+			"currency": "PKR",
+			"wage": 124.904,
+			"wageYear": 2025,
+			"minutes": 285,
+			"shown": 285,
+			"employeesPct": 42.5,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "MLI",
+			"code": "ML",
+			"group": "Low-income",
+			"gb": 8,
+			"price": 5000,
+			"currency": "XOF",
+			"wage": 395.604,
+			"wageYear": 2024,
+			"minutes": 758,
+			"shown": 780,
+			"employeesPct": 13.2,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		},
+		{
+			"iso3": "BFA",
+			"code": "BF",
+			"group": "Low-income",
+			"gb": 8,
+			"price": 4200,
+			"currency": "XOF",
+			"wage": 247.253,
+			"wageYear": 2025,
+			"minutes": 1019,
+			"shown": 1020,
+			"employeesPct": 15.5,
+			"sources": [
+				"itu-ipb-2025-baskets",
+				"ilostat-ear-ehrm-2026-12",
+				"ilostat-ear-ehra-2026-12",
+				"ilostat-ear-emtm-2026-12",
+				"ilostat-how-xees-2026-12",
+				"ilostat-emp-ste-2026-12",
+				"worldbank-income-fy2027",
+				"worldbank-gni-atlas-2025",
+				"worldbank-population"
+			]
+		}
+	]
+}

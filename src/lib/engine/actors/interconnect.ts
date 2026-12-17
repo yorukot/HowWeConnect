@@ -3,9 +3,10 @@
  * networks, strong lines between them, and the room of the exchange point in the middle.
  *
  * It is a model among the models: matte, lit like the neighbourhood, with soft shadows. All
- * discs are one mesh, all strong lines another; how far each has come up, grown or closed up
- * is a number for the shader, so nothing is built while anything moves. Two more meshes lie
- * on the globe behind it: a sheet of paper over the map, and the outline of Taiwan on it.
+ * discs are one mesh, all strong lines another; how far each has come up, grown or faded is a
+ * number for the shader, so nothing is built while anything moves. Two more meshes lie on the
+ * globe behind it: a sheet of paper over the map, and the outline of Taiwan on it. Tall windows
+ * have a table of their own, whose shapes are made when such a window is first seen.
  */
 import {
 	BufferAttribute,
@@ -29,33 +30,33 @@ import {
 } from 'three';
 import {
 	CABLE,
-	CITY_LINES,
-	CITY_MARKS,
+	cableGrown,
 	DROP,
-	FAR,
 	gateOf,
-	HUBS,
 	type Interconnect,
 	type Island,
 	islandFocus,
-	ISLANDS,
 	islandShown,
+	isTall,
 	joinGrown,
-	JOINS,
 	KM,
 	LIFT,
-	OTHERS,
+	NETS,
+	PAIRS,
 	ROOM_BEFORE,
 	ROOM_SIZE,
-	TABLE,
+	type Table,
 	TABLE_BEARING,
-	way,
+	TABLE_QUAT,
+	type TableName,
+	tableOf,
+	travelled,
 	WAYS
 } from '../../travel/interconnect';
-import { QUARTER } from '../../travel/place';
+import { inQuarter, QUARTER } from '../../travel/place';
 import { geoToLocal } from '../../travel/topology';
 import { sightline } from '../../world/layout';
-import { clamp, lerp, saturate, smoothstep } from '../../world/math';
+import { clamp, lerp, smoothstep } from '../../world/math';
 import type { Model } from '../models';
 import { color } from '../palette';
 import { PAPER, paperUniforms, setPaper } from '../shaders/paper';
@@ -85,9 +86,12 @@ const SIDES = 7;
 const SIGNALS = 4;
 /** Share of the time of all that one of the further networks needs to appear. */
 const SPAN = 0.3;
+/** Number of the first line to the exchange point; those before it are direct. */
+const CABLES = PAIRS.length;
+const LINES = CABLES + NETS.length;
 
 const SHOWN = /* glsl */ `
-uniform float uShown[${ISLANDS.length}], uFocus[${ISLANDS.length}], uOthers;
+uniform float uShown[${NETS.length}], uFocus[${NETS.length}], uOthers;
 /** \`own\`: middle x and z of a network, its number or −1, and when it comes. */
 float shownOf(vec4 own) {
 	if (own.z > -0.5) return uShown[int(own.z + 0.5)];
@@ -101,6 +105,31 @@ vec3 risen(vec3 p, vec4 own, float s) {
 }
 `;
 
+/** How much there is of a mark or a thin line that belongs to a strong one: `line` is its number, or −1. */
+const PORTS = /* glsl */ `
+uniform float uGrown[${LINES}], uFaded, uRoom, uIndoors, uFine;
+float portOf(float line) {
+	if (line < -2.5) return smoothstep(0.7, 1.0, uOthers);
+	if (line < -1.5) return smoothstep(0.6, 1.0, uRoom) * (1.0 - uIndoors);
+	if (line < -0.5) return uFine;
+	return smoothstep(0.0, 0.12, uGrown[int(line + 0.5)]) * (line < ${(CABLES - 0.5).toFixed(1)} ? 1.0 - uFaded : 1.0);
+}
+`;
+/** Lines that lead to a name: to that of the exchange point, and to that of another one. */
+const POINTER = -2;
+const FAR_POINTER = -3;
+
+/** How much is left of the table while it comes and goes. */
+const LEFT = /* glsl */ `float left() { return smoothstep(0.0, 0.6, uPresence); }`;
+/**
+ * Whatever comes or goes turns into paper as long as there is nothing but paper behind it, and
+ * dissolves over the map. Its shadow always dissolves.
+ */
+const FADING = /* glsl */ `
+uniform float uQuiet;
+float there() { return vSolid * left(); }
+`;
+
 export class NetworkTable {
 	readonly group = new Group();
 	readonly #near: Scene;
@@ -108,11 +137,14 @@ export class NetworkTable {
 	readonly #shade: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 	readonly #inner: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 	readonly #spots: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-	readonly #joins: Mesh<BufferGeometry, MeshStandardMaterial>;
+	readonly #lines: Mesh<BufferGeometry, MeshStandardMaterial>;
 	readonly #far: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 	readonly #pulses: Mesh<InstancedBufferGeometry, ShaderMaterial>[];
 	readonly #veil: Mesh<BufferGeometry, ShaderMaterial>;
 	readonly #outline: Mesh<BufferGeometry, ShaderMaterial>;
+	/** The shapes on both tables, as far as they have been needed. */
+	readonly #shapes = new Map<Table, Shapes>();
+	#table: Table | null = null;
 	readonly #blank = flatGray(0);
 	#coast: Texture | null = null;
 	#room: Mesh<BufferGeometry, MeshStandardMaterial> | null = null;
@@ -123,12 +155,15 @@ export class NetworkTable {
 		uDpr: { value: 1 },
 		/** Kilometres in one pixel at the middle of the picture. */
 		uPixel: { value: 1 },
-		uShown: { value: ISLANDS.map(() => 0) },
-		uFocus: { value: ISLANDS.map(() => 1) },
+		uShown: { value: NETS.map(() => 0) },
+		uFocus: { value: NETS.map(() => 1) },
 		uOthers: { value: 0 },
 		uLifted: { value: 0 },
-		uGrown: { value: JOINS.map(() => 0) },
-		uMerged: { value: 0 },
+		uGrown: { value: Array.from({ length: LINES }, () => 0) },
+		uFaded: { value: 0 },
+		/** How much there is of the fine lines in a network, which small discs leave to the name. */
+		uFine: { value: 1 },
+		uIndoors: { value: 0 },
 		/** Radius of a strong line in kilometres. */
 		uThick: { value: 1 },
 		uSmall: { value: 1 },
@@ -152,22 +187,22 @@ export class NetworkTable {
 		this.#uniforms.uRim.value.set(1e8, 2e8);
 		near.add(this.group);
 
-		this.#shade = this.#add(new Mesh(shadeGeometry(), this.#shadeMaterial()), -2);
-		this.#discs = this.#add(new Mesh(discGeometry(), this.#matte('discs', DISC_VERTEX)), 0);
-		this.#joins = this.#add(new Mesh(joinGeometry(), this.#matte('joins', JOIN_VERTEX)), 0);
+		const empty = () => new InstancedBufferGeometry();
+		this.#shade = this.#add(new Mesh(empty(), this.#shadeMaterial()), -2);
+		this.#discs = this.#add(new Mesh(new BufferGeometry(), this.#matte('discs', DISC_VERTEX)), 0);
+		this.#lines = this.#add(new Mesh(new BufferGeometry(), this.#matte('lines', LINE_VERTEX)), 0);
 		for (const [mesh, vertex] of [
 			[this.#discs, DISC_VERTEX],
-			[this.#joins, JOIN_VERTEX]
+			[this.#lines, LINE_VERTEX]
 		] as const) {
 			mesh.castShadow = mesh.receiveShadow = true;
 			mesh.customDepthMaterial = this.#depth(vertex);
 		}
-		this.#inner = this.#add(new Mesh(innerGeometry(), this.#innerMaterial()), 1);
-		this.#far = this.#add(new Mesh(farGeometry(), this.#farMaterial()), 1.5);
-		this.#spots = this.#add(new Mesh(spotGeometry(), this.#spotMaterial()), 2);
-		const pulse = pulseGeometry();
+		this.#inner = this.#add(new Mesh(empty(), this.#innerMaterial()), 1);
+		this.#far = this.#add(new Mesh(empty(), this.#farMaterial()), 1.5);
+		this.#spots = this.#add(new Mesh(empty(), this.#spotMaterial()), 2);
 		this.#pulses = [true, false].map((hidden) =>
-			this.#add(new Mesh(pulse, this.#pulseMaterial(hidden)), hidden ? 5 : 6)
+			this.#add(new Mesh(empty(), this.#pulseMaterial(hidden)), hidden ? 5 : 6)
 		);
 
 		this.#veil = new Mesh(veilGeometry(), this.#veilMaterial());
@@ -188,6 +223,22 @@ export class NetworkTable {
 		mesh.renderOrder = order;
 		this.group.add(mesh);
 		return mesh;
+	}
+
+	/** Puts the shapes of a table on it. */
+	#lay(table: Table): Shapes {
+		let shapes = this.#shapes.get(table);
+		if (!shapes) this.#shapes.set(table, (shapes = shapesOf(table)));
+		if (this.#table === table) return shapes;
+		this.#table = table;
+		this.#shade.geometry = shapes.shade;
+		this.#discs.geometry = shapes.discs;
+		this.#lines.geometry = shapes.lines;
+		this.#inner.geometry = shapes.inner;
+		this.#far.geometry = shapes.far;
+		this.#spots.geometry = shapes.spots;
+		for (const mesh of this.#pulses) mesh.geometry = shapes.pulses;
+		return shapes;
 	}
 
 	/** The outline of the island. Safe to call more than once. */
@@ -221,7 +272,7 @@ export class NetworkTable {
 		material.vertexColors = true;
 		material.envMap = this.#near.environment;
 		material.envMapIntensity = 0.82;
-		material.envMapRotation.setFromQuaternion(TABLE.quat);
+		material.envMapRotation.setFromQuaternion(TABLE_QUAT);
 		material.onBeforeCompile = (shader) => {
 			Object.assign(shader.uniforms, this.#uniforms);
 			shader.vertexShader = shader.vertexShader
@@ -231,14 +282,17 @@ export class NetworkTable {
 			shader.fragmentShader = shader.fragmentShader
 				.replace(
 					'#include <common>',
-					`#include <common>\nvarying float vSolid, vPale;\nvec3 vPlace = vec3(0.0);\n${PAPER}\n${DISSOLVE}`
+					`#include <common>\nvarying float vSolid, vPale;\nvec3 vPlace = vec3(0.0);\n${PAPER}\n${LEFT}\n${FADING}\n${DISSOLVE}`
 				)
-				.replace('#include <clipping_planes_fragment>', 'if (dissolved(vSolid)) discard;')
+				.replace(
+					'#include <clipping_planes_fragment>',
+					'if (there() < 0.004 || dissolved(mix(there(), 1.0, uQuiet))) discard;'
+				)
 				.replace(
 					'#include <dithering_fragment>',
 					/* glsl */ `#include <dithering_fragment>
 					gl_FragColor.rgb = mix(gl_FragColor.rgb, sRGBTransferOETF(vec4(uPaper, 1.0)).rgb,
-						1.0 - vPale * (1.0 - behindText()));`
+						1.0 - vPale * mix(1.0, there(), uQuiet) * (1.0 - behindText()));`
 				);
 		};
 		material.customProgramCacheKey = () => `table-${key}`;
@@ -253,8 +307,11 @@ export class NetworkTable {
 				.replace('#include <common>', `#include <common>\nvarying float vSolid, vPale;\n${vertex.head}`)
 				.replace('#include <begin_vertex>', `${vertex.body}\nvec3 transformed = moved;`);
 			shader.fragmentShader = shader.fragmentShader
-				.replace('#include <common>', `#include <common>\nvarying float vSolid, vPale;\n${DISSOLVE}`)
-				.replace('#include <clipping_planes_fragment>', 'if (dissolved(vSolid)) discard;');
+				.replace(
+					'#include <common>',
+					`#include <common>\nvarying float vSolid, vPale;\nuniform float uPresence;\n${LEFT}\n${FADING}\n${DISSOLVE}`
+				)
+				.replace('#include <clipping_planes_fragment>', 'if (dissolved(there())) discard;');
 		};
 		material.customProgramCacheKey = () => `table-depth-${vertex.key}`;
 		return material;
@@ -292,9 +349,10 @@ export class NetworkTable {
 			varying float vInk;
 			vec3 vPlace = vec3(0.0);
 			${PAPER}
+			${LEFT}
 			void main() {
 				float a = 1.0 - smoothstep(0.42, 1.0, length(vP));
-				gl_FragColor = vec4(0.17, 0.16, 0.14, a * a * 0.17 * vInk * (1.0 - behindText()));
+				gl_FragColor = vec4(0.17, 0.16, 0.14, a * a * 0.17 * vInk * (1.0 - behindText()) * left());
 			}`
 		);
 	}
@@ -305,18 +363,20 @@ export class NetworkTable {
 			/* glsl */ `
 			attribute vec3 aA, aB, aLandA, aLandB, aInk;
 			attribute vec4 aOwn;
-			attribute vec3 aLook;           // half width, strength, 1 for the lines of the city
+			attribute vec4 aLook;           // half width, strength, 1 for the lines of the city, its strong line
 			uniform float uDpr, uLifted;
 			varying float vEdge, vHalf, vInk;
 			varying vec3 vColour;
 			${SHOWN}
+			${PORTS}
 			${RIBBON}
 			void main() {
 				float s = shownOf(aOwn);
-				vec3 a = aLook.z > 0.5 ? mix(aLandA, aA, uLifted) : risen(aA, aOwn, s);
-				vec3 b = aLook.z > 0.5 ? mix(aLandB, aB, uLifted) : risen(aB, aOwn, s);
+				bool city = aLook.z > 0.5, pointer = aLook.w < -1.5;
+				vec3 a = city ? mix(aLandA, aA, uLifted) : pointer ? aA : risen(aA, aOwn, s);
+				vec3 b = city ? mix(aLandB, aB, uLifted) : pointer ? aB : risen(aB, aOwn, s);
 				vHalf = aLook.x * uDpr;
-				vInk = aLook.y * (aLook.z > 0.5 ? 1.0 : smoothstep(0.3, 0.8, s)) * focusOf(aOwn);
+				vInk = aLook.y * (city ? 1.0 - uIndoors : pointer ? 1.0 : smoothstep(0.3, 0.8, s) * focusOf(aOwn)) * portOf(aLook.w);
 				vColour = aInk;
 				gl_Position = ribbon(projectionMatrix * modelViewMatrix * vec4(a, 1.0),
 					projectionMatrix * modelViewMatrix * vec4(b, 1.0), position.x, position.y, vHalf, vEdge);
@@ -326,9 +386,10 @@ export class NetworkTable {
 			varying vec3 vColour;
 			vec3 vPlace = vec3(0.0);
 			${PAPER}
+			${LEFT}
 			void main() {
 				float a = clamp(vHalf + 0.5 - abs(vEdge), 0.0, 1.0) * min(vHalf * 2.0, 1.0) * vInk;
-				a *= (1.0 - behindText()) * smoothstep(0.0, 0.3, uPresence);
+				a *= (1.0 - behindText()) * left();
 				if (a < 0.004) discard;
 				gl_FragColor = vec4(vColour, a);
 				#include <colorspace_fragment>
@@ -361,9 +422,10 @@ export class NetworkTable {
 			varying vec3 vColour;
 			vec3 vPlace = vec3(0.0);
 			${PAPER}
+			${LEFT}
 			void main() {
 				float a = clamp(vHalf + 0.5 - abs(vEdge), 0.0, 1.0) * step(1.0 - vGrown, abs(2.0 * vRun - 1.0) + 0.002);
-				a *= 1.0 - behindText();
+				a *= (1.0 - behindText()) * left();
 				if (a < 0.004) discard;
 				gl_FragColor = vec4(vColour, a * 0.9);
 				#include <colorspace_fragment>
@@ -377,7 +439,7 @@ export class NetworkTable {
 			/* glsl */ `
 			attribute vec3 aAt, aLand, aInk;
 			attribute vec4 aOwn;
-			attribute vec2 aLook;           // size, 1 for the marks of the city
+			attribute vec3 aLook;           // size, 1 for the marks of the city, its strong line
 			uniform float uDpr, uLifted, uPixel;
 			uniform vec2 uViewport;
 			varying vec2 vAt;
@@ -385,6 +447,7 @@ export class NetworkTable {
 			varying float vInk, vSize;
 			flat varying float vKind;
 			${SHOWN}
+			${PORTS}
 			void main() {
 				float s = shownOf(aOwn);
 				bool city = aLook.y > 0.5;
@@ -393,7 +456,7 @@ export class NetworkTable {
 				vKind = aLook.x;
 				vSize = (vKind > 3.5 ? 4.6 : vKind > 2.5 ? 3.9 : vKind > 1.5 ? 3.7 : 2.5) * uDpr * near;
 				if (city) vSize = mix(2.3 * uDpr, 2.0 * uDpr * near, uLifted);
-				vInk = (city ? 1.0 : smoothstep(0.4, 0.9, s)) * focusOf(aOwn);
+				vInk = (city ? 1.0 - uIndoors : smoothstep(0.4, 0.9, s)) * focusOf(aOwn) * portOf(aLook.z);
 				vColour = aInk;
 				gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 				gl_Position.z -= gl_Position.w * 2e-4;
@@ -408,10 +471,11 @@ export class NetworkTable {
 			uniform float uDpr;
 			vec3 vPlace = vec3(0.0);
 			${PAPER}
+			${LEFT}
 			void main() {
 				float d = vKind > 2.5 && vKind < 3.5 ? max(abs(vAt.x), abs(vAt.y)) * 1.12 : length(vAt);
 				float casing = clamp(vSize + 1.5 * uDpr + 0.5 - d, 0.0, 1.0), body = clamp(vSize + 0.5 - d, 0.0, 1.0);
-				float a = casing * vInk * (1.0 - behindText()) * smoothstep(0.0, 0.3, uPresence);
+				float a = casing * vInk * (1.0 - behindText()) * left();
 				if (a < 0.004) discard;
 				gl_FragColor = vec4(mix(uPaper, vColour, body), a);
 				#include <colorspace_fragment>
@@ -545,41 +609,72 @@ export class NetworkTable {
 		return this.group.visible;
 	}
 
+	/** Kilometres of the table in a pixel, and whether names have one word in a line, as in `Marks`. */
+	readonly #names = { pixel: 1, narrow: false };
+
+	/** Where a name on the table belongs, in Earth-centred metres. False while the table is not there. */
+	anchor(name: string, out: Vector3): boolean {
+		if (!this.#table || !this.shown) return false;
+		const p = this.#table.toLocal(
+			...this.#table.name(name as TableName, this.#names.pixel, this.#names.narrow),
+			_p
+		);
+		inQuarter(p.x, p.y, p.z, out);
+		return true;
+	}
+
 	update(view: View, state: Interconnect): void {
-		const on = state.presence > 0.002;
-		this.group.visible = on;
-		this.#veil.visible = on && state.quiet > 0.002;
+		// Shapes are made long before they are seen, while the window is still.
+		const table = tableOf(isTall(view.width, view.height));
+		const { six } = this.#lay(table);
+		this.group.visible = state.presence > 0.002;
+		this.#veil.visible = state.quiet > 0.002;
 		this.#outline.visible = this.#veil.visible && this.#coast !== null;
-		if (!on) return;
 		const u = this.#uniforms;
-		view.place(this.group, TABLE.origin, TABLE.quat, view.nearUnit, KM);
-		if (this.#outline.visible) view.place(this.#outline, QUARTER.origin, QUARTER.quat, view.farUnit);
+		u.uQuiet.value = state.quiet;
+		if (!this.group.visible && !this.#veil.visible) return;
 		setPaper(u, view, state.presence, state.margin);
+		// In tall windows the table begins right below the two lines of a sentence.
+		if (view.width < 0.95 * view.height) {
+			const below = view.width > 700 ? 190 : 130;
+			u.uMargin.value.set(1, below / view.height, (below + 44) / view.height, state.margin);
+		}
 		u.uViewport.value.set(view.width * view.dpr, view.height * view.dpr);
 		u.uDpr.value = view.dpr;
+		if (this.#outline.visible) view.place(this.#outline, QUARTER.origin, QUARTER.quat, view.farUnit);
+		if (!this.group.visible) return;
+		view.place(this.group, table.origin, table.quat, view.nearUnit, KM);
 		const pixel = view.metresPerPixel() / KM;
 		u.uPixel.value = pixel;
+		this.#names.pixel = pixel;
+		this.#names.narrow = view.width <= 700 || view.height <= 480;
 		const small = clamp(Math.min(view.width, view.height) / 800, 0.72, 1);
 		u.uSmall.value = small;
 		u.uThick.value = Math.max(CABLE, STRONG * small * pixel);
-		ISLANDS.forEach((_, i) => {
+		NETS.forEach((_, i) => {
 			u.uShown.value[i] = islandShown(i, state);
 			u.uFocus.value[i] = islandFocus(i, state);
+			u.uGrown.value[CABLES + i] = cableGrown(i, state);
 		});
+		PAIRS.forEach((_, i) => (u.uGrown.value[i] = joinGrown(i, state)));
+		u.uFaded.value = state.faded;
+		u.uFine.value = lerp(0.35, 1, smoothstep(36, 60, table.islands[0]!.radius / pixel));
 		u.uOthers.value = state.others;
 		u.uLifted.value = state.lifted;
-		JOINS.forEach((j, i) => (u.uGrown.value[i] = joinGrown(j, state)));
-		u.uMerged.value = state.merged;
-		u.uQuiet.value = state.quiet * saturate(state.presence * 2);
 		u.uRoom.value = state.room;
+		u.uIndoors.value = state.indoors;
 		u.uDash.value = 11 * pixel;
-		this.#joins.visible = u.uGrown.value.some((g) => g > 0.002);
+		this.#lines.visible = u.uGrown.value.some((g, i) => g > 0.002 && (i >= CABLES || state.faded < 0.998));
 		this.#far.visible = state.others > 0.002;
+		// The many small ones cost more than all else here, so without them only the six are drawn,
+		// for the eye and for the light.
+		this.#discs.geometry.setDrawRange(0, state.others > 0 ? Infinity : six);
+		this.#discs.visible = state.others > 0 || u.uShown.value.some((s) => s > 0.002);
 		if (this.#room) this.#room.visible = state.room > 0.002;
-		this.#run(view, state, pixel);
+		this.#run(view, table, state, pixel);
 	}
 
-	#run(view: View, state: Interconnect, pixel: number): void {
+	#run(view: View, table: Table, state: Interconnect, pixel: number): void {
 		const u = this.#uniforms;
 		// Longer in the close view, so that it is seen at both ports at once.
 		const near = (u.uNear.value = smoothstep(1, 3, CABLE / (STRONG * u.uSmall.value * pixel)));
@@ -590,9 +685,8 @@ export class NetworkTable {
 			const k = s.on ? WAYS.indexOf(s.on) : -1;
 			if (k < 0 || s.glow < 0.004) return void p.set(-1, 0, 0, 1);
 			any = true;
-			const path = way(s.on as (typeof WAYS)[number]);
-			p.set(k, s.at * path.length, s.glow, clamp(tail, 0.5, 26));
-			const from = ISLANDS.find((o) => s.on.startsWith(o.id))!;
+			p.set(k, travelled(table, s), s.glow, clamp(tail, 0.5, 26));
+			const from = table.islands.find((o) => s.on.startsWith(o.id))!;
 			u.uPulseInk.value[i]!.set(from.colour);
 		});
 		for (const mesh of this.#pulses) mesh.visible = any;
@@ -601,13 +695,16 @@ export class NetworkTable {
 	dispose(): void {
 		this.#disposed = true;
 		this.group.removeFromParent();
-		const own = [this.#shade, this.#discs, this.#joins, this.#inner, this.#far, this.#spots, ...this.#pulses];
+		const own = [this.#shade, this.#discs, this.#lines, this.#inner, this.#far, this.#spots, ...this.#pulses];
 		for (const mesh of [...own, this.#veil, this.#outline]) {
 			mesh.removeFromParent();
 			mesh.geometry.dispose();
 			mesh.material.dispose();
 			mesh.customDepthMaterial?.dispose();
 		}
+		for (const shapes of this.#shapes.values())
+			for (const shape of Object.values(shapes)) if (typeof shape !== 'number') shape.dispose();
+		this.#shapes.clear();
 		// Its geometry belongs to the model.
 		this.#room?.material.dispose();
 		this.#room?.customDepthMaterial?.dispose();
@@ -615,6 +712,8 @@ export class NetworkTable {
 		this.#blank.dispose();
 	}
 }
+
+const _p = new Vector3();
 
 // ── Where points are ────────────────────────────────────────────────────────
 
@@ -636,20 +735,22 @@ const DISC_VERTEX: Vertex = {
 		vPale = focusOf(aOwn);`
 };
 
-const JOIN_VERTEX: Vertex = {
-	key: 'joins',
+const LINE_VERTEX: Vertex = {
+	key: 'lines',
 	head: /* glsl */ `
-		attribute vec3 aShared, aSharedNormal;
-		attribute vec3 aRun;            // share of the way, number of the line, when it comes
-		uniform float uGrown[${JOINS.length}], uMerged, uThick, uPixel;`,
+		attribute vec3 aRun;            // share of the way, number of the line, share at which it is in the room
+		uniform float uGrown[${LINES}], uFaded, uIndoors, uThick;`,
 	body: /* glsl */ `
-		float close = smoothstep(0.0, 1.0, uMerged * 1.4 - 0.4 * aRun.z);
-		vec3 turned = normalize(mix(normal, aSharedNormal, close));
-		// Nothing is left of a line where it has not grown yet.
-		float grown = uGrown[int(aRun.y + 0.5)];
-		float there = smoothstep(0.0, 0.03, abs(2.0 * aRun.x - 1.0) - (1.0 - grown * 1.04));
-		vec3 moved = mix(position, aShared, close) + turned * uThick * there;
-		vSolid = step(0.02, there);
+		bool cable = aRun.y > ${(CABLES - 0.5).toFixed(1)};
+		float grown = uGrown[int(aRun.y + 0.5)] * 1.04;
+		vec3 turned = normal;
+		// Direct lines grow from both ends, the others from the network. Where there is nothing yet they have no width.
+		float on = cable
+			? smoothstep(0.0, 0.03, grown - aRun.x) * mix(1.0, smoothstep(0.0, 0.008, aRun.x - aRun.z), uIndoors)
+			: smoothstep(0.0, 0.03, abs(2.0 * aRun.x - 1.0) - (1.0 - grown));
+		float faded = cable ? 0.0 : uFaded;
+		vec3 moved = position + turned * uThick * on * (1.0 - 0.5 * faded);
+		vSolid = step(0.02, on) * (1.0 - faded);
 		vPale = 1.0;`
 };
 
@@ -658,13 +759,35 @@ const ROOM_VERTEX: Vertex = {
 	head: 'uniform float uRoom;',
 	body: /* glsl */ `
 		float rising = smoothstep(0.0, 1.0, uRoom);
-		vec3 moved = position * ${ROOM_SIZE.toFixed(2)} * mix(0.7, 1.0, rising) + vec3(0.0, -9.0 * (1.0 - rising), ${ROOM_BEFORE.toFixed(1)});
+		vec3 moved = position * ${ROOM_SIZE.toFixed(2)} * mix(0.8, 1.0, rising) + vec3(0.0, -9.0 * (1.0 - rising), ${ROOM_BEFORE.toFixed(1)});
 		vec3 turned = normal;
 		vSolid = smoothstep(0.0, 0.6, uRoom);
 		vPale = 1.0;`
 };
 
 // ── Shapes ──────────────────────────────────────────────────────────────────
+
+/** Everything on one of the tables that is drawn. */
+interface Shapes {
+	shade: InstancedBufferGeometry;
+	discs: BufferGeometry;
+	/** Where the first six networks end in it. */
+	six: number;
+	lines: BufferGeometry;
+	inner: InstancedBufferGeometry;
+	far: InstancedBufferGeometry;
+	spots: InstancedBufferGeometry;
+	pulses: InstancedBufferGeometry;
+}
+const shapesOf = (table: Table): Shapes => ({
+	shade: shadeGeometry(table),
+	...discGeometry(table),
+	lines: lineGeometry(table),
+	inner: innerGeometry(table),
+	far: farGeometry(table),
+	spots: spotGeometry(table),
+	pulses: pulseGeometry(table)
+});
 
 const linear = (hex: string) => new Color(hex).toArray() as number[];
 const owned = (i: Island): number[] => [i.x, i.z, i.net, i.late];
@@ -747,9 +870,10 @@ const PLATE = linear('#f7f6f1');
 const faded = (hex: string) => new Color(hex).lerp(new Color('#dcdad2'), 0.42).toArray() as number[];
 const tinted = (c: readonly number[], k: number) => c.map((v, i) => lerp(PLATE[i]!, v, k));
 
-function discGeometry(): BufferGeometry {
+function discGeometry({ islands, others, hubs, size, late }: Table): { discs: BufferGeometry; six: number } {
 	const solid = new Solid();
-	for (const i of [...ISLANDS, ...OTHERS]) {
+	let six = 0;
+	for (const i of [...islands, ...others]) {
 		const near = i.net >= 0;
 		// Those that join at the end stay in the background.
 		const c = near ? linear(i.colour) : faded(i.colour);
@@ -771,13 +895,14 @@ function discGeometry(): BufferGeometry {
 			near ? ROUND[0] : ROUND[1],
 			owned(i)
 		);
+		if (near) six = solid.index.length;
 	}
 	// The other exchange points: the same room, as small as it is far away.
 	const [floor, wall, rack, front] = ['#e6e3da', '#f5f4ef', '#eeede7', '#5c6166'].map(linear) as number[][];
-	for (const [x, z] of HUBS) {
-		const own = [x, z, -1, saturate((Math.hypot(x, z) - 85) / 260)];
+	for (const [x, z] of hubs) {
+		const own = [x, z, -1, late(x, z)];
 		const at = (a: number, b: number, c: number, d: number, e: number, f: number, colour: number[]) =>
-			solid.box([x + a, b, z + c], [x + d, e, z + f], colour, own);
+			solid.box([x + a * size, b * size, z + c * size], [x + d * size, e * size, z + f * size], colour, own);
 		at(-12, -1.8, -8.4, 12, 0, 8.2, floor!);
 		at(-12, 0, -9, 12, 13, -8.4, wall!);
 		at(-12.6, 0, -9, -12, 13, 8.2, wall!);
@@ -786,7 +911,7 @@ function discGeometry(): BufferGeometry {
 			at(k * 4.8 - 1.7, 1.2, -2, k * 4.8 + 1.7, 10, -1.9, front!);
 		}
 	}
-	return solid.geometry();
+	return { discs: solid.geometry(), six };
 }
 
 /** Unit vectors across a line at every point, carried along without twisting. */
@@ -803,36 +928,31 @@ function frames(points: readonly Vector3[]): [Vector3, Vector3][] {
 	});
 }
 
-function joinGeometry(): BufferGeometry {
-	const data = { position: [], normal: [], aShared: [], aSharedNormal: [], color: [], aRun: [] } as Record<
-		string,
-		number[]
-	>;
+/** Tubes without width along all strong lines; the shader gives them one. */
+function lineGeometry({ joins, cables }: Table): BufferGeometry {
+	const data = { position: [], normal: [], color: [], aRun: [] } as Record<string, number[]>;
 	const index: number[] = [];
-	JOINS.forEach((j, line) => {
-		const [p, q] = [frames(j.direct), frames(j.shared)];
-		const inks = [j.a, j.b].map((k) => linear(ISLANDS[k]!.colour));
-		// Where the colours meet there are two rings in one place.
-		const rings = j.share.flatMap((_, i) =>
-			i === j.half
+	[...joins, ...cables].forEach(({ points, share, half, colours, inside }, line) => {
+		const across = frames(points);
+		const inks = colours.map(linear);
+		// Where two colours meet there are two rings in one place.
+		const rings = points.flatMap((_, i) =>
+			i === half
 				? [
 						[i, 0],
 						[i, 1]
 					]
-				: [[i, i < j.half ? 0 : 1]]
+				: [[i, i < half ? 0 : 1]]
 		);
 		const first = data.position!.length / 3;
 		for (const [i, side] of rings)
 			for (let k = 0; k < SIDES; k++) {
 				const a = (2 * Math.PI * k) / SIDES;
-				const across = ([n, b]: [Vector3, Vector3]) =>
-					n.clone().multiplyScalar(Math.cos(a)).addScaledVector(b, Math.sin(a)).toArray();
-				data.position!.push(...j.direct[i!]!.toArray());
-				data.normal!.push(...across(p[i!]!));
-				data.aShared!.push(...j.shared[i!]!.toArray());
-				data.aSharedNormal!.push(...across(q[i!]!));
+				const [n, b] = across[i!]!;
+				data.position!.push(...points[i!]!.toArray());
+				data.normal!.push(...n.clone().multiplyScalar(Math.cos(a)).addScaledVector(b, Math.sin(a)).toArray());
 				data.color!.push(...inks[side!]!);
-				data.aRun!.push(j.share[i!]!, line, j.late);
+				data.aRun!.push(share[i!]!, line, inside);
 			}
 		for (let i = 0; i + 1 < rings.length; i++) {
 			if (rings[i]![0] === rings[i + 1]![0]) continue;
@@ -864,8 +984,8 @@ function quads(attributes: Record<string, [number[], number]>): InstancedBufferG
 	return g;
 }
 
-function shadeGeometry(): InstancedBufferGeometry {
-	const all = [...ISLANDS, ...OTHERS];
+function shadeGeometry({ islands, others }: Table): InstancedBufferGeometry {
+	const all = [...islands, ...others];
 	const g = quads({ aOwn: [all.flatMap(owned), 4], aRadius: [all.map((i) => i.radius), 1] });
 	g.setAttribute(
 		'position',
@@ -877,7 +997,9 @@ function shadeGeometry(): InstancedBufferGeometry {
 /** As on the map that they are taken from (`webmap.ts`). */
 const CITY_INK = '#7d99e6';
 
-function innerGeometry(): InstancedBufferGeometry {
+function innerGeometry(table: Table): InstancedBufferGeometry {
+	const { islands, others, cityLines, joins, pointers } = table;
+	const you = islands[0]!;
 	const d = { aA: [], aB: [], aLandA: [], aLandB: [], aInk: [], aOwn: [], aLook: [] } as Record<
 		string,
 		number[]
@@ -900,27 +1022,33 @@ function innerGeometry(): InstancedBufferGeometry {
 		d.aLook!.push(...look);
 	};
 	for (const mine of [false, true])
-		for (const { own, points } of CITY_LINES) {
+		for (const { own, points } of cityLines) {
 			if (own !== mine) continue;
-			const ink = linear(own ? ISLANDS[0]!.colour : CITY_INK);
+			const ink = linear(own ? you.colour : CITY_INK);
 			for (let i = 1; i < points.length; i++) {
 				const [p, q] = [points[i - 1]!, points[i]!];
-				lay(p.disc, q.disc, p.land, q.land, ink, owned(ISLANDS[0]!), [own ? 1.4 : 0.85, 1, 1]);
+				lay(p.disc, q.disc, p.land, q.land, ink, owned(you), [own ? 1.4 : 0.85, 1, 1, -1]);
 			}
 		}
-	// From the middle of the provider's network to its edge.
-	const you = ISLANDS[0]!;
-	const core = CITY_LINES.filter((l) => l.own)
-		.flatMap((l) => l.points)
-		.reduce((a, b) => (a.disc.distanceTo(gateOf(you)) < b.disc.distanceTo(gateOf(you)) ? a : b));
-	lay(core.disc, gateOf(you), core.disc, gateOf(you), linear(you.colour), owned(you), [1.1, 0.9, 0]);
-	for (const i of [...ISLANDS, ...OTHERS]) {
+	const thin = (a: Vector3, b: Vector3, ink: string, own: number[], look: number[]) =>
+		lay(a, b, a, b, linear(ink), own, look);
+	// From the middle of a network to its port at the exchange, and to that of the first direct line.
+	thin(table.core(you), gateOf(you), you.colour, owned(you), [1.1, 0.9, 0, CABLES]);
+	[islands[0]!, islands[1]!].forEach((i, k) =>
+		thin(table.core(i), joins[0]!.points.at(-k)!, i.colour, owned(i), [k ? 0.8 : 1.1, 0.9, 0, 0])
+	);
+	for (const i of [...islands, ...others]) {
 		const at = (k: number) => (k < 0 ? gateOf(i) : new Vector3(i.spots[k]!.x, LIFT, i.spots[k]!.z));
-		for (const [a, b] of i.links) {
-			const [p, q] = [at(a), at(b)];
-			lay(p, q, p, q, linear(i.colour), owned(i), [i.net < 0 ? 0.4 : 0.62, 0.62, 0]);
-		}
+		for (const [a, b] of i.links)
+			thin(at(a), at(b), i.colour, owned(i), [
+				i.net < 0 ? 0.4 : 0.62,
+				0.62,
+				0,
+				a < 0 && i.net >= 0 ? CABLES + i.net : -1
+			]);
 	}
+	for (const { from, to, far } of pointers)
+		thin(from, to, '#1c1e21', [from.x, from.z, -1, 0], [0.8, 1, 0, far ? FAR_POINTER : POINTER]);
 	return quads({
 		aA: [d.aA!, 3],
 		aB: [d.aB!, 3],
@@ -928,11 +1056,11 @@ function innerGeometry(): InstancedBufferGeometry {
 		aLandB: [d.aLandB!, 3],
 		aInk: [d.aInk!, 3],
 		aOwn: [d.aOwn!, 4],
-		aLook: [d.aLook!, 3]
+		aLook: [d.aLook!, 4]
 	});
 }
 
-function spotGeometry(): InstancedBufferGeometry {
+function spotGeometry({ islands, cityMarks, joins }: Table): InstancedBufferGeometry {
 	const d = { aAt: [], aLand: [], aInk: [], aOwn: [], aLook: [] } as Record<string, number[]>;
 	const put = (at: Vector3, land: Vector3, ink: string, own: number[], look: number[]) => {
 		d.aAt!.push(...at.toArray());
@@ -941,28 +1069,35 @@ function spotGeometry(): InstancedBufferGeometry {
 		d.aOwn!.push(...own);
 		d.aLook!.push(...look);
 	};
-	for (const m of CITY_MARKS) put(m.disc, m.land, CITY_INK, owned(ISLANDS[0]!), [1, 1]);
-	for (const i of ISLANDS) {
+	for (const m of cityMarks) put(m.disc, m.land, CITY_INK, owned(islands[0]!), [1, 1, -1]);
+	for (const i of islands) {
 		for (const s of i.spots) {
 			const p = new Vector3(s.x, LIFT, s.z);
-			put(p, p, i.colour, owned(i), [s.size, 0]);
+			put(p, p, i.colour, owned(i), [s.size, 0, -1]);
 		}
 		const gate = gateOf(i);
-		put(gate, gate, i.colour, owned(i), [4, 0]);
+		put(gate, gate, i.colour, owned(i), [4, 0, CABLES + i.net]);
 	}
+	// Every direct line has a port of its own at both ends.
+	PAIRS.forEach((pair, line) =>
+		pair.forEach((net, end) => {
+			const [i, port] = [islands[net]!, joins[line]!.points.at(-end)!];
+			put(port, port, i.colour, owned(i), [line ? 2 : 4, 0, line]);
+		})
+	);
 	return quads({
 		aAt: [d.aAt!, 3],
 		aLand: [d.aLand!, 3],
 		aInk: [d.aInk!, 3],
 		aOwn: [d.aOwn!, 4],
-		aLook: [d.aLook!, 2]
+		aLook: [d.aLook!, 3]
 	});
 }
 
-function farGeometry(): InstancedBufferGeometry {
+function farGeometry({ far }: Table): InstancedBufferGeometry {
 	const d = { aA: [], aB: [], aInk: [], aLook: [] } as Record<string, number[]>;
 	const pieces = 8;
-	for (const { from, to, colours, late, strong } of FAR) {
+	for (const { from, to, colours, late } of far) {
 		const rise = from.distanceTo(to) * 0.1;
 		const at = (t: number) => {
 			const p = from.clone().lerp(to, t);
@@ -972,17 +1107,17 @@ function farGeometry(): InstancedBufferGeometry {
 		for (let i = 0; i < pieces; i++) {
 			d.aA!.push(...at(i / pieces));
 			d.aB!.push(...at((i + 1) / pieces));
-			d.aInk!.push(...(strong ? linear : faded)(colours[i < pieces / 2 ? 0 : 1]));
-			d.aLook!.push(i / pieces, (i + 1) / pieces, late, strong ? STRONG : 1.1);
+			d.aInk!.push(...faded(colours[i < pieces / 2 ? 0 : 1]));
+			d.aLook!.push(i / pieces, (i + 1) / pieces, late, 1.1);
 		}
 	}
 	return quads({ aA: [d.aA!, 3], aB: [d.aB!, 3], aInk: [d.aInk!, 3], aLook: [d.aLook!, 4] });
 }
 
-function pulseGeometry(): InstancedBufferGeometry {
+function pulseGeometry(table: Table): InstancedBufferGeometry {
 	const [a, b, run]: [number[], number[], number[]] = [[], [], []];
 	WAYS.forEach((id, k) => {
-		const { points, at } = way(id);
+		const { points, at } = table.way(id);
 		for (let i = 1; i < points.length; i++) {
 			a.push(...points[i - 1]!.toArray());
 			b.push(...points[i]!.toArray());

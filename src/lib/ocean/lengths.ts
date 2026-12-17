@@ -52,3 +52,6 @@ export const TOTAL_LOOPS = loopsOf(TOTAL.km, TOTAL.bound);
 
 /** How many times as long as the equator a system is. */
 export const timesEquator = (km: number) => km / EQUATOR_KM;
+/** The longest system, as a complete project, and by how much it is longer than the equator. */
+export const LONGEST_TRIPS = timesEquator(GIVEN.longestSystem.value);
+export const LONGEST_MORE_KM = GIVEN.longestSystem.value - EQUATOR_KM;

@@ -1,4 +1,5 @@
 @import './fonts.css';
+@import './scripts.css';
 
 :root {
 	--paper: #f6f5f1;
@@ -39,9 +40,13 @@
 .scene {
 	color: var(--ink);
 	transition:
-		--paper 0.6s,
-		--ink 0.6s,
-		--ink-2 0.6s;
+		--paper 0.2s,
+		--ink 0.2s,
+		--ink-2 0.2s;
+}
+/* Where a photograph of the world may fill the window, small words need more than grey. */
+.scene.filled {
+	--ink-2: #3b3f3d;
 }
 /* Under water the text is paper, and what lies behind a label is the sea. */
 .scene.deep {
@@ -52,6 +57,10 @@
 	--rule: rgb(243 242 237 / 0.22);
 	--rule-strong: rgb(243 242 237 / 0.55);
 	--data: #a9bbff;
+}
+.scene.night {
+	--paper: #080b10;
+	--paper-2: #141a22;
 }
 @media (max-width: 700px), (max-height: 480px) {
 	:root {

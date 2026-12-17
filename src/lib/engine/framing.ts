@@ -22,7 +22,8 @@ export const COLUMN = 372;
 
 export function roomBesideText(frame: Frame): Room {
 	if (frame.portrait) return { left: 0.1, right: 0.9, top: 96 / frame.height, bottom: 0.5 };
-	const right = 1 - (frame.width > 900 ? 150 : 110) / frame.width;
+	// The names of landing points need some room beside their dots.
+	const right = 1 - 100 / frame.width;
 	return { left: Math.min(0.5, COLUMN / frame.width), right, top: 0.1, bottom: frame.short ? 0.84 : 0.88 };
 }
 
@@ -82,6 +83,31 @@ export function cablePose(frame: Frame, legs: readonly Leg[], centre: Vector3): 
 		quat,
 		shiftX: (room.left + room.right) / 2 - 0.5 - box.x,
 		shiftY: 0.5 - (room.top + room.bottom) / 2 - box.y
+	};
+}
+
+/**
+ * Where the camera stands to look at a satellite, in degrees: not above it, from where its height
+ * could not be seen, but to the side and a little towards the north of the equator, so that the
+ * orbit is an ellipse around the globe.
+ */
+export function besideSatellite(at: Vector3): { lat: number; lon: number } {
+	const r = at.length();
+	const lat = Math.asin(clamp(at.y / r, -1, 1)) / DEG;
+	return { lat: lat * 0.5 + 14, lon: Math.atan2(-at.z, at.x) / DEG - 26 };
+}
+
+/** The view in which the orbit of a satellite fits into the part of the window beside the text. */
+export function satellitePose(frame: Frame, at: Vector3): Pose {
+	const room = roomBesideText(frame);
+	const { lat, lon } = besideSatellite(at);
+	const fit = Math.min(room.bottom - room.top, (room.right - room.left) * frame.aspect) * 0.94;
+	return {
+		focus: ORIGIN.clone(),
+		dist: globeDistance(fit, at.length()),
+		quat: lookFrom(globeFrame, -lon, lat),
+		shiftX: (room.left + room.right) / 2 - 0.5,
+		shiftY: 0.5 - (room.top + room.bottom) / 2
 	};
 }
 

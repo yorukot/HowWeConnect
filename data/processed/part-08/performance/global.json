@@ -1,0 +1,158 @@
+{
+ "period": "2026-Q3",
+ "period_dates": [
+  "2026-07-01",
+  "2026-09-30"
+ ],
+ "sources": {
+  "fixed": "ookla-open-data-2026q3-fixed",
+  "mobile": "ookla-open-data-2026q3-mobile"
+ },
+ "countries_source": "natural-earth-countries",
+ "licence": "CC BY-NC-SA 4.0 (derived from Ookla open data; keep the attribution and the licence)",
+ "attribution": "Speedtest\u00ae by Ookla\u00ae Global Fixed and Mobile Network Performance Maps was accessed on 17 December 2026 from AWS (https://registry.opendata.aws/speedtest-global-performance). Based on How We Connect's analysis of Speedtest\u00ae by Ookla\u00ae Global Fixed and Mobile Network Performance Maps for 2026 Q3. Ookla trademarks used under license and reprinted with permission.",
+ "low_sample_tests": 1000,
+ "coast_max_degrees": 0.05,
+ "world_all_tests": {
+  "fixed": {
+   "tiles": 6640362,
+   "tests": 104953622,
+   "devices_summed_over_tiles": 31367819,
+   "tests_inside_a_country_polygon": 102864437,
+   "tests_joined_to_nearest_country": 2026352,
+   "tests_unassigned": 62833,
+   "download": {
+    "mean_of_tests": 241.95295119533847,
+    "test_weighted_median_of_tile_means": 217.588
+   },
+   "upload": {
+    "mean_of_tests": 144.4866400789102,
+    "test_weighted_median_of_tile_means": 116.104
+   },
+   "latency": {
+    "mean_of_tests": 14.168432290978963,
+    "test_weighted_median_of_tile_means": 10.0
+   }
+  },
+  "mobile": {
+   "tiles": 3477926,
+   "tests": 21003048,
+   "devices_summed_over_tiles": 9329872,
+   "tests_inside_a_country_polygon": 20478661,
+   "tests_joined_to_nearest_country": 505700,
+   "tests_unassigned": 18687,
+   "download": {
+    "mean_of_tests": 142.47571001204219,
+    "test_weighted_median_of_tile_means": 103.169
+   },
+   "upload": {
+    "mean_of_tests": 22.453100274922015,
+    "test_weighted_median_of_tile_means": 18.819
+   },
+   "latency": {
+    "mean_of_tests": 32.881400975706,
+    "test_weighted_median_of_tile_means": 26.0
+   }
+  }
+ },
+ "median_of_country_values": {
+  "fixed": {
+   "download": {
+    "mean_of_tests": {
+     "value": 160.99408551238187,
+     "countries": 205
+    },
+    "test_weighted_median_of_tile_means": {
+     "value": 156.159,
+     "countries": 205
+    }
+   },
+   "upload": {
+    "mean_of_tests": {
+     "value": 71.75504301075269,
+     "countries": 205
+    },
+    "test_weighted_median_of_tile_means": {
+     "value": 62.924,
+     "countries": 205
+    }
+   },
+   "latency": {
+    "mean_of_tests": {
+     "value": 14.988640549091768,
+     "countries": 205
+    },
+    "test_weighted_median_of_tile_means": {
+     "value": 11.0,
+     "countries": 205
+    }
+   }
+  },
+  "mobile": {
+   "download": {
+    "mean_of_tests": {
+     "value": 108.41687659901609,
+     "countries": 164
+    },
+    "test_weighted_median_of_tile_means": {
+     "value": 78.8235,
+     "countries": 164
+    }
+   },
+   "upload": {
+    "mean_of_tests": {
+     "value": 22.428235312420355,
+     "countries": 164
+    },
+    "test_weighted_median_of_tile_means": {
+     "value": 18.96,
+     "countries": 164
+    }
+   },
+   "latency": {
+    "mean_of_tests": {
+     "value": 33.485963422168076,
+     "countries": 164
+    },
+    "test_weighted_median_of_tile_means": {
+     "value": 25.0,
+     "countries": 164
+    }
+   }
+  }
+ },
+ "countries_with_tiles": {
+  "fixed": 233,
+  "mobile": 231
+ },
+ "countries_by_status": {
+  "fixed": {
+   "measured": 205,
+   "low_sample": 23,
+   "not_covered": 6,
+   "no_data": 5
+  },
+  "mobile": {
+   "measured": 164,
+   "low_sample": 62,
+   "not_covered": 6,
+   "no_data": 7
+  }
+ },
+ "not_covered": [
+  "BLR",
+  "CUB",
+  "IRN",
+  "PRK",
+  "RUS",
+  "SYR"
+ ],
+ "check_spec_table_9_4": {
+  "1000": "13 minutes 20 seconds",
+  "500": "26 minutes 40 seconds",
+  "100": "2 hours 13 minutes 20 seconds",
+  "10": "22 hours 13 minutes 20 seconds",
+  "1": "9 days 6 hours 13 minutes 20 seconds"
+ },
+ "countries_in_boundaries": 239
+}

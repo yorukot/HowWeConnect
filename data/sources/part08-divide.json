@@ -1,0 +1,884 @@
+[
+ {
+  "id": "itu-aggregates-nov-2026-coverage",
+  "title": "Key ICT indicators for the world and special regions (workbook, version November 2026): mobile network coverage, Internet use and phone ownership, total and by urban/rural area",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+  "published": "2026-11",
+  "retrieved": "2026-12-16",
+  "locator": "Sheet 'Global and regional totals': rows 104-182 (coverage 2G/3G/4G/5G, millions B-W, percent Y-AT), rows 224-262 (Internet use, phone ownership), notes rows 264-276. Sheet 'Breakdown by urban-rural area': rows 6-86 (coverage, 2026 in columns M/Z/AM), rows 88-107 (Internet use, 2026 in E/J/O)",
+  "values": [
+   {
+    "quantity": "Population covered by at least a 3G mobile network, world, 2026",
+    "value": 8012.7,
+    "unit": "million people",
+    "note": "Cell W126; 96.6 percent, cell AT126"
+   },
+   {
+    "quantity": "Population covered by at least an LTE/WiMAX network, world, 2026",
+    "value": 7804.1,
+    "unit": "million people",
+    "note": "Cell W146; 94.0 percent"
+   },
+   {
+    "quantity": "Population covered by at least a 5G network, world, 2026",
+    "value": 4919.9,
+    "unit": "million people",
+    "note": "Cell W166; 59.3 percent"
+   },
+   {
+    "quantity": "Population covered by a mobile-cellular network (2G or better), world, 2026",
+    "value": 8148.5,
+    "unit": "million people",
+    "note": "Cell W106; 98.2 percent"
+   },
+   {
+    "quantity": "Population covered by at least 3G, Africa / Americas / Arab States / Asia-Pacific / CIS / Europe, 2026",
+    "value": "88.4 / 97.0 / 96.8 / 98.3 / 97.6 / 99.5",
+    "unit": "percent of the population",
+    "note": "Rows 128-133"
+   },
+   {
+    "quantity": "Population covered by at least 3G, low / lower-middle / upper-middle / high income, 2026",
+    "value": "83.3 / 96.2 / 99.1 / 99.2",
+    "unit": "percent of the population",
+    "note": "Rows 135-138"
+   },
+   {
+    "quantity": "Population covered by at least 3G, world, urban / rural, 2026",
+    "value": "100 / 91.9",
+    "unit": "percent",
+    "note": "Urban-rural sheet, row 28"
+   },
+   {
+    "quantity": "People beyond 3G, world, 2026 (calculated: covered number / share - covered number)",
+    "value": 282.0,
+    "unit": "million people",
+    "note": "Equals ITU's 'approximately 282 million' in the report"
+   },
+   {
+    "quantity": "Individuals owning a mobile phone, aged 10+, world, 2026",
+    "value": 5862.4,
+    "unit": "million people",
+    "note": "Cell W246; 84.4 percent"
+   }
+  ],
+  "definition": "Inhabitants within range of at least the given mobile standard, regardless of subscription or use, by where they live (itu-handbook-2026, pp. 51-56). 'All data are ITU estimates'.",
+  "licence": "No licence statement in the file. The same values, rounded, are printed in itu-ff2026-coverage under CC BY-NC-SA 3.0 IGO. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "2015-2026; 2026 is an end-of-year estimate",
+  "scope": "World, 6 ITU regions, 4 World Bank income groups (July 2026), LDCs, LLDCs, SIDS",
+  "kind": "estimated",
+  "limitations": [
+   "2026 coverage aggregates are predictions 'based on past growth' made for aggregates only (itu-ff2026-coverage, p. 32).",
+   "Rural coverage is modelled: 'Rural mobile population coverage is estimated by subtracting the urban population from the total population covered by a mobile signal, assuming urban areas are covered' (p. 31). Urban means cities and towns in UN DESA's 2025 classification.",
+   "The coverage series and the Internet-use series imply different populations: world 8,294.7 vs 8,261.6 million (0.4 percent), Africa 1.1, SIDS 10.6 percent. Our calculations use shares to bridge this.",
+   "Same file as itu-aggregates-nov-2026, -people and -regions in earlier parts; sha256 f9a4f91991981105f05f536873ca6b6519a19b3bf57a92ffc4061bdc1dc5e0c7."
+  ],
+  "verified": "Read cell by cell with scripts/part-08/prepare_digital_divide.py; world values checked against the report text (97, 94, 59 percent; 282 million; urban/rural 100/92, 99/87, 70/45).",
+  "license": "No licence stated; facts cited",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "itu-ff2026-coverage",
+  "title": "Measuring digital development: Facts and Figures 2026 (PDF): Mobile network coverage; coverage in urban and rural areas; methodology",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+  "published": "2026-11-03",
+  "retrieved": "2026-12-16",
+  "locator": "Coverage: pp. 9-10 (PDF 15-16). Urban and rural: pp. 11-12 (PDF 17-18). Data availability: p. 28 (PDF 34). Method: pp. 30-32 (PDF 36-38). Licence: PDF p. 2",
+  "values": [
+   {
+    "quantity": "World population covered by 3G or better, 2026",
+    "value": 97,
+    "unit": "percent",
+    "note": "'Coverage by 3G or higher technology has reached 97 per cent'"
+   },
+   {
+    "quantity": "People without 3G or better, 2026",
+    "value": 282,
+    "unit": "million people",
+    "note": "'the remaining 3 per cent – approximately 282 million people'"
+   },
+   {
+    "quantity": "Share of them in Africa",
+    "value": "just over half",
+    "unit": "",
+    "note": "'Just over half of those without access to a mobile broadband network live in Africa'"
+   },
+   {
+    "quantity": "4G coverage, world / low-income economies, 2026",
+    "value": "94 / 68",
+    "unit": "percent",
+    "note": ""
+   },
+   {
+    "quantity": "5G coverage, world / high-income / low-income, 2026",
+    "value": "59 / 86 / 4",
+    "unit": "percent",
+    "note": ""
+   },
+   {
+    "quantity": "Without mobile broadband (3G+), LDCs / LLDCs, 2026",
+    "value": "12 / 8",
+    "unit": "percent of the population",
+    "note": "p. 10"
+   },
+   {
+    "quantity": "Rural population without 3G or better: LDCs / LLDCs / SIDS, 2026",
+    "value": "19 / 13 / 34",
+    "unit": "percent of the rural population",
+    "note": "p. 12; areas with no network or 2G only 'are exclusively rural'"
+   },
+   {
+    "quantity": "4G coverage, urban / rural, world; rural low-income, 2026",
+    "value": "99 / 87; 54",
+    "unit": "percent",
+    "note": "p. 12"
+   },
+   {
+    "quantity": "Economies with official mobile broadband coverage data for 2023 or later",
+    "value": 166,
+    "unit": "economies of 197",
+    "note": "84 percent; p. 28, read from the order of the chart labels"
+   }
+  ],
+  "definition": "'The percentage of the population covered by a mobile signal (2G, 3G, 4G, and 5G) refers to the percentage of inhabitants who have access to such coverage, regardless of whether they use the service' (p. 30). ITU calls 3G or better 'mobile broadband'.",
+  "licence": "CC BY-NC-SA 3.0 IGO. 'Under the terms of this licence, you may copy, redistribute and adapt the work for non-commercial purposes, provided the work is appropriately cited ... If you adapt the work, then you must license your work under the same or equivalent Creative Commons licence.' (PDF p. 2)",
+  "redistributable": true,
+  "period": "2026 (estimate)",
+  "scope": "World, ITU regions, income groups, LDCs, LLDCs, SIDS",
+  "kind": "estimated",
+  "limitations": [
+   "No error range.",
+   "Coverage is reported by operators and regulators, often from 'theoretical prediction-based estimations' (itu-handbook-2026, para. 94), and as the maximum of any operator. It says nothing about indoor signal, speed or price.",
+   "Same PDF as itu-ff2026-pdf and itu-ff2026-internet-use."
+  ],
+  "verified": "Read in the text of the PDF (.work/part-03/connected/text/itu-ff2026.txt) and matched to the workbook.",
+  "license": "CC BY-NC-SA 3.0 IGO",
+  "verifiedBy": "read in the PDF text"
+ },
+ {
+  "id": "itu-ff2026-skills-ownership",
+  "title": "Measuring digital development: Facts and Figures 2026 (PDF): Digital skills; Mobile phone ownership",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+  "published": "2026-11-03",
+  "retrieved": "2026-12-16",
+  "locator": "Digital skills: pp. 21-24 (PDF 27-30). Mobile phone ownership: p. 25 (PDF 31). Data availability: p. 28",
+  "values": [
+   {
+    "quantity": "Individuals aged 10+ owning a mobile phone, world, 2026",
+    "value": 84,
+    "unit": "percent",
+    "note": "High-income economies at least 95, low-income 57"
+   },
+   {
+    "quantity": "Countries that submitted digital-skills data since 2023",
+    "value": 73,
+    "unit": "countries",
+    "note": "54 with comparable skill levels, 22 with overall levels"
+   },
+   {
+    "quantity": "Internet users with at least basic skills in all five areas, median of 22 countries",
+    "value": 60,
+    "unit": "percent of Internet users",
+    "note": "Range 1 to 79; these countries have a median Internet use of 95 percent"
+   },
+   {
+    "quantity": "Economies with official mobile phone ownership data for 2023 or later",
+    "value": 56,
+    "unit": "economies of 197",
+    "note": "28 percent"
+   }
+  ],
+  "definition": "Digital skills: whether an Internet user performed activities in five areas in the last three months (communication and collaboration, problem solving, safety, content creation, information and data literacy). Ownership: individuals aged 10 and over with a mobile phone.",
+  "licence": "CC BY-NC-SA 3.0 IGO (see itu-ff2026-coverage)",
+  "redistributable": true,
+  "period": "2026 (ownership, nowcast); skills 2025 or latest year",
+  "scope": "World and groups; skills only for reporting countries",
+  "kind": "estimated",
+  "limitations": [
+   "Skills are measured only among Internet users and only in few, mostly well-connected countries. There is no global estimate of digital skills.",
+   "Ownership of any mobile phone, not of a smartphone."
+  ],
+  "verified": "Read in the text of the PDF.",
+  "license": "CC BY-NC-SA 3.0 IGO",
+  "verifiedBy": "read in the PDF text"
+ },
+ {
+  "id": "itu-gcr-2025-ch2",
+  "title": "Global Connectivity Report 2025, Chapter 2: Assessing progress toward universal and meaningful connectivity (online chapter)",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/itu-d/reports/statistics/2025/11/17/gcr-2025-chapter-2",
+  "published": "2025-11-17",
+  "retrieved": "2026-12-17",
+  "locator": "Section on barriers to adoption",
+  "values": [
+   {
+    "quantity": "Most consistently cited reasons for not using the Internet in household surveys",
+    "value": "lack of need, lack of skills, high cost of service",
+    "unit": "",
+    "note": "Quoted: 'the lack of need, lack of skills, and high cost of service'. No global percentages."
+   },
+   {
+    "quantity": "Adults in low-income countries citing cost as the main reason for lacking a mobile phone, 2024",
+    "value": 68,
+    "unit": "percent",
+    "note": "ITU quotes the World Bank Global Findex Database; the base (all adults or adults without a phone) is not stated in the sentence"
+   }
+  ],
+  "definition": null,
+  "licence": "Page footer '©ITU 2026 All right reserved.' Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "Surveys up to 2024",
+  "scope": "World; Findex value for low-income countries",
+  "kind": "measured",
+  "limitations": [
+   "Read through a summarising fetch tool, not the full PDF; quotations are short.",
+   "The 68 percent is second-hand (ITU citing Findex)."
+  ],
+  "verified": "Page opened and read (WebFetch) on 2026-12-17.",
+  "license": "© ITU; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "wb-ddh-itu-datahub",
+  "title": "ITU Data Hub (World Bank Data Catalog dataset 0067055), resource ITU_DH.csv",
+  "publisher": "World Bank Data Catalog; data of the International Telecommunication Union",
+  "url": "https://datacatalogfiles.worldbank.org/ddh-published/0067055/DR0095956/ITU_DH.csv",
+  "published": "2026-03-14",
+  "retrieved": "2026-12-17",
+  "locator": "Indicators POP_COV_2G, POP_COV_3G, POP_COV_4G, POP_COV_5G (percent of population), ISO3 REF_AREA. Catalog page: https://datacatalog.worldbank.org/search/dataset/0067055/itu-data-hub (metadata updated 2026-03-25)",
+  "values": [
+   {
+    "quantity": "Economies and territories with a 3G coverage value",
+    "value": 226,
+    "unit": "areas",
+    "note": "217 latest in 2024; 9 earlier (2016-2023)"
+   },
+   {
+    "quantity": "Sum of the latest country values of people beyond 3G (with World Bank population)",
+    "value": 342,
+    "unit": "million people",
+    "note": "ITU's world estimate for 2024 is 342.5 million (itu-aggregates-nov-2026-coverage)"
+   }
+  ],
+  "definition": "ITU indicator i271G and siblings: percentage of inhabitants within range of at least the given standard.",
+  "licence": "The catalog states: 'This dataset is licensed under Creative Commons Attribution 4.0.' ITU's own Data Hub terms could not be read (datahub.itu.int answered 403); a search excerpt says they allow copying, redistribution and adaptation for non-commercial purposes with citation. Treat as: attribution required, non-commercial use safe.",
+  "redistributable": true,
+  "period": "Up to 2024 for countries (ITU release of November 2025)",
+  "scope": "Countries and territories (ISO3); World Bank aggregates removed",
+  "kind": "measured",
+  "limitations": [
+   "Mix of values reported by countries and ITU estimates: the UN SDG database flags 3G values as C (country data) or E (estimated); the flag is copied into country-coverage.csv.",
+   "Some values stay unchanged for years (e.g. Dem. Rep. of the Congo 55 percent in 2022, 2023, 2024).",
+   "No 2025 or 2026 country values; ITU's 2026 figures exist only for aggregates.",
+   "20 MB raw file kept in .work/part-08/divide/wb-itu-datahub/ (sha256 0cf5466f...)."
+  ],
+  "verified": "Downloaded; 3G values for 14 countries compared with the UN SDG database (release 2026.Q4): identical.",
+  "license": "CC BY 4.0 (World Bank catalog); ITU Data Hub terms: non-commercial with citation (not read)",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "unsd-sdg-database-2026q4",
+  "title": "Global SDG Indicators Database, release 2026.Q4.G.01: series IT_MOB_3GNTWK (9.c.1), EG_ACS_ELEC (7.1.1), SE_ACS_INTNT (4.a.1)",
+  "publisher": "United Nations Statistics Division (data of ITU, the World Bank and UNESCO-UIS)",
+  "url": "https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=EG_ACS_ELEC&pageSize=30000",
+  "published": "2026 Q4",
+  "retrieved": "2026-12-17",
+  "locator": "Also seriesCode=IT_MOB_3GNTWK and seriesCode=SE_ACS_INTNT&areaCode=1",
+  "values": [
+   {
+    "quantity": "Access to electricity, world, 2024: all / urban / rural",
+    "value": "91.9 / 97.8 / 84.5",
+    "unit": "percent of the population",
+    "note": "Source field: World Bank. The rural value differs from the World Bank's own world aggregate (84.9, worldbank-wdi-electricity-2024); the site uses the World Bank's."
+   },
+   {
+    "quantity": "Schools with Internet for pedagogical purposes, world, 2024: primary / lower secondary / upper secondary",
+    "value": "48.0 / 62.0 / 69.7",
+    "unit": "percent of schools",
+    "note": "Source field: UNESCO Institute for Statistics, data extracted 26 February 2026"
+   },
+   {
+    "quantity": "Sum of country values of people without electricity, 2024 (with World Bank population)",
+    "value": 655,
+    "unit": "million people",
+    "note": "Equals the report's 655 million. Country values are now read from the World Bank API (worldbank-wdi-electricity-2024); identical for all 214 economies."
+   }
+  ],
+  "definition": "7.1.1: proportion of population with access to electricity. 4.a.1: proportion of schools with access to the Internet for pedagogical purposes.",
+  "licence": "The data portal links to the general UN terms of use (https://www.un.org/en/about-us/terms-of-use), which could not be read (403); the UN terms do not allow redistribution or derivative works (Part 08 lead decision). Not shipped: the electricity values in data/ now come from the World Bank (worldbank-wdi-electricity-2024), and the C/E flags for 3G are kept in .work/part-08/divide/country-coverage-un-flags.csv. The UNESCO school aggregate is quoted as a fact with attribution.",
+  "redistributable": false,
+  "period": "Electricity up to 2024; schools up to 2024",
+  "scope": "Countries (M49 codes mapped to ISO3 with natural-earth-countries) and world",
+  "kind": "estimated",
+  "limitations": [
+   "Verification (research/part-08/verification.md): the World Bank API answered on 2026-12-17; its 2024 country values equal this copy for all 214 economies (total), 212 (urban) and 209 (rural, rest within rounding); its world rural value is 84.9, not 84.5.",
+   "The school aggregate is a share of schools, not pupils; country coverage of the aggregate is not stated in the series."
+  ],
+  "verified": "Downloaded via the API; the electricity world share times the World Bank's 2024 population (659 million) and the country sum (655 million) agree with the published 655 million.",
+  "license": "UN terms of use: no redistribution, no derivative works",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "worldbank-wdi-electricity-2024",
+  "title": "World Development Indicators: Access to electricity (% of population), total, urban and rural (EG.ELC.ACCS.ZS, EG.ELC.ACCS.UR.ZS, EG.ELC.ACCS.RU.ZS), 2024",
+  "publisher": "World Bank (data of the IEA, IRENA, UNSD, World Bank and WHO tracking SDG 7)",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?format=json&date=2024&per_page=400",
+  "published": "2026-11-11",
+  "retrieved": "2026-12-17",
+  "locator": "API, date=2024; also indicators EG.ELC.ACCS.UR.ZS and EG.ELC.ACCS.RU.ZS. Field 'lastupdated' 2026-11-11. Copies in .work/part-08/divide/worldbank-electricity/ (HTTP 200, 59,672 / 63,920 / 63,937 bytes)",
+  "values": [
+   {
+    "quantity": "Access to electricity, world (WLD), 2024: all / urban / rural",
+    "value": "91.9 / 97.8 / 84.9",
+    "unit": "percent of the population",
+    "note": "Unrounded 91.93 / 97.76 / 84.89"
+   },
+   {
+    "quantity": "Economies with a 2024 value in country-electricity.csv",
+    "value": 215,
+    "unit": "economies",
+    "note": "214 as before plus the Channel Islands (CHI), which the UN SDG copy did not have"
+   }
+  ],
+  "definition": "SDG 7.1.1: share of the population with access to electricity, from household surveys and modelled where surveys are missing.",
+  "licence": "CC BY 4.0 (World Bank Open Data; WDI default licence). Attribute: World Bank, World Development Indicators.",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2024",
+  "scope": "Economies and world aggregate",
+  "kind": "estimated",
+  "limitations": [
+   "Access means electricity at home; it is not a measure of Internet use.",
+   "Modelled for economies without a recent survey."
+  ],
+  "verified": "Downloaded through the API on 2026-12-17 by the verifier; compared value by value with the UN SDG copy (research/part-08/verification.md).",
+  "verifiedBy": "compared with the UN SDG copy"
+ },
+ {
+  "id": "gsma-somic-2026",
+  "title": "The State of Mobile Internet Connectivity 2026 (report landing page)",
+  "publisher": "GSMA Intelligence",
+  "url": "https://www.gsmaintelligence.com/research/the-state-of-mobile-internet-connectivity-2026",
+  "published": "2026-09",
+  "retrieved": "2026-12-17",
+  "locator": "Page summary",
+  "values": [
+   {
+    "quantity": "Mobile internet users, world, end of 2025",
+    "value": 4.8,
+    "unit": "billion people",
+    "note": "'4.8 billion people (59% of the global population)'"
+   },
+   {
+    "quantity": "Usage gap, world, end of 2025",
+    "value": 38,
+    "unit": "percent of the global population",
+    "note": "'living within mobile broadband coverage but are not using it'"
+   },
+   {
+    "quantity": "Coverage gap, world, end of 2025",
+    "value": 3,
+    "unit": "percent of the global population",
+    "note": "'still not covered by mobile broadband'"
+   },
+   {
+    "quantity": "People who do not use mobile internet, end of 2025",
+    "value": 3.4,
+    "unit": "billion people",
+    "note": "'Around 3.4 billion'"
+   }
+  ],
+  "definition": "GSMA counts people who use mobile internet (press releases: on their own device). The usage gap is 'people who live within the footprint of a mobile broadband network but do not use mobile internet services' (as quoted by Nairametrics). Base: the whole population.",
+  "licence": "Copyright GSMA; the report needs a free account ('Create a free account or sign in to access and download this report'), which we did not create. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "End of 2025",
+  "scope": "World",
+  "kind": "modelled",
+  "limitations": [
+   "Not the same quantity as ITU's Internet users: mobile internet only, own device, different method and year. Never subtract or add it to ITU figures.",
+   "The full definitions and the coverage gap in people could not be read: gsma.com answered 403 and the report needs an account."
+  ],
+  "verified": "Page opened and read on 2026-12-17. gsma.com (SOMIC site, newsroom) answered 403 and was not used again.",
+  "license": "© GSMA; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-somic-2026-developingtelecoms",
+  "title": "GSMA warns rising smartphone costs could widen global AI divide",
+  "publisher": "Developing Telecoms (reporting GSMA's State of Mobile Internet Connectivity 2026)",
+  "url": "https://developingtelecoms.com/telecom-technology/60-consumer-ecosystems/20831-gsma-warns-rising-smartphone-costs-could-widen-global-ai-divide.html",
+  "published": "2026-09-15",
+  "retrieved": "2026-12-17",
+  "locator": "Article text",
+  "values": [
+   {
+    "quantity": "People within mobile broadband coverage who do not use mobile internet, end of 2025",
+    "value": 3.1,
+    "unit": "billion people",
+    "note": "'3.1 billion people remain offline despite living within mobile broadband coverage' (GSMA's wording 'offline' means: not using mobile internet)"
+   },
+   {
+    "quantity": "People using mobile internet on their own device",
+    "value": 4.8,
+    "unit": "billion people",
+    "note": ""
+   },
+   {
+    "quantity": "New mobile internet users in 2025 / 2024",
+    "value": "160 / 190",
+    "unit": "million people",
+    "note": ""
+   },
+   {
+    "quantity": "Entry-level handset, poorest 20 percent in LMICs / Sub-Saharan Africa, end of 2025",
+    "value": "44 / 76",
+    "unit": "percent of average monthly income",
+    "note": ""
+   },
+   {
+    "quantity": "People for whom devices would become affordable at a $30 / $20 entry price",
+    "value": "1.6 / 2.2",
+    "unit": "billion people",
+    "note": "'almost 1.6 billion additional people'; 'around 2.2 billion people'"
+   }
+  ],
+  "definition": null,
+  "licence": "Press article. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "End of 2025",
+  "scope": "World; low- and middle-income countries",
+  "kind": "calculated",
+  "limitations": [
+   "Secondary report of a press release that could not be read at gsma.com (403)."
+  ],
+  "verified": "Read on 2026-12-17; the same numbers appear in gsma-somic-2026-techtrends and gsma-somic-2026-euronews.",
+  "license": "All rights reserved (press); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-somic-2026-techtrends",
+  "title": "GSMA warns of AI divide as 3.4 billion remain offline",
+  "publisher": "TechTrends Kenya (reporting GSMA's State of Mobile Internet Connectivity 2026)",
+  "url": "https://techtrendske.co.ke/2026/09/17/gsma-warns-of-ai-divide-as-3-4-billion-remain-offline/",
+  "published": "2026-09-17",
+  "retrieved": "2026-12-17",
+  "locator": "Article text",
+  "values": [
+   {
+    "quantity": "People who do not use mobile internet, more than",
+    "value": 3.4,
+    "unit": "billion people",
+    "note": "'despite more than 90 percent of them already living within mobile broadband coverage'"
+   },
+   {
+    "quantity": "People within coverage who do not use mobile internet",
+    "value": 3.1,
+    "unit": "billion people",
+    "note": ""
+   },
+   {
+    "quantity": "Entry-level internet-enabled handset, poorest 20 percent, end of 2025",
+    "value": 44,
+    "unit": "percent of average monthly income",
+    "note": "'rising to 76 percent in Sub-Saharan Africa'"
+   },
+   {
+    "quantity": "Biggest barrier",
+    "value": "handset affordability",
+    "unit": "",
+    "note": "'handset affordability to be the single biggest barrier to mobile internet adoption'"
+   }
+  ],
+  "definition": null,
+  "licence": "Press article. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "End of 2025",
+  "scope": "World; LMICs",
+  "kind": "calculated",
+  "limitations": [
+   "Secondary report."
+  ],
+  "verified": "Read on 2026-12-17; agrees with gsma-somic-2026-developingtelecoms.",
+  "license": "All rights reserved (press); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-somic-2026-euronews",
+  "title": "Billions risk being locked out of the AI revolution due to smartphone costs",
+  "publisher": "Euronews (reporting GSMA's State of Mobile Internet Connectivity 2026)",
+  "url": "https://www.euronews.com/2026/09/16/billions-risk-being-locked-out-of-the-ai-revolution-due-to-smartphone-costs",
+  "published": "2026-09-16",
+  "retrieved": "2026-12-17",
+  "locator": "Article text",
+  "values": [
+   {
+    "quantity": "People who use mobile internet on their own device",
+    "value": 4.8,
+    "unit": "billion people",
+    "note": ""
+   },
+   {
+    "quantity": "Barriers named",
+    "value": "low literacy and digital skills, safety and security concerns, availability of relevant content and services",
+    "unit": "",
+    "note": "No percentages"
+   }
+  ],
+  "definition": null,
+  "licence": "Press article. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "End of 2025",
+  "scope": "World",
+  "kind": "calculated",
+  "limitations": [
+   "The article calls 3.4 billion 'the usage gap'; GSMA's own page gives the usage gap as 38 percent (about 3.1 billion). The article is not used for that number."
+  ],
+  "verified": "Read on 2026-12-17.",
+  "license": "All rights reserved (press); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-somic-2026-telefonica",
+  "title": "From Coverage to Usage: GSMA State of Mobile Connectivity 2026",
+  "publisher": "Telefonica (company blog summarising GSMA's report)",
+  "url": "https://www.telefonica.com/en/communication-room/blog/coverage-usage-gsma-state-mobile-connectivity-2026/",
+  "published": "2026-10-09",
+  "retrieved": "2026-12-17",
+  "locator": "Article text (page shows 09/10/2026, updated 15/10/2026)",
+  "values": [
+   {
+    "quantity": "Mobile internet users, end of 2025",
+    "value": 59,
+    "unit": "percent of the global population",
+    "note": ""
+   },
+   {
+    "quantity": "Usage gap, end of 2025",
+    "value": 38,
+    "unit": "percent of the global population",
+    "note": "'roughly 3.1 billion people'"
+   },
+   {
+    "quantity": "Coverage gap, end of 2025",
+    "value": 3,
+    "unit": "percent of the global population",
+    "note": ""
+   },
+   {
+    "quantity": "Sub-Saharan Africa: usage gap / coverage gap",
+    "value": "66 / 9",
+    "unit": "percent",
+    "note": "GSMA region"
+   },
+   {
+    "quantity": "Europe and Central Asia: usage gap / coverage gap",
+    "value": "21 / 1",
+    "unit": "percent",
+    "note": "GSMA region"
+   },
+   {
+    "quantity": "Disconnected people living in LMICs",
+    "value": 92,
+    "unit": "percent",
+    "note": ""
+   },
+   {
+    "quantity": "Women's share of the adult usage gap / rural adults less likely to be connected (LMICs)",
+    "value": "58 / 28",
+    "unit": "percent",
+    "note": ""
+   },
+   {
+    "quantity": "People in the usage gap who do not own a mobile device",
+    "value": 70,
+    "unit": "percent",
+    "note": "Only source for this figure; device type unclear"
+   }
+  ],
+  "definition": null,
+  "licence": "Company blog. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "End of 2025",
+  "scope": "World, GSMA regions, LMICs",
+  "kind": "modelled",
+  "limitations": [
+   "Secondary summary by an operator (a GSMA member). Use only where it agrees with gsma-somic-2026, or label as reported by Telefonica."
+  ],
+  "verified": "Read on 2026-12-17; world values agree with gsma-somic-2026.",
+  "license": "All rights reserved (company blog); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-somic-2026-nairametrics",
+  "title": "Nigeria accounts for 140 million mobile internet usage gap, GSMA says",
+  "publisher": "Nairametrics (reporting GSMA's State of Mobile Internet Connectivity 2026)",
+  "url": "https://nairametrics.com/2026/09/17/nigeria-accounts-for-140-million-mobile-internet-usage-gap-gsma-says/",
+  "published": "2026-09-17",
+  "retrieved": "2026-12-17",
+  "locator": "Article text",
+  "values": [
+   {
+    "quantity": "Usage gap, 2025: India / China / Nigeria / Pakistan",
+    "value": "710 / 200 / 140 / 140",
+    "unit": "million people",
+    "note": ""
+   },
+   {
+    "quantity": "People within coverage not using mobile internet, world, 2025",
+    "value": 3.1,
+    "unit": "billion people",
+    "note": ""
+   }
+  ],
+  "definition": "Quoted GSMA definition: 'people who live within the footprint of a mobile broadband network but do not use mobile internet services'.",
+  "licence": "Press article. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "2025",
+  "scope": "World and four countries",
+  "kind": "modelled",
+  "limitations": [
+   "Secondary report. Country usage gaps are GSMA's model, not ITU data, and must not be compared with ITU's offline counts."
+  ],
+  "verified": "Read on 2026-12-17.",
+  "license": "All rights reserved (press); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-somic-2025-press",
+  "title": "GSMA calls for renewed focus on closing the Usage Gap as more than 3 billion people remain offline (press release of 9 September 2025, reproduced 'Via GSMA')",
+  "publisher": "TelecomTV (reproducing a GSMA press release)",
+  "url": "https://www.telecomtv.com/content/access-evolution/gsma-calls-for-renewed-focus-on-closing-the-usage-gap-as-more-than-3-billion-people-remain-offline-53784/",
+  "published": "2025-09-09",
+  "retrieved": "2026-12-17",
+  "locator": "Press release text",
+  "values": [
+   {
+    "quantity": "People using mobile internet on their own device, 2024",
+    "value": 4.7,
+    "unit": "billion people",
+    "note": "58 percent of the world's population"
+   },
+   {
+    "quantity": "Usage gap, 2024",
+    "value": 3.1,
+    "unit": "billion people",
+    "note": "38 percent"
+   },
+   {
+    "quantity": "Coverage gap, 2024",
+    "value": 300,
+    "unit": "million people",
+    "note": "'around 300 million people (4% of the global population)'"
+   },
+   {
+    "quantity": "Entry-level device, LMICs: average / poorest 20 percent",
+    "value": "16 / 48",
+    "unit": "percent of monthly income",
+    "note": ""
+   },
+   {
+    "quantity": "Barriers named",
+    "value": "awareness; affordability (primarily of handsets); digital skills and literacy; lack of relevant content; security concerns; limited access to enablers such as consistent electricity",
+    "unit": "",
+    "note": "No percentages"
+   }
+  ],
+  "definition": null,
+  "licence": "Copyright GSMA (noted on the page). Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "End of 2024",
+  "scope": "World; LMICs",
+  "kind": "modelled",
+  "limitations": [
+   "Previous edition; for trend and context only."
+  ],
+  "verified": "Read on 2026-12-17.",
+  "license": "© GSMA; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "gsma-disability-gap-2026",
+  "title": "The Mobile Disability Gap Report 2026",
+  "publisher": "GSMA",
+  "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma_resources/the-mobile-disability-gap-report-2026/",
+  "published": "2026-12",
+  "retrieved": "2026-12-17",
+  "locator": "Search-engine excerpt of the landing page only",
+  "values": [
+   {
+    "quantity": "Low- and middle-income countries where persons with disabilities are significantly less likely to use mobile internet",
+    "value": "11 of 12",
+    "unit": "countries",
+    "note": "'in all but one of the 12 LMICs'"
+   },
+   {
+    "quantity": "Countries where the disability gap in mobile internet adoption is 50 percent or more",
+    "value": "more than half of the 12",
+    "unit": "",
+    "note": ""
+   }
+  ],
+  "definition": null,
+  "licence": "Copyright GSMA. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "Survey of 2025",
+  "scope": "12 LMICs",
+  "kind": "measured",
+  "limitations": [
+   "Not opened: gsma.com answered 403. Use only as qualitative context, or confirm in a browser first."
+  ],
+  "verified": "Search excerpt only.",
+  "license": "© GSMA; facts cited",
+  "verifiedBy": "search excerpt only"
+ },
+ {
+  "id": "tracking-sdg7-2026-seforall",
+  "title": "Tracking SDG7: The road to 2030 runs through 22 countries",
+  "publisher": "Sustainable Energy for All (on Tracking SDG7: The Energy Progress Report 2026 of IEA, IRENA, UNSD, World Bank and WHO)",
+  "url": "https://www.seforall.org/news/tracking-sdg7-the-road-to-2030-runs-through-22-countries",
+  "published": "2026-07-08",
+  "retrieved": "2026-12-17",
+  "locator": "Article text",
+  "values": [
+   {
+    "quantity": "People without electricity, 2024",
+    "value": 655,
+    "unit": "million people",
+    "note": "'leaving 655 million people still without power'"
+   },
+   {
+    "quantity": "People who gained access in 2024",
+    "value": 89,
+    "unit": "million people",
+    "note": ""
+   },
+   {
+    "quantity": "Countries that hold 80 percent of the gap",
+    "value": 22,
+    "unit": "countries",
+    "note": "19 of them in Africa"
+   },
+   {
+    "quantity": "Access in Sub-Saharan Africa, urban / rural",
+    "value": "83 / 33",
+    "unit": "percent",
+    "note": ""
+   }
+  ],
+  "definition": "SDG 7.1.1: share of the population with access to electricity.",
+  "licence": "News article. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "2024",
+  "scope": "World, Sub-Saharan Africa",
+  "kind": "estimated",
+  "limitations": [
+   "The report's own site (trackingsdg7.esmap.org) and iea.org answered 403 and were not used again."
+  ],
+  "verified": "Read on 2026-12-17; 655 million agrees with the country sum in country-electricity.csv.",
+  "license": "All rights reserved (news); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "worldbank-pr-sdg7-2026",
+  "title": "Press release on Tracking SDG 7: The Energy Progress Report 2026 ('accelerating universal energy access')",
+  "publisher": "World Bank",
+  "url": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access",
+  "published": "2026-06-16",
+  "retrieved": "2026-12-17",
+  "locator": "Press release text (the page text shows 24 June 2026)",
+  "values": [
+   {
+    "quantity": "Global access to electricity, 2024",
+    "value": 92,
+    "unit": "percent",
+    "note": "'In 2024, the global access rate stagnated at 92 per cent.'"
+   },
+   {
+    "quantity": "People without electricity in Sub-Saharan Africa",
+    "value": "over 560",
+    "unit": "million people",
+    "note": ""
+   },
+   {
+    "quantity": "People without clean cooking, world",
+    "value": "about 2",
+    "unit": "billion people",
+    "note": ""
+   }
+  ],
+  "definition": null,
+  "licence": "World Bank press release. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "2024",
+  "scope": "World, Sub-Saharan Africa",
+  "kind": "estimated",
+  "limitations": [
+   "Date shown on the page and in the URL differ."
+  ],
+  "verified": "Read on 2026-12-17.",
+  "license": "World Bank press release; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "who-disability-2026",
+  "title": "Disability (fact sheet)",
+  "publisher": "World Health Organization",
+  "url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+  "published": "2026-12-01",
+  "retrieved": "2026-12-17",
+  "locator": "Key facts",
+  "values": [
+   {
+    "quantity": "People who experience significant disability",
+    "value": 1.3,
+    "unit": "billion people",
+    "note": "'16% of the world's population, or 1 in 6 of us'"
+   }
+  ],
+  "definition": null,
+  "licence": "© WHO 2026. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "WHO estimate (from the Global report on health equity for persons with disabilities, 2022); no year on the page",
+  "scope": "World",
+  "kind": "estimated",
+  "limitations": [
+   "Not a count of people offline; no global estimate of Internet use by persons with disabilities exists in these sources."
+  ],
+  "verified": "Read on 2026-12-17.",
+  "license": "© WHO; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "unesco-literacy-2024",
+  "title": "International Literacy Day (UNESCO page)",
+  "publisher": "UNESCO",
+  "url": "https://www.unesco.org/en/days/literacy",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Page text",
+  "values": [
+   {
+    "quantity": "Youth and adults who lack basic literacy skills, 2024",
+    "value": 739,
+    "unit": "million people",
+    "note": "'at least 739 million youth and adults worldwide still lack basic literacy skills in 2024'"
+   }
+  ],
+  "definition": null,
+  "licence": "UNESCO page. Values cited as facts with attribution; the document itself is not copied.",
+  "redistributable": false,
+  "period": "2024",
+  "scope": "World",
+  "kind": "estimated",
+  "limitations": [
+   "Literacy, not digital skills. Must not be added to or subtracted from the people offline."
+  ],
+  "verified": "Read on 2026-12-17.",
+  "license": "© UNESCO; facts cited",
+  "verifiedBy": "read on page"
+ }
+]

@@ -23,7 +23,7 @@ The type of aircraft is invented. There is no name, logo or writing on any part.
 | Access point | 254 x 203 x 74 mm | published, see `aircraft-connectivity.md` |
 | Server, modem | 124 x 194 x 322 mm each | published standard box, see `aircraft-connectivity.md` |
 | Antenna power unit | 457 x 229 x 140 mm | published, see `aircraft-connectivity.md` |
-| Laptop, phone | as in `scripts/assets/build_devices.py` | `modelling-notes` of the home |
+| Laptop, phone | built by `scripts/assets/build_devices.py` | the same models as in the home |
 
 ## What we decided
 
@@ -35,8 +35,9 @@ The type of aircraft is invented. There is no name, logo or writing on any part.
   Six for the aircraft is our choice. Two of them are in this stretch.
 - **Trays under the floor.** Real cables run along floor beams. We take the beams above the rack away with the floor,
   so the cables lie on two short trays.
+- **Aisles.** They are 0.42 m wide between the armrests. That follows from the width of the seats and of the section.
 - **Rows.** Seats are 0.813 m apart, four thirds of the distance between frames. So the windows do not line up with
-  the rows, as in most real cabins.
+  the rows.
 
 ## What is simpler than in reality
 
@@ -45,7 +46,7 @@ The type of aircraft is invented. There is no name, logo or writing on any part.
 - The boxes in the racks are dummies. Real racks have more wires, labels and cooling pipes.
 - Ducts and wires above the ceiling follow straight lines.
 - Blankets have one film. Tapes, patches and labels are left out.
-- All seats are equal. Only the two groups beside the device have seams, belts and separate parts in the head rest.
+- All seats are equal. Only the two groups beside the device have seams and belts.
 - There are no people. A few pillows, blankets, books and bags say that the seats are used.
 
 ## Photographs
@@ -64,12 +65,51 @@ is part of the site.
 
 ## Rounds
 
-ROUNDS
+Each round: pictures of the four views, compared with the photographs above, then the list of what is weaker.
+
+1. Frames and beams were single surfaces and vanished from one side. Cushions were too dark. The weave looked like a
+   mosaic. The floor beams hid the rack, and a blanket hung in the air above it.
+2. Corners of the cushions folded over themselves. The back of the window panels came through the front as a ring.
+   The laptop could not be seen from outside. The head rests hung two centimetres in front of the backs.
+   The file was too large.
+3. The backs of the window seats cut four centimetres into the side wall, so the outer groups moved inwards and the
+   backs became narrower. The blankets ended above the floor of the bay and let light through. The table got shade below laptop and
+   phone.
+4. First pictures from the compressed file. The wall at the tail stood in the way of the lengthwise view. Stringers came
+   up to 5 mm through the shell above the windows; they now lie deeper.
+5. The same pictures again from the compressed file, and the check of the skin.
 
 ## Numbers
 
-NUMBERS
+| What | Value |
+| --- | --- |
+| Compressed file | 2,506,528 bytes |
+| Triangles with everything in the picture, all 13 rows included | 237,742; simpler levels 94,852 and 54,130 |
+| Parts | 48, with their simpler levels 111 objects |
+| Materials | 5: painted parts, cloth, blankets, clear pane, display of the phone |
+| One group of three seats | 2,422, 1,006 and 382 triangles; the near one 10,990 |
+| Largest texture | 512 pixels |
+
+Checked against the shell of `aircraft.glb` as it was on 2026-12-17: closed, every part lies at least 3.8 mm inside the
+skin. Only the four cables reach it, at their passages below the radome. The shell is a mesh and lies up to 11 mm inside the
+true curve, so a coarser shell needs this check again.
+
+## For the engine
+
+- `cuts` run on one opening, `wide` on a second one. `seats-hatch` is not an object: it stands for the places in
+  `hatch.seats`. When all seats are shown, the hatch is closed again, see `hatch.rule`.
+- The compressed file keeps an offset and a scale in every node. They must be applied before a part is moved.
+- Faces are seen from one side only, except the curtains, which are drawn twice.
+- `seat-group-near` leaves out the table of the window seat. `table-open` and `table-closed` stand there.
+- A level that would save little was left out. The next finer one takes its place.
+- The front wall of the opening belongs to `aircraft`. It hides the seats in front of x = -6.245. For more than the
+  117 seats of this stretch, hide the aircraft and draw `cabin-beyond`, see `wideRule`.
+- The lights along the bins are only bright paint. They need light from the scene to look lit.
 
 ## Still weak
 
-WEAK
+- The window seats have about the same shade as the rest. Real windows make one side of the cabin far brighter.
+- Frames look clean: no clips, no rivets, no fasteners on the beams.
+- The many frames cut the view of the seats from outside.
+- Cloth and leather have no wear. Seats are copies of each other.
+- The shade is stored at the corners of the triangles. On large panels it is soft, and small contact shadows are missing.

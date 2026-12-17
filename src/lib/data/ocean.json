@@ -167,7 +167,7 @@
 			]
 		},
 		"depth": {
-			"value": 4701,
+			"value": 5376,
 			"unit": "meter",
 			"digits": -2,
 			"scale": 1,
@@ -182,7 +182,7 @@
 			]
 		},
 		"distance": {
-			"value": 1362.2,
+			"value": 1120,
 			"unit": "kilometer",
 			"digits": -1,
 			"scale": 1,
@@ -197,7 +197,7 @@
 			]
 		},
 		"compression": {
-			"value": 13.946234,
+			"value": 14.319276,
 			"unit": "count",
 			"digits": 0,
 			"scale": 1,
@@ -723,6 +723,36 @@
 			],
 			"scenes": []
 		},
+		"amplifier-length": {
+			"value": 3,
+			"unit": "meter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig25"
+			],
+			"records": [
+				"cable:fiber.amplifierHousing.length"
+			],
+			"scenes": []
+		},
+		"amplifier-width": {
+			"value": 314,
+			"unit": "millimeter",
+			"digits": 0,
+			"scale": 1,
+			"kind": "published",
+			"date": "2009",
+			"sources": [
+				"icpc-unep-2009-fig25"
+			],
+			"records": [
+				"cable:fiber.amplifierHousing.diameter"
+			],
+			"scenes": []
+		},
 		"systems": {
 			"value": 523,
 			"unit": "count",
@@ -851,7 +881,7 @@
 			"scenes": []
 		},
 		"map-systems": {
-			"value": 591,
+			"value": 593,
 			"unit": "count",
 			"digits": 0,
 			"scale": 1,
@@ -862,7 +892,7 @@
 			"scenes": []
 		},
 		"map-length": {
-			"value": 1286906,
+			"value": 1287608,
 			"unit": "kilometer",
 			"digits": -4,
 			"scale": 1,
@@ -873,7 +903,7 @@
 			"scenes": []
 		},
 		"map-share": {
-			"value": 81.6917716348,
+			"value": 81.7363340377,
 			"unit": "percent",
 			"digits": 0,
 			"scale": 1,
@@ -920,6 +950,22 @@
 		"record-over-equator": {
 			"value": 12.2894096339,
 			"unit": "percent",
+			"digits": 0,
+			"scale": 1,
+			"kind": "calculation",
+			"date": "2021-09-28; repeated 2025-11-17",
+			"sources": [
+				"epsg-7030",
+				"meta-2025"
+			],
+			"records": [
+				"records:lengths.2africa-complete"
+			],
+			"scenes": []
+		},
+		"record-more": {
+			"value": 4924.983,
+			"unit": "kilometer",
 			"digits": 0,
 			"scale": 1,
 			"kind": "calculation",

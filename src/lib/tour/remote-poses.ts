@@ -32,7 +32,7 @@ import {
 	SITES
 } from '../remote/places';
 import { SEAM, seamPose } from '../remote/seam';
-import { COAST_AT, lostAt, towerTop } from '../remote/towers';
+import { COAST_AT, lostAt, REACH, towerFrame, TOWERS, towerTop } from '../remote/towers';
 import {
 	type Aim,
 	around,
@@ -58,8 +58,6 @@ export type RemoteStepId =
 	| 'relay'
 	| 'gateway'
 	| 'distance'
-	| 'sharing'
-	| 'equipment'
 	| 'adrift'
 	| 'mountains'
 	| 'ice'
@@ -159,8 +157,8 @@ function frameAt(at: Vector3) {
 
 // ── Cameras that belong to a thing ──────────────────────────────────────────
 
-/** The two satellites that can be looked at from close by, besides the places. */
-export type Thing = PlaceId | 'high' | 'low';
+/** The two satellites and the tower that can be looked at from close by, besides the places. */
+export type Thing = PlaceId | 'high' | 'low' | 'tower';
 
 /** Index of the low satellite that is shown: it serves the second aircraft. */
 const lowOne = (orbit: number) => servedBy('second', orbit)[0] ?? 0;
@@ -187,6 +185,10 @@ export function axesOf(thing: Thing, clock: number): { origin: Vector3; quat: Qu
 			quat: new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(ahead, up, right)),
 			bearing: Math.atan2(ahead.dot(east), ahead.dot(north)) / DEG
 		};
+	}
+	if (thing === 'tower') {
+		const { origin, quat } = towerFrame(0);
+		return { origin, quat, bearing: 90 };
 	}
 	if (isVehicle(thing)) return { ...attitudeOf(thing, clock), bearing: bearingOf(thing, clock) };
 	const { origin, quat } = frameOf(thing);
@@ -215,10 +217,10 @@ const onThing =
 		thing: Thing,
 		take: Take,
 		clock: (t: number) => number = () => 0,
-		lens: (t: number) => number = () => 1
+		lens: (t: number, frame: Frame) => number = () => 1
 	): Rig =>
 	(t, frame) =>
-		standAt(thing, clock(t), take.at(t, frame), lens(t));
+		standAt(thing, clock(t), take.at(t, frame), lens(t, frame));
 
 /** The bearing and the elevation at which somebody stands who looks from one point at another. */
 export function from(eye: Triple, at: Triple): { az: number; el: number } {
@@ -247,14 +249,6 @@ const stationed =
 export function inRoom(frame: Frame, room: Room = roomBeside(frame)): { shiftX: number; shiftY: number } {
 	return { shiftX: (room.left + room.right) / 2 - 0.5, shiftY: 0.5 - (room.top + room.bottom) / 2 };
 }
-
-/** The same picture through a wider lens: nearer by as much as the view is wider. */
-const through =
-	(aim: Aim, lens: number) =>
-	(frame: Frame): Shot => {
-		const shot = frameShot(frame, aim);
-		return { ...shot, dist: shot.dist * lens };
-	};
 
 // ── Cameras over the ground ─────────────────────────────────────────────────
 
@@ -333,8 +327,10 @@ export interface Flight {
 	readonly rho?: number;
 	/** Degrees by which the camera looks further down in the middle of the way. */
 	readonly lift?: number;
-	/** When the turning and the sinking of the camera begin and end, as shares of the flight. */
+	/** When the turning and the sinking of the camera begin and end, as shares of the time. */
 	readonly turn?: readonly [number, number];
+	/** How much longer the flight stays where it is highest. */
+	readonly linger?: number;
 	/** Takes the long way round when the camera turns. */
 	readonly round?: boolean;
 }
@@ -352,19 +348,50 @@ export interface Course extends Rig {
 	share(t: number, frame: Frame): number;
 }
 
+/** Share of a flight in which it gets going, and in which it comes to rest. */
+const SOFT = 0.36;
+
+/** Where on a path of `zoomPath` the camera is furthest away, as a share of it. */
+function highest(separation: number, d0: number, d1: number, rho: number): number {
+	if (separation < 1) return -1;
+	const r2 = rho * rho;
+	const common = (r2 * separation) ** 2;
+	const start = -Math.asinh(((d1 - d0) * (d1 + d0) + common) / (2 * d0 * r2 * separation));
+	const end = -Math.asinh(((d1 - d0) * (d1 + d0) - common) / (2 * d1 * r2 * separation));
+	return -start / (end - start);
+}
+
+/**
+ * Progress of a flight that takes more time where it is highest. There the globe turns below the
+ * camera, and that is what one wants to see; the long way through the air tells nothing.
+ */
+function lingering(k: number, top: number, more: number, width = 0.07): number {
+	if (k <= 0 || k >= 1 || top < 0.1 || top > 0.9) return saturate(k);
+	const time = (e: number) => e + more * width * (Math.atan((e - top) / width) + Math.atan(top / width));
+	const goal = k * time(1);
+	let [low, high] = [0, 1];
+	for (let i = 0; i < 48; i++) {
+		const middle = (low + high) / 2;
+		if (time(middle) < goal) low = middle;
+		else high = middle;
+	}
+	return (low + high) / 2;
+}
+
 /**
  * From one camera to another. Both may go on moving: the flight leaves the first one gently and
  * joins the second one gently, so that neither has to stop for it.
  */
 export function fly(a: Rig, b: Rig, f: Flight): Course {
-	const { way, rho = way === 'beam' ? 1.62 : 1.35, lift = 0, turn = [0, 1], round = false } = f;
-	const progress = (t: number) => easeInOut((t - f.from) / (f.to - f.from));
+	const { way, rho = way === 'beam' ? 1.62 : 1.35, lift = 0, turn = [0, 1], linger = 1, round = false } = f;
+	const progress = (t: number) => ran((t - f.from) / (f.to - f.from), 0, 1, SOFT) / (1 - SOFT);
 	const between = (t: number, frame: Frame) => {
-		const [A, B, e] = [a(t, frame), b(t, frame), progress(t)];
+		const [A, B] = [a(t, frame), b(t, frame)];
 		_a.copy(A.at).multiplyScalar(EARTH_RADIUS + A.up);
 		_b.copy(B.at).multiplyScalar(EARTH_RADIUS + B.up);
 		const angle = Math.atan2(new Vector3().crossVectors(A.at, B.at).length(), A.at.dot(B.at));
 		const apart = way === 'beam' ? _a.distanceTo(_b) : Math.hypot(angle * EARTH_RADIUS, A.up - B.up);
+		const e = lingering(progress(t), highest(apart, A.dist, B.dist, rho), linger);
 		const path = zoomPath(apart, A.dist, B.dist, e, rho);
 		return { A, B, e, angle, path, left: apart > 1e-6 ? path.remaining / apart : 1 - e };
 	};
@@ -372,11 +399,13 @@ export function fly(a: Rig, b: Rig, f: Flight): Course {
 		if (t <= f.from) return a(t, frame);
 		if (t >= f.to) return b(t, frame);
 		const { A, B, e, angle, path, left } = between(t, frame);
-		const q = smoothstep(turn[0], turn[1], e);
+		// The way is covered mostly in the middle of the time; turning is spread over all of it.
+		const u = (t - f.from) / (f.to - f.from);
+		const q = smoothstep(turn[0], turn[1], u);
 		const rest = {
 			dist: path.dist,
 			az: A.az + turned(A.az, B.az, round) * q,
-			el: lerp(A.el, B.el, q) + lift * Math.sin(Math.PI * e) ** 2,
+			el: lerp(A.el, B.el, q) + lift * Math.sin(Math.PI * u) ** 2,
 			shiftX: lerp(A.shiftX, B.shiftX, e),
 			shiftY: lerp(A.shiftY, B.shiftY, e),
 			lens: Math.exp(lerp(Math.log(A.lens), Math.log(B.lens), e)),
@@ -414,89 +443,109 @@ export function ran(t: number, from: number, to: number, soft = 1.6): number {
 
 /** When things happen, in seconds of each step. */
 export const BEATS = {
-	aloft: { fly: [0.9, 10], beside: 17, window: 24.2, end: 24.8 },
+	aloft: { fly: [0.9, 9], beside: 16.6, window: 24, end: 24.6 },
 	onboard: {
-		inside: 4.6,
-		message: 5.6,
-		open: [7.2, 12.6],
-		leave: 9.2,
-		wide: 12.4,
+		inside: 4.4,
+		/** The phone is close, and the message goes off. */
+		message: 5.8,
+		open: [7, 12.8],
+		leave: 9.4,
+		wide: 12.6,
 		/** The signal at the access point, the server, the modem, the crown. */
 		access: [12.6, 14.2],
 		server: [16, 17.2],
 		modem: [18.2, 19.4],
 		climb: 21.1,
 		crown: 23.2,
+		/** The fuselage is whole again before the next step begins. */
+		close: [21.6, 23.9],
 		end: 24.4
 	},
-	radome: { close: [0.3, 2.6], open: [3, 8.6], climb: [13.4, 18.6], end: 22.4 },
+	radome: { open: [1.6, 7.2], climb: [12, 17.2], end: 20.6 },
 	towers: {
-		close: [0.2, 2.4],
-		fly: [0.9, 7.8],
-		belly: 13.6,
-		out: [16.8, 20.6],
-		/** The flight to the coast and beyond it, many times faster than life. */
-		fast: [19.6, 27.6],
-		end: 31
+		close: [0.1, 1.9],
+		/** Only skin fills the window, and the aircraft becomes the one over land. */
+		cut: 3.2,
+		belly: 4.5,
+		/** Down along the link to the tower. */
+		down: [5.4, 9.5],
+		up: [12.4, 15.6],
+		/** The flight from tower to tower and beyond the coast, many times faster than life. */
+		fast: [13.9, 20.2],
+		alone: [17.8, 22.7],
+		end: 23.4
 	},
 	relay: {
-		fly: [0.5, 6],
-		rise: [8, 11.6],
-		signal: 13,
-		follow: [13.6, 21.8],
-		through: [21.6, 23.2],
-		end: 27.4
+		fly: [0.4, 4.9],
+		/** There is nothing but the sky behind the aircraft, and it is the one over the Pacific again. */
+		cut: 5.2,
+		rise: [7.2, 9.4],
+		signal: 9.8,
+		follow: [11.8, 19.6],
+		through: [19.4, 21],
+		end: 25
 	},
 	gateway: {
-		fly: [0.5, 8.4],
-		site: [8.6, 11.2],
-		land: [11.6, 15.8],
+		fly: [0.5, 7.6],
+		site: [7.8, 10.2],
+		land: [10.4, 14.6],
 		/** The answer: back over land and through space, and then on board to the phone. */
-		answer: [16.4, 22],
-		device: [16.4, 22.4],
-		delivered: 23.5,
-		out: [23.8, 29.8],
-		end: 31
+		answer: [15.2, 20.2],
+		device: [15.2, 20.8],
+		delivered: 21.8,
+		out: [22.8, 27.6],
+		/** One light goes the whole way once more, from name to name. */
+		again: [27.4, 30],
+		end: 30.4
 	},
 	distance: {
-		near: [0.4, 5.4],
-		orbits: 8,
-		out: [11.4, 16.4],
-		race: 17.6,
-		dive: [28.4, 33.4],
-		end: 35.2
+		near: [0.4, 4.8],
+		orbits: 7.8,
+		race: 8.8,
+		out: [12.4, 17],
+		dive: [28, 32.2],
+		end: 33.8
 	},
-	sharing: { wide: [0.4, 4], flow: 2.8, end: 28 },
-	equipment: {
-		fly: [0.4, 6.4],
-		flat: 9.4,
-		openFlat: [8, 11.4],
-		back: [14.8, 20],
-		openSteered: [18.8, 22],
-		end: 29
+	adrift: {
+		/** From the phone back out of the cabin, and the fuselage closes behind. */
+		out: [0.4, 4.2],
+		close: [1.5, 3.8],
+		sink: [4.4, 12],
+		ship: [13.8, 21],
+		terminal: 24.6,
+		lift: [25, 27],
+		signal: 27,
+		end: 29.6
 	},
-	adrift: { let: [0.8, 4.4], sink: [3.2, 13], ship: [14.6, 21.6], terminal: 25.4, signal: 26.4, end: 30 },
 	mountains: {
-		rise: [0.4, 7.2],
-		down: [7.8, 14.6],
-		plateau: 18,
-		cabin: 21.2,
-		terminal: 24.4,
-		house: [24.6, 26.6],
-		inside: 28.4,
-		end: 30
+		rise: [0.4, 6.2],
+		down: [6.6, 12.2],
+		plateau: 13.8,
+		cabin: 16,
+		terminal: 20.8,
+		house: [21, 22.8],
+		inside: 24.4,
+		end: 26
 	},
-	ice: { fly: [0.5, 9.4], plain: 10.4, station: 16, antenna: 19.6, end: 22.4 },
-	together: { fly: [0.5, 8.6], links: 8, satellites: 10.4, gateways: 12.8, fibre: 15, cables: 17, end: 25.6 },
-	lookup: { fly: [0.5, 6], scene: [3.4, 5.4], follow: [15.6, 24.4], swarm: [16.4, 24], end: 29 }
+	ice: { fly: [0.4, 9.4], plain: 9.8, station: 13.8, antenna: 17.8, end: 20.6 },
+	together: {
+		fly: [0.5, 7.6],
+		links: 6.8,
+		satellites: 8.2,
+		cables: 9.6,
+		fibre: 12.4,
+		gateways: 12.4,
+		end: 18.6
+	},
+	lookup: { fly: [0.5, 5.6], scene: [3.2, 5.2], follow: [14.8, 22.8], swarm: [15.6, 22.6], end: 26.6 }
 } as const;
 
 /** How fast the last step shows the satellites. */
 export const LAPSE = SCENE.lapse;
-/** Seconds that the aircraft over land has flown when we meet it, shortly before another tower takes over. */
-const MEET = 178;
+/** Seconds that the aircraft over land has flown when we meet it, half an hour's drive from a tower. */
+const MEET = 4;
 /** And when nothing is in reach any more. */
-const GONE = Math.ceil(lostAt()) + 48;
+const GONE = Math.ceil(lostAt()) + 64;
 
 /** Seconds of flight that each step adds for the first aircraft, so that it never stands where it was. */
 const flights = {
@@ -504,8 +553,6 @@ const flights = {
 	onboard: (t: number) => ran(t, BEATS.onboard.wide - 2, BEATS.onboard.end - 0.2),
 	radome: (t: number) => ran(t, 1, BEATS.radome.end - 0.2),
 	relay: (t: number) => ran(t, BEATS.relay.fly[1] - 2, BEATS.relay.end - 0.2),
-	sharing: (t: number) => ran(t, 1.4, BEATS.sharing.end - 0.2),
-	equipment: (t: number) => ran(t, BEATS.equipment.back[1] - 2, BEATS.equipment.end - 0.2),
 	adrift: (t: number) => ran(t, 1, BEATS.adrift.end - 0.2)
 };
 const until = (id: keyof typeof flights) => flights[id](BEATS[id].end);
@@ -514,17 +561,21 @@ const START = (() => {
 	const radome = onboard + until('onboard');
 	const towers = radome + until('radome');
 	const gateway = towers + until('relay');
-	const equipment = gateway + until('sharing');
-	const adrift = equipment + until('equipment');
-	return { onboard, radome, towers, gateway, equipment, adrift, mountains: adrift + until('adrift') };
+	return { onboard, radome, towers, gateway, mountains: gateway + until('adrift') };
 })();
 
-/** Moments at which one aircraft is out of sight and the other one not there yet. */
-export const CHANGES = {
-	/** In the towers step, from the first aircraft to the one over land; in the relay step, back. */
-	towers: (BEATS.towers.fly[0] + BEATS.towers.fly[1]) / 2,
-	relay: (BEATS.relay.fly[0] + BEATS.relay.fly[1]) / 2
-} as const;
+/**
+ * Moments at which one aircraft takes the place of another in the same picture. In the towers step
+ * only the skin of the fuselage fills the window then; in the relay step there is only the sky
+ * around it, seen from below.
+ */
+export const CHANGES = { towers: BEATS.towers.cut, relay: BEATS.relay.cut } as const;
+
+/**
+ * In the view of the whole Earth the first aircraft is farther west on its way than in its own scenes,
+ * so that it does not stand where the ship is.
+ */
+const FARTHER_WEST = -9000;
 
 /** The clock `flown` of every step. */
 export const FLOWN: Record<RemoteStepId, (t: number) => number> = {
@@ -534,20 +585,18 @@ export const FLOWN: Record<RemoteStepId, (t: number) => number> = {
 	towers(t) {
 		if (t < CHANGES.towers) return START.towers;
 		const { fast, end } = BEATS.towers;
-		const real = MEET + ran(t, CHANGES.towers, end - 0.2);
-		const rest = GONE - (MEET + ran(end, CHANGES.towers, end - 0.2));
+		const real = MEET + ran(t, CHANGES.towers - 1, end - 0.2);
+		const rest = GONE - (MEET + ran(end, CHANGES.towers - 1, end - 0.2));
 		return real + rest * easeInOut((t - fast[0]) / (fast[1] - fast[0]));
 	},
-	relay: (t) => (t < CHANGES.relay ? GONE : START.towers + flights.relay(t)),
+	relay: (t) => (t < CHANGES.relay ? GONE + ran(t, 0.4, 30) : START.towers + flights.relay(t)),
 	gateway: () => START.gateway,
 	distance: () => START.gateway,
-	sharing: (t) => START.gateway + flights.sharing(t),
-	equipment: (t) => START.equipment + flights.equipment(t),
-	adrift: (t) => START.adrift + flights.adrift(t),
+	adrift: (t) => START.gateway + flights.adrift(t),
 	mountains: () => START.mountains,
 	ice: () => START.mountains,
-	together: () => START.mountains,
-	lookup: () => START.mountains
+	together: (t) => (t < BEATS.together.links - 2 ? START.mountains : FARTHER_WEST),
+	lookup: () => FARTHER_WEST
 };
 
 /**
@@ -563,9 +612,6 @@ const liveFrom = (() => {
 	return starts;
 })();
 const live = (id: (typeof LIVE)[number]) => (t: number) => liveFrom[id] + ran(t, 0.4, BEATS[id].end - 0.2);
-/** The second aircraft is left behind half way through the flight back to the first one. */
-export const LEFT_BEHIND = (BEATS.equipment.back[0] + BEATS.equipment.back[1]) / 2;
-
 export const ORBIT: Record<RemoteStepId, (t: number) => number> = {
 	aloft: () => SCENE.race,
 	onboard: () => SCENE.race,
@@ -574,10 +620,8 @@ export const ORBIT: Record<RemoteStepId, (t: number) => number> = {
 	relay: () => SCENE.race,
 	gateway: () => SCENE.race,
 	distance: () => SCENE.race,
-	sharing: () => SCENE.race,
-	equipment: (t) =>
-		t < LEFT_BEHIND ? SCENE.race + ran(t, BEATS.equipment.fly[1] - 2, LEFT_BEHIND) : liveFrom.mountains,
-	adrift: () => liveFrom.mountains,
+	// The satellites of before have gone when it changes.
+	adrift: (t) => (t < 1.2 ? SCENE.race : liveFrom.mountains),
 	mountains: live('mountains'),
 	ice: live('ice'),
 	together: live('together'),
@@ -620,19 +664,20 @@ const RADOME: Aim = { points: crown(1.5, -0.1, 0.7, 0.6), az: 132, el: 16 };
 export const LAYERS: Aim = { points: crown(1.3, -0.15, 2.85, 0.62), az: 132, el: 13 };
 
 const DEVICE: Triple = [-10.14, 0.42, 2.42];
-const PHONE = triple(aircabin.device.phone.at);
 const ACCESS = triple(aircabin.places['access-point'][0]!);
 const RACK = triple(aircabin.equipment.rack.at);
+/** Middle of the screen of the phone. */
+const SCREEN: Triple = [-10.15, 0.37, 2.294];
 
-/** The phone seen from outside while the side of the aircraft is open. */
-const PHONE_OUTSIDE: Aim = {
-	points: around([-10.13, 0.46, 2.42], 0.42, 0.26, 0.3),
-	az: 186,
-	el: 27,
-	tall: { points: around([-10.13, 0.46, 2.42], 0.36, 0.26, 0.3) }
+/** The phone over the shoulder of its owner, through the open side of the aircraft. */
+const PHONE: Aim = {
+	points: around(SCREEN, 0.12, 0.02, 0.1),
+	az: 250,
+	el: 54,
+	tall: { points: around(SCREEN, 0.11, 0.02, 0.07) }
 };
 
-const first = (id: keyof typeof FLOWN, shots: Take, lens?: (t: number) => number): Rig =>
+const first = (id: keyof typeof FLOWN, shots: Take, lens?: (t: number, frame: Frame) => number): Rig =>
 	onThing('first', shots, FLOWN[id], lens);
 
 // ── 1 to 3: to the aircraft, into it, and to its antenna ────────────────────
@@ -653,32 +698,41 @@ const aloft = (() => {
 	return fly(seam, first('aloft', beyond), { from: way[0], to: way[1], way: 'arc', turn: [0.25, 0.95] });
 })();
 
-/** What a passenger sees: the laptop and the phone on the table. */
-const SEAT = { eye: [-10.52, 0.95, 1.93], at: [-10.09, 0.47, 2.5] } as const satisfies Record<string, Triple>;
+/** What a passenger sees: the laptop and the phone on the table, and then the phone. */
+const SEAT = { eye: [-10.58, 0.98, 2.0], at: [-10.07, 0.45, 2.42] } as const satisfies Record<string, Triple>;
+const HAND = { eye: [-10.49, 0.83, 2.08], at: [-10.14, 0.385, 2.31] } as const satisfies Record<
+	string,
+	Triple
+>;
 
 const onboard = (() => {
 	const b = BEATS.onboard;
-	const WIDE = 0.6;
-	const lens = track([
-		[0.4, 1],
-		[b.inside - 0.6, WIDE],
-		[b.leave, WIDE],
-		[b.wide, 1]
-	]);
+	// On a tall screen the laptop only fits into a still wider view.
+	const [wide, tall] = [0.6, 0.44].map((least) =>
+		track([
+			[0.4, 1],
+			[b.inside - 0.6, least],
+			[b.leave, least],
+			[b.wide, 1]
+		])
+	);
 	const open: Aim = {
 		points: [[-15.5, 2.6, 2.2], [-5, 3.3, 0.5], [-6, -1.5, 2], [-14.5, -0.3, 2.8], ACCESS, DEVICE],
-		...from([-4.6, 6.9, 10.2], [-10.4, 0.25, 0.3])
+		...from([-4.6, 6.9, 10.2], [-10.4, 0.25, 0.3]),
+		tall: { points: [[-12, 1.8, 2.2], [-5.6, 3.2, 0.5], [-6.2, -1.5, 2], ACCESS, DEVICE] }
 	};
 	const shots = take(b.end, [
 		{ t: HOLD, show: WINDOW },
 		// Through the window, and into the place of the passenger.
 		{ t: 2.1, show: stationed([-10.215, 0.8, 2.98], [-10.15, 0.5, 2.3]), walk: true },
-		{ t: 2.75, show: stationed([-10.222, 0.86, 2.6], [-10.06, 0.4, 2.3]), walk: true },
-		{ t: 3.5, show: stationed([-10.3, 0.97, 2.22], [-10.02, 0.44, 2.4]), walk: true },
+		{ t: 2.8, show: stationed([-10.225, 0.9, 2.62], [-10.03, 0.42, 2.34]), walk: true },
+		{ t: 3.6, show: stationed([-10.36, 1.02, 2.24], [-10.04, 0.42, 2.37]), walk: true },
 		{ t: b.inside, show: stationed(SEAT.eye, SEAT.at), walk: true },
-		{ t: b.leave - 1.2, show: stationed([-10.5, 0.93, 1.96], SEAT.at), walk: true },
-		// Out again through the open side.
-		{ t: b.leave + 0.9, show: stationed([-10.5, 1.7, 5], [-9.7, 0.9, 1.9]), walk: true },
+		{ t: b.message, show: stationed(HAND.eye, HAND.at), walk: true },
+		{ t: b.leave - 1.5, show: stationed(HAND.eye, HAND.at), walk: true },
+		// Out again through the open side, looking back at the phone.
+		{ t: b.leave - 0.1, show: stationed([-10.64, 1.25, 2.95], [-10.1, 0.42, 2.3]), walk: true },
+		{ t: b.leave + 1.2, show: stationed([-10.4, 2.1, 5.2], [-9.95, 0.7, 2]), walk: true },
 		{ t: b.wide, show: open },
 		{ t: b.access[1], show: { ...open, far: 0.93 } },
 		{
@@ -700,7 +754,7 @@ const onboard = (() => {
 		{ t: b.crown, show: RADOME },
 		{ t: b.end, show: RADOME }
 	]);
-	return first('onboard', shots, lens);
+	return first('onboard', shots, (t, frame) => (frame.portrait ? tall : wide)!(t));
 })();
 
 const radome = (() => {
@@ -711,9 +765,9 @@ const radome = (() => {
 			{ t: HOLD, show: RADOME },
 			{ t: b.open[0], show: { ...RADOME, far: 0.96 } },
 			{ t: b.open[1] - 1.8, show: LAYERS },
-			{ t: 12.6, show: { ...LAYERS, az: 126 } },
-			{ t: 16, show: { points: crown(0.95, 0.85, 2.0, 0.6), az: 121, el: 14 } },
-			{ t: 18.4, show: { points: crown(0.95, 0.85, 2.0, 0.6), az: 119, el: 14 } },
+			{ t: b.climb[0] - 0.6, show: { ...LAYERS, az: 128 } },
+			{ t: b.climb[1] - 1.8, show: { points: crown(0.95, 0.85, 2.0, 0.6), az: 123, el: 14 } },
+			{ t: b.climb[1] + 0.2, show: { points: crown(0.95, 0.85, 2.0, 0.6), az: 120, el: 14 } },
 			{ t: b.end - 1.2, show: { ...LAYERS, az: 116 } },
 			{ t: b.end, show: { ...LAYERS, az: 116 } }
 		])
@@ -722,39 +776,82 @@ const radome = (() => {
 
 // ── 4: an aircraft over land ────────────────────────────────────────────────
 
-/** The towers, the coast, and where the last tower is lost. */
-function coast(frame: Frame): Stand {
-	const points = [
-		positionOf('overland', 0),
-		towerTop(0),
-		towerTop(2),
-		positionOf('overland', COAST_AT),
-		positionOf('overland', GONE)
-	];
-	return sightOf(frame, { points, az: 186, el: 56, far: frame.portrait ? 1.04 : 1.12 });
-}
+/** Points all round a tower, where its reach ends. */
+const reachOf = (i: number) =>
+	Array.from({ length: 8 }, (_, k) => {
+		const { origin, east, north } = towerFrame(i);
+		const a = (k / 8) * 2 * Math.PI;
+		return origin
+			.clone()
+			.addScaledVector(east, Math.cos(a) * REACH)
+			.addScaledVector(north, Math.sin(a) * REACH)
+			.setLength(EARTH_RADIUS);
+	});
+
+/** The towers with the reach of each, the coast, and where the last one is lost. A tall map has the sea above. */
+const coast = (frame: Frame): Stand =>
+	sightOf(frame, {
+		points: [...TOWERS.flatMap((_, i) => reachOf(i)), positionOf('overland', GONE)],
+		az: frame.portrait ? 112 : 186,
+		el: frame.portrait ? 64 : 58,
+		far: 1.02
+	});
+/** The aircraft alone over the sea, with the last tower behind it. */
+const alone = (frame: Frame): Stand =>
+	sightOf(frame, {
+		points: [towerTop(2), positionOf('overland', COAST_AT), positionOf('overland', GONE + 500)],
+		az: frame.portrait ? 112 : 186,
+		el: frame.portrait ? 62 : 54,
+		far: frame.portrait ? 1.3 : 1.3
+	});
+
+const BLADE = triple(aircraft.antennas.find((a) => a.name === 'ground-aft')!.at);
+/** A camera on the port side, whose bearings count on from those of the roof without going all the way round. */
+const toPort =
+	(eye: Triple, at: Triple) =>
+	(frame: Frame): Shot => {
+		const shot = stationed(eye, at)(frame);
+		return { ...shot, az: shot.az > 180 ? shot.az - 360 : shot.az };
+	};
+/** The panels of the tower against the sky, with the tower for phones behind it. */
+const MAST: Aim = {
+	points: around([0, 25.5, 0], 2.6, 8.5, 2.6),
+	az: 140,
+	el: 3,
+	tall: { points: around([0, 26.5, 0], 2.2, 7.5, 2.2), az: 146, el: 5 }
+};
 
 const towers = (() => {
 	const b = BEATS.towers;
-	const belly = triple(aircraft.antennas.find((a) => a.name === 'ground-fore')!.at);
-	const below = take(b.end, [
-		{ t: HOLD, show: { points: WHOLE, az: 124, el: -4, far: 1.5 } },
-		{ t: b.fly[1] - 0.8, show: { points: WHOLE, az: 124, el: -4, far: 1.5 } },
-		{ t: b.fly[1] + 3, show: { points: WHOLE, az: 136, el: -6, far: 1 } },
-		{ t: b.belly, show: { points: around([belly[0], -3.06, 0], 0.62, 0.34, 0.2), az: 190, el: -5 } },
-		{ t: b.end, show: { points: around([belly[0], -3.06, 0], 0.56, 0.3, 0.2), az: 197, el: -5 } }
+	const shots = take(b.end, [
+		{ t: HOLD, show: { ...LAYERS, az: 116 } },
+		// Over the roof, down the port side behind the wing, and below the belly.
+		{ t: 0.9, show: { ...LAYERS, az: 112 } },
+		{ t: 1.9, show: toPort([-1.6, 6.6, -5.4], [-6.6, 2.7, -1.2]), walk: true },
+		{ t: 2.65, show: toPort([-9.6, 2.6, -8.2], [-10.7, 0.3, -2.8]), walk: true },
+		{ t: b.cut, show: toPort([-11.9, -1.75, -5.9], [-11.9, -1.15, -2.7]), walk: true },
+		{ t: b.belly, show: toPort([-11.0, -2.7, -3.7], [BLADE[0], -3.08, 0]), walk: true },
+		{ t: b.end, show: toPort([-10.9, -2.7, -3.6], [BLADE[0], -3.08, 0]), walk: true }
 	]);
-	const arrive = fly(
-		(_, frame) => radome(BEATS.radome.end, frame),
-		onThing('overland', below, (t) => FLOWN.towers(Math.max(t, CHANGES.towers))),
-		{ from: b.fly[0], to: b.fly[1], way: 'arc', lift: 46 }
-	);
-	return fly(arrive, (_, frame) => coast(frame), {
-		from: b.out[0],
-		to: b.out[1],
-		way: 'arc',
-		turn: [0.1, 0.9]
+	/** One movement in the axes of the aircraft, although it is another one from the cut on. */
+	const skin: Rig = (t, frame) =>
+		standAt(t < CHANGES.towers ? 'first' : 'overland', FLOWN.towers(t), shots.at(t, frame));
+	const mast: Rig = (_, frame) => standAt('tower', 0, frameShot(frame, MAST));
+	const down = fly(skin, mast, {
+		from: b.down[0],
+		to: b.down[1],
+		way: 'beam',
+		lift: 34,
+		rho: 1.4,
+		turn: [0, 0.5]
 	});
+	const up = fly(down, (_, frame) => coast(frame), {
+		from: b.up[0],
+		to: b.up[1],
+		way: 'arc',
+		turn: [0, 0.8]
+	});
+	return fly(up, (_, frame) => alone(frame), { from: b.alone[0], to: b.alone[1], way: 'arc' });
 })();
 
 // ── 5 and 6: up to the satellite, and down to the ground ────────────────────
@@ -767,29 +864,35 @@ export const ALL_SATELLITE: readonly Triple[] = around(
 	BODY.size[1]! / 2,
 	BODY.size[2]! / 2
 );
-/** Above the satellite with the Earth below it. */
+/** Room further up than usual, so that what is far below stands above the buttons. */
+const raised =
+	(by: number) =>
+	(frame: Frame): Room => {
+		const { top, bottom, ...sides } = roomBeside(frame);
+		return { ...sides, top: top - by, bottom: bottom - by };
+	};
+/** Above the satellite with the Earth below it: both ends of the connection are in the picture. */
 const ABOVE: Aim = {
 	points: ALL_SATELLITE,
 	az: 222,
-	el: 73,
+	el: 76,
 	far: 1.25,
-	tall: { far: 1.1 }
+	room: raised(0.08),
+	tall: { el: 78, far: 1.1, room: raised(0.1) }
 };
 
 const relay = (() => {
 	const b = BEATS.relay;
-	const below = onThing(
-		'first',
-		take(b.end, [
-			{ t: HOLD, show: { points: WHOLE, az: 214, el: -24, far: 1.6 } },
-			{ t: b.fly[1] - 0.8, show: { points: WHOLE, az: 214, el: -24, far: 1.5 } },
-			{ t: b.rise[0], show: { points: WHOLE, az: 222, el: -20, far: 1.1 } },
-			{ t: b.rise[1], show: { points: crown(4, -0.5, 1.5, 2), az: 234, el: 12 } },
-			{ t: b.signal, show: { points: crown(2.4, -0.2, 1.2, 1), az: 236, el: 12 } },
-			{ t: b.end, show: { points: crown(2.4, -0.2, 1.2, 1), az: 236, el: 12 } }
-		]),
-		(t) => FLOWN.relay(Math.max(t, CHANGES.relay))
-	);
+	const shots = take(b.end, [
+		{ t: HOLD, show: { points: WHOLE, az: 214, el: -24, far: 1.6 } },
+		{ t: b.fly[1] - 0.8, show: { points: WHOLE, az: 214, el: -24, far: 1.5 } },
+		{ t: b.rise[0], show: { points: WHOLE, az: 222, el: -20, far: 1.1 } },
+		{ t: b.rise[1], show: { points: crown(4, -0.5, 1.5, 2), az: 234, el: 12 } },
+		{ t: b.signal, show: { points: crown(2.4, -0.2, 1.2, 1), az: 236, el: 12 } },
+		{ t: b.end, show: { points: crown(2.4, -0.2, 1.2, 1), az: 236, el: 12 } }
+	]);
+	const below: Rig = (t, frame) =>
+		standAt(t < CHANGES.relay ? 'overland' : 'first', FLOWN.relay(t), shots.at(t, frame));
 	const above = onThing(
 		'high',
 		take(b.end, [
@@ -800,14 +903,21 @@ const relay = (() => {
 			{ t: b.end, show: ABOVE }
 		])
 	);
-	const arrive = fly((_, frame) => coast(frame), below, {
+	const arrive = fly((_, frame) => alone(frame), below, {
 		from: b.fly[0],
 		to: b.fly[1],
 		way: 'arc',
 		turn: [0.2, 1],
 		lift: 20
 	});
-	return fly(arrive, above, { from: b.follow[0], to: b.follow[1], way: 'beam', lift: 52 });
+	// Looking back at the Earth until the satellite is there, then from below it.
+	return fly(arrive, above, {
+		from: b.follow[0],
+		to: b.follow[1],
+		way: 'beam',
+		lift: 56,
+		turn: [0.4, 1]
+	});
 })();
 
 /** Gravel, dish and buildings of the ground station. */
@@ -818,14 +928,38 @@ export const SITE: readonly Triple[] = [
 	[16, 4.2, -8]
 ];
 /** Ends of the connection: satellite, aircraft, ground station, server, and the Earth between them. */
-const WHOLE_FROM = { lat: 20, lon: -76 } as const;
-export function wholeWay(frame: Frame): Stand {
+const WHOLE_FROM = { lat: 20, lon: -88 } as const;
+export function wholeWay(frame: Frame, room: Room = roomBeside(frame)): Stand {
 	const at = geoToUnit(WHOLE_FROM.lat, WHOLE_FROM.lon);
 	const stand = sightOf(frame, {
 		points: [atSpot(HIGH), ...limb(at)],
 		az: 180,
 		el: 90,
 		far: 1.04,
+		middle: at.clone().multiplyScalar(EARTH_RADIUS),
+		room
+	});
+	return { ...stand, deep: EARTH_RADIUS };
+}
+
+/**
+ * The same connection almost from where the satellite stands: every station has its own place in the
+ * picture, and the satellite floats beside an Earth that is large enough to see them on it.
+ */
+const CHAIN_FROM = { lat: 4.5, lon: -143.5 } as const;
+function chain(frame: Frame): Stand {
+	const at = geoToUnit(CHAIN_FROM.lat, CHAIN_FROM.lon);
+	const ends = [
+		atSpot(HIGH),
+		positionOf('first', START.gateway),
+		atSpot(SITES.gateway),
+		atSpot(SITES.server)
+	];
+	const stand = sightOf(frame, {
+		points: [...ends, ...limb(at)],
+		az: 180,
+		el: 90,
+		far: 1.06,
 		middle: at.clone().multiplyScalar(EARTH_RADIUS)
 	});
 	return { ...stand, deep: EARTH_RADIUS };
@@ -846,7 +980,9 @@ const gatewayFlights = (() => {
 						[0, 11, 0],
 						[0, 0, 0],
 						[9, 2.8, -3],
-						[-5, 4, 5]
+						[-5, 4, 5],
+						// The rim of the dish, whichever way it looks.
+						...around([-1, 6.2, 1.2], 4, 4, 4)
 					],
 					az: 206,
 					el: 12
@@ -863,8 +999,8 @@ const gatewayFlights = (() => {
 			el: 50,
 			far: 1.5
 		});
-	const phone: Rig = (_, frame) => standAt('first', START.gateway, frameShot(frame, PHONE_OUTSIDE));
-	const down = fly(sky, site, { from: b.fly[0], to: b.fly[1], way: 'beam', lift: 8, turn: [0.1, 0.95] });
+	const phone: Rig = (_, frame) => standAt('first', START.gateway, frameShot(frame, PHONE));
+	const down = fly(sky, site, { from: b.fly[0], to: b.fly[1], way: 'beam', lift: 8, turn: [0.4, 1] });
 	const over = fly(down, west, { from: b.land[0] - 0.4, to: b.land[1] - 0.6, way: 'arc' });
 	const home = fly(over, phone, {
 		from: b.device[0],
@@ -873,7 +1009,7 @@ const gatewayFlights = (() => {
 		lift: 26,
 		turn: [0.1, 0.95]
 	});
-	const out = fly(home, (_, frame) => wholeWay(frame), {
+	const out = fly(home, (_, frame) => chain(frame), {
 		from: b.out[0],
 		to: b.out[1],
 		way: 'arc',
@@ -882,20 +1018,29 @@ const gatewayFlights = (() => {
 	return { down, out };
 })();
 
-// ── 7 to 9: two connections, one cabin, two antennas ────────────────────────
+// ── 7: two connections ──────────────────────────────────────────────────────
 
 /** Both aircraft above the Pacific, with the low satellite over one of them. */
 function bothAircraft(frame: Frame): Stand {
 	const [a, b] = [positionOf('first', START.gateway), positionOf('second', SCENE.race)];
 	const low = satelliteAt(CONSTELLATION[lowOne(SCENE.race)]!, SCENE.race);
-	return sightOf(frame, { points: [a, b, low, positionOf('gateway-low')], az: 200, el: 14, far: 1.3 });
+	// The signal to the high satellite rises straight up beside the sentence. On a tall screen the sentence
+	// is above, and the signal leaves the picture at its side.
+	const beside = roomBeside(frame);
+	const room = { ...beside, left: beside.left + (frame.portrait ? 0.1 : 0.05) };
+	const points = [a, b, low, positionOf('gateway-low')];
+	return sightOf(frame, { points, az: frame.portrait ? 190 : 225, el: 14, far: 1.02, room });
 }
 
 const distance = (() => {
 	const b = BEATS.distance;
 	const whole: Rig = (_, frame) => wholeWay(frame);
-	const phone: Rig = (_, frame) => standAt('first', START.gateway, frameShot(frame, PHONE_OUTSIDE));
-	const near = fly(whole, (_, frame) => bothAircraft(frame), { from: b.near[0], to: b.near[1], way: 'arc' });
+	const phone: Rig = (_, frame) => standAt('first', START.gateway, frameShot(frame, PHONE));
+	const near = fly(
+		(_, frame) => chain(frame),
+		(_, frame) => bothAircraft(frame),
+		{ from: b.near[0], to: b.near[1], way: 'arc' }
+	);
 	const out = fly(near, whole, { from: b.out[0], to: b.out[1], way: 'arc' });
 	return fly(out, phone, { from: b.dive[0], to: b.dive[1], way: 'arc', turn: [0.1, 0.9] });
 })();
@@ -926,56 +1071,13 @@ const NEIGHBOURS: Aim = {
 	tall: { az: 214 }
 };
 
-const sharing = (() => {
-	const b = BEATS.sharing;
-	return first(
-		'sharing',
-		take(b.end, [
-			{ t: HOLD, show: PHONE_OUTSIDE },
-			{ t: b.wide[1], show: NEIGHBOURS },
-			// More and more of the cabin, as more and more of them go online.
-			{ t: b.flow + 3.8, show: { ...NEIGHBOURS, far: 1.06 } },
-			{ t: b.flow + 7.6, show: CABIN },
-			{ t: b.end, show: { ...CABIN, az: 197, far: 0.97 } }
-		])
-	);
-})();
-
-/** The flat antenna comes apart on the crown of the second aircraft, the steered one on the first. */
+/** The flat antenna on the crown of the other aircraft. */
 export const FLAT: Aim = { points: crown(1.3, -0.15, 2.0, 0.62), az: 132, el: 20 };
-const STEERED: Aim = { ...LAYERS, az: 130, el: 15 };
-
-const equipment = (() => {
-	const b = BEATS.equipment;
-	const cabin: Rig = (t, frame) => sharing(BEATS.sharing.end, frame);
-	const second = onThing(
-		'second',
-		take(b.end, [
-			{ t: HOLD, show: { points: WHOLE, az: 150, el: 17, far: 1.5 } },
-			{ t: b.fly[1] - 0.8, show: { points: WHOLE, az: 146, el: 16, far: 1.4 } },
-			{ t: b.flat, show: FLAT },
-			{ t: b.back[0], show: { ...FLAT, az: 124 } },
-			{ t: b.end, show: { ...FLAT, az: 124 } }
-		]),
-		(t) => ORBIT.equipment(Math.min(t, LEFT_BEHIND - 1e-3))
-	);
-	const again = first(
-		'equipment',
-		take(b.end, [
-			{ t: HOLD, show: { ...STEERED, far: 1.2 } },
-			{ t: b.back[1] - 0.8, show: { ...STEERED, far: 1.15 } },
-			{ t: b.openSteered[1] + 0.6, show: STEERED },
-			{ t: b.end - 1, show: { ...STEERED, az: 120 } },
-			{ t: b.end, show: { ...STEERED, az: 120 } }
-		])
-	);
-	const there = fly(cabin, second, { from: b.fly[0], to: b.fly[1], way: 'arc', lift: 40, turn: [0.15, 0.9] });
-	return fly(there, again, { from: b.back[0], to: b.back[1], way: 'arc', lift: 46 });
-})();
-
 // ── 10: down to the sea ─────────────────────────────────────────────────────
 
 const ROOF = triple(ship.antennas.dish.at);
+/** Degrees by which the camera over the sea first looks past the ship. */
+const AWAY = 46;
 export const HULL: readonly Triple[] = [
 	[-167, 12, 0],
 	[167, 15, 0],
@@ -988,18 +1090,37 @@ const adrift = (() => {
 	const leaving = first(
 		'adrift',
 		take(b.end, [
-			{ t: HOLD, show: { ...STEERED, az: 120 } },
-			{ t: b.let[0], show: { ...STEERED, az: 120 } },
-			{ t: b.let[1], show: { points: WHOLE, az: 252, el: 12, far: 1.15 } },
-			{ t: b.end, show: { points: WHOLE, az: 262, el: 9, far: 1.5 } }
+			{ t: HOLD, show: PHONE },
+			{ t: 2, show: NEIGHBOURS },
+			{ t: b.out[1], show: { points: WHOLE, az: 236, el: 14, far: 1.15 } },
+			{ t: b.end, show: { points: WHOLE, az: 250, el: 10, far: 1.3 } }
 		])
 	);
+	const distant: Aim = { points: HULL, az: 250, el: 2.4, far: 8 };
+	/** From the same place, turned away from the ship: there is nothing but the sea. */
+	const empty = (frame: Frame): Shot => {
+		const shot = frameShot(frame, distant);
+		const { focus, dist } = shot;
+		const [az, el] = [(shot.az + AWAY) * DEG, shot.el * DEG];
+		const was = shot.az * DEG;
+		const out = dist * Math.cos(el);
+		return {
+			...shot,
+			focus: [
+				focus[0] + out * (Math.sin(was) - Math.sin(az)),
+				focus[1],
+				focus[2] - out * (Math.cos(was) - Math.cos(az))
+			],
+			az: shot.az + AWAY
+		};
+	};
 	const aboard = onThing(
 		'ship',
 		take(b.end, [
-			// Far away from it: one sees the sea, and then that something is there.
-			{ t: HOLD, show: { points: HULL, az: 262, el: 2.1, far: 11 } },
-			{ t: b.ship[0], show: { points: HULL, az: 250, el: 2.4, far: 9.5 } },
+			// Nothing but the sea at first, and then that something is there.
+			{ t: HOLD, show: empty },
+			{ t: b.sink[1] + 0.9, show: empty, walk: true },
+			{ t: b.ship[0] + 1.4, show: distant, walk: true },
 			{ t: b.ship[1], show: { points: HULL, az: 206, el: 11, far: 1.02 } },
 			{
 				t: b.terminal - 1.6,
@@ -1017,9 +1138,10 @@ const adrift = (() => {
 				t: b.terminal,
 				show: { points: around([ROOF[0] + 0.6, ROOF[1] - 0.4, ROOF[2] + 1], 3, 1.7, 2.4), az: 205, el: 14 }
 			},
+			// The cover is lifted off, and what is below it is what one comes closer to.
 			{
 				t: b.end,
-				show: { points: around([ROOF[0] + 0.6, ROOF[1] - 0.4, ROOF[2] + 1], 3.1, 1.8, 2.4), az: 209, el: 12 }
+				show: { points: around([ROOF[0], ROOF[1] + 0.35, ROOF[2]], 1.5, 1.75, 1.5), az: 211, el: 10 }
 			}
 		]),
 		FLOWN.adrift
@@ -1033,6 +1155,7 @@ const scene = ({ eye, target }: { eye: number[]; target: number[] }) => from(tri
 const ROUTER = triple(mountain.room.router.middle);
 const LAPTOP = triple(mountain.room.laptop.at);
 const TERMINAL = triple(mountain.terminal.at);
+const ON_ITS_POLE = around([TERMINAL[0], TERMINAL[1] + 0.25, TERMINAL[2]], 0.9, 0.85, 0.5);
 export const HOUSE: readonly Triple[] = [
 	[-5.5, 0, 3.4],
 	[5, 0, 3.4],
@@ -1062,52 +1185,41 @@ const [mountains, mountainsUp] = (() => {
 		'home',
 		take(b.end, [
 			{ t: HOLD, show: stationed([-9000, 15000, 22000], [1500, 0, -3000]) },
-			{ t: b.down[1] - 1.4, show: stationed([-8000, 11000, 18000], [1200, 100, -2400]) },
-			{ t: b.down[1] + 1, show: stationed([-2400, 1900, 4100], [400, 120, -600]) },
-			{ t: b.down[1] + 2.2, show: stationed([-760, 640, 1480], [180, 40, -300]) },
+			{ t: b.down[1] - 1, show: stationed([-8000, 9000, 18000], [1200, 100, -2400]) },
+			{ t: b.down[1] + 0.4, show: stationed([-2400, 1500, 4100], [400, 160, -900]) },
+			{ t: b.down[1] + 1, show: stationed([-760, 430, 1480], [180, 60, -400]) },
+			// Past the slope without a stop, with the peaks behind it in the picture.
 			{
 				t: b.plateau,
-				show: { points: [...HOUSE, [-40, 0, 20], [40, 25, -60]], ...scene(views.plateau), far: 1.9 }
+				show: { points: [...HOUSE, [-30, 0, 20], [30, 25, -40]], ...scene(views.plateau), el: 8, far: 1.5 }
 			},
 			{ t: b.cabin, show: { points: HOUSE, ...scene(views.cabin), far: 1.25 } },
-			{
-				t: b.terminal - 1.4,
-				show: {
-					points: around([TERMINAL[0], TERMINAL[1] - 0.2, TERMINAL[2]], 0.75, 0.5, 0.5),
-					az: 208,
-					el: 24
-				}
-			},
-			{
-				t: b.terminal,
-				show: {
-					points: around([TERMINAL[0], TERMINAL[1] - 0.2, TERMINAL[2]], 0.75, 0.5, 0.5),
-					az: 202,
-					el: 22
-				}
-			},
-			{ t: b.inside, show: INDOORS },
+			{ t: b.terminal - 2.6, show: { points: HOUSE, ...scene(views.cabin), far: 1.18 } },
+			// From below, so that there is nothing behind it but the mountains and the sky.
+			{ t: b.terminal - 1.4, show: { points: ON_ITS_POLE, az: 198, el: -9 } },
+			{ t: b.terminal, show: { points: ON_ITS_POLE, az: 190, el: -11 } },
+			// Down past the gable to the window, and in where the corner opens.
+			{ t: b.house[1] - 0.3, show: stationed([2.6, 3.5, 9.6], [2.9, 2.0, 1]), walk: true },
+			{ t: b.inside, show: INDOORS, walk: true },
 			{ t: b.end, show: INDOORS }
 		])
 	);
-	const up = fly(sailing, sky, { from: b.rise[0], to: b.rise[1], way: 'beam', lift: 14 });
+	const up = fly(sailing, sky, { from: b.rise[0], to: b.rise[1], way: 'beam', lift: 14, turn: [0, 0.6] });
 	return [
-		fly(up, land, { from: b.down[0], to: b.down[1], way: 'beam', lift: 0, turn: [0.1, 0.95] }),
+		fly(up, land, { from: b.down[0], to: b.down[1], way: 'beam', lift: 0, turn: [0.45, 1] }),
 		up
 	] as const;
 })();
 
-const DISH = triple(ice.antennas.dish.axes);
+const FLAT_TERMINAL = triple(ice.antennas.flat.at);
 export const LINE: readonly Triple[] = [
 	[-5, 0, -58],
 	[5, 12, 0],
 	[5, 0, 58],
 	[20, 7, -93]
 ];
-const iceView = (name: string) => {
-	const { direction } = ice.camera.views.find((v) => v.name === name)!;
-	return from(triple(direction), [0, 0, 0]);
-};
+/** From where the small antenna on the roof is seen against the snow. */
+const ON_ROOF = { az: 222, el: 16 } as const;
 
 const iceRig = (() => {
 	const b = BEATS.ice;
@@ -1115,51 +1227,49 @@ const iceRig = (() => {
 	const plain = onThing(
 		'station',
 		take(b.end, [
-			{ t: HOLD, show: { points: LINE, az: 222, el: 34, far: 26 } },
-			{ t: b.plain - 1.6, show: { points: LINE, az: 226, el: 30, far: 18 } },
-			{ t: b.plain + 2.4, show: { points: LINE, az: 268, el: 11, far: 3.4 } },
+			{ t: HOLD, show: { points: LINE, az: 222, el: 32, far: 13 } },
+			{ t: b.plain - 1.6, show: { points: LINE, az: 228, el: 27, far: 8 } },
+			{ t: b.plain + 2.4, show: { points: LINE, az: 268, el: 10, far: 2.6 } },
 			{ t: b.station, show: { points: LINE, az: 290, el: 8, far: 1.35 } },
-			{
-				t: b.antenna,
-				show: { points: around([DISH[0], DISH[1] - 1.2, DISH[2]], 4.4, 3.6, 4), ...iceView('dish'), far: 1.1 }
-			},
-			{
-				t: b.end - 0.6,
-				show: {
-					points: around([DISH[0], DISH[1] - 0.6, DISH[2]], 4.6, 4.2, 4),
-					...iceView('dish'),
-					far: 1.15
-				}
-			},
-			{
-				t: b.end,
-				show: {
-					points: around([DISH[0], DISH[1] - 0.6, DISH[2]], 4.6, 4.2, 4),
-					...iceView('dish'),
-					far: 1.15
-				}
-			}
+			// Along the line of the station to the roof of its last module, with the great dome behind it.
+			{ t: b.antenna, show: { points: around(FLAT_TERMINAL, 2, 1.2, 2.3), ...ON_ROOF } },
+			{ t: b.end, show: { points: around(FLAT_TERMINAL, 1.8, 1.1, 2.1), ...ON_ROOF, az: ON_ROOF.az + 4 } }
 		])
 	);
-	return fly(room, plain, { from: b.fly[0], to: b.fly[1], way: 'arc', lift: 44, turn: [0.1, 0.95] });
+	return fly(room, plain, {
+		from: b.fly[0],
+		to: b.fly[1],
+		way: 'arc',
+		lift: 44,
+		turn: [0.1, 0.95],
+		linger: 1.8
+	});
 })();
 
 // ── 13 and 14: all of it, and up ────────────────────────────────────────────
 
 /** Above the eastern Pacific, from where all four places can be seen at once. */
-const ALL_FROM = { lat: -5, lon: -143 } as const;
+const ALL_FROM = { lat: -6, lon: -150 } as const;
 export function globeStand(
 	frame: Frame,
 	from: { lat: number; lon: number },
 	fill: number,
-	room: Room = roomBeside(frame)
+	room: Room = roomBeside(frame),
+	lens = 1
 ): Stand {
 	const at = geoToUnit(from.lat, from.lon);
 	const free = Math.min((room.right - room.left) * frame.aspect, room.bottom - room.top);
-	const dist = globeDistance(fill * free) - EARTH_RADIUS;
-	return { at, up: 0, dist, az: 180, el: 90, ...inRoom(frame, room), lens: 1, deep: EARTH_RADIUS };
+	const dist = globeDistance((fill * free) / lens) / lens - EARTH_RADIUS;
+	return { at, up: 0, dist, az: 180, el: 90, ...inRoom(frame, room), lens, deep: EARTH_RADIUS };
 }
-export const allPlaces = (frame: Frame): Stand => globeStand(frame, ALL_FROM, 0.74);
+/**
+ * All four places, and the high satellite that serves two of them above the edge of the Earth. From as
+ * near as usual the camera would stand beside that satellite; so it stands farther away, with a longer lens.
+ */
+export const allPlaces = (frame: Frame, room?: Room): Stand => {
+	const stand = globeStand(frame, ALL_FROM, 0.66, room, 2.1);
+	return { ...stand, shiftY: stand.shiftY - (frame.portrait ? 0.02 : 0.06) };
+};
 
 const together = fly(
 	(_, frame) => iceRig(BEATS.ice.end, frame),
@@ -1175,11 +1285,14 @@ const together = fly(
 
 /** The aircraft that a low satellite serves, with both satellites that do so in this scene. */
 function handover(frame: Frame): Stand {
-	const points = [SCENE.from + 20, 256, 296].flatMap((t) => [
+	// A tall screen is narrow: the satellite has to stay in it until the camera leaves.
+	const times = [SCENE.from + 20, 256, 296, ...(frame.portrait ? [316] : [])];
+	const points = times.flatMap((t) => [
 		positionOf('second', t),
 		...servedBy('second', t).map((i) => satelliteAt(CONSTELLATION[i]!, t))
 	]);
-	return sightOf(frame, { points, az: 214, el: 16, far: 1.12 });
+	const az = frame.portrait ? 280 : 214;
+	return sightOf(frame, { points, az, el: 16, far: frame.portrait ? 1.2 : 1.12 });
 }
 const CONSTELLATION_FROM = { lat: 24, lon: -128 } as const;
 
@@ -1211,8 +1324,6 @@ const RIGS: Record<RemoteStepId, Rig> = {
 	relay,
 	gateway: gatewayFlights.out,
 	distance,
-	sharing,
-	equipment,
 	adrift,
 	mountains,
 	ice: iceRig,

@@ -33,6 +33,11 @@ describe('formats', () => {
 		expect(english.format.unit(20_000, 'kilometer', 'long')).toBe('20,000 kilometers');
 		expect(new Translator('de', 'ltr', en).format.unit(20_000, 'kilometer', 'long')).toBe('20.000 Kilometer');
 	});
+	it('begins a line with a capital and leaves the rest alone', () => {
+		expect(english.format.opening('weather and science')).toBe('Weather and science');
+		expect(english.format.opening('Earth observation')).toBe('Earth observation');
+		expect(english.format.opening('')).toBe('');
+	});
 	it('writes dates without shifting them by a time zone', () => {
 		expect(english.format.date('2026-12-16')).toBe('December 16, 2026');
 	});
@@ -43,8 +48,7 @@ describe('texts', () => {
 		expect(interpolate('{a} and {b}', { a: 1 })).toBe('1 and {b}');
 	});
 	it('chooses the plural form', () => {
-		const { params, count } = cueParams(english, 'question.figure');
-		expect(english.cue('question.figure', params, count)).toMatch(/zettabyte\.$/);
+		expect(english.cue('traffic.figure', { value: '1' }, 1)).toMatch(/1\]\] zettabyte\.$/);
 		const annual = cueParams(english, 'traffic.figure');
 		expect(english.cue('traffic.figure', annual.params, annual.count)).toMatch(/9\.2\]\] zettabytes\.$/);
 	});
@@ -82,7 +86,7 @@ describe('pseudo-locale', () => {
 		expect(pseudo.cue('traffic.lead', params)).toContain('2026');
 	});
 	it('is not part of the site', () => {
-		expect(LOCALES.map((l) => l.code)).toEqual(['en']);
+		expect(LOCALES.map((l) => l.code)).not.toContain(pseudoLocale.code);
 		const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) =>
 			/\.(ts|svelte)$/.test(f)
 		);

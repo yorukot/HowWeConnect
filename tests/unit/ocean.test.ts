@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
-import { Vector3 } from 'three';
+import { Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import DETAILS from '#lib/data/cables.json' with { type: 'json' };
+import OCEAN from '#lib/data/ocean.json' with { type: 'json' };
+import { OTHERS } from '#lib/engine/actors/fiber.ts';
 import { CABLES, type Cable, enclosingCap } from '#lib/engine/cables.ts';
 import { View } from '#lib/engine/view.ts';
 import { atlasOf, BROKEN, pack, systemOf } from '#lib/ocean/atlas.ts';
+import { CLOSE, closePose, risePose, rising } from '#lib/ocean/cable-views.ts';
 import * as capacity from '#lib/ocean/capacity.ts';
 import { courseOf, distanceAt, distances, Line } from '#lib/ocean/course.ts';
 import { EQUATOR_KM, GIVEN } from '#lib/ocean/given.ts';
@@ -26,6 +29,17 @@ import {
 	wholeOf
 } from '#lib/ocean/records.ts';
 import { regionOf, REGIONS } from '#lib/ocean/regions.ts';
+import {
+	axisAt,
+	brightAt,
+	ENDS,
+	outside,
+	PACES,
+	PATTERNS,
+	reaches,
+	RHYTHMS,
+	SIGNALS
+} from '#lib/ocean/signals.ts';
 import { blendOcean, CALM, cloneOcean, copyOcean, type Ocean } from '#lib/ocean/state.ts';
 import {
 	arrivalOf,
@@ -141,6 +155,77 @@ describe('capacity', () => {
 		// @ts-expect-error What is in use is not what was designed.
 		const design: capacity.Rate<'pair', 'design'> = capacity.perPair(5, 'used');
 		expect(design.meaning).toBe('used');
+	});
+});
+
+describe('signals in one fiber', () => {
+	it('have a rhythm each, and all are as often bright', () => {
+		expect(new Set(RHYTHMS).size).toBe(SIGNALS);
+		expect(PACES).toHaveLength(SIGNALS);
+		RHYTHMS.forEach((rhythm, k) => {
+			expect(rhythm).toHaveLength(16);
+			expect([...rhythm].filter((bit) => bit === '1')).toHaveLength(k === 0 ? 9 : 8);
+			expect(PATTERNS[k]!.toString(2).padStart(16, '0')).toBe([...rhythm].reverse().join(''));
+		});
+	});
+	it('set out together: at the front of the light all are bright', () => {
+		for (let k = 0; k < SIGNALS; k++) {
+			expect(brightAt(k, -1)).toBe(false);
+			expect(brightAt(k, 1)).toBe(true);
+		}
+	});
+	it('need the same time to the fiber, whichever way they come', () => {
+		const ways = RHYTHMS.map((_, k) => Math.hypot(outside(k).x - ENDS[0], outside(k).y));
+		for (const way of ways) expect(way).toBeCloseTo(ways[0]!, 6);
+		expect(reaches(ENDS[0] - ways[0]!)).toBeCloseTo(0, 6);
+		expect(reaches(ENDS[1])).toBeGreaterThan(reaches(ENDS[0]));
+	});
+	it('follow a bend that has no corner and keeps its length', () => {
+		for (const bend of [0, 0.4, 1]) {
+			let last = axisAt(-800, bend);
+			for (let s = -799; s <= 60; s++) {
+				const p = axisAt(s, bend);
+				expect(Math.hypot(p.x - last.x, p.y - last.y)).toBeCloseTo(1, 4);
+				expect(Math.abs(p.turn - last.turn)).toBeLessThan(0.002);
+				last = p;
+			}
+		}
+		expect(axisAt(-300, 0)).toEqual({ x: -300, y: 0, turn: 0 });
+	});
+	it('show one pair and as many more as the cable has', () => {
+		expect(1 + OTHERS.pairs).toBe(OCEAN.figures['pairs-built'].value);
+	});
+});
+
+describe('the way between the fiber and the globe', () => {
+	const place = { origin: geoToUnit(24.5, 126).multiplyScalar(EARTH_RADIUS), quat: new Quaternion() };
+	place.quat.setFromUnitVectors(new Vector3(0, 1, 0), place.origin.clone().normalize());
+	it('is one move: it only rises, and never stops for long', () => {
+		for (const frame of FRAMES) {
+			const inside = closePose(place, frame, CLOSE.fiber);
+			const globe = views.pacificView(frame);
+			const seconds = 3.4;
+			const steps = Math.round(seconds * 60);
+			let last = inside;
+			for (let i = 1; i <= steps; i++) {
+				const pose = risePose(place, frame, inside, globe, rising(i / steps));
+				expect(pose.dist).toBeGreaterThan(last.dist * 0.9999);
+				expect(Math.log(pose.dist / last.dist) * 2).toBeLessThan(0.5);
+				expect(pose.quat.angleTo(last.quat) * 2).toBeLessThan(0.12);
+				last = pose;
+			}
+			expect(last.dist).toBeCloseTo(globe.dist, -2);
+		}
+	});
+	it('shares its time without a jump', () => {
+		let last = 0;
+		for (let i = 0; i <= 500; i++) {
+			const k = rising(i / 500);
+			expect(k - last).toBeGreaterThanOrEqual(0);
+			expect(k - last).toBeLessThan(0.004);
+			last = k;
+		}
+		expect(last).toBe(1);
 	});
 });
 
@@ -498,6 +583,10 @@ describe('the longest system', () => {
 		expect(timesEquator(GIVEN.longestSystem.value)).toBeCloseTo(1.123, 3);
 		const records = JSON.parse(readFileSync('data/raw/ocean/records.json', 'utf8'));
 		expect(GIVEN.countriesReached.value).toBe(records.counts2Africa.landed);
+		// The words on screen name three continents.
+		const byContinent = Object.entries<number>(records.counts2Africa.landedByContinent);
+		expect(byContinent.map(([name]) => name)).toEqual(['Africa', 'Europe', 'Asia']);
+		expect(byContinent.reduce((sum, [, n]) => sum + n, 0)).toBe(records.counts2Africa.landed);
 	});
 	it('is in one piece, with every sketch joined to the rest', () => {
 		// All that is bridged is the land of Egypt and what the data leave open.
@@ -616,7 +705,7 @@ describe('cameras over the globe', () => {
 		const line = PACIFIC_LINE;
 		const moves: [string, (frame: (typeof FRAMES)[0], k: number) => ReturnType<typeof views.lastView>][] = [
 			['Taiwan', views.towardsTaiwan],
-			['regions', (f, k) => views.regionsView(f, k * 8)],
+			['regions', views.turnView],
 			['loops', (f, k) => views.loopsView(f, k, 119)],
 			['system', (f, k) => views.systemView(f, k, line)]
 		];
@@ -633,7 +722,7 @@ describe('cameras over the globe', () => {
 	});
 	it('continue from the regions to the loops', () => {
 		for (const frame of FRAMES) {
-			const a = cameraPosition(views.regionsView(frame, 8), new Vector3());
+			const a = cameraPosition(views.turnView(frame, 1), new Vector3());
 			const b = cameraPosition(views.loopsView(frame, 0, 119), new Vector3());
 			expect(a.distanceTo(b) / EARTH_RADIUS).toBeLessThan(0.01);
 		}

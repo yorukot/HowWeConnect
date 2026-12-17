@@ -36,7 +36,7 @@ import { lerp, saturate, smoothstep } from '../../world/math';
 import { color } from '../palette';
 import type { TierSpec } from '../quality';
 import { BEHIND_GLOBE, RIBBON } from '../shaders/line';
-import { type Daylight, IN_SUN, inkAt, NIGHT } from '../shaders/space';
+import { type Daylight, IN_SUN, inkAt, NIGHT, OWN } from '../shaders/space';
 import type { View } from '../view';
 
 /** Where the chosen satellite is on screen, for its label. One object that changes with every update. */
@@ -56,11 +56,19 @@ const INK = color('ink');
 const BLUE = color('data');
 const LIGHT_INK = new Color(NIGHT.ink);
 const LIGHT_BLUE = new Color(NIGHT.data);
+/** Lines in CSS pixels: the orbit, and the way over the ground, which crosses a lighter one than the sky. */
+const WIDTH = { path: 0.95, track: 0.85 } as const;
+/** A model stands beside its ring between these widths in CSS pixels, and instead of it from the second on. */
+const RING = { from: 10, to: 34 } as const;
+/** Metres from the satellite within which its orbit fades: numbers of the graphics card are good to one metre. */
+const CLOSE = { from: 4e4, to: 5e3 } as const;
 
 /** Diameter of a point in CSS pixels, far away and near, and the distances in metres for both. */
 const SIZE = { far: 1.2, near: 2.6, from: 7e7, to: 8e5 } as const;
 /** The places for the pointer are kept up to date in this many parts, one with every question. */
 const PARTS = 6;
+/** How far night has fallen when the first point turns light, how much later the last one does, and how long each takes. */
+const DUSK = { from: 0.32, spread: 0.22, turn: 0.06 } as const;
 /** Metres that a satellite may have flown since, before all places are calculated at once. */
 const FARTHEST = 1.5e6;
 /**
@@ -77,6 +85,11 @@ export class Population {
 	readonly #marker: Points<BufferGeometry, ShaderMaterial>;
 	readonly #cam = new Vector3();
 	readonly #sun = new Vector3();
+	/** Of the lines and the marks of the chosen one: dark on paper, light in the night. */
+	readonly #ink = new Color();
+	readonly #signal = new Color();
+	/** Behind the sentences: across or down, where no point is, where all of them are, how strongly. */
+	readonly #margin = new Vector4();
 	readonly #levels = new Float32Array(GROUPS.length);
 	/** How much larger the points of a group become while it is lit: the fewer, the more. */
 	readonly #weights = new Float32Array(GROUPS.length);
@@ -101,6 +114,7 @@ export class Population {
 			uSignal: { value: BLUE.clone() },
 			uDpr: { value: 1 }
 		};
+		const lines = { ...shared, uInk: { value: this.#ink }, uSignal: { value: this.#signal } };
 		this.#points = new Points(
 			new BufferGeometry(),
 			new ShaderMaterial({
@@ -116,7 +130,12 @@ export class Population {
 					uTint: { value: 0 },
 					uPresence: { value: 0 },
 					uStress: { value: 0 },
-					uShell: { value: 1 }
+					uSparse: { value: 0 },
+					uShell: { value: 1 },
+					uLightInk: { value: LIGHT_INK },
+					uLightSignal: { value: LIGHT_BLUE },
+					uMargin: { value: this.#margin },
+					uWithout: { value: -1 }
 				},
 				vertexShader: POINT_VERTEX,
 				fragmentShader: POINT_FRAGMENT
@@ -131,7 +150,7 @@ export class Population {
 				depthTest: false,
 				depthWrite: false,
 				uniforms: {
-					...shared,
+					...lines,
 					...this.#now,
 					uViewport: { value: new Vector2(1, 1) },
 					uWidth: { value: 1 },
@@ -157,7 +176,7 @@ export class Population {
 				depthTest: false,
 				depthWrite: false,
 				uniforms: {
-					...shared,
+					...lines,
 					uAt: { value: [new Vector3(), new Vector3()] },
 					uStrength: { value: new Vector2() }
 				},
@@ -204,13 +223,15 @@ export class Population {
 		return placeAt(this.#elements, index, clock, out);
 	}
 
-	update(view: View, sky: Catalogue, clock: number, light: Daylight): void {
+	/** @param stands CSS pixels that the model beside which the camera is takes up; 0 while there is none */
+	update(view: View, sky: Catalogue, clock: number, light: Daylight, stands = 0): void {
 		this.#clock = clock;
 		this.#presence = saturate(sky.presence);
 		this.#rest = saturate(sky.rest);
 		const shown = this.#presence > 0.002 && this.#count > 0;
 		const chosen = shown && sky.chosen >= 0 && sky.chosen < this.#count ? Math.round(sky.chosen) : -1;
 		this.#points.visible = shown;
+		this.#points.material.uniforms.uWithout!.value = stands > RING.from ? sky.guest : -1;
 		this.#marker.visible = chosen >= 0;
 		this.#orbit.visible = chosen >= 0 && sky.path > 0.002;
 		this.#track.visible = chosen >= 0 && sky.track > 0.002;
@@ -222,24 +243,30 @@ export class Population {
 		this.#sun.copy(light.sun);
 		const u = this.#points.material.uniforms;
 		const ink = inkAt(light.night);
-		u.uInk!.value.copy(ink.light ? LIGHT_INK : INK);
-		u.uSignal!.value.copy(ink.light ? LIGHT_BLUE : BLUE);
 		u.uNight!.value = light.night;
 		u.uDpr!.value = view.dpr;
 		u.uTime!.value = clock;
-		u.uPresence!.value = this.#presence * ink.strength;
+		u.uPresence!.value = this.#presence;
 		u.uRest!.value = this.#rest;
 		u.uTint!.value = saturate(sky.tint);
 		GROUPS.forEach((id, i) => (this.#levels[i] = saturate(sky[id])));
 		u.uStress!.value = 1 - this.#rest;
+		const aspect = view.width / view.height;
+		const free = aspect < 0.95 ? 0.2 : Math.min(0.36, Math.max(0.25, 360 / view.width));
+		this.#margin.set(aspect < 0.95 ? 1 : 0, free, free + 0.1, saturate(sky.margin));
 		const radius = EARTH_RADIUS / view.metresPerPixel(view.position.length());
+		// Around a small globe a small group is spread over much space, and needs larger points to be seen as one.
+		u.uSparse!.value = 1.5 * (1 - smoothstep(60, 170, radius));
 		u.uShell!.value = 1 - Math.exp(-(radius * radius) / (0.62 * this.#count));
 		view.place(this.#points, ORIGIN, null, view.farUnit, EARTH_RADIUS);
-		if (chosen >= 0) this.#choose(view, sky, chosen, ink.strength);
+		this.#ink.copy(ink.light ? LIGHT_INK : INK);
+		this.#signal.copy(ink.light ? LIGHT_BLUE : BLUE);
+		const ring = chosen === sky.guest ? 1 - smoothstep(RING.from, RING.to, stands) : 1;
+		if (chosen >= 0) this.#choose(view, sky, chosen, ink.strength, ring);
 		else this.mark.strength = 0;
 	}
 
-	#choose(view: View, sky: Catalogue, chosen: number, ink: number): void {
+	#choose(view: View, sky: Catalogue, chosen: number, ink: number, ring: number): void {
 		const [k, e, t] = [chosen * STRIDE, this.#elements, this.#clock];
 		const [motion, drag] = [e[k + 7]!, e[k + 9]!];
 		// Here in double precision, so that the lines go through the marker.
@@ -258,9 +285,12 @@ export class Population {
 		);
 		uC.value.set(e[k + 8]!, 0, 0, 0);
 		const strength = this.#presence * ink;
+		const mark = this.mark;
+		this.positionOf(chosen, t, mark.at);
+		const away = smoothstep(CLOSE.to, CLOSE.from, mark.at.distanceTo(view.position));
 		for (const [line, level, width] of [
-			[this.#orbit, sky.path, 0.55],
-			[this.#track, sky.track, 0.7]
+			[this.#orbit, sky.path * away, WIDTH.path],
+			[this.#track, sky.track, WIDTH.track]
 		] as const) {
 			if (!line.visible) continue;
 			const u = line.material.uniforms;
@@ -272,8 +302,6 @@ export class Population {
 		// One orbit back and one ahead.
 		this.#track.material.uniforms.uSpan!.value = TURN / uB.value.w;
 
-		const mark = this.mark;
-		this.positionOf(chosen, t, mark.at);
 		mark.behind = view.behindEarth(mark.at);
 		const p = view.project(mark.at, _p);
 		mark.x = p.x;
@@ -284,7 +312,7 @@ export class Population {
 		const below = view.behindEarth(_p.copy(ground).multiplyScalar(1.0004)) ? 0 : 1;
 		u.uAt!.value[0].copy(mark.at).sub(view.position).divideScalar(view.farUnit);
 		u.uAt!.value[1].copy(ground).sub(view.position).divideScalar(view.farUnit);
-		u.uStrength!.value.set(mark.strength, strength * saturate(sky.track) * below);
+		u.uStrength!.value.set(mark.strength * ring, strength * saturate(sky.track) * below);
 	}
 
 	// ── The pointer ──────────────────────────────────────────────────────────
@@ -407,13 +435,17 @@ const f = (x: number) => x.toFixed(3);
 const POINT_VERTEX = /* glsl */ `
 #define EARTH ${EARTH_RADIUS.toFixed(1)}
 attribute vec4 aA, aB, aC;
-uniform vec3 uCam, uSun, uInk, uSignal;
+uniform vec3 uCam, uSun, uInk, uSignal, uLightInk, uLightSignal;
+uniform vec4 uMargin;
 uniform float uLevels[${GROUPS.length}], uWeights[${GROUPS.length}];
-uniform float uTime, uRest, uTint, uPresence, uStress, uShell, uNight, uDpr;
+/** The one in whose place a model stands. */
+uniform int uWithout;
+uniform float uTime, uRest, uTint, uPresence, uStress, uSparse, uShell, uNight, uDpr;
 varying vec4 vColor;
 varying float vRadius;
 ${SATELLITE_GLSL}
 ${IN_SUN}
+${OWN}
 void main() {
 	int bits = int(aC.z + 0.5);
 	float lit = 0.0, weight = 0.0;
@@ -427,7 +459,7 @@ void main() {
 	gl_PointSize = 1.0;
 	vColor = vec4(0.0);
 	vRadius = 0.0;
-	if (tone < 0.004) return;
+	if (tone < 0.004 || gl_VertexID == uWithout) return;
 	vec3 p = satellite(aA, aB, aC, uTime) / EARTH;
 
 	// Behind the Earth: gone, over the last thousandths of its radius softly.
@@ -445,9 +477,18 @@ void main() {
 	tone *= mix(uShell, 1.0, smoothstep(1.35, 2.2, aA.x / EARTH));
 	float near = 1.0 - smoothstep(log2(${f(SIZE.to)}), log2(${f(SIZE.from)}), log2(far * EARTH));
 	float size = mix(${f(SIZE.far)}, ${f(SIZE.near)}, near) + uStress * (0.25 * lit + 0.85 * weight);
-	vRadius = 0.5 * min(size, ${f(SIZE.near)}) * uDpr;
-	vColor = vec4(mix(uInk, uSignal, uTint * lit), tone);
+	vRadius = 0.5 * (min(size, ${f(SIZE.near)}) + uSparse * uStress * weight) * uDpr;
+	// No tone can be seen on every grey between paper and night. So each point turns light at a moment of
+	// its own, and at any time most of them stand out.
+	float dusk = ${f(DUSK.from)} + ${f(DUSK.spread)} * own(gl_VertexID);
+	float light = smoothstep(dusk, dusk + ${f(DUSK.turn)}, uNight);
 	gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+	// Also what is nearer than anything else of the far scene: beside a satellite that is all of them.
+	gl_Position.z = 0.0;
+	// None lies behind a sentence.
+	vec2 place = 0.5 + 0.5 * vec2(gl_Position.x, -gl_Position.y) / gl_Position.w;
+	tone *= mix(1.0, smoothstep(uMargin.y, uMargin.z, mix(place.x, place.y, uMargin.x)), uMargin.w);
+	vColor = vec4(mix(mix(uInk, uSignal, uTint * lit), mix(uLightInk, uLightSignal, uTint * lit), light), tone);
 	gl_PointSize = 2.0 * vRadius + 2.0;
 }`;
 
@@ -493,11 +534,12 @@ void main() {
 	vec3 b = at(aEnds.y * 6.283185307, 0.0);
 	vP = mix(a, b, position.x);
 	gl_Position = ribbon(onScreen(a), onScreen(b), position.x, position.y, uWidth, vEdge);
+	gl_Position.z = 0.0;
 }`;
 const PATH_FRAGMENT = /* glsl */ `
 ${LINE_FRAGMENT}
 void main() {
-	float tone = mix(0.85, 0.2, behindGlobe(vP, uCam));
+	float tone = mix(0.92, 0.2, behindGlobe(vP, uCam));
 	tone *= mix(0.6, 1.0, smoothstep(-1.4, 0.5, dot(vP, normalize(uCam))));
 	gl_FragColor = vec4(uSignal, coverage(vEdge, uWidth) * tone * uOpacity);
 	#include <colorspace_fragment>
@@ -516,6 +558,7 @@ void main() {
 	vP = mix(a, b, position.x);
 	vWhen = mix(aEnds.x, aEnds.y, position.x) * 2.0 - 1.0;
 	gl_Position = ribbon(onScreen(a), onScreen(b), position.x, position.y, uWidth, vEdge);
+	gl_Position.z = 0.0;
 }`;
 /** Where it has been is a line; where it will be is broken into pieces of 1/90 of an orbit. */
 const TRACK_FRAGMENT = /* glsl */ `
@@ -545,6 +588,7 @@ void main() {
 	vRing = 1.0 - position.x;
 	vStrength = position.x < 0.5 ? uStrength.x : uStrength.y;
 	gl_Position = projectionMatrix * viewMatrix * vec4(position.x < 0.5 ? uAt[0] : uAt[1], 1.0);
+	gl_Position.z = 0.0;
 	vBox = (vRing > 0.5 ? 18.0 : 7.0) * uDpr;
 	gl_PointSize = vBox;
 	if (vStrength < 0.004) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);

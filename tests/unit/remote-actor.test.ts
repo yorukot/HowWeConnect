@@ -1,4 +1,4 @@
-import { Matrix4, Object3D, Quaternion, Vector3 } from 'three';
+import { BoxGeometry, Matrix4, MeshStandardMaterial, Object3D, Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { remoteAnchor, type RemoteAnchorId } from '../../src/lib/engine/actors/remote-anchors';
 import {
@@ -6,7 +6,11 @@ import {
 	fillWay,
 	GATEWAY_LOOK,
 	dishTurn,
+	GROUND_LINE,
+	GROUND_NODES,
 	makeWay,
+	outOf,
+	racers,
 	RADIO_ENDS,
 	radioEnd,
 	shareOf,
@@ -15,6 +19,7 @@ import {
 	stopsOf
 } from '../../src/lib/engine/actors/remote-courses';
 import { FLOW_LINES, FLOW_REACH } from '../../src/lib/engine/actors/remote-flow';
+import { joined } from '../../src/lib/engine/actors/remote-kit';
 import {
 	antennaPart,
 	CROWN,
@@ -26,10 +31,13 @@ import {
 	lookOf,
 	lowWings,
 	pointingOf,
+	poseSatellite,
 	poseVehicle,
+	touchOf,
 	towards
 } from '../../src/lib/engine/actors/remote-layers';
 import { sinceChange } from '../../src/lib/engine/actors/remote-lines';
+import { RemoteMarks } from '../../src/lib/engine/actors/remote-marks';
 import { Ribbons, stroke } from '../../src/lib/engine/actors/remote-ribbons';
 import { towerModel } from '../../src/lib/engine/actors/remote-tower';
 import { packLook } from '../../src/lib/engine/shaders/remote';
@@ -37,11 +45,12 @@ import { View } from '../../src/lib/engine/view';
 import { EARTH_RADIUS } from '../../src/lib/physics/facts';
 import aircabin from '../../src/lib/remote/layout/aircabin.json';
 import antennas from '../../src/lib/remote/layout/antennas.json';
-import { elevationOf, handovers, SCENE } from '../../src/lib/remote/orbits';
+import { CONSTELLATION, elevationOf, handovers, satelliteAt, SCENE } from '../../src/lib/remote/orbits';
 import { atSpot, attitudeOf, HIGH, positionOf, SITES, toFrame } from '../../src/lib/remote/places';
 import { type CourseId, REMOTE_STILL, type Remote } from '../../src/lib/remote/state';
 import { STATES, UNIT_SPEED } from '../../src/lib/remote/sharing';
-import { contactAt, TOWER_HEIGHT } from '../../src/lib/remote/towers';
+import { RACE, raceDuration } from '../../src/lib/remote/propagation';
+import { contactAt, PHONE_MAST, TOWER_HEIGHT } from '../../src/lib/remote/towers';
 import { DEG } from '../../src/lib/world/math';
 import { Vector4 } from 'three';
 
@@ -100,10 +109,22 @@ describe('courses of the signal', () => {
 
 	it('goes with its layer when the antenna is taken apart', () => {
 		const [closed, open] = [state(), state({ radome: 1 })];
-		const share = shareOf('cabin', 'antenna-panel', 0.5, closed);
-		const way = signalAtOf('cabin', share, open).distanceTo(signalAtOf('cabin', share, closed));
 		const panel = LAYERS.steered.find((l) => l.part === 'antenna-panel')!;
-		expect(way).toBeCloseTo(panel.distance, 6);
+		const middle = (r: Remote) => {
+			const at = new Vector3();
+			if (remoteAnchor(`steered:${panel.key}` as RemoteAnchorId, r, at)) return at;
+			const [x, y, z] = touchOf(panel);
+			return outOf('first', at.set(x!, y!, z!).add(CROWN), r.flown, at);
+		};
+		expect(middle(open).distanceTo(middle(closed))).toBeCloseTo(panel.distance, 6);
+		// It stays at the same place of the panel, which turns with time when it is taken apart.
+		const share = shareOf('cabin', 'antenna-panel', 0.5, closed);
+		const apart = signalAtOf('cabin', share, closed).distanceTo(middle(closed));
+		const out = new Vector3();
+		for (const sweep of [0, 5, 11]) {
+			signalAt('cabin', share, { ...open, sweep }, out);
+			expect(out.distanceTo(middle(open))).toBeCloseTo(apart, 6);
+		}
 		const below = shareOf('cabin', 'coax-transmit', 0.5, closed);
 		expect(signalAtOf('cabin', below, open).distanceTo(signalAtOf('cabin', below, closed))).toBeLessThan(
 			1e-6
@@ -193,6 +214,48 @@ describe('antennas', () => {
 	});
 });
 
+describe('low satellites', () => {
+	it('fly with their wings across their way and the thruster behind', () => {
+		const [origin, before, after] = [new Vector3(), new Vector3(), new Vector3()];
+		const quat = new Quaternion();
+		for (const s of [CONSTELLATION[0]!, CONSTELLATION[700]!]) {
+			poseSatellite(s, SCENE.from, origin, quat);
+			const ahead = satelliteAt(s, SCENE.from + 1, after)
+				.clone()
+				.sub(satelliteAt(s, SCENE.from - 1, before))
+				.normalize();
+			const axis = (x: number, y: number, z: number) => new Vector3(x, y, z).applyQuaternion(quat);
+			// The Earth turns below, which tilts the way over the ground by a few degrees.
+			expect(axis(0, 0, -1).dot(ahead)).toBeGreaterThan(0.99);
+			expect(Math.abs(axis(1, 0, 0).dot(ahead))).toBeLessThan(0.1);
+			expect(axis(0, 1, 0).dot(origin.clone().normalize())).toBeCloseTo(1, 6);
+		}
+	});
+});
+
+describe('the race', () => {
+	it('sends the low signal again as soon as it is back, until the high one has landed', () => {
+		const steps = [0.02, 0.2, 0.7, 0.95].map((k) => racers(k * raceDuration()));
+		expect(steps[0]!.rounds).toBeLessThan(2);
+		for (const { low } of steps.slice(1)) expect(low.arrived).toBe(false);
+		expect(steps[3]!.rounds).toBeGreaterThan(steps[2]!.rounds);
+		const end = racers(raceDuration());
+		expect(end.high.arrived).toBe(true);
+		expect(end.rounds).toBe(Math.floor(RACE.high.seconds / RACE.low.seconds));
+	});
+});
+
+describe('the fibre on land', () => {
+	it('leads from the ground station over its nodes to the server', () => {
+		expect(GROUND_LINE[0]!.distanceTo(positionOf('gateway', 0))).toBeLessThan(1);
+		expect(GROUND_LINE.at(-1)!.distanceTo(positionOf('server', 0))).toBeLessThan(1);
+		for (const node of GROUND_NODES)
+			expect(Math.min(...GROUND_LINE.map((p) => p.distanceTo(node)))).toBeLessThan(1);
+		for (let i = 1; i < GROUND_LINE.length; i++)
+			expect(GROUND_LINE[i]!.distanceTo(GROUND_LINE[i - 1]!)).toBeLessThan(6000);
+	});
+});
+
 describe('places', () => {
 	it('keeps an aircraft level, and lets a ship move a little', () => {
 		const [origin, quat] = [new Vector3(), new Quaternion()];
@@ -206,7 +269,7 @@ describe('places', () => {
 	});
 
 	it('knows where a label belongs', () => {
-		const r = state({ flown: 60, radome: 1, racing: 1 });
+		const r = state({ flown: 60, radome: 1, flat: 1, racing: 1 });
 		const out = new Vector3();
 		const ids: RemoteAnchorId[] = [
 			'first',
@@ -224,6 +287,10 @@ describe('places', () => {
 			'height:high',
 			'tower',
 			'tower:1',
+			'mast:0',
+			'phone-mast:2',
+			'mast-foot:1',
+			'node:2',
 			'race:low'
 		];
 		for (const id of ids) {
@@ -238,7 +305,70 @@ describe('places', () => {
 		const out = new Vector3();
 		for (const kind of ['steered', 'flat'] as const)
 			for (const { key } of LAYERS[kind])
-				expect(remoteAnchor(`${kind}:${key}` as RemoteAnchorId, state(), out), key).toBe(true);
+				for (const [open, named] of [
+					[0, false],
+					[0.2, false],
+					[1, true]
+				] as const) {
+					const r = state({ radome: open, flat: open });
+					expect(remoteAnchor(`${kind}:${key}` as RemoteAnchorId, r, out), key).toBe(named);
+				}
+	});
+
+	it('stands every mast in the same place on the ground, with one for phones beside it', () => {
+		const [top, foot, phone] = [new Vector3(), new Vector3(), new Vector3()];
+		for (const i of [0, 1, 2] as const) {
+			remoteAnchor(`mast:${i}`, state(), top);
+			remoteAnchor(`mast-foot:${i}`, state(), foot);
+			remoteAnchor(`phone-mast:${i}`, state(), phone);
+			expect(top.distanceTo(foot)).toBeCloseTo(TOWER_HEIGHT, 3);
+			expect(phone.distanceTo(foot)).toBeCloseTo(Math.hypot(PHONE_MAST.distance, PHONE_MAST.height), 1);
+		}
+	});
+
+	it('keeps the name of a satellite at one of them, and lets it go before the next has it', () => {
+		const at = new Vector3();
+		const lapse = 10;
+		const { at: change, last, next } = handovers('second', SCENE.from, SCENE.from + 400)[0]!;
+		let gone = 0;
+		const of: (number | null)[] = [];
+		for (let t = change - 15; t < change + 25; t += 0.02 * lapse) {
+			if (!remoteAnchor('satellite:second', state({ orbit: t, lapse }), at)) {
+				gone += 0.02;
+				of.push(null);
+				continue;
+			}
+			const by = [last, next].find(
+				(i) => at.distanceTo(satelliteAt(CONSTELLATION[i]!, t, new Vector3())) < 1
+			);
+			expect(by, `${t - change} s`).toBeDefined();
+			of.push(by!);
+		}
+		expect(of.filter((by, i) => by !== of[i - 1])).toEqual([last, null, next]);
+		// A name takes half a second to fade, see ui/Marks.svelte.
+		expect(gone).toBeGreaterThan(0.5);
+		expect(gone).toBeLessThan(0.8);
+	});
+
+	it('touches what turns where it stays, wherever the antenna looks', () => {
+		const at = new Vector3();
+		const point = new Vector3();
+		const place = new Matrix4();
+		const open = { ...state(), radome: 1 };
+		const { origin, quat } = attitudeOf('first', open.flown);
+		for (const layer of LAYERS.steered) {
+			remoteAnchor(`steered:${layer.key}` as RemoteAnchorId, open, at);
+			at.sub(origin).applyQuaternion(quat.clone().invert());
+			for (const [azimuth, elevation] of [
+				[0, 0],
+				[70, 35],
+				[-130, 60]
+			] as const) {
+				const [x, y, z] = touchOf(layer);
+				antennaPart('steered', layer.part, 1, { azimuth, elevation }, place);
+				expect(point.set(x!, y!, z!).applyMatrix4(place).distanceTo(at), layer.key).toBeLessThan(1e-3);
+			}
+		}
 	});
 
 	it('puts the cabin and the station where their models were made for', async () => {
@@ -291,18 +421,45 @@ describe('what is drawn', () => {
 		expect([out.y, out.z, out.w]).toEqual([0.5, 0.25, 0.75]);
 	});
 
-	it('builds a tower as high as the one the calculations use', () => {
+	it('keeps every mesh of a part, also two with the same material', () => {
+		const [one, two] = [new MeshStandardMaterial(), new MeshStandardMaterial()];
+		const part = (material: MeshStandardMaterial) => ({ geometry: new BoxGeometry(), material });
+		const list = joined(new Map([['dishes', [part(one), part(two), part(one)]]])).get('dishes')!;
+		expect(list.map((p) => p.material)).toEqual([one, two]);
+		expect(list.map((p) => p.geometry.getIndex()!.count / 3)).toEqual([24, 12]);
+	});
+
+	it('builds a mast as high as the one the calculations use, in three versions', () => {
 		const model = towerModel();
-		const triangles = ['tower', 'tower-mid', 'tower-low'].map(
-			(name) => model.get(name)![0]!.geometry.getIndex()!.count / 3
+		const sums = ['', '-mid', '-low'].map((end) =>
+			['mast', 'mast-yard', 'phone', 'phone-yard']
+				.map((name) => model.get(name + end)![0]!.geometry.getIndex()!.count / 3)
+				.reduce((a, b) => a + b)
 		);
-		expect(triangles[0]!).toBeGreaterThan(triangles[1]!);
-		expect(triangles[1]!).toBeGreaterThan(triangles[2]!);
-		expect(triangles[0]!).toBeLessThan(6000);
-		const { geometry } = model.get('tower')![0]!;
+		expect(sums[0]!).toBeLessThan(40_000);
+		expect(sums[1]!).toBeLessThan(0.3 * sums[0]!);
+		expect(sums[2]!).toBeLessThan(0.3 * sums[1]!);
+		const { geometry } = model.get('mast')![0]!;
 		geometry.computeBoundingBox();
 		expect(geometry.boundingBox!.max.y).toBeGreaterThan(TOWER_HEIGHT);
 		expect(geometry.boundingBox!.max.y).toBeLessThan(TOWER_HEIGHT + 3);
+	});
+
+	it('marks the first aircraft where the sea covers the map and the aircraft is too small', () => {
+		const { origin } = attitudeOf('first', 0);
+		const down = new Quaternion().setFromUnitVectors(new Vector3(0, 0, 1), origin.clone().normalize());
+		const marks = new RemoteMarks(new Object3D());
+		const from = (dist: number, covered: number) => {
+			const view = new View();
+			Object.assign(view, { width: 1440, height: 900 });
+			view.update({ focus: origin, dist, quat: down, shiftX: 0, shiftY: 0 });
+			marks.update(view, { ...REMOTE_STILL, first: 1 }, covered);
+			return marks.count;
+		};
+		expect(from(50_000, 1)).toBe(1);
+		// The mark of the map is seen, or the aircraft itself.
+		expect(from(50_000, 0)).toBe(0);
+		expect(from(1500, 1)).toBe(0);
 	});
 
 	it('keeps millimetres beside a way of 36,000 km', () => {

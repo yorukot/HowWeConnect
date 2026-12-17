@@ -776,17 +776,17 @@
     "systemsTeleGeography": 709
   },
   "coverage": {
-    "file": ".work/cables/trial/cables.json",
-    "written": "2026-12-16T23:23+08:00",
-    "cables": 571,
-    "drawnKm": 1284179,
-    "drawnTrips": 32.0,
-    "withPublishedLength": 347,
-    "publishedKmOfThese": 1180613,
-    "drawnKmOfThese": 1040112,
-    "drawnToPublished": 0.881,
-    "publishedOrDrawnKm": 1424681,
-    "shareOfSubtelForumKm": 0.815,
-    "shareOfTeleGeographyKmAtMost": 0.856
+    "file": "src/lib/data/cables.json",
+    "written": "2026-12-17T00:50+08:00",
+    "cables": 593,
+    "drawnKm": 1287613.6,
+    "drawnTrips": 32.1,
+    "withPublishedLength": 365,
+    "publishedKmOfThese": 1142285,
+    "drawnKmOfThese": 1012417.8,
+    "drawnToPublished": 0.886,
+    "publishedOrDrawnKm": 1417481,
+    "shareOfSubtelForumKm": 0.817,
+    "shareOfTeleGeographyKmAtMost": 0.858
   }
 }

@@ -8,12 +8,12 @@
  */
 import { Vector3 } from 'three';
 import { EARTH_RADIUS } from '../physics/facts';
-import { smoothstep } from '../world/math';
+import { DEG, type LocalFrame, smoothstep, surfaceFrame } from '../world/math';
 import { type Rule, type Service, serviceOver } from './orbits';
 import { atSpot, type Geo, positionOf, VOYAGES } from './places';
 
-/** Metres from the aircraft to a tower that still carries the connection: the upper end of 70 to 150 km. */
-export const REACH = 150_000;
+/** Metres from the aircraft to a tower that still carries the connection: the typical value of 70 to 150 km. */
+export const REACH = 90_000;
 /** Another tower has to be nearer by this many metres before it takes over. Assumption. */
 export const NEARER = 15_000;
 /** Height of the antennas above the ground in metres. */
@@ -33,6 +33,25 @@ export const COAST_AT = COAST / VOYAGES.overland.speed;
 /** Top of a tower in Earth-centred metres. */
 export const towerTop = (i: number, out = new Vector3()): Vector3 =>
 	atSpot({ ...TOWERS[i]!, up: TOWER_HEIGHT }, out);
+
+/**
+ * Beside every tower stands one for phones, so that both can be compared in one picture: compass
+ * bearing from the first to the second, metres between them, and height of its antennas. Chosen by us.
+ */
+export const PHONE_MAST = { bearing: 330, distance: 200, height: 24 } as const;
+/** Axes of a tower: x east, y up, z south, with the origin on the ground below it. */
+export const towerFrame = (i: number): LocalFrame => FRAMES[i]!;
+const FRAMES = TOWERS.map(({ lat, lon }) => surfaceFrame(lat, lon, EARTH_RADIUS));
+/** The antennas of the tower for phones in Earth-centred metres. */
+export function phoneTop(i: number, out = new Vector3(), height: number = PHONE_MAST.height): Vector3 {
+	const { origin, east, up, north } = FRAMES[i]!;
+	const { bearing, distance } = PHONE_MAST;
+	return out
+		.copy(origin)
+		.addScaledVector(east, Math.sin(bearing * DEG) * distance)
+		.addScaledVector(north, Math.cos(bearing * DEG) * distance)
+		.addScaledVector(up, height);
+}
 
 const TOPS = TOWERS.map((_, i) => towerTop(i));
 /** Metres from the aircraft to every tower, `t` seconds after it set out. */

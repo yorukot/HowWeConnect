@@ -83,7 +83,7 @@
 			"scenes": []
 		},
 		"tower-reach": {
-			"value": 150,
+			"value": 90,
 			"unit": "kilometer",
 			"digits": 0,
 			"scale": 1,

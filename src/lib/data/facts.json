@@ -1,6 +1,6 @@
 {
 	"year": 2026,
-	"updated": "2026-12-16",
+	"updated": "2026-12-17",
 	"measurements": {
 		"traffic.fixed": {
 			"value": 7.5,
@@ -31,26 +31,6 @@
 			"value": 1000000000000.0,
 			"unit": "B",
 			"source": "seagate-barracuda-manual-100804187-rev-h"
-		},
-		"usb.length": {
-			"value": 0.0673,
-			"unit": "m",
-			"source": "kingston-dtx-datasheet"
-		},
-		"usb.width": {
-			"value": 0.02104,
-			"unit": "m",
-			"source": "kingston-dtx-datasheet"
-		},
-		"usb.thickness": {
-			"value": 0.01014,
-			"unit": "m",
-			"source": "kingston-dtx-datasheet"
-		},
-		"usb.capacity": {
-			"value": 128000000000.0,
-			"unit": "B",
-			"source": "kingston-flash-memory-guide"
 		},
 		"person.height": {
 			"value": 1.75,
@@ -103,9 +83,9 @@
 			"source": "nasa-space-place-moon-distance"
 		},
 		"orbit.starlink": {
-			"value": 550000.0,
+			"value": 470000.0,
 			"unit": "m",
-			"source": "space-com-starlink-lowering"
+			"source": "mcdowell-constellations-2026-12-14"
 		},
 		"orbit.oneweb": {
 			"value": 1200000.0,
@@ -136,12 +116,6 @@
 		"hdd.stackEarthDiameters": "1.56882749961",
 		"hdd.countYear": "9200000000",
 		"hdd.stackYear": "183908000",
-		"usb.count": "7812500000",
-		"usb.chain": "525781250",
-		"usb.chainMoon": "1.36779721644",
-		"usb.countYear": "71875000000",
-		"usb.chainYear": "4837187500",
-		"usb.chainYearMoon": "12.5837343913",
 		"moon.surfaceDistance": "376291600"
 	},
 	"milestones": [

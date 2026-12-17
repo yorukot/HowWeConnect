@@ -18,7 +18,7 @@
  * - `home` up, relay, down; `house` terminal, wifi
  * - `tower` down; `land` dish, site, fibre
  */
-import { Quaternion, Vector3 } from 'three';
+import { Matrix4, Quaternion, Vector3 } from 'three';
 import aircabin from '../../remote/layout/aircabin.json';
 import aircraft from '../../remote/layout/aircraft.json';
 import antennas from '../../remote/layout/antennas.json';
@@ -38,12 +38,15 @@ import {
 	overGround,
 	type Piece
 } from '../../remote/paths';
-import { frameOf, isVehicle, type PlaceId, SITES, toFrame } from '../../remote/places';
+import { frameOf, isVehicle, type PlaceId, positionOf, spotOf, toFrame } from '../../remote/places';
+import { race, RACE, type RacerId, roundsIn, type Runner, runner } from '../../remote/propagation';
 import type { CourseId, Remote } from '../../remote/state';
-import { contactAt, towerTop } from '../../remote/towers';
+import { contactAt, towerFrame, towerTop } from '../../remote/towers';
 import { Path, rounded, type Triple } from '../../travel/path';
+import { EARTH_RADIUS } from '../../physics/facts';
 import { DEG, saturate } from '../../world/math';
-import { CROWN, HIGH_POSE, layerShift, poseSatellite, poseVehicle, RELAY, siteLook } from './remote-layers';
+import { PANEL_OUT } from './remote-tower';
+import { CROWN, HIGH_POSE, poseSatellite, poseVehicle, RELAY, siteLook, tieTo } from './remote-layers';
 
 type Clocks = Pick<Remote, 'flown' | 'orbit'>;
 const triple = (p: readonly number[]): Triple => [p[0]!, p[1]!, p[2]!];
@@ -53,11 +56,31 @@ const vector = (p: readonly number[]) => new Vector3(p[0]!, p[1]!, p[2]!);
 
 export type RadioPlace = Exclude<PlaceId, 'server'>;
 
-const belly = aircraft.antennas.find((a) => a.name === 'ground-fore')!;
+const belly = aircraft.antennas.find((a) => a.name === 'ground-aft')!;
 const crowned = (p: readonly number[]) => vector(p).add(CROWN);
 const YARD = vector(space.yard.antennas.at[2]!);
 /** Middle of the dish of the ground station, where its two axes cross. */
 const DISH = vector(space.gateway.objects['gateway-elevation'].pivot);
+
+/** Turns what is given in the axes of the tipping part of the dish into those of the site. */
+export function dishTurn(look: { azimuth: number; elevation: number }, out = new Quaternion()): Quaternion {
+	_tip.setFromAxisAngle(_z.set(0, 0, 1), look.elevation * DEG);
+	return out.setFromAxisAngle(_y.set(0, 1, 0), (90 - look.azimuth) * DEG).multiply(_tip);
+}
+const _tip = new Quaternion();
+const _y = new Vector3();
+const _z = new Vector3();
+
+/** Where the dish of the ground station looks: at the high satellite. */
+export const GATEWAY_LOOK = siteLook(toFrame('gateway', HIGH_POSE.origin).sub(DISH).normalize(), {
+	azimuth: 0,
+	elevation: 0
+});
+
+/** The way in the dish: opening, dish, subreflector, feed, back of the dish. */
+const IN_DISH = space.gateway.signalLocal.points.map((p) =>
+	vector(p).applyQuaternion(dishTurn(GATEWAY_LOOK)).add(DISH)
+);
 
 /** Where a radio link ends, in the axes of its vehicle or place. */
 export const RADIO_ENDS: Readonly<Record<RadioPlace, Vector3>> = {
@@ -67,7 +90,7 @@ export const RADIO_ENDS: Readonly<Record<RadioPlace, Vector3>> = {
 	ship: vector(ship.antennas.dish.at),
 	home: vector(mountain.terminal.at),
 	station: vector(ice.antennas.flat.at),
-	gateway: DISH,
+	gateway: IN_DISH[0]!,
 	'gateway-low': YARD,
 	'gateway-north': YARD,
 	'gateway-south': YARD
@@ -91,6 +114,15 @@ const clockOf = (id: PlaceId, r: Clocks) => (id === 'second' ? r.orbit : r.flown
 /** The end of a radio link in Earth-centred metres. */
 export const radioEnd = (id: RadioPlace, r: Clocks, out = new Vector3()): Vector3 =>
 	outOf(id, RADIO_ENDS[id], clockOf(id, r), out);
+
+/** Where a link ends at a tower: in front of its mast, on the side of the aircraft. */
+export function mastEnd(tower: number, from: Vector3, out = new Vector3()): Vector3 {
+	const { up } = towerFrame(tower);
+	towerTop(tower, out);
+	_y.subVectors(from, out);
+	_y.addScaledVector(up, -_y.dot(up)).setLength(PANEL_OUT.mast);
+	return out.add(_y);
+}
 
 // ── Ways through space ──────────────────────────────────────────────────────
 
@@ -230,33 +262,37 @@ const HOUSE: Course = chained([
 	line('wifi', 'home', [mountain.cable.points.at(-1)!, mountain.wifi.from, mountain.wifi.to], 'indoors')
 ]);
 
-/** Turns what is given in the axes of the tipping part of the dish into those of the site. */
-export function dishTurn(look: { azimuth: number; elevation: number }, out = new Quaternion()): Quaternion {
-	_tip.setFromAxisAngle(_z.set(0, 0, 1), look.elevation * DEG);
-	return out.setFromAxisAngle(_y.set(0, 1, 0), (90 - look.azimuth) * DEG).multiply(_tip);
-}
-const _tip = new Quaternion();
-const _y = new Vector3();
-const _z = new Vector3();
-
-/** Where the dish of the ground station looks: at the high satellite. */
-export const GATEWAY_LOOK = siteLook(toFrame('gateway', HIGH_POSE.origin).sub(DISH).normalize(), {
-	azimuth: 0,
-	elevation: 0
+/**
+ * Places between the ground station and the server where lines meet: share of the way, and metres
+ * beside the shortest line. Drawn freely, like the line itself: no cable and no place that exists
+ * is meant. See `landCourse` in paths.ts.
+ */
+const BETWEEN = [
+	[0.27, 31_000],
+	[0.56, -24_000],
+	[0.82, 17_000]
+] as const;
+export const NODE_SHARES: readonly number[] = BETWEEN.map(([share]) => share);
+export const GROUND_NODES: readonly Vector3[] = BETWEEN.map(([share, aside]) => {
+	const [a, b] = [positionOf('gateway', 0), positionOf('server', 0)];
+	const at = a.clone().lerp(b, share).normalize();
+	return at.addScaledVector(b.sub(a).cross(at).normalize(), aside / EARTH_RADIUS).setLength(EARTH_RADIUS);
 });
+/** The fibre from the ground station over these places to the server, as points on the ground. */
+export const GROUND_LINE: readonly Vector3[] = (() => {
+	const stops = [positionOf('gateway', 0), ...GROUND_NODES, positionOf('server', 0)].map(spotOf);
+	return stops.slice(1).flatMap((to, i) => overGround(stops[i]!, to).slice(i ? 1 : 0));
+})();
 
-/** The line over land is drawn freely: no cable that exists is meant. See `landCourse` in paths.ts. */
 const LAND: Course = (() => {
-	const turn = dishTurn(GATEWAY_LOOK);
-	const points = space.gateway.signalLocal.points.map((p) => vector(p).applyQuaternion(turn).add(DISH));
 	const site = space.gateway.fibre.points;
 	const gate = vector(site.at(-1)!);
-	const ground = overGround(SITES.gateway, SITES.server).map((p) => toFrame('gateway', p));
+	const ground = GROUND_LINE.map((p) => toFrame('gateway', p.clone()));
 	const [x, y, z] = [gate.x, gate.y, gate.z];
 	// The first kilometres lead from the road of the site to the line between both places.
 	const far = ground.slice(1);
 	return chained([
-		{ id: 'dish', medium: 'cable', axes: 'gateway', path: new Path([DISH.clone(), ...points, DISH.clone()]) },
+		{ id: 'dish', medium: 'cable', axes: 'gateway', path: new Path([...IN_DISH, DISH.clone()]) },
 		line('site', 'gateway', [DISH.toArray(), ...site.slice(1)], 'cable', 0.25),
 		{ id: 'fibre', medium: 'land', axes: 'gateway', path: new Path([new Vector3(x, y, z), ...far]) }
 	]);
@@ -278,7 +314,8 @@ export function courseOf(id: CourseId, r: Clocks): Course | null {
 	if (id === 'tower') {
 		const { tower } = contactAt(r.flown);
 		if (tower < 0) return null;
-		const path = new Path([radioEnd('overland', r), towerTop(tower)]);
+		const from = radioEnd('overland', r);
+		const path = new Path([from, mastEnd(tower, from)]);
 		return chained([{ id: 'down', medium: 'sky', axes: 'earth', path }]);
 	}
 	const sky = skyPieces(id as SkyPlace, r);
@@ -311,7 +348,7 @@ export function stopsOf(id: CourseId, r: Clocks): Stop[] {
 	}));
 }
 
-const _shift = new Vector3();
+const _tied = new Matrix4();
 
 /**
  * Where a signal is, in Earth-centred metres, also while the antenna it runs through is taken
@@ -320,7 +357,7 @@ const _shift = new Vector3();
 export function signalAt(
 	id: CourseId,
 	share: number,
-	r: Clocks & Pick<Remote, 'radome'>,
+	r: Clocks & Pick<Remote, 'radome' | 'sweep'>,
 	out: Vector3
 ): boolean {
 	const course = courseOf(id, r);
@@ -329,7 +366,20 @@ export function signalAt(
 	const leg = legAt(course, s);
 	leg.path.point(s - leg.from, out);
 	const part = partOf(leg);
-	if (part) out.add(layerShift('steered', part, r.radome, _shift));
+	if (part) out.applyMatrix4(tieTo(part, r, _tied));
 	if (leg.axes !== 'earth') outOf(leg.axes, out, clockOf(leg.axes, r), out);
 	return true;
+}
+
+// ── The race ────────────────────────────────────────────────────────────────
+
+/**
+ * The two signals of the race at a moment of its clock. The low one sets out again as soon as it is
+ * back, for as long as the high one is on its way; `rounds` counts its answers.
+ */
+export function racers(clock: number): Record<RacerId, Runner> & { readonly rounds: number } {
+	const { elapsed, high, low } = race(clock);
+	const rounds = roundsIn(RACE.low, elapsed);
+	if (!rounds || high.arrived) return { high, low, rounds };
+	return { high, low: runner(RACE.low, elapsed - rounds * RACE.low.seconds), rounds };
 }

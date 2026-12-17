@@ -1457,6 +1457,22 @@
       ],
       "note": "typically 70 km (report of 2009); about 100 km (patent of 2021)"
     },
+    "amplifierHousing": {
+      "length": {
+        "value": 3,
+        "unit": "m",
+        "status": "published",
+        "source": "icpc-unep-2009-fig25",
+        "note": "approx. 3 m, type B. Another maker's type is up to about 4.4 m long and 270 mm thick"
+      },
+      "diameter": {
+        "value": 314,
+        "unit": "mm",
+        "status": "published",
+        "source": "icpc-unep-2009-fig25"
+      },
+      "note": "Only these two numbers are taken. The parts in the model have a simplified shape of our own."
+    },
     "sentence": "Every 70 to 100 kilometers an amplifier on the seabed makes the light stronger again.",
     "fiberLongerThanCable": {
       "value": [

@@ -8,9 +8,10 @@
 import data from '../data/users.json';
 import { finish } from '../stats/choreography';
 import { QUIET, Users, usersData, type UsersSceneId, usersWorld } from '../stats/users';
+import { track } from '../world/math';
 import { openingPose } from './frame';
 import { gone, PAPER, show } from './online';
-import type { Cue, Scene, Step } from './step';
+import type { Cue, Mark, Scene, Step } from './step';
 import { usersPose } from './users-poses';
 
 let made: Users | null = null;
@@ -28,8 +29,9 @@ interface Outline {
 	/** Seconds until everything has come to rest; a test compares it with the choreography. */
 	duration: number;
 	hold: number;
-	stills: readonly number[];
+	stops: readonly number[];
 	cues: readonly Cue[];
+	marks?: readonly Mark[];
 }
 
 const step = ({ id, enter = 1.6, ...rest }: Outline): Step => ({
@@ -50,13 +52,17 @@ export const USERS: readonly Step[] = [
 	step({
 		id: 'people',
 		topic: 'users-people',
-		duration: 11.2,
+		duration: 9.4,
 		hold: 2.5,
-		stills: [7.2, 11.2],
+		stops: [5.9, 9.4],
 		cues: [
-			{ id: 'people.imagine', from: 1.2 },
-			{ id: 'people.online', from: 7.8 },
-			{ id: 'people.offline', from: 9.6 }
+			{ id: 'people.imagine', from: 0.9 },
+			{ id: 'people.online', from: 6 },
+			{ id: 'people.offline', from: 7.8 }
+		],
+		marks: [
+			{ id: 'online', at: 'people:online', from: 6.6, to: 99, flat: 'tag' },
+			{ id: 'offline', at: 'people:offline', from: 8.4, to: 99, flat: 'tag' }
 		]
 	}),
 	step({
@@ -64,7 +70,7 @@ export const USERS: readonly Step[] = [
 		topic: 'users-connections',
 		duration: 8.6,
 		hold: 3,
-		stills: [2.9, 5.2, 8.6],
+		stops: [0.6, 5.5, 8.6],
 		cues: [
 			{ id: 'connections.alone', from: 0.3, to: 3.6 },
 			{ id: 'connections.unit', from: 4 },
@@ -74,13 +80,13 @@ export const USERS: readonly Step[] = [
 	step({
 		id: 'quiet',
 		topic: 'users-connections',
-		duration: 18.6,
+		duration: 14.6,
 		hold: 3.5,
-		stills: [2.4, 5.8, 12.8, 18.6],
+		stops: [3.4, 6.5, 10.7, 14.6],
 		cues: [
-			{ id: 'quiet.question', from: 0.3, to: QUIET.cut + 0.2 },
-			{ id: 'quiet.cards', from: QUIET.cut + 0.6, to: QUIET.loosen },
-			{ id: 'quiet.thousand', from: QUIET.loosen + 0.4 },
+			{ id: 'quiet.question', from: 0.2, to: QUIET.cut + 0.6 },
+			{ id: 'quiet.cards', from: QUIET.cut + 0.9, to: QUIET.loosen + 0.3 },
+			{ id: 'quiet.thousand', from: QUIET.loosen + 0.6 },
 			{ id: 'quiet.data', from: QUIET.lit }
 		]
 	}),
@@ -89,9 +95,9 @@ export const USERS: readonly Step[] = [
 		topic: 'users-pages',
 		duration: 10.4,
 		hold: 3.5,
-		stills: [3.1, 8.2, 10.4],
+		stops: [2.5, 8.4, 10.4],
 		cues: [
-			{ id: 'pages.another', from: 0.3, to: 3.2 },
+			{ id: 'pages.another', from: 0.2, to: 3.3 },
 			{ id: 'pages.unit', from: 3.6 },
 			{ id: 'pages.bots', from: 6.4 },
 			{ id: 'pages.share', from: 6.8 }
@@ -102,7 +108,7 @@ export const USERS: readonly Step[] = [
 		topic: 'users-pages',
 		duration: 8,
 		hold: 3.5,
-		stills: [4.4, 8],
+		stops: [4.7, 8],
 		cues: [
 			{ id: 'counting.depends', from: 0.3 },
 			{ id: 'counting.files', from: 4.8 }
@@ -113,7 +119,7 @@ export const USERS: readonly Step[] = [
 		topic: 'users-crawlers',
 		duration: 9.6,
 		hold: 3.5,
-		stills: [4.2, 7.6, 9.6],
+		stops: [0.6, 7.7, 9.6],
 		cues: [
 			{ id: 'crawlers.question', from: 0.3, to: 4.4 },
 			{ id: 'crawlers.training', from: 4.8 },
@@ -125,12 +131,21 @@ export const USERS: readonly Step[] = [
 		id: 'return',
 		chapter: 'users',
 		topic: 'users',
-		enter: 5.4,
-		duration: 6.8,
+		enter: 4.6,
+		// The ground below the drives is bare until the hills of Taipei come into view.
+		pace: track([
+			[0, 0],
+			[0.12, 0.07],
+			[0.3, 0.42],
+			[0.45, 0.66],
+			[0.7, 0.9],
+			[1, 1]
+		]),
+		duration: 6.2,
 		hold: 3,
 		packs: [],
-		stills: [6.8],
-		cues: [{ id: 'return.how', from: 4.8 }],
+		stops: [6.2],
+		cues: [{ id: 'return.how', from: 3.8 }],
 		subject: () => 'earth',
 		compose: (_t, frame) => ({
 			pose: { ...openingPose(frame), shiftX: frame.short ? 0.1 : 0 },

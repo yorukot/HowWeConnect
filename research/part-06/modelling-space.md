@@ -2,11 +2,13 @@
 
 Model: `static/assets/models/space-1k.glb`. Script: `scripts/assets/build_space.py`. Positions, pivots, course
 of signal and fibre: `src/lib/remote/layout/space.json`. Sizes: `data/raw/remote/satellites.json`, key `model`,
-which names the source of each published value. Details: `data/raw/remote/shapes.json`, keys `satelliteDetails`
+which names the source of each published value. The low satellite is the exception: it follows
+`research/part-07/modelling-spacecraft.md`. Details: `data/raw/remote/shapes.json`, keys `satelliteDetails`
 and `groundStationDetails`. Date: 2026-12-16 and 17.
 
-All four things are invented. No spacecraft, site, maker or operator is meant, and nothing carries a name, a
-logo, a flag or a text. Everything is our own work, made in Python. Blender is used for one step only: how much
+The high satellite and both sites are invented. The low satellite is a simple model with the published sizes of one
+real generation and an arrangement that we measured in public drawings; the sheet of Part 07 names it. Nothing
+carries a name, a logo, a flag or a text. Everything is our own work, made in Python. Blender is used for one step only: how much
 light reaches each vertex.
 
 ## What was chosen by us
@@ -19,12 +21,31 @@ Beyond the choices that `satellites.json` already marks as illustrative:
   centre of their reflector. This is a drawing that works, not the design of a real antenna.
 - Number and places of thrusters, sensors, boxes, hold-down fittings and cables.
 - **Large antenna.** The elevation axis lies 5.5 m above the ground, as in `satellites.json`. (A comment in
-  `shapes.json` says 6.5 m; the dimension sheet wins.) Cassegrain form: the subreflector is a hyperboloid between the focus of the dish (4.0 m
-  before its vertex) and the mouth of the feed (1.6 m). Toothed sector and gearbox for the elevation, instead of
+  `shapes.json` says 6.5 m; the dimension sheet wins.) Cassegrain form: the subreflector is a hyperboloid between
+  the focus of the dish (4.0 m before its vertex) and the mouth of the feed (1.6 m). Toothed sector and gearbox for the elevation, instead of
   the jack screw of many real ones, so that the antenna can tip without a part that changes its length.
 - **Sites.** Plan of both, buildings, ducts, generator, transformer. The fibre leaves the site in the east.
-- **Low satellite.** Places of the thruster, tank and boxes. The laser terminals are there, but nothing explains
-  them: that is kept for Part 07.
+- **Low satellite.** The side away from the Earth: ribs, flat covers. Nobody shows it. Also the arms of the dishes.
+
+## Low satellite: corrected on 2026-12-17
+
+The first version had the sizes of `satellites.json`: 4.1 m along the wings, 0.25 m thick, wings 0.25 m beside the
+body, two dishes. The measurements for Part 07 show that this was wrong. The body is turned by 90 degrees and the
+wings stand far out on a folding lattice. The model was made again after that sheet:
+
+| | First version | Now | Basis (see the sheet) |
+| --- | --- | --- | --- |
+| Body, along the wings x across | 4.1 x 2.7 m | 2.7 x 4.1 m | published |
+| Edge of the body | 0.25 m | 0.10 m | measured in drawings |
+| Free space between body and wing | 0.25 m | 3.35 m | measured, uncertain by 0.5 m |
+| Span | 30.2 m | 35.0 m | follows from both |
+| Dishes | two, 0.5 m | three, 0.7 m | number published, size measured |
+| Optical terminals | three drums | three heads, 0.37 m wide | number published, size measured |
+| Flat antennas | four | five, and a sixth field with a box | number published, size measured |
+
+The patch of foil on its back was removed, because the pictures show none. Our version stays simpler than the one of
+Part 07: the bars of the lattice are solid, and nothing inside the terminals is shown. `satellites.json` still has the
+old sizes of this satellite.
 
 ## Photographs used for comparison
 
@@ -66,16 +87,23 @@ third together).
    into the foundation; in the coarser versions the gravel sank below the land around it, the seams of the
    reflectors broke into dashes and the sky flickered through the joints of the large dish.
 
+The corrected low satellite was compared with the drawings of Part 07, not with photographs, in two rounds. Weak in
+the first: wheels, joints and star trackers were open below and looked hollow; the metal strips between the antenna
+fields broke into dashes. Both were changed.
+
 ## What is still weaker than the photographs
 
 - Real blankets hang in bags, overlap and have loose edges. Ours are single sheets that end in a line.
 - The body is very regular. Real ones are crowded with cables, connectors and brackets near every edge.
 - The mirrors show the surroundings of the engine's light. Real ones show black space or the Earth.
+- Low satellite: the antenna fields are plain film. A real mirror film shows the Earth; that depends on the engine.
 - The fence is a picture of wires on a flat sheet. From less than about two metres this is visible.
 - The gravel repeats every two metres, which shows from high above on large empty areas.
 
 ## Construction of the file
 
+- Size: 2,471,852 bytes. Triangles drawn in the full version: 192,444 (high satellite 90,602, low satellite 10,130,
+  large ground station 60,660, yard 31,052).
 - Four materials: `space-parts` (one map of 1,024 px with cells, mirrors, concrete, cladding and 16 plain
   finishes), `space-foil` (normal map only), `space-gravel`, `space-mesh` (transparent, fence).
 - Colour and baked shade are vertex colours. They multiply the map. A viewer that ignores them shows white things.
@@ -83,7 +111,7 @@ third together).
 - Every moving part is modelled around its own pivot at the origin of the scene. `space.json` says where the pivot
   stands and about which axis it turns. The loader must therefore add the pivot itself.
 - Names: `-mid` and `-low` behind the name give the coarser versions. The lowest version of the low satellite is
-  `low-satellite-tiny` (40 triangles), meant for many instances.
+  `low-satellite-tiny` (38 triangles), meant for many instances.
 - Both sites are gravel areas only. Land around them has to lie at y = -0.12 m or lower.
 
 ## Building it again

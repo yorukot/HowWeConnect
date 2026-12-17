@@ -29,7 +29,7 @@ The type is `Step` in `src/lib/tour/step.ts`.
 | `hold`           | Seconds that autoplay waits after that.                                                                              |
 | `packs`          | Asset packs it needs, names from `PACKS` in `stage.ts`. They load on first use, and the next step's packs in advance. |
 | `cues`           | Texts, each with the local time from which, and optionally to which, it is shown.                                    |
-| `stills`         | Local times shown instead of the motion when the visitor prefers reduced motion.                                     |
+| `stops`          | Local times at which a picture is finished; the last is `duration`. Next and Previous go from one to the next.       |
 | `subject(time)`  | What the visitor turns around after taking the camera, a `SubjectId`.                                                |
 | `readout`        | Optional live figures beside the scene.                                                                              |
 | `scene()`        | Optional choreography of the hundred drives, see [below](#scenes-with-the-hundred-drives).                           |
@@ -69,7 +69,7 @@ export const SKY: readonly Step[] = [
 		duration: 6,
 		hold: 3,
 		packs: [],
-		stills: [0.5, 6],
+		stops: [0.5, 6],
 		cues: [
 			{ id: 'orbit.question', from: 0.3, to: 2.6 },
 			{ id: 'orbit.lead', from: 3 },
@@ -95,11 +95,13 @@ Rules for `compose`:
   into a step.
 - Start from `REST` (`src/lib/world/state.ts`) and change only what the scene needs. Passages
   between steps blend every number of `World`, so a value you forget also animates.
-- Use the helpers for the camera: `globePose`, `drivePose`, `chainPose`, `usbPose` in
-  `frame.ts`; `fitPose` and `fitCorners` in `plates.ts`.
+- Use the helpers for the camera: `globePose`, `drivePose`, `moonPose` in `frame.ts`; `fitPose` and `fitCorners` in `plates.ts`.
 - Compose for all window shapes. `Frame` has `aspect`, `portrait` and `short`. The text column
   takes the left side on wide windows and the top on tall ones.
-- Let the last still be `duration`, and let every cue be visible in at least one still.
+- Let the last stop be `duration`, and let every cue be visible at one stop or more. A stop is a
+  finished picture, never the middle of a movement: Next and Previous go from stop to stop, and Next
+  pressed while moving skips the rest of the way to the next stop. Group sentences that belong
+  together into one stop instead of one stop per sentence.
 
 ### 3. Put it in the sequence
 
@@ -295,5 +297,7 @@ Free exploration offers the tables of both chapters in one panel.
   the name to the `packs` of every step that needs it. The pack `users` is an example: it loads the
   figures and creates two actors, `crowd.ts` and `blocklets.ts`.
 - **A new model or texture**: see [assets.md](assets.md#adding-an-asset).
+- **A new layer of the Earth home** (something the visitor switches on and off at the Earth in free
+  exploration): see [earth-layers.md](earth-layers.md#adding-a-layer).
 
 Keep new scenes within the budgets in `src/lib/engine/quality.ts`.

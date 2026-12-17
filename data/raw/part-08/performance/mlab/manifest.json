@@ -1,0 +1,44 @@
+{
+ "downloads_by_country-2026-07.parquet": {
+  "url": "https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/cache/v1/20260701T000000Z/20260801T000000Z/downloads_by_country/data.parquet",
+  "retrieved": "2026-12-17T05:16:03+00:00",
+  "bytes": 59095,
+  "sha256": "9f716ed5ed075cb381ddf8d262c40429a4462e864e28219b0998da54066c3b07",
+  "licence": "CC0 1.0 (M-Lab data catalog)"
+ },
+ "uploads_by_country-2026-07.parquet": {
+  "url": "https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/cache/v1/20260701T000000Z/20260801T000000Z/uploads_by_country/data.parquet",
+  "retrieved": "2026-12-17T05:16:05+00:00",
+  "bytes": 25695,
+  "sha256": "071e35b408a2e10c6d0951dc7b9ccc9c39a7695749c96208df5deb7b667851a4",
+  "licence": "CC0 1.0 (M-Lab data catalog)"
+ },
+ "downloads_by_country-2026-08.parquet": {
+  "url": "https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/cache/v1/20260801T000000Z/20260901T000000Z/downloads_by_country/data.parquet",
+  "retrieved": "2026-12-17T05:16:07+00:00",
+  "bytes": 59077,
+  "sha256": "44ec2b91f7941df5724b4f1d4e6419c1c3a21f818470df5b6b1bebae1ceb314f",
+  "licence": "CC0 1.0 (M-Lab data catalog)"
+ },
+ "uploads_by_country-2026-08.parquet": {
+  "url": "https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/cache/v1/20260801T000000Z/20260901T000000Z/uploads_by_country/data.parquet",
+  "retrieved": "2026-12-17T05:16:08+00:00",
+  "bytes": 25285,
+  "sha256": "f899683c2e3dabaf5a17b51efbf7e03643ff5090cc48201eb30ff3930c1a4131",
+  "licence": "CC0 1.0 (M-Lab data catalog)"
+ },
+ "downloads_by_country-2026-09.parquet": {
+  "url": "https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/cache/v1/20260901T000000Z/20261001T000000Z/downloads_by_country/data.parquet",
+  "retrieved": "2026-12-17T05:16:10+00:00",
+  "bytes": 58933,
+  "sha256": "db1315cc49210abd2e0a03d4f9f8b112154339cdea5916822b236c43e4926e0c",
+  "licence": "CC0 1.0 (M-Lab data catalog)"
+ },
+ "uploads_by_country-2026-09.parquet": {
+  "url": "https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/cache/v1/20260901T000000Z/20261001T000000Z/uploads_by_country/data.parquet",
+  "retrieved": "2026-12-17T05:16:11+00:00",
+  "bytes": 25257,
+  "sha256": "c77b6b6ad74ab5e4f284c82c4fc55116ae6431c5a3278ee1b795da32f89bcc32",
+  "licence": "CC0 1.0 (M-Lab data catalog)"
+ }
+}

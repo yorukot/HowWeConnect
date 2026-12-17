@@ -1242,43 +1242,45 @@ def leaves(k, r, centre, radii, count, size, finishes=("leaf", "leaf", "leaf-dar
         s = np.sqrt(max(0, 1 - y * y))
         n = np.array([s * np.cos(a), y, s * np.sin(a)])
         p = c + n * q * r.uniform(0.86, 1.1)
-        out = n / q
-        out /= np.linalg.norm(out)
-        lean = out + np.array([r.uniform(-1, 1), r.uniform(-0.6, 0.9), r.uniform(-1, 1)]) * 0.55
-        lean /= np.linalg.norm(lean)
-        u = np.cross(lean, [r.uniform(-1, 1), 1.0, r.uniform(-1, 1)])
-        u /= np.linalg.norm(u)
-        v = np.cross(lean, u)
-        m = size * r.uniform(0.7, 1.25)
-        b = m * r.uniform(0.5, 0.85)
-        pts = [p - u * m, p - v * b, p + u * m, p + v * b]
-        if np.cross(pts[1] - pts[0], pts[2] - pts[0]) @ lean < 0:
-            pts = pts[::-1]
-        light = [out * 0.8 + UP * 0.35] * 4
-        k.face(pts, r.choice(finishes), r.uniform(0.9, 1.06) * (0.74 + 0.26 * (y + 1) / 2), light)
+        tuft(k, r, p, n / q, size, finishes, 0.74 + 0.26 * (y + 1) / 2)
 
 
-def blob(k, r, centre, radii, finish, tone=0.82, rough=0.14, fine=True):
-    """An uneven body inside a crown, so that one does not look through it."""
+def tuft(k, r, p, out, size, finishes=("leaf", "leaf", "leaf-dark"), tone=1.0, lean=0.55):
+    """One small face that leans away from the surface it grows on, and is lit like that surface."""
+    out = np.asarray(out, float) / np.linalg.norm(out)
+    up = out + np.array([r.uniform(-1, 1), r.uniform(-0.6, 0.9), r.uniform(-1, 1)]) * lean
+    up /= np.linalg.norm(up)
+    u = np.cross(up, [r.uniform(-1, 1), 1.0, r.uniform(-1, 1)])
+    u /= np.linalg.norm(u)
+    v = np.cross(up, u)
+    m = size * r.uniform(0.7, 1.25)
+    b = m * r.uniform(0.5, 0.85)
+    pts = [p - u * m, p - v * b, p + u * m, p + v * b]
+    if np.cross(pts[1] - pts[0], pts[2] - pts[0]) @ up < 0:
+        pts = pts[::-1]
+    k.face(pts, r.choice(finishes), r.uniform(0.9, 1.06) * tone, [out * 0.8 + UP * 0.35] * 4)
+
+
+def blob(k, r, centre, radii, finish, tone=0.82, rough=0.14, crumpled=0.55):
+    """An uneven body inside a crown, so that one does not look through it, or a whole crown seen from afar."""
     g = (1 + 5**0.5) / 2
     v = [(-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1)]
     fs = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
     v = [np.array(p) / np.linalg.norm(p) for p in v]
-    if fine:
-        out, seen = [], {}
+    out, seen = [], {}
 
-        def mid(a, b):
-            key = (min(a, b), max(a, b))
-            if key not in seen:
-                seen[key] = len(v)
-                m = v[a] + v[b]
-                v.append(m / np.linalg.norm(m))
-            return seen[key]
+    def mid(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in seen:
+            seen[key] = len(v)
+            m = v[a] + v[b]
+            v.append(m / np.linalg.norm(m))
+        return seen[key]
 
-        for a, b, c in fs:
-            x, y, z = mid(a, b), mid(b, c), mid(c, a)
-            out += [(a, x, z), (b, y, x), (c, z, y), (x, y, z)]
-        fs = out
+    for a, b, c in fs:
+        x, y, z = mid(a, b), mid(b, c), mid(c, a)
+        out += [(a, x, z), (b, y, x), (c, z, y), (x, y, z)]
+    fs = out
     s = [1 + r.uniform(-rough, rough) for _ in v]
     q = np.asarray(radii, float)
     for a, b, c in fs:
@@ -1287,17 +1289,17 @@ def blob(k, r, centre, radii, finish, tone=0.82, rough=0.14, fine=True):
         if np.cross(pts[1] - pts[0], pts[2] - pts[0]) @ (v[a] + v[b] + v[c]) < 0:
             pts, n = pts[::-1], n[::-1]
         light = np.array([m[1] / np.linalg.norm(m) for m in n])
-        if fine:
-            # Crumpled like foliage, not smooth like a ball.
-            flat = np.cross(pts[1] - pts[0], pts[2] - pts[0])
-            flat /= np.linalg.norm(flat)
-            n = [m / np.linalg.norm(m) * 0.45 + flat * 0.55 for m in n]
+        # Crumpled like foliage, not smooth like a ball.
+        flat = np.cross(pts[1] - pts[0], pts[2] - pts[0])
+        flat /= np.linalg.norm(flat)
+        n = [m / np.linalg.norm(m) * (1 - crumpled) + flat * crumpled for m in n]
+        if crumpled > 0.5:
             k.face(pts, finish, tone * (0.86 + 0.14 * float(light.mean())) * r.uniform(0.84, 1.08), n)
         else:
-            k.face(pts, finish, tone * (0.9 + 0.1 * light), n)
+            k.face(pts, finish, tone * (0.86 + 0.14 * light) * r.uniform(0.95, 1.03), n)
 
 
-def tree(k, seed, high, spread, clear, lobes, count, size, level=0, finishes=("leaf", "leaf", "leaf-dark")):
+def tree(k, seed, high, spread, clear, lobes, count, size, level=0, finishes=("leaf", "leaf", "leaf", "leaf-dark")):
     """A broad-leaved street tree: trunk, limbs, and a crown of several uneven masses."""
     r = random.Random(seed)
     crown = high - clear
@@ -1313,27 +1315,28 @@ def tree(k, seed, high, spread, clear, lobes, count, size, level=0, finishes=("l
         masses.append((np.array([rad * np.cos(a), y, rad * np.sin(a)]), np.array([m, m * r.uniform(0.62, 0.8), m])))
     if level == 2:
         c = np.array([0, clear + crown * 0.52, 0])
-        blob(k, r, c, (spread * 0.48, crown * 0.5, spread * 0.48), finishes[0], 0.92, 0.2, False)
+        k.tube([(0, 0, 0), (0, clear + crown * 0.2, 0)], thick, "bark", 3, False)
+        blob(k, r, c, (spread * 0.49, crown * 0.5, spread * 0.49), finishes[0], 0.94, 0.13, 0.15)
         return
     if level == 1:
         k.tube([(0, 0, 0), (0, clear + crown * 0.3, 0)], thick, "bark", 4, False)
         for c, q in masses[: max(3, lobes // 2 + 1)]:
-            blob(k, r, c, q * 0.98, "leaf-dark", 0.94, 0.2, False)
-            leaves(k, r, c, q * 1.04, 24, size * 2.0, finishes)
+            blob(k, r, c, q, "leaf", 0.92, 0.14, 0.3)
+            leaves(k, r, c, q * 0.98, 34, size * 1.5, finishes)
         return
     k.tube([(0, 0, 0), (top[0] * 0.3, clear * 0.55, top[2] * 0.3), tuple(top)], thick, "bark", 7, False)
     for c, q in masses[1:]:
         a = top * 0.75 + np.array([0, clear * 0.12, 0])
         k.tube([tuple(a), tuple((a + c) / 2 + np.array([0, -0.15, 0])), tuple(c)], thick * 0.45, "bark", 5, False)
     for c, q in masses:
-        blob(k, r, c, q * 0.9, "leaf-dark", 0.9, 0.2)
+        blob(k, r, c, q * 0.95, "leaf", 0.86, 0.16, 0.4)
         leaves(k, r, c, q, max(8, round(count * (q[0] / masses[0][1][0]) ** 2)), size, finishes)
 
 
 TREES = {
     # seed, height, spread, height of the clear trunk, masses, tufts per mass, size of a tuft
-    "tree-a": (5, 8.0, 6.4, 2.3, 6, 120, 0.33),
-    "tree-b": (12, 6.2, 4.4, 1.9, 4, 110, 0.29),
+    "tree-a": (5, 8.0, 6.4, 2.3, 6, 170, 0.2),
+    "tree-b": (12, 6.2, 4.4, 1.9, 4, 150, 0.18),
 }
 
 

@@ -6,8 +6,12 @@
  */
 import type { UiKey } from '../i18n/types';
 
-/** Names of units as `Intl` knows them, a plain count, or a rate with the abbreviation that people read. */
-export type FigureUnit = 'count' | 'kilometer' | 'millisecond' | 'second' | 'terabits' | 'megabits';
+/**
+ * Names of units as `Intl` knows them, a plain count, a rate with the abbreviation that people read, or a
+ * year, which is written without the separator of thousands.
+ */
+export type FigureUnit =
+	'count' | 'percent' | 'kilometer' | 'millisecond' | 'second' | 'minute' | 'terabits' | 'megabits' | 'year';
 
 export interface Figure {
 	label: UiKey;
@@ -18,6 +22,8 @@ export interface Figure {
 	atLeast?: boolean;
 	/** A short remark below the number, such as the rate at which time passes. */
 	note?: UiKey;
+	/** Says what kind of picture stands beside the number, on a line of its own below the note. */
+	remark?: UiKey;
 }
 
 /** What a step shows beside its scene at one moment. */

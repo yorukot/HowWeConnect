@@ -535,6 +535,64 @@
     "verifiedBy": "read on page"
   },
   {
+    "id": "hyg-database",
+    "title": "HYG (Hipparcos, Yale, Gliese) stellar database, version 4.4",
+    "publisher": "David Nash (astronexus)",
+    "url": "https://codeberg.org/astronexus/hyg",
+    "published": "version 4.4, undated",
+    "retrieved": "2026-12-17",
+    "locator": "page of the repository; HYG v4.4",
+    "values": [
+      {
+        "quantity": "Stars in the database",
+        "value": 119614,
+        "unit": "stars",
+        "kind": "published",
+        "note": ""
+      },
+      {
+        "quantity": "Faintest visual magnitude used on the site",
+        "value": 4.5,
+        "unit": "magnitude",
+        "kind": "choice",
+        "note": "the list in src/lib/engine/actors/space.ts"
+      }
+    ],
+    "definition": "Combines the stars of the Hipparcos, Yale Bright Star and Gliese catalogues: position, brightness, distance.",
+    "license": "CC BY-SA 4.0. The shortened list on the site is an adaptation and is under the same license.",
+    "redistributable": true,
+    "limitations": [
+      "Positions on the site are rounded to hundredths of a degree and moved to December 2026.",
+      "Of stars closer together than 0.05 degrees only the brightest is kept."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "jpl-horizons",
+    "title": "Horizons System, manual, version 4.98e",
+    "publisher": "Jet Propulsion Laboratory, Solar System Dynamics Group (J. D. Giorgini)",
+    "url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+    "published": "2026-08-25",
+    "retrieved": "2026-12-17",
+    "locator": "introduction; acknowledgments; citation form",
+    "values": [
+      {
+        "quantity": "Places of the Sun used as a check",
+        "value": 8,
+        "unit": "moments",
+        "kind": "calculated by the source",
+        "note": "ephemeris DE441; in tests/unit/space-sky.test.ts"
+      }
+    ],
+    "definition": "Calculates where bodies of the solar system stand at a given time. Used only to check our formula for the direction of the Sun.",
+    "license": "No statement on the manual page; a few values quoted with credit.",
+    "redistributable": false,
+    "limitations": [
+      "The values in the test come from the interface of the system (ssd.jpl.nasa.gov/api/horizons.api). This record is for the manual, which was read."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
     "id": "space-catalog-calculation",
     "title": "Classes, counts, fitted orbits and their error",
     "publisher": "This project",

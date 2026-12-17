@@ -65,7 +65,7 @@ interface Grid {
 const GRIDS: Record<'high' | 'medium' | 'low', Grid> = {
 	high: { rings: 160, segments: 126, along: 104, across: 34 },
 	medium: { rings: 110, segments: 92, along: 72, across: 26 },
-	low: { rings: 70, segments: 60, along: 40, across: 16 }
+	low: { rings: 60, segments: 52, along: 40, across: 16 }
 };
 const tierOf = (spec: TierSpec) =>
 	spec.triangles > 500_000 ? 'high' : spec.triangles > 200_000 ? 'medium' : 'low';
@@ -126,7 +126,7 @@ const _bearings = new Float64Array(64);
 /** @returns null when the camera sees nothing but sky */
 export function sightOf(view: View, nadir: Nadir, height: number): Sight | null {
 	const horizon = Math.acos(EARTH_RADIUS / (EARTH_RADIUS + height)) * EARTH_RADIUS;
-	const half = Math.tan((FOV_DEG / 2) * DEG);
+	const half = Math.tan((FOV_DEG / 2) * DEG) / view.lens;
 	const wide = (half * view.width) / view.height;
 	const dip = -Math.sqrt(1 - (EARTH_RADIUS / (EARTH_RADIUS + height)) ** 2);
 	let from = horizon;
@@ -628,7 +628,7 @@ export class Sea {
 		const height = this.air.uAirHeight.value;
 		const nadir = nadirOf(view, state, this.#nadir);
 		const sight = this.air.uAirNatural.value > 0.002 ? sightOf(view, nadir, height) : null;
-		this.#sheet.visible = sight !== null;
+		this.#sheet.visible = sight !== null && state.land < 0.999;
 		this.#wake.visible = false;
 		if (!sight) return;
 		const u = this.#uniforms;

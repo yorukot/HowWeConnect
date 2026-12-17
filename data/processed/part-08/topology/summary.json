@@ -1,0 +1,148 @@
+{
+ "snapshot": "20261201",
+ "files": {
+  "caida-as-rel2": {
+   "url": "https://publicdata.caida.org/datasets/as-relationships/serial-2/20261201.as-rel2.txt.bz2",
+   "md5": "ea0ea424e11a4dfd8578a3e61a4fc2c8 (not listed)"
+  },
+  "caida-as-rel2-md5": {
+   "url": "https://publicdata.caida.org/datasets/as-relationships/serial-2/md5.md5",
+   "md5": ""
+  },
+  "caida-ppdc": {
+   "url": "https://publicdata.caida.org/datasets/as-relationships/serial-1/20261201.ppdc-ases.txt.bz2",
+   "md5": "2ce2af92e308548c2c246d8ae9ac3bc2 (not listed)"
+  },
+  "caida-serial1-md5": {
+   "url": "https://publicdata.caida.org/datasets/as-relationships/serial-1/md5.md5",
+   "md5": ""
+  },
+  "caida-as2org": {
+   "url": "https://publicdata.caida.org/datasets/as-organizations/20261201.as-org2info.jsonl.gz",
+   "md5": ""
+  }
+ },
+ "bgp_collectors": [
+  "ripe/rrc00",
+  "ripe/rrc01",
+  "ripe/rrc03",
+  "ripe/rrc04",
+  "ripe/rrc05",
+  "ripe/rrc06",
+  "ripe/rrc07",
+  "ripe/rrc10",
+  "ripe/rrc11",
+  "ripe/rrc12",
+  "ripe/rrc13",
+  "ripe/rrc14",
+  "ripe/rrc15",
+  "ripe/rrc16",
+  "ripe/rrc18",
+  "ripe/rrc19",
+  "ripe/rrc20",
+  "ripe/rrc21",
+  "routeviews/eqix",
+  "routeviews/isc",
+  "routeviews/kixp",
+  "routeviews/linx",
+  "routeviews/napafrica",
+  "routeviews/nwax",
+  "routeviews/perth",
+  "routeviews/routeviews2",
+  "routeviews/routeviews3",
+  "routeviews/saopaulo",
+  "routeviews/sfmix",
+  "routeviews/soxrs",
+  "routeviews/sydney",
+  "routeviews/telxatl",
+  "routeviews/wide"
+ ],
+ "bgp_days": [
+  "20261201",
+  "20261202",
+  "20261203",
+  "20261204",
+  "20261205"
+ ],
+ "looking_glasses_for_multilateral_peering": 11,
+ "input_clique": [
+  "174",
+  "209",
+  "286",
+  "701",
+  "1299",
+  "2828",
+  "2914",
+  "3257",
+  "3320",
+  "3356",
+  "3491",
+  "5511",
+  "6453",
+  "6461",
+  "6762",
+  "6830",
+  "7018",
+  "12956"
+ ],
+ "ixp_ases_removed_by_caida": [
+  "1200",
+  "4635",
+  "5507",
+  "6695",
+  "7606",
+  "8714",
+  "9355",
+  "9439",
+  "9560",
+  "9722",
+  "9989",
+  "11670",
+  "15645",
+  "17819",
+  "18398",
+  "21371",
+  "24029",
+  "24115",
+  "24990",
+  "35054",
+  "40633",
+  "42476",
+  "43100",
+  "47886",
+  "48850",
+  "50384",
+  "55818",
+  "57463"
+ ],
+ "ases": 81994,
+ "links": 745427,
+ "links_by_type_and_inference": {
+  "p2c bgp": 168146,
+  "p2c bgp,mlp": 1899,
+  "p2p bgp": 306447,
+  "p2p bgp,mlp": 40610,
+  "p2p mlp": 228325
+ },
+ "ases_without_organisation_record": 481,
+ "ases_without_cone": 6,
+ "ases_without_anchor": 525,
+ "ases_with_customers": 13029,
+ "ases_with_cone_1": 68969,
+ "ases_with_degree_1": 30039,
+ "countries_with_anchor": 232,
+ "hops_from_as15169": {
+  "0": 1,
+  "1": 318,
+  "2": 33745,
+  "3": 42678,
+  "4": 4863,
+  "5": 356,
+  "6": 32,
+  "7": 1
+ },
+ "max_degree": {
+  "asn": 6939,
+  "degree": 10472
+ }
+}

@@ -38,14 +38,38 @@ import {
 } from 'three';
 import seabed from '../../ocean/layout/seabed.json';
 import subsea from '../../ocean/layout/subsea.json';
-import { BLOCK, BURIED, CORRIDOR, FINE, NARROW, readLarge, TROUGH, WAY, type Way } from '../../ocean/way';
+import {
+	BLOCK,
+	BURIED,
+	CORRIDOR,
+	FINE,
+	NARROW,
+	readLarge,
+	SHORE,
+	STATION,
+	TROUGH,
+	WAY,
+	type Way
+} from '../../ocean/way';
 import { asset } from '../assets';
+import { BEACH, SOUTH } from '../shaders/ashore';
 import type { TierSpec } from '../quality';
-import { cutAt, EVENED, type Sea, setRays, WATER, type WaterUniforms } from '../shaders/water';
+import { color } from '../palette';
+import {
+	cutAt,
+	EVENED,
+	SEA_SHIFT,
+	type Sea,
+	setRays,
+	SURF,
+	WATER,
+	type WaterUniforms
+} from '../shaders/water';
 import { loadMap } from '../textures';
 import type { View } from '../view';
 import { DISSOLVE } from './cutaway';
 import { POLAR, PolarGrid } from './polar';
+import { PULSE_PARS, pulseLength } from './webmap';
 
 const { tiles } = seabed;
 const TILES = ['grain', 'ripple', 'form', 'rock'] as const;
@@ -144,10 +168,12 @@ uniform highp sampler2D uWay, uLarge;
 uniform vec4 uWayAt;
 /** Height of the camera in two parts, its place across the way, its place in the tile of the gullies. */
 uniform vec2 uEyeHigh, uLargeAt;
-uniform float uAside;
+uniform float uAside, uAlong;
 /** The deep place from the camera, along the way. */
 uniform float uDeepAt;
-void wayAt(float dx, out vec4 line, out vec4 zone, out float radius) {
+${SEA_SHIFT}
+/** The table at a distance along the way: height from the camera, slope, place of the cable. */
+void rowAt(float dx, out vec4 line, out vec4 zone, out float radius) {
 	float at = uWayAt.y + dx * uWayAt.z;
 	float i = floor(at);
 	float t = at - i;
@@ -169,6 +195,21 @@ void wayAt(float dx, out vec4 line, out vec4 zone, out float radius) {
 		float fine = mix(texelFetch(uWay, ivec2(b, 3), 0).x, texelFetch(uWay, ivec2(b + 1, 3), 0).x, g - float(b));
 		line.z = mix(line.z, fine, smoothstep(${f(FINE.half)}, ${f(FINE.half - FINE.blend)}, abs(off)));
 	}
+}
+/** The same at a place given from the camera: the height and the kind of the ground follow the line of the beach. */
+void wayAt(vec2 d, out vec4 line, out vec4 zone, out float radius) {
+	rowAt(d.x, line, zone, radius);
+	float x = uAlong + d.x, z = uAside + d.y, shift = seaShift(x, z);
+	if (abs(shift) < 1e-4) return;
+	vec4 there;
+	float other;
+	rowAt(d.x + shift, there, zone, other);
+	line.x = there.x;
+	float t = clamp((x - ${f(SHORE.from)}) / ${f(SHORE.to - SHORE.from)}, 0.0, 1.0);
+	// The plain behind the beach is level.
+	float bent = abs(x + shift - ${f(SHORE.plain)}) < 1e-3 ? 0.0 : there.y;
+	line.y = bent * (1.0 - ${f(SHORE.turn * 6)} * z * t * (1.0 - t) / ${f(SHORE.to - SHORE.from)});
+	line.w = bent * ${f(SHORE.turn)} * (1.0 - t * t * (3.0 - 2.0 * t));
 }
 /** Where rock comes out, 0 to 1: in groups, with bare mud between them. */
 float outcropsAt(vec2 d) {
@@ -214,6 +255,7 @@ export class Seabed {
 	readonly #ground: Mesh<BufferGeometry, ShaderMaterial>;
 	readonly #laid: Mesh<BufferGeometry, ShaderMaterial>;
 	readonly #face: Mesh<BufferGeometry, ShaderMaterial>;
+	readonly #line: Mesh<BufferGeometry, ShaderMaterial>;
 	readonly #table: DataTexture;
 	readonly #large: DataTexture;
 	readonly #textures: SeabedTextures;
@@ -221,8 +263,8 @@ export class Seabed {
 	readonly #rays = { middle: new Vector3(), across: new Vector3(), up: new Vector3() };
 	/** Metres along the way between which another actor draws the cable; not drawn here. */
 	readonly gap = new Vector2(1, 0);
-	/** Draw the land behind the beach too, until there is a better one. */
-	land = true;
+	/** How much of the land behind the beach another actor draws; it is left out here. See `shaders/ashore.ts`. */
+	land = 0;
 
 	/**
 	 * @param sea the numbers of `setWater`, shared by everything under water
@@ -253,13 +295,17 @@ export class Seabed {
 		this.#face = new Mesh(curtain(FACE[tier]), faceMaterial(uniforms));
 		this.#face.frustumCulled = false;
 		this.#face.renderOrder = -11;
-		this.group.add(this.#ground, this.#laid, this.#face);
+		this.#line = new Mesh(ribbon(FACE[tier][1]), lineMaterial(uniforms));
+		this.#line.frustumCulled = false;
+		this.#line.renderOrder = 21;
+		this.group.add(this.#ground, this.#laid, this.#face, this.#line);
 		this.group.visible = false;
 		scene.add(this.group);
 	}
 
 	get triangles(): number {
-		return this.#grid.triangles + (this.#laid.geometry.index!.count + this.#face.geometry.index!.count) / 3;
+		const others = [this.#laid, this.#face, this.#line];
+		return this.#grid.triangles + others.reduce((sum, m) => sum + m.geometry.index!.count / 3, 0);
 	}
 
 	/** Call after `setWater`. */
@@ -286,12 +332,17 @@ export class Seabed {
 		);
 		u.uSector.value.copy(this.#grid.sector);
 		this.#face.visible = sea.cut > 0.001 && eye.z > cutAt(sea.cut);
+		this.#line.visible = this.#face.visible && sea.line > 0.002;
+		const block = (BLOCK.to - STATION) / view.metresPerPixel();
+		u.uLine.value.set(STATION - eye.x, sea.line, view.dpr);
+		u.uPulse.value.set(sea.pulse, sea.glow, Math.min(0.5, pulseLength(view) / Math.max(block, 1)));
 
 		const at = (eye.x - way.from) / way.step;
 		u.uWayAt.value.set(Math.floor(at), at - Math.floor(at), 1 / way.step, way.samples);
 		const high = Math.round(eye.y / 16) * 16;
 		u.uEyeHigh.value.set(high, eye.y - high);
 		u.uAside.value = eye.z;
+		u.uAlong.value = eye.x;
 		const phase = (v: number, size: number) => v / size - Math.floor(v / size);
 		const n = tiles.large.texels;
 		u.uLargeAt.value.set(phase(eye.x, tiles.large.size) * n, phase(eye.z, tiles.large.size) * n);
@@ -308,15 +359,17 @@ export class Seabed {
 		const off = eye.x - way.drawn;
 		u.uDeepAt.value = -off;
 		u.uGap.value.set(this.gap.x - off, this.gap.y - off);
-		u.uLand.value = this.land ? 1 : 0;
+		u.uLand.value = this.land;
 	}
 
 	dispose(): void {
 		this.group.removeFromParent();
 		this.#grid.dispose();
 		this.#laid.geometry.dispose();
-		this.#face.geometry.dispose();
-		this.#face.material.dispose();
+		for (const part of [this.#face, this.#line]) {
+			part.geometry.dispose();
+			part.material.dispose();
+		}
 		this.#ground.material.dispose();
 		this.#laid.material.dispose();
 		this.#table.dispose();
@@ -324,6 +377,9 @@ export class Seabed {
 		for (const id of TILES) this.#textures.tiles[id].dispose();
 	}
 }
+
+/** Metres to the right of the cable from where this ground is also under the land of `actors/coast.ts`. */
+const FILLED = SOUTH[0] - 5;
 
 const AT = { grain: 'uGrainAt', ripple: 'uRippleAt', form: 'uFormAt', rock: 'uRockAt' } as const;
 
@@ -336,6 +392,7 @@ const groundUniforms = (table: DataTexture, large: DataTexture, grid: PolarGrid,
 	uEyeHigh: { value: new Vector2() },
 	uLargeAt: { value: new Vector2() },
 	uAside: { value: 0 },
+	uAlong: { value: 0 },
 	uDeepAt: { value: 0 },
 	uGrain: { value: t.tiles.grain.texture },
 	uRipple: { value: t.tiles.ripple.texture },
@@ -346,7 +403,12 @@ const groundUniforms = (table: DataTexture, large: DataTexture, grid: PolarGrid,
 	uFormAt: { value: new Vector4() },
 	uRockAt: { value: new Vector4() },
 	uGap: { value: new Vector2(1, 0) },
-	uLand: { value: 1 }
+	uLand: { value: 0 },
+	/** The line on the opened coast: its beginning from the camera, how much of it is there, pixels of the screen. */
+	uLine: { value: new Vector3(0, 0, 1) },
+	/** Its signal: place, brightness, length, as shares of the line. */
+	uPulse: { value: new Vector3() },
+	uBlue: { value: color('data') }
 });
 
 /** Rows: height in two parts, slope, place of the cable; zones; radius of the cable; `Way.fine`. */
@@ -404,6 +466,7 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 			${POLAR}
 			${SHARED}
 			uniform vec3 uEye;
+			uniform float uLand;
 			varying vec3 vRel;
 			varying vec4 vZone;
 			varying vec4 vLie;
@@ -416,7 +479,7 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 				vec2 d = onRing(position, apart);
 				vec4 line, zone;
 				float radius;
-				wayAt(d.x, line, zone, radius);
+				wayAt(d, line, zone, radius);
 				float across = uAside + d.y - line.z;
 				float wide = mix(${f(NARROW)}, 1.0, smoothstep(${f(CORRIDOR[0])}, ${f(CORRIDOR[1])}, abs(across)));
 				vec3 big = gulliesAt(d);
@@ -441,21 +504,31 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 				h += troughAt(across / scale).x * scale * (1.0 - smoothstep(0.02, 0.12, apart));
 				vRel = vec3(d.x, h, d.y);
 				vZone = vec4(rock, zone.z, zone.w, big.x);
-				vLie = vec4(line.y + big.y, big.z, across, radius);
+				vLie = vec4(line.y + big.y, line.w + big.z, across, radius);
 				gl_Position = projectionMatrix * modelViewMatrix * vec4(vRel, 1.0);
+				// South of the station the land has holes. There this ground lies far behind it, and fills them.
+				float behind = uLand * smoothstep(${f(FILLED - 120)}, ${f(FILLED)}, uAside + d.y);
+				if (behind > 0.0) {
+					vec4 far = projectionMatrix * modelViewMatrix * vec4(vRel * (1.0 + 1.5 * behind), 1.0);
+					gl_Position.z = far.z / max(far.w, 1e-6) * gl_Position.w;
+				}
 			}`,
 		fragmentShader: /* glsl */ `
 			${WATER}
 			${EVENED}
 			${SHARED}
 			${DISSOLVE}
+			${SURF}
 			uniform float uLand;
+			uniform vec3 uSkyLow;
 			varying vec3 vRel;
 			varying vec4 vZone;
 			varying vec4 vLie;
 			varying float vWarp;
 			const mat2 TURNED = mat2(${f(Math.cos(TURN))}, ${f(Math.sin(TURN))}, ${f(-Math.sin(TURN))}, ${f(Math.cos(TURN))});
 			vec2 unturned(vec2 s) { return s * TURNED; }
+			/** Slope of the low mound over the cable. */
+			const float FILL = 0.9;
 			vec2 troughSlope(float across) {
 				float a = across / ${f(TROUGH.half)}, b = (abs(across) - ${f(TROUGH.rimAt)}) / ${f(TROUGH.rimHalf)};
 				return vec2(0.0, 2.0 * a / ${f(TROUGH.half)} * ${f(TROUGH.depth)} * exp(-a * a)
@@ -464,9 +537,20 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 			void main() {
 				vec3 p = vRel;
 				float height = uEye.y + p.y;
-				if (uEye.z + p.z > uCut || dissolved(uPresence) || (uLand < 0.5 && height > 0.0)) discard;
+				if (uEye.z + p.z > uCut || dissolved(uPresence)) discard;
+				if (uLand > 0.0) {
+					// The land of the station takes the other pixels. A little of both is there, so that no gap opens.
+					vec2 at = uEye.xz + p.xz;
+					float theirs = uLand * (1.0 - smoothstep(${f(BEACH[0])}, ${f(BEACH[1])}, at.x + seaShift(at.x, at.y) + 3.0));
+					if (at.y < ${f(FILLED)} && (theirs > 0.999 || (theirs > 0.0 && !dissolved(theirs)))) discard;
+				}
 				float paper = gone(p);
-				if (paper > 0.997) { gl_FragColor = vec4(toScreen(uPaper), 1.0); return; }
+				if (paper > 0.997) {
+					// Beside the opened block there is nothing; its side can be seen there.
+					if (uBlock.z > 0.0) discard;
+					gl_FragColor = vec4(toScreen(uPaper), 1.0);
+					return;
+				}
 				vec2 d = p.xz;
 				float s = length(p);
 				float depth = -height;
@@ -497,8 +581,18 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 				// From afar the single marks would only show that they repeat.
 				float marks = 1.0 - 0.65 * smoothstep(0.008, 0.05, grainSize);
 
+				// On the beach: what the last wave has left, and the sand over the cable, which was dug and filled.
+				float land = smoothstep(-0.35, 0.0, height);
+				vec4 surf = land > 0.0 || depth < 1.5 ? surfAt(d, vec2(grainSize / max(abs(p.y) / s, 0.02), grainSize)) : vec4(0.0);
+				// From afar the strip of wet sand would be a thin dark line.
+				float wet = mix(1.0, surf.z * (1.0 - smoothstep(0.1, 0.6, grainSize)), land), dry = 1.0 - wet;
+				float filled = land * (1.0 - smoothstep(0.4, 0.62, abs(across) + 0.22 * (softly((uEye.x + d.x) / 0.45, across > 0.0 ? 3.0 : 8.0) - 0.5))) * mix(1.0, 0.35, wet)
+					* (1.0 - smoothstep(0.12, 0.45, grainSize));
+
 				vec2 slope = vLie.xy + stony * rock.xy
-					+ beside * (mud * (1.0 - 0.7 * bare) * form.xy * 1.15 * marks + waves * ripple.xy)
+					+ dry * (1.0 - 0.85 * filled) * mix(0.15, 0.8, smoothstep(0.3, 0.7, softly((uEye.x + d.x) / 2.1, (uEye.z + d.y) / 3.4))) * ripple.xy
+					+ filled * vec2(0.0, FILL * across * exp(-across * across / 0.1))
+					+ beside * (mud * (1.0 - 0.7 * bare) * form.xy * 1.15 * marks + waves * 0.5 * ripple.xy)
 					+ mix(0.45, 1.0, beside) * mix(0.62, 0.5, sand) * grain.xy;
 				float scale = vLie.w / ${f(DEEP_RADIUS)};
 				float fine = (1.0 - smoothstep(0.006, 0.03, grainSize / scale)) * smoothstep(${f(BURIED[0])}, ${f(BURIED[1])}, depth);
@@ -509,15 +603,18 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 				vec3 silt = mix(vec3(0.30, 0.275, 0.235), vec3(0.365, 0.315, 0.262), smoothstep(1500.0, 4200.0, depth));
 				vec3 ground = mix(silt, vec3(0.335, 0.30, 0.25), sand);
 				// On the shelf, strips of coarse dark sand between the fine.
-				ground *= 1.0 - 0.3 * smoothstep(-0.2, 0.5, form.z * 22.0 + rock.z * 0.5) * smoothstep(3.0, 14.0, depth) * smoothstep(0.02, 0.3, sand);
+				ground *= 1.0 - 0.22 * smoothstep(-0.3, 0.6, form.z * 22.0 + rock.z * 0.5) * smoothstep(10.0, 30.0, depth) * smoothstep(0.02, 0.3, sand);
 				ground = mix(ground, vec3(0.155, 0.145, 0.135), bare);
+				// In the first metres of water the sand is pale and clean.
+				ground = mix(ground, vec3(0.40, 0.325, 0.305), sand * (1.0 - smoothstep(6.0, 34.0, depth)) * 0.85);
 				float tone = mix(1.0, rock.w * 1.12, stony) * mix(1.0, form.w, mud * beside * marks) * mix(1.0, ripple.w, waves)
 					* mix(1.0, grain.w, 0.9);
 				// Wet sand is darker; dry sand and what grows behind it is not under water.
-				float dry = smoothstep(0.05, 1.5, height);
-				ground = mix(ground, vec3(0.50, 0.47, 0.41), smoothstep(-1.2, 1.5, height) * 0.5 + 0.5 * dry);
+				ground = mix(ground, mix(vec3(0.27, 0.245, 0.205), vec3(0.50, 0.46, 0.385), dry), smoothstep(-0.9, 0.0, height));
+				ground *= 1.0 - filled * (0.1 + 0.22 * (softly((uEye.x + d.x) / 0.16, (uEye.z + d.y) / 0.12) - 0.5));
 				ground = mix(ground, vec3(0.47, 0.49, 0.40), smoothstep(3.5, 6.5, height + form.z * 8.0));
-				ground = mix(ground, vec3(0.31, 0.355, 0.285), smoothstep(12.0, 60.0, height + form.z * 60.0));
+				// Beside the land of the station the hills are as light as that land.
+				ground = mix(ground, vec3(0.31, 0.355, 0.285), smoothstep(12.0, 60.0, height + form.z * 60.0) * (1.0 - 0.75 * uLand));
 
 				// Close to the cable: the shade it throws, and the mud that was stirred up beside it.
 				float r = vLie.w;
@@ -528,41 +625,78 @@ function groundMaterial(uniforms: Uniforms, low: boolean): ShaderMaterial {
 				float shadow = 0.0;
 				float reachOut = 2.0 * r * abs(toLamp.z) / max(toLamp.y, 0.05);
 				float side = -across * sign(toLamp.z);
-				shadow = smoothstep(0.0, r, side) * (1.0 - smoothstep(reachOut * 0.75 + r, reachOut * 1.15 + r * 1.8, side)) * fine;
+				// Also right under the cable, or a light line would shine between it and its shadow.
+				shadow = smoothstep(-0.95 * r, 0.0, side) * (1.0 - smoothstep(reachOut * 0.75 + r, reachOut * 1.15 + r * 1.8, side)) * fine;
 
 				// Daylight comes from all over the window above, a little more from one side.
 				vec3 relief = normalize(vec3(-slope.x * 1.5, 1.0, -slope.y * 1.5));
-				float open = 0.22 + 0.96 * max(dot(relief, normalize(vec3(-0.5, 0.74, -0.42))), 0.0);
+				float open = 0.22 + 0.96 * max(dot(relief, normalize(mix(vec3(-0.5, 0.74, -0.42), vec3(-0.35, 0.5, -0.62), land))), 0.0);
+				open = mix(open, 0.98, 0.8 * uLand * land);
 				float sharp = exp(-max(depth, 0.0) / 60.0);
-				float net = depth > 0.0 && depth < 40.0 ? dapple(d, depth, grainSize) : 1.0;
+				float net = depth > 0.0 && depth < 40.0 ? dapple(d, depth, grainSize * clamp(0.4 * s / max(abs(p.y), 0.01), 1.0, 6.0)) : 1.0;
 				vec3 light = daylightAt(depth) * net * mix(0.55 + 0.45 * normal.y, open, 0.55 + 0.45 * sharp)
 					+ lampAt(p, normal) * (1.0 - 0.72 * shadow);
-				vec3 seen = throughWater(ground * tone * light * (1.0 + 0.5 * dry), p);
+				vec3 lit = ground * tone * light * (1.0 + 0.4 * land);
+				if (surf.x + surf.y + wet * land > 0.0 && uEye.y > -0.2) {
+					// Wet sand is a dull mirror of the sky, the film of a wave a clear one.
+					float c = max(-dot(p / s, normalize(vec3(-slope.x * 0.12, 1.0, -slope.y * 0.12))), 0.02);
+					float mirror = 0.02 + 0.98 * pow(1.0 - c, 5.0);
+					vec3 sky = mix(uSkyLow, uPaper, 0.5) * 0.94;
+					float gloss = land * max(surf.y * 0.95, 0.42 * wet * wet);
+					lit = mix(lit * (1.0 - 0.16 * surf.y * land), sky, mirror * gloss);
+					// The foam throws a thin shade on the sand in front of it.
+					lit *= 1.0 - 0.12 * land * exp(-surf.w / 0.06) * (1.0 - surf.x);
+					lit = mix(lit, vec3(0.93, 0.945, 0.94), surf.x * land);
+				}
+				vec3 seen = throughWater(lit, p);
+				// The haze lies over the sea, not in it: it counts to the place where one looks into the water.
+				if (uEye.y > 0.0) paper = max(paper, hazeAt(height < 0.0 ? s * uEye.y / -p.y : s));
 				gl_FragColor = vec4(evened(mix(toScreen(seen), toScreen(uPaper), paper)), 1.0);
 			}`
 	});
 }
 
-/** Columns of the front of the opened coast. */
-const FACE = { high: 480, medium: 300, low: 170 } as const;
+/** Columns of the side and of the front of the opened coast. */
+const FACE = { high: [70, 480], medium: [44, 300], low: [24, 170] } as const;
 
-/** A strip of columns: x from 0 to 1, y 0 on the ground and 1 at the foot of the block. */
-function curtain(columns: number): BufferGeometry {
-	const at = new Float32Array((columns + 1) * 6);
-	const index = new Uint16Array(columns * 6);
-	for (let i = 0; i <= columns; i++) {
-		at.set([i / columns, 0, 0, i / columns, 1, 0], i * 6);
-		if (i < columns) index.set([i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3], i * 6);
-	}
+/**
+ * A strip of columns: x from -1 (the back) to 0 along the side of the block and from 0 to 1 along
+ * its front, y 0 on the ground and 1 at the foot, z 1 on the side.
+ */
+function curtain([side, front]: readonly [number, number]): BufferGeometry {
+	const columns: [number, number][] = [];
+	for (let i = 0; i <= side; i++) columns.push([i / side - 1, 1]);
+	for (let i = 0; i <= front; i++) columns.push([i / front, 0]);
+	const at = new Float32Array(columns.flatMap(([x, z]) => [x, 0, z, x, 1, z]));
+	const index: number[] = [];
+	for (let i = 0; i + 1 < columns.length; i++)
+		if (i !== side) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3);
 	const geometry = new BufferGeometry();
 	geometry.setAttribute('position', new BufferAttribute(at, 3));
-	geometry.setIndex(new BufferAttribute(index, 1));
+	geometry.setIndex(index);
 	return geometry;
 }
 
+/** Height of the ground in the plane of a cut, from the camera. */
+const CUT_GROUND = /* glsl */ `
+uniform vec4 uBlock, uMiddle;
+uniform vec3 uEye;
+uniform float uCut, uPixel;
+float cutGround(float x, float z) {
+	vec4 line, zone;
+	float radius;
+	wayAt(vec2(x, z), line, zone, radius);
+	float wide = mix(${f(NARROW)}, 1.0, smoothstep(${f(CORRIDOR[0])}, ${f(CORRIDOR[1])}, abs(uEye.z + z - line.z)));
+	return line.x + gulliesAt(vec2(x, z)).x * zone.x * wide;
+}
+/** The ends of the front, no farther away than can be seen. */
+vec2 frontEnds() { float far = uMiddle.w * 8.0; return clamp(uBlock.xy, -far, far); }
+`;
+
 /**
- * The front of the opened coast. Its upper edge is the ground. Below it lie loose sediment and the rock
- * under it, as a drawing shows them: that they are there is known, their thickness here is invented.
+ * The front and the side of the opened coast. Its upper edge is the ground. Below it lie layers of
+ * sediment that get thicker and firmer with depth, as a drawing shows them: that they are there is
+ * known, their number and thickness here are invented.
  */
 function faceMaterial(uniforms: Uniforms): ShaderMaterial {
 	return new ShaderMaterial({
@@ -571,53 +705,130 @@ function faceMaterial(uniforms: Uniforms): ShaderMaterial {
 		side: DoubleSide,
 		vertexShader: /* glsl */ `
 			${GROUND}
-			uniform vec3 uEye;
-			uniform vec4 uBlock, uMiddle;
-			uniform float uCut, uPixel;
+			${CUT_GROUND}
 			varying vec3 vRel;
-			varying vec3 vUnder;
+			varying vec2 vTop;
 			void main() {
-				float far = uMiddle.w * 8.0;
-				float x = mix(max(uBlock.x - uBlock.z, -far), min(uBlock.y + uBlock.z, far), position.x);
-				float z = uCut - uEye.z;
-				vec4 line, zone;
-				float radius;
-				wayAt(x, line, zone, radius);
-				float wide = mix(${f(NARROW)}, 1.0, smoothstep(${f(CORRIDOR[0])}, ${f(CORRIDOR[1])}, abs(uCut - line.z)));
-				float top = line.x + gulliesAt(vec2(x, z)).x * zone.x * wide;
+				vec2 ends = frontEnds();
+				float x = mix(ends.x, ends.y, max(position.x, 0.0));
+				float z = uCut - uEye.z + min(position.x, 0.0) * uBlock.w;
+				float top = cutGround(x, z);
 				// A hair higher than the ground behind it, so that no gap opens between them.
 				top += uPixel * length(vec3(x, top, z)) * 0.8;
 				vRel = vec3(x, mix(top, ${f(BLOCK.foot)} - uEye.y, position.y), z);
-				vUnder = vec3(top, line.y, position.y);
+				vTop = vec2(top, position.z);
 				gl_Position = projectionMatrix * modelViewMatrix * vec4(vRel, 1.0);
 			}`,
 		fragmentShader: /* glsl */ `
 			${WATER}
 			${EVENED}
-			${SHARED}
 			varying vec3 vRel;
-			varying vec3 vUnder;
+			varying vec2 vTop;
+			/** 1 on a line of so many pixels, d pixels away from its middle. */
+			float ink(float d, float wide) { return clamp(wide * 0.5 + 0.5 - abs(d), 0.0, 1.0) * min(wide, 1.0); }
 			void main() {
 				if (uPresence < 0.5) discard;
-				float y = uEye.y + vRel.y, x = uEye.x + vRel.x;
-				float under = vUnder.x - vRel.y, pixel = uPixel * length(vRel);
-				float ground = uEye.y + vUnder.x;
-				vec4 grain = rockOf(texture2D(uRock, vec2(x, y) / (ROCK * 3.0)));
-				// Much sediment where the ground is flat, little on slopes and hills.
-				float thick = mix(9.0, 58.0, smoothstep(70.0, -50.0, ground)) * mix(1.0, 0.4, smoothstep(-110.0, -420.0, ground));
-				thick *= 1.0 + 0.3 * sin(x / 173.0 + 0.6) + 0.16 * sin(x / 71.0 + 1.0);
-				float bed = y - 0.13 * x + 22.0 * sin(x / 390.0) + 7.0 * sin(x / 137.0 + 2.0);
-				float band = bed / 64.0, i = floor(band), t = band - i;
-				float tone = 0.94 + 0.12 * fract(sin(i * 91.7) * 437.5);
-				float line = 1.0 - smoothstep(0.6, 1.6, min(t, 1.0 - t) * 64.0 / pixel);
-				vec3 rock = vec3(0.40, 0.375, 0.34) * tone * (1.0 - 0.16 * line);
-				float layer = fract(under / 17.0);
-				vec3 loose = vec3(0.66, 0.60, 0.50) * (1.0 - 0.05 * (1.0 - smoothstep(0.6, 1.6, min(layer, 1.0 - layer) * 17.0 / pixel)));
-				vec3 color = mix(loose, rock, smoothstep(-0.8, 0.8, (under - thick) / pixel));
-				color *= 1.0 + 0.25 * (grain.w - 1.0);
-				color *= 1.0 - 0.45 * (1.0 - smoothstep(0.6, 2.0, under / pixel));
-				float paper = max(paperAt(vRel), beyondBlock(vRel));
-				gl_FragColor = vec4(evened(mix(toScreen(color), toScreen(uPaper), paper)), 1.0);
+				float x = uEye.x + vRel.x - 0.6 * vTop.y * (uCut - uEye.z - vRel.z);
+				float under = vTop.x - vRel.y, pixel = uPixel * length(vRel);
+				float ground = uEye.y + vTop.x;
+				// At the top the layers follow the ground; farther down they lie flatter and bend a little.
+				float deep = smoothstep(0.0, 1.0, under / 1200.0);
+				float lie = under - 0.4 * ground * deep + smoothstep(8.0, 260.0, under) * (15.0 * sin(x / 310.0 + 0.7) + 5.0 * sin(x / 122.0 + 2.0));
+				lie = max(lie, 0.0);
+				const float FIRST = 46.0, MANY = 4.2;
+				float layer = MANY * log(1.0 + lie / FIRST);
+				float i = floor(layer + 0.5), off = (layer - i) * (lie + FIRST) / MANY / pixel;
+				float own = fract(sin(floor(layer) * 91.7 + 4.0) * 437.5);
+				vec3 color = mix(vec3(0.70, 0.645, 0.545), vec3(0.50, 0.475, 0.435), smoothstep(0.0, 4.0, layer));
+				color = mix(color, vec3(0.43, 0.405, 0.365), smoothstep(4.0, 11.0, layer));
+				color *= 0.96 + 0.08 * own;
+				color *= 1.0 - (i > 0.5 ? mix(0.2, 0.13, smoothstep(0.0, 6.0, layer)) * ink(off, 1.0) : 0.0);
+				// The side lies in a soft shade. The edge of the ground is a thin dark line.
+				color *= 1.0 - 0.2 * vTop.y;
+				color = mix(color, vec3(0.085, 0.075, 0.06), 0.8 * (1.0 - smoothstep(1.2, 2.2, under / pixel)));
+				gl_FragColor = vec4(evened(mix(toScreen(color), toScreen(uPaper), paperAt(vRel))), 1.0);
+			}`
+	});
+}
+
+/** A flat strip: x from 0 to 1 along it, y -1 and 1 on its edges. */
+function ribbon(columns: number): BufferGeometry {
+	const at = new Float32Array((columns + 1) * 6);
+	const index = new Uint16Array(columns * 6);
+	for (let i = 0; i <= columns; i++) {
+		at.set([i / columns, -1, 0, i / columns, 1, 0], i * 6);
+		if (i < columns) index.set([i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3], i * 6);
+	}
+	const geometry = new BufferGeometry();
+	geometry.setAttribute('position', new BufferAttribute(at, 3));
+	geometry.setIndex(new BufferAttribute(index, 1));
+	return geometry;
+}
+
+/**
+ * The cable on the front of the opened coast, as a line of the atlas: from the place of the station
+ * under the sand, then on the sea floor to the end of the block. Its width is the one of the lines in
+ * the other pictures, not the one of the cable.
+ */
+function lineMaterial(uniforms: Uniforms): ShaderMaterial {
+	return new ShaderMaterial({
+		uniforms,
+		toneMapped: false,
+		transparent: true,
+		depthTest: false,
+		depthWrite: false,
+		side: DoubleSide,
+		vertexShader: /* glsl */ `
+			${GROUND}
+			${CUT_GROUND}
+			uniform vec3 uLine;
+			varying float vEdge, vRun, vFrom;
+			const float HALF = 11.0;
+			vec2 placeAt(float x, float z, out float pixel) {
+				float y = cutGround(x, z);
+				pixel = uPixel * length(vec3(x, y, z));
+				// In the sand it runs a little under the edge of the ground, in the sea on it.
+				float lies = smoothstep(${f(BURIED[0])}, ${f(BURIED[1] * 4)}, -(uEye.y + y));
+				return vec2(x, y - mix(5.0, 0.6, lies) * uLine.z * pixel);
+			}
+			void main() {
+				float z = uCut - uEye.z, pixel, other;
+				vec2 from = placeAt(uLine.x, z, pixel);
+				// The strip begins before the line, so that there is room for its first point.
+				float first = uLine.x - HALF * uLine.z * pixel;
+				float x = mix(first, uBlock.y, position.x);
+				vec2 at = placeAt(x, z, pixel);
+				// The direction of a longer piece, so that the edges do not cross in a bend.
+				float step = 2.2 * HALF * uLine.z * pixel;
+				vec2 along = normalize(placeAt(x + step, z, other) - placeAt(x - step, z, other));
+				vEdge = position.y * HALF * uLine.z;
+				vRun = (x - uLine.x) / (uBlock.y - uLine.x);
+				vFrom = (x - uLine.x) / pixel;
+				at += vec2(-along.y, along.x) * vEdge * pixel;
+				gl_Position = projectionMatrix * modelViewMatrix * vec4(at, z, 1.0);
+			}`,
+		fragmentShader: /* glsl */ `
+			uniform vec3 uBlue, uPulse, uPaper, uLine;
+			uniform float uPresence, uPaperShare;
+			varying float vEdge, vRun, vFrom;
+			#define uDpr uLine.z
+			${PULSE_PARS}
+			void main() {
+				// Hardly wider than the line, so that it stays on it in every bend.
+				vec2 lit = pulse(uPulse.x - vRun, uPulse.z * 0.55) * uPulse.y * vec2(0.25, 0.6);
+				vec4 c = signal(lit, 1.0) * vec4(1.0, 1.0, 1.0, step(0.0, vFrom));
+				// A thin light edge keeps it apart from the dark water.
+				float ends = length(vec2(min(vFrom, 0.0), vEdge));
+				float edge = clamp(2.5 * uDpr + 0.5 - ends, 0.0, 1.0) * 0.55 * step(0.0, vFrom);
+				float point = length(vec2(vFrom, vEdge));
+				float dot_ = clamp(3.6 * uDpr + 0.5 - point, 0.0, 1.0), rim = clamp(5.0 * uDpr + 0.5 - point, 0.0, 1.0);
+				edge = max(edge, rim * 0.9);
+				c = vec4(mix(c.rgb, uBlue, dot_), max(c.a, dot_));
+				float alpha = c.a + edge * (1.0 - c.a);
+				if (alpha < 0.004) discard;
+				vec3 color = (c.rgb * c.a + uPaper * edge * (1.0 - c.a)) / alpha;
+				gl_FragColor = vec4(color, alpha * uLine.y * uPresence * (1.0 - smoothstep(0.0, 0.7, uPaperShare)));
+				#include <colorspace_fragment>
 			}`
 	});
 }
@@ -654,8 +865,9 @@ function laidMaterial(uniforms: Uniforms): ShaderMaterial {
 			varying vec4 vRope;
 			vec3 axisAt(float dx, out float radius) {
 				vec4 line, zone;
-				wayAt(dx, line, zone, radius);
+				rowAt(dx, line, zone, radius);
 				float z = line.z - uAside;
+				wayAt(vec2(dx, z), line, zone, radius);
 				float scale = radius / ${f(DEEP_RADIUS)};
 				float h = line.x + gulliesAt(vec2(dx, z)).x * zone.x * ${f(NARROW)} + troughAt(0.0).x * scale
 					+ radius * mix(-1.6, ${f(subsea.ground.rest / DEEP_RADIUS)}, smoothstep(${f(BURIED[0])}, ${f(BURIED[1])}, -(line.x + uEye.y)));
@@ -671,7 +883,7 @@ function laidMaterial(uniforms: Uniforms): ShaderMaterial {
 				vec3 up = cross(side, along);
 				float s = length(at);
 				// Never thinner on the screen than a fine line, which it soon is.
-				float half_ = max(radius, 0.85 * uPixel * s);
+				float half_ = max(radius, 1.15 * uPixel * s);
 				vNormal = side * cos(position.y) + up * sin(position.y);
 				vRel = at + vNormal * half_ + up * (half_ - radius) * 0.7;
 				vRope = vec4(dx, radius / half_, radius, position.y);
@@ -684,23 +896,27 @@ function laidMaterial(uniforms: Uniforms): ShaderMaterial {
 			uniform vec2 uGap;
 			varying vec3 vRel, vNormal;
 			varying vec4 vRope;
+			const vec3 OWN = vec3(0.30, 0.36, 0.38);
 			void main() {
 				float height = uEye.y + vRel.y;
 				if (uEye.z + vRel.z > uCut + 0.1 || dissolved(uPresence) || (vRope.x > uGap.x && vRope.x < uGap.y)) discard;
 				vec3 n = normalize(vNormal);
 				float depth = -height;
-				// Light cable in its pale sheath; towards the coast it wears steel wires and tarred yarn.
+				// Near the coast it is thicker and wears tarred yarn. It is as pale there as farther down, and has a
+				// little light of its own, so that the eye can follow one line all the way.
 				float armored = smoothstep(${f(DEEP_RADIUS * 1.2)}, ${f(DEEP_RADIUS * 2.2)}, vRope.z);
-				vec3 sheath = mix(vec3(0.74, 0.725, 0.68), vec3(0.085, 0.08, 0.072), armored);
+				vec3 sheath = mix(vec3(0.74, 0.725, 0.68), vec3(0.60, 0.575, 0.51), armored);
 				float open = 0.4 + 0.6 * max(dot(n, normalize(vec3(-0.3, 0.9, -0.32))), 0.0);
-				vec3 light = daylightAt(depth) * open + lampAt(vRel, n);
-				sheath *= 1.0 + 0.35 * (1.0 - armored) * (1.0 - vRope.y);
+				vec3 light = daylightAt(depth) * open + lampAt(vRel, n) + OWN * smoothstep(1.0, 30.0, depth) * (1.0 - 0.6 * vRope.y);
+				sheath *= 1.0 + 0.35 * (1.0 - vRope.y);
 				vec3 seen = throughWater(sheath * light, vRel);
 				// What is thinner than a pixel covers only a part of it; a line is left so that it can be followed.
-				float cover = clamp(0.8 + 0.5 * vRope.y, 0.0, 1.0);
+				float cover = clamp(0.9 + 0.5 * vRope.y, 0.0, 1.0);
 				float paper = gone(vRel);
 				float end = 1.0 - smoothstep(0.75, 1.0, length(vRel) * uSight.b / 5.0);
-				gl_FragColor = vec4(evened(mix(toScreen(seen), toScreen(uPaper), paper)), cover * end * smoothstep(0.4, 1.0, depth));
+				float alpha = cover * end * smoothstep(0.4, 1.0, depth);
+				if (alpha < 0.004) discard;
+				gl_FragColor = vec4(evened(mix(toScreen(seen), toScreen(uPaper), paper)), alpha);
 			}`
 	});
 }

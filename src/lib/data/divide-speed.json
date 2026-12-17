@@ -1,0 +1,568 @@
+{
+	"about": "Numbers of Part 08, Scene 02, written by scripts/part-08/build_speed_atlas.py. Do not edit.",
+	"license": "CC BY-NC-SA 4.0 (derived from Ookla open data)",
+	"attribution": "Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps was accessed on 17 December 2026 from AWS (https://registry.opendata.aws/speedtest-global-performance). Based on How We Connect's analysis of Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps for 2026 Q3. Ookla trademarks used under license and reprinted with permission.",
+	"period": "2026-Q3",
+	"periodDates": [
+		"2026-07-01",
+		"2026-09-30"
+	],
+	"sources": {
+		"fixed": "ookla-open-data-2026q3-fixed",
+		"mobile": "ookla-open-data-2026q3-mobile",
+		"shapes": "natural-earth-admin0-50m",
+		"mlab": "mlab-monthly-stats-2026q3"
+	},
+	"stops": [
+		25,
+		50,
+		100,
+		200,
+		400
+	],
+	"latencyStops": [
+		5,
+		10,
+		20,
+		40,
+		80
+	],
+	"classes": {
+		"fixed": [
+			5,
+			21,
+			53,
+			50,
+			70,
+			6
+		],
+		"mobile": [
+			5,
+			35,
+			36,
+			63,
+			22,
+			3
+		],
+		"fixedUpload": [
+			46,
+			33,
+			47,
+			52,
+			26,
+			1
+		]
+	},
+	"minimumTests": 1000,
+	"coverage": {
+		"fixed": {
+			"measured": 205,
+			"few": 23,
+			"notCovered": 6,
+			"noData": 5,
+			"sources": [
+				"ookla-open-data-2026q3-fixed"
+			]
+		},
+		"mobile": {
+			"measured": 164,
+			"few": 62,
+			"notCovered": 6,
+			"noData": 7,
+			"sources": [
+				"ookla-open-data-2026q3-mobile"
+			]
+		}
+	},
+	"tests": {
+		"fixed": {
+			"value": 104953622,
+			"sources": [
+				"ookla-open-data-2026q3-fixed"
+			]
+		},
+		"mobile": {
+			"value": 21003048,
+			"sources": [
+				"ookla-open-data-2026q3-mobile"
+			]
+		}
+	},
+	"medianOfCountries": {
+		"fixed": {
+			"value": 160.99408551238187,
+			"sources": [
+				"ookla-open-data-2026q3-fixed"
+			],
+			"countries": 205,
+			"kind": "calculated"
+		},
+		"mobile": {
+			"value": 108.41687659901609,
+			"sources": [
+				"ookla-open-data-2026q3-mobile"
+			],
+			"countries": 164,
+			"kind": "calculated"
+		}
+	},
+	"spread": {
+		"fixed": {
+			"value": [
+				15.57,
+				701.49
+			],
+			"sources": [
+				"ookla-open-data-2026q3-fixed"
+			],
+			"kind": "calculated"
+		}
+	},
+	"mobileFaster": {
+		"value": 48,
+		"sources": [
+			"ookla-open-data-2026q3-fixed",
+			"ookla-open-data-2026q3-mobile"
+		],
+		"of": 164,
+		"kind": "calculated"
+	},
+	"uploadShare": {
+		"fixed": {
+			"value": 0.553,
+			"sources": [
+				"ookla-open-data-2026q3-fixed"
+			],
+			"kind": "calculated"
+		},
+		"mobile": {
+			"value": 0.205,
+			"sources": [
+				"ookla-open-data-2026q3-mobile"
+			],
+			"kind": "calculated"
+		}
+	},
+	"countries": {
+		"TWN": {
+			"fixedDownload": {
+				"value": 260.4,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 152.28,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 176.17,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 6.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 1495762
+		},
+		"USA": {
+			"fixedDownload": {
+				"value": 401.34,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 302.39,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 194.95,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 12.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 15575253
+		},
+		"BRA": {
+			"fixedDownload": {
+				"value": 292.81,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 246.91,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 188.41,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 7.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 7650562
+		},
+		"IND": {
+			"fixedDownload": {
+				"value": 90.79,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 146.16,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 85.48,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 8.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 5315581
+		},
+		"NGA": {
+			"fixedDownload": {
+				"value": 43.76,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 39.42,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 24.88,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 33.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 211269
+		},
+		"DEU": {
+			"fixedDownload": {
+				"value": 186.87,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 135.39,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 65.33,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 13.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 2441448
+		},
+		"JPN": {
+			"fixedDownload": {
+				"value": 322.26,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 103.97,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 227.65,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 17.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 1009622
+		},
+		"KOR": {
+			"fixedDownload": {
+				"value": 297.77,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 360.24,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 241.86,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 7.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 250031
+		},
+		"SGP": {
+			"fixedDownload": {
+				"value": 701.49,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 229.47,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 550.09,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 4.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 426438
+		},
+		"AFG": {
+			"fixedDownload": {
+				"value": 15.57,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"mobileDownload": {
+				"value": 26.78,
+				"sources": [
+					"ookla-open-data-2026q3-mobile"
+				]
+			},
+			"fixedUpload": {
+				"value": 10.18,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedLatency": {
+				"value": 35.0,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			"fixedTests": 57797
+		}
+	},
+	"race": {
+		"fileBytes": 100000000000,
+		"rows": [
+			{
+				"iso3": "USA",
+				"mbps": 401.34,
+				"seconds": 1993.322370060298,
+				"tests": 15575253,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			{
+				"iso3": "BRA",
+				"mbps": 292.81,
+				"seconds": 2732.1471261227416,
+				"tests": 7650562,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			{
+				"iso3": "NGA",
+				"mbps": 43.76,
+				"seconds": 18281.535648994515,
+				"tests": 211269,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			{
+				"iso3": "IND",
+				"mbps": 90.79,
+				"seconds": 8811.54312148915,
+				"tests": 5315581,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			},
+			{
+				"iso3": "TWN",
+				"mbps": 260.4,
+				"seconds": 3072.1966205837175,
+				"tests": 1495762,
+				"sources": [
+					"ookla-open-data-2026q3-fixed"
+				]
+			}
+		],
+		"kind": "calculated"
+	},
+	"mlab": {
+		"download": {
+			"countries": 155,
+			"spearman": 0.8,
+			"ratio": 4.5
+		},
+		"upload": {
+			"countries": 148,
+			"spearman": 0.75,
+			"ratio": 5.2
+		},
+		"sources": [
+			"ookla-open-data-2026q3-fixed",
+			"mlab-monthly-stats-2026q3"
+		],
+		"kind": "calculated"
+	},
+	"notCovered": [
+		"BLR",
+		"CUB",
+		"IRN",
+		"PRK",
+		"RUS",
+		"SYR"
+	],
+	"colourCheck": {
+		"speed.paper": {
+			"lightness": [
+				87.8,
+				76.2,
+				64.0,
+				52.3,
+				41.9,
+				25.0
+			],
+			"leastDeltaE": {
+				"normal": 19.0,
+				"protan": 18.1,
+				"deutan": 19.4,
+				"tritan": 10.1
+			}
+		},
+		"speed.night": {
+			"lightness": [
+				23.7,
+				35.8,
+				49.4,
+				63.5,
+				77.1,
+				90.4
+			],
+			"leastDeltaE": {
+				"normal": 14.5,
+				"protan": 14.0,
+				"deutan": 14.7,
+				"tritan": 13.5
+			}
+		},
+		"latency.paper": {
+			"lightness": [
+				89.4,
+				79.2,
+				69.0,
+				60.0,
+				46.1,
+				29.8
+			],
+			"leastDeltaE": {
+				"normal": 15.3,
+				"protan": 13.4,
+				"deutan": 13.5,
+				"tritan": 15.2
+			}
+		},
+		"latency.night": {
+			"lightness": [
+				23.3,
+				35.7,
+				49.3,
+				60.0,
+				71.8,
+				85.6
+			],
+			"leastDeltaE": {
+				"normal": 13.5,
+				"protan": 10.0,
+				"deutan": 12.3,
+				"tritan": 13.9
+			}
+		}
+	},
+	"measuredByLayer": {
+		"speed-fixed-download": 204,
+		"speed-fixed-upload": 204,
+		"speed-fixed-latency": 204,
+		"speed-mobile-download": 164,
+		"speed-mobile-upload": 164,
+		"speed-mobile-latency": 164
+	}
+}

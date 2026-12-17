@@ -1,23 +1,25 @@
-"""The shore at which the land ends in "How data travels": a beach of Toucheng, Yilan.
+"""The land behind the beach of "Beneath the ocean": the shore of Toucheng, Yilan.
 
 Real terrain, simplified: hills, the plain, the beach and the island on the horizon, from the
 Copernicus GLO-30 elevation model; fields, woods, roads and a part of the houses from
 OpenStreetMap. Nothing is shown that has to do with networks, and around the place where the
-line reaches the sea there is no building. The sea itself is drawn by the viewer.
+cable comes ashore there is no building. The sea itself is drawn by the viewer, and the station
+by `build_landing.py`.
 
 Everything here is a surface over a plan, so the meshes are written directly, without Blender:
 places and one colour per corner, which holds the tint of the ground and how open the sky is.
 Directions of the surfaces follow from the triangles when the model is loaded.
 
 Frame: metres, x east, y up, z south, origin at 24.86 N, 121.83 E at sea level, with the curve
-of the Earth included. Parts: `beach` (the nearest 1.2 km),
-`land` (up to 8 km), `houses`, `road` and `surf` (a strip along the waterline whose colour says
-where a point is: red from the sea to the sand, green along it), each also as -mid and -low with
-fewer triangles; `turtle`, the island offshore; `tree`, one crown, placed by the viewer.
+of the Earth included. Parts: `beach` (the nearest 1.2 km), `land` (up to 8 km), `houses` and
+`road`, each also as -mid and -low with fewer triangles; `turtle`, the island offshore; `tree`,
+one crown, placed by the viewer.
 
 Input, not committed:
-  .work/part-04/maps/dem/n24e121.npy   Copernicus DEM GLO-30, cell N24 E121, as an array
-  .work/part-04/maps/osm-taiwan        extract of OpenStreetMap by Geofabrik, 2026-12-09
+  .work/part-04/maps/dem/n24e121.npy   Copernicus DEM GLO-30, cell N24 E121, as an array;
+                                       scripts/data/fetch_heights.py beach
+  .work/part-04/maps/osm-taiwan        extract of OpenStreetMap by Geofabrik, 2026-12-09;
+                                       scripts/data/build_travel_maps.py download
 Run:  .venv/bin/python scripts/assets/build_coast.py && node scripts/assets/optimize.mjs coast
 """
 
@@ -158,7 +160,7 @@ def curved(p, up):
 
 
 def spread(step, least, most):
-    """Points as even as raindrops are not, denser towards the place where the line ends."""
+    """Points as even as raindrops are not, denser towards the place where the cable comes ashore."""
     out, grid = [], math.ceil((REACH + 200) / step)
     for i in range(-grid, grid + 1):
         for j in range(-grid, grid + 1):
@@ -272,7 +274,7 @@ def write(path):
 
 
 def houses(name, count):
-    """Footprints of real houses as plain blocks; none near the place where the line ends."""
+    """Footprints of real houses as plain blocks; none near the place where the cable comes ashore."""
     layer = maps.Layer("buildings_a")
     blocks = []
     for i in np.flatnonzero(layer.inside(BOX)):
@@ -336,40 +338,8 @@ def roads(reach, kinds):
     ways = [shapely.LineString(to_plane(q)) for i in np.flatnonzero(chosen) for q in layer.parts(i)]
     area = shapely.Point(*SHORE).buffer(reach)
     merged = shapely.line_merge(shapely.MultiLineString(ways)).intersection(area)
-    # Nothing leads to the place where the line ends.
+    # Nothing leads to the place where the cable comes ashore.
     return [g for g in shapely.get_parts(merged) if g.distance(shapely.Point(*SHORE)) > 60]
-
-
-def surf(name, step, reach):
-    """A strip along the waterline; its colour says where a point is: red from sea to land."""
-    import contourpy
-
-    lines = contourpy.contour_generator(axis, axis[::-1], shore).lines(0.0)
-    xyz, colours, tris = [], [], []
-    for line in lines:
-        s = shapely.LineString(line)
-        s = s.intersection(shapely.Point(*SHORE).buffer(reach))
-        for g in shapely.get_parts(s):
-            if g.geom_type != "LineString" or g.length < 300:
-                continue
-            d = np.arange(0, g.length, step)
-            p = np.array([g.interpolate(x).coords[0] for x in d])
-            for k in (0, 1):
-                p[:, k] = gaussian_filter(p[:, k], 30 / step, mode="nearest")
-            along = np.gradient(p, axis=0)
-            along /= np.hypot(*along.T)[:, None]
-            out = np.column_stack([-along[:, 1], along[:, 0]])
-            if sample(shore, p + out * 30).mean() > sample(shore, p - out * 30).mean():
-                out = -out
-            for across, r in ((-14, 1.0), (10, 0.75), (60, 0.4), (190, 0.0)):
-                xyz.append(p + out * across)
-                colours.append(np.column_stack([np.full(len(p), r), (d / 400) % 1, np.zeros(len(p))]))
-            n, at = len(p), sum(len(x) for x in xyz[:-4])
-            for row in range(3):
-                i = at + row * n + np.arange(n - 1)
-                tris += [np.column_stack([i, i + n, i + 1]), np.column_stack([i + 1, i + n, i + n + 1])]
-    p = np.vstack(xyz)
-    mesh(name, curved(p, np.full(len(p), 0.25)), f.orient(np.vstack(tris), p), np.vstack(colours))
 
 
 def turtle():
@@ -419,21 +389,6 @@ def forest(count):
     return np.column_stack([xyz, tall])
 
 
-def last_miles():
-    """The end of the line from the city, laid over this ground: x, y, z and metres to its end."""
-    stored = json.loads((f.ROOT / "src/lib/data/travel-routes.json").read_text())
-    steps = np.array(stored["island"]["links"]["coast"]).reshape(-1, 2).cumsum(0) * stored["island"]["grid"]
-    lat0, lon0 = stored["origin"]
-    ll = np.column_stack([lon0 + steps[:, 0] / (maps.M * math.cos(math.radians(lat0))), lat0 + steps[:, 1] / maps.M])
-    line = shapely.LineString(np.vstack([to_plane(ll)[:-1], SHORE]))
-    left = np.r_[np.arange(0, 600, 12), np.arange(600, 2000, 40), np.arange(2000, 9000, 100)]
-    p = np.array([line.interpolate(line.length - d).coords[0] for d in left])
-    inside = (np.abs(p) < REACH - 300).all(1)
-    p, left = p[inside][::-1], left[inside][::-1]
-    up = gaussian_filter(sample(land, p), 1.2) + 1.2
-    return np.column_stack([curved(p, np.maximum(up, sample(land, p) + 0.8)), left])
-
-
 def main():
     print(f"the place: {SHORE.round()} m, {sample(shore, SHORE[None])[0]:.0f} m inland, {sample(land, SHORE[None])[0]:.1f} m high")
     for end, (a, b, c, d) in {"": (15, 34, 96, 220), "-mid": (26, 62, 150, 330), "-low": (44, 110, 270, 560)}.items():
@@ -446,20 +401,14 @@ def main():
     strip("road", roads(5200, (*main, "tertiary")), 13, 0.6, 5)
     strip("road-mid", roads(3600, main), 14, 0.9, 12)
     strip("road-low", roads(2400, main), 16, 1.4, 20)
-    surf("surf", 34, 4200)
-    surf("surf-mid", 56, 3000)
-    surf("surf-low", 80, 1900)
     turtle()
     tree()
     write(f.WORK / "coast.glb")
     trees = forest(1000)
     path = f.ROOT / "src/lib/data/travel-coast.json"
     data = {
-        "note": "By scripts/assets/build_coast.py. Metres east, up and south of the origin. The shore is a beach "
-        "of Toucheng with the precision of the town, not the place of a landing station.",
+        "note": "By scripts/assets/build_coast.py. Trees: metres east, up and south of the origin, and height; up and height in tenths.",
         "origin": list(ORIGIN),
-        "shore": curved(SHORE[None], sample(land, SHORE[None]))[0].round(1).tolist(),
-        "line": last_miles().round(1).ravel().tolist(),
         "trees": np.round(trees * [1, 10, 1, 10]).astype(int).ravel().tolist(),
     }
     path.write_text(json.dumps(data, separators=(",", ":")) + "\n")

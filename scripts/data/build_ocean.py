@@ -81,6 +81,8 @@ def main():
     b.quote("symbol", "cable:light.symbolLength", "millimeter", 0, "calculation", when="2025-10")
     for key, at in (("amplifier-from", 70), ("amplifier-to", 100)):
         b.quote(key, "cable:fiber.amplifierSpacing", "count", 0, "published", at, when="2009 and 2021")
+    b.quote("amplifier-length", "cable:fiber.amplifierHousing.length", "meter", 0, "published", **of)
+    b.quote("amplifier-width", "cable:fiber.amplifierHousing.diameter", "millimeter", 0, "published", **of)
 
     # All cables.
     b.quote("systems", "stf-systems-operating", "count", 0, "published")
@@ -103,6 +105,7 @@ def main():
     b.quote("record", "records:lengths.2africa-complete", "kilometer", 0, "published")
     b.quote("record-core", "records:lengths.2africa-core-2020", "kilometer", 0, "published")
     b.add("record-over-equator", 100 * (n("records:lengths.2africa-complete") / F(str(b.files["records"]["equator"]["value"])) - 1), "percent", 0, "calculation", "records:lengths.2africa-complete", sources=["epsg-7030"])
+    b.add("record-more", n("records:lengths.2africa-complete") - F(str(b.files["records"]["equator"]["value"])), "kilometer", 0, "calculation", "records:lengths.2africa-complete", sources=["epsg-7030"])
     b.quote("retired-length", "records:lengths.smw3", "kilometer", 0, "published")
     countries = b.files["records"]["counts2Africa"]
     checked = {"when": b.files["records"]["retrieved"]}

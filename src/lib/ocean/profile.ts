@@ -1,12 +1,13 @@
 /**
- * The sea floor along the generalized course of the Pacific Light Cable Network, and the way down it
+ * The sea floor along the computed course of the Pacific Light Cable Network, and the way down it
  * from the beach of Toucheng to the deep place where the visitor meets the cable.
  *
  * Three things are kept apart here.
  * - True numbers: `depthAt`, `firstAt`, `DEEP`. Meters below the sea and kilometers along the course
  *   from the waterline, from GEBCO_2026 (scripts/data/build_ocean_profile.py). It is the sea floor
  *   below a drawn line, not a survey of the cable.
- * - The way down: `descent`. The true floor does not fall all the time; it rises over the Ryukyu Arc.
+ * - The way down: `descent`. The true floor does not fall all the time; it rises over the Ryukyu Arc,
+ *   and it is deeper in the Nansei-Shoto Trench than at the deep place behind it.
  *   The way consists of those stretches on which the floor is deeper than ever before, so the depth
  *   only grows, and every depth it gives is the true one at the distance it gives. What lies between
  *   the stretches is in `LEFT_OUT`.
@@ -58,7 +59,7 @@ export function depthAt(km: number): number {
 export const slopeAt = (km: number, over = 2): number =>
 	(depthAt(km + over / 2) - depthAt(km - over / 2)) / (over * 1000);
 
-/** The deep place: the middle of the first wide plain, in the Shikoku Basin of the Philippine Sea. */
+/** The deep place: the middle of the first wide plain, beyond the Nansei-Shoto Trench: the Kita-Daito Basin. */
 export const DEEP = { ...stored.deep, depth: depthAt(stored.deep.km) } as const;
 
 interface Stretch {
@@ -97,7 +98,7 @@ export function firstAt(depth: number): number | undefined {
 	return lerp(deepest.km[i - 1]!, deepest.km[i]!, (depth - a) / (b - a));
 }
 
-/** Depths named on the scale, as far as the way down passes them. 5,000 m comes only later. */
+/** Depths named on the scale, as far as the way down passes them. */
 export const DEPTH_MARKS: readonly { depth: number; km: number }[] = [0, 100, 500, 1000, 2000, 4000, 5000]
 	.filter((depth) => depth <= DEEP.depth)
 	.map((depth) => ({ depth, km: firstAt(depth)! }));

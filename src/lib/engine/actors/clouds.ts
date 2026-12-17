@@ -409,7 +409,7 @@ export class Clouds {
 		if (!on) return;
 		const nadir = nadirOf(view, state, this.#nadir);
 		// The four sides of the picture, in the axes of the place.
-		const half = Math.tan((FOV_DEG / 2) * DEG);
+		const half = Math.tan((FOV_DEG / 2) * DEG) / view.lens;
 		const wide = (half * view.width) / view.height;
 		const { right, up, ahead } = this.#axes;
 		const local = (v: Vector3, out: Vector3) =>

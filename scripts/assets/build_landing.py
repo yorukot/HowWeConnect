@@ -423,7 +423,7 @@ def write_layout(g, places=None):
             "pieces": pieces,
         },
         "parts": {
-            "what": "Every part exists in full, as -mid and as -low. Names that begin with `in-` are seen only through an opening. Five materials: landing (swatches), landing-ground, landing-sand, landing-wet (tiled textures, the colour is in the corners) and landing-rope.",
+            "what": "Every part exists in full, as -mid and as -low; `yard` has no -low. Names that begin with `in-` or `rack-` are seen only through an opening. Six materials, one-sided: landing (swatches), landing-ground, landing-turf, landing-sand, landing-wet (tiled textures, their colour is in the corners, as linear light) and landing-rope.",
             "station": ["station", "cut-roof", "cut-wall", "yard", "fence", "gate", "plant", "van", "condenser", "in-hall", "in-termination", "in-ladders", "rack-line", "rack-open", "rack-closed", "rack-power"],
             "ground": ["ground-yard", "ground-dune", "ground-beach", "lane-north", "lane-south", "edge", "drift", "seafloor"],
             "plants": ["tree-broad", "tree-pine", "shrub", "grass-a", "grass-b"],
@@ -444,7 +444,7 @@ def write_layout(g, places=None):
             "racks": view("In front of the racks: line equipment, ladder, termination rack", world(-253.9, HALL["floor"] + 1.3, ROW), 352, 7, 8),
             "trench": view("Along the opened ground; `at` moves along `course`", world(-120, float(g.at(-120, 0)) - 1), 8, 27, 12),
             "manhole": view("The beach manhole, open", world(mid, hy - 0.9), 6, 30, 7),
-            "beach": view("From the beach to the sea; Turtle Island stands at the bearing of 94.5 degrees, 11.7 km away", world(-28, 1.3, 8), 81, 2, 34, eye=world(beach_eye[0], float(g.at(*beach_eye)) + 1.9, beach_eye[1])),
+            "beach": view("From the beach to the sea; Turtle Island stands at the bearing of 94.5 degrees, 11.7 km away", world(-28, 1.3, 6.4), 78, 2, 34, eye=world(beach_eye[0], float(g.at(*beach_eye)) + 1.9, beach_eye[1])),
         },
         "lowest": {
             "what": "The camera must not come closer than this, in metres above the ground or floor at its place. Nearer, the surfaces lose their detail.",
@@ -522,6 +522,26 @@ TILES = {"~": ("landing-ground", 2.0), "^": ("landing-sand", 2.4), "%": ("landin
 GREY = {"~": 0.80, "%": 0.84, "^": 0.83, "=": 0.83, "@": 1.0}  # mean of the textures, in light
 
 
+class Swatches(f.Palette):
+    """Swatches in rows of eight. A longer strip would be packed with loss, which tints the greys."""
+
+    ROW = 8
+
+    def __init__(self, name, swatches):
+        self.names = list(swatches)
+        self.rows = math.ceil(len(self.names) / self.ROW)
+        base, orm = np.zeros((2, self.rows * 4, self.ROW * 4, 3), np.uint8)
+        for i, (color, rough, metal) in enumerate(swatches.values()):
+            y, x = i // self.ROW * 4, i % self.ROW * 4
+            base[y : y + 4, x : x + 4] = color
+            orm[y : y + 4, x : x + 4] = (255, round(rough * 255), round(metal * 255))
+        self.material = f.material(name, base=f.image(f"{name}-base", base), orm=f.image(f"{name}-orm", orm))
+
+    def uv(self, key):
+        i = self.names.index(key)
+        return (i % self.ROW + 0.5) / self.ROW, 1 - (i // self.ROW + 0.5) / self.rows
+
+
 def light(tint):
     return np.clip(np.asarray(tint, float), 0, 1) ** 2.2
 
@@ -536,7 +556,6 @@ class K(Kit):
             self.frame = Kit().at(ORIGIN[0], 0, ORIGIN[1], TURN).__enter__().frame
 
     def add(self, points, faces, finish, normals=None, both=False, colours=None, uvs=None, tones=None):
-        n0 = len(self.faces)
         super().add(points, faces, finish, normals, both)
         for face in faces[: len(self.faces) - len(self.colours)]:
             own = None
@@ -549,7 +568,6 @@ class K(Kit):
                 own = tone * (np.ones(3) if own is None else own)
             self.colours.append(own)
             self.uvs.append(None if uvs is None else np.asarray(uvs, float)[list(face)])
-        del n0
 
     def build(self, name, palette, tiled):
         points = np.array(self.points)
@@ -590,9 +608,6 @@ class K(Kit):
         tint = [np.ones((len(q), 3)) if c is None else c for q, c in zip(self.faces, self.colours)]
         return ob, np.vstack(tint)
 
-    def slab(self, lo, hi, finish, skip="", bevel=0.0):
-        self.box(lo, hi, finish, skip, bevel)
-
 
 def noise(shape, px, seed, high=0):
     """Even noise that repeats at its edges, with a spread of one."""
@@ -623,7 +638,7 @@ def textures():
     crumb = noise(s, 1.8, 2, 6)
     patch = noise(s, 14, 3)
     pits = np.clip(noise(s, 1.3, 4) - 1.9, 0, None)
-    soil = 0.0009 * crumb + 0.0004 * grain + 0.0006 * patch - 0.0016 * pits
+    soil = 0.0009 * crumb + 0.00022 * grain + 0.0006 * patch - 0.0016 * pits
     ground = f.image("landing-ground-base", grey(0.5 * crumb + 0.6 * grain + 0.22 * patch - 1.3 * pits, GREY["~"], 0.052))
     out = {"~": f.material("landing-ground", rough=0.94, base=ground, normal=f.image("landing-ground-normal", relief(soil, TILES["~"][1])))}
     # Short grass and litter: thousands of strokes one over the other, light above dark.
@@ -735,6 +750,20 @@ def skin(k, g, region, paint, finish, points, edge, lift=0.0, flat=None):
         uv = np.column_stack([0.85 * u + 0.527 * v, -0.527 * u + 0.85 * v]) / size
     # Plan seen from above: u to the right, v down, so the triangles turn the other way.
     k.add(np.column_stack([u, h + lift, v]), [tuple(q[::-1]) for q in tris], finish, n, colours=light(paint(u, v)) / GREY[finish[0]], uvs=uv)
+    if not lift:
+        return
+    # What lies on the ground has an edge, or one could look under it.
+    sides = {}
+    for q in tris:
+        for i in range(3):
+            edge_ = int(q[2 - i]), int(q[(4 - i) % 3])
+            sides[edge_] = sides.get(edge_, 0) + 1
+    rim = [e_ for e_ in sides if e_[::-1] not in sides]
+    tone = light(paint(u, v) * 0.93) / GREY[finish[0]]
+    pts = [(u[i], h[i] + y, v[i]) for a_, b_ in rim for i, y in ((a_, -0.06), (b_, -0.06), (b_, lift), (a_, lift))]
+    faces = [(i, i + 1, i + 2, i + 3) for i in range(0, len(pts), 4)]
+    at = [i for a_, b_ in rim for i in (a_, b_, b_, a_)]
+    k.add(pts, faces, finish, colours=tone[at], uvs=[((x + z) / size, y / size) for x, y, z in pts])
 
 
 _fields = {}
@@ -752,6 +781,11 @@ def patches(u, v, size, seed):
 
 def mixed(a, b, t):
     return a + (np.asarray(b) - a) * np.asarray(t)[..., None]
+
+
+def wet_edge(v):
+    """Metres inland to which the last waves ran up."""
+    return 14.0 + 2.6 * np.sin(np.asarray(v) / 8.0) + 1.2 * np.sin(np.asarray(v) / 3.1)
 
 
 class Paint:
@@ -776,12 +810,12 @@ class Paint:
         around = np.where(known, other, np.array([0.895, 0.872, 0.82]))
         dry = mixed(around, np.array([0.862, 0.834, 0.784]), 0.5 + 0 * a) + (0.018 * a + 0.012 * b)[..., None]
         c = mixed(dry, np.array([0.795, 0.764, 0.712]), 0.6 * (1 - step(20, 40, d + 4 * a)))
-        c = mixed(c, np.array([0.70, 0.674, 0.632]), 1 - step(10, 21, d + 2.5 * a))
+        c = mixed(c, np.array([0.665, 0.645, 0.61]), 1 - step(-1.5, 9, d - wet_edge(v) + 1.2 * a))
         # A broken dark line of what the last high water left.
         c = mixed(c, np.array([0.68, 0.64, 0.58]), np.clip(0.28 + 0.3 * b, 0, 0.6) * np.exp(-(((d - 27 - 2.2 * a) / 0.7) ** 2)))
         # Grass: the colour of the land around it, somewhat fuller, dry in places, with litter under the trees.
-        turf = around * np.array([0.945, 0.962, 0.895]) + (0.024 * a + 0.02 * b)[..., None]
-        turf = mixed(turf, around * np.array([0.965, 0.94, 0.865]), np.clip(0.3 + 0.5 * patches(u, v, 12, 5), 0, 0.75))
+        turf = around * np.array([0.955, 0.966, 0.92]) + (0.024 * a + 0.02 * b)[..., None]
+        turf = mixed(turf, around * np.array([0.965, 0.95, 0.895]), np.clip(0.3 + 0.5 * patches(u, v, 12, 5), 0, 0.75))
         turf = mixed(turf, np.array([0.70, 0.69, 0.60]) + (0.03 * a)[..., None], np.exp(-(((d - 124) / 15) ** 2)) * 0.55)
         c = mixed(c, turf, self.green(u, v))
         # Sand on the sea floor, darker and cooler.
@@ -792,7 +826,7 @@ class Paint:
     def wet(self, u, v):
         c = self.land(u, v)
         d = inland(u, v)
-        return mixed(c, np.array([0.555, 0.545, 0.53]), step(1, 8, 17 - d) * (d > -3) * 0.85)
+        return mixed(c, np.array([0.56, 0.55, 0.535]), step(-1.5, 5, wet_edge(v) - d) * (d > -3) * 0.9 * step(0, 16, PATCH["v"][1] - np.abs(v)))
 
     @staticmethod
     def even(key, spread=0.02, size=6):
@@ -809,9 +843,9 @@ HOUSE = BOX(MAIN["u"][0], MAIN["v"][0], HALL["u"][1], HALL["v"][1])
 YARDS = BOX(YARD["u"][0], YARD["v"][0], YARD["u"][1], YARD["v"][1])
 _v = np.arange(PATCH["v"][0] - OVERLAP, PATCH["v"][1] + OVERLAP + 0.1, 2.0)
 LANES = shapely.LineString(np.column_stack([lane_u(_v), _v])).buffer(LANE["width"] / 2, cap_style="flat").intersection(OUTER)
-_w = np.arange(0, 1.01, 0.1)
-_s, _e = YARD["u"][1], float(lane_u(GATE)) - LANE["width"] / 2 / 0.85
-GATES = shapely.Polygon([(_s + (_e + 1 - _s) * t, GATE - 2.4 - 2.2 * t**4) for t in _w] + [(_s + (_e + 1 - _s) * t, GATE + 2.4 + 2.2 * t**4) for t in _w[::-1]]).difference(LANES)
+_g = BOX(YARD["u"][1], GATE - 2.4, float(lane_u(GATE)), GATE + 2.4)
+GATES = shapely.unary_union([_g, LANES]).buffer(3.5, 6).buffer(-3.5, 6).intersection(BOX(YARD["u"][1], GATE - 14, -150, GATE + 14)).difference(LANES)
+GATES = max(flats(GATES), key=lambda q: q.area)
 _u = np.arange(-190.0, -70.0, 1.5)
 _c = PATH_V + 1.6 * np.sin((_u + 150) / 17.0)
 PATHS = shapely.LineString(np.column_stack([_u, _c])).buffer(1.1, cap_style="flat").difference(LANES.buffer(0.02))
@@ -819,7 +853,7 @@ PATHS = PATHS.intersection(shapely.Polygon([(-300, -60), (-300, 60), (-2 - (64 +
 SLOTS = BOX(SLOT["u"][0], SLOT["v"][0], SLOT["u"][1], SLOT["v"][1])
 MADE = shapely.unary_union([YARDS, LANES, GATES, PATHS])
 _t = np.arange(PATCH["v"][0] - 8, PATCH["v"][1] + 8, 1.5)
-WETS = shapely.Polygon([(-2 - (14.0 + 2.6 * math.sin(q / 8.0) + 1.2 * math.sin(q / 3.1) + 0.527 * q) / 0.85, q) for q in _t] + [(60, _t[-1]), (60, _t[0])])
+WETS = shapely.Polygon([(-2 - (float(wet_edge(q)) + 0.527 * q) / 0.85, q) for q in _t] + [(60, _t[-1]), (60, _t[0])])
 
 GROWN = shapely.Polygon([(-2 - (88 + 4.5 * math.sin(q / 5.3 + 1) + 2 * math.sin(q / 2.1) + 0.527 * q) / 0.85, q) for q in _t] + [(-400, _t[-1]), (-400, _t[0])])
 
@@ -854,10 +888,10 @@ def cover(k, g, paint, region, u0, u1, edge, cut=False):
         skin(k, g, yard_.difference(BEDS), paint.even("~paving", 0.012), "~", np.vstack([grid((*YARDS.bounds,), k.pick(3.0, 5.0, 12.0)), np.array(ring_).reshape(-1, 2)]), e * 1.5, flat=YARD["y"])
         skin(k, g, beds, lambda u, v: np.array([0.745, 0.77, 0.675]) + 0.03 * patches(u, v, 3, 8)[..., None], "%", grid((*YARDS.bounds,), k.pick(1.6, 4.0, 12.0)), e * 1.5, flat=YARD["y"] + 0.06)
     road = paint.even("~scar" if cut else "~asphalt", 0.012)
-    skin(k, g, region.intersection(LANES), road, "~", grid((*LANES.bounds,), k.pick(1.8, 4, 9)), e, lift=0.035)
-    skin(k, g, region.intersection(GATES), paint.even("~asphalt", 0.012), "~", grid((*GATES.bounds,), k.pick(1.8, 4, 9)), e, lift=0.03)
+    skin(k, g, region.intersection(LANES), road, "~", grid((*LANES.bounds,), k.pick(1.8, 4, 9)), e)
+    skin(k, g, region.intersection(GATES), paint.even("~asphalt", 0.012), "~", grid((*GATES.bounds,), k.pick(1.8, 4, 9)), e)
     way = region.intersection(PATHS)
-    skin(k, g, way, paint.even("~concrete", 0.018, 3), "~", grid((*PATHS.bounds,), k.pick(1.5, 3, 8)), e, lift=0.05)
+    skin(k, g, way, paint.even("~concrete", 0.018, 3), "~", grid((*PATHS.bounds,), k.pick(1.5, 3, 8)), e, lift=k.pick(0.05, 0, 0))
 
 
 BEDS = shapely.unary_union(
@@ -895,7 +929,7 @@ def lane_strip(name):
         far = step(3, 18, s)
         for off, lift in ((-w - 1.3 * far, -0.35), (0 * far - w, 0.13), (0 * far + w, 0.13), (w + 1.3 * far, -0.35)):
             q = p + side * off[:, None]
-            rows.append(np.column_stack([q[:, 0], g.coast[k.lod](q) + np.where(lift < 0, 0.05 - 0.4 * far, 0.05 + 0.11 * far), q[:, 1]]))
+            rows.append(np.column_stack([q[:, 0], g.coast[k.lod](q) + np.where(lift < 0, 0.02 - 0.37 * far, 0.02 + 0.14 * far), q[:, 1]]))
         before, k.frame = k.frame, np.eye(4)
         n = len(p)
         for a, b, key in ((0, 1, "~gravel"), (1, 2, "~asphalt"), (2, 3, "~gravel")):
@@ -949,19 +983,6 @@ class Way:
 
     def __call__(self, u):
         return np.interp(u, self.u, self.y)
-
-
-def soil(u, depth, way):
-    """Layers of the ground at u from the top: (lower edge as depth, colour)."""
-    sandy = step(-160, -100, u)
-    wave = 0.05 * np.sin(u / 2.3) + 0.04 * np.sin(u / 0.9 + 2)
-    cable = np.maximum(depth(u) - way(u), 0.2)
-    bed = cable - 0.3
-    loam = mixed(np.array(TINT["~loam"]), np.array(TINT["~sand"]), sandy)
-    filled = mixed(np.array(TINT["~fill"]), np.array(TINT["~sand"]) * 0.97, sandy)
-    native = mixed(np.array(TINT["~native"]), np.array(TINT["~sand"]) * 0.94, sandy)
-    z = np.zeros_like(u)
-    return wave, bed, loam, filled, native, z
 
 
 def strata(u, zone, g, way, v):
@@ -1274,9 +1295,6 @@ def cable_beach(k, g, paint):
         k.rod(a - d * 0.02, a + d * 0.11, 0.064, "iron", n, "pq")
         if k.lod == 0:
             k.rod(a + d * 0.11, a + d * 0.17, 0.064, "iron", n, "", 0.048)
-            for s in (-1, 1):
-                q = a + d * 0.05
-                k.box((q[0] - 0.03, q[1] - 0.012, s * 0.06 - 0.018), (q[0] + 0.03, q[1] + 0.012, s * 0.06 + 0.018), "iron")
 
 
 # ── Beach manhole ─────────────────────────────────────────────────────────────
@@ -1321,6 +1339,11 @@ def manhole(k, g, paint):
             face = [(x, c, b), (x, c, a), (x, y1, a), (x, y1, b)]
             k.add(face, [(3, 2, 1, 0) if n > 0 else (0, 1, 2, 3)], "~native", both=True)
     if k.lod == 2:
+        # Without them the cables would end in the air.
+        x, y = (u0 + u1) / 2, hy - 1.2
+        k.rod((x - 0.5, y, JOINT), (x + 0.5, y, JOINT), 0.08, "graphite", 6, "pq")
+        k.box((u1 - 0.03, hy - 1.76, -0.26), (u1, hy - 1.24, 0.26), "galvanised", "e")
+        k.rod((u1 - 0.16, hy - 1.5, 0), (u1 - 0.03, hy - 1.5, 0), 0.105, "stainless", 6, "p")
         return
     # Rungs, a sump, arms that carry the cables.
     n = k.pick(8, 4)
@@ -1591,12 +1614,13 @@ def hall_walls(k):
             hole = [(-w / 2 + 1.3, Y + 2.9, w / 2 - 1.3, Y + 3.7)] if turn == 270 and k.lod < 2 else []
             k.wall(-w / 2, floor, w / 2, top, "plaster", hole, k.pick(1.2, 3, None))
             if hole:
-                k.reveal(*hole[0], 0.06, "plaster")
+                k.reveal(*hole[0], 0.045, "plaster")
                 x0, y0, x1, y1 = hole[0]
-                k.quad((x0, y0, -0.06), (x1, y0, -0.06), (x1, y1, -0.06), (x0, y1, -0.06), "glass")
+                k.quad((x0, y0, -0.045), (x1, y0, -0.045), (x1, y1, -0.045), (x0, y1, -0.045), "glass")
     # What the cut lays bare: the ends of both walls, their tops under the roof, and the floor plate.
+    with k.at(0, 0, s - 0.015):
+        k.wall(b - q, floor, b, top, "section")  # a little behind the face of the closed wall
     with k.at(0, 0, s):
-        k.wall(b - q, floor, b, top, "section")
         k.wall(a, Y - 0.02, b, floor, "~concrete")
         k.quad((a, floor, 0), (b, floor, 0), (b, floor, -q), (a, floor, -q), "section")
     for u0, v0, u1, v1 in ((a, n, b, n + q), (b - q, n + q, b, s)):
@@ -1614,8 +1638,8 @@ def cut_wall(k, g, paint):
             k.wall(-W, floor, W - 0.0, top, "plaster", [(-h[3], h[2], -h[1], h[4]) for h in holes] if k.lod < 2 else [], k.pick(2, None))
             if k.lod < 2:
                 for h in holes:
-                    k.reveal(-h[3], h[2], -h[1], h[4], 0.06, "plaster")
-                    k.quad((-h[3], h[2], -0.06), (-h[1], h[2], -0.06), (-h[1], h[4], -0.06), (-h[3], h[4], -0.06), "glass")
+                    k.reveal(-h[3], h[2], -h[1], h[4], 0.045, "plaster")
+                    k.quad((-h[3], h[2], -0.045), (-h[1], h[2], -0.045), (-h[1], h[4], -0.045), (-h[3], h[4], -0.045), "glass")
         k.quad((-W, top, 0), (W, top, 0), (W, top, -q), (-W, top, -q), "section")
         k.quad((-W, floor, -q), (W, floor, -q), (W, floor, 0), (-W, floor, 0), "section")
         for x, t_ in ((-W, 1), (W, -1)):
@@ -1814,12 +1838,12 @@ def edge(k, g, paint):
         v = np.linspace(v0, v1, n)
         u = -2 - (71.5 + 0.527 * v) / 0.85
         h = g.at(u, v)
-        level = np.round(gaussian_filter(h, 1, mode="nearest") / 0.25) * 0.25 + 0.32
+        level = np.linspace(*np.polyval(np.polyfit(v, h, 1), v[[0, -1]]), n) + 0.3
         for i in range(n - 1):
             a, b = np.array([u[i], v[i]]), np.array([u[i + 1], v[i + 1]])
             c, length = (a + b) / 2, np.linalg.norm(b - a)
             turn = math.degrees(math.atan2(-(b - a)[1], (b - a)[0]))
-            y = max(level[i], level[i + 1])
+            y = (level[i] + level[i + 1]) / 2
             with k.at(c[0], y, c[1], turn):
                 q = length / 2 - 0.006
                 k.box((-q, -1.0, -0.16), (q, 0, 0.16), "~concrete", "b", k.pick(0.02, 0, 0))
@@ -1849,9 +1873,6 @@ def drift(k, g, paint):
         if k.lod == 0:
             p = np.array(line[n // 2])
             k.tube([p, p + (0.15 * math.cos(a + 1), 0.16, 0.15 * math.sin(a + 1)), p + (0.5 * math.cos(a + 1), 0.28, 0.5 * math.sin(a + 1))], thick * 0.4, "wood", 5, "q", thick * 0.15)
-
-
-BALL = None
 
 
 def ball(level):
@@ -2246,7 +2267,7 @@ def spots(g):
         if len(grown) < 150 and r.uniform() < share and free(u, v, 0.55, low):
             grown.append((d, u, v))
     for d, u, v in sorted(grown, key=lambda q: abs(q[2])):
-        put("grass-a" if (u * 7.3) % 1 < 0.6 else "grass-b", u, float(g.at(u, v)), v, r.uniform(0, 360), r.uniform(0.75, 1.2))
+        put("grass-a" if (u * 7.3) % 1 < 0.6 else "grass-b", u, float(g.at(u, v)), v, r.uniform(0, 360), r.uniform(0.9, 1.5))
     return out
 
 
@@ -2308,7 +2329,7 @@ def main(g):
     places = spots(g)
     write_layout(g, places)
     f.reset()
-    palette = f.Palette("landing", {**{k: t.FINISHES[k] for k in SWATCHES}, **OWN})
+    palette = Swatches("landing", {**{k: t.FINISHES[k] for k in SWATCHES}, **OWN})
     palette.material.use_backface_culling = True
     tiled = textures()
     paint = Paint(g)
@@ -2383,6 +2404,6 @@ def main(g):
 if __name__ == "__main__":
     ground = Ground()
     if "--layout" in sys.argv:
-        write_layout(ground)
+        write_layout(ground, spots(ground))
     else:
         main(ground)

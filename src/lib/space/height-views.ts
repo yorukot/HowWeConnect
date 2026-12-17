@@ -24,7 +24,7 @@ import {
 import type { Frame } from '../tour/frame';
 import type { Mark } from '../tour/step';
 import { type Room, roomBeside } from '../travel/camera';
-import { NORTH, ORIGIN, RULER } from '../world/layout';
+import { MOONWARD, NORTH, ORIGIN } from '../world/layout';
 import {
 	DEG,
 	easeInOut,
@@ -42,6 +42,7 @@ import { cameraTurn, comeToRest, turnQuaternion } from './frames';
 import {
 	type Elements,
 	elementsOver,
+	groundVelocityAt,
 	GEO_ALTITUDE,
 	GEO_RADIUS,
 	type Orbit,
@@ -54,7 +55,7 @@ const HALF_TAN = Math.tan((FOV_DEG / 2) * DEG);
 
 // ── The line ────────────────────────────────────────────────────────────────
 
-const toMoon = RULER.along;
+const toMoon = MOONWARD.along;
 /** The place on the sea from which the line goes up: on the equator, below the Moon of this site. */
 export const FOOT = {
 	lat: Math.asin(toMoon.y) / DEG,
@@ -90,13 +91,13 @@ export const JOURNEY = {
 	rise: 2.2,
 	station: 7.4,
 	leave: 9.9,
-	navigation: 17.2,
-	go: 19.6,
-	ring: 23.2,
-	moon: 26.6,
-	back: 31,
-	skin: 34.6,
-	end: 38
+	navigation: 17.3,
+	go: 19.2,
+	ring: 22.4,
+	moon: 25,
+	back: 28,
+	skin: 30.8,
+	end: 34
 } as const;
 
 /** Seconds of the step `orbits`. */
@@ -107,6 +108,8 @@ export const THREE = {
 	change: 14,
 	still: 18.5,
 	down: 19,
+	/** The clock begins to come to rest: nothing may say that time runs when the picture stands still. */
+	slow: 26,
 	end: 28
 } as const;
 
@@ -124,15 +127,15 @@ export const momentAfter = (epoch: number): number => {
 	return (((LOCAL_HOUR * 3600 - there) % day) + day) % day;
 };
 
-/** The clock begins to run while the camera moves back. */
-const START = { from: 0.6, to: 3.4 } as const;
-/** Simulated seconds since the moment of `heights`. */
-export function orbitsTime(time: number): number {
-	const x = saturate((time - START.from) / (START.to - START.from));
+/** Seconds that a clock has gone on if it sets out softly between two moments. */
+function since(time: number, from: number, to: number): number {
+	const x = saturate((time - from) / (to - from));
 	// The integral of a smooth step, then a straight line.
-	const soft = (x ** 3 - x ** 4 / 2) * (START.to - START.from);
-	return ORBITS_LAPSE * (soft + Math.max(0, time - START.to));
+	return (x ** 3 - x ** 4 / 2) * (to - from) + Math.max(0, time - to);
 }
+/** Simulated seconds since the moment of `heights`. The clock sets out while the camera moves back. */
+export const orbitsTime = (time: number): number =>
+	ORBITS_LAPSE * (since(time, 0.6, THREE.whole) - since(time, THREE.slow, THREE.end));
 
 // ── Orbits ──────────────────────────────────────────────────────────────────
 
@@ -156,8 +159,11 @@ const around = (first: Elements, planes: number): Elements[] =>
 export const STATION_ORBIT = elementsOver(FOOT, STOPS.station, 51.6, false);
 const LOW = elementsOver(FOOT, STOPS.broadband, TEACHING.inclination, true);
 const MEDIUM = elementsOver(FOOT, STOPS.navigation, 55, true);
-/** Longitude above which the chosen geostationary satellite stays: over the equator on Borneo. */
-export const STANDS_OVER = { lat: 0, lon: 113 } as const;
+/**
+ * Longitude above which the chosen geostationary satellite stays: the equator on Sumatra. From there
+ * it is in front of the Earth, not at the edge of the ring, when the camera comes to rest.
+ */
+export const STANDS_OVER = { lat: 0, lon: 101 } as const;
 
 export const COURSES: readonly Course[] = [
 	{ kind: 'station', orbit: orbitOf(STATION_ORBIT), ahead: [] },
@@ -193,21 +199,37 @@ function closeUp(
 	};
 }
 
-/** The station flies a little beside the line, so that the line does not run through it. */
-export const BESIDE = { station: 95, navigation: 9 } as const;
-const _side = new Vector3();
-/** Where a machine stands: at its height, `BESIDE` metres to the right of the line as seen from its camera. */
-export function besideLine(id: keyof typeof BESIDE, out = new Vector3()): Vector3 {
-	const az = VIEW[id].az * DEG;
-	_side.copy(frameAtFoot.north).multiplyScalar(Math.sin(az)).addScaledVector(frameAtFoot.east, -Math.cos(az));
-	return onLine(STOPS[id], out).addScaledVector(_side, BESIDE[id]);
-}
+/** Honolulu to Papeete, where it crosses the equator. */
+const AIRCRAFT_BEARING = 167;
+/**
+ * Where the machines are and which way they fly. Each is on the line, at its height; a navigation
+ * satellite turns around the line to the Earth so that its wings can face the Sun, see the actor.
+ */
+export const MACHINES = {
+	aircraft: {
+		origin: onLine(STOPS.aircraft),
+		ahead: frameAtFoot.north
+			.clone()
+			.multiplyScalar(Math.cos(AIRCRAFT_BEARING * DEG))
+			.addScaledVector(frameAtFoot.east, Math.sin(AIRCRAFT_BEARING * DEG))
+	},
+	station: {
+		origin: onLine(STOPS.station),
+		ahead: groundVelocityAt(orbitOf(STATION_ORBIT), 0, new Vector3()).normalize()
+	},
+	navigation: {
+		origin: onLine(STOPS.navigation),
+		ahead: groundVelocityAt(orbitOf(MEDIUM), 0, new Vector3()).normalize()
+	}
+} as const;
 
 /** Bearing at which the camera stands and its height above the horizon, for each machine. */
 const VIEW = {
-	aircraft: { az: 222, el: 7 },
+	// From above: the globe is a polyhedron, and at this height its horizon would show the corners.
+	aircraft: { az: 222, el: 22 },
 	station: { az: 203, el: 21 },
-	navigation: { az: 236, el: 57 },
+	// The Earth fills the lower part of the picture.
+	navigation: { az: 236, el: 72 },
 	/** Seen from 20° north of the equator, west of the line: the ring is an ellipse, the line lies across. */
 	whole: { az: 290, el: 0 }
 } as const;
@@ -215,7 +237,7 @@ const VIEW = {
 const aircraftView = (frame: Frame, t: number): Pose =>
 	closeUp(
 		frame,
-		onLine(STOPS.aircraft),
+		MACHINES.aircraft.origin,
 		64,
 		30,
 		0.8 - 0.1 * t,
@@ -223,11 +245,11 @@ const aircraftView = (frame: Frame, t: number): Pose =>
 		VIEW.aircraft.el + t
 	);
 const stationView = (frame: Frame, t: number): Pose =>
-	closeUp(frame, besideLine('station'), 108, 76, 0.86 + 0.06 * t, VIEW.station.az + 7 * t, VIEW.station.el);
+	closeUp(frame, MACHINES.station.origin, 108, 76, 0.86 + 0.06 * t, VIEW.station.az + 7 * t, VIEW.station.el);
 const navigationView = (frame: Frame, t: number): Pose =>
 	closeUp(
 		frame,
-		besideLine('navigation'),
+		MACHINES.navigation.origin,
 		14,
 		9,
 		0.8 + 0.06 * t,
@@ -306,11 +328,19 @@ interface Leg {
 	readonly to: number;
 	readonly a: (frame: Frame) => Pose;
 	readonly b: (frame: Frame) => Pose;
-	/** Progress along the path of `blendPose`, and of the turn. */
-	readonly run: (x: number) => number;
-	readonly turn: (x: number) => number;
+	/**
+	 * The way up the line: at a share of the time, what the camera looks at and how far away it is, as
+	 * log10 of metres. The same ratio takes the same time, and each height that has a mark takes longer.
+	 * The first and the last distance are those of the two views. Without it, the way of `blendPose`.
+	 */
+	readonly climb?: {
+		readonly height: (x: number) => number;
+		readonly away: readonly (readonly [number, number])[];
+		/** Share of the turn. Without it the camera turns so that the edge of the Earth keeps its place. */
+		readonly turn?: (x: number) => number;
+	};
 }
-const still = (x: number) => x;
+const L = Math.log10;
 const ringAt = (JOURNEY.ring - JOURNEY.go) / (JOURNEY.moon - JOURNEY.go);
 const LEGS: readonly Leg[] = [
 	{
@@ -318,39 +348,58 @@ const LEGS: readonly Leg[] = [
 		to: JOURNEY.station,
 		a: (f) => aircraftView(f, 1),
 		b: (f) => stationView(f, 0),
-		run: easeInOut,
-		turn: easeInOut
+		climb: {
+			height: track([
+				[0.16, L(STOPS.aircraft)],
+				[0.62, L(STOPS.station)]
+			]),
+			away: [
+				[0.32, 4.9],
+				[0.56, 5.95]
+			],
+			turn: easeInOut
+		}
 	},
 	{
 		from: JOURNEY.leave,
 		to: JOURNEY.navigation,
 		a: (f) => stationView(f, 1),
 		b: (f) => navigationView(f, 0),
-		run: easeInOut,
-		// Level while both the Earth and the satellite are in the picture, then down on both.
-		turn: (x) => easeInOut(still(x))
+		climb: {
+			height: track([
+				[0.2, L(STOPS.station)],
+				[0.33, L(STOPS.broadband)],
+				[0.46, L(STOPS.oneweb) - 0.05],
+				[0.53, L(STOPS.oneweb) + 0.05],
+				[0.72, L(STOPS.navigation)]
+			]),
+			away: [
+				[0.28, 5.9],
+				[0.46, 6.45],
+				[0.61, 7.4]
+			]
+		}
 	},
 	{
 		from: JOURNEY.go,
 		to: JOURNEY.moon,
 		a: (f) => navigationView(f, 1),
 		b: moonView,
-		// Fast while there is nothing but the Earth, slower when the ring is in the picture.
-		run: track([
-			[0, 0],
-			[ringAt, 0.9],
-			[1, 1]
-		]),
-		turn: (x) => easeInOut(saturate(x / 0.8))
+		climb: {
+			height: track([
+				[0.34, L(STOPS.navigation)],
+				[ringAt, L(STOPS.geostationary * 0.9)],
+				[1, L(MOON_DISTANCE / 2 - EARTH_RADIUS)]
+			]),
+			away: [
+				[0.5, 7.85],
+				[ringAt, 8.2]
+			],
+			// Only when the Earth has become small enough to stay in the picture.
+			turn: (x) => smoothstep(0.36, 0.97, x)
+		}
 	},
-	{
-		from: JOURNEY.back,
-		to: JOURNEY.skin,
-		a: moonView,
-		b: (f) => skinView(f, 0),
-		run: easeInOut,
-		turn: easeInOut
-	}
+	{ from: JOURNEY.back, to: JOURNEY.skin, a: moonView, b: (f) => skinView(f, 0) }
 ];
 
 const HOLDS: readonly {
@@ -365,16 +414,54 @@ const HOLDS: readonly {
 	{ from: JOURNEY.skin, to: JOURNEY.end, at: skinView }
 ];
 
+const _back = new Vector3();
+const _eye = new Vector3();
+/** Angle from the middle of the picture down to the edge of the Earth. */
+function limb(pose: Pose): number {
+	_back.set(0, 0, 1).applyQuaternion(pose.quat);
+	_eye.copy(pose.focus).addScaledVector(_back, pose.dist);
+	return _eye.angleTo(_back) - Math.asin(Math.min(1, EARTH_RADIUS / _eye.length()));
+}
+/** Turns a pose between two others until the edge of the Earth is where it should be at this moment. */
+function hold(out: Pose, a: Pose, b: Pose, x: number): void {
+	const wanted = lerp(limb(a), limb(b), smoothstep(0, 1, x));
+	const off = (turn: number) => {
+		out.quat.copy(a.quat).slerp(b.quat, turn);
+		return limb(out) - wanted;
+	};
+	const [first, last] = [off(0), off(1)];
+	// Nothing in between reaches it: the end that comes closer.
+	if (first * last >= 0) {
+		off(Math.abs(first) < Math.abs(last) ? 0 : 1);
+		return;
+	}
+	let [low, high] = [0, 1];
+	for (let i = 0; i < 24; i++) {
+		const mid = (low + high) / 2;
+		if (off(mid) * first > 0) low = mid;
+		else high = mid;
+	}
+}
+function onTheWay({ climb, ...leg }: Leg, frame: Frame, x: number): Pose {
+	const [a, b] = [leg.a(frame), leg.b(frame)];
+	if (!climb || x <= 0 || x >= 1) return blendPose(a, b, easeInOut(x), clonePose(a));
+	const t = easeInOut(x);
+	const out = clonePose(a);
+	onLine(10 ** climb.height(x), out.focus);
+	out.dist = 10 ** track([[0, L(a.dist)], ...climb.away, [1, L(b.dist)]])(x);
+	out.shiftX = lerp(a.shiftX, b.shiftX, t);
+	out.shiftY = lerp(a.shiftY, b.shiftY, t);
+	if (climb.turn) out.quat.slerp(b.quat, climb.turn(x));
+	else hold(out, a, b, x);
+	return out;
+}
+
 /** The camera of the step `heights`. */
 export function heightsView(frame: Frame, time: number): Pose {
 	for (const { from, to, at } of HOLDS)
 		if (time <= to && time >= from) return at(frame, (time - from) / (to - from));
-	for (const { from, to, a, b, run, turn } of LEGS) {
-		if (time < from || time > to) continue;
-		const x = (time - from) / (to - from);
-		const [start, goal] = [a(frame), b(frame)];
-		return blendPose(start, goal, run(x), clonePose(start), turn(x));
-	}
+	const leg = LEGS.find(({ from, to }) => time > from && time < to);
+	if (leg) return onTheWay(leg, frame, (time - leg.from) / (leg.to - leg.from));
 	return time < 0 ? aircraftView(frame, 0) : skinView(frame, 1);
 }
 
@@ -396,36 +483,50 @@ export const orbitsTurn = (time: number): number => cameraTurn(REST, orbitsTime(
 
 // ── What can be seen ────────────────────────────────────────────────────────
 
-const L = Math.log10;
-/** How far the line has been drawn; it runs ahead of the camera. */
+/** Local time at a share of the way from the station to the navigation satellite. */
+const toNavigation = (x: number) => lerp(JOURNEY.leave, JOURNEY.navigation, x);
+/** How far the line has been drawn; it runs a little ahead of the camera. */
 const reached = track([
-	[0.5, L(STOPS.aircraft)],
-	[JOURNEY.rise, L(STOPS.aircraft * 1.12)],
-	[JOURNEY.rise + 0.62 * (JOURNEY.station - JOURNEY.rise), L(STOPS.station)],
-	[JOURNEY.leave + 0.6, L(STOPS.station)],
-	[lerp(JOURNEY.leave, JOURNEY.navigation, 0.34), L(STOPS.oneweb)],
-	[lerp(JOURNEY.leave, JOURNEY.navigation, 0.6), L(STOPS.navigation)],
-	[JOURNEY.go + 1, L(STOPS.navigation)],
-	[lerp(JOURNEY.go, JOURNEY.ring, 0.85), L(STOPS.geostationary)],
-	[JOURNEY.ring, L(STOPS.geostationary * 1.04)],
-	[JOURNEY.moon + 0.4, L(MOON_SURFACE)]
+	// From the surface of the sea, while the camera still comes down; its end is at the aircraft first.
+	[-3.2, 2.8],
+	[-2.6, 3.6],
+	[-1.9, L(STOPS.aircraft)],
+	[lerp(JOURNEY.rise, JOURNEY.station, 0.14), L(STOPS.aircraft)],
+	[lerp(JOURNEY.rise, JOURNEY.station, 0.56), L(STOPS.station)],
+	[toNavigation(0.16), L(STOPS.station)],
+	[toNavigation(0.29), L(STOPS.broadband)],
+	[toNavigation(0.44), L(STOPS.oneweb)],
+	[toNavigation(0.66), L(STOPS.navigation)],
+	[lerp(JOURNEY.go, JOURNEY.moon, 0.24), L(STOPS.navigation)],
+	[JOURNEY.ring - 0.5, L(STOPS.geostationary)],
+	[JOURNEY.ring + 0.3, L(STOPS.geostationary * 1.04)],
+	[JOURNEY.moon + 0.1, L(MOON_SURFACE)]
 ]);
 const rise = (time: number, at: number, over = 0.8) => smoothstep(at, at + over, time);
 
-/** The state of the step `heights`. The line goes up once and stays. */
+/**
+ * The state of the step `heights`. The line goes up once and stays. The low orbits come when the camera
+ * is far enough above them to see them as circles. On the way back the wide ones go: around the Earth
+ * alone they would be lines without an end, across everything that is said.
+ */
 export function heightsAt(time: number): Heights {
+	const low = rise(time, toNavigation(0.46));
+	const wide = 1 - rise(time, lerp(JOURNEY.back, JOURNEY.skin, 0.3));
 	return {
-		line: rise(time, 0.4, 0.6),
+		line: 1,
 		reach: reached(time),
-		station: rise(time, JOURNEY.leave + 0.8),
-		low: rise(time, lerp(JOURNEY.leave, JOURNEY.navigation, 0.22)),
-		medium: rise(time, JOURNEY.go + 1.2),
-		ring: rise(time, lerp(JOURNEY.go, JOURNEY.ring, 0.55), 1.2),
+		station: low,
+		low,
+		medium: rise(time, JOURNEY.go + 1.2) * wide,
+		ring: rise(time, lerp(JOURNEY.go, JOURNEY.ring, 0.55), 1.2) * wide,
 		fixed: 0
 	};
 }
 
-/** The state of the step `orbits`. `fixed` first points out the satellite, then draws the line down. */
+/**
+ * The state of the step `orbits`. The wide orbits come while the camera moves back, as soon as they fit
+ * into the picture. `fixed` first points out the satellite, then draws the line down.
+ */
 export function orbitsAt(time: number): Heights {
 	const away = 1 - rise(time, THREE.out, 1);
 	return {
@@ -433,8 +534,8 @@ export function orbitsAt(time: number): Heights {
 		reach: L(MOON_SURFACE),
 		station: away,
 		low: 1,
-		medium: 1,
-		ring: 1,
+		medium: rise(time, THREE.out + 1.3, 1.2),
+		ring: rise(time, THREE.out + 1.7, 1.2),
 		fixed: 0.5 * rise(time, THREE.marked) + 0.5 * easeInOut((time - THREE.down) / 1.6)
 	};
 }
@@ -456,41 +557,54 @@ export const MEASURED: Readonly<
 };
 
 const place = (up: number) => ({ lat: FOOT.lat, lon: FOOT.lon, up });
-const part = (a: number, b: number, x: number) => lerp(a, b, x);
+/**
+ * A point of a machine, in metres ahead, up and to the right of its middle: its name stands on top of
+ * it while it is near, and on the mark of the line when it is too small to be seen.
+ */
+function on({ origin, ahead }: (typeof MACHINES)[keyof typeof MACHINES], x: number, y: number) {
+	const p = origin.clone().addScaledVector(toMoon, y).addScaledVector(ahead, x);
+	const r = p.length();
+	return { lat: Math.asin(p.y / r) / DEG, lon: Math.atan2(-p.z, p.x) / DEG, up: r - EARTH_RADIUS };
+}
 /** Names on the line in `heights`, for `marks` of the step. */
 export const HEIGHT_MARKS: readonly Mark[] = [
-	{ id: 'aircraft', at: place(STOPS.aircraft), from: 0.7, to: part(JOURNEY.rise, JOURNEY.station, 0.72) },
+	{
+		id: 'aircraft',
+		at: on(MACHINES.aircraft, 8, 4),
+		from: 0.7,
+		to: lerp(JOURNEY.rise, JOURNEY.station, 0.6)
+	},
+	// On the ship that is docked on top.
 	{
 		id: 'station',
-		at: place(STOPS.station),
-		from: JOURNEY.station - 1.2,
-		to: part(JOURNEY.leave, JOURNEY.navigation, 0.36)
+		at: on(MACHINES.station, -23.6, 8.2),
+		from: JOURNEY.station - 1.6,
+		to: toNavigation(0.3)
 	},
-	{
-		id: 'broadband',
-		at: place(STOPS.broadband),
-		from: part(JOURNEY.leave, JOURNEY.navigation, 0.2),
-		to: part(JOURNEY.leave, JOURNEY.navigation, 0.4)
-	},
-	{
-		id: 'oneweb',
-		at: place(STOPS.oneweb),
-		from: part(JOURNEY.leave, JOURNEY.navigation, 0.3),
-		to: part(JOURNEY.leave, JOURNEY.navigation, 0.62)
-	},
+	{ id: 'broadband', at: place(STOPS.broadband), from: toNavigation(0.28), to: toNavigation(0.46) },
+	{ id: 'oneweb', at: place(STOPS.oneweb), from: toNavigation(0.46), to: toNavigation(0.62) },
 	{
 		id: 'navigation',
-		at: place(STOPS.navigation),
-		from: part(JOURNEY.leave, JOURNEY.navigation, 0.55),
-		to: JOURNEY.moon - 0.6
+		at: on(MACHINES.navigation, 1.35, 1.7),
+		from: toNavigation(0.66),
+		to: JOURNEY.moon - 0.4
 	},
-	{ id: 'geostationary', at: place(STOPS.geostationary), from: JOURNEY.ring - 0.8, to: JOURNEY.back + 1.4 },
-	{ id: 'moon', at: place(MOON_DISTANCE - EARTH_RADIUS), from: JOURNEY.moon - 0.6, to: JOURNEY.back + 1 },
+	{ id: 'geostationary', at: place(STOPS.geostationary), from: JOURNEY.ring - 0.8, to: JOURNEY.back + 1 },
+	{ id: 'moon', at: place(MOON_DISTANCE - EARTH_RADIUS), from: JOURNEY.moon - 0.1, to: JOURNEY.back + 1 },
 	{ id: 'low', at: place(STOPS.broadband), from: JOURNEY.skin - 0.6, to: JOURNEY.end + 0.8 }
 ];
-/** Names in `orbits`; they move with a satellite of each kind (`Orbiters.anchor`). */
+/**
+ * Names in `orbits` (`Orbiters.anchor`): above the highest point of a low orbit, clear of the Earth, and
+ * at a satellite of each other kind. The name of the one in front of the Earth hangs outside its ring.
+ */
 export const ORBIT_MARKS: readonly Mark[] = [
 	{ id: 'low', at: 'heights:low', from: THREE.whole - 0.6, to: THREE.marked },
 	{ id: 'medium', at: 'heights:medium', from: THREE.whole - 0.2, to: THREE.marked },
-	{ id: 'geostationary', at: 'heights:fixed', from: THREE.whole + 0.2, to: THREE.end + 0.8 }
+	{
+		id: 'geostationary',
+		at: 'heights:fixed',
+		side: 'below',
+		from: THREE.whole + 0.2,
+		to: THREE.end + 0.8
+	}
 ];

@@ -3,7 +3,7 @@
  * orbit until a whole belt of the Earth always has a satellite in view.
  *
  * It is a model of this site and no system that exists. Only four numbers are chosen, after what is
- * published about real systems: height 480 km and inclination 53° (a licensed shell, `fcc-da-26-36`),
+ * published about real systems: height 480 km and inclination 53° (a licensed shell, `fcc-26-36`),
  * the lowest elevation of 25° (`fcc-21-48`), and evenly spaced orbits in the pattern of J. G. Walker.
  * The counts follow from them:
  *

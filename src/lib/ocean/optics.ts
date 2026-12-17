@@ -59,6 +59,12 @@ export const WATER_COLOR: Rgb = [0.035, 0.17, 0.33];
  */
 export const FROM_ABOVE = 0.8;
 
+/**
+ * Water that nothing lights is not quite black on the screen, so that the dark can be told from a picture
+ * that has failed: this much is added where one looks through many metres of it.
+ */
+export const DARKEST: Rgb = [0.0007, 0.002, 0.0034];
+
 /** Daylight in the water as it is shown, 1 at the surface. @param depth in metres, below 0 in the air */
 export function daylightAt(depth: number): [number, number, number] {
 	const d = Math.max(0, depth);
@@ -125,11 +131,22 @@ export function throughWater(
 		turn * Math.exp(-k * Math.max(0, depth)) * c * gathered(c + k * down, s);
 	const [red, green] = VEIL_LEFT;
 	return [
-		color[0] * Math.exp(-r * s) + WATER_COLOR[0] * ((1 - red) * light(kr, r) + red * light(kb, r)),
-		color[1] * Math.exp(-g * s) + WATER_COLOR[1] * ((1 - green) * light(kg, g) + green * light(kb, g)),
-		color[2] * Math.exp(-b * s) + WATER_COLOR[2] * light(kb, b)
+		DARKEST[0] * (1 - Math.exp(-r * s)) +
+			color[0] * Math.exp(-r * s) +
+			WATER_COLOR[0] * ((1 - red) * light(kr, r) + red * light(kb, r)),
+		DARKEST[1] * (1 - Math.exp(-g * s)) +
+			color[1] * Math.exp(-g * s) +
+			WATER_COLOR[1] * ((1 - green) * light(kg, g) + green * light(kb, g)),
+		DARKEST[2] * (1 - Math.exp(-b * s)) + color[2] * Math.exp(-b * s) + WATER_COLOR[2] * light(kb, b)
 	];
 }
+
+/**
+ * How much of the map the paper of the sea covers, by the distance of the camera from its subject: the
+ * map has nothing to show from nearer than some tens of kilometres, and is all there above 200.
+ */
+export const coversMap = (distance: number): number =>
+	1 - smoothstep(Math.log(5e4), Math.log(2e5), Math.log(distance));
 
 /**
  * How dark the picture is behind a text: 0 paper, 1 the deep sea. For `shade` in the state.

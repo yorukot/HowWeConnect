@@ -1,0 +1,82 @@
+{
+	"measured": "2026-12-16",
+	"limit": 3000000,
+	"desktop": {
+		"firstView": 1358296,
+		"files": 37,
+		"largest": [
+			{
+				"name": "/_app/immutable/chunks/CINHHtvu.js",
+				"bytes": 335096
+			},
+			{
+				"name": "/assets/textures/globe-relief-2k.webp",
+				"bytes": 141824
+			},
+			{
+				"name": "/_app/immutable/chunks/Dckp9Sih.js",
+				"bytes": 113228
+			},
+			{
+				"name": "/_app/immutable/chunks/T4UDmR08.js",
+				"bytes": 109647
+			},
+			{
+				"name": "/assets/textures/globe-coast-2k.webp",
+				"bytes": 85084
+			},
+			{
+				"name": "/assets/textures/globe-height-2k.webp",
+				"bytes": 77794
+			},
+			{
+				"name": "/assets/earth.webp",
+				"bytes": 70246
+			},
+			{
+				"name": "/",
+				"bytes": 68902
+			}
+		],
+		"afterIdle": 2503020
+	},
+	"phone": {
+		"firstView": 1358296,
+		"files": 37,
+		"largest": [
+			{
+				"name": "/_app/immutable/chunks/CINHHtvu.js",
+				"bytes": 335096
+			},
+			{
+				"name": "/assets/textures/globe-relief-2k.webp",
+				"bytes": 141824
+			},
+			{
+				"name": "/_app/immutable/chunks/Dckp9Sih.js",
+				"bytes": 113228
+			},
+			{
+				"name": "/_app/immutable/chunks/T4UDmR08.js",
+				"bytes": 109647
+			},
+			{
+				"name": "/assets/textures/globe-coast-2k.webp",
+				"bytes": 85084
+			},
+			{
+				"name": "/assets/textures/globe-height-2k.webp",
+				"bytes": 77794
+			},
+			{
+				"name": "/assets/earth.webp",
+				"bytes": 70246
+			},
+			{
+				"name": "/",
+				"bytes": 68902
+			}
+		],
+		"afterIdle": 2503020
+	}
+}

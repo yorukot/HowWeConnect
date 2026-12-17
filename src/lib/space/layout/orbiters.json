@@ -12,17 +12,21 @@
 				"holds": "inner truss, modules, large radiators, docked ships"
 			},
 			"station-starboard": {
-				"pivot": [0, 0, 0],
-				"axis": [0, 0, 1],
-				"cellsFace": [1, 0, 0]
+				"holds": "outer truss with two narrow radiators; turns about z"
 			},
 			"station-port": {
-				"pivot": [0, 0, 0],
-				"axis": [0, 0, 1],
+				"holds": "the same on the other side"
+			},
+			"station-wing": {
+				"holds": "one old array with the newer one in front of it",
 				"cellsFace": [1, 0, 0]
 			}
 		},
-		"wingTurn": "rotation.z = a on both outer parts makes the cells face (cos a, sin a, 0).",
+		"wings": {
+			"z": [33.5, 48.7, -33.5, -48.7],
+			"rule": "One stands upwards at each place, one turned over: half a turn about x."
+		},
+		"wingTurn": "rotation.z = a on both outer parts and all wings makes the cells face (cos a, sin a, 0).",
 		"size": [71, 73, 109],
 		"radius": 62
 	},
@@ -32,17 +36,15 @@
 			"gps-body": {
 				"holds": "body, antennas, boom"
 			},
-			"gps-wing-south": {
-				"pivot": [0, 0, 1.2],
-				"axis": [0, 0, 1],
-				"cellsFace": [0, 1, 0]
-			},
-			"gps-wing-north": {
-				"pivot": [0, 0, -1.2],
-				"axis": [0, 0, 1],
+			"gps-wing": {
+				"holds": "the southern wing; the northern one is the same after half a turn about y",
 				"cellsFace": [0, 1, 0]
 			}
 		},
+		"pivots": [
+			[0, 0, 1.2],
+			[0, 0, -1.2]
+		],
 		"wingTurn": "rotation.z = a on both wings makes the cells face (-sin a, cos a, 0).",
 		"body": [1.7, 3.4, 2.4],
 		"size": [3.6, 5.2, 14.32],

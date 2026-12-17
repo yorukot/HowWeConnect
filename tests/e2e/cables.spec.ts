@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { en } from '#lib/i18n/locales/en/index.ts';
 import details from '../../src/lib/data/cables.json' with { type: 'json' };
 import network from '../../src/lib/data/network.json' with { type: 'json' };
 import { geoToUnit } from '../../src/lib/world/math';
@@ -25,9 +26,9 @@ test('clicking a cable shows all of it and what is known about it', async ({ pag
 	await page.mouse.click(hit.x, hit.y);
 	const panel = page.getByTestId('cable');
 	await expect(panel.getByRole('heading', { level: 2 })).toHaveText(hit.name);
-	await expect(panel).toContainText('In service since');
+	await expect(panel).toContainText(en.ui['cable.since']);
 	await expect(panel.getByRole('listitem').first()).toBeVisible();
-	await expect(panel.getByRole('link', { name: 'Source' })).toHaveAttribute('href', /^https?:/);
+	await expect(panel.getByRole('link', { name: en.ui['cable.source'] })).toHaveAttribute('href', /^https?:/);
 	await arrived(page);
 	// Every landing on the near side is inside the window.
 	const marks = await page.evaluate(() => window.hwc.live.landings);
@@ -86,9 +87,42 @@ test('a cable without a known year says so and shows none', async ({ page }) => 
 	const index = network.cables.findIndex((c) => c.year === null);
 	await open(page, `/?inspect&cable=${network.cables[index]!.id}`);
 	const panel = page.getByTestId('cable');
-	await expect(panel).toContainText('Year not known');
+	await expect(panel).toContainText(en.ui['cable.undated']);
 	await expect(panel).not.toContainText('null');
-	await expect(panel.getByRole('link', { name: 'Source' })).toHaveAttribute('href', details[index]!.source);
+	await expect(panel.getByRole('link', { name: en.ui['cable.source'] })).toHaveAttribute(
+		'href',
+		details[index]!.source
+	);
+});
+
+test('a drawn length is told apart from a published one that differs a lot', async ({ page }) => {
+	const share = (d: (typeof details)[number]) => (d.lengthKm ? d.drawnKm / d.lengthKm : null);
+	const first = {
+		far: details.findIndex((d) => (share(d) ?? 1) < 0.7),
+		near: details.findIndex((d) => Math.abs((share(d) ?? 0) - 1) < 0.05),
+		none: details.findIndex((d) => !d.lengthKm)
+	};
+	const { 'cable.length': published, 'cable.drawn': drawn } = en.ui;
+	for (const [which, labels] of [
+		['far', [published, drawn]],
+		['near', [published]],
+		['none', [drawn]]
+	] as const) {
+		const index = first[which];
+		expect(index, which).toBeGreaterThanOrEqual(0);
+		await open(page, `/?inspect&cable=${network.cables[index]!.id}`);
+		const panel = page.getByTestId('cable');
+		await expect(panel.getByRole('heading', { level: 2 })).toHaveText(network.cables[index]!.name);
+		const terms = panel.locator('dt').filter({ hasText: /length/i });
+		await expect(terms, which).toHaveText([...labels]);
+		const { lengthKm, drawnKm } = details[index]!;
+		const wanted = [...(lengthKm ? [lengthKm] : []), ...(labels.some((l) => l === drawn) ? [drawnKm] : [])];
+		const shown = await terms.evaluateAll((all) =>
+			all.map((e) => Number(e.nextElementSibling!.textContent!.replace(/[^\d.]/g, '')))
+		);
+		expect(shown.length).toBe(wanted.length);
+		for (const [i, km] of shown.entries()) expect(Math.abs(km - wanted[i]!), which).toBeLessThanOrEqual(0.51);
+	}
 });
 
 test('landings of which only the town is known are marked', async ({ page }) => {
@@ -100,7 +134,7 @@ test('landings of which only the town is known are marked', async ({ page }) => 
 	const panel = page.getByTestId('cable');
 	const towns = details[index]!.landings.filter(([, , , kind]) => kind === 'town').length;
 	await expect(panel.getByRole('listitem').filter({ hasText: '*' })).toHaveCount(towns);
-	await expect(panel).toContainText('The dot marks the town');
+	await expect(panel).toContainText(en.ui['cable.town']);
 });
 
 test('the tour lets go of a chosen cable', async ({ page }) => {

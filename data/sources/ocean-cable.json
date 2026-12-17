@@ -63,6 +63,44 @@
     "verifiedBy": "opened; circles of the drawing measured with a script"
   },
   {
+    "id": "icpc-unep-2009-fig25",
+    "title": "Submarine Cables and the Oceans: Connecting the World, figure 2.5, Representative repeaters from different manufacturers",
+    "publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
+    "url": "https://www.iscpc.org/documents/?id=132",
+    "published": "2009",
+    "retrieved": "2026-12-16",
+    "locator": "PDF p. 22, printed p. 20, figure 2.5, source given there: Lonnie Hagadorn",
+    "values": [
+      {
+        "quantity": "Repeater, type B, length / diameter",
+        "value": "approx. 3 / 0.314",
+        "unit": "m",
+        "note": "published"
+      },
+      {
+        "quantity": "Repeater, type C, length / diameter",
+        "value": "max. approx. 4.4 / 0.270",
+        "unit": "m",
+        "note": "published"
+      },
+      {
+        "quantity": "Amplifier section, type C",
+        "value": "0.7 to 1.47",
+        "unit": "m",
+        "note": "published, depends on the number of amplifiers inside"
+      }
+    ],
+    "definition": "Drawings of one joint box and two repeaters, roughly to scale, with their parts named: amplifier section, flexible couplings, bend limiters.",
+    "license": "©ICPC Ltd/UNEP/UNEP-WCMC, 2009. The drawing is not copied: our model has a shape of its own and takes only the overall size.",
+    "redistributable": false,
+    "limitations": [
+      "The makers are not named.",
+      "State of 2009.",
+      "The sizes of the couplings and bend limiters are not printed."
+    ],
+    "verifiedBy": "opened; figure looked at and text of the page read"
+  },
+  {
     "id": "icpc-unep-2009-fig23",
     "title": "Submarine Optical Cables (photograph), also figure 2.3 of the report of 2009",
     "publisher": "Lonnie Hagadorn, Wikimedia Commons",
@@ -1099,6 +1137,30 @@
       }
     ],
     "definition": "\"Each pair has one fiber in each direction.\"",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "Secondary source."
+    ],
+    "verifiedBy": "opened and read"
+  },
+  {
+    "id": "wikipedia-wdm",
+    "title": "Wavelength-division multiplexing",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Wavelength-division_multiplexing",
+    "published": "2026-11-28",
+    "retrieved": "2026-12-17",
+    "locator": "introduction and section \"Systems\"",
+    "values": [
+      {
+        "quantity": "Signals on one fiber",
+        "value": "a number of optical carrier signals, each with its own wavelength",
+        "unit": "",
+        "note": "published"
+      }
+    ],
+    "definition": "\"A WDM system uses a multiplexer at the transmitter to join the several signals together and a demultiplexer at the receiver to split them apart.\"",
     "license": "CC BY-SA 4.0",
     "redistributable": true,
     "limitations": [

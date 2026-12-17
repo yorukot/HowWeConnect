@@ -1,16 +1,20 @@
 import { expect, test, type Page } from '@playwright/test';
 import { accent } from '../support/pseudo';
-import { finish, open } from './helpers';
+import { atEnd, current, finish, open } from './helpers';
 
 /** Interactive things must stay on screen, be big enough to touch and not cover one another. */
 async function controls(page: Page) {
 	const boxes = await page.evaluate(() =>
 		[...document.querySelectorAll<HTMLElement>('.scene button, .scene a')]
 			.filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+			// On phones a finger goes through the credit of the map, to what is behind it.
+			.filter((e) => getComputedStyle(e).pointerEvents !== 'none')
 			.map((e) => {
 				const { left, top, right, bottom, width, height } = e.getBoundingClientRect();
-				return { name: e.getAttribute('aria-label') ?? e.innerText, left, top, right, bottom, width, height };
+				const box = { left, top, right, bottom, width, height };
+				return { name: e.getAttribute('aria-label') ?? e.innerText, ...box };
 			})
+			.filter((box) => box.right > box.left)
 	);
 	const { width, height } = page.viewportSize()!;
 	for (const b of boxes) {
@@ -42,13 +46,17 @@ for (const [width, height] of SIZES)
 	test.describe(`${width}×${height}`, () => {
 		test.use({ viewport: { width, height }, hasTouch: width < 1000 });
 		test('controls fit and text stays on the page', async ({ page }) => {
+			// Every step of every part, as many as there are in this build.
+			test.setTimeout(2_400_000);
 			await open(page);
 			await controls(page);
+			const steps = await page.evaluate(() => window.hwc.director.machine.steps.map((s) => s.id));
 			await page.evaluate(() => window.hwc.start());
-			for (let i = 0; i < 7; i++) {
+			for (const id of steps) {
+				expect(await current(page)).toBe(id);
 				await finish(page);
 				for (const b of await controls(page))
-					if (width < 1000) expect(b.height, b.name).toBeGreaterThanOrEqual(44);
+					if (width < 1000) expect(b.height, `${b.name} in ${id}`).toBeGreaterThanOrEqual(44);
 				const overflow = await page.evaluate(() =>
 					[
 						...document.querySelectorAll<HTMLElement>(
@@ -58,10 +66,12 @@ for (const [width, height] of SIZES)
 						.filter((e) => e.checkVisibility({ opacityProperty: true }))
 						.some((e) => e.getBoundingClientRect().right > innerWidth || e.scrollWidth > e.clientWidth + 1)
 				);
-				expect(overflow, `text of step ${i}`).toBe(false);
-				if (i < 6) await page.evaluate(() => window.hwc.next());
+				expect(overflow, `text of ${id}`).toBe(false);
+				expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id).toBe(true);
+				await page.evaluate(() => window.hwc.next());
 			}
-			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+			// There was nothing left to go on to.
+			expect(await atEnd(page)).toBe(true);
 		});
 	});
 

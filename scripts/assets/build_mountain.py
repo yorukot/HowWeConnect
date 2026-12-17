@@ -8,13 +8,15 @@ Places, pivots and views: src/lib/remote/layout/mountain.json, which this script
 
 Frame: metres, x east, y up, z south; origin on the ground in the middle of the cabin, with the
 curve of the Earth included. Parts, with `-mid` and `-low` where they differ:
-  land-near, land, land-far, land-rim   one surface in four rings, 0.6, 5, 26 and 100 km wide
+  land-near, land, land-far, land-rim   one surface in four rings, 0.6, 7.4, 26 and 100 km wide
   water                                 the small lakes
-  fir-*, snag, rock-*, shrub-*, tuft    the kit, drawn at the `places` of the layout
+  land-turf                             grass and heath near the camera's way, a layer with gaps just above the land
+  land-crowns                           the same picture, thirty times as large: the forest of the far slopes
+  fir-*, rock-*, shrub-*, tuft*         the kit, drawn at the `places` of the layout
   cabin, cabin-inside, cut-south, …     the house; `terminal` on its mast; the corner with the router
 
-Input, not committed: .work/part-06/mountain/dem (tiles of zoom 12, 11 and 9 as arrays) and
-.work/part-06/agent-c/terrain-section.json (outlines).
+Input: data/raw/remote/terrain-outlines.json, made by scripts/data/fetch_bc_terrain.py, and the heights in
+.work/part-06/mountain/dem, which are not committed and come from scripts/data/fetch_heights.py.
 Run:  .venv/bin/python scripts/assets/build_mountain.py && node scripts/assets/optimize.mjs mountain
       --land builds only the land again, --layout only the layout; heights are kept in a cache.
 """
@@ -22,6 +24,7 @@ Run:  .venv/bin/python scripts/assets/build_mountain.py && node scripts/assets/o
 import json
 import math
 import pathlib
+import subprocess
 import sys
 
 import numpy as np
@@ -181,7 +184,7 @@ def water_flow(h, cell, power=1.6):
 
 
 def outlines(kind, test=lambda k: True):
-    d = json.loads((f.ROOT / ".work/part-06/agent-c/terrain-section.json").read_text())
+    d = json.loads((f.ROOT / "data/raw/remote/terrain-outlines.json").read_text())
     move = lambda ring: np.array(ring, float) + SECTION  # noqa: E731
     return [(move(p["ring"]), [move(h) for h in p["holes"]]) for p in d[kind] if test(p["kind"])]
 
@@ -521,7 +524,8 @@ def paint(m, x, z, cell, mesh_normal=None):
     c = mix(c, TONE["snow"], snow)
     if cell < 3:
         near = np.minimum(along(PATH, x, z), along(SIDE_PATH, x, z) + 0.05)
-        worn = smooth(0.85, 0.3, near + 0.16 * n(1.6, 180)) * 0.92
+        wide = 1 + 0.5 * cell  # the coarse sheet needs a path of two pixels
+        worn = smooth(wide, 0.4 * wide, near + 0.16 * n(1.6, 180)) * 0.92
         yard = smooth(3.4, 0.6, house(x, z) + 0.8 * n(3, 181)) * 0.6
         yard = np.maximum(yard, smooth(2.6, 0.8, np.hypot(x + 13, z + 12.5) + 0.5 * n(2, 182)) * 0.8)
         soil = mix(TONE["soil"], TONE["soil-dry"], smooth(-1, 1, n(2.1, 183)))
@@ -562,6 +566,8 @@ SHEETS = {
 }
 WIDTH = {"near": 4096, "far": 4096}
 RINGS = {"land-near": ("yard", "bench"), "land": ("terrace", "valley"), "land-far": ("range", "region"), "land-rim": ("rim",)}
+#: Points of the three versions of the land; the first ones of the list are the most important.
+VERSIONS = ((24_000, ""), (8000, "-mid"), (2700, "-low"))
 CAMERAS = np.array([(-3300, 1750, 4300), (-165, 112, 365), (-24, 9, 31), (2.4, 9.4, 3.9)], float)
 HIGH = np.array([-9000, 21_000, 22_000], float)
 
@@ -576,7 +582,7 @@ def visible(m, x, z, h, eye, lift=2.0):
     return out
 
 
-def triangulate(m, counts=(27_000,)):
+def triangulate(m, counts=(VERSIONS[0][0],)):
     """Points in the order of their use: each round adds those where the surface is most wrong,
     seen from the cameras of the story. The first ones make the simple versions."""
     from scipy.spatial import Delaunay
@@ -719,7 +725,7 @@ def land_sheet(task):
     even = np.dstack([map_coordinates(coarse[..., i], [rows, cols], order=1, mode="nearest") for i in range(3)])
     even /= np.linalg.norm(even, axis=2, keepdims=True) + 1e-9
     colour = display(paint(m, s.x, s.z, cell, even.astype(np.float32))[0])
-    soft, sharp = {"range": (0.35, 0.1), "valley": (0.45, 0), "terrace": (0.4, 0), "rim": (1.1, 0), "region": (0.8, 0), "bench": (0.45, 0)}.get(name, (0.4, 0))
+    soft, sharp = {"range": (0.3, 0.2), "valley": (0.65, 0), "terrace": (0.65, 0), "rim": (1.6, 0), "region": (1.1, 0), "bench": (0.8, 0)}.get(name, (0.75, 0))
     if soft:  # what is finer than a pixel of the screen only costs bytes
         colour = np.dstack([gaussian_filter(colour[..., i], soft) for i in range(3)])
     if sharp:
@@ -753,6 +759,195 @@ def land_textures(m, points, only=None):
     return sheets
 
 
+def unused(sheets, points, counts):
+    """Coarse sheets run on below the fine ones. What no triangle of any version shows is made plain:
+    it changes nothing in the picture and need not be loaded."""
+    from PIL import Image, ImageDraw
+
+    for texture, picture in sheets.items():
+        h, w = picture.shape[:2]
+        shown = Image.new("L", (w, h))
+        d = ImageDraw.Draw(shown)
+        for count in counts:
+            for _, tris, uv, _, own in land_parts(points, count, "").values():
+                if own == texture:
+                    q = np.column_stack([uv[:, 0] * w, (1 - uv[:, 1]) * h])
+                    for t in q[tris]:
+                        d.polygon([tuple(c) for c in t], fill=255, outline=255)
+        # A margin for the smaller copies of the picture that the graphics card makes.
+        keep = binary_dilation(np.asarray(shown) > 0, iterations=12)
+        share = gaussian_filter(keep.astype(np.float32), 24)
+        for i in range(3):
+            c = picture[..., i].astype(np.float32)
+            wide = gaussian_filter(c * keep, 24) / np.maximum(share, 1e-3)
+            picture[..., i] = np.where(keep, c, np.where(share > 0.02, wide, c[keep].mean())).round()
+        print(f"  {texture}: {1 - keep.mean():.0%} of the picture is never shown")
+    return sheets
+
+
+TURF = 7.5  # metres that the picture of the turf covers before it comes again
+WOOD_LIGHT = 1.1  # the crowns of the far forest against its colour on the ground
+TURF_TURN = math.radians(27)  # of the picture against the map
+TURF_TONE = 0.45  # how light it is on average; the colour of the ground is multiplied with it
+
+
+def turf_picture(size=512):
+    """Grass and heath from above, in bunches with clear gaps; it closes on all sides. Seen from far away
+    the gaps win, so that this layer goes by itself before it can repeat or flicker."""
+    from PIL import Image, ImageDraw
+
+    r = np.random.default_rng(61)
+    k = 3
+    S = size * k
+    metre = S / TURF
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    field = sum(a * g / g.std() for a, g in ((1.0, gaussian_filter(r.normal(0, 1, (size, size)), 13, mode="wrap")), (0.9, gaussian_filter(r.normal(0, 1, (size, size)), 6, mode="wrap")), (0.2, gaussian_filter(r.normal(0, 1, (size, size)), 34, mode="wrap"))))
+    level = np.quantile(field, 0.48)
+    kinds = np.array([(150, 140, 92), (162, 148, 100), (128, 128, 80), (138, 126, 85), (142, 124, 86)], float)
+    spots = []
+    while len(spots) < 1500:
+        q = r.uniform(0, size, 2)
+        if field[int(q[1]), int(q[0])] > level + r.normal(0, 0.3):
+            spots.append(q)
+    # Towards the sun in the picture, as turf_part() lays it: bunches are lighter there and shade what is behind.
+    turn, sun = TURF_TURN, math.radians(SUN["bearing"])
+    toward = np.array([math.sin(sun) * math.cos(turn) + math.cos(sun) * math.sin(turn), -math.sin(sun) * math.sin(turn) + math.cos(sun) * math.cos(turn)])
+    bunches = [(q * k, kinds[r.choice(5, p=(0.3, 0.2, 0.22, 0.18, 0.1))] * r.uniform(0.72, 1.2), metre * r.uniform(0.09, 0.21), r.uniform(0, 2 * math.pi), int(r.integers(1 << 30))) for q in np.array(spots)[np.argsort(np.array(spots) @ toward)]]
+    wrap = [(i * S, j * S) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+    for shade in (True, False):
+        for at, c, reach, lean, seed in bunches:
+            for copy in wrap:
+                X, Y = at + copy
+                if not (-2 * reach < X < S + 2 * reach and -2 * reach < Y < S + 2 * reach):
+                    continue
+                if shade:
+                    X, Y = np.array([X, Y]) - toward * reach * 0.75
+                    w = reach * 0.62
+                    d.ellipse((X - w, Y - w, X + w, Y + w), fill=(*(int(q) for q in c * 0.58), 255))
+                    continue
+                dice = np.random.default_rng(seed)
+                for _ in range(19):
+                    a = lean + dice.normal(0, 0.85)
+                    way, bent = np.array([math.cos(a), math.sin(a)]), np.array([math.cos(a + 0.2), math.sin(a + 0.2)])
+                    long = reach * dice.uniform(0.5, 1.15)
+                    tone = (0.72 + 0.5 * dice.uniform()) * (1 + 0.25 * way @ toward)
+                    ink = lambda q: (*(int(min(255, g)) for g in c * q), 255)  # noqa: E731
+                    mid, end = bent * long * 0.5, way * long
+                    d.line((X, Y, X + mid[0], Y + mid[1]), fill=ink(tone * 0.86), width=round(1.7 * k))
+                    d.line((X + mid[0], Y + mid[1], X + end[0], Y + end[1]), fill=ink(tone * 1.08), width=round(1.2 * k))
+    a = np.asarray(im.resize((size, size), Image.BOX), np.float32)
+    cover = a[..., 3] / 255
+    share = gaussian_filter(cover, 4, mode="wrap")
+    wide = np.dstack([gaussian_filter(a[..., i] * cover, 4, mode="wrap") for i in range(3)]) / np.maximum(share, 1e-3)[..., None]
+    c = np.where(cover[..., None] > 0.35, a[..., :3], wide)
+    print(f"  turf covers {(cover > 0.5).mean():.0%}")
+    # The ground below gives the colour. The picture only says by how much a blade differs from it.
+    c = linear(c)
+    c = np.clip(c / c[cover > 0.5].mean(0) * TURF_TONE, 0, 1)
+    return np.uint8(np.dstack([255 * display(c), 255 * np.clip(cover * 1.15, 0, 1)]))
+
+
+def turf_part(m, sheets, points, count):
+    """The layer of turf on the ground near the camera's way: the triangles of the land, finer along the path.
+    Where no grass grows it dips below the land. Its colour is that of the ground there."""
+    p, tris, normal = land_mesh(points, count)
+    which = sheet_of(p, tris)
+    mid = p[tris].mean(1)
+    near = (along(WAY, mid[:, 0], mid[:, 2]) < 70) & (mid[:, 2] < 360) | (np.hypot(mid[:, 0] + 2, mid[:, 2] - 4) < 62)
+    every, tris = tris, tris[near & (which < 2)]
+    fine = ("range", "valley", "terrace", "bench", "yard")
+    soft = {}
+    for name in fine:
+        texture, left, w, h, x0, z0, cell = SHEETS[name]
+        c = linear(sheets[texture][:h, left : left + w])
+        # Meadow is yellow and brown, stone and snow are grey. One corner stands for some metres of ground, so
+        # it takes the colour of the meadow around it, and the share of it.
+        green = smooth(0.2, 0.34, 1 - c.min(2) / np.maximum(c.max(2), 1e-4))
+        wide = lambda q, reach: gaussian_filter(q, max(0.8, reach / cell))  # noqa: E731, B023
+        some = wide(green, 0.6) + 1e-4
+        soft[name] = np.dstack([*(wide(c[..., i] * green, 0.6) / some for i in range(3)), wide(green, 1.2)])
+        soft[name][some < 0.02, :3] = c[some < 0.02]
+
+    def colour(q):
+        """Of the meadow at q, and how much of the ground there is meadow."""
+        out = np.zeros((len(q), 4))
+        for name in fine:
+            _, _, w, h, x0, z0, cell = SHEETS[name]
+            at = [(q[:, 2] - z0) / cell - 0.5, (q[:, 0] - x0) / cell - 0.5]
+            c = np.column_stack([map_coordinates(soft[name][..., i], at, order=1, mode="nearest") for i in range(4)])
+            inner = (np.minimum(at[0], at[1]) > 4) & (at[0] < h - 5) & (at[1] < w - 5)
+            out[inner] = c[inner]
+        return out
+
+    path = lambda q: np.minimum(along(PATH, q[:, 0], q[:, 2]), along(SIDE_PATH, q[:, 0], q[:, 2]))  # noqa: E731
+
+    def divide(t, wanted):
+        """Smaller triangles on the same surface. `wanted` looks at the corners and the longest side of each."""
+        a, b = np.array(v), np.array(t)
+        long = np.max([np.linalg.norm(a[b[:, i]] - a[b[:, i - 1]], axis=1) for i in range(3)], axis=0)
+        split, middle = [], {}
+
+        def half(i, j):
+            key = (min(i, j), max(i, j))
+            if key not in middle:
+                middle[key] = len(v)
+                v.append((v[i] + v[j]) / 2)
+                q = n[i] + n[j]
+                n.append(q / np.linalg.norm(q))
+            return middle[key]
+
+        for yes, (i, j, l) in zip(wanted(a[b], long), t):
+            if yes:
+                x, y, z = half(i, j), half(j, l), half(l, i)
+                split += [(i, x, z), (x, j, y), (z, y, l), (x, y, z)]
+            else:
+                split.append((i, j, l))
+        return split
+
+    v, n, t = list(p), list(normal), [tuple(q) for q in tris]
+    for reach in (4.0, 2.2):  # where the path has to show
+        t = divide(t, lambda a, long: (np.min([*(path(a[:, i]) for i in range(3)), path(a.mean(1))], axis=0) < reach) & (long > 1.0))
+    t = np.array(t)
+    used, local = np.unique(t, return_inverse=True)
+    q, n = np.array(v)[used], np.array(n)[used]
+    c = colour(q)
+    edge = np.minimum(1, (70 - along(WAY, q[:, 0], q[:, 2])) / 25) + 0.8 * noise(q[:, 0], q[:, 2], 14, 413)
+    grows = smooth(0.2, 0.5, c[:, 3]) * smooth(0.55, 1.25, path(q)) * np.maximum(smooth(0.0, 0.4, edge), smooth(62, 45, np.hypot(q[:, 0] + 2, q[:, 2] - 4))) * smooth(0.1, 0.9, house(q[:, 0], q[:, 2]))
+    grows *= smooth(1.8, 2.8, np.hypot(q[:, 0] + 13, q[:, 2] + 12.5)) * (1 - 0.7 * outcrop(q[:, 0], q[:, 2]))
+
+    def lay(q, n, c, grows, t, size, low, high, light):
+        """The layer itself, `low` to `high` metres above the ground, with a picture of `size` metres."""
+        t = t[grows[t].max(1) > 0.2]
+        used, t = np.unique(t, return_inverse=True)
+        q, n, c, grows = q[used], n[used], c[used], grows[used]
+        a, wave = TURF_TURN, 6 * size
+        u = (q[:, 0] * math.cos(a) - q[:, 2] * math.sin(a)) / size + 0.32 * noise(q[:, 0], q[:, 2], wave, 411)
+        w = (q[:, 0] * math.sin(a) + q[:, 2] * math.cos(a)) / size + 0.32 * noise(q[:, 0], q[:, 2], wave, 412)
+        return q + n * mix(low, high, grows)[:, None], t.reshape(-1, 3), np.round(np.column_stack([u, w]) * 512) / 512, n, np.clip(light * c / TURF_TONE, 0, 1)
+
+    parts = [lay(q, n, c[:, :3], grows, local.reshape(-1, 3), TURF, -0.10, 0.05, 1.1)]
+
+    # The forest of the far slopes, kilometres away. From there the same bunches, thirty times as large, are
+    # crowns with the light on them, above the forest that is painted.
+    mid = p[every].mean(1)
+    wood = np.max([m.at("wood", p[every[:, i], 0], p[every[:, i], 2]) for i in range(3)], axis=0)
+    seen = np.max([in_sight(m, p[every[:, i]][:, [0, 2]], 12) for i in range(3)] + [in_sight(m, mid[:, [0, 2]], 12)], axis=0)
+    far = np.hypot(mid[:, 0], mid[:, 2])
+    v, n, t = list(p), list(normal), [tuple(q) for q in every[(wood > 0.3) & (seen > 0) & (far > 450) & (far < 6500)]]
+    for longest in (280, 150) if count > 10_000 else (240,):
+        t = divide(t, lambda a, long: long > longest)
+    used, t = np.unique(np.array(t), return_inverse=True)
+    q, n = np.array(v)[used], np.array(n)[used]
+    grows = smooth(0.12, 0.5, m.at("wood", q[:, 0], q[:, 2]) + 0.1 * noise(q[:, 0], q[:, 2], 420, 414)) * smooth(3.2, 2.7, m.at("flow", q[:, 0], q[:, 2]))
+    c = colour(q)[:, :3]
+    light = c.mean(1)  # the crowns that stand alone between rocks are as dark as the others
+    c *= np.minimum(1, 1.15 * np.median(light[grows > 0.8]) / np.maximum(light, 1e-3))[:, None]
+    parts.append(lay(q, n, c, grows, t.reshape(-1, 3), 30 * TURF, -4.0, 5.0, WOOD_LIGHT))
+    print(f"  turf: {len(parts[0][1])} triangles near by, {len(parts[1][1])} of far forest")
+    return dict(zip(("land-turf", "land-crowns"), parts))
+
+
 def land():
     m = master()
     m.maps["steep"] = slopes(gaussian_filter(m.maps["h"], 3), m.cell)[0].astype(np.float32)
@@ -769,9 +964,10 @@ LEAF = {
     "tuft-b": (264, 416, 248, 184),
     "heather": (524, 416, 236, 184),
     "willow": (776, 416, 244, 184),
-    "needles": (4, 624, 240, 240),
-    "bark": (264, 624, 112, 240),
-    "grey-wood": (392, 624, 112, 240),
+    "pine-a": (6, 612, 116, 300),
+    "pine-b": (134, 612, 124, 300),
+    "bark": (272, 612, 96, 150),
+    "pine-c": (272, 780, 92, 132),
     "stone": (528, 624, 488, 392),
 }
 
@@ -836,7 +1032,7 @@ def plant_picture():
                 d.line((*q, *e), fill=ink(c * (0.5 + 0.1 * s), 5), width=round((2.6 - 0.3 * s) * k))
                 q, a = e, a * 1.22
     for name, stems, colours in (
-        ("heather", 80, ((98, 100, 76), (112, 110, 84), (122, 102, 84), (134, 110, 92))),
+        ("heather", 80, ((106, 110, 80), (120, 120, 88), (130, 114, 88), (138, 116, 94))),
         ("willow", 64, ((136, 127, 92), (152, 134, 96), (138, 110, 86), (116, 115, 84))),
     ):
         x0, y0, w, h = (q * k for q in LEAF[name])
@@ -845,12 +1041,12 @@ def plant_picture():
             x, y = x0 + w / 2 + r.normal(0, w * 0.16), y0 + h
             ex, ey = x + math.sin(a) * length, y - math.cos(a) * length
             ex = min(max(ex, x0 + 12 * k), x0 + w - 12 * k)
-            d.line((x, y, ex, ey), fill=ink((72, 60, 48), 5), width=round(2 * k))
+            d.line((x, y, ex, ey), fill=ink((88, 78, 60), 5), width=round(2 * k))
             c = np.array(colours[r.integers(4)], float)
             for s in np.linspace(0.25, 1, 22):
                 px, py = x + (ex - x) * s + r.normal(0, 5 * k), y + (ey - y) * s + r.normal(0, 4 * k)
                 big = (3.4 if name == "willow" else 2.3) * k * r.uniform(0.7, 1.3)
-                d.ellipse((px - big, py - big * 1.3, px + big, py + big * 1.3), fill=ink(c * (0.55 + 0.5 * s), 8))
+                d.ellipse((px - big, py - big * 1.3, px + big, py + big * 1.3), fill=ink(c * (0.68 + 0.38 * s), 8))
     a = np.asarray(im.resize((size, size), Image.BOX), np.float32)
     # The average of neighbours must not darken the rims: colour is spread into the clear parts.
     alpha = a[..., 3:] / 255
@@ -866,9 +1062,7 @@ def plant_picture():
         out[y : y + h, x : x + w, 3] = 255
 
     tone = lambda a, b, t: mix(np.array(a, float), np.array(b, float), np.clip(t, 0, 1))  # noqa: E731
-    patch("needles", lambda x, y: tone((36, 43, 34), (78, 88, 64), 0.40 + 0.30 * noise(x, y, 14, 201) + 0.2 * noise(x, y * 0.5, 5, 202)))
     patch("bark", lambda x, y: tone((70, 62, 54), (128, 118, 106), 0.45 + 0.28 * noise(x, y * 0.25, 10, 203) + 0.2 * noise(x, y, 5, 204)))
-    patch("grey-wood", lambda x, y: tone((132, 126, 116), (196, 190, 178), 0.5 + 0.3 * noise(x, y * 0.1, 9, 205) + 0.12 * noise(x, y, 5, 206)))
 
     def stone(x, y):
         c = tone((104, 101, 96), (176, 170, 160), 0.52 + 0.17 * noise(x, y, 130, 207) + 0.12 * noise(x, y, 30, 208) + 0.1 * noise(x, y, 7, 209))
@@ -876,9 +1070,70 @@ def plant_picture():
         c = mix(c, np.array([196, 194, 184.0]), smooth(1.2, 1.7, noise(x, y, 26, 212) + 0.4 * noise(x, y, 6, 213)) * 0.6)
         return c * (1 + 0.07 * noise(x + 0.6 * y, 3 * y, 60, 214) + 0.05 * noise(x, y, 4, 215))[..., None]
 
-    patch("stone", stone)
-    out[..., :3] = answer(np.clip(out[..., :3], 0, 255), 0.85)
+    patch("stone", lambda x, y: np.dstack([gaussian_filter(c, 0.7) for c in np.moveaxis(stone(x, y), 2, 0)]))
+    out[..., :3] = answer(np.clip(out[..., :3], 0, 255), 0.65)
+    portraits(out)
     return np.uint8(np.clip(out, 0, 255))
+
+
+def portrait(P, picture, w, h, turn=0.0, fine=4):
+    """A plant as it is seen from the side: colour (linear) and cover of w × h pixels, and the size in metres."""
+    v, n = np.vstack(P.v), np.vstack(P.n)
+    uv, shade = np.vstack(P.uv), np.vstack(P.shade)
+    c, s = math.cos(turn), math.sin(turn)
+    x, deep = v[:, 0] * c - v[:, 2] * s, v[:, 0] * s + v[:, 2] * c
+    half, top = np.abs(x).max() * 1.02, v[:, 1].max() * 1.01
+    W, H = w * fine, h * fine
+    px, py = (x / half + 1) / 2 * W, (1 - v[:, 1] / top) * H
+    # A little light from the upper left gives the crown its shape; sun and sky of the scene come on top.
+    lit = 0.74 + 0.34 * np.clip(n @ np.array([-0.45 * c + 0.6 * s, 0.65, 0.45 * s + 0.6 * c]), 0, 1)
+    colour, depth = np.zeros((H, W, 3)), np.full((H, W), -1e9)
+    texture = linear(picture[..., :3])
+    for tri in P.f:
+        for t in ((tri[0], tri[i], tri[i + 1]) for i in range(1, len(tri) - 1)):
+            t = list(t)
+            X, Y = px[t], py[t]
+            x0, x1 = max(0, int(X.min())), min(W, int(X.max()) + 2)
+            y0, y1 = max(0, int(Y.min())), min(H, int(Y.max()) + 2)
+            area = (X[1] - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (Y[1] - Y[0])
+            if x1 <= x0 or y1 <= y0 or abs(area) < 1e-6:
+                continue
+            gy, gx = np.mgrid[y0:y1, x0:x1] + 0.5
+            b1 = ((gx - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (gy - Y[0])) / area
+            b2 = ((X[1] - X[0]) * (gy - Y[0]) - (gx - X[0]) * (Y[1] - Y[0])) / area
+            b = np.dstack([1 - b1 - b2, b1, b2])
+            z = b @ deep[t]
+            q = b @ uv[t]
+            i = np.clip(((1 - q[..., 1]) * 1024).astype(int), 0, 1023), np.clip((q[..., 0] * 1024).astype(int), 0, 1023)
+            ok = (b.min(2) >= -1e-9) & (z > depth[y0:y1, x0:x1]) & (picture[..., 3][i] > 127)
+            depth[y0:y1, x0:x1][ok] = z[ok]
+            colour[y0:y1, x0:x1][ok] = (texture[i] * (b @ (shade[t] * lit[t][:, None])))[ok]
+    pool = lambda a: a.reshape(h, fine, w, fine, -1).mean((1, 3))  # noqa: E731
+    cover = pool((depth > -1e8).astype(float)[..., None])
+    return pool(colour) / np.maximum(cover, 1e-6), cover[..., 0], (2 * half, top)
+
+
+#: Width and height in metres of the trees in the pictures; filled by portraits().
+EXTENT = {}
+
+
+def portraits(out):
+    """Pictures of the full trees, for the versions that are seen from afar."""
+    trees = {"pine-a": conifer(*FIRS["fir-a"][0], **FIRS["fir-a"][1]), "pine-b": conifer(*FIRS["fir-b"][0], **FIRS["fir-b"][1]), "pine-c": conifer(*FIRS["fir-c"][0], **FIRS["fir-c"][1])}
+
+    def place(name, colour, cover):
+        """Colour is spread into the clear parts, and thin twigs are kept."""
+        x, y, w, h = LEAF[name]
+        share = gaussian_filter(cover, 4)
+        wide = np.dstack([gaussian_filter(colour[..., i] * cover, 4) for i in range(3)]) / np.maximum(share, 1e-4)[..., None]
+        mean = (colour * cover[..., None]).sum((0, 1)) / cover.sum()
+        c = np.where(cover[..., None] > 0.3, colour, np.where(share[..., None] > 0.01, wide, mean))
+        out[y - 5 : y + h + 5, max(0, x - 5) : x + w + 5] = (*255 * display(mean), 0)
+        out[y : y + h, x : x + w] = np.dstack([255 * display(c), 255 * np.clip(cover * 1.5, 0, 1)])
+
+    for name, P in trees.items():
+        colour, cover, EXTENT[name] = portrait(P, out, *LEAF[name][2:], 0.5)
+        place(name, colour, cover)
 
 
 class Plant:
@@ -910,25 +1165,28 @@ class Plant:
         self.add(v, faces, region, uv, np.tile(ring + (0, 0.1, 0), (len(p), 1)), np.full(len(v), shade))
 
 
-def conifer(height, width, seed, boughs, bare=0.04, lean=0.0, power=0.75, droop=(0.0, 0.6)):
-    """A tree whose boughs wind up the stem; each is a folded card that hangs to both sides."""
+def conifer(height, width, seed, boughs, bare=0.04, lean=0.0, power=0.75, droop=(0.0, 0.6), simple=False):
+    """A tree whose boughs wind up the stem; each is a folded card that hangs to both sides.
+    The simple one has fewer and wider boughs, and the same outline."""
     r = np.random.default_rng(seed)
     P = Plant()
     bend = lambda t: np.array([lean * t * t, t * height, lean * 0.4 * t])  # noqa: E731
-    ts = np.linspace(0, 1, 5)
-    P.trunk([bend(t) for t in ts], [0.5 * width * 0.15 * (1 - 0.95 * t) + 0.008 for t in ts], 5)
+    ts = np.linspace(0, 0.5, 2) if simple else np.linspace(0, 1, 5)
+    P.trunk([bend(t) for t in ts], [0.5 * width * 0.15 * (1 - 0.95 * t) + 0.008 for t in ts], 3 if simple else 5)
     # Crowns are ragged: some heights carry longer boughs than others.
     wave = gaussian_filter(r.normal(0, 1, 64), 1.3)
     wave = 1 + 0.20 * wave / wave.std()
     crown = lambda t: width / 2 * ((1 - t) ** power * np.interp(t * 63, np.arange(64), wave) + 0.045) * (0.6 + 0.4 * smooth(bare, bare + 0.12, t))  # noqa: E731
     # Skirts of hanging twigs close the gaps between the boughs.
-    skirts, a = max(4, round(height * 1.15)), np.arange(7) * 2 * np.pi / 6
+    around = 4 if simple else 6
+    skirts, a = max(3, round(height * (0.7 if simple else 1.15))), np.arange(around + 1) * 2 * np.pi / around
     for i in range(skirts):
         t0, t1 = (bare + (0.97 - bare) * q / skirts for q in (i, i + 1.9))
         ring = np.column_stack([np.cos(a + i), 0 * a, -np.sin(a + i)])
         v = np.vstack([bend(t0) + ring * crown(t0) * 0.66, bend(min(t1, 0.99)) + ring * crown(min(t1, 0.99)) * 0.16])
-        u = r.uniform(0, 0.5) + np.arange(7) / 12
-        P.add(v, [(k, k + 1, 8 + k, 7 + k) for k in range(6)], "tier", np.vstack([np.column_stack([u, 0 * u]), np.column_stack([u, 0 * u + 1])]), np.tile(ring + (0, 0.6, 0), (2, 1)), np.r_[np.full(7, 0.66), np.full(7, 0.46)])
+        m = around + 1
+        u = r.uniform(0, 0.5) + np.arange(m) / (2 * around)
+        P.add(v, [(k, k + 1, m + 1 + k, m + k) for k in range(around)], "tier", np.vstack([np.column_stack([u, 0 * u]), np.column_stack([u, 0 * u + 1])]), np.tile(ring + (0, 0.6, 0), (2, 1)), np.r_[np.full(m, 0.66), np.full(m, 0.46)])
     # As many boughs at a height as the crown is wide there, and some more at the top.
     fine = np.linspace(bare, 0.985, 400)
     total = np.cumsum((1 - fine) ** power + 0.30)
@@ -941,7 +1199,7 @@ def conifer(height, width, seed, boughs, bare=0.04, lean=0.0, power=0.75, droop=
         side = np.array([math.sin(a), 0, math.cos(a)])
         ahead = out * math.cos(fall) - np.array([0, math.sin(fall), 0])
         up = out * math.sin(fall) + np.array([0, math.cos(fall), 0])
-        half = max(length * r.uniform(0.46, 0.64), 0.12)
+        half = max(length * r.uniform(0.46, 0.64) * (1.45 if simple else 1), 0.12)
         fold = r.uniform(0.40, 1.0)
         c, d = math.cos(fold), math.sin(fold)
         root = bend(t)
@@ -955,65 +1213,37 @@ def conifer(height, width, seed, boughs, bare=0.04, lean=0.0, power=0.75, droop=
     return P
 
 
-def conifer_mid(height, width, seed, tiers=7, sides=6, power=0.75, bare=0.05, lean=0.0):
-    r = np.random.default_rng(seed)
+def cards(region, width, height, shade=1.0, planes=2):
+    """The picture of a tree on upright cards that cross, each with a front on both sides: a card that is
+    seen from its back would be lit from below."""
     P = Plant()
-    P.trunk([(0, 0, 0), (0, height * 0.3, 0)], [width * 0.07, width * 0.05], 3)
-    for i in range(tiers):
-        t0, t1 = bare + (1 - bare) * i / tiers, bare + (1 - bare) * (i + 1.75) / tiers
-        t1 = min(t1, 1.0)
-        lower = width / 2 * ((1 - t0) ** power + 0.10) * r.uniform(0.86, 1.28)
-        upper = width / 2 * max((1 - t1) ** power * 0.42, 0.02 if i < tiers - 1 else 0.0)
-        a = np.arange(sides + 1) * 2 * np.pi / sides + i * 0.9
-        ring = np.column_stack([np.cos(a), 0 * a, -np.sin(a)])
-        wave = np.append(r.uniform(0.88, 1.12, sides), 0)
-        wave[-1] = wave[0]
-        low = ring * lower * wave[:, None] + (lean * t0 * t0, t0 * height, 0)
-        high = ring * upper + (lean * t1 * t1, t1 * height, 0)
-        u = r.uniform(0, 0.5) + np.arange(sides + 1) / sides * 0.5
-        m = sides + 1
-        P.add(np.vstack([low, high]), [(k, k + 1, m + k + 1, m + k) for k in range(sides)], "tier", np.vstack([np.column_stack([u, 0 * u]), np.column_stack([u, 0 * u + 1])]), np.vstack([ring + (0, 0.65, 0)] * 2), np.r_[np.full(m, 0.92 + 0.12 * t0), np.full(m, 0.58 + 0.25 * t0)])
+    for k in range(planes):
+        a = math.pi * k / planes
+        for s in (1, -1):
+            d, out = np.array([math.cos(a), 0, -math.sin(a)]) * s, np.array([math.sin(a), 0, math.cos(a)]) * s
+            v = [-d * width / 2, d * width / 2, d * width / 2 + (0, height, 0), -d * width / 2 + (0, height, 0)]
+            # The sides turn away as those of a crown do.
+            n = [out * 0.55 + d * q * 0.55 + (0, 0.5, 0) for q in (-1, 1, 1, -1)]
+            P.add(v, [(0, 1, 2, 3)], region, [(0, 0), (1, 0), (1, 1), (0, 1)], n, [shade * 0.9, shade * 0.9, shade, shade])
     return P
 
 
-def conifer_low(height, width, sides=4):
-    P = Plant()
-    a = np.arange(sides) * 2 * np.pi / sides
-    ring = np.column_stack([np.cos(a), 0 * a, -np.sin(a)])
-    for t0, t1, w, shade in ((0.0, 0.72, 0.5, 0.60), (0.40, 1.0, 0.31, 0.74)):
-        v = np.vstack([ring * width * w + (0, t0 * height, 0), [(0, t1 * height, 0)]])
-        P.add(v, [(k, (k + 1) % sides, sides) for k in range(sides)], "needles", [(0.1, 0.1), (0.9, 0.2), (0.8, 0.9), (0.2, 0.8)][:sides] + [(0.5, 0.5)], np.vstack([ring + (0, 0.9, 0), [(0, 1, 0)]]), np.r_[np.full(sides, shade * 0.8), shade * 1.1])
-    return P
-
-
-def snag(height, seed):
-    """A dead tree: silver, without bark, with the stumps of its boughs."""
-    r = np.random.default_rng(seed)
-    P = Plant()
-    ts = np.linspace(0, 1, 6)
-    P.trunk([(0.25 * t * t, t * height, 0.1 * math.sin(3 * t)) for t in ts], 0.14 * (1 - 0.9 * ts) + 0.012, 6, "grey-wood", 1.0)
-    for i in range(20):
-        t = r.uniform(0.22, 0.95)
-        a, length = r.uniform(0, 6.28), r.uniform(0.25, 1.0) * (1.15 - t)
-        root = np.array([0.25 * t * t, t * height, 0.1 * math.sin(3 * t)])
-        out = np.array([math.cos(a), r.uniform(-0.5, 0.15), -math.sin(a)])
-        P.trunk([root, root + out * length * 0.6, root + out * length + (0, 0.12 * length, 0)], [0.028, 0.018, 0.006], 3, "grey-wood", 0.9)
-    return P
-
-
-def cushion(region, width, height, cards, seed, spread=0.3):
-    """Upright cards that cross each other: grass, heather, low willow."""
+def cushion(region, width, height, cards, seed):
+    """Grass, heather, low willow: cards in a ring that lean outwards and show their upper, inner side.
+    From the side the far ones are seen, from above all. A two-sided card would turn its normal to the
+    ground on the other side and go dark."""
     r = np.random.default_rng(seed)
     P = Plant()
     for k in range(cards):
-        a = np.pi * (k + r.uniform(-0.25, 0.25)) / cards * (1 if cards < 5 else 2)
-        along = np.array([math.cos(a), 0, -math.sin(a)])
-        out = np.array([math.sin(a), 0, math.cos(a)])
-        c = out * spread * width * (r.uniform(-0.5, 0.5) if cards < 5 else r.uniform(0.2, 1))
-        w, h = width * r.uniform(0.85, 1.1) / 2, height * r.uniform(0.85, 1.15)
-        back = out * h * r.uniform(-0.25, 0.35)
+        a = 2 * np.pi * (k + r.uniform(-0.22, 0.22)) / cards
+        out = np.array([math.cos(a), 0, -math.sin(a)])
+        along = np.array([out[2], 0, -out[0]])
+        c = out * width * r.uniform(0.04, 0.16) + along * width * r.uniform(-0.1, 0.1)
+        w, h = width * r.uniform(0.8, 1.1) / 2, height * r.uniform(0.85, 1.15)
+        back = out * h * r.uniform(0.45, 1.0)
         v = [c - along * w - (0, 0.04, 0), c + along * w - (0, 0.04, 0), c + along * w + back + (0, h, 0), c - along * w + back + (0, h, 0)]
-        P.add(v, [(0, 1, 2, 3)], region, [(0, 0), (1, 0), (1, 1), (0, 1)], [out * 0.25 + (0, 1, 0)] * 4, [0.72, 0.72, 1.0, 1.0])
+        uv = [(0, 0), (1, 0), (1, 1), (0, 1)] if r.uniform() < 0.5 else [(1, 0), (0, 0), (0, 1), (1, 1)]
+        P.add(v, [(3, 2, 1, 0)], region, uv, [out * 0.2 + (0, 1, 0)] * 4, [0.80, 0.80, 1.0, 1.0])
     return P
 
 
@@ -1035,32 +1265,37 @@ def boulder(size, seed, points=20, at=(0, 0, 0), P=None):
         axis = int(np.argmax(np.abs(n)))
         uv = np.delete(a, axis, 1) / max(size) * 0.42 + r.uniform(0.25, 0.75, 2)
         soft = n + 0.35 * a / np.linalg.norm(a, axis=1)[:, None]
-        shade = 0.62 + 0.38 * smooth(-0.5, 0.35, a[:, 1] / size[1]) * (0.85 + 0.15 * (n[1] > 0))
+        shade = 0.46 + 0.32 * smooth(-0.5, 0.35, a[:, 1] / size[1]) * (0.85 + 0.15 * (n[1] > 0))
         P.add(a + at, [(0, 1, 2)], "stone", np.clip(uv, 0.01, 0.99), soft, shade)
     return P
+
+
+#: Parts with one-sided leaves.
+LOW = ("tuft", "tuft-b", "shrub-a", "shrub-b")
+#: The three conifers: height, width, seed, number of boughs.
+FIRS = {
+    "fir-a": ((8.0, 2.3, 3, 138), {"power": 0.8}),
+    "fir-b": ((9.0, 3.3, 8, 138), {"bare": 0.07, "power": 0.9, "droop": (0.0, 0.5), "lean": 0.25}),
+    "fir-c": ((2.6, 1.6, 21, 56), {"bare": 0.01, "power": 0.7, "droop": (-0.1, 0.4), "lean": 0.1}),
+}
 
 
 def plants():
     """The kit: name with its version, and the triangles."""
     out = {
-        "fir-a": conifer(8.0, 2.3, 3, 138, power=0.8),
-        "fir-a-mid": conifer_mid(8.0, 2.0, 3, 8, power=0.8),
-        "fir-a-low": conifer_low(8.0, 2.1),
-        "fir-b": conifer(9.0, 3.3, 8, 138, bare=0.07, power=0.9, droop=(0.0, 0.5), lean=0.25),
-        "fir-b-mid": conifer_mid(9.0, 2.8, 8, 8, power=0.9, bare=0.08, lean=0.25),
-        "fir-b-low": conifer_low(9.0, 2.8),
-        "fir-c": conifer(2.6, 1.6, 21, 56, bare=0.01, power=0.7, droop=(-0.1, 0.4), lean=0.1),
-        "fir-c-mid": conifer_mid(2.6, 1.5, 21, 4, 5, power=0.7, bare=0.0),
-        "fir-c-low": conifer_low(2.6, 1.5),
-        "snag": snag(6.5, 5),
         "rock-a": boulder((1.5, 1.0, 1.2), 4, 24),
         "rock-a-low": boulder((1.5, 1.0, 1.2), 4, 9),
         "rock-b": boulder((1.9, 0.5, 1.3), 9, 20),
         "rock-b-low": boulder((1.9, 0.5, 1.3), 9, 9),
-        "tuft": cushion("tuft-a", 0.74, 0.34, 3, 1, 0.5),
-        "shrub-a": cushion("heather", 0.8, 0.26, 5, 2, 0.34),
-        "shrub-b": cushion("willow", 1.2, 0.52, 7, 3, 0.3),
+        "tuft": cushion("tuft-a", 0.70, 0.34, 4, 1),
+        "tuft-b": cushion("tuft-b", 1.15, 0.42, 6, 5),
+        "shrub-a": cushion("heather", 0.8, 0.26, 5, 2),
+        "shrub-b": cushion("willow", 1.2, 0.52, 7, 3),
     }
+    for name, (size, more) in FIRS.items():
+        out[name] = conifer(*size, **more)
+        out[name + "-mid"] = conifer(*size[:3], 16 if name == "fir-c" else 44, **more, simple=True)
+        out[name + "-low"] = cards(name.replace("fir", "pine"), *EXTENT[name.replace("fir", "pine")])
     few = None
     for i, (x, z, s) in enumerate(((0, 0, 0.9), (0.75, 0.25, 0.55), (-0.5, 0.6, 0.45), (0.2, -0.75, 0.35))):
         few = boulder((s, s * 0.6, s * 0.85), 30 + i, 13, (x, s * 0.14, z), few)
@@ -1080,6 +1315,11 @@ STRIPS = {
     "roof": (504, 92, 0.5, 0.1),
     "masonry": (604, 196, 0.95, 0),
 }
+HOUSE_WIDE = 1536  # pixels: the strips above lie in the first 1024, the wood of the room stands beside them
+#: Wood of the room, finer than outside because it is seen from a step away: left edge and width in
+#: pixels, metres across, roughness. The grain runs upwards over the whole height and closes on itself.
+INDOOR = {"log-in": (1028, 232, 0.384, 0.85), "floor": (1268, 124, 0.15, 0.62), "wood-in": (1400, 124, 0.15, 0.75)}
+INDOOR_SPAN = 2.4  # metres that the height of the picture covers
 #: Pictures that do not run on: left, top, width, height; they share a roughness with their row.
 PANELS = {
     "solar": (4, 808, 248, 160),
@@ -1087,17 +1327,19 @@ PANELS = {
     "window": (428, 808, 100, 100),
     "ends": (4 + 532, 808, 96, 96),
     "split": (640, 808, 380, 160),
+    "snow": (262, 918, 360, 48),
 }
 ROWS = {"matte": (976, 0.9, 0), "satin": (992, 0.42, 0), "metal": (1008, 0.45, 0.25)}
 SWATCH = {
     "matte": {
         "section": (112, 96, 78), "wool": (146, 138, 124), "wool-red": (132, 82, 70), "canvas": (134, 126, 104), "leather": (92, 70, 54),
         "soot": (46, 46, 45), "paper": (226, 221, 209), "cloth": (196, 186, 166), "rope": (170, 152, 120), "clay": (168, 124, 98), "dark": (40, 38, 35),
-        "snow": (240, 242, 243), "ash": (120, 118, 113), "green": (96, 106, 84), "spine-a": (140, 92, 76), "spine-b": (104, 112, 104), "spine-c": (186, 168, 130), "char": (74, 64, 55), "earth": (116, 98, 79),
+        "ash": (120, 118, 113), "green": (96, 106, 84), "spine-a": (140, 92, 76), "spine-b": (104, 112, 104), "spine-c": (186, 168, 130), "char": (74, 64, 55), "earth": (116, 98, 79),
     },
     "satin": {
         "white": (232, 232, 228), "white-edge": (212, 213, 210), "grey": (150, 153, 153), "graphite": (66, 68, 70), "black": (34, 35, 37),
         "cable": (60, 62, 64), "enamel": (214, 212, 202), "barrel": (72, 84, 78), "lamp": (250, 232, 196), "led": (226, 232, 224), "oak": (172, 134, 94), "oak-dark": (124, 92, 64), "frame": (146, 118, 88), "key": (48, 50, 52),
+        "paint": (126, 134, 122),
     },
     "metal": {"steel": (188, 191, 191), "galvanised": (182, 186, 186), "iron": (70, 70, 70), "copper": (176, 122, 92), "pipe": (104, 106, 106)},
 }  # fmt: skip
@@ -1108,8 +1350,8 @@ def house_picture():
     from PIL import Image, ImageDraw
 
     size = 1024
-    out = np.zeros((size, size, 3), np.float32)
-    rough = np.zeros((size, 16, 3), np.uint8)
+    out = np.zeros((size, HOUSE_WIDE, 3), np.float32)
+    rough = np.zeros((size, HOUSE_WIDE // 64, 3), np.uint8)
     rough[..., 0] = 255
     r = np.random.default_rng(31)
 
@@ -1121,9 +1363,9 @@ def house_picture():
 
     def put(name, c):
         top, h, rr, mm = STRIPS[name]
-        out[top : top + h] = c
-        out[top - 4 : top], out[top + h : top + h + 4] = c[0], c[-1]
-        rough[top - 4 : top + h + 4, :, 1:] = round(rr * 255), round(mm * 255)
+        out[top : top + h, :size] = c
+        out[top - 4 : top, :size], out[top + h : top + h + 4, :size] = c[0], c[-1]
+        rough[top - 4 : top + h + 4, :16, 1:] = round(rr * 255), round(mm * 255)
 
     x = np.arange(size)
     for k, name in enumerate(("log-a", "log-b", "log-c")):
@@ -1195,6 +1437,41 @@ def house_picture():
     c = c * (1 + np.clip((np.roll(edge, 2, 0) - np.roll(edge, -2, 0)) / -90, -0.3, 0.3))[..., None]
     put("masonry", c)
 
+    # The room: peeled logs, worn boards of the floor, planed pine. Fine lines, hardly a knot.
+    for k, (name, lo, hi) in enumerate((("log-in", (136, 116, 94), (194, 172, 144)), ("floor", (104, 86, 68), (156, 134, 108)), ("wood-in", (168, 142, 110), (206, 182, 148)))):
+        left, w, across, rr = INDOOR[name]
+        fine = w / across / 600  # pixels in 1/600 m
+        g = 0.5 + 0.13 * grain(w, size, 90, 0.55 * fine, 120 + k) + 0.10 * grain(w, size, 160, 1.7 * fine, 130 + k) + 0.10 * grain(w, size, 260, 9 * fine, 140 + k)
+        c = mix(np.array(lo, float), np.array(hi, float), np.clip(g, 0, 1.1))
+        rows = np.arange(w)[:, None]
+        if name == "log-in":
+            c = mix(c, np.array([186, 172, 150.0]), np.clip(0.18 + 0.16 * grain(w, size, 200, 26, 150), 0, 0.5))
+            for _ in range(5):  # thin cracks from drying
+                y0, x0, length = r.uniform(0.15, 0.85) * w, r.integers(0, size), r.integers(120, 420)
+                xs = np.arange(length)
+                ys = y0 + 1.5 * np.sin(xs / 90 + r.uniform(0, 6))
+                dark = np.exp(-(((rows - ys[None]) / 0.7) ** 2)) * 0.42 * np.sin(np.pi * xs / length)[None] ** 0.5
+                c[:, (x0 + xs) % size] *= (1 - dark)[..., None]
+        for _ in range({"log-in": 7, "floor": 2, "wood-in": 3}[name]):  # small pale knots
+            kx, ky, kr = r.integers(0, size), r.uniform(0.15, 0.85) * w, r.uniform(1.6, 2.8)
+            dx = (x - kx + size // 2) % size - size // 2
+            c *= (1 - 0.24 * np.exp(-((np.hypot(dx[None] / 1.3, rows - ky) / kr) ** 2)))[..., None]
+        if name == "floor":
+            c *= (1 - 0.45 * np.exp(-(np.minimum(rows, w - 1 - rows) / 1.2) ** 2))[..., None]
+        c = np.moveaxis(c, 0, 1)
+        out[:, left : left + w] = c
+        out[:, left - 4 : left], out[:, left + w : left + w + 4] = c[:, :1], c[:, -1:]
+        rough[:, round((left - 4) / 64) : round((left + w + 4) / 64), 1] = round(rr * 255)
+
+    # Snow on the roof: from its wet edge (below) to the dry middle, with soft hollows.
+    x0, y0, w, h = PANELS["snow"]
+    rim = 1 - (np.arange(h)[:, None] + 0.5) / h
+    g = 0.5 * grain(h, w, 16, 7, 160) + 0.5 * grain(h, w, 5, 3, 161)
+    c = mix(np.array([136, 146, 155.0]), np.array([200, 203, 207.0]), np.broadcast_to(smooth(0.0, 0.30, rim), (h, w)))
+    c = mix(c, np.array([168, 175, 184.0]), np.clip(0.25 + 0.38 * g, 0, 0.9))
+    out[y0 - 3 : y0 + h + 3, x0 - 3 : x0 + w + 3] = c.mean((0, 1))
+    out[y0 : y0 + h, x0 : x0 + w] = c
+
     # Small pictures.
     def draw(name, paint_it, rr):
         x0, y0, w, h = PANELS[name]
@@ -1259,11 +1536,12 @@ def house_picture():
 
     for name, fn, rr in (("solar", solar, 0.3), ("screen", screen, 0.3), ("window", window, 0.3), ("ends", ends, 0.9), ("split", split, 0.9)):
         draw(name, fn, rr)
-    rough[800:972, :, 1] = round(0.45 * 255)
+    rough[800:972, :16, 1] = round(0.45 * 255)
+    rough[912:972, 4:10, 1] = round(0.9 * 255)
     for kind, (top, rr, mm) in ROWS.items():
         for i, colour in enumerate(SWATCH[kind].values()):
             out[top : top + 16, i * 32 : i * 32 + 32] = colour
-        rough[top : top + 16, :, 1:] = round(rr * 255), round(mm * 255)
+        rough[top : top + 16, :16, 1:] = round(rr * 255), round(mm * 255)
     return np.uint8(np.clip(answer(np.clip(out, 0, 255), 0.7), 0, 255)), rough
 
 
@@ -1278,6 +1556,7 @@ def house_kit():
             super().__init__(name, level)
             self.along, self.grains = None, []
             self.dice = np.random.default_rng(sum(map(ord, name)))
+            self.indoors = np.random.default_rng(7 + sum(map(ord, name)))
 
         def add(self, v, faces, finish, normals=None, both=False, uv=None):
             if both:
@@ -1287,32 +1566,52 @@ def house_kit():
             g = self.along if self.along is not None else int(np.argmax(np.ptp(a, axis=0)))
             grain = self.m[:3, :3] @ np.eye(3)[g]
             at = self.v[-1] @ grain
-            self.grains += [(grain, at.min(), np.ptp(at), self.dice.uniform(0, 1), self.dice.uniform(0, 1))] * len(faces)
+            dice = self.indoors if finish.partition("@")[0] in INDOOR else self.dice
+            self.grains += [(grain, at.min(), np.ptp(at), dice.uniform(0, 1), dice.uniform(0, 1))] * len(faces)
 
         def dress(self, ob, materials, light):
             me = ob.data
             p = np.vstack(self.v)
             uv, colour, index, slots, k = [], [], [], {}, 0
+            share = 1024 / HOUSE_WIDE
+
+            def ways(a, grain):
+                """Directions of a face: its normal, the grain in it, and across."""
+                flat = np.cross(a, np.roll(a, -1, 0)).sum(0)
+                flat = flat / (np.linalg.norm(flat) or 1)
+                g = grain - flat * (grain @ flat)
+                if np.linalg.norm(g) < 0.3:
+                    g = np.cross(flat, (0.3, 0.9, 0.2))
+                g /= np.linalg.norm(g)
+                return flat, g, np.cross(flat, g)
+
+            def lay(a, grain):
+                _, g, c = ways(a, grain)
+                return a @ g, a @ c
+
             for q, n, name, own, (grain, start, length, o1, o2) in zip(self.f, self.n, self.finish, self.uv, self.grains):
                 key, _, tone = name.partition("@")
                 kind = "glass" if key == "pane" else "house"
                 index.append(slots.setdefault(kind, len(slots)))
                 a = p[list(q)]
-                if key == "pane":
+                if key in INDOOR:
+                    left, w, reach, _ = INDOOR[key]
+                    if own is None:
+                        u, c = lay(a, grain)
+                        long, wide = np.ptp(u), np.ptp(c)
+                        u = (u - u.min()) / max(INDOOR_SPAN, long) + o1 * max(0, 1 - long / INDOOR_SPAN)
+                        c = (c - c.min()) / max(reach, wide) + o2 * max(0, 1 - wide / reach)
+                        own = zip(np.clip(u, 0, 1), np.clip(c, 0.01, 0.99))
+                    uv += [((left + c * w) / HOUSE_WIDE, u) for u, c in own]
+                elif key == "pane":
                     uv += [(0.5, 0.5)] * len(q)
                 elif key in STRIPS:
                     top, h, *_ = STRIPS[key]
                     if own:
-                        uv += [(u / SPAN, 1 - (top + (1 - w) * h) / 1024) for u, w in own]
+                        uv += [(u / SPAN * share, 1 - (top + (1 - w) * h) / 1024) for u, w in own]
                     else:
-                        flat = np.cross(a, np.roll(a, -1, 0)).sum(0)
-                        flat = flat / (np.linalg.norm(flat) or 1)
-                        g = grain - flat * (grain @ flat)
-                        if np.linalg.norm(g) < 0.3:
-                            g = np.cross(flat, (0.3, 0.9, 0.2))
-                        g /= np.linalg.norm(g)
-                        c = np.cross(flat, g)
                         # Positions stay inside the picture; pieces longer than it stretch the grain a little.
+                        flat, g, c = ways(a, grain)
                         u, w = a @ g, a @ c
                         own_way = g @ grain > 0.9
                         low, long = (start, length) if own_way else (u.min(), np.ptp(u))
@@ -1324,13 +1623,13 @@ def house_kit():
                             w = (a[:, 1] + 0.02) / 0.86 if abs(flat[1]) < 0.7 else w
                         else:
                             w = w + o2 * (1 - min(1, wide / reach))
-                        uv += [(float(x), 1 - (top + (1 - y) * h) / 1024) for x, y in zip(np.clip(u, 0, 1), np.clip(w, 0.01, 0.99))]
+                        uv += [(float(x) * share, 1 - (top + (1 - y) * h) / 1024) for x, y in zip(np.clip(u, 0, 1), np.clip(w, 0.01, 0.99))]
                 elif key in PANELS:
                     x0, y0, w, h = PANELS[key]
-                    uv += [((x0 + u * w) / 1024, 1 - (y0 + (1 - t) * h) / 1024) for u, t in own]
+                    uv += [((x0 + u * w) / HOUSE_WIDE, 1 - (y0 + (1 - t) * h) / 1024) for u, t in own]
                 else:
                     row = next(r for r, s in SWATCH.items() if key in s)
-                    uv += [((list(SWATCH[row]).index(key) * 32 + 16) / 1024, 1 - (ROWS[row][0] + 8) / 1024)] * len(q)
+                    uv += [((list(SWATCH[row]).index(key) * 32 + 16) / HOUSE_WIDE, 1 - (ROWS[row][0] + 8) / 1024)] * len(q)
                 for _ in q:
                     if kind == "glass":
                         colour.append((1, 1, 1, 1))
@@ -1348,8 +1647,9 @@ def house_kit():
             return ob
 
         # ── Pieces of a cabin ──
-        def log(self, p, q, r, finish=None, sides=10, step=1.1, caps=True):
-            """A round log from p to q; the picture covers each half of it once."""
+        def log(self, p, q, r, finish=None, sides=10, step=1.7, caps=True, room=None):
+            """A round log from p to q; the picture covers each half of it once. `room` is the direction of the
+            room and the stretch of the log, in metres from p, whose half on that side belongs to it."""
             p, q = np.asarray(p, float), np.asarray(q, float)
             length = np.linalg.norm(q - p)
             d = (q - p) / length
@@ -1360,22 +1660,34 @@ def house_kit():
             n = max(1, round(length / step)) if self.level == 0 else 1
             finish = finish or ("log-a", "log-b", "log-c")[int(self.dice.integers(3))] + f"@{self.dice.uniform(0.86, 1.06):.2f}"
             start, reach = self.dice.uniform(0, max(0, SPAN - length)), min(length, SPAN)
-            ts = np.linspace(0, 1, n + 1)
-            for half in (1, -1):
-                a = np.linspace(-np.pi / 2, np.pi / 2, sides // 2 + 1)
+            a = np.linspace(-np.pi / 2, np.pi / 2, sides // 2 + 1)
+            m = len(a)
+
+            def strip(half, at, finish, along):
+                """The half of the log between some distances from p; `along` gives the place in the picture."""
                 ring = np.cos(a)[:, None] * side * half + np.sin(a)[:, None] * up
                 v, nn, uv = [], [], []
-                for t in ts:
-                    v += list(p + d * length * t + ring * r)
+                for t, u in zip(at, along):
+                    v += list(p + d * t + ring * r)
                     nn += list(ring)
-                    uv += [(start + reach * t, (k + 0.5) / (len(a))) for k in range(len(a))]
-                m = len(a)
-                faces = [(i * m + k, (i + 1) * m + k, (i + 1) * m + k + 1, i * m + k + 1) for i in range(n) for k in range(m - 1)]
+                    uv += [(u, (k + 0.5) / m) for k in range(m)]
+                faces = [(i * m + k, (i + 1) * m + k, (i + 1) * m + k + 1, i * m + k + 1) for i in range(len(at) - 1) for k in range(m - 1)]
                 # The right way round follows from the directions.
                 a0 = np.array([v[i] for i in faces[0]])
                 if np.cross(a0[1] - a0[0], a0[2] - a0[0]) @ nn[faces[0][1]] < 0:
                     faces = [c[::-1] for c in faces]
                 self.add(v, faces, finish, nn, uv=uv)
+
+            for half in (1, -1):
+                parts = [(0.0, length)]
+                if room and side * half @ np.asarray(room[0], float) > 0.5:
+                    s0, s1 = (float(np.clip(c, 0, length)) for c in room[1:])
+                    parts = [(u, v) for u, v in ((0.0, s0), (s1, length)) if v - u > 0.01]
+                    if s1 - s0 > 0.01:
+                        self.inner(strip, half, s0, s1)
+                for u, v in parts:
+                    at = np.linspace(u, v, max(1, round(n * (v - u) / length)) + 1)
+                    strip(half, at, finish, start + reach * at / length)
             if caps:
                 a = np.arange(sides) * 2 * np.pi / sides
                 ring = np.cos(a)[:, None] * side + np.sin(a)[:, None] * up
@@ -1386,10 +1698,39 @@ def house_kit():
                         c = [c[0][::-1]]
                     self.add(v, c, "ends", uv=[(0.5 + 0.48 * math.cos(b), 0.5 + 0.48 * math.sin(b)) for b in a])
 
+        def inner(self, strip, half, s0, s1):
+            """The side of a log that the room sees: cut where the picture begins again, and finer in the corners,
+            where the light falls off."""
+            begin = self.indoors.uniform(0, INDOOR_SPAN)
+            tone = f"log-in@{self.indoors.uniform(0.88, 1.06):.2f}"
+            cuts = [s0, s1] + [c for c in np.arange(-begin, s1, INDOOR_SPAN) if s0 + 0.02 < c < s1 - 0.02]
+            if self.level == 0:
+                cuts += [c for c in (s0 + 0.16, s0 + 0.5, s1 - 0.5, s1 - 0.16, 0.5 * (s0 + s1)) if s0 < c < s1]
+            cuts = np.unique(np.round(cuts, 4))
+            block = np.floor((0.5 * (cuts[1:] + cuts[:-1]) + begin) / INDOOR_SPAN)
+            for k in np.unique(block):
+                own = np.flatnonzero(block == k)
+                at = cuts[own[0] : own[-1] + 2]
+                strip(half, at, tone, np.clip((at + begin) / INDOOR_SPAN - k, 0, 1))
+
         def board(self, x0, x1, y0, y1, z0, z1, finish="plank", along=None, skip="", c=0.0):
             old, self.along = self.along, along
             self.box(x0, x1, y0, y1, z0, z1, finish, skip, c)
             self.along = old
+
+        def ring_top(self, x0, x1, z0, z1, top, thick, finish, c=0.005, step=0.1):
+            """A table top with a rounded edge; its face is divided so that things on it can darken it."""
+            xs, zs = (np.linspace(a + c, b - c, round((b - a) / step) + 1) for a, b in ((x0, x1), (z0, z1)))
+            n = len(xs)
+            self.add([(x, top, z) for z in zs for x in xs], [(j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1) for j in range(len(zs) - 1) for i in range(n - 1)], finish, [(0, 1, 0)] * n * len(zs))
+            rows = []
+            for out, y, lean in ((c, top, 1.0), (0.3 * c, top - 0.3 * c, 0.7), (0, top - c, 0.0), (0, top - thick + c, 0.0), (0.5 * c, top - thick, -0.7)):
+                rows.append([((x0 + out if sx < 0 else x1 - out, y, z0 + out if sz < 0 else z1 - out), (sx, lean, sz)) for sx, sz in ((-1, 1), (1, 1), (1, -1), (-1, -1))])
+            for (u, w), way in (((0, 1), (0, 0, 1)), ((1, 2), (1, 0, 0)), ((2, 3), (0, 0, -1)), ((3, 0), (-1, 0, 0))):
+                v = [row[k][0] for row in rows for k in (u, w)]
+                nn = [np.array(way) * math.sqrt(1 - row[0][1][1] ** 2) + (0, row[0][1][1], 0) for row in rows for _ in range(2)]
+                self.add(v, [(2 * i + 2, 2 * i + 3, 2 * i + 1, 2 * i) for i in range(len(rows) - 1)], finish, nn)
+            self.quad((x0, top - thick, z0), (x1, top - thick, z0), (x1, top - thick, z1), (x0, top - thick, z1), finish)
 
         def picture(self, a, b, c, d, name):
             self.add([a, b, c, d], [(0, 1, 2, 3)], name, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
@@ -1413,15 +1754,24 @@ MAST = (4.5, 0.6)
 MAST_TOP = 7.6
 TILT = 20
 ROUTER = (3.56, 1.54, 1.42, -62)
+ROUTER_SIZE = (0.199, 0.0803, 0.0289)  # two thirds of the one that the maker publishes: beside a laptop that one looks like a loaf
 LAPTOP = (3.34, 1.54, 0.74, -52)
 LAMP = (3.6, 1.54, 0.24)
-CABLE = [(4.5, 7.655, 0.586), (4.5, 7.60, 0.67), (4.5, 7.42, 0.634), (4.5, 4.2, 0.634), (4.06, 4.02, 0.74), (4.06, 2.62, 0.74), (4.06, 2.38, 1.2), (4.06, 2.48, 1.62), (3.73, 2.5, 1.62), (3.73, 1.72, 1.62), (3.66, 1.6, 1.50), (3.60, 1.6, 1.44)]  # fmt: skip
+CABLE = [(4.5, 7.655, 0.586), (4.5, 7.60, 0.67), (4.5, 7.42, 0.634), (4.5, 4.2, 0.634), (4.06, 4.02, 0.74), (4.06, 2.62, 0.74), (4.06, 2.38, 1.2), (4.06, 2.48, 1.62), (3.73, 2.5, 1.62), (3.73, 1.72, 1.62), (3.70, 1.57, 1.45), (3.573, 1.565, 1.413)]  # fmt: skip
 
 
 def wall(M, along, fixed, lo, hi, holes, shift=0.0, ends=(0.34, 0.34), top=PLATE + 0.02):
     """Courses of logs along x ("x") or z ("z"), cut at the openings."""
     pitch = 0.2185
     n = round((top - FLOOR) / pitch)
+    if shift > 0 and along == "z" and M.level < 2:
+        # These logs lie half a course higher: a squared sill closes the space below, except at the door.
+        pieces = [(lo, hi)]
+        for a, b, c, _ in holes:
+            if c < FLOOR + 0.15:
+                pieces = [q for u, v in pieces for q in (((u, a), (b, v)) if u < a and b < v else ((u, v),))]
+        for u, v in pieces:
+            M.board(fixed - 0.105, fixed + 0.105, FLOOR - 0.02, FLOOR + 0.15, u, v, "plank@0.9", 2, "b")
     for i in range(n + (shift > 0)):
         y = FLOOR + 0.11 + i * pitch + shift * pitch
         r = LOG if y < top - 0.05 else LOG * 0.8
@@ -1431,10 +1781,15 @@ def wall(M, along, fixed, lo, hi, holes, shift=0.0, ends=(0.34, 0.34), top=PLATE
             if c - 0.02 < y < d + 0.02:
                 pieces = [q for u, v in pieces for q in (((u, a), (b, v)) if u < a and b < v else ((u, v),))]
         for u, v in pieces:
+            if along == "z":  # the ends stay under the roof
+                under = RIDGE - 0.17 - (y + r)
+                u, v = max(u, -under), min(v, under)
             if v - u < 0.05:
                 continue
             p, q = ((u, y, fixed), (v, y, fixed)) if along == "x" else ((fixed, y, u), (fixed, y, v))
-            M.log(p, q, r, sides=10 if M.level == 0 else 6, caps=M.level == 0 or u < lo or v > hi)
+            # Beyond the crossing wall a log is outside on both sides.
+            end, way = (WX, (0, 0, -np.sign(fixed))) if along == "x" else (WZ, (-np.sign(fixed), 0, 0))
+            M.log(p, q, r, sides=10 if M.level == 0 else 6, caps=M.level == 0 or u < lo or v > hi, room=(way, -end - u, end - u))
 
 
 def opening(M, x0, x1, y0, y1, door=False, panes=(2, 2)):
@@ -1532,7 +1887,10 @@ def roof(M):
                 if M.level < 2 and i:
                     M.box(a - 0.011, a + 0.011, 0, 0.032, 0.02, long, "roof@1.06", "bn")
             # Boards below, rafters that show under the eaves, boards at the edges.
-            if M.level < 2:
+            if M.level == 2:
+                M.along = 0
+                M.add([(x0, -0.03, 0), (x1, -0.03, 0), (x1, -0.03, long), (x0, -0.03, long)], [(0, 1, 2, 3)], "plank@0.82", [(0, -1, 0)] * 4)
+            else:
                 M.along = 0
                 for k in range(8 if M.level == 0 else 1):
                     n = 8 if M.level == 0 else 1
@@ -1559,7 +1917,8 @@ def roof(M):
 
 
 def patches(M, south, seed, share, box):
-    """What is left of the first snow on one side of the roof: thin, with a soft and uneven edge."""
+    """What is left of the first snow on one side of the roof: rounded at the edge, some centimetres thick
+    and a little wavy, with a wet rim."""
     import contourpy
     import shapely
     from mathutils import Vector
@@ -1568,31 +1927,56 @@ def patches(M, south, seed, share, box):
     x0, x1, z0, z1 = box
     step = 0.07
     X, Z = np.meshgrid(np.arange(x0 - step, x1 + step, step), np.arange(z0 - step, z1 + step, step))
-    seam = np.abs((X - VERGE[0] + 0.2) % 0.41 - 0.2)
-    g = noise(X * 0.55, Z, 1.7, seed) + 0.24 * noise(X * 0.8, Z, 0.6, seed + 1) + 0.05 * noise(X, Z, 0.22, seed + 2) - share + 0.7 * smooth(z1 - 0.9, z1, Z) + 0.10 * smooth(0.09, 0.0, seam)
+    g = noise(X * 0.55, Z, 1.7, seed) + 0.24 * noise(X * 0.8, Z, 0.6, seed + 1) - share + 0.7 * smooth(z1 - 0.9, z1, Z)
     g = np.minimum(g, 4 * np.minimum.reduce([X - x0, x1 - X, Z - z0, z1 - Z]))
-    field = lambda q: map_coordinates(g, [(q[:, 1] - Z[0, 0]) / step, (q[:, 0] - X[0, 0]) / step], order=1, mode="nearest")  # noqa: E731
     shapes = []
     for line in contourpy.contour_generator(X[0], Z[:, 0], g).lines(0.0):
         if len(line) > 8:
-            p = shapely.Polygon(line).buffer(0).simplify(0.02)
-            shapes += [q for q in shapely.get_parts(p) if q.area > 0.03]
+            # Melting rounds the corners off.
+            soft = shapely.Polygon(line).buffer(0).buffer(-0.07).buffer(0.16).buffer(-0.07)
+            shapes += [q for q in shapely.get_parts(soft) if q.area > 0.06]
+    near = south and M.level == 0  # the side that the tour sees from near by
+    apart, inner = (0.08, 0.16) if near else (0.24, 0.5) if M.level == 0 else (0.42, 0.9)
     r = np.random.default_rng(seed)
     with slope(M, south):
         for p in shapes:
-            edge = np.asarray(p.exterior.coords)[:-1]
+            thick = 0.05 + 0.02 * r.uniform() + 0.015 * min(1, p.area)
+
+            def up(q):
+                """Height over the sheets: steep at the rim, then level, lower where the hollows are."""
+                rim = np.clip(shapely.distance(p.boundary, shapely.points(q)) / 0.15, 0, 1)
+                wave = 1 + 0.22 * noise(q[:, 0], q[:, 1], 0.55, seed + 5) + 0.10 * noise(q[:, 0], q[:, 1], 0.2, seed + 6)
+                return thick * (1 - (1 - rim) ** 2.4) ** (1 / 2.0) * wave
+
+            def around(d):
+                """Points on the line that runs `d` metres inside of the edge."""
+                lines = [shapely.LineString(c.exterior) for c in shapely.get_parts(p.buffer(-d) if d else p) if not c.is_empty]
+                return np.vstack([np.zeros((0, 2)), *[shapely.get_coordinates(c.interpolate(np.linspace(0, c.length, max(6, round(c.length / apart)) + 1)[:-1])) for c in lines]])
+
+            edge = around(0)
+            # The first rows follow the edge point by point, so that the light runs evenly along it.
+            line = np.roll(edge, -1, 0) - np.roll(edge, 1, 0)
+            inward = np.column_stack([-line[:, 1], line[:, 0]]) / np.linalg.norm(line, axis=1)[:, None]
+            inward *= 1 if shapely.contains_xy(p, *(edge + 0.01 * inward).T).mean() > 0.5 else -1
+            rows = [edge + inward * d for d in ((0.012, 0.035, 0.07) if near else (0.03,) if M.level == 0 else ())]
+            rows = [q[shapely.contains_xy(p.buffer(0.004 - d), *q.T)] for q, d in zip(rows, (0.012, 0.035, 0.07))]
+            rows.append(around(0.13 if near else 0.10))
             a, b, c, d = p.bounds
-            fill = r.uniform((a, b), (c, d), (int(p.area / 0.02) + 2, 2))
-            fill = fill[shapely.contains_xy(p.buffer(-0.05), *fill.T)]
-            co, _, faces, *_ = delaunay_2d_cdt([Vector(q) for q in np.vstack([edge, fill])], [(i, (i + 1) % len(edge)) for i in range(len(edge))], [], 1, 1e-5)
+            fill = np.stack(np.meshgrid(np.arange(a, c, inner), np.arange(b, d, inner)), -1).reshape(-1, 2)
+            fill = fill + r.uniform(-0.04, 0.04, fill.shape)
+            fill = fill[shapely.contains_xy(p.buffer(-0.19), *fill.T)]
+            co, _, faces, *_ = delaunay_2d_cdt([Vector(q) for q in np.vstack([edge, *rows, fill])], [(i, (i + 1) % len(edge)) for i in range(len(edge))], [], 1, 1e-5)
             q = np.array([k[:] for k in co])
-            deep = 0.004 + 0.038 * np.sqrt(np.clip(field(q), 0, 1))
-            rim = np.array([p.exterior.distance(shapely.Point(k)) for k in q])
-            deep = np.where(rim < 1e-3, 0.004, deep)
-            h = 0.02
-            n = np.column_stack([-(field(q + (h, 0)) - field(q - (h, 0))), np.full(len(q), 1.9), -(field(q + (0, h)) - field(q - (0, h)))])
+            e = 0.006
+            lean = np.column_stack([up(q + (e, 0)) - up(q - (e, 0)), up(q + (0, e)) - up(q - (0, e))]) / (2 * e)
+            rim = shapely.distance(p.boundary, shapely.points(q))
+            # At the edge itself the slope is that of a point a little further in.
+            lean *= np.minimum(1, 2.2 / np.maximum(np.linalg.norm(lean, axis=1), 1e-6))[:, None]
+            n = np.column_stack([-lean[:, 0], np.ones(len(q)), -lean[:, 1]])
             t = f.orient(np.array([k[:3] for k in faces if len(k) == 3]), q, -1)
-            M.add(np.column_stack([q[:, 0], deep, q[:, 1]]), [tuple(k) for k in t], "snow", n / np.linalg.norm(n, axis=1)[:, None])
+            along_it = (q[:, 0] - a) + 0.6 * (q[:, 1] - b)
+            uv = np.column_stack([0.02 + 0.96 * along_it / max(3.2, along_it.max()), np.clip(rim / 0.30, 0.02, 0.98)])
+            M.add(np.column_stack([q[:, 0], np.where(rim < 1e-3, 0.002, up(q) + 0.004), q[:, 1]]), [tuple(k) for k in t], "snow", n / np.linalg.norm(n, axis=1)[:, None], uv=uv.tolist())
 
 
 def base(M):
@@ -1601,6 +1985,8 @@ def base(M):
         for a, b in ((-4.02, 0), (0, 4.02)):
             M.box(a, b, -0.5, FLOOR + 0.02, -3.02, 3.02, "masonry", "btr" if a else "btl")
         M.board(-5.5, -4.0, 0.5, FLOOR - 0.04, -2.95, 2.95, "plank", 2)
+        for z in (-2.82, 2.82):
+            M.board(-5.43, -5.27, -0.2, PLATE + 0.04, z - 0.08, z + 0.08, "plank@0.95", 1, "tb")
         return
     step = 0.45 if M.level == 0 else 2.0
     for turned, half, out in ((0, 4.04, 3.06), (180, 4.04, 3.06), (90, 3.06, 4.04), (-90, 3.06, 4.04)):
@@ -1656,17 +2042,21 @@ def stone_block(M, at, size, seed):
     """A block of stone in the colours of the dry wall."""
     P = boulder(size, seed, 14)
     for v, n in zip(P.v, P.n):
-        M.add(v + at, [(0, 1, 2)], f"masonry@{M.dice.uniform(0.95, 1.2):.2f}", n)
+        M.add(v + at, [(0, 1, 2)], f"ash@{M.dice.uniform(1.0, 1.2):.2f}", n)
 
 
 def door(M):
-    """Boards on three ledges, a little open to nobody; a latch, and hooks beside it."""
+    """Boards on three ledges, a latch, long hinges, and a stop behind the leaf."""
     with M.at(M.turn(-90, -WX - LOG, 0, 0)):
         a, b, _, d = OPEN["west"][1]
         n = 6 if M.level == 0 else 1
         for k in range(n):
             u, v = a + 0.02 + (b - a - 0.04) * k / n, a + 0.02 + (b - a - 0.04) * (k + 1) / n
             M.board(u + 0.003, v - 0.003, FLOOR + 0.01, d - 0.02, -0.11, -0.07, f"plank-warm@{M.dice.uniform(0.66, 0.8):.2f}", 1, "n")
+        M.board(a + 0.03, b - 0.03, FLOOR + 0.02, d - 0.03, -0.095, -0.085, "plank-warm@0.45", 1, "lrtb")  # the tongues
+        for u, v in ((a, a + 0.045), (b - 0.045, b)):
+            M.board(u, v, FLOOR, d, -0.135, -0.111, "plank-warm@0.8", 1, "b")
+        M.board(a, b, d - 0.045, d, -0.135, -0.111, "plank-warm@0.8", 0, "lr")
         for y in (1.05, 1.8, 2.5):
             M.board(a + 0.04, b - 0.04, y - 0.07, y + 0.07, -0.07, -0.045, "plank-warm@0.62", 0, "n")
         if M.level:
@@ -1726,10 +2116,10 @@ def woodpile(M, x0=-3.72, x1=-0.55, y0=0.06, y1=1.52, z=3.52):
             tone = r.uniform(0.82, 1.12)
             o, s = r.uniform(0.3, 0.7, 2), r.uniform(0.16, 0.28)
             M.add(front, [tuple(range(n))], f"ends@{tone:.2f}", uv=[(o[0] + s * math.cos(b), o[1] + s * math.sin(b)) for b in a])
-            M.along = 2
             v = front + [(u, w, cz - 0.13) for u, w in ring]
-            M.add(v, [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], f"log-b@{tone:.2f}")
-            M.along = None
+            away = [(math.cos(b), math.sin(b), 0.0) for b in a]
+            at = r.uniform(0, 3.8)
+            M.add(v, [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)], f"log-b@{tone:.2f}", away * 2, uv=[(at + d, (i + 0.5) / n) for d in (0, 0.13) for i in range(n)])
     for x in (x0 - 0.06, x1 + 0.06):
         M.log((x, -0.1, z - 0.06), (x, y1 + 0.22, z - 0.06), 0.035, sides=6)
     M.board(x0 - 0.1, (x0 + x1) / 2, y1 + 0.03, y1 + 0.055, 3.06, z + 0.07, "plank@1.02", 0)
@@ -1851,7 +2241,7 @@ def cabin(M):
     base(M)
     if M.level == 2:
         # Walls as strips of the picture of the logs.
-        for side, half, out in (("south", WX + 0.1, WZ + LOG), ("north", WX + 0.1, WZ + LOG), ("east", WZ + 0.1, WX + LOG), ("west", WZ + 0.1, WX + LOG)):
+        for side, half, out in (("south", WX + LOG, WZ + LOG), ("north", WX + LOG, WZ + LOG), ("east", WZ + LOG, WX + LOG), ("west", WZ + LOG, WX + LOG)):
             m = {"south": 0, "north": 180, "west": -90, "east": 90}[side]
             with M.at(M.turn(m)):
                 for k in range(8):
@@ -1879,6 +2269,7 @@ def cabin(M):
     roof(M)
     if M.level == 0:
         patches(M, False, 301, 0.4, (-VERGE[1] + 0.1, -VERGE[0] - 0.1, 1.4, 5.05))
+    if M.level < 2:  # in both versions, or the snow would appear while the camera comes down
         patches(M, True, 305, 1.25, (VERGE[0] + 0.1, VERGE[1] - 0.1, 3.9, 5.06))
     chimney(M)
     panels(M)
@@ -1896,7 +2287,7 @@ def cut_south(M):
         M.along = 0
         for k in range(8):
             a, b = FLOOR + 0.3 * k, FLOOR + 0.3 * (k + 1)
-            M.add([(CUT, a, WZ + LOG), (WX + 0.1, a, WZ + LOG), (WX + 0.1, b, WZ + LOG), (CUT, b, WZ + LOG)], [(0, 1, 2, 3)], ("log-a", "log-b", "log-c")[k % 3])
+            M.add([(CUT, a, WZ + LOG), (WX + LOG, a, WZ + LOG), (WX + LOG, b, WZ + LOG), (CUT, b, WZ + LOG)], [(0, 1, 2, 3)], ("log-a", "log-b", "log-c")[k % 3])
         M.along = None
     else:
         wall(M, "x", WZ, CUT + 0.02, WX, OPEN["south"][1:], ends=(0, 0.34))
@@ -1907,35 +2298,44 @@ def inside(M):
     """The room as far as it can be seen through the window and the open corner."""
     x0, x1, z0, z1 = -WX + 0.1, WX - 0.1, -WZ + 0.1, WZ - 0.1
     M.along = 0
-    for k in range(13):
-        a, b = z0 + (z1 - z0) * k / 13, z0 + (z1 - z0) * (k + 1) / 13
-        xs = np.linspace(x0, x1, 10 if M.level == 0 else 2)
-        M.add([(x, FLOOR, z) for z in (b, a) for x in xs], [(i, i + 1, len(xs) + i + 1, len(xs) + i) for i in range(len(xs) - 1)], f"plank-warm@{M.dice.uniform(0.8, 0.95):.2f}", [(0, 1, 0)] * 2 * len(xs))
+    rows = 40 if M.level == 0 else 13
+    for k in range(rows):  # the floor runs on to the line where the lowest log touches it
+        a, b = -WZ + 2 * WZ * k / rows, -WZ + 2 * WZ * (k + 1) / rows
+        joints = [-WX, *np.arange(-WX + INDOOR_SPAN * M.indoors.uniform(0.2, 0.95), WX - 0.02, INDOOR_SPAN), WX]
+        for c, d in zip(joints, joints[1:]):
+            xs = np.linspace(c, d, 1 + max(1, round((d - c) / 0.8)) if M.level == 0 else 2)
+            n = len(xs)
+            at, flip = M.indoors.uniform(0, max(0, 1 - (d - c) / INDOOR_SPAN)), k % 2
+            uv = [(min(1, at + (x - c) / INDOOR_SPAN), abs(w - flip)) for w in (0.0, 1.0) for x in xs]
+            M.add([(x, FLOOR, z) for z in (b, a) for x in xs], [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], f"floor@{M.indoors.uniform(0.84, 1.04):.2f}", [(0, 1, 0)] * 2 * n, uv=uv)
     M.quad((x0, PLATE + 0.10, z0), (x1, PLATE + 0.10, z0), (x1, PLATE + 0.10, z1), (x0, PLATE + 0.10, z1), "plank-warm@0.72")
     M.along = None
     for x in (-3.2, -2.1, -0.9, 0.3, 1.4, 2.5):
         M.log((x, PLATE + 0.0, z0), (x, PLATE + 0.0, z1), 0.085, "log-b@1.05", sides=8 if M.level == 0 else 5, caps=False)
+    if M.level == 0:  # a board along the foot of the walls
+        M.board(WX - LOG - 0.022, WX - LOG + 0.002, FLOOR, FLOOR + 0.085, z0, z1, "wood-in@0.9", 2, "b")
+        M.board(x0, x1, FLOOR, FLOOR + 0.085, -WZ + LOG - 0.002, -WZ + LOG + 0.022, "wood-in@0.9", 0, "b")
     # Stove and its pipe, bunk along the north wall.
     M.box(-2.32, -1.68, FLOOR + 0.16, FLOOR + 0.86, -1.3, -0.7, "iron", c=0.02)
     M.lathe([(0.075, FLOOR + 0.86), (0.075, PLATE + 0.1)], (-2.0, 0, -1.0), "iron", 10)
-    M.board(1.1, 3.15, FLOOR + 0.28, FLOOR + 0.42, z0 + 0.08, z0 + 1.0, "plank-warm@0.9", 0)
+    M.board(1.1, 3.15, FLOOR + 0.28, FLOOR + 0.42, z0 + 0.08, z0 + 1.0, "wood-in@0.9", 0)
     M.box(1.14, 3.11, FLOOR + 0.42, FLOOR + 0.55, z0 + 0.1, z0 + 0.98, "cloth", "b", c=0.03)
     M.box(1.5, 3.12, FLOOR + 0.53, FLOOR + 0.585, z0 + 0.09, z0 + 1.02, "wool-red", "b", c=0.02)
     M.box(1.16, 1.5, FLOOR + 0.55, FLOOR + 0.66, z0 + 0.18, z0 + 0.86, "paper", "b", c=0.045)
     for x in (1.1, 3.11):
-        M.board(x - 0.03, x + 0.03, FLOOR, FLOOR + 0.8, z0 + 0.94, z0 + 1.0, "plank-warm@0.85", 1)
+        M.board(x - 0.03, x + 0.03, FLOOR, FLOOR + 0.8, z0 + 0.94, z0 + 1.0, "wood-in@0.85", 1)
     table(M)
     if M.level == 2:
         return
     if M.level == 1:
-        M.board(3.52, x1 + 0.02, 2.28, 2.31, 0.02, 1.22, "plank-warm@0.95", 0)
+        M.board(3.52, x1 + 0.02, 2.28, 2.31, 0.02, 1.22, "wood-in@0.95", 0)
         M.box(3.60, 3.75, 2.31, 2.52, 0.08, 0.28, "spine-b", "b")
         M.box(1.35, 2.95, FLOOR, FLOOR + 0.012, -0.35, 1.9, "wool-red@0.95", "b")
         return
     # A shelf above the table, with jars and books.
-    M.board(3.52, x1 + 0.02, 2.28, 2.31, 0.02, 1.22, "plank-warm@0.95", 2)
+    M.board(3.52, x1 + 0.02, 2.28, 2.31, 0.02, 1.22, "wood-in@0.95", 2)
     for z in (0.18, 1.06):
-        M.board(3.62, x1 + 0.02, 2.14, 2.28, z - 0.012, z + 0.012, "plank-warm@0.85", 0)
+        M.board(3.62, x1 + 0.02, 2.14, 2.28, z - 0.012, z + 0.012, "wood-in@0.85", 0)
     z = 0.08
     for k, (w, h, c) in enumerate(((0.035, 0.22, "spine-a"), (0.028, 0.2, "spine-b"), (0.04, 0.235, "spine-c"), (0.03, 0.19, "wool"), (0.036, 0.215, "green"), (0.03, 0.2, "paper"))):
         M.box(3.60, 3.75, 2.31, 2.31 + h, z, z + w, c, "b")
@@ -1949,17 +2349,15 @@ def inside(M):
 
 
 def table(M):
-    """Table, chair, laptop, router, lamp and what else lies there."""
+    """Table, chair, laptop, router, lamp and what else lies there. The table is painted."""
     X0, X1, Z0, Z1, top = 3.02, 3.76, 0.08, 1.72, 1.54
-    for k in range(4):
-        a, b = X0 + (X1 - X0) * k / 4, X0 + (X1 - X0) * (k + 1) / 4
-        M.board(a + 0.0015, b - 0.0015, top - 0.035, top, Z0 + 0.004 * (k % 2), Z1 - 0.005 * (k % 3), f"plank-warm@{M.dice.uniform(0.92, 1.05):.2f}", 2)
-    M.board(X0 + 0.06, X1 - 0.06, top - 0.115, top - 0.035, Z0 + 0.06, Z0 + 0.085, "plank-warm@0.85", 0)
-    M.board(X0 + 0.06, X1 - 0.06, top - 0.115, top - 0.035, Z1 - 0.085, Z1 - 0.06, "plank-warm@0.85", 0)
-    M.board(X0 + 0.05, X0 + 0.075, top - 0.115, top - 0.035, Z0 + 0.06, Z1 - 0.06, "plank-warm@0.85", 2)
+    M.box(X0, X1, top - 0.03, top, Z0, Z1, "paint", c=0.004) if M.level else M.ring_top(X0, X1, Z0, Z1, top, 0.03, "paint")
+    for z in (Z0 + 0.06, Z1 - 0.085):
+        M.box(X0 + 0.06, X1 - 0.06, top - 0.115, top - 0.03, z, z + 0.025, "paint@0.9", "t")
+    M.box(X0 + 0.05, X0 + 0.075, top - 0.115, top - 0.03, Z0 + 0.06, Z1 - 0.06, "paint@0.9", "t")
     for x in (X0 + 0.085, X1 - 0.085):
         for z in (Z0 + 0.09, Z1 - 0.09):
-            M.board(x - 0.03, x + 0.03, FLOOR, top - 0.035, z - 0.03, z + 0.03, "plank-warm@0.85", 1, "t")
+            M.box(x - 0.028, x + 0.028, FLOOR, top - 0.03, z - 0.028, z + 0.028, "paint@0.92", "t", c=0.004)
     if M.level == 2:
         return
     chair(M, 2.62, 0.82, 78)
@@ -1981,19 +2379,19 @@ def table(M):
         M.box(-0.096, 0.096, 0.012, 0.014, -0.072, 0.072, "paper", "b")
         M.tube([(-0.06, 0.019, 0.02), (0.08, 0.019, -0.03)], 0.0036, "oak", 6)
     M.box(3.60, 3.76, FLOOR + 0.02, FLOOR + 0.056, 1.28, 1.453, "graphite", c=0.006)
-    M.tube([(3.70, FLOOR + 0.04, 1.30), (3.74, FLOOR + 0.06, 1.20), (3.745, 1.3, 1.16), (3.73, 1.57, 1.22), (3.62, 1.565, 1.34)], 0.0028, "graphite", 5)
+    M.tube([(3.70, FLOOR + 0.04, 1.30), (3.74, FLOOR + 0.06, 1.20), (3.769, 1.3, 1.16), (3.768, 1.53, 1.18), (3.74, 1.556, 1.22), (3.66, 1.545, 1.33), (3.585, 1.556, 1.396)], 0.0028, "graphite", 5)
 
 
 def chair(M, x, z, deg):
     """A plain wooden chair; it looks to +z before it is turned."""
     with M.at(M.turn(deg, x, FLOOR, z)):
-        M.board(-0.20, 0.20, 0.43, 0.455, -0.20, 0.21, "plank-warm@0.95", 0)
+        M.board(-0.20, 0.20, 0.43, 0.455, -0.20, 0.21, "wood-in@0.95", 0)
         for sx in (-1, 1):
-            M.log((sx * 0.17, 0, 0.17), (sx * 0.165, 0.43, 0.165), 0.018, "plank-warm@0.85", sides=8, caps=False)
-            M.log((sx * 0.175, 0, -0.20), (sx * 0.165, 0.90, -0.23), 0.018, "plank-warm@0.85", sides=8)
-            M.log((sx * 0.172, 0.18, 0.17), (sx * 0.172, 0.18, -0.2), 0.011, "plank-warm@0.85", sides=6, caps=False)
+            M.log((sx * 0.17, 0, 0.17), (sx * 0.165, 0.43, 0.165), 0.018, "wood-in@0.85", sides=8, caps=False)
+            M.log((sx * 0.175, 0, -0.20), (sx * 0.165, 0.90, -0.23), 0.018, "wood-in@0.85", sides=8)
+            M.log((sx * 0.172, 0.18, 0.17), (sx * 0.172, 0.18, -0.2), 0.011, "wood-in@0.85", sides=6, caps=False)
         for y in (0.60, 0.72, 0.84):
-            M.board(-0.16, 0.16, y - 0.035, y + 0.03, -0.232, -0.215, "plank-warm@0.95", 0)
+            M.board(-0.16, 0.16, y - 0.035, y + 0.03, -0.232, -0.215, "wood-in@0.95", 0)
 
 
 def laptop(M):
@@ -2013,20 +2411,20 @@ def laptop(M):
 
 
 def router(M):
-    """A white box of 0.299 × 0.120 × 0.043 m that stands on its long side."""
+    """A white box of 0.20 × 0.08 × 0.03 m that stands on its long side."""
     x, y, z, deg = ROUTER
     with M.at(M.turn(deg, x, y, z)):
-        w, h, d = 0.2986, 0.1204, 0.0434
+        w, h, d = ROUTER_SIZE
         # A pillow: the outline has round corners, the front is slightly domed.
-        pts = []
-        for cx, cy, a0 in ((w / 2 - 0.022, h - 0.022, 0), (-w / 2 + 0.022, h - 0.022, 90), (-w / 2 + 0.022, 0.026, 180), (w / 2 - 0.022, 0.026, 270)):
+        pts, c = [], 0.014
+        for cx, cy, a0 in ((w / 2 - c, h - c, 0), (-w / 2 + c, h - c, 90), (-w / 2 + c, c + 0.003, 180), (w / 2 - c, c + 0.003, 270)):
             for k in range(6):
                 a = math.radians(a0 + 18 * k)
-                pts.append((cx + 0.022 * math.cos(a), cy + 0.022 * math.sin(a), math.cos(a), math.sin(a)))
+                pts.append((cx + c * math.cos(a), cy + c * math.sin(a), math.cos(a), math.sin(a)))
         pts = np.array(pts)
         n = len(pts)
         mid = np.array([0, h / 2])
-        rings = ((1.0, 0.0, 0.15), (1.0, d * 0.62, 0.25), (0.985, d * 0.86, 0.9), (0.93, d * 0.97, 3.0), (0.6, d, 12.0))
+        rings = ((1.0, 0.0, 0.15), (1.0, d * 0.62, 0.25), (0.985, d * 0.86, 0.9), (0.95, d * 0.97, 3.0), (0.90, d, 30.0))
         v, nn = [], []
         for s, depth, lean in rings:
             q = mid + (pts[:, :2] - mid) * s
@@ -2037,10 +2435,10 @@ def router(M):
         faces.append(tuple((len(rings) - 1) * n + k for k in range(n)))
         M.add(v, faces, "white", nn)
         M.add([(a, b, -d / 2) for a, b in pts[:, :2]], [tuple(range(n))[::-1]], "white-edge")
-        M.box(-w / 2 + 0.03, w / 2 - 0.03, 0.0, 0.006, -d / 2 + 0.006, d / 2 - 0.006, "grey", "t")
-        M.box(-0.004, 0.004, 0.018, 0.020, d / 2 - 0.0005, d / 2 + 0.0006, "led", "n")
+        M.box(-w / 2 + 0.02, w / 2 - 0.02, 0.0, 0.005, -d / 2 + 0.004, d / 2 - 0.004, "grey", "t")
+        M.box(-0.003, 0.003, 0.012, 0.0135, d / 2 - 0.0005, d / 2 + 0.0006, "led", "n")
         for k in range(3):
-            M.box(-0.05 + 0.03 * k, -0.034 + 0.03 * k, 0.03, 0.044, -d / 2 - 0.001, -d / 2 + 0.002, "black", "f")
+            M.box(-0.033 + 0.02 * k, -0.022 + 0.02 * k, 0.02, 0.0295, -d / 2 - 0.001, -d / 2 + 0.002, "black", "f")
 
 
 def mast(M):
@@ -2131,19 +2529,47 @@ def face_of_terminal():
 # ── Places ───────────────────────────────────────────────────────────────────
 TURN = 137.508  # degrees from one place of a list to the next
 #: Groups of trees that frame the cabin in the near views: x, z, radius, number.
+#: Where the camera of the tour comes down and crosses the plateau (x, z), and where it stands at some moments.
+WAY = np.array([(-265, 530), (-172, 345), (-118, 235), (-73, 145), (-49, 92), (-30, 43), (-17, 23), (-4, 10)], float)
+TOUR = np.array([(-400, 276, 800), (-172, 85, 345), (-73, 29, 145), (-39, 13, 65), (-17.5, 5.7, 23.3)], float)
+
+
+def in_sight(m, q, lift):
+    """How large a thing at q is seen by the camera of the tour on the plateau; 0 if not at all."""
+    fx, fz = q.T
+    fy = m.at("h", fx, fz) - curve(fx, fz)
+    out = np.zeros(len(q))
+    for eye in TOUR[1:]:
+        d = np.linalg.norm(np.column_stack([fx, fy, fz]) - eye, axis=1)
+        ahead = ((fx - eye[0]) * 0.48 + (fz - eye[2]) * -0.87) / d > 0.80
+        out = np.maximum(out, visible(m, fx, fz, fy, eye, lift) * ahead * 1000 / d)
+    return out
+
+
 GROVES = [(-20, -23, 6.5, 10), (12.5, -16, 4.5, 7), (20, 5, 4.0, 5), (-37, 4, 5.5, 8), (33, -24, 7, 10), (-30, 34, 4, 4), (24, 34, 5, 6)]
 FULL, MID = 95, 420  # metres from the cabin up to which trees are drawn in full and in the middle version
 
 
-def scatter(m):
+def scatter(m, points):
     """Where trees, rocks and plants stand: for every part x, y, z and size, nearest first."""
-    from scipy.spatial import cKDTree
+    from scipy.interpolate import LinearNDInterpolator
+    from scipy.spatial import Delaunay, cKDTree
 
     r = np.random.default_rng(77)
-    out = {}
+    out, far_trees = {}, {}
+    # They stand on the surface that is drawn, which is simpler than the map of heights.
+    surface = land_mesh(points, len(points))[0]
+    drawn = LinearNDInterpolator(Delaunay(surface[:, [0, 2]]), surface[:, 1])
+
+    simple = land_mesh(points, VERSIONS[1][0])[0]
+    middle = LinearNDInterpolator(Delaunay(simple[:, [0, 2]]), simple[:, 1])
+
+    def gap(p):
+        """How far the middle version of the land lies from the full one: nothing may hang over either."""
+        return np.abs(drawn(p[:, 0], p[:, 1]) - middle(p[:, 0], p[:, 1]))
 
     def ground(p, sink):
-        return np.concatenate([height(m, q[:, 0], q[:, 1], 0.4) for q in np.array_split(p, max(1, len(p) // 200_000))]) - sink
+        return drawn(p[:, 0], p[:, 1]) - sink
 
     def note(name, p, up, size):
         order = np.argsort(np.hypot(*p.T))
@@ -2175,13 +2601,13 @@ def scatter(m):
     bearing = np.degrees(np.arctan2(x, -z))
     chance *= np.where((np.abs(bearing - 30) < 32) & (np.hypot(x, z) < 260), 0.25, 1)
     chance = np.maximum(chance * 0.8, smooth(0.35, 0.8, m.at("wood", x, z)) * 0.5)
-    keep = (r.uniform(0, 1, len(p)) < chance) & clear(p)
+    keep = (r.uniform(0, 1, len(p)) < chance) & clear(p) & (gap(p) < 0.6)
     inner = chance[keep]
     p = p[keep]
     extra, depth = [], []
     for gx, gz, radius, count in GROVES:
         for _ in range(count):
-            a, d = r.uniform(0, 6.28), radius * math.sqrt(r.uniform(0.02, 1))
+            a, d = r.uniform(0, 6.28), 0.75 * radius * math.sqrt(r.uniform(0.02, 1))
             extra.append((gx + d * math.cos(a), gz + d * 0.8 * math.sin(a)))
             depth.append(1.05 - 0.55 * d / radius)
     extra, depth = np.array(extra), np.array(depth)
@@ -2204,63 +2630,67 @@ def scatter(m):
     young = young[clear(young) & (cKDTree(old).query(young)[0] > 1.7)]
     young = young[r.permutation(len(young))][:34]
     p, tall = np.vstack([p, young]), np.r_[tall, r.uniform(1.1, 3.2, len(young))]
-    # Far crowns on the slopes that the cameras see, so that the forest has an edge against the light.
-    q = np.vstack([r.uniform((-5200, -6400), (6500, 2500), (150_000, 2)), r.uniform((-2300, -2600), (2600, 1500), (90_000, 2))])
-    fx, fz = q.T
-    fy = m.at("h", fx, fz) - curve(fx, fz)
-    seen, near = np.zeros(len(q), bool), np.full(len(q), 1e9)
-    for eye in CAMERAS[:3]:
-        v = visible(m, fx, fz, fy, eye, 12)
-        d = np.hypot(np.hypot(fx - eye[0], fz - eye[2]), fy - eye[1])
-        near = np.where(v, np.minimum(near, d), near)
-        seen |= v
-    wild = np.maximum(m.at("wood", fx, fz), 0.8 * thicket(fx, fz, fy + SEA, m.at("steep", fx, fz)))
-    wild = np.where(m.at("flow", fx, fz) > 2.9, 0, wild) * smooth(0.95, 0.75, m.at("steep", fx, fz))
-    score = seen * (np.hypot(fx, fz) > 620) * smooth(0.2, 0.8, wild) * np.minimum(1, (1500 / near) ** 1.6)
-    pick = np.argsort(-score * r.uniform(0.0, 1, len(q)) ** 0.8)[:2700]
-    pick = pick[score[pick] > 0]
-    low = smooth(150, -700, fy[pick])
-    p = np.vstack([p, q[pick]])
-    tall = np.r_[tall, (7 + 13 * low) * r.uniform(0.7, 1.2, len(pick))]
     up = ground(p, 0.15) - 0.03 * tall
-    up[-len(pick):] -= 0.6
-    kind = r.choice(4, len(p), p=(0.60, 0.385, 0.0, 0.015))
+    kind = r.choice(2, len(p), p=(0.61, 0.39))
     kind[tall < 3.6] = 2
-    kind[(kind == 3) & ((tall < 5) | (np.hypot(*p.T) > MID))] = 0
-    for i, (name, size) in enumerate((("fir-a", 8.0), ("fir-b", 9.0), ("fir-c", 2.6), ("snag", 6.5))):
+    for i, (name, size) in enumerate((("fir-a", 8.0), ("fir-b", 9.0), ("fir-c", 2.6))):
         own = kind == i
         note(name, p[own], up[own], tall[own] / size)
 
+    # The nearest forest that the tour looks down on: single crowns. What lies further away is a layer of
+    # the land, see turf_part().
+    r = np.random.default_rng(78)
+    q = grid(1500, 11, 600, -900)
+    q = q[(np.hypot(*q.T) > 450) & (np.hypot(*q.T) < 1700)]
+    sight = in_sight(m, q, 10) * smooth(0.5, 0.85, m.at("wood", *q.T)) * (gap(q) < 3)
+    pick = np.argsort(-sight * r.uniform(0.6, 1, len(q)))[:700]
+    pick = pick[sight[pick] > 0]
+    q = q[pick]
+    tall = r.uniform(8, 17, len(q))
+    up = ground(q, 0.8)
+    kind = r.uniform(size=len(q)) < 0.6
+    for name, own, size in (("fir-a", kind, 8.0), ("fir-b", ~kind, 9.0)):
+        far_trees[name] = np.column_stack([q[own, 0] * 10, up[own] * 10, q[own, 1] * 10, tall[own] / size * 100]).round().astype(int)
+        out[name] = np.vstack([out[name], far_trees[name]])
+
     # Rocks: where stone comes through, along the path and at random; small ones are many.
-    p = np.vstack([grid(330, 4.5), grid(70, 2.1)])
+    r = np.random.default_rng(79)
+    p = np.vstack([grid(330, 4.5), grid(70, 2.1), grid(120, 3.0, -50, 150)])
     x, z = p.T
-    share = 0.02 + 0.22 * outcrop(x, z) + 0.05 * smooth(0.5, 1.5, noise(x, z, 38, 190))
-    share *= np.where(np.hypot(x, z) > 80, 0.55, 1)
-    ok = (r.uniform(0, 1, len(p)) < share) & (house(x, z) > 3) & (np.minimum(along(PATH, x, z), along(SIDE_PATH, x, z)) > 0.9) & (m.at("lake", x, z) < 0.02)
+    worn = np.minimum(along(PATH, x, z), along(SIDE_PATH, x, z))
+    share = 0.02 + 0.22 * outcrop(x, z) + 0.05 * smooth(0.5, 1.5, noise(x, z, 38, 190)) + 0.10 * smooth(3.5, 1.0, worn)
+    share *= np.where(np.hypot(x, z) > 80, 0.55, 1) * np.where(along(WAY, x, z) < 60, 1.5, 1)
+    ok = (r.uniform(0, 1, len(p)) < share) & (house(x, z) > 3) & (worn > 0.9) & (m.at("lake", x, z) < 0.02)
     p = p[ok]
-    order = np.argsort(np.hypot(*p.T) * r.uniform(0.6, 1.4, len(p)))
-    p = p[order][:250]
-    size = np.clip(0.28 + 0.16 * r.pareto(1.7, len(p)) + 0.5 * outcrop(*p.T) * r.uniform(0, 1, len(p)), 0.22, 2.6)
-    up = ground(p, 0) + 0.06 * size
+    order = np.argsort(np.minimum(np.hypot(*p.T), 12 + along(WAY, *p.T)) * r.uniform(0.6, 1.4, len(p)))
+    p = p[order][:420]
+    size = np.clip(0.26 + 0.14 * r.pareto(1.9, len(p)) + 0.35 * outcrop(*p.T) * r.uniform(0, 1, len(p)), 0.22, 1.7)
+    up = ground(p, 0) + 0.02 * size
     kind = r.choice(3, len(p), p=(0.42, 0.33, 0.25))
     for i, name in enumerate(("rock-a", "rock-b", "rock-c")):
         note(name, p[kind == i], up[kind == i], size[kind == i])
     rocks = cKDTree(p)
 
-    # Low plants, only where a camera comes near.
-    def low_plants(name, count, half, pitch, chance, size, sink):
-        p = grid(half, pitch, -4, 8)
+    # Low plants, only where a camera comes near: around the cabin and along the way to it.
+    def low_plants(name, seed, count, pitch, reach, chance, size, sink):
+        nonlocal r
+        r = np.random.default_rng(seed)
+        more = grid(120, pitch * 1.5, -60, 170)
+        p = np.vstack([grid(46, pitch, -4, 8), more[np.abs(more - (-4, 8)).max(1) > 46]])
         x, z = p.T
+        far = np.minimum(np.hypot(x + 4, z - 8), 14 + 0.9 * along(WAY, x, z) + 0.06 * np.hypot(x, z))
         worn = np.minimum(along(PATH, x, z), along(SIDE_PATH, x, z))
-        ok = (house(x, z) > 0.9 + r.uniform(0, 1.2, len(p))) & (worn > 0.55) & (np.hypot(x + 13, z + 12.5) > 2.2) & (np.hypot(x + 10.3, z - 5.6) > 1.0) & (rocks.query(p)[0] > 0.5)
-        p = p[ok & (r.uniform(0, 1, len(p)) < chance(x, z))]
-        order = np.argsort(np.hypot(p[:, 0] + 4, p[:, 1] - 8) * r.uniform(0.55, 1.45, len(p)))
-        p = p[order][:count]
+        ok = (far < reach) & (house(x, z) > 0.9 + r.uniform(0, 1.2, len(p))) & (worn > 0.8) & (np.hypot(x + 13, z + 12.5) > 2.2) & (np.hypot(x + 10.3, z - 5.6) > 1.0)
+        ok &= (r.uniform(0, 1, len(p)) < chance(x, z) * (1 - 0.85 * outcrop(x, z))) & (rocks.query(p)[0] > 0.5)
+        p, far = p[ok], far[ok]
+        p = p[np.argsort(far * r.uniform(0.45, 1.55, len(p)))][:count]
         note(name, p, ground(p, sink), np.clip(r.normal(size, size * 0.24, len(p)), size * 0.5, size * 1.7))
 
-    low_plants("tuft", 1500, 40, 0.5, lambda x, z: 0.06 + 0.8 * smooth(0.0, 0.9, noise(x, z, 5, 401) + 0.5 * noise(x, z, 1.7, 404)), 0.85, 0.02)
-    low_plants("shrub-a", 420, 48, 0.9, lambda x, z: 0.8 * smooth(0.2, 1.1, noise(x, z, 11, 402)), 1.1, 0.03)
-    low_plants("shrub-b", 150, 75, 1.8, lambda x, z: 0.7 * smooth(0.5, 1.3, noise(x, z, 19, 403)), 1.0, 0.04)
+    grass = lambda x, z: smooth(0.0, 0.9, noise(x, z, 5, 401) + 0.5 * noise(x, z, 1.7, 404))  # noqa: E731
+    low_plants("tuft", 81, 2500, 0.5, 46, lambda x, z: 0.06 + 0.8 * grass(x, z), 0.85, 0.02)
+    low_plants("tuft-b", 82, 900, 0.9, 70, lambda x, z: 0.04 + 0.5 * smooth(0.4, -0.6, noise(x, z, 9, 405)), 1.0, 0.04)
+    low_plants("shrub-a", 83, 620, 0.9, 60, lambda x, z: 0.8 * smooth(0.2, 1.1, noise(x, z, 11, 402)), 1.1, 0.03)
+    low_plants("shrub-b", 84, 260, 1.8, 80, lambda x, z: 0.7 * smooth(0.5, 1.3, noise(x, z, 19, 403)), 1.0, 0.04)
     return out
 
 
@@ -2319,11 +2749,11 @@ def write_layout(m, places, counts=None):
             "rule": "Half widths in metres. The outer edge is a square of 100 km: between the two distances of dissolve the land has to be gone in haze or paper. Highest and lowest are metres above the origin within 10 km.",
         },
         "parts": {
-            "fixed": ["land-near", "land", "land-far", "land-rim", "water", "cabin", "cabin-inside", "mast", "cable"],
+            "fixed": ["land-near", "land", "land-far", "land-rim", "land-turf", "land-crowns", "water", "cabin", "cabin-inside", "mast", "cable"],
             "cuts": {"cut-south": {"x": [CUT, 4.25], "y": [FLOOR, PLATE], "z": [WZ - LOG, WZ + LOG], "move": [0, 0, 2.2], "rule": "The corner of the south wall with the window before the table. Comes off to the south or dissolves; behind it the room is modelled."}},
             "pivots": {"terminal": {"at": [MAST[0], MAST_TOP, MAST[1]], "rule": "origin on the top of the mast; tilted already, nothing in it moves"}},
             "inside": ["cabin-inside"],
-            "materials": "land-near and land-far (colour only, rough), plants (alpha test at 0.5, two-sided; also the rocks), house (colour, roughness and metalness), house-glass (alpha 0.25), water (smooth).",
+            "materials": "land-near and land-far (colour only, rough), land-turf (alpha test at 0.5; grass a few centimetres above the ground, its picture comes again every 7.5 m), plants (alpha test at 0.5, two-sided; trees and rocks), brush (the same picture, one-sided; low plants and the trees that are seen from afar), house (colour, roughness and metalness), house-glass (alpha 0.25), water (smooth).",
         },
         "cabin": {
             "x": [-4.02, 4.02], "z": [-3.02, 3.02], "floor": FLOOR, "plate": PLATE, "ridge": RIDGE, "eaves": [-EAVE, EAVE], "verge": list(VERGE),
@@ -2337,12 +2767,12 @@ def write_layout(m, places, counts=None):
             "x": [-3.78, 3.78], "z": [-2.78, 2.78], "floor": FLOOR, "ceiling": round(PLATE + 0.1, 2),
             "window": {"x": list(OPEN["south"][1][:2]), "y": list(OPEN["south"][1][2:]), "z": WZ + LOG},
             "table": {"x": [3.02, 3.76], "z": [0.08, 1.72], "top": 1.54},
-            "router": {"at": list(ROUTER[:3]), "turn": ROUTER[3], "size": [0.2986, 0.1204, 0.0434], "middle": [ROUTER[0], ROUTER[1] + 0.06, ROUTER[2]]},
+            "router": {"at": list(ROUTER[:3]), "turn": ROUTER[3], "size": list(ROUTER_SIZE), "middle": [ROUTER[0], round(ROUTER[1] + ROUTER_SIZE[1] / 2, 3), ROUTER[2]]},
             "laptop": {"at": list(LAPTOP[:3]), "turn": LAPTOP[3], "screen": r1(laptop_screen()), "rule": "looks to the south-west, towards the window"},
             "lamp": r1((LAMP[0] - 0.115, LAMP[1] + 0.34, LAMP[2] + 0.115)),
             "chair": [2.62, FLOOR, 0.82],
         },
-        "wifi": {"from": [ROUTER[0], ROUTER[1] + 0.06, ROUTER[2]], "to": r1(laptop_screen()), "rule": "router to laptop, through the air of the room"},
+        "wifi": {"from": [ROUTER[0], round(ROUTER[1] + ROUTER_SIZE[1] / 2, 3), ROUTER[2]], "to": r1(laptop_screen()), "rule": "router to laptop, through the air of the room"},
         "views": {
             "region": {"eye": [-9000, 21000, 22000], "target": [1500, 0, -3000], "fov": 35},
             "peaks": {"eye": [-3300, 1750, 4300], "target": [1500, -100, -1500], "fov": 35},
@@ -2379,6 +2809,7 @@ def write_layout(m, places, counts=None):
         return json.dumps(v, ensure_ascii=False)
 
     LAYOUT.write_text(lines(out) + "\n")
+    subprocess.run([f.ROOT / "node_modules/.bin/prettier", "--write", LAYOUT], check=True, stdout=subprocess.DEVNULL)
     print(f"{LAYOUT.name}: {LAYOUT.stat().st_size / 1024:.0f} kB; places {({k: len(a) for k, a in places.items()})}")
 
 
@@ -2391,6 +2822,39 @@ def laptop_screen():
 
 
 # ── Everything ───────────────────────────────────────────────────────────────
+def settle(path):
+    """Rounds what the eye cannot see, so that it packs better: normals by a quarter of
+    a degree at most, and places in the pictures by half a pixel at most."""
+    import struct
+
+    data = bytearray(path.read_bytes())
+    size = struct.unpack("<I", data[12:16])[0]
+    head = json.loads(data[20 : 20 + size])
+
+    def rounded(i, steps):
+        a = head["accessors"][i]
+        view = head["bufferViews"][a["bufferView"]]
+        assert a["componentType"] == 5126 and "byteStride" not in view
+        k = len(steps)
+        n = np.frombuffer(data, "<f4", a["count"] * k, 28 + size + view.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, k)
+        steps = np.array(steps)
+        most = np.floor(1 / steps)
+        n[:] = np.clip(np.round(n / steps), -most, most) * steps  # never above 1
+
+    done = set()
+    for mesh in head["meshes"]:
+        land = mesh["name"].startswith("land")
+        for p in mesh["primitives"]:
+            normal, uv = p["attributes"]["NORMAL"], p["attributes"].get("TEXCOORD_0")
+            if normal not in done:
+                rounded(normal, [4 / 511] * 3)
+            # The picture of the turf comes again and again: its places are no fractions, and rounded already.
+            if uv is not None and uv not in done and not mesh["name"].startswith(("land-turf", "land-crowns")):  # the pictures of the land are 4096 wide and 1024 high
+                rounded(uv, (1 / 8191, 4 / 8191) if land else (4 / 8191, 4 / 8191) if mesh["name"].startswith(("cabin", "cut")) else (8 / 8191, 8 / 8191))
+            done |= {normal, uv}
+    path.write_bytes(data)
+
+
 def main():
     import bpy
 
@@ -2400,10 +2864,11 @@ def main():
 
     draft = "--draft" in sys.argv
     m, points = land()
-    sheets = land_textures(m, points, [])
-    places = scatter(m)
+    sheets = unused(land_textures(m, points, []), points, [n for n, _ in VERSIONS])
+    places = scatter(m, points)
     Timber = house_kit()
     f.reset()
+    turf = turf_picture()
     to = lambda v: np.asarray(v, float)[:, [0, 2, 1]] * (1, -1, 1)  # noqa: E731
 
     def simple(name, picture, rough, orm=None, **more):
@@ -2415,17 +2880,21 @@ def main():
         "near": simple("land-near", sheets["near"], 0.96),
         "far": simple("land-far", sheets["far"], 0.96),
         "plants": simple("plants", plant_picture(), 0.92),
+        "turf": simple("land-turf", turf, 0.96),
         "house": simple("house", *(lambda a, b: (a, 1.0, b))(*house_picture())),
     }
-    # Leaves: cut out where the picture is clear, seen from both sides.
-    nodes, links = materials["plants"].node_tree.nodes, materials["plants"].node_tree.links
-    step = nodes.new("ShaderNodeMath")
-    step.operation = "ROUND"
-    picture = next(n for n in nodes if n.type == "TEX_IMAGE")
-    body = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
-    links.new(picture.outputs["Alpha"], step.inputs[0])
-    links.new(step.outputs[0], body.inputs["Alpha"])
-    materials["plants"].use_backface_culling = False
+    same = next(n.image for n in materials["plants"].node_tree.nodes if n.type == "TEX_IMAGE")
+    materials["brush"] = f.material("brush", rough=0.95, base=same)
+    # Leaves: cut out where the picture is clear. Boughs are seen from both sides, low plants from one.
+    for name in ("plants", "brush", "turf"):
+        nodes, links = materials[name].node_tree.nodes, materials[name].node_tree.links
+        step = nodes.new("ShaderNodeMath")
+        step.operation = "ROUND"
+        picture = next(n for n in nodes if n.type == "TEX_IMAGE")
+        body = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+        links.new(picture.outputs["Alpha"], step.inputs[0])
+        links.new(step.outputs[0], body.inputs["Alpha"])
+        materials[name].use_backface_culling = name != "plants"
     glass = f.material("house-glass", color=(0.42, 0.50, 0.52), rough=0.06)
     next(n for n in glass.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Alpha"].default_value = 0.25
     glass.surface_render_method = "BLENDED"
@@ -2435,13 +2904,22 @@ def main():
     water.use_backface_culling = True
 
     out = []
-    for count, suffix in ((len(points), ""), (9500, "-mid"), (3300, "-low")):
+    for count, suffix in VERSIONS:
         for name, (v, tris, uv, n, texture) in land_parts(points, count, suffix).items():
             out.append(f.mesh_object(name, to(v), tris, materials[texture], uv, to(n)))
+    for count, suffix in VERSIONS[:2]:
+        # Two parts: the steps of the compressed file are a fraction of the size of a part, and near by they have to be centimetres.
+        for name, (v, tris, uv, n, c) in turf_part(m, sheets, points, count).items():
+            ob = f.mesh_object(name + suffix, to(v), tris, materials["turf"], uv, to(n))
+            layer = ob.data.color_attributes.new("shade", "BYTE_COLOR", "POINT")
+            layer.data.foreach_set("color", np.column_stack([c, np.ones(len(c))]).astype(np.float32).ravel())
+            ob.data.color_attributes.active_color = layer
+            ob.data.color_attributes.render_color_index = 0
+            out.append(ob)
     v, tris = lakes(m)
     out.append(f.mesh_object("water", to(v), tris, water, np.zeros((len(v), 2)), np.tile((0.0, 0, 1), (len(v), 1))))
     for name, P in plants().items():
-        ob = f.mesh_object(name, to(np.vstack(P.v)), P.f, materials["plants"], np.vstack(P.uv), to(np.vstack(P.n)))
+        ob = f.mesh_object(name, to(np.vstack(P.v)), P.f, materials["brush" if name in LOW or name.endswith("-low") and name.startswith("fir") else "plants"], np.vstack(P.uv), to(np.vstack(P.n)))
         layer = ob.data.color_attributes.new("shade", "BYTE_COLOR", "POINT")
         shade = np.clip(np.vstack(P.shade), 0, 1)
         layer.data.foreach_set("color", np.column_stack([shade, np.ones(len(shade))]).astype(np.float32).ravel())
@@ -2452,7 +2930,8 @@ def main():
     # The house, with the shade that its parts throw on each other.
     models = {}
     for name, draw in HOUSE.items():
-        for level in (0,) if name == "cable" else (0, 1, 2):
+        # A version that saves little is left out: the engine then takes the next finer one.
+        for level in {"cable": (0,), "cabin-inside": (0, 2), "cut-south": (0, 2), "terminal": (0, 2)}.get(name, (0, 1, 2)):
             M = Timber(name, level)
             draw(M)
             models[name, level] = M
@@ -2463,7 +2942,11 @@ def main():
         for name in HOUSE:
             M = models.get((name, level))
             if M:
+                # One corner of the coarse roof under the snow would darken a third of it: there snow takes no light.
+                finish = M.finish
+                M.finish = [q if level == 0 or q != "snow" else "pane" for q in finish]
                 solid[name] = M.build("-solid", glass=False)
+                M.finish = finish
         at = (MAST[0], -MAST[1], MAST_TOP)
         if "terminal" in solid:
             solid["terminal"].location = at
@@ -2477,12 +2960,12 @@ def main():
                 light = 1 - 0.55 * (1 - measure(M, rest, 0.4, samples))
                 solid[name].location = at
             elif name == "cabin-inside":
-                light = 1 - 0.86 * (1 - measure(M, [o for k, o in solid.items() if k != "cut-south"], 4.0, samples))
+                light = 1 - 0.60 * (1 - measure(M, [o for k, o in solid.items() if k != "cut-south"], 4.0, samples))
             else:
                 light = 1 - 0.68 * (1 - measure(M, everything, 1.6, samples))
                 if name in ("cabin", "cut-south"):
                     # The inner faces of the walls belong to the room, which is measured with the corner open.
-                    dark = 1 - 0.86 * (1 - measure(M, [o for k, o in solid.items() if k != "cut-south" or name == k], 4.0, samples))
+                    dark = 1 - 0.60 * (1 - measure(M, [o for k, o in solid.items() if k != "cut-south" or name == k], 4.0, samples))
                     p = np.vstack(M.v)
                     within = []
                     for q, n, finish in zip(M.f, M.n, M.finish):
@@ -2490,7 +2973,7 @@ def main():
                             continue
                         c = p[list(q)].mean(0)
                         ahead = c + np.mean(n, 0) * 0.25
-                        within += [abs(ahead[0]) < 3.85 and abs(ahead[2]) < 2.85 and 0.5 < c[1] < RIDGE - 0.1 - abs(c[2])] * len(q)
+                        within += [finish.partition("@")[0] in INDOOR or abs(ahead[0]) < 3.85 and abs(ahead[2]) < 2.85 and 0.5 < c[1] < RIDGE - 0.1 - abs(c[2])] * len(q)
                     light = np.where(within, dark, light)
             light = np.round(light * 24) / 24
             out.append(M.dress(M.build(("", "-mid", "-low")[level]), materials, light))
@@ -2500,6 +2983,7 @@ def main():
     for ob in out:
         ob.hide_render = False
     t.export("mountain", out)
+    settle(f.ROOT / ".work/assets/mountain.glb")
 
     size = {o.name: sum(len(q.vertices) - 2 for q in o.data.polygons) for o in out}
     total = []
@@ -2510,7 +2994,7 @@ def main():
             if name in places:
                 full, mid = (*_levels(places, name), 0)[:2]
                 k = len(places[name])
-                share = (1, 0.6, 0.3)[level] if name in ("tuft", "shrub-a", "shrub-b") else 1
+                share = (1, 0.6, 0.3)[level] if name in LOW else 1
                 if name.startswith("fir"):
                     n += full * pick(level) + (mid - full) * pick(min(2, level + 1)) + int((k - mid) * (1, 0.6, 0.25)[level]) * pick(2)
                 else:
@@ -2540,7 +3024,7 @@ if __name__ == "__main__" and "--land" in sys.argv:
         Image.fromarray(picture).save(BASE / f"cache/mountain-{name}.png")
     print(f"sheets {time.time() - start:.0f} s")
 elif __name__ == "__main__" and "--layout" in sys.argv:
-    M, _ = land()
-    write_layout(M, scatter(M), json.loads(LAYOUT.read_text()).get("triangles"))
+    M, POINTS = land()
+    write_layout(M, scatter(M, POINTS), json.loads(LAYOUT.read_text()).get("triangles"))
 elif __name__ == "__main__":
     main()

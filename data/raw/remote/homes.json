@@ -280,7 +280,7 @@
 			"unit": null,
 			"basis": "calculated",
 			"source": "bc-data-catalogue",
-			"note": "Outlines in metres: .work/part-06/agent-c/terrain-section.json (x east, z south, origin at the centre)."
+			"note": "Outlines in metres: data/raw/remote/terrain-outlines.json (x east, z south, origin at the centre)."
 		},
 		{
 			"object": "terrain",

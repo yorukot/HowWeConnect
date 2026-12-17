@@ -1,0 +1,1273 @@
+[
+  {
+    "id": "iana-ipv4-address-space",
+    "title": "IANA IPv4 Address Space Registry",
+    "publisher": "Internet Assigned Numbers Authority (IANA)",
+    "url": "https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv",
+    "published": "2025-10-10",
+    "retrieved": "2026-12-17",
+    "locator": "CSV export, all 256 rows; registry XML <updated>2025-10-10</updated>",
+    "values": [
+      {
+        "quantity": "/8 blocks",
+        "value": 256,
+        "unit": "blocks",
+        "note": "0/8 to 255/8"
+      },
+      {
+        "quantity": "/8 blocks marked ALLOCATED (to an RIR)",
+        "value": 129,
+        "unit": "blocks",
+        "note": "APNIC 45, ARIN 36, RIPE NCC 35, LACNIC 9, AFRINIC 4"
+      },
+      {
+        "quantity": "/8 blocks marked LEGACY",
+        "value": 92,
+        "unit": "blocks",
+        "note": "given out before the RIR system; 59 now 'Administered by ARIN'; 17 still named after an early holder (Apple, Ford, AT&T Bell Laboratories, PSINet, Daimler and 12 US defence units)"
+      },
+      {
+        "quantity": "/8 blocks marked RESERVED",
+        "value": 35,
+        "unit": "blocks",
+        "note": "16 multicast (224-239), 16 future use (240-255), 0/8, 10/8, 127/8"
+      },
+      {
+        "quantity": "Last /8s from IANA's free pool",
+        "value": "102/8 AFRINIC, 103/8 APNIC, 104/8 ARIN, 179/8 LACNIC, 185/8 RIPE NCC",
+        "unit": "",
+        "note": "all dated 2011-02"
+      }
+    ],
+    "licence": "CC0 1.0. IANA licensing terms: 'IANA and IETF intend that the Protocol Registries may be freely used by any party for any purpose' and the registries are 'subject to the Creative Commons CC0 1.0 dedication' (https://www.iana.org/help/licensing-terms).",
+    "period": "1981-09 to 2025-10-10",
+    "scope": "world, the whole IPv4 space in /8 blocks",
+    "kind": "measured",
+    "verified": "Downloaded; all 256 rows parsed by scripts/part-08/prepare_ipv4.py, which stops unless rows 0..255 are present. Raw copy in data/raw/part-08/addresses/.",
+    "definition": "Who received each /8 from IANA, and when. The date is IANA's allocation date; 'LEGACY' means given out before the RIRs and now administered by an RIR.",
+    "limitations": [
+      "The designation is historical. For legacy /8s it can name an organisation that no longer holds the block (see ipv4-holders.json)."
+    ],
+    "redistributable": true,
+    "license": "CC0 1.0",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "iana-ipv4-special-registry",
+    "title": "IANA IPv4 Special-Purpose Address Registry",
+    "publisher": "IANA",
+    "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry-1.csv",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-17",
+    "locator": "CSV export, 25 rows (26 prefixes); registry XML <updated>2026-12-08</updated>",
+    "values": [
+      {
+        "quantity": "Private use, RFC 1918 (10/8, 172.16/12, 192.168/16)",
+        "value": 17891328,
+        "unit": "addresses",
+        "note": "exact"
+      },
+      {
+        "quantity": "Shared address space for carrier-grade NAT, RFC 6598 (100.64/10)",
+        "value": 4194304,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Loopback (127/8)",
+        "value": 16777216,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "\"This network\" (0/8)",
+        "value": 16777216,
+        "unit": "addresses",
+        "note": "includes 0.0.0.0/32"
+      },
+      {
+        "quantity": "Link local (169.254/16)",
+        "value": 65536,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Documentation, TEST-NET-1/2/3 (RFC 5737)",
+        "value": 768,
+        "unit": "addresses",
+        "note": "three /24s"
+      },
+      {
+        "quantity": "Benchmarking (198.18/15, RFC 2544)",
+        "value": 131072,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Reserved, former class E (240/4)",
+        "value": 268435456,
+        "unit": "addresses",
+        "note": "RFC 1112; includes 255.255.255.255/32 limited broadcast"
+      }
+    ],
+    "licence": "CC0 1.0. IANA licensing terms: 'IANA and IETF intend that the Protocol Registries may be freely used by any party for any purpose' and the registries are 'subject to the Creative Commons CC0 1.0 dedication' (https://www.iana.org/help/licensing-terms).",
+    "period": "registry as of 2026-12-08",
+    "scope": "world",
+    "kind": "measured",
+    "verified": "Downloaded; every prefix parsed; nesting computed (0.0.0.0/32 in 0/8, 192.0.0.x in 192.0.0.0/24, 192.88.99.2/32 in 192.88.99.0/24, 255.255.255.255/32 in 240/4); the most specific entry labels each address.",
+    "definition": "Address blocks reserved by IETF standards. Multicast (224/4) is not in this registry; it comes from the /8 table.",
+    "limitations": [
+      "192.88.99.0/24 (6to4 relay anycast) is deprecated since 2015-03 but still listed; it is kept as special-purpose.",
+      "AS112 (192.31.196.0/24, 192.175.48.0/24) is also registered by ARIN; 198.51.100.0/24 and 203.0.113.0/24 are also marked reserved by APNIC. The registry entry wins, as in the NRO combined file."
+    ],
+    "redistributable": true,
+    "license": "CC0 1.0",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "arin-delegated-extended-2026-12-16",
+    "title": "delegated-arin-extended-latest (RIR statistics exchange format, extended)",
+    "publisher": "American Registry for Internet Numbers (ARIN)",
+    "url": "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "every line with type ipv4 or ipv6 (not the summary lines)",
+    "values": [
+      {
+        "quantity": "IPv4 allocated or assigned (registered)",
+        "value": 1644917248,
+        "unit": "addresses",
+        "note": "sum of 'allocated' and 'assigned' records; overlaps with other RIRs settled by the NRO combined file"
+      },
+      {
+        "quantity": "IPv4 'allocated' / 'assigned' split",
+        "value": "all 'allocated'",
+        "unit": "",
+        "note": "ARIN reports every delegation as 'allocated'; the split is not comparable between RIRs"
+      },
+      {
+        "quantity": "IPv4 available in the RIR's pool",
+        "value": 0,
+        "unit": "addresses",
+        "note": "status 'available'"
+      },
+      {
+        "quantity": "IPv4 reserved by the RIR",
+        "value": 4775936,
+        "unit": "addresses",
+        "note": "status 'reserved' (returned, quarantined, kept for a policy such as IXPs or IPv6 transition); for ARIN also its waiting-list space"
+      },
+      {
+        "quantity": "IPv6 registered, /32 equivalents",
+        "value": 145414.0,
+        "unit": "/32",
+        "note": "allocation, not use"
+      }
+    ],
+    "licence": "No licence or terms in the file or in the FTP README. The ARIN Whois/RDAP Terms of Use (effective 9 April 2014, https://www.arin.net/resources/registry/whois/tou/) cover the Whois service, not the statistics files. Derived facts are shipped with attribution; the file stays in .work.",
+    "period": "state on 2026-12-16",
+    "scope": "the RIR's service region; country = country of the registered holder",
+    "kind": "measured",
+    "verified": "Downloaded with scripts/part-08/fetch_addresses.py (kept in .work, see fetched.json for SHA-256); parsed by prepare_ipv4.py; per-registry sums agree with the NRO combined file within 2,048 addresses (timing).",
+    "definition": "One record per delegation: registry, country code of the holder, start, size, date, status, opaque holder id. 'All records in the file with the same opaque-id are registered to the same resource holder' (format README).",
+    "limitations": [
+      "The country is where the holder is registered, not where the addresses are used ('not intended ... as an authoritative statement of the location in which any specific resource may currently be in use', APNIC header).",
+      "The date is the date of the record; for a transferred range it can be the transfer date (e.g. Amazon's 3.0.0.0/9 shows 2017-12-20).",
+      "In APNIC's file, space that a National Internet Registry (JPNIC, KRNIC, CNNIC, TWNIC, IDNIC, VNNIC, IRINN) holds can appear under one holder id."
+    ],
+    "redistributable": false,
+    "license": "No licence stated; ARIN Whois/RDAP terms of use",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "ripencc-delegated-extended-2026-12-16",
+    "title": "delegated-ripencc-extended-latest (RIR statistics exchange format, extended)",
+    "publisher": "RIPE NCC",
+    "url": "https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-extended-latest",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "every line with type ipv4 or ipv6 (not the summary lines)",
+    "values": [
+      {
+        "quantity": "IPv4 allocated or assigned (registered)",
+        "value": 856990688,
+        "unit": "addresses",
+        "note": "sum of 'allocated' and 'assigned' records; overlaps with other RIRs settled by the NRO combined file"
+      },
+      {
+        "quantity": "IPv4 allocated",
+        "value": 659972864,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 assigned",
+        "value": 197017824,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 available in the RIR's pool",
+        "value": 2560,
+        "unit": "addresses",
+        "note": "status 'available'"
+      },
+      {
+        "quantity": "IPv4 reserved by the RIR",
+        "value": 869152,
+        "unit": "addresses",
+        "note": "status 'reserved' (returned, quarantined, kept for a policy such as IXPs or IPv6 transition); for ARIN also its waiting-list space"
+      },
+      {
+        "quantity": "IPv6 registered, /32 equivalents",
+        "value": 182740.1,
+        "unit": "/32",
+        "note": "allocation, not use"
+      }
+    ],
+    "licence": "No licence in the file. RIPE NCC copyright statement (https://www.ripe.net/about-us/legal/copyright-statement/): RIPE NCC Materials 'may be used for private purposes, for public non-commercial purpose, for research, for educational or demonstration purposes, provided the RIPE NCC Materials are not modified and are properly identified as RIPE NCC documents.' Derived facts (sums, merged ranges) are shipped with attribution; the file itself stays in .work.",
+    "period": "state on 2026-12-16",
+    "scope": "the RIR's service region; country = country of the registered holder",
+    "kind": "measured",
+    "verified": "Downloaded with scripts/part-08/fetch_addresses.py (kept in .work, see fetched.json for SHA-256); parsed by prepare_ipv4.py; per-registry sums agree with the NRO combined file within 2,048 addresses (timing).",
+    "definition": "One record per delegation: registry, country code of the holder, start, size, date, status, opaque holder id. 'All records in the file with the same opaque-id are registered to the same resource holder' (format README).",
+    "limitations": [
+      "The country is where the holder is registered, not where the addresses are used ('not intended ... as an authoritative statement of the location in which any specific resource may currently be in use', APNIC header).",
+      "The date is the date of the record; for a transferred range it can be the transfer date (e.g. Amazon's 3.0.0.0/9 shows 2017-12-20).",
+      "In APNIC's file, space that a National Internet Registry (JPNIC, KRNIC, CNNIC, TWNIC, IDNIC, VNNIC, IRINN) holds can appear under one holder id."
+    ],
+    "redistributable": false,
+    "license": "RIPE NCC copyright statement (unmodified, with identification)",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "apnic-delegated-extended-2026-12-16",
+    "title": "delegated-apnic-extended-latest (RIR statistics exchange format, extended)",
+    "publisher": "Asia Pacific Network Information Centre (APNIC)",
+    "url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-extended-latest",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "every line with type ipv4 or ipv6 (not the summary lines)",
+    "values": [
+      {
+        "quantity": "IPv4 allocated or assigned (registered)",
+        "value": 889098176,
+        "unit": "addresses",
+        "note": "sum of 'allocated' and 'assigned' records; overlaps with other RIRs settled by the NRO combined file"
+      },
+      {
+        "quantity": "IPv4 allocated",
+        "value": 881378048,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 assigned",
+        "value": 7720128,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 available in the RIR's pool",
+        "value": 2850624,
+        "unit": "addresses",
+        "note": "status 'available'"
+      },
+      {
+        "quantity": "IPv4 reserved by the RIR",
+        "value": 836096,
+        "unit": "addresses",
+        "note": "status 'reserved' (returned, quarantined, kept for a policy such as IXPs or IPv6 transition); for ARIN also its waiting-list space"
+      },
+      {
+        "quantity": "IPv6 registered, /32 equivalents",
+        "value": 141211.3,
+        "unit": "/32",
+        "note": "allocation, not use"
+      }
+    ],
+    "licence": "'The files are freely available for download and use on the condition that APNIC will not be held responsible for any loss or damage arising from the use of the information contained in these reports.' (header of the file)",
+    "period": "state on 2026-12-16",
+    "scope": "the RIR's service region; country = country of the registered holder",
+    "kind": "measured",
+    "verified": "Downloaded with scripts/part-08/fetch_addresses.py (kept in .work, see fetched.json for SHA-256); parsed by prepare_ipv4.py; per-registry sums agree with the NRO combined file within 2,048 addresses (timing).",
+    "definition": "One record per delegation: registry, country code of the holder, start, size, date, status, opaque holder id. 'All records in the file with the same opaque-id are registered to the same resource holder' (format README).",
+    "limitations": [
+      "The country is where the holder is registered, not where the addresses are used ('not intended ... as an authoritative statement of the location in which any specific resource may currently be in use', APNIC header).",
+      "The date is the date of the record; for a transferred range it can be the transfer date (e.g. Amazon's 3.0.0.0/9 shows 2017-12-20).",
+      "In APNIC's file, space that a National Internet Registry (JPNIC, KRNIC, CNNIC, TWNIC, IDNIC, VNNIC, IRINN) holds can appear under one holder id."
+    ],
+    "redistributable": false,
+    "license": "Free use without warranty (APNIC statement)",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "lacnic-delegated-extended-2026-12-16",
+    "title": "delegated-lacnic-extended-latest (RIR statistics exchange format, extended)",
+    "publisher": "Latin American and Caribbean Internet Addresses Registry (LACNIC)",
+    "url": "https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-extended-latest",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "every line with type ipv4 or ipv6 (not the summary lines)",
+    "values": [
+      {
+        "quantity": "IPv4 allocated or assigned (registered)",
+        "value": 180550912,
+        "unit": "addresses",
+        "note": "sum of 'allocated' and 'assigned' records; overlaps with other RIRs settled by the NRO combined file"
+      },
+      {
+        "quantity": "IPv4 allocated",
+        "value": 168282368,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 assigned",
+        "value": 12268544,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 available in the RIR's pool",
+        "value": 1792,
+        "unit": "addresses",
+        "note": "status 'available'"
+      },
+      {
+        "quantity": "IPv4 reserved by the RIR",
+        "value": 113408,
+        "unit": "addresses",
+        "note": "status 'reserved' (returned, quarantined, kept for a policy such as IXPs or IPv6 transition); for ARIN also its waiting-list space"
+      },
+      {
+        "quantity": "IPv6 registered, /32 equivalents",
+        "value": 17239.0,
+        "unit": "/32",
+        "note": "allocation, not use"
+      }
+    ],
+    "licence": "'The files are freely available for download and use on the condition that LACNIC will not be held responsible for any loss or damage arising from the use of the information contained in these reports.' (https://ftp.lacnic.net/pub/stats/lacnic/disclaimer.txt)",
+    "period": "state on 2026-12-16",
+    "scope": "the RIR's service region; country = country of the registered holder",
+    "kind": "measured",
+    "verified": "Downloaded with scripts/part-08/fetch_addresses.py (kept in .work, see fetched.json for SHA-256); parsed by prepare_ipv4.py; per-registry sums agree with the NRO combined file within 2,048 addresses (timing).",
+    "definition": "One record per delegation: registry, country code of the holder, start, size, date, status, opaque holder id. 'All records in the file with the same opaque-id are registered to the same resource holder' (format README).",
+    "limitations": [
+      "The country is where the holder is registered, not where the addresses are used ('not intended ... as an authoritative statement of the location in which any specific resource may currently be in use', APNIC header).",
+      "The date is the date of the record; for a transferred range it can be the transfer date (e.g. Amazon's 3.0.0.0/9 shows 2017-12-20).",
+      "In APNIC's file, space that a National Internet Registry (JPNIC, KRNIC, CNNIC, TWNIC, IDNIC, VNNIC, IRINN) holds can appear under one holder id."
+    ],
+    "redistributable": false,
+    "license": "Free use without warranty (LACNIC statement)",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "afrinic-delegated-extended-2026-12-16",
+    "title": "delegated-afrinic-extended-latest (RIR statistics exchange format, extended)",
+    "publisher": "African Network Information Centre (AFRINIC)",
+    "url": "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-extended-latest",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "every line with type ipv4 or ipv6 (not the summary lines)",
+    "values": [
+      {
+        "quantity": "IPv4 allocated or assigned (registered)",
+        "value": 116155648,
+        "unit": "addresses",
+        "note": "sum of 'allocated' and 'assigned' records; overlaps with other RIRs settled by the NRO combined file"
+      },
+      {
+        "quantity": "IPv4 allocated",
+        "value": 110332672,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 assigned",
+        "value": 5822976,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 available in the RIR's pool",
+        "value": 558080,
+        "unit": "addresses",
+        "note": "status 'available'"
+      },
+      {
+        "quantity": "IPv4 reserved by the RIR",
+        "value": 4536576,
+        "unit": "addresses",
+        "note": "status 'reserved' (returned, quarantined, kept for a policy such as IXPs or IPv6 transition); for ARIN also its waiting-list space"
+      },
+      {
+        "quantity": "IPv6 registered, /32 equivalents",
+        "value": 11655.1,
+        "unit": "/32",
+        "note": "allocation, not use"
+      }
+    ],
+    "licence": "'The files are freely available for download and use on the condition that AFRINIC will not be held responsible for any loss or damage arising from the use of the information contained in these reports.' (README-EXTENDED.txt, section 2)",
+    "period": "state on 2026-12-16",
+    "scope": "the RIR's service region; country = country of the registered holder",
+    "kind": "measured",
+    "verified": "Downloaded with scripts/part-08/fetch_addresses.py (kept in .work, see fetched.json for SHA-256); parsed by prepare_ipv4.py; per-registry sums agree with the NRO combined file within 2,048 addresses (timing).",
+    "definition": "One record per delegation: registry, country code of the holder, start, size, date, status, opaque holder id. 'All records in the file with the same opaque-id are registered to the same resource holder' (format README).",
+    "limitations": [
+      "The country is where the holder is registered, not where the addresses are used ('not intended ... as an authoritative statement of the location in which any specific resource may currently be in use', APNIC header).",
+      "The date is the date of the record; for a transferred range it can be the transfer date (e.g. Amazon's 3.0.0.0/9 shows 2017-12-20).",
+      "In APNIC's file, space that a National Internet Registry (JPNIC, KRNIC, CNNIC, TWNIC, IDNIC, VNNIC, IRINN) holds can appear under one holder id."
+    ],
+    "redistributable": false,
+    "license": "Free use without warranty (AFRINIC statement)",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "nro-delegated-stats-2026-12-16",
+    "title": "NRO combined delegated-extended file (nro-delegated-stats)",
+    "publisher": "Number Resource Organization (NRO)",
+    "url": "https://ftp.ripe.net/pub/stats/ripencc/nro-stats/latest/nro-delegated-stats",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-17",
+    "locator": "IPv4 lines; also files 'conflicts' and 'delegated-iana' in the same folder",
+    "values": [
+      {
+        "quantity": "IPv4 covered by the file",
+        "value": 4294967296,
+        "unit": "addresses",
+        "note": "272,690 records, no gaps, no overlaps (checked)"
+      },
+      {
+        "quantity": "IPv4 'assigned' (allocated or assigned) by the five RIRs",
+        "value": 3687708320,
+        "unit": "addresses",
+        "note": "this table: 3,687,712,672"
+      },
+      {
+        "quantity": "IPv4 held by IANA, available",
+        "value": 768,
+        "unit": "addresses",
+        "note": "160.20.241.0/24, 160.20.245.0/24, 192.47.28.0/24 (recovered space too small to share among five RIRs)"
+      },
+      {
+        "quantity": "IPv4 IANA/IETF reserved",
+        "value": 592709632,
+        "unit": "addresses",
+        "note": "special-purpose, multicast, former class E"
+      }
+    ],
+    "licence": "No licence on the file or on https://www.nro.net/about/rirs/statistics/ (page footer: '© 2026 The Number Resource Organization'). Used as a check and to settle overlaps; not shipped.",
+    "period": "state on 2026-12-16",
+    "scope": "world",
+    "kind": "measured",
+    "verified": "Downloaded; coverage of 2^32 without overlap checked in this work; used to choose between RIR records that two RIRs report for the same range (8 cases with the same date in both files, apparently inter-RIR transfers in progress).",
+    "redistributable": false,
+    "license": "No licence stated (© NRO); facts cited",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "rir-transfer-logs-2026-12-17",
+    "title": "IPv4 transfer logs of ARIN and the RIPE NCC (transfers_latest.json); APNIC transfer-apnic-latest",
+    "publisher": "ARIN; RIPE NCC; APNIC",
+    "url": "https://ftp.arin.net/pub/stats/arin/transfers/transfers_latest.json",
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "ARIN log 47,118 entries; RIPE NCC log; APNIC file fetched for completeness (not used)",
+    "values": [
+      {
+        "quantity": "GE to Amazon Technologies, 3.0.0.0/8",
+        "value": 16777216,
+        "unit": "addresses",
+        "note": "four /10s, 2017-12-20 to 2018-09-13"
+      },
+      {
+        "quantity": "MIT to Amazon Technologies, in 18.0.0.0/8",
+        "value": 16384000,
+        "unit": "addresses",
+        "note": "2017-04-18 to 2019-10-07"
+      },
+      {
+        "quantity": "Amateur Radio Digital Communications to Amazon Technologies, 44.192.0.0/10",
+        "value": 4194304,
+        "unit": "addresses",
+        "note": "2019-07-18"
+      },
+      {
+        "quantity": "Merck to Amazon (Technologies and .com), in 54/8",
+        "value": 13041664,
+        "unit": "addresses",
+        "note": "2011-12-09 to 2023-06-27"
+      },
+      {
+        "quantity": "US Postal Service to Amazon.com, in 56/8",
+        "value": 13762560,
+        "unit": "addresses",
+        "note": "2022-01-05 to 2025-04-18"
+      },
+      {
+        "quantity": "Computer Sciences Corporation to Microsoft, in 20/8",
+        "value": 15794176,
+        "unit": "addresses",
+        "note": "2017"
+      },
+      {
+        "quantity": "Halliburton to Google, in 34/8",
+        "value": 12582912,
+        "unit": "addresses",
+        "note": "2018-09-28 to 2022-05-09"
+      },
+      {
+        "quantity": "Hewlett-Packard Company to HP Enterprise, 16/8 (merger)",
+        "value": 16777216,
+        "unit": "addresses",
+        "note": "2017-06-07"
+      }
+    ],
+    "licence": "ARIN: no terms on the file. RIPE NCC: copyright statement as for its statistics (non-commercial, educational use with identification). APNIC: 'freely available for download and use' (file header). Only summed facts per /8 are shipped.",
+    "period": "2009 to 2026-12-17",
+    "scope": "transfers recorded by ARIN and the RIPE NCC (inter-RIR transfers appear in both)",
+    "kind": "measured",
+    "verified": "Downloaded; every transferred range that overlaps the /8 is summed per (from, to, type) in scripts/part-08/check_holders.py. Some ranges appear twice (inter-RIR, re-transfers), so sums can count an address twice; the values above were compared with the current RDAP holder of the same space.",
+    "redistributable": false,
+    "license": "RIR terms (ARIN none stated; RIPE NCC copyright statement; APNIC free use)",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "rir-rdap-2026-12-17",
+    "title": "RDAP lookups of IPv4 networks at ARIN, RIPE NCC, APNIC and LACNIC (no account)",
+    "publisher": "ARIN; RIPE NCC; APNIC; LACNIC",
+    "url": "https://rdap.arin.net/registry/ip/17.0.0.0/8",
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "one query per sampled record; cached in .work/part-08/addresses/rdap/; summary in data/processed/part-08/addresses/ipv4-holders.json",
+    "values": [
+      {
+        "quantity": "17.0.0.0/8 registrant",
+        "value": "Apple Inc. (APPLEC-1-Z), DIRECT ALLOCATION, registered 1990-04-16",
+        "unit": "",
+        "note": "ARIN holder record total 16,777,984 addresses"
+      },
+      {
+        "quantity": "19.0.0.0/8 registrant",
+        "value": "Ford Motor Company (FORDMO)",
+        "unit": "",
+        "note": "holder record total 17,059,328"
+      },
+      {
+        "quantity": "12.0.0.0/8 registrant",
+        "value": "AT&T Enterprises, LLC (AEL-360)",
+        "unit": "",
+        "note": "holder record total 107,344,896 (from AT&T Services by merger 2025-03-18)"
+      },
+      {
+        "quantity": "US DoD holder record",
+        "value": 300150784,
+        "unit": "addresses",
+        "note": "ARIN holder id 45fe880b...; 13 full /8s checked one by one (218,103,808) plus 8 random records; registrants DoD Network Information Center, Headquarters USAISC (Army), Navy Network Information Center, Marine Corps Cyberspace Operations Group"
+      },
+      {
+        "quantity": "Amazon, two ARIN holder records",
+        "value": 178082560,
+        "unit": "addresses",
+        "note": "AMAZO-4 (Amazon.com, Inc.) 102,036,224 and AT-88-Z (Amazon Technologies Inc.) 76,046,336; largest record + 8 random records of each checked; a lower bound (other Amazon handles such as AMAZO-47 and RIPE/APNIC holdings are not added)"
+      },
+      {
+        "quantity": "25.0.0.0/8 registrant",
+        "value": "UK Ministry of Defence (ORG-DMoD1-RIPE)",
+        "unit": "",
+        "note": "holder record total 16,785,408"
+      },
+      {
+        "quantity": "53.0.0.0/8 registrant",
+        "value": "Mercedes-Benz Group AG (ORG-DA474-RIPE)",
+        "unit": "",
+        "note": "holder record total 16,842,752"
+      }
+    ],
+    "licence": "ARIN RDAP answers: 'By using the ARIN RDAP/Whois service, you are agreeing to the RDAP/Whois Terms of Use' — use for 'Internet operational or technical research purposes'; no republishing of the Whois database. Only a few holder names and network handles are shipped as facts; the raw answers stay in .work. RIPE NCC RDAP: RIPE Database terms. APNIC/LACNIC: no terms shown in the answers.",
+    "period": "2026-12-17",
+    "scope": "selected networks",
+    "kind": "measured",
+    "verified": "Each holder named only if every sampled record returned the same registrant (or, for the two named organisations, a registrant from the listed set). APNIC answers often lack a registrant entity (space under a National Internet Registry); those holders are not named.",
+    "redistributable": false,
+    "license": "RIR Whois/RDAP terms of use; facts cited",
+    "verifiedBy": "sampled RDAP records"
+  },
+  {
+    "id": "nro-2011-ipv4-free-pool-depleted",
+    "title": "Free Pool of IPv4 Address Space Depleted",
+    "publisher": "NRO",
+    "url": "https://www.nro.net/ipv4-free-pool-depleted/",
+    "published": "2011-02-03",
+    "retrieved": "2026-12-17",
+    "locator": "press release",
+    "values": [
+      {
+        "quantity": "IANA free pool depleted",
+        "value": "2011-02-03",
+        "unit": "date",
+        "note": "'the free pool of available IPv4 addresses is now fully depleted'; last five /8s, one to each RIR"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2011-02-03",
+    "scope": "world (IANA)",
+    "kind": "measured",
+    "verified": "Page read on 2026-12-17.",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "apnic-2011-final-8",
+    "title": "APNIC IPv4 Address Pool Reaches Final /8",
+    "publisher": "APNIC",
+    "url": "https://conference.apnic.net/news-archives/2011/final-8/",
+    "published": "2011-04-15",
+    "retrieved": "2026-12-17",
+    "locator": "announcement",
+    "values": [
+      {
+        "quantity": "APNIC reaches its final /8 (103/8)",
+        "value": "2011-04-15",
+        "unit": "date",
+        "note": "'As of Friday, 15 April 2011, the APNIC Final /8 policy is in effect'; at most a /22 per account holder"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2011-04-15",
+    "scope": "Asia Pacific",
+    "kind": "measured",
+    "verified": "Page read on 2026-12-17; also on apnic-announce.",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ripencc-2012-last-8",
+    "title": "RIPE NCC Begins to Allocate IPv4 Address Space From the Last /8",
+    "publisher": "RIPE NCC",
+    "url": "https://www.ripe.net/ripe/mail/archives/ncc-announce/2012-September/000615.html",
+    "published": "2012-09-14",
+    "retrieved": "2026-12-17",
+    "locator": "ncc-announce message",
+    "values": [
+      {
+        "quantity": "RIPE NCC starts allocating from its last /8",
+        "value": "2012-09-14",
+        "unit": "date",
+        "note": "one /22 (1,024 addresses) per LIR, only with an IPv6 allocation"
+      }
+    ],
+    "licence": "No licence in the file. RIPE NCC copyright statement (https://www.ripe.net/about-us/legal/copyright-statement/): RIPE NCC Materials 'may be used for private purposes, for public non-commercial purpose, for research, for educational or demonstration purposes, provided the RIPE NCC Materials are not modified and are properly identified as RIPE NCC documents.'",
+    "period": "2012-09-14",
+    "scope": "Europe, Middle East, parts of Central Asia",
+    "kind": "measured",
+    "verified": "Message read on 2026-12-17. The RIPE NCC run-out page's table gives 15/09/2012.",
+    "redistributable": false,
+    "license": "RIPE NCC copyright statement; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ripencc-2019-run-out",
+    "title": "The RIPE NCC has run out of IPv4 Addresses",
+    "publisher": "RIPE NCC",
+    "url": "https://www.ripe.net/ripe/mail/archives/ncc-announce/2019-November/001380.html",
+    "published": "2019-11-25",
+    "retrieved": "2026-12-17",
+    "locator": "ncc-announce message",
+    "values": [
+      {
+        "quantity": "RIPE NCC makes its final /22 allocation",
+        "value": "2019-11-25",
+        "unit": "date",
+        "note": "'Today, at 15:35 UTC+1 on 25 November 2019, we made our final /22 IPv4 allocation'; afterwards a waiting list for one /24 per new LIR"
+      }
+    ],
+    "licence": "No licence in the file. RIPE NCC copyright statement (https://www.ripe.net/about-us/legal/copyright-statement/): RIPE NCC Materials 'may be used for private purposes, for public non-commercial purpose, for research, for educational or demonstration purposes, provided the RIPE NCC Materials are not modified and are properly identified as RIPE NCC documents.'",
+    "period": "2019-11-25",
+    "scope": "RIPE NCC region",
+    "kind": "measured",
+    "verified": "Message read on 2026-12-17; matches https://www.ripe.net/manage-ips-and-asns/ipv4/ipv4-run-out/.",
+    "redistributable": false,
+    "license": "RIPE NCC copyright statement; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "lacnic-2014-last-10",
+    "title": "LACNIC Enters IPv4 Exhaustion Phase",
+    "publisher": "NRO (announcement of LACNIC)",
+    "url": "https://www.nro.net/lacnic-enters-ipv4-exhaustion-phase",
+    "published": "2014-06-11",
+    "retrieved": "2026-12-17",
+    "locator": "news item",
+    "values": [
+      {
+        "quantity": "LACNIC reaches its last /10",
+        "value": "2014-06-10",
+        "unit": "date",
+        "note": "'IPv4 can now be considered exhausted in its service region'; the /10 split into two /11s, the second for new entrants"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2014-06-10",
+    "scope": "Latin America and the Caribbean",
+    "kind": "measured",
+    "verified": "Page read on 2026-12-17. LACNIC's own phase page needs JavaScript and could not be read.",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "lacnic-2020-last-block",
+    "title": "IPv4 Exhaustion: LACNIC Has Assigned the Last Remaining Address Block",
+    "publisher": "LACNIC",
+    "url": "https://blog.lacnic.net/en/wp-json/wp/v2/posts/13745",
+    "published": "2020-08-28",
+    "retrieved": "2026-12-17",
+    "locator": "blog post (WordPress API copy); and post 14017 of 2020-10-07",
+    "values": [
+      {
+        "quantity": "Final phase (phase 3) triggered",
+        "value": "2017-02",
+        "unit": "month",
+        "note": "'This final phase of IPv4 exhaustion was triggered in February 2017'"
+      },
+      {
+        "quantity": "Last available block reserved",
+        "value": "2020-08-19",
+        "unit": "date",
+        "note": "post 14017: the last block for phase 3 was reserved on 'August 19th'; post 13745 dated 2020-08-28"
+      },
+      {
+        "quantity": "Addresses assigned in the final phase",
+        "value": "more than 5.6 million",
+        "unit": "addresses",
+        "note": "quoted"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2017-02 to 2020-08-19",
+    "scope": "LACNIC region",
+    "kind": "measured",
+    "verified": "Both posts read through the WordPress JSON API on 2026-12-17 (the HTML pages need JavaScript).",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "arin-2015-free-pool-zero",
+    "title": "ARIN IPv4 Free Pool Reaches Zero",
+    "publisher": "ARIN",
+    "url": "https://www.arin.net/vault/announcements/20150924/",
+    "published": "2015-09-24",
+    "retrieved": "2026-12-17",
+    "locator": "announcement",
+    "values": [
+      {
+        "quantity": "ARIN issues the final IPv4 addresses of its free pool",
+        "value": "2015-09-24",
+        "unit": "date",
+        "note": "'On 24 September 2015, ARIN issued the final IPv4 addresses in its free pool.' Later requests: waiting list or transfer market"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2015-09-24",
+    "scope": "ARIN region (United States, Canada, parts of the Caribbean, Antarctica)",
+    "kind": "measured",
+    "verified": "Page read on 2026-12-17.",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "afrinic-ipv4-exhaustion-page",
+    "title": "AFRINIC IPv4 Exhaustion",
+    "publisher": "AFRINIC",
+    "url": "https://afrinic.net/exhaustion",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "page 'Current IPv4 Exhaustion Phase: Phase 2'",
+    "values": [
+      {
+        "quantity": "Exhaustion phase 1 began",
+        "value": "2017-03-31",
+        "unit": "date",
+        "note": "'This phase started on the 31st of March 2017.'"
+      },
+      {
+        "quantity": "Exhaustion phase 2 began",
+        "value": "2020-01-13",
+        "unit": "date",
+        "note": "starts when no more than one /11 of non-reserved space is left in the final /8; /24 minimum, /22 maximum per request"
+      },
+      {
+        "quantity": "Current phase",
+        "value": "Phase 2",
+        "unit": "",
+        "note": "on 2026-12-17"
+      },
+      {
+        "quantity": "IPv4 available at AFRINIC",
+        "value": 558080,
+        "unit": "addresses",
+        "note": "from the delegated file of 2026-12-16, not from this page"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2017-03-31 to 2026-12-17",
+    "scope": "Africa",
+    "kind": "measured",
+    "verified": "Page read on 2026-12-17; the announcement URL of 2020-01-13 answered 404.",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "huston-ip-addresses-2025",
+    "title": "IP addresses through 2025",
+    "publisher": "APNIC Blog (Geoff Huston)",
+    "url": "https://blog.apnic.net/2026/01/20/ip-addresses-through-2025/",
+    "published": "2026-01-20",
+    "retrieved": "2026-12-17",
+    "locator": "Tables 1, 3, 4, 5, 9 and text",
+    "values": [
+      {
+        "quantity": "IPv4 allocated or assigned, end of 2025",
+        "value": 3.687,
+        "unit": "billion addresses",
+        "note": "Table 1; this work counts 3,687,712,672 on 2026-12-16"
+      },
+      {
+        "quantity": "IPv4 address span advertised in BGP (root prefixes), January 2026",
+        "value": 3106.37,
+        "unit": "million addresses",
+        "note": "Table 9; one routing view (APNIC's)"
+      },
+      {
+        "quantity": "Share of allocated or assigned IPv4 advertised",
+        "value": 85,
+        "unit": "percent",
+        "note": "'85% of allocated or assigned IPv4 addresses are advertised'; 'unadvertised ... 16%'"
+      },
+      {
+        "quantity": "IPv4 transferred within the RIR system in 2025",
+        "value": 33.4,
+        "unit": "million addresses",
+        "note": "Table 5; 5,619 transfers (Table 4)"
+      },
+      {
+        "quantity": "Mean price, last 40 days to 10 January 2026",
+        "value": 22,
+        "unit": "USD per address",
+        "note": "'a low of USD 9 per address (for a /14) and a mean of USD 22'"
+      },
+      {
+        "quantity": "IPv6 advertised, start of 2026",
+        "value": 160000,
+        "unit": "/32 equivalents (about)",
+        "note": "'about 160,000 /32s'"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "2025 (and January 2026)",
+    "scope": "world",
+    "kind": "measured",
+    "verified": "Read on 2026-12-17 with a tool that extracted the tables; Table 9 rows copied verbatim. The share 85 is the author's rounding (3,106.37 / 3,687 = 84.2 percent).",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "iana-ipv6-address-space",
+    "title": "IANA Internet Protocol Version 6 Address Space; IPv6 Global Unicast Address Assignments; IPv6 Special-Purpose Address Registry",
+    "publisher": "IANA",
+    "url": "https://www.iana.org/assignments/ipv6-address-space/ipv6-address-space-1.csv",
+    "published": "2025-10-23",
+    "retrieved": "2026-12-17",
+    "locator": "three CSV exports (unicast assignments updated 2025-10-10, special-purpose 2025-10-09)",
+    "values": [
+      {
+        "quantity": "IPv6 addresses",
+        "value": "340282366920938463463374607431768211456",
+        "unit": "addresses",
+        "note": "2^128, exact"
+      },
+      {
+        "quantity": "Global unicast space 2000::/3",
+        "value": "42535295865117307932921825928971026432",
+        "unit": "addresses",
+        "note": "2^125; IANA assigns only from here"
+      },
+      {
+        "quantity": "Given by IANA to the five RIRs",
+        "value": 8445440,
+        "unit": "/32 equivalents",
+        "note": "0.197 percent of all IPv6"
+      }
+    ],
+    "licence": "CC0 1.0. IANA licensing terms: 'IANA and IETF intend that the Protocol Registries may be freely used by any party for any purpose' and the registries are 'subject to the Creative Commons CC0 1.0 dedication' (https://www.iana.org/help/licensing-terms).",
+    "period": "registries as of 2025-10",
+    "scope": "world",
+    "kind": "measured",
+    "verified": "Downloaded and parsed by scripts/part-08/prepare_ipv6.py; raw copies in data/raw/part-08/addresses/.",
+    "redistributable": true,
+    "license": "CC0 1.0",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "hwc-ipv6-scale",
+    "title": "Exact sizes of IPv6 prefixes (calculation)",
+    "publisher": "How We Connect",
+    "url": null,
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "data/processed/part-08/addresses/ipv6-scale.json",
+    "values": [
+      {
+        "quantity": "2^128",
+        "value": "340282366920938463463374607431768211456",
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "IPv4 spaces in IPv6 (2^96)",
+        "value": "79228162514264337593543950336",
+        "unit": "IPv4 spaces",
+        "note": "2^128 / 2^32"
+      },
+      {
+        "quantity": "Addresses in a /96",
+        "value": "4294967296",
+        "unit": "addresses",
+        "note": "= the whole IPv4 space"
+      },
+      {
+        "quantity": "Addresses in a /64",
+        "value": "18446744073709551616",
+        "unit": "addresses",
+        "note": "2^64 = 2^32 IPv4 spaces"
+      },
+      {
+        "quantity": "IPv6 registered by the RIRs",
+        "value": 498259,
+        "unit": "/32 equivalents",
+        "note": "0.0116 percent of all IPv6 (sum of the five delegated files)"
+      }
+    ],
+    "licence": "Calculation by this project.",
+    "period": "",
+    "scope": "mathematics",
+    "kind": "calculated",
+    "verified": "Python integers; asserted in the script (2^128 string, 2^64 / 2^32 = 2^32, /96 = 2^32).",
+    "redistributable": true,
+    "license": "Ours",
+    "verifiedBy": "calculated"
+  },
+  {
+    "id": "apnic-labs-ipv6-2026-11-15",
+    "title": "IPv6 Measurement Maps, IPv6 capable rate by economy, 30-day window to 15 November 2026",
+    "publisher": "APNIC Labs",
+    "url": "https://stats.labs.apnic.net/ipv6/?s=IPv6+Capable&d=15%2F11%2F2026&w=30&t=Auto",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "table 'CC, Country, IPv6 Capable, IPv6 Preferred, Samples' embedded in the page; window 17/10/2026 to 15/11/2026",
+    "values": [
+      {
+        "quantity": "World, IPv6 capable",
+        "value": 44.41,
+        "unit": "percent of tested users",
+        "note": "958,116,646 samples"
+      },
+      {
+        "quantity": "World, IPv6 preferred",
+        "value": 40.8,
+        "unit": "percent of tested users",
+        "note": ""
+      },
+      {
+        "quantity": "France, capable",
+        "value": 84.66,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "India, capable",
+        "value": 76.99,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "United States, capable",
+        "value": 65.68,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "Japan, capable",
+        "value": 63.87,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "Taiwan, capable",
+        "value": 62.4,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "China, capable",
+        "value": 49.06,
+        "unit": "percent",
+        "note": "before the sample break of 19 November"
+      },
+      {
+        "quantity": "Nigeria, capable",
+        "value": 6.92,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "Ethiopia, capable",
+        "value": 0.42,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "Economies in the table",
+        "value": 236,
+        "unit": "economies",
+        "note": "18 with fewer than 10,000 samples"
+      }
+    ],
+    "licence": "'(C) APNIC Pty/Ltd. re-use with attribution permitted' (header of every data file); 'The IPv6 data is made available on the usual hold harmless basis with attribution.' (https://data1.labs.apnic.net/ipv6-data-format.html)",
+    "period": "2026-10-17 to 2026-11-15",
+    "scope": "236 economies and the world, users reached by online ads, weighted by economy",
+    "kind": "measured",
+    "verified": "Page saved (.work/part-08/ipv6/apnic-ipv6-page-2026-11-15/); the page's value equals the sum of 'capable' over the sum of 'seen' in APNIC's daily JSON series for the same days (checked for IN, TW, US, CN, FR, BR, NG within 0.4 points).",
+    "definition": "IPv6 capable: share of tested users whose browser fetched an object reachable only over IPv6. IPv6 preferred: share that used IPv6 to fetch an object reachable over both. Measured with scripts in online advertisements; per-economy counts weighted by APNIC's estimate of Internet users.",
+    "limitations": [
+      "Users who see the ads, not all people and not traffic.",
+      "Small samples in some economies (Russia 58,566 in 30 days; 18 economies under 10,000).",
+      "Not the same measure as Google's share of users reaching Google over IPv6, or Cloudflare's share of IPv6 requests."
+    ],
+    "redistributable": true,
+    "license": "© APNIC, re-use with attribution permitted",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "apnic-labs-ipv6-2026-12-15",
+    "title": "IPv6 Measurement Maps, 30-day window to 15 December 2026 (default page)",
+    "publisher": "APNIC Labs",
+    "url": "https://stats.labs.apnic.net/ipv6",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "same table, window 16/11/2026 to 15/12/2026",
+    "values": [
+      {
+        "quantity": "World, IPv6 capable",
+        "value": 42.47,
+        "unit": "percent",
+        "note": "lower than the window before, mostly because of the Chinese sample"
+      },
+      {
+        "quantity": "China, capable",
+        "value": 20.76,
+        "unit": "percent",
+        "note": "sample break: about 4 percent from 19 November to 4 December with over 1 million samples a day, then about 54 percent with about 100,000 a day"
+      },
+      {
+        "quantity": "Economies changing by 10 points or more against the earlier window",
+        "value": "CN, LI, PR",
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "licence": "'(C) APNIC Pty/Ltd. re-use with attribution permitted' (header of every data file); 'The IPv6 data is made available on the usual hold harmless basis with attribution.' (https://data1.labs.apnic.net/ipv6-data-format.html)",
+    "period": "2026-11-16 to 2026-12-15",
+    "scope": "as above",
+    "kind": "measured",
+    "verified": "Page saved; compared row by row with the earlier window in prepare_ipv6.py.",
+    "redistributable": true,
+    "license": "© APNIC, re-use with attribution permitted",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "apnic-labs-ipv6-series",
+    "title": "APNIC Labs IPv6 data as JSON: world (v6region/XA) and economies IN, TW, US, CN, FR, BR, NG (v6economy)",
+    "publisher": "APNIC Labs",
+    "url": "https://data1.labs.apnic.net/v6stats/v6region/XA.json",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "daily series 2013-10-07 to 2026-12-15, field '30' (30-day smoothing)",
+    "values": [
+      {
+        "quantity": "World capable, 1 January 2014",
+        "value": 1.86,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "World capable, 1 January 2020",
+        "value": 24.45,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "World capable, 1 January 2026",
+        "value": 42.84,
+        "unit": "percent",
+        "note": ""
+      },
+      {
+        "quantity": "World capable, 15 November 2026",
+        "value": 44.59,
+        "unit": "percent",
+        "note": "30-day smoothing of the file; the page gives 44.41 for the same window (other averaging)"
+      }
+    ],
+    "licence": "'(C) APNIC Pty/Ltd. re-use with attribution permitted' (header of every data file); 'The IPv6 data is made available on the usual hold harmless basis with attribution.' (https://data1.labs.apnic.net/ipv6-data-format.html)",
+    "period": "2013-10-07 to 2026-12-15",
+    "scope": "world and seven economies",
+    "kind": "measured",
+    "verified": "Downloaded (about 4 MB each, kept in .work); documented at https://data1.labs.apnic.net/ipv6-data-format.html.",
+    "redistributable": true,
+    "license": "© APNIC, re-use with attribution permitted",
+    "verifiedBy": "downloaded and parsed"
+  },
+  {
+    "id": "apnic-ipv6-method-2025",
+    "title": "How we measure: IPv6",
+    "publisher": "APNIC Blog (Geoff Huston)",
+    "url": "https://blog.apnic.net/2025/11/14/how-we-measure-ipv6/",
+    "published": "2025-11-14",
+    "retrieved": "2026-12-17",
+    "locator": "whole post",
+    "values": [
+      {
+        "quantity": "Ad impressions per day",
+        "value": "25 to 30 million",
+        "unit": "impressions",
+        "note": "daily since 2012"
+      }
+    ],
+    "licence": "All rights reserved by the publisher. Facts and short quotations with a link only.",
+    "period": "",
+    "scope": "method",
+    "kind": "measured",
+    "verified": "Read on 2026-12-17.",
+    "redistributable": false,
+    "license": "All rights reserved; facts cited",
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "hwc-ipv4-partition-2026-12-16",
+    "title": "The IPv4 space as one table of ranges (calculation)",
+    "publisher": "How We Connect",
+    "url": null,
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "data/processed/part-08/addresses/ipv4-summary.json, ipv4-ranges.csv, ipv4-countries.csv",
+    "values": [
+      {
+        "quantity": "IPv4 addresses",
+        "value": 4294967296,
+        "unit": "addresses",
+        "note": "2^32; the table covers it exactly once (checked)"
+      },
+      {
+        "quantity": "Registered (allocated or assigned by an RIR)",
+        "value": 3687712672,
+        "unit": "addresses",
+        "note": "85.86 percent"
+      },
+      {
+        "quantity": "Special-purpose, multicast and reserved (not public unicast)",
+        "value": 592709632,
+        "unit": "addresses",
+        "note": "13.80 percent"
+      },
+      {
+        "quantity": "Multicast 224/4",
+        "value": 268435456,
+        "unit": "addresses",
+        "note": "6.25 percent"
+      },
+      {
+        "quantity": "Former class E 240/4 including broadcast",
+        "value": 268435456,
+        "unit": "addresses",
+        "note": "6.25 percent"
+      },
+      {
+        "quantity": "Held by the RIRs, available",
+        "value": 3413056,
+        "unit": "addresses",
+        "note": "APNIC 2,850,624; AFRINIC 558,080; RIPE NCC 2,560; LACNIC 1,792; ARIN 0"
+      },
+      {
+        "quantity": "Held by the RIRs, reserved",
+        "value": 11131168,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Economies with registered IPv4",
+        "value": 239,
+        "unit": "economies",
+        "note": ""
+      },
+      {
+        "quantity": "United States, registered",
+        "value": 1607180192,
+        "unit": "addresses",
+        "note": "43.6 percent of registered"
+      },
+      {
+        "quantity": "China, registered",
+        "value": 342984960,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Japan, registered",
+        "value": 188719424,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Taiwan, registered",
+        "value": 35744000,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "Nigeria, registered",
+        "value": 3216384,
+        "unit": "addresses",
+        "note": ""
+      },
+      {
+        "quantity": "World, registered per person",
+        "value": 0.444,
+        "unit": "addresses per person",
+        "note": "population 2026, UN WPP 2024 [un-wpp-2024-countries]"
+      },
+      {
+        "quantity": "Economies with less registered IPv4 than Apple's holder record (16,777,984)",
+        "value": 212,
+        "unit": "economies",
+        "note": "together 3.23 billion people (2026)"
+      }
+    ],
+    "licence": "Calculation by this project from the records above.",
+    "period": "2026-12-16",
+    "scope": "world",
+    "kind": "calculated",
+    "verified": "scripts/part-08/prepare_ipv4.py; per-registry sums compared with the NRO combined file (differences of at most 2,048 addresses, files of different hours).",
+    "redistributable": true,
+    "license": "Ours (from the RIR and IANA records above)",
+    "verifiedBy": "calculated"
+  }
+]

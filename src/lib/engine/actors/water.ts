@@ -19,6 +19,7 @@ import {
 	LinearMipmapLinearFilter,
 	Mesh,
 	NearestFilter,
+	OneFactor,
 	OneMinusSrcAlphaFactor,
 	Points,
 	RedFormat,
@@ -31,9 +32,9 @@ import {
 	Vector4
 } from 'three';
 import { SEAWARD, WAY, type Way } from '../../ocean/way';
-import { clamp, DEG, smoothstep } from '../../world/math';
+import { clamp, DEG, lerp, smoothstep } from '../../world/math';
 import type { TierSpec } from '../quality';
-import { EVENED, type Sea, setRays, WATER, type WaterUniforms } from '../shaders/water';
+import { EVENED, SEA_SHIFT, type Sea, setRays, SURF, WATER, type WaterUniforms } from '../shaders/water';
 import { setWaves, type Swell, WAVES, waveUniforms } from '../shaders/waves';
 import type { View } from '../view';
 import { DISSOLVE } from './cutaway';
@@ -43,9 +44,9 @@ import { POLAR, PolarGrid } from './polar';
 export const COAST_SEA: Readonly<Swell> = { height: 0.34, length: 11, toward: SEAWARD + 168 };
 
 const DETAIL = {
-	high: { rings: 98, spokes: 104, dust: 420 },
-	medium: { rings: 64, spokes: 72, dust: 260 },
-	low: { rings: 42, spokes: 46, dust: 120 }
+	high: { rings: 98, spokes: 104, dust: 420, more: 3600 },
+	medium: { rings: 64, spokes: 72, dust: 260, more: 2000 },
+	low: { rings: 42, spokes: 46, dust: 120, more: 800 }
 } as const;
 
 /** Deeper than this the crossing of the surface is over, in metres of the camera from the still water. */
@@ -84,7 +85,7 @@ export class Water {
 		this.#surface.renderOrder = 5;
 		this.#line = new Mesh(strip(level.spokes), lineMaterial(uniforms));
 		this.#line.renderOrder = 20;
-		this.#dust = new Points(specks(level.dust), dustMaterial(uniforms));
+		this.#dust = new Points(specks(level.dust, level.more), dustMaterial(uniforms));
 		this.#dust.renderOrder = 10;
 		for (const part of [this.#body, this.#surface, this.#line, this.#dust]) {
 			part.frustumCulled = false;
@@ -114,12 +115,16 @@ export class Water {
 		u.uRayUp.value.copy(rays.up);
 		// The glass in front of the lens is a pane of some decimetres, so that the line of the water
 		// takes a moment to pass over it.
-		u.uLens.value = Math.max(view.near.near * view.nearUnit, 0.06 * view.dist);
+		u.uLens.value = Math.max(view.near.near * view.nearUnit, 0.1 * view.dist);
 
 		const [sin, cos] = [Math.sin(SEAWARD * DEG), Math.cos(SEAWARD * DEG)];
 		u.uCompass.value.set(sin, cos);
-		setWaves(u, this.swell, sin * eye.x + cos * eye.z, -cos * eye.x + sin * eye.z, time);
+		// The sea is calm at the moment when the eye goes through it, so that one line rises over the picture.
+		const swell = { ...this.swell };
+		if (sea.cut < 0.5) swell.height *= lerp(0.2, 1, smoothstep(0.1, 1.6, Math.abs(eye.y)));
+		setWaves(u, swell, sin * eye.x + cos * eye.z, -cos * eye.x + sin * eye.z, time);
 		u.uShoreAt.value = (eye.x - SHORE.from) / SHORE.step;
+		u.uStand.value.set(eye.x, eye.z);
 		const part = (v: number) => v - Math.floor(v);
 		const [one, two] = RIPPLES.sizes;
 		u.uRipplesAt.value.set(
@@ -137,6 +142,8 @@ export class Water {
 
 		// The surface is not drawn where it cannot be told from the water any more.
 		const height = Math.max(Math.abs(eye.y), 0.05);
+		// In a trough, or under a crest, the surface is nearer to the eye than the still water.
+		const nearest = Math.max(height - 0.75 * swell.height, Math.min(height, 0.03));
 		const below = eye.y < 0;
 		const faint = height * this.#sea.uSightUp.value.z > 7;
 		this.#surface.visible =
@@ -147,22 +154,26 @@ export class Water {
 				below
 					? { middle: flip(rays.middle, _a), across: flip(rays.across, _b), up: flip(rays.up, _c) }
 					: rays,
-				() => height,
+				() => nearest,
 				below ? clamp(height * 200, 60, 1200) : Math.max(view.dist * 14, height * 400, 600)
 			);
 		u.uSector.value.copy(this.#grid.sector);
 
-		const dust = sea.dust * smoothstep(0.1, 1.2, -eye.y);
+		const dust = sea.dust * smoothstep(0.1, 0.8, -eye.y);
 		this.#dust.visible = dust > 0.01 && sea.paper < 0.9;
-		const d = view.dist;
+		// In the dark, above the reach of the lamp, they are all there is to see: those near the camera.
+		const dark = smoothstep(120, 500, -eye.y) * (1 - smoothstep(0.1, 0.6, sea.lamp));
+		u.uNight.value = dark;
+		const d = Math.exp(lerp(Math.log(view.dist), Math.log(16), dark));
+		const [along, down] = [adrift(eye.x, this.way.drawn), adrift(-eye.y, -this.way.bed(this.way.drawn))];
 		// Each box serves pictures of about its own size.
 		const near = (box: number) => Math.exp(-((Math.log(d / (box * 0.9)) / 0.95) ** 2));
 		u.uDust.value.set(near(BOXES[0]), near(BOXES[1]), near(BOXES[2])).multiplyScalar(dust);
 		BOXES.forEach((box, i) =>
 			u.uDustAt.value[i]!.set(
-				eye.x / box - Math.floor(eye.x / box),
-				(eye.y + time * 0.011) / box - Math.floor((eye.y + time * 0.011) / box),
-				(eye.z - time * 0.02) / box - Math.floor((eye.z - time * 0.02) / box)
+				part(along / box),
+				part((time * 0.011 - down) / box),
+				part((eye.z - time * 0.02) / box)
 			)
 		);
 		u.uPoint.value = view.dpr;
@@ -180,13 +191,21 @@ export class Water {
 	}
 }
 
+/**
+ * Metres by which the particles pass the camera. At both ends of the way they stand still in the water.
+ * Between them the camera covers kilometres in a second; there they go by as slowly as the eye can follow.
+ */
+const adrift = (at: number, whole: number): number =>
+	DRIFT * (Math.asinh(at / DRIFT) - Math.asinh((whole - at) / DRIFT));
+const DRIFT = 14;
+
 const _a = new Vector3();
 const _b = new Vector3();
 const _c = new Vector3();
 const flip = (v: Vector3, out: Vector3) => out.set(v.x, -v.y, v.z);
 
 /** Samples of the ground on both sides of the waterline, in metres of the way. */
-const SHORE = { from: -260, step: 3, count: 512 } as const;
+const SHORE = { from: -260, step: 3, count: 960 } as const;
 
 function shoreOf(way: Way): DataTexture {
 	const data = new Float32Array(SHORE.count);
@@ -246,10 +265,14 @@ const ownUniforms = (grid: PolarGrid, shore: DataTexture) => ({
 	uRayAcross: { value: new Vector3() },
 	uRayUp: { value: new Vector3() },
 	uLens: { value: 0.1 },
+	/** How far only the particles near the camera can be seen. */
+	uNight: { value: 0 },
 	uCompass: { value: new Vector2(1, 0) },
 	/** Heights of the ground near the coast, and where the camera is in them. */
 	uShore: { value: shore },
 	uShoreAt: { value: 0 },
+	/** Where the camera is, along the way and across it. */
+	uStand: { value: new Vector2() },
 	uRipples: { value: ripplesOf(8) },
 	uRipplesAt: { value: new Vector4() },
 	uTime: { value: 0 },
@@ -267,16 +290,18 @@ ${WAVES}
 uniform vec2 uCompass;
 uniform highp sampler2D uShore;
 uniform float uShoreAt;
-/** Depth of the still water at a distance along the way from the camera; below 0 is land. */
-float stillAt(float dx) {
-	float at = clamp(uShoreAt + dx / ${SHORE.step.toFixed(1)}, 0.0, ${(SHORE.count - 1.001).toFixed(3)});
+uniform vec2 uStand;
+${SEA_SHIFT}
+/** Depth of the still water at a place given from the camera; below 0 is land. */
+float stillAt(vec2 d) {
+	float at = clamp(uShoreAt + (d.x + seaShift(uStand.x + d.x, uStand.y + d.y)) / ${SHORE.step.toFixed(1)}, 0.0, ${(SHORE.count - 1.001).toFixed(3)});
 	int i = int(at);
 	return -mix(texelFetch(uShore, ivec2(i, 0), 0).r, texelFetch(uShore, ivec2(i + 1, 0), 0).r, at - float(i));
 }
 vec3 swellAt(vec2 d, float grain, out float lost) {
 	vec3 w = waveAt(vec2(uCompass.x * d.x + uCompass.y * d.y, -uCompass.y * d.x + uCompass.x * d.y), grain, lost);
 	w = vec3(w.x, uCompass.x * w.y - uCompass.y * w.z, uCompass.y * w.y + uCompass.x * w.z);
-	float share = waveShare(stillAt(d.x));
+	float share = waveShare(stillAt(d));
 	lost *= share * share;
 	return w * share;
 }
@@ -322,6 +347,9 @@ function bodyMaterial(uniforms: Uniforms): ShaderMaterial {
 		blending: CustomBlending,
 		blendSrc: SrcAlphaFactor,
 		blendDst: OneMinusSrcAlphaFactor,
+		// The picture itself stays opaque, or the page behind the canvas would shine through.
+		blendSrcAlpha: OneFactor,
+		blendDstAlpha: OneMinusSrcAlphaFactor,
 		vertexShader: /* glsl */ `
 			${LENS}
 			varying vec3 vRay;
@@ -336,8 +364,13 @@ function bodyMaterial(uniforms: Uniforms): ShaderMaterial {
 			uniform float uLens, uCrossing;
 			varying vec3 vRay;
 			void main() {
+				if (uPaperShare > 0.999) {
+					gl_FragColor = vec4(evened(toScreen(uPaper)), uPresence);
+					return;
+				}
 				vec3 ray = normalize(vRay);
 				vec2 w = wetPart(ray, 1e5);
+				bool skims = false;
 				if (uCrossing > 0.5) {
 					// vRay has the length 1 along the view, so this is the point of the lens behind the pixel.
 					vec3 lens = vRay * uLens;
@@ -345,17 +378,38 @@ function bodyMaterial(uniforms: Uniforms): ShaderMaterial {
 					bool wet = uEye.y + lens.y < swellAt(lens.xz, 0.0, lost).x;
 					if (wet) w = vec2(0.0, ray.y > 0.0 ? min(1e5, max(-uEye.y, 0.2) / ray.y) : 1e5);
 					else if (ray.y >= 0.0) discard;
+					// In the trough of a wave the eye is in the air, also a little below the level of the sea.
+					else {
+						w = vec2(max(uEye.y, 0.06) / -ray.y, 1e5);
+						skims = true;
+					}
 				}
 				// Between the end of the surface and the horizon there is only water.
 				if (w.x <= 0.0 && uBlock.z <= 0.0 && abs(ray.y) < 0.012) w.y = 1e5;
-				if (w.y <= w.x) discard;
+				if (w.y <= w.x) {
+					if (uBlock.z <= 0.0) discard;
+					// The opened block stands on paper, which covers the map as far as one can see.
+					gl_FragColor = vec4(evened(toScreen(uPaper)), uPresence);
+					return;
+				}
 				vec3 color = waterBeyond(ray, w.x, w.y);
 				if (uLamp.w > 0.0) color += lampHaze(ray * 1e5, vec3(0.0));
 				// Seen flat from the air, the sea is only a mirror of the sky.
-				if (w.x > 0.0 && abs(uEye.y + ray.y * w.x) < 0.01 + 1e-3 * w.x) color = mix(color, skyOn(vec3(ray.x, -ray.y, ray.z)) * 1.2, 1.0 - smoothstep(0.0, 0.05, -ray.y));
-				float paper = max(paperAt(ray * uMiddle.w), beyondBlock(ray * w.x));
-				// Under the land of the opened block there is no sea.
-				if (uBlock.z > 0.0 && uEye.x + ray.x * w.x < 0.0) paper = 1.0;
+				if (skims || (w.x > 0.0 && abs(uEye.y + ray.y * w.x) < 0.01 + 1e-3 * w.x)) color = mix(color, skyOn(vec3(ray.x, -ray.y, ray.z)) * 1.2, 1.0 - smoothstep(0.0, 0.05, -ray.y));
+				vec3 enters = ray * w.x;
+				// The far water becomes paper with the far ground in front of it, or a white band would show between them.
+				float paper = max(paperAt(uBlock.z > 0.0 ? enters : ray * w.y), beyondBlock(enters));
+				if (w.x > 0.0) paper = max(paper, hazeAt(w.x));
+				if (uBlock.z > 0.0) {
+					// Under the land of the opened block there is no sea.
+					if (uEye.x + enters.x + seaShift(uEye.x + enters.x, uEye.z + enters.z) < 0.0 || -(uEye.y + enters.y) > stillAt(enters.xz) + 60.0) paper = 1.0;
+					// The edge at which the sea is cut.
+					float depth = -(uEye.y + enters.y), pixel = uPixel * w.x;
+					if (uEye.z + enters.z > uCut - pixel) color *= 1.0 - 0.5 * (1.0 - smoothstep(0.7, 1.8, depth / pixel));
+				} else if (w.x > 0.0 && uEye.x + enters.x + seaShift(uEye.x + enters.x, uEye.z + enters.z) < -14.0) {
+					// Behind the beach is land. Through a joint between two pieces of ground no sea shines.
+					color = vec3(0.50, 0.48, 0.40);
+				}
 				gl_FragColor = vec4(evened(mix(toScreen(color), toScreen(uPaper), paper)), uPresence);
 			}`
 	});
@@ -383,6 +437,7 @@ function surfaceMaterial(uniforms: Uniforms): ShaderMaterial {
 			${EVENED}
 			${SWELL}
 			${DISSOLVE}
+			${SURF}
 			uniform float uAbove, uLens, uCrossing;
 			varying vec3 vRel;
 			const float INDEX = 1.34;
@@ -395,20 +450,21 @@ function surfaceMaterial(uniforms: Uniforms): ShaderMaterial {
 			void main() {
 				if (uEye.z + vRel.z > uCut || dissolved(uPresence)) discard;
 				float before = dot(vRel, uMiddle.xyz) / uMiddle.w;
-				if (uCrossing > 0.5 && before < uLens) discard;
 				float s = length(vRel);
 				vec3 ray = vRel / s;
 				float lost;
 				// A pixel far away covers much water in the direction of the view.
 				float grain = s * uPixel / max(abs(ray.y), 0.02) * 0.6;
 				vec3 w = swellAt(vRel.xz, grain, lost);
-				float still = max(stillAt(vRel.x), 0.0);
+				float still = max(stillAt(vRel.xz), 0.0);
 				w.yz += rippleAt(vRel.xz) * smoothstep(0.1, 1.5, still);
 				vec3 n = normalize(vec3(-w.y, 1.0, -w.z));
 				// Which side is seen follows from where the eye is, and during the crossing the lens.
 				float other;
 				vec3 lens = vRel * (uLens / max(before, 1e-4));
 				bool wet = uCrossing > 0.5 ? uEye.y + lens.y < swellAt(lens.xz, 0.0, other).x : uEye.y < 0.0;
+				// Between the eye and the lens there is nothing.
+				if (uCrossing > 0.5 && before < uLens) discard;
 				if (!wet) {
 					// The far side of a wave is hidden by the near one.
 					if (uAbove < 0.5 || !gl_FrontFacing) discard;
@@ -422,21 +478,35 @@ function surfaceMaterial(uniforms: Uniforms): ShaderMaterial {
 					float shore = smoothstep(0.0, 0.25, still);
 					// A wave that stands above the horizon has no water painted behind it and covers what is there.
 					float over = smoothstep(-0.006, 0.0, ray.y);
-					vec3 seen = mix(sky * 1.25, mix(WATER_COLOR, skyOn(vec3(ray.x, 0.02, ray.z)) * 1.2, back), over);
+					// At the horizon it is as bright as the water behind it, or a line would stand there.
+					float level = 1.0 - smoothstep(0.0, 0.05, abs(ray.y));
+					vec3 seen = mix(sky * 1.25, mix(WATER_COLOR, skyOn(vec3(ray.x, 0.02, ray.z)) * 1.2, max(back, level)), over);
 					float cover = max(clamp(back * shore + 0.02, 0.0, 1.0), over);
-					gl_FragColor = vec4(evened(toScreen(seen)), cover * (1.0 - beyondBlock(vRel)));
+					if (uBlock.z <= 0.0) {
+						float foam = surfAt(vRel.xz, vec2(s * uPixel / max(abs(ray.y), 0.02), s * uPixel)).x;
+						seen = mix(seen, vec3(0.93, 0.945, 0.94), foam);
+						cover = max(cover, foam);
+					}
+					// A crest that stands against the sky has no hard edge either.
+					float haze = max(hazeAt(s), uHaze.y * smoothstep(-0.012, 0.0, ray.y));
+					gl_FragColor = vec4(evened(mix(toScreen(seen), toScreen(uPaper), haze)), cover * (1.0 - beyondBlock(vRel)));
 					return;
 				}
 				// From below: the whole sky stands in a round window; beyond its rim the surface is a mirror.
+				// There every small slope opens a window of its own.
+				vec2 small = rippleAt(vRel.zx * 3.7 + 1.3) * (1.0 - smoothstep(0.05, 0.4, grain)) * 0.6
+					+ rippleAt(vRel.xz * 8.3 + 4.1) * (1.0 - smoothstep(0.02, 0.18, grain)) * 0.65;
+				n = normalize(n + vec3(-small.x, 0.0, -small.y));
 				float c = max(dot(ray, n), 0.02);
 				float bend = 1.0 - INDEX * INDEX * (1.0 - c * c);
 				// Waves too small to be drawn, and the scattering on the way, soften the rim.
-				float soft = 0.12 + 1.1 * sqrt(lost) + 0.4 * (1.0 - exp(-s * 0.02));
+				float soft = 0.62 + 1.1 * sqrt(lost) + 0.4 * (1.0 - exp(-s * 0.02));
 				float open = smoothstep(-soft, soft * 1.6, bend);
 				float outside = sqrt(max(bend, 0.0004));
 				float through = open * (1.0 - mirror(c, outside));
 				vec3 up = normalize(INDEX * ray + (outside - INDEX * c) * n);
-				vec3 sky = skyOn(vec3(up.x, max(up.y, 0.02), up.z)) * 1.12;
+				// Bright overhead, dim towards the rim, where the light comes from low over the sea.
+				vec3 sky = skyOn(vec3(up.x, max(up.y, 0.02), up.z)) * vec3(0.70, 0.90, 1.0) * mix(0.42, 1.08, smoothstep(0.0, 0.95, up.y));
 				// What the mirror shows is the sea below, and in shallow water its floor.
 				vec3 down = reflect(ray, n);
 				down.y = min(down.y, -0.03);
@@ -479,7 +549,7 @@ function lineMaterial(uniforms: Uniforms): ShaderMaterial {
 			uniform vec3 uEye;
 			uniform float uPixel;
 			varying float vSide;
-			const float WIDE = 0.011;
+			const float WIDE = 0.05;
 			void main() {
 				// The height on the picture at which the lens meets the water, found in three steps.
 				float y = 0.0, lost;
@@ -496,28 +566,33 @@ function lineMaterial(uniforms: Uniforms): ShaderMaterial {
 			uniform float uPresence;
 			varying float vSide;
 			void main() {
-				// Dark where the water curves up against the glass, with a fine light edge above.
-				float dark = exp(-pow((vSide + 0.12) / 0.34, 2.0)) * 0.62;
-				float light = exp(-pow((vSide - 0.52) / 0.16, 2.0)) * 0.5;
+				// Dark where the water curves up against the glass, soft below, with a light edge above.
+				float dark = exp(-pow((vSide + 0.05) / (vSide < -0.05 ? 0.46 : 0.26), 2.0)) * 0.72;
+				float light = exp(-pow((vSide - 0.42) / 0.2, 2.0)) * 0.55;
 				vec3 color = (vec3(0.03, 0.17, 0.24) * dark + vec3(0.96, 0.98, 0.98) * light) / max(dark + light, 1e-4);
 				gl_FragColor = vec4(color, max(dark, light) * uPresence);
 			}`
 	});
 }
 
-/** Places in a box of edge 1, and which of the three boxes a particle belongs to. */
-function specks(count: number): BufferGeometry {
+/**
+ * Places in a box of edge 1, which of the three boxes a particle belongs to, and whether it is one
+ * of those that are only near the coast.
+ */
+function specks(always: number, more: number): BufferGeometry {
+	const count = always + more;
 	const at = new Float32Array(count * 3);
-	const kind = new Float32Array(count * 2);
+	const kind = new Float32Array(count * 3);
 	// Evenly spread and the same every time (Roberts' sequence).
 	const g = 1.2207440846;
 	for (let i = 0; i < count; i++) {
 		at.set([(0.5 + (i + 1) / g) % 1, (0.5 + (i + 1) / g ** 2) % 1, (0.5 + (i + 1) / g ** 3) % 1], i * 3);
-		kind.set([i % 3, (i * 0.754877) % 1], i * 2);
+		const box = i < always ? i % 3 : i % 4 ? 1 : 2;
+		kind.set([box, (i * 0.754877) % 1, i < always ? 0 : 1], i * 3);
 	}
 	const geometry = new BufferGeometry();
 	geometry.setAttribute('position', new BufferAttribute(at, 3));
-	geometry.setAttribute('aKind', new BufferAttribute(kind, 2));
+	geometry.setAttribute('aKind', new BufferAttribute(kind, 3));
 	return geometry;
 }
 
@@ -530,8 +605,8 @@ function dustMaterial(uniforms: Uniforms): ShaderMaterial {
 		vertexShader: /* glsl */ `
 			${WATER}
 			uniform vec3 uDust, uDustAt[3];
-			uniform float uPoint;
-			attribute vec2 aKind;
+			uniform float uPoint, uNight;
+			attribute vec3 aKind;
 			varying vec4 vSpeck;
 			const vec3 EDGE = vec3(${BOXES.map((b) => b.toFixed(1)).join(', ')});
 			void main() {
@@ -548,6 +623,12 @@ function dustMaterial(uniforms: Uniforms): ShaderMaterial {
 				float alpha = uDust[k] * rim * lens * min(1.0, pixels / shown) * mix(0.6, 0.26, smoothstep(2.0, 7.0, pixels));
 				float depth = -(uEye.y + p.y);
 				vec3 lit = vec3(0.72, 0.74, 0.70) * (daylightAt(depth) * 0.8 + lampAt(p, vec3(0.0, 1.0, 0.0)) * 0.6);
+				// The water near the coast is full of sand and plankton, which shine in the light from above.
+				float coast = 1.0 - smoothstep(12.0, 70.0, -uEye.y);
+				lit += vec3(0.30, 0.34, 0.33) * coast * daylightAt(depth);
+				// In the dark they catch the last of a light that nobody sees.
+				lit += vec3(0.36, 0.44, 0.48) * uNight;
+				alpha *= mix(1.0, max(coast, uNight), aKind.z) * (1.0 + uNight);
 				vSpeck = vec4(toScreen(throughWater(lit, p)), alpha * step(0.02, depth));
 				gl_PointSize = shown + 1.5;
 				gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);

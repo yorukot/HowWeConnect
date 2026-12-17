@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { finish, open, pose, state } from './helpers';
+import { finish, nextStep, open, pose, state } from './helpers';
 
 test('opens at the notes for the current scene and returns to that scene', async ({ page }) => {
 	await open(page);
 	await page.getByTestId('start').click();
-	await page.getByTestId('next').click();
-	await page.getByTestId('next').click();
+	await nextStep(page);
+	await nextStep(page);
 	await finish(page);
 	const before = await pose(page);
 	await page.getByTestId('info').focus();

@@ -7,9 +7,9 @@ import usage from '../data/users.json';
 import type { Translator } from '../i18n/translator';
 import type { UiKey } from '../i18n/types';
 import type { UnitGroup } from '../stats/plate';
-import { NETWORKS, type Look as OnlineLook } from '../stats/show';
+import { NETWORKS, type Look as OnlineLook, onOffer } from '../stats/show';
 import type { UsersLook } from '../stats/users';
-import { canPick, isPair, isUsers, type Look } from '../tour/looks';
+import { canPick, isUsers, type Look } from '../tour/looks';
 import { byOwner, MIX } from '../tour/mix';
 
 /** A button that leads to another table. */
@@ -45,6 +45,8 @@ export interface Panel {
 	readonly unlisted: UiKey;
 	/** Groups can be picked out, and formed again. */
 	readonly pick: boolean;
+	/** Words of the button that brings the whole picture back. */
+	readonly whole: UiKey;
 }
 
 const NONE = '–';
@@ -53,8 +55,11 @@ export const panelOf = (t: Translator, look: Look): Panel =>
 	isUsers(look) ? usersPanel(t, look) : onlinePanel(t, look);
 
 /** Name of a group of drives: those of the third part mean something else than those of the second. */
-export const groupName = (t: Translator, id: string, ofUsers: boolean): string =>
-	t.ui(`${ofUsers ? 'users' : 'mix'}.${id}` as UiKey);
+export const groupName = (t: Translator, id: string, ofUsers: boolean, look: Look | null = null): string =>
+	t.ui(`${ofUsers ? 'users' : 'mix'}.${id}${id === MIX.residual && ofApps(look) ? '-apps' : ''}` as UiKey);
+
+/** What the source lists by application has the other applications at its end, and not everything else. */
+const ofApps = (look: Look | null) => look !== null && (look.by === 'apps' || look.by === 'owners');
 
 /**
  * The share that stands beside a group of drives: as the source gives it, or in whole
@@ -70,11 +75,35 @@ type Single = 'mobile' | 'fixed';
 
 function onlinePanel(t: Translator, look: OnlineLook): Panel {
 	const f = t.format;
-	const by: OnlineTable = look.by === 'plain' ? 'content' : look.by;
-	const pair = isPair(look);
-	const columns: readonly Single[] = pair ? ['mobile', 'fixed'] : [look.network as Single];
-	const name = (id: string) => groupName(t, id, false);
-	const percent = (share: number | null) => (share === null ? NONE : f.percent(share / 100, 1));
+	const tables = (['content', 'apps', 'owners'] as const).map((id) => ({
+		label: `table.${id}` as const,
+		on: look.by === id,
+		look: { by: id, network: onOffer(id, look.network) }
+	}));
+	const words = {
+		title: 'explore.plates',
+		asks: 'table.by',
+		tables,
+		differ: 'table.network',
+		caption: 'table.caption',
+		unlisted: 'table.unlisted',
+		whole: 'table.whole'
+	} as const;
+	// Closed drives without groups stand for no table, and so nothing is listed beside them.
+	if (look.by === 'plain')
+		return { ...words, variants: [], about: t.ui('table.plain'), columns: [], rows: [], pick: false };
+	const by: OnlineTable = look.by;
+	/** Only networks for which the source has this table. */
+	const network = onOffer(by, look.network);
+	const pair = network === 'both';
+	const columns: readonly Single[] = network === 'both' ? ['mobile', 'fixed'] : [network];
+	const sources = columns.map(
+		(id) => mix.distributions[by === 'content' ? 'content-mobile' : (`apps-${id}` as const)]
+	);
+	const name = (id: string) => groupName(t, id, false, look);
+	/** With as many digits as the volumes in the report allow. */
+	const percent = (share: number | null, column = 0) =>
+		share === null ? NONE : f.percent(share / 100, sources[column]!.digits);
 	const shown = columns.map((network) =>
 		by === 'content'
 			? MIX.content
@@ -94,8 +123,7 @@ function onlinePanel(t: Translator, look: OnlineLook): Panel {
 	};
 	const amount = (id: string): string => {
 		if (by === 'owners' || pair) return '';
-		const { volumes, total } =
-			mix.distributions[by === 'content' ? 'content-mobile' : (`apps-${columns[0]!}` as const)];
+		const { volumes, total } = sources[0]!;
 		const volume = (volumes as Record<string, { value: number; unit: string; digits: number }>)[id];
 		if (!volume) return '';
 		return t.ui('table.volume', {
@@ -112,30 +140,21 @@ function onlinePanel(t: Translator, look: OnlineLook): Panel {
 				id,
 				name: name(id),
 				shares,
-				printed: shares.map(percent),
+				printed: shares.map((share, i) => percent(share, i)),
 				notes: [relation(id), amount(id)].filter(Boolean)
 			};
 		})
 		.sort((a, b) => last(a) - last(b) || largest(b) - largest(a));
 	return {
-		title: 'explore.plates',
-		asks: 'table.by',
-		tables: (['content', 'apps', 'owners'] as const).map((id) => ({
+		...words,
+		variants: NETWORKS[by].map((id) => ({
 			label: `table.${id}`,
-			on: look.by === id,
-			look: { by: id, network: look.network }
+			on: id === network,
+			look: { by, network: id }
 		})),
-		differ: 'table.network',
-		variants: NETWORKS[by].map((network) => ({
-			label: `table.${network}`,
-			on: look.network === network,
-			look: { by, network }
-		})),
-		about: '',
-		caption: 'table.caption',
+		about: t.ui(`table.about.${network === 'both' ? 'pair' : network}`, { year: t.format.year(mix.period) }),
 		columns: columns.map((id) => ({ id, label: `table.${id}` })),
 		rows,
-		unlisted: 'table.unlisted',
 		pick: true
 	};
 }
@@ -225,11 +244,12 @@ function usersPanel(t: Translator, look: UsersLook): Panel {
 			family.members.length > 1
 				? family.members.map((id) => ({ label: `table.of.${id}` as UiKey, on: by === id, look: { by: id } }))
 				: [],
-		about: t.ui(`table.about.${by}`, { year: year(columns[0]!) }),
+		about: t.ui(`table.about.${by}`, { year: t.format.year(year(columns[0]!)) }),
 		caption: 'table.shares',
 		columns: columns.map((id) => ({ id, label: `table.of.${id}` as UiKey })),
 		rows,
 		unlisted: 'table.unlisted',
-		pick: canPick(look)
+		pick: canPick(look),
+		whole: by === 'people' ? 'table.whole.people' : 'table.whole'
 	};
 }

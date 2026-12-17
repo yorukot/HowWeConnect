@@ -1,7 +1,11 @@
 import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { type Cut, cutAt } from '../../src/lib/engine/actors/cutaway';
-import { strengthAt } from '../../src/lib/engine/actors/waves';
+import { BESIDE } from '../../src/lib/engine/actors/quarter';
+import { circlesOf, FRONTS, strengthAt } from '../../src/lib/engine/actors/waves';
+import { View } from '../../src/lib/engine/view';
+import type { Triple } from '../../src/lib/travel/path';
+import { narrative } from '../../src/lib/i18n/locales/en/narrative';
 import { type Frame, makeFrame } from '../../src/lib/tour/frame';
 import { pacificPose, SHOTS, TRAVEL, type TravelStep } from '../../src/lib/tour/travel';
 import {
@@ -14,6 +18,7 @@ import {
 import { branches } from '../../src/lib/travel/branches';
 import { type Aim, eyeOf, frameShot, roomBeside, shotPose } from '../../src/lib/travel/camera';
 import { houses } from '../../src/lib/travel/city';
+import cables from '../../src/lib/travel/layout/cables.json';
 import cell from '../../src/lib/travel/layout/cell.json';
 import exchange from '../../src/lib/travel/layout/exchange.json';
 import home from '../../src/lib/travel/layout/home.json';
@@ -22,6 +27,7 @@ import { EARTH_RADIUS } from '../../src/lib/physics/facts';
 import { inQuarter, QUARTER } from '../../src/lib/travel/place';
 import { isLink, LINKS, linkLength, route, type RouteId } from '../../src/lib/travel/routes';
 import { blendTravel, cloneTravel, signal, STILL, type Travel } from '../../src/lib/travel/state';
+import { geoToUnit } from '../../src/lib/world/math';
 import { cameraPosition } from '../../src/lib/world/pose';
 
 const SHAPES = [
@@ -58,6 +64,37 @@ describe('cameras of the neighbourhood', () => {
 		}
 	});
 
+	it('have every thing in the picture while its name stands beside it', () => {
+		const p = new Vector3();
+		for (const frame of SHAPES) {
+			const view = new View();
+			Object.assign(view, { width: frame.width, height: frame.height });
+			for (const step of TRAVEL) {
+				if (step.id === 'internet') continue;
+				for (const { id, at, from, to } of step.marks) {
+					const place =
+						typeof at === 'string'
+							? null
+							: 'lat' in at
+								? geoToUnit(at.lat, at.lon).multiplyScalar(EARTH_RADIUS)
+								: inQuarter(...at);
+					expect(place, id).not.toBeNull();
+					// Once the camera rests the name has to be there; before that it may come or go at the edge.
+					const until = Math.min(to, step.duration);
+					const t = until === step.duration ? until : (from + until) / 2;
+					view.update(step.compose(t, frame).pose);
+					view.project(place!, p);
+					const where = `${id} in ${step.id} at ${t.toFixed(1)}, ${name(frame)}`;
+					expect(p.z, where).toBeGreaterThan(0);
+					expect(p.x, where).toBeGreaterThan(8);
+					expect(p.x, where).toBeLessThan(frame.width - 8);
+					expect(p.y, where).toBeGreaterThan(24);
+					expect(p.y, where).toBeLessThan(frame.height - 60);
+				}
+			}
+		}
+	});
+
 	it('begin each step where the one before it ends', () => {
 		for (const frame of SHAPES)
 			TRAVEL.forEach((step, i) => {
@@ -90,7 +127,8 @@ describe('cameras of the neighbourhood', () => {
 		const coast = TRAVEL.at(-1)!;
 		const mark = coast.marks.find((m) => m.id === 'los-angeles')!;
 		expect(coast.cues.find((c) => c.id === 'coast.ocean')!.from).toBeGreaterThan(mark.from);
-		const there = inQuarter(...mark.at).normalize();
+		const { lat, lon } = mark.at as { lat: number; lon: number };
+		const there = geoToUnit(lat, lon);
 		for (const frame of SHAPES)
 			for (let t = mark.from; t <= coast.duration; t += 0.25) {
 				const eye = cameraPosition(coast.compose(t, frame).pose, new Vector3());
@@ -225,13 +263,54 @@ describe('cameras of the neighbourhood', () => {
 });
 
 describe('steps of the journey', () => {
+	it('give every sentence time to be read', () => {
+		for (const { cues, duration, hold } of TRAVEL)
+			for (const { id, from, to = duration + hold } of cues) {
+				const words = (narrative.cues[id as keyof typeof narrative.cues] as string).split(' ').length;
+				expect(to - from, id).toBeGreaterThanOrEqual(1.2 + words * 0.26 - 1e-9);
+			}
+	});
+
+	it('name the parts of the exchange in the order in which the signal comes to them', () => {
+		const provider = TRAVEL.find((s) => s.id === 'provider')!;
+		const names = ['frame', 'line-terminal', 'core-router'].map((id) =>
+			provider.marks.find((m) => m.id === id)!
+		);
+		for (const [i, m] of names.entries()) {
+			if (i) expect(m.from).toBeGreaterThan(names[i - 1]!.from);
+			// All three stand there together long enough to be read.
+			expect(m.to - names[2]!.from).toBeGreaterThan(1.2);
+			const [signalled] = provider.compose(m.from + 0.1, SHAPES[1]!).travel.signals;
+			const head = route('home').path.point(signalled.at);
+			expect(Math.abs(head.x - (m.at as Triple)[0]), m.id).toBeLessThan(1);
+		}
+	});
+
+	it('name the router when the cable comes to it, and show all lines in the end', () => {
+		const local = TRAVEL.find((s) => s.id === 'local')!;
+		const router = local.marks.find((m) => m.id === 'router')!;
+		const [wired] = local.compose(router.from, SHAPES[1]!).travel.signals;
+		expect(
+			route('home')
+				.path.point(wired.at)
+				.distanceTo(new Vector3(...home.devices.router.at))
+		).toBeLessThan(0.6);
+		const wifi = local.cues.find((c) => c.id === 'local.wifi')!;
+		expect(router.from).toBeLessThan(wifi.from);
+		const { travel } = local.compose(local.duration, SHAPES[1]!);
+		expect(travel.ethernet).toBe(1);
+		expect(travel.signals.find((s) => s.on === 'wifi')!.glow).toBe(1);
+		const names = local.marks.filter((m) => m.to > local.duration).map((m) => m.id);
+		expect(names).toEqual(['router', 'terminal']);
+	});
+
 	it('show every sentence before they end, and in a still', () => {
 		for (const step of TRAVEL) {
-			expect(step.stills.at(-1), step.id).toBe(step.duration);
-			for (const t of step.stills) expect(t).toBeLessThanOrEqual(step.duration);
+			expect(step.stops.at(-1), step.id).toBe(step.duration);
+			for (const t of step.stops) expect(t).toBeLessThanOrEqual(step.duration);
 			for (const cue of step.cues) {
 				expect(cue.from, cue.id).toBeLessThan(step.duration);
-				const seen = step.stills.some((t) => t >= cue.from && (cue.to === undefined || t < cue.to));
+				const seen = step.stops.some((t) => t >= cue.from && (cue.to === undefined || t < cue.to));
 				expect(seen, `${cue.id} in a still`).toBe(true);
 			}
 			for (const mark of step.marks) expect(mark.to, mark.id).toBeGreaterThan(mark.from);
@@ -308,6 +387,19 @@ describe('lines of the signal', () => {
 		expect(inHall).toBe(true);
 	});
 
+	it('cost no more triangles than the neighbourhood allows for them', () => {
+		const own = (['home', 'mobile'] as const).map((id) => route(id).path.points.length - 1);
+		const all = [...own, ...branches().map((b) => b.points.length - 1)];
+		// Two triangles for a piece, drawn once where it is seen and once where it is hidden.
+		expect(4 * all.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(BESIDE.lines);
+	});
+
+	it('run under the street as deep as the main cable', () => {
+		const depth = Math.max(...cables['fiber-main'].points.map(([, y]) => y!));
+		const deepest = Math.min(...branches().flatMap((b) => b.points.map((p) => p.y)));
+		expect(deepest).toBeCloseTo(depth, 2);
+	});
+
 	it('gather the other homes into the exchange', () => {
 		const all = branches();
 		expect(all.filter((b) => b.house >= 0).length).toBeGreaterThan(80);
@@ -334,17 +426,32 @@ describe('lines of the signal', () => {
 		}
 	});
 
-	it('send waves that fade in and out between two ends', () => {
-		for (const link of ['wifi', 'phone', 'window', 'cellular'] as const) {
+	it('send circles that grow from the device and fade with the distance', () => {
+		for (const link of ['wifi', 'phone', 'cellular'] as const) {
 			const length = linkLength(link);
-			let last = 0;
-			for (let r = -length / 20; r < length * 1.1; r += length / 2000) {
+			expect(strengthAt(link, 0)).toBe(0);
+			expect(strengthAt(link, 2 * length)).toBe(0);
+			let last = strengthAt(link, length * 0.1);
+			expect(last).toBeGreaterThan(0.85);
+			for (let r = length * 0.1; r < length * 1.4; r += length / 500) {
 				const now = strengthAt(link, r);
-				if (r <= 0 || r >= length) expect(now).toBe(0);
-				expect(Math.abs(now - last), `${link} at ${r}`).toBeLessThan(0.1);
+				expect(now, `${link} at ${r}`).toBeLessThanOrEqual(last + 1e-9);
 				last = now;
 			}
-			expect(strengthAt(link, length / 2)).toBeGreaterThan(0.9);
+			// They still can be seen where they are received.
+			expect(strengthAt(link, length)).toBeGreaterThan(0.3);
+			// The first one sets out from the device, and none of them jumps when another one is gone.
+			expect(circlesOf(link, 0)).toEqual([]);
+			expect(Math.max(...circlesOf(link, 0.1).map((c) => c.r))).toBeLessThanOrEqual(0.1);
+			for (let at = 0.01; at < 4 * length; at += length / 400) {
+				const circles = circlesOf(link, at);
+				expect(circles.length).toBeLessThanOrEqual(FRONTS);
+				const before = circlesOf(link, at - length / 400);
+				for (const c of circles) {
+					const same = Math.min(...before.map((b) => Math.abs(b.r - c.r)), c.r);
+					expect(same, `${link} at ${at}`).toBeLessThan(length / 200);
+				}
+			}
 		}
 	});
 });

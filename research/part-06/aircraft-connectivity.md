@@ -96,7 +96,7 @@ State in late 2026:
 - **Europe:** a ground network combined with a satellite, offered on the provider's pages for "over 300 aircraft" [viasat-ean].
 - **Asia:** plans and licences for Kazakhstan and India, no proof of service [skyfive-kazakhstan].
 
-For the scene we space the towers 150 km apart and let the link end about 150 km behind the last one. Both are our choices within the published radius.
+For the scene we space the towers 150 km apart and let each of them reach 90 km. The published range is 70 to 150 km, with 90 km as its typical value [ecc-report-233]. The picture draws a circle around each tower, so it shows the typical value and not the upper end. With it the circles overlap and the last one ends over the sea.
 
 ### What passengers may expect
 

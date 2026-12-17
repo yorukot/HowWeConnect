@@ -68,7 +68,7 @@ attribute vec3 aA, aB;
 attribute vec4 aSmoothA, aSmoothB;
 attribute vec4 aGrow, aWind, aInfo;
 uniform vec2 uWidths, uTones;
-uniform float uShown, uFull, uYield, uOpen;
+uniform float uShown, uFull, uYield, uOpen, uBeyond;
 varying vec3 vP;
 varying float vEdge, vArrival, vRun, vShown, vWidth, vTone, vBroken;
 ${RIBBON}
@@ -85,10 +85,11 @@ void main() {
 	vRun = mix(aGrow.z, aGrow.w, end);
 	float since = uShown - aInfo.y;
 	vShown = clamp(since, 0.0, 1.0);
-	vBroken = aInfo.z;
 	// Lines stand out while they grow. Round the equator all are alike, and those that still
 	// wait for their turn step back behind them.
 	float laid = mix(laidA, laidB, end);
+	// A line that is laid to show a length has no gaps: which kilometers are missing nobody says.
+	vBroken = aInfo.z * (1.0 - laid);
 	float fresh = (1.0 - smoothstep(0.7, 1.0, since)) * step(0.001, since);
 	float weight = mix(aInfo.x / 255.0, 0.62, laid);
 	float stand = fresh * 0.6;
@@ -97,6 +98,10 @@ void main() {
 	// The published total is a lower bound, so its line has an open end: it goes on.
 	vTone *= 1.0 - uOpen * laid * smoothstep(-0.055, 0.0, mix(aWind.x, aWind.y, end) - 2.0 * uMiddle);
 	vTone *= 1.0 - uYield * (1.0 - laid) * smoothstep(0.0, uRise, uWound);
+	// Of one system on its own, what goes beyond the first trip stands out.
+	float beyond = laid * step(1.0, 0.5 * (aWind.x + aWind.y));
+	vWidth *= 1.0 + 0.7 * uBeyond * beyond;
+	vTone *= 1.0 - 0.3 * uBeyond * (laid - beyond);
 	if (uWound > 0.0 && aWind.x < 0.0) vTone *= 1.0 - smoothstep(0.0, uRise, uWound);
 	gl_Position = ribbon(a, b, end, position.y, max(vWidth, uFull), vEdge);
 	if (vShown <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
@@ -122,10 +127,10 @@ void main() {
 	float pixel = max(length(vec2(dFdx(vArrival), dFdy(vArrival))), 1e-9);
 	float a = coverage(vEdge, vWidth) * vTone;
 	if (vShown < 1.0) a *= clamp((vShown - vArrival) / pixel + 0.5, 0.0, 1.0);
-	if (vBroken > 0.5) {
+	if (vBroken > 0.01) {
 		float f = abs(fract(vRun / uDash) - 0.5);
 		float soft = max(length(vec2(dFdx(vRun), dFdy(vRun))) / uDash, 1e-5);
-		a *= clamp((0.29 - f) / soft + 0.5, 0.0, 1.0);
+		a *= mix(1.0, clamp((0.29 - f) / soft + 0.5, 0.0, 1.0), vBroken);
 	}
 	vec3 color = uColor;
 	float casing = 0.0;

@@ -1,12 +1,12 @@
 /**
- * Maps and networks of "How data travels": what a good atlas shows on the way down from
- * space to a city, and the invented networks above it.
+ * Maps of "How data travels": what a good atlas shows on the way down from space to a city,
+ * and the lines that carry the signal over the land.
  *
  * Everything lies in the far layer, on top of the globe and its ground patch, in metres of
  * the neighbourhood. Two sheets paint finer relief, water and built-up areas; three sets of
- * ribbons are rivers and roads, which come and go with the scale; one set of ribbons is
- * every link in both of its shapes (`travel/topology.ts`), which the graphics card turns
- * into each other. Nothing is built while anything moves.
+ * ribbons are rivers and roads, which come and go with the scale; one set of ribbons is the
+ * network of greater Taipei and the line to the sea (`travel/topology.ts`). Nothing is built
+ * while anything moves.
  */
 import {
 	BufferAttribute,
@@ -27,33 +27,20 @@ import {
 	Vector4
 } from 'three';
 import { EARTH_RADIUS } from '../../physics/facts';
+import { Path } from '../../travel/path';
 import { inQuarter, QUARTER, QUARTER_LAT, QUARTER_LON } from '../../travel/place';
 import {
-	EXCHANGE,
-	FABRIC_RADIUS,
-	geoToLocal,
 	DISTRICTS,
-	lag,
-	linkLook,
-	LINKS,
+	geoToLocal,
 	LOS_ANGELES,
 	METRO,
-	METRO_SHAPES,
 	metroLook,
-	type NetworkId,
-	node,
-	nodeLook,
-	NODES,
 	planeToLocal,
-	PORTS,
-	type Shape,
-	SHAPES,
-	SHORE_SHAPE,
+	SHORE,
 	TAIPEI,
 	type Web,
 	WEB_ROUTE_IDS,
-	WEB_ROUTES,
-	webPath
+	WEB_ROUTES
 } from '../../travel/topology';
 import { SITE_LAT, SITE_LON } from '../../world/layout';
 import { clamp, DEG, lerp, loglerp, saturate, smoothstep } from '../../world/math';
@@ -61,6 +48,7 @@ import { asset } from '../assets';
 import { color } from '../palette';
 import type { TierSpec } from '../quality';
 import { RIBBON } from '../shaders/line';
+import { BEHIND_TEXT, setMargin, setSentence } from '../shaders/paper';
 import { GLOBE_LIGHT, SURFACE_PARS } from '../shaders/surface';
 import { flatGray, loadMap } from '../textures';
 import type { View } from '../view';
@@ -100,16 +88,8 @@ const PULSE = 150;
 export const pulseLength = (view: View): number =>
 	PULSE * clamp(Math.min(view.width, view.height) / 800, 0.62, 1.1);
 
-export const NETWORK_COLOURS: Record<NetworkId, string> = {
-	// The signal is the full blue; the network it runs through is a little lighter.
-	a: '#4a72ea',
-	b: '#3e8e8a',
-	c: '#7257d5',
-	d: '#4a4f54',
-	e: '#7c8388',
-	f: '#23282b'
-};
-
+/** The line to the sea: a little lighter than the signal, which is the full blue. */
+const LINE_INK = '#4a72ea';
 /** The network of the city belongs to the visitor's provider; only one way in it is theirs. */
 const METRO_INK = new Color('#7d99e6');
 
@@ -133,15 +113,9 @@ float terrain(vec2 at) {
 
 /** Clear paper behind the text, haze in the distance, and the hole for the neighbourhood. */
 const SCENE = /* glsl */ `
-uniform vec2 uWindow;
-uniform vec4 uMargin;
+${BEHIND_TEXT}
 uniform vec3 uHole;             // from, to in metres, strength
-uniform float uHazeAt, uPresence, uVeil;
-float behindText() {
-	vec2 at = gl_FragCoord.xy / uWindow;
-	float across = uMargin.x > 0.5 ? 1.0 - at.y : at.x;
-	return (1.0 - smoothstep(uMargin.y, uMargin.z, across)) * uMargin.w;
-}
+uniform float uHazeAt, uPresence;
 float clear(float metres) { return exp(-pow(metres / uHazeAt, 2.0)); }
 float around(float radius) { return 1.0 - uHole.z * (1.0 - smoothstep(uHole.x, uHole.y, radius)); }
 float inkAt(float edge, float halfWidth) {
@@ -165,7 +139,8 @@ vec4 signal(vec2 lit, float line) {
 	float trace = clamp(1.35 * uDpr + 0.5 - abs(vEdge), 0.0, 1.0) * line;
 	float glow = 0.42 * lit.y * pow(max(1.0 - abs(vEdge) / (10.5 * uDpr), 0.0), 2.0);
 	float middle = lit.y * (1.0 - smoothstep(wide * 0.1, wide * 0.62, abs(vEdge)));
-	return vec4(mix(uBlue, vec3(0.82, 0.88, 1.0), middle * 0.62), max(max(body, trace), glow));
+	// On pale paper a light middle reads as a gap between two lines, so it is only a breath lighter.
+	return vec4(mix(uBlue, vec3(0.82, 0.88, 1.0), middle * 0.22), max(max(body, trace), glow));
 }
 `;
 
@@ -186,13 +161,16 @@ export class WebMap {
 	readonly #onLoad: () => void;
 	readonly #textures: Texture[] = [];
 	readonly #sheets: Mesh[] = [];
-	readonly #roads: { mesh: Mesh; classes: ClassName[] }[] = [];
-	readonly #links: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-	readonly #shadow: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-	readonly #nodes: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-	readonly #fabric: Mesh<BufferGeometry, ShaderMaterial>;
+	/** Lines lie in the order of their classes, from the widest view to the closest; `ends` is where each stops. */
+	readonly #roads: {
+		mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
+		classes: ClassName[];
+		ends: number[];
+	}[] = [];
+	readonly #lines: Mesh<InstancedBufferGeometry, ShaderMaterial>;
+	readonly #marks: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 	readonly #pulse: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-	/** One row per link, then per line of the city, then per node: ink, grown, strong, stem. */
+	/** One row for the line to the sea, then per line of the city, then per mark: ink, grown, strong. */
 	readonly #looks: DataTexture;
 	readonly #uniforms;
 	#loading: Promise<void> | null = null;
@@ -208,7 +186,7 @@ export class WebMap {
 		const neutral = flatGray(128);
 		this.#textures.push(neutral);
 		const map = () => ({ value: neutral as Texture });
-		const rows = LINKS.length + 1 + METRO.length + NODES.length + 2 + DISTRICTS.length;
+		const rows = 1 + METRO.length + 3 + DISTRICTS.length;
 		this.#looks = new DataTexture(new Float32Array(rows * 4), rows, 1, RGBAFormat, FloatType);
 		this.#looks.minFilter = this.#looks.magFilter = NearestFilter;
 		this.#uniforms = {
@@ -217,10 +195,10 @@ export class WebMap {
 			uDpr: { value: 1 },
 			uUnit: { value: 1 },
 			uMargin: { value: new Vector4(0, 0, 0.1, 0) },
+			uSentence: { value: new Vector3(0, 0.3, 0.1) },
 			uHole: { value: new Vector3(0, 1, 0) },
 			uHazeAt: { value: 1e9 },
 			uPresence: { value: 0 },
-			uVeil: { value: 0 },
 			uPaper: { value: color('paper') },
 			uInkColour: { value: color('coast') },
 			uBlue: { value: color('data') },
@@ -233,7 +211,6 @@ export class WebMap {
 				value: new Vector2((SITE_LON - QUARTER_LON) * DEGREE * SQUEEZE, (SITE_LAT - QUARTER_LAT) * DEGREE)
 			},
 			uLooks: { value: this.#looks },
-			uLogical: { value: 0 },
 			uLand: { value: color('land') },
 			// The sheet of Taiwan is painted by the same rules as the globe.
 			uCoast0: map(),
@@ -273,12 +250,9 @@ export class WebMap {
 		this.#sheets.push(this.#sheet(TAIWAN, 20, 24, TAIWAN_SHEET, 2));
 		this.#sheets.push(this.#sheet(CITY, fine ? 88 : 48, fine ? 64 : 36, CITY_SHEET, 2.1));
 
-		const links = linkGeometry();
-		this.#shadow = this.#add(new Mesh(links, this.#linkMaterial(true)), 3);
-		this.#links = this.#add(new Mesh(links, this.#linkMaterial(false)), 3.2);
-		this.#fabric = this.#add(this.#exchange(), 3.1);
-		this.#nodes = this.#add(this.#marks(), 3.4);
-		this.#pulse = this.#add(this.#signals(), 3.3);
+		this.#lines = this.#add(new Mesh(lineGeometry(), this.#lineMaterial()), 3);
+		this.#pulse = this.#add(this.#signals(), 3.1);
+		this.#marks = this.#add(this.#places(), 3.2);
 	}
 
 	#add<T extends Mesh>(mesh: T, order: number): T {
@@ -408,11 +382,13 @@ export class WebMap {
 			const a: number[] = [];
 			const b: number[] = [];
 			const kind: number[] = [];
+			const ends: number[] = [];
 			level.classes.forEach((c, k) => {
 				const counts = varints(c.bytes[0]!);
 				const steps = varints(c.bytes[1]!);
-				// The small streets farthest from the neighbourhood come last and can be left out.
-				const lines = level.name === 'streets' && low ? Math.round(counts.length * 0.45) : counts.length;
+				// The streets farthest from the neighbourhood come last, and of all others the shortest.
+				const share = !low ? 1 : level.name === 'streets' ? 0.45 : 0.8;
+				const lines = Math.round(counts.length * share);
 				let [x, y, i] = [0, 0, 0];
 				const p = new Vector3();
 				const q = new Vector3();
@@ -428,6 +404,7 @@ export class WebMap {
 						}
 						p.copy(q);
 					}
+				ends.push(kind.length);
 			});
 			const geometry = quads();
 			geometry.setAttribute('aA', new InstancedBufferAttribute(new Float32Array(a), 3));
@@ -477,130 +454,77 @@ export class WebMap {
 						#include <colorspace_fragment>
 					}`
 			});
-			this.#roads.push({ mesh: this.#add(new Mesh(geometry, material), 2.5), classes: names });
+			this.#roads.push({ mesh: this.#add(new Mesh(geometry, material), 2.5), classes: names, ends });
 		}
 	}
 
-	// ── Links ──
+	// ── Lines ──
 
-	#linkMaterial(shadow: boolean): ShaderMaterial {
+	#lineMaterial(): ShaderMaterial {
 		return new ShaderMaterial({
 			transparent: true,
 			depthTest: false,
 			depthWrite: false,
-			defines: { SHADOW: shadow ? 1 : 0 },
 			uniforms: this.#uniforms,
 			vertexShader: /* glsl */ `
-				attribute vec3 aGroundA, aGroundB, aAboveA, aAboveB;
-				attribute vec4 aInkA, aInkB;    // colour, and how late the point leaves the ground
-				attribute vec4 aRun;            // row, share at both ends, kind: 0 link, 1 stem, 2 city
+				attribute vec3 aA, aB, aInk, aRun;    // aRun: row, share of the way at both ends
 				uniform sampler2D uLooks;
-				uniform float uLogical, uDpr, uUnit;
-				varying float vEdge, vHalf, vInk, vRun, vGrown, vStrong, vMetres;
-				flat varying float vKind;
+				uniform float uDpr, uUnit;
+				varying float vEdge, vHalf, vInk, vRun, vGrown, vMetres;
 				varying vec3 vColour;
 				${TERRAIN}
 				${RIBBON}
-				const float R = ${EARTH_RADIUS.toFixed(1)};
-				vec3 onGround(vec3 p) {
-					vec3 q = p + vec3(0.0, R, 0.0);
-					return q * (R / length(q)) - vec3(0.0, R, 0.0);
-				}
 				void main() {
 					vec4 look = texelFetch(uLooks, ivec2(int(aRun.x + 0.5), 0), 0);
-					vKind = aRun.w;
-					float ink = vKind > 0.5 && vKind < 1.5 ? look.w : look.x;
 					gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-					#if SHADOW
-						if (vKind > 0.5 || uLogical < 0.01) return;
-					#endif
-					if (ink < 0.004) return;
-					vec2 later = vec2(aInkA.w, aInkB.w);
-					vec2 turn = smoothstep(vec2(0.0), vec2(1.0), vec2(uLogical * 1.5) - later * 0.5);
-					vec3 ga = aGroundA + vec3(0.0, terrain(vec2(aGroundA.x, -aGroundA.z)), 0.0);
-					vec3 gb = aGroundB + vec3(0.0, terrain(vec2(aGroundB.x, -aGroundB.z)), 0.0);
-					vec3 a = mix(ga, aAboveA, turn.x), b = mix(gb, aAboveB, turn.y);
-					#if SHADOW
-						a = onGround(a); b = onGround(b);
-						ink *= mix(turn.x, turn.y, position.x);
-					#endif
+					if (look.x < 0.004) return;
+					vec3 a = aA + vec3(0.0, terrain(vec2(aA.x, -aA.z)), 0.0);
+					vec3 b = aB + vec3(0.0, terrain(vec2(aB.x, -aB.z)), 0.0);
 					vec4 va = modelViewMatrix * vec4(a, 1.0), vb = modelViewMatrix * vec4(b, 1.0);
 					vRun = mix(aRun.y, aRun.z, position.x);
+					vInk = look.x;
 					vGrown = look.y;
-					vStrong = look.z;
-					vInk = ink;
-					vColour = mix(aInkA.rgb, aInkB.rgb, position.x);
+					vColour = aInk;
 					vMetres = length(mix(va.xyz, vb.xyz, position.x)) * uUnit;
-					float width = vKind < 0.5 ? mix(2.2, 3.0, vStrong) : vKind < 1.5 ? 0.8 : mix(1.7, 2.8, vStrong);
-					vHalf = width * uDpr * 0.5;
-					#if SHADOW
-						vHalf = 3.4 * uDpr;
-						float reach = vHalf;
-					#else
-						float reach = vHalf + (vKind < 0.5 || vKind > 1.5 ? 1.7 * uDpr : 0.0);
-					#endif
-					gl_Position = ribbon(projectionMatrix * va, projectionMatrix * vb, position.x, position.y, reach, vEdge);
+					// Like vEdge in halves of a pixel, so this is the width in pixels.
+					vHalf = mix(1.25, 2.4, look.z) * uDpr;
+					gl_Position = ribbon(projectionMatrix * va, projectionMatrix * vb, position.x, position.y, vHalf + 1.7 * uDpr, vEdge);
 				}`,
 			fragmentShader: /* glsl */ `
-				varying float vEdge, vHalf, vInk, vRun, vGrown, vStrong, vMetres;
-				flat varying float vKind;
+				varying float vEdge, vHalf, vInk, vRun, vGrown, vMetres;
 				varying vec3 vColour;
-				uniform vec3 uPaper, uInkColour;
+				uniform vec3 uPaper;
 				uniform float uDpr;
 				${SCENE}
 				void main() {
 					float there = vInk * uPresence * clear(vMetres) * (1.0 - behindText());
 					there *= vGrown >= 1.0 ? 1.0 : smoothstep(vGrown, vGrown - 0.012, vRun) * step(0.001, vGrown);
-					#if SHADOW
-						float x = vEdge / vHalf;
-						gl_FragColor = vec4(uInkColour * 0.5, there * 0.11 * max(1.0 - x * x, 0.0));
-					#else
-						float body = inkAt(vEdge, vHalf);
-						// A seam of paper keeps lines apart where they cross.
-						float seam = vKind < 0.5 || vKind > 1.5 ? inkAt(vEdge, vHalf + 1.5 * uDpr) * 0.72 : 0.0;
-						float alpha = max(body, seam);
-						gl_FragColor = vec4(mix(uPaper, vColour, body / max(alpha, 1e-3)), alpha * there * (vKind < 0.5 ? 1.0 : vKind < 1.5 ? 0.5 : 1.0));
-					#endif
+					float body = inkAt(vEdge, vHalf);
+					// A seam of paper keeps lines apart where they cross.
+					float alpha = max(body, inkAt(vEdge, vHalf + 1.5 * uDpr) * 0.72);
+					gl_FragColor = vec4(mix(uPaper, vColour, body / max(alpha, 1e-3)), alpha * there);
 					if (gl_FragColor.a < 0.004) discard;
 					#include <colorspace_fragment>
 				}`
 		});
 	}
 
-	// ── Nodes, and the two places on the globe ──
+	// ── The ends of the lines, and the places on the globe ──
 
-	#marks(): Mesh<InstancedBufferGeometry, ShaderMaterial> {
-		const ground: number[] = [];
-		const above: number[] = [];
+	#places(): Mesh<InstancedBufferGeometry, ShaderMaterial> {
+		const at: number[] = [];
 		const ink: number[] = [];
 		const look: number[] = [];
-		const KIND: Record<string, number> = { access: 0, aggregation: 1, core: 2, content: 3 };
-		const first = LINKS.length + 1 + METRO.length;
-		const c = color('ink');
-		NODES.forEach((n, i) => {
-			if (!n.network) return;
-			ground.push(...n.ground.toArray());
-			above.push(...n.place.toArray(), lag(n.place));
-			ink.push(...c.set(NETWORK_COLOURS[n.network]).toArray());
-			look.push(first + i, KIND[n.kind] ?? 1);
-		});
-		for (const [i, at] of [LOS_ANGELES, TAIPEI].entries()) {
-			const p = geoToLocal(at.lat, at.lon);
-			ground.push(...p.toArray());
-			above.push(...p.toArray(), 0);
-			ink.push(...color('ink').toArray());
-			look.push(first + NODES.length + i, 4);
-		}
-		DISTRICTS.forEach((d, i) => {
-			const { x, y, z } = METRO_SHAPES[METRO.indexOf(d.link)]!.logical.at(-1)!;
-			ground.push(...d.ground.toArray());
-			above.push(x, y, z, 0);
-			ink.push(...METRO_INK.toArray());
-			look.push(first + NODES.length + 2 + i, 5);
-		});
+		const add = (p: Vector3, c: Color, size: number) => {
+			look.push(1 + METRO.length + look.length / 2, size);
+			at.push(...p.toArray());
+			ink.push(...c.toArray());
+		};
+		for (const { lat, lon } of [LOS_ANGELES, TAIPEI]) add(geoToLocal(lat, lon), color('ink'), 5);
+		add(geoToLocal(SHORE.lat, SHORE.lon), color('ink'), 4.2);
+		for (const { ground } of DISTRICTS) add(ground, METRO_INK, 2.3);
 		const geometry = quads();
-		geometry.setAttribute('aGround', new InstancedBufferAttribute(new Float32Array(ground), 3));
-		geometry.setAttribute('aAbove', new InstancedBufferAttribute(new Float32Array(above), 4));
+		geometry.setAttribute('aAt', new InstancedBufferAttribute(new Float32Array(at), 3));
 		geometry.setAttribute('aInk', new InstancedBufferAttribute(new Float32Array(ink), 3));
 		geometry.setAttribute('aLook', new InstancedBufferAttribute(new Float32Array(look), 2));
 		geometry.instanceCount = look.length / 2;
@@ -610,61 +534,49 @@ export class WebMap {
 			depthWrite: false,
 			uniforms: { ...this.#uniforms, uSize: { value: 1 } },
 			vertexShader: /* glsl */ `
-				attribute vec3 aGround, aInk;
-				attribute vec4 aAbove;
-				attribute vec2 aLook;
+				attribute vec3 aAt, aInk;
+				attribute vec2 aLook;       // row, and half the size in pixels
 				uniform sampler2D uLooks;
-				uniform float uLogical, uDpr, uSize, uUnit;
+				uniform float uDpr, uSize, uUnit;
 				uniform vec2 uViewport;
 				varying vec2 vAt;
 				varying vec3 vColour;
-				varying float vInk, vMetres, vSize, vGoal;
-				flat varying float vKind;
+				varying float vInk, vMetres, vSize;
+				flat varying float vOnGlobe;
 				${TERRAIN}
 				void main() {
 					vec4 look = texelFetch(uLooks, ivec2(int(aLook.x + 0.5), 0), 0);
 					gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
 					if (look.x < 0.004) return;
 					vInk = look.x;
-					vKind = aLook.y;
-					vGoal = vKind > 3.5 ? 1.0 : look.z;
 					vColour = aInk;
-					float turn = smoothstep(0.0, 1.0, uLogical * 1.5 - aAbove.w * 0.5);
-					vec3 ground = aGround + vec3(0.0, terrain(vec2(aGround.x, -aGround.z)), 0.0);
-					vec4 at = modelViewMatrix * vec4(mix(ground, aAbove.xyz, turn), 1.0);
-					vMetres = vKind > 3.5 ? 0.0 : length(at.xyz) * uUnit;
-					if (vKind > 4.5) vKind = -1.0;
-					float radius = vKind < -0.5 ? 2.3 : vKind > 3.5 ? 5.0 : vKind > 1.5 ? 5.4 : vKind > 0.5 ? 4.1 : 3.2;
-					vSize = radius * uDpr * mix(uSize, 1.0, step(3.5, vKind)) * mix(0.4, 1.0, look.x);
-					float reach = vSize + 6.0 * uDpr;
-					vAt = vec2(position.x * 2.0 - 1.0, position.y) * reach;
+					vOnGlobe = step(4.0, aLook.y);
+					vec4 at = modelViewMatrix * vec4(aAt + vec3(0.0, terrain(vec2(aAt.x, -aAt.z)), 0.0), 1.0);
+					vMetres = vOnGlobe > 0.5 ? 0.0 : length(at.xyz) * uUnit;
+					vSize = aLook.y * uDpr * mix(uSize, 1.0, vOnGlobe) * mix(0.4, 1.0, look.x);
+					vAt = vec2(position.x * 2.0 - 1.0, position.y) * (vSize + 6.0 * uDpr);
 					gl_Position = projectionMatrix * at;
 					gl_Position.xy += vAt * 2.0 / uViewport * gl_Position.w;
 				}`,
 			fragmentShader: /* glsl */ `
 				varying vec2 vAt;
 				varying vec3 vColour;
-				varying float vInk, vMetres, vSize, vGoal;
-				flat varying float vKind;
+				varying float vInk, vMetres, vSize;
+				flat varying float vOnGlobe;
 				uniform vec3 uPaper;
 				uniform float uDpr;
 				${SCENE}
 				float disc(float d, float r) { return clamp(r + 0.5 - d, 0.0, 1.0); }
 				void main() {
 					float d = length(vAt);
-					// Content is a square; the others are discs, open where a network only collects lines.
-					if (vKind > 2.5 && vKind < 3.5) d = max(abs(vAt.x), abs(vAt.y)) * 1.12;
-					float casing = disc(d, vSize + 1.6 * uDpr);
-					float body = disc(d, vSize);
-					float open = vKind > 0.5 && vKind < 1.5 ? disc(d, vSize - 1.7 * uDpr) : 0.0;
-					vec3 c = mix(uPaper, vColour, body * (1.0 - open));
-					float alpha = casing;
-					if (vGoal > 0.004) {
+					vec3 c = mix(uPaper, vColour, disc(d, vSize));
+					float alpha = disc(d, vSize + 1.6 * uDpr);
+					if (vOnGlobe > 0.5) {
 						float ring = disc(d, vSize + 4.5 * uDpr) * (1.0 - disc(d, vSize + 3.4 * uDpr));
 						c = mix(c, vColour, ring);
-						alpha = max(casing, ring * 0.75 * vGoal);
+						alpha = max(alpha, ring * 0.75);
 					}
-					alpha *= vInk * clear(vMetres) * (vKind > 3.5 ? 1.0 : uPresence * (1.0 - behindText()));
+					alpha *= vInk * clear(vMetres) * (vOnGlobe > 0.5 ? 1.0 : uPresence * (1.0 - behindText()));
 					if (alpha < 0.004) discard;
 					gl_FragColor = vec4(c, alpha);
 					#include <colorspace_fragment>
@@ -673,115 +585,25 @@ export class WebMap {
 		return new Mesh(geometry, material);
 	}
 
-	// ── The exchange point ──
-
-	#exchange(): Mesh<BufferGeometry, ShaderMaterial> {
-		// A square in the plane of the ring, larger than the ring by the width of its marks.
-		const reach = 1.35;
-		const geometry = new BufferGeometry();
-		const corners = [-1, -1, 1, -1, 1, 1, -1, 1].map((v) => v * reach);
-		const position: number[] = [];
-		for (let i = 0; i < 8; i += 2) {
-			const p = EXCHANGE.place;
-			position.push(p.x + corners[i]! * FABRIC_RADIUS, p.y, p.z + corners[i + 1]! * FABRIC_RADIUS);
-		}
-		geometry.setAttribute('position', new BufferAttribute(new Float32Array(position), 3));
-		geometry.setAttribute('uv', new BufferAttribute(new Float32Array(corners), 2));
-		geometry.setIndex([0, 2, 1, 0, 3, 2]);
-		const ports = PORTS.map(({ at }) => {
-			const p = EXCHANGE.place;
-			return new Vector2((at.x - p.x) / FABRIC_RADIUS, (at.z - p.z) / FABRIC_RADIUS);
-		});
-		const material = new ShaderMaterial({
-			transparent: true,
-			depthTest: false,
-			depthWrite: false,
-			uniforms: {
-				...this.#uniforms,
-				uPorts: { value: ports },
-				uPortInk: { value: PORTS.map(({ network }) => color('ink').set(NETWORK_COLOURS[network])) },
-				uJoined: { value: 0 },
-				uThere: { value: 0 }
-			},
-			vertexShader: /* glsl */ `
-				varying vec2 vUv;
-				void main() {
-					vUv = uv;
-					gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-				}`,
-			fragmentShader: /* glsl */ `
-				varying vec2 vUv;
-				uniform vec2 uPorts[${PORTS.length}];
-				uniform vec3 uPortInk[${PORTS.length}];
-				uniform vec3 uPaper, uInkColour;
-				uniform float uJoined, uThere, uDpr;
-				${SCENE}
-				void main() {
-					// Widths in pixels on a plane seen at a slant: measured across every line by itself.
-					float r = length(vUv);
-					float px = fwidth(r);
-					float inside = clamp((1.0 - r) / px + 0.5, 0.0, 1.0);
-					float ring = clamp(1.1 * uDpr - abs(r - 1.0) / px + 0.5, 0.0, 1.0);
-					float web = 0.0;
-					for (int i = 0; i < ${PORTS.length}; i++)
-						for (int j = i + 1; j < ${PORTS.length}; j++) {
-							vec2 a = uPorts[i], b = uPorts[j], along = b - a;
-							float len = length(along);
-							along /= len;
-							vec2 to = vUv - a;
-							float s = dot(to, along), d = dot(to, vec2(-along.y, along.x));
-							float grown = step(0.0, s) * step(s, len) * step(min(s, len - s), len * 0.5 * uJoined);
-							web = max(web, clamp(0.45 * uDpr - abs(d) / fwidth(d) + 0.5, 0.0, 1.0) * grown);
-						}
-					vec3 c = mix(uPaper, uInkColour, max(web * inside * 0.75, ring * 0.85));
-					float alpha = max(inside * 0.8, ring);
-					for (int i = 0; i < ${PORTS.length}; i++) {
-						vec2 d = vUv - uPorts[i];
-						float size = 0.13;
-						float dist = length(d), soft = fwidth(dist);
-						float rim = clamp((size + 0.06 - dist) / soft + 0.5, 0.0, 1.0);
-						float dot_ = clamp((size - dist) / soft + 0.5, 0.0, 1.0) * smoothstep(0.3, 0.8, uJoined);
-						c = mix(c, uPaper, rim * smoothstep(0.3, 0.8, uJoined));
-						c = mix(c, uPortInk[i], dot_);
-						alpha = max(alpha, rim * smoothstep(0.3, 0.8, uJoined));
-					}
-					alpha *= uThere * uPresence * (1.0 - behindText());
-					if (alpha < 0.004) discard;
-					gl_FragColor = vec4(c, alpha);
-					#include <colorspace_fragment>
-				}`
-		});
-		return new Mesh(geometry, material);
-	}
-
-	// ── The signal, and the ways it could take ──
+	// ── The signal ──
 
 	#signals(): Mesh<InstancedBufferGeometry, ShaderMaterial> {
-		const { ground, above, run } = { ground: [] as number[], above: [] as number[], run: [] as number[] };
+		const a: number[] = [];
+		const b: number[] = [];
+		const run: number[] = [];
 		WEB_ROUTE_IDS.forEach((id, k) => {
-			const s = WEB_ROUTES[id];
-			const [low, high] = [webPath(id, 0), webPath(id, 1)];
-			for (let i = 1; i < s.physical.length; i++) {
-				for (const j of [i - 1, i]) {
-					ground.push(...s.physical[j]!.toArray());
-					above.push(...s.logical[j]!.toArray(), lag(s.logical[j]!));
-					run.push(low.at[j]! / low.length, high.at[j]! / high.length, k, 0);
-				}
+			const { points, at, length } = WEB_ROUTES[id];
+			for (let i = 1; i < points.length; i++) {
+				a.push(...points[i - 1]!.toArray());
+				b.push(...points[i]!.toArray());
+				run.push(at[i - 1]! / length, at[i]! / length, k);
 			}
 		});
 		const geometry = quads();
-		const pairs = (data: number[], size: number, names: [string, string]) => {
-			const n = data.length / size / 2;
-			for (const [k, name] of names.entries()) {
-				const out = new Float32Array(n * size);
-				for (let i = 0; i < n; i++) out.set(data.slice((i * 2 + k) * size, (i * 2 + k + 1) * size), i * size);
-				geometry.setAttribute(name, new InstancedBufferAttribute(out, size));
-			}
-			return n;
-		};
-		pairs(ground, 3, ['aGroundA', 'aGroundB']);
-		pairs(above, 4, ['aAboveA', 'aAboveB']);
-		geometry.instanceCount = pairs(run, 4, ['aRunA', 'aRunB']);
+		geometry.setAttribute('aA', new InstancedBufferAttribute(new Float32Array(a), 3));
+		geometry.setAttribute('aB', new InstancedBufferAttribute(new Float32Array(b), 3));
+		geometry.setAttribute('aRun', new InstancedBufferAttribute(new Float32Array(run), 3));
+		geometry.instanceCount = run.length / 3;
 		const material = new ShaderMaterial({
 			transparent: true,
 			depthTest: false,
@@ -790,42 +612,34 @@ export class WebMap {
 				...this.#uniforms,
 				/** Route, place of the head, glow, length of the tail; places as shares of the way. */
 				uPulse: { value: [new Vector4(-1, 0, 0, 1), new Vector4(-1, 0, 0, 1)] },
-				uTrail: { value: new Vector2() },
-				uMark: { value: WEB_ROUTE_IDS.map(() => 0) }
+				uTrail: { value: new Vector2() }
 			},
 			vertexShader: /* glsl */ `
-				attribute vec3 aGroundA, aGroundB;
-				attribute vec4 aAboveA, aAboveB, aRunA, aRunB;
-				uniform float uLogical, uDpr, uUnit;
+				attribute vec3 aA, aB, aRun;
+				uniform float uDpr, uUnit;
 				uniform vec4 uPulse[2];
-				uniform float uMark[${WEB_ROUTE_IDS.length}];
 				varying float vEdge, vRun, vMetres;
-				flat varying int vRoute;
+				flat varying float vRoute;
 				${TERRAIN}
 				${RIBBON}
 				void main() {
-					vRoute = int(aRunA.z + 0.5);
+					vRoute = aRun.z;
 					gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-					bool used = uMark[vRoute] > 0.004;
-					for (int i = 0; i < 2; i++) used = used || (uPulse[i].z > 0.004 && abs(uPulse[i].x - aRunA.z) < 0.5);
+					bool used = false;
+					for (int i = 0; i < 2; i++) used = used || (uPulse[i].z > 0.004 && abs(uPulse[i].x - vRoute) < 0.5);
 					if (!used) return;
-					vec2 turn = smoothstep(vec2(0.0), vec2(1.0), vec2(uLogical * 1.5) - vec2(aAboveA.w, aAboveB.w) * 0.5);
-					vec3 ga = aGroundA + vec3(0.0, terrain(vec2(aGroundA.x, -aGroundA.z)), 0.0);
-					vec3 gb = aGroundB + vec3(0.0, terrain(vec2(aGroundB.x, -aGroundB.z)), 0.0);
-					vec4 a = modelViewMatrix * vec4(mix(ga, aAboveA.xyz, turn.x), 1.0);
-					vec4 b = modelViewMatrix * vec4(mix(gb, aAboveB.xyz, turn.y), 1.0);
-					vec2 run = mix(aRunA.xy, aRunB.xy, position.x);
-					vRun = mix(run.x, run.y, uLogical);
+					vec4 a = modelViewMatrix * vec4(aA + vec3(0.0, terrain(vec2(aA.x, -aA.z)), 0.0), 1.0);
+					vec4 b = modelViewMatrix * vec4(aB + vec3(0.0, terrain(vec2(aB.x, -aB.z)), 0.0), 1.0);
+					vRun = mix(aRun.x, aRun.y, position.x);
 					vMetres = length(mix(a.xyz, b.xyz, position.x)) * uUnit;
 					gl_Position = ribbon(projectionMatrix * a, projectionMatrix * b, position.x, position.y, 11.0 * uDpr, vEdge);
 				}`,
 			fragmentShader: /* glsl */ `
 				varying float vEdge, vRun, vMetres;
-				flat varying int vRoute;
-				uniform vec3 uBlue, uPaper;
+				flat varying float vRoute;
+				uniform vec3 uBlue;
 				uniform vec4 uPulse[2];
 				uniform vec2 uTrail;
-				uniform float uMark[${WEB_ROUTE_IDS.length}];
 				uniform float uDpr;
 				${PULSE_PARS}
 				${SCENE}
@@ -834,17 +648,15 @@ export class WebMap {
 					float line = 0.0;
 					for (int i = 0; i < 2; i++) {
 						vec4 p = uPulse[i];
-						if (abs(p.x - float(vRoute)) > 0.5 || p.z < 0.004) continue;
+						if (abs(p.x - vRoute) > 0.5 || p.z < 0.004) continue;
 						float x = p.y - vRun;
 						lit = max(lit, pulse(x, p.w) * p.z);
 						line = max(line, p.z * uTrail[i] * step(0.0, x));
 					}
 					vec4 c = signal(lit, line);
-					// A possible way is a soft band around its lines.
-					float alpha = max(c.a, clamp(5.0 * uDpr + 0.5 - abs(vEdge), 0.0, 1.0) * uMark[vRoute]);
-					alpha *= uPresence * clear(vMetres) * (1.0 - 0.85 * behindText());
-					if (alpha < 0.004) discard;
-					gl_FragColor = vec4(c.rgb, alpha);
+					c.a *= uPresence * clear(vMetres) * (1.0 - 0.85 * behindText());
+					if (c.a < 0.004) discard;
+					gl_FragColor = c;
 					#include <colorspace_fragment>
 				}`
 		});
@@ -867,11 +679,9 @@ export class WebMap {
 		u.uWindow.value.copy(u.uViewport.value);
 		u.uDpr.value = view.dpr;
 		u.uUnit.value = view.farUnit;
-		u.uLogical.value = web.logical;
 		u.uPresence.value = web.presence;
-		// Over the shore the map is only what lies behind it, also behind the text.
-		u.uVeil.value = web.shore;
 		setMargin(u.uMargin.value, view, web.margin);
+		setSentence(u.uSentence.value, view);
 		u.uHazeAt.value = haze(view);
 		u.uShade.value = smoothstep(5e4, 1.4e6, altitude);
 		u.uCam.value.copy(view.position).divideScalar(EARTH_RADIUS);
@@ -892,12 +702,12 @@ export class WebMap {
 
 		const [taiwan, city] = this.#sheets as [Mesh, Mesh];
 		const overCity = Math.abs(this.#eastward(view)) < 2e5;
-		this.#put(taiwan, view, on && maps > 0.002 && (view.dist > 4000 || web.shore > 0.002));
+		this.#put(taiwan, view, on && maps > 0.002 && view.dist > 4000);
 		this.#put(city, view, on && maps > 0.002 && scale < 700 && overCity);
 
-		for (const { mesh, classes } of this.#roads) {
-			const looks = mesh.material instanceof ShaderMaterial ? mesh.material.uniforms.uClass!.value : [];
-			let any = false;
+		for (const { mesh, classes, ends } of this.#roads) {
+			const looks = mesh.material.uniforms.uClass!.value as Vector3[];
+			let drawn = 0;
 			classes.forEach((name, i) => {
 				const c = CLASSES[name];
 				const there =
@@ -906,23 +716,16 @@ export class WebMap {
 				// Closer up a line gains a little weight, as on a larger sheet.
 				const weight = 1 + 0.5 * smoothstep(c.coarse[0] * 0.5, c.coarse[0] * 0.04, scale);
 				const ink = there * c.ink * maps * gone * lerp(c.tint ? 0.5 : 0.12, 1, web.land);
-				(looks[i] as Vector3).set(c.width * weight, ink, c.tint);
-				any ||= ink > 0.004;
+				looks[i]!.set(c.width * weight, ink, c.tint);
+				if (ink > 0.004) drawn = ends[i]!;
 			});
-			this.#put(mesh, view, on && any && (overCity || classes[0]!.startsWith('island')));
+			mesh.geometry.instanceCount = drawn;
+			this.#put(mesh, view, on && drawn > 0 && (overCity || classes[0]!.startsWith('island')));
 		}
 
-		const logical = web.logical > 0.002;
-		this.#put(this.#links, view, on && (logical || web.metro > 0.002 || web.backbone > 0.002));
-		this.#put(this.#shadow, view, on && logical);
-		this.#put(this.#nodes, view, (on && (logical || web.metro > 0.002)) || places);
-		if (this.#links.visible || this.#nodes.visible) this.#write(view, web);
-
-		const exchange = Math.max(web.exchange, web.whole) * (1 - web.backbone);
-		const ring = this.#fabric.material.uniforms;
-		ring.uThere!.value = smoothstep(0, 0.35, exchange) * smoothstep(0.6, 1, web.logical);
-		ring.uJoined!.value = smoothstep(0.45, 1, exchange);
-		this.#put(this.#fabric, view, on && ring.uThere!.value > 0.002);
+		this.#put(this.#lines, view, on && (web.metro > 0.002 || web.backbone > 0.002));
+		this.#put(this.#marks, view, (on && web.metro > 0.002) || places);
+		if (this.#lines.visible || this.#marks.visible) this.#write(view, web);
 		this.#run(view, web, on);
 	}
 
@@ -941,28 +744,24 @@ export class WebMap {
 	#write(view: View, web: Web): void {
 		const data = this.#looks.image.data as Float32Array;
 		let i = 0;
-		const row = (ink: number, grown: number, strong: number, stem = 0) => {
-			data.set([ink, grown, strong, stem], i);
+		const row = (ink: number, grown: number, strong: number) => {
+			data[i] = ink;
+			data[i + 1] = grown;
+			data[i + 2] = strong;
 			i += 4;
 		};
-		for (const l of LINKS) {
-			const { ink, grown, strong } = linkLook(l, web);
-			row(ink, grown, strong);
-		}
-		row(web.backbone, 1, 0);
+		row(smoothstep(0, 0.04, web.backbone), web.backbone, 1);
 		for (const l of METRO) {
 			const { ink, grown, strong } = metroLook(l, web);
 			row(ink, grown, strong);
-		}
-		for (const n of NODES) {
-			const { ink, strong } = nodeLook(n, web);
-			row(ink, 1, strong, ink * smoothstep(0.5, 1, web.logical));
 		}
 		for (const [k, at] of [LOS_ANGELES, TAIPEI].entries()) {
 			const p = geoToLocal(at.lat, at.lon, 0, this.#at);
 			const hidden = view.behindEarth(inQuarter(p.x, p.y, p.z, p));
 			row(hidden ? 0 : smoothstep(k * 0.5, k * 0.5 + 0.5, web.places), 1, 1);
 		}
+		// So has the coast, as long as it is not the same place as the city.
+		row(smoothstep(0.97, 1, web.backbone) * smoothstep(1.2e6, 5e5, view.altitude), 1, 1);
 		// A district has its mark when the line has arrived there.
 		for (const { link } of DISTRICTS) {
 			const { ink, grown } = metroLook(link, web);
@@ -970,7 +769,7 @@ export class WebMap {
 		}
 		this.#looks.needsUpdate = true;
 		// On a small screen the marks of one city would touch.
-		this.#nodes.material.uniforms.uSize!.value = clamp(760 / view.metresPerPixel(), 0.62, 1.15);
+		this.#marks.material.uniforms.uSize!.value = clamp(760 / view.metresPerPixel(), 0.62, 1.15);
 	}
 
 	#run(view: View, web: Web, on: boolean): void {
@@ -981,21 +780,14 @@ export class WebMap {
 			const p = u.uPulse!.value[i] as Vector4;
 			if (!s.on || s.glow < 0.004) return void p.set(-1, 0, 0, 1);
 			any = true;
-			const path = webPath(s.on, Math.round(web.logical));
+			const path = WEB_ROUTES[s.on];
 			path.point(clamp(s.at, 0, 1) * path.length, this.#at);
 			const away = inQuarter(this.#at.x, this.#at.y, this.#at.z, this.#at).distanceTo(view.position);
 			const length = tail * view.metresPerPixel(clamp(away, view.dist * 0.4, view.dist * 3));
 			p.set(WEB_ROUTE_IDS.indexOf(s.on), s.at, s.glow, Math.min(length / path.length, 0.9));
 			(u.uTrail!.value as Vector2).setComponent(i, s.trail);
 		});
-		// Two ways look alike until one of them is taken.
-		const both = smoothstep(0, 0.4, web.paths) * (1 - web.whole) * (1 - web.backbone);
-		const taken = smoothstep(0.55, 1, web.paths);
-		const marks = u.uMark!.value as number[];
-		marks.fill(0);
-		marks[WEB_ROUTE_IDS.indexOf('chosen')] = both * lerp(0.15, 0.26, taken);
-		marks[WEB_ROUTE_IDS.indexOf('other')] = both * lerp(0.15, 0.05, taken);
-		this.#put(this.#pulse, view, on && (any || both > 0.004));
+		this.#put(this.#pulse, view, on && any);
 	}
 
 	dispose(): void {
@@ -1003,10 +795,8 @@ export class WebMap {
 		const meshes = [
 			...this.#sheets,
 			...this.#roads.map((r) => r.mesh),
-			this.#links,
-			this.#shadow,
-			this.#nodes,
-			this.#fabric,
+			this.#lines,
+			this.#marks,
 			this.#pulse
 		];
 		for (const mesh of meshes) {
@@ -1027,13 +817,6 @@ function haze(view: View): number {
 	return loglerp(studio, open, saturate(smoothstep(2.2, 4.6, Math.log10(view.dist))));
 }
 
-/** The same clear strip as in the neighbourhood (`shaders/paper.ts`), so that nothing jumps. */
-export function setMargin(m: Vector4, { width, height }: View, margin: number): void {
-	if (width / height < 0.95) m.set(1, 0.2, 0.4, margin);
-	else if (height < 520) m.set(0, 0.2, 0.46, margin);
-	else m.set(0, Math.min(0.3, 230 / width), Math.min(0.5, 560 / width), margin);
-}
-
 /** A quad per instance, x along the line from 0 to 1 and y across it from −1 to 1. */
 export function quads(): InstancedBufferGeometry {
 	const geometry = new InstancedBufferGeometry();
@@ -1043,59 +826,30 @@ export function quads(): InstancedBufferGeometry {
 	return geometry;
 }
 
-function linkGeometry(): InstancedBufferGeometry {
-	const data = {
-		aGroundA: [],
-		aGroundB: [],
-		aAboveA: [],
-		aAboveB: [],
-		aInkA: [],
-		aInkB: [],
-		aRun: []
-	} as Record<string, number[]>;
-	const c = color('ink');
-	const ink = (id: NetworkId | null) => c.set(id ? NETWORK_COLOURS[id] : '#5f6f75').toArray() as number[];
-	const lay = (s: Shape, row: number, kind: number, from: number[], to = from) => {
-		for (let i = 1; i < s.physical.length; i++) {
-			data.aGroundA!.push(...s.physical[i - 1]!.toArray());
-			data.aGroundB!.push(...s.physical[i]!.toArray());
-			data.aAboveA!.push(...s.logical[i - 1]!.toArray());
-			data.aAboveB!.push(...s.logical[i]!.toArray());
-			// Where two networks meet, each brings its own half of the line.
-			data.aInkA!.push(...(s.share[i]! <= 0.501 ? from : to), lag(s.logical[i - 1]!));
-			data.aInkB!.push(...(s.share[i]! <= 0.501 ? from : to), lag(s.logical[i]!));
-			data.aRun!.push(row, s.share[i - 1]!, s.share[i]!, kind);
+/** The lines of the city with the visitor's own on top, then the one to the sea. */
+function lineGeometry(): InstancedBufferGeometry {
+	const a: number[] = [];
+	const b: number[] = [];
+	const ink: number[] = [];
+	const run: number[] = [];
+	const lay = ({ points, at, length }: Path, row: number, c: Color) => {
+		for (let i = 1; i < points.length; i++) {
+			a.push(...points[i - 1]!.toArray());
+			b.push(...points[i]!.toArray());
+			ink.push(...c.toArray());
+			run.push(row, at[i - 1]! / length, at[i]! / length);
 		}
 	};
-	const nodes = LINKS.length + 1 + METRO.length;
-	METRO.forEach((l, i) => {
-		if (!l.own) lay(METRO_SHAPES[i]!, LINKS.length + 1 + i, 2, METRO_INK.toArray());
-	});
-	METRO.forEach((l, i) => {
-		if (l.own) lay(METRO_SHAPES[i]!, LINKS.length + 1 + i, 2, color('data').toArray());
-	});
-	NODES.forEach((n, i) => {
-		const stem = { physical: [n.ground, n.ground], logical: [n.ground, n.place], share: [0, 1] };
-		lay(stem, nodes + i, 1, ink(n.network));
-	});
-	lay(SHORE_SHAPE, LINKS.length, 0, ink('a'));
-	// The higher a network lies, the later it is drawn.
-	LINKS.map((l, i) => ({ l, i, up: node(l.from).up + node(l.to).up }))
-		.sort((a, b) => a.up - b.up)
-		.forEach(({ l, i }) => {
-			const [from, to] = [node(l.from).network, node(l.to).network];
-			lay(SHAPES.get(l.id)!, i, 0, ink(from), to ? ink(to) : ink(from));
+	for (const own of [false, true])
+		METRO.forEach((l, i) => {
+			if (l.own !== own) return;
+			lay(new Path(l.course.map((p) => planeToLocal(...p))), 1 + i, own ? color('data') : METRO_INK);
 		});
+	lay(WEB_ROUTES.coast, 0, new Color(LINE_INK));
 	const geometry = quads();
-	for (const [name, values] of Object.entries(data))
-		geometry.setAttribute(
-			name,
-			new InstancedBufferAttribute(
-				new Float32Array(values),
-				name.startsWith('aG') || name.startsWith('aAb') ? 3 : 4
-			)
-		);
-	geometry.instanceCount = data.aRun!.length / 4;
+	for (const [name, values] of Object.entries({ aA: a, aB: b, aInk: ink, aRun: run }))
+		geometry.setAttribute(name, new InstancedBufferAttribute(new Float32Array(values), 3));
+	geometry.instanceCount = run.length / 3;
 	return geometry;
 }
 
@@ -1106,7 +860,7 @@ function linkGeometry(): InstancedBufferGeometry {
  * box the original goes over into the coarser map, of which the sheet has none, and whatever
  * stood in for it would be painted as land. The sheet fades at its rim by itself.
  */
-export const SHEET_PARS = SURFACE_PARS.replace(
+const SHEET_PARS = SURFACE_PARS.replace(
 	/float insideBox\(vec2 uv\) \{[^}]*\}/,
 	'float insideBox(vec2 uv) { return 1.0; }'
 );
@@ -1136,9 +890,8 @@ const TAIWAN_SHEET = /* glsl */ `
 		// Below some kilometres the ground is paper; the relief has no more to say there.
 		float paper = 1.0 - smoothstep(3.1, 3.95, log(vMetres) / log(10.0));
 		c = mix(c, uPaper, paper);
-		float veil = uVeil * behindText();
-		c = mix(uPaper, c, clear(vMetres) * (1.0 - veil));
-		float alpha = within(vUv, 0.025) * (1.0 - within((ll - uBox2.xy) / (uBox2.zw - uBox2.xy), 0.06) * (1.0 - veil));
+		c = mix(uPaper, c, clear(vMetres));
+		float alpha = within(vUv, 0.025) * (1.0 - within((ll - uBox2.xy) / (uBox2.zw - uBox2.xy), 0.06));
 		// The open sea is the same on the globe; only a strip along the coast is finer here.
 		alpha *= smoothstep(0.01, 0.12, texture2D(uCoast1, vUv).r);
 		gl_FragColor = vec4(c, alpha * uLandInk);
@@ -1180,11 +933,7 @@ const CITY_SHEET = /* glsl */ `
 		float b = bank * 0.42 * hole * uTownInk;
 		c = mix(c, uCoastInk, b / max(b + alpha * (1.0 - b), 1e-4));
 		alpha = b + alpha * (1.0 - b);
-		alpha *= clear(vMetres);
-		// Behind the text the relief of the globe below is covered too.
-		float veil = uVeil * behindText();
-		c = mix(c, uPaper, veil);
-		alpha = max(alpha, veil) * sheet;
+		alpha *= clear(vMetres) * sheet;
 		if (alpha < 0.004) discard;
 		gl_FragColor = vec4(c, alpha);
 		#include <colorspace_fragment>

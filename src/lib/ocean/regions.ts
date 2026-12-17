@@ -1,5 +1,6 @@
 /**
- * Groups of cables, in the order in which they appear: outwards from the one across the Pacific.
+ * Groups of cables, in the order in which they appear: outwards from the one across the Pacific,
+ * then westwards round the Earth as the camera passes them (`shownOnTurn` in globe-views.ts).
  * The order is one of places. It says nothing about when a cable was built.
  */
 import { Vector3 } from 'three';
@@ -11,6 +12,8 @@ export const REGIONS = [
 	'west-pacific',
 	/** From Asia and Oceania to the Americas. */
 	'trans-pacific',
+	/** Australia, New Zealand and the islands of the Pacific, also with Asia. */
+	'oceania',
 	/** Within Southeast Asia. */
 	'asia',
 	/** East Africa, the Red Sea, the Gulf and South Asia, and from there to Europe or Asia. */
@@ -20,9 +23,7 @@ export const REGIONS = [
 	/** From Europe and Africa to the Americas. */
 	'trans-atlantic',
 	/** Within the Americas, with the Caribbean. */
-	'americas',
-	/** Australia, New Zealand and the islands of the Pacific, also with Asia. */
-	'oceania'
+	'americas'
 ] as const;
 export type RegionId = (typeof REGIONS)[number];
 

@@ -29,8 +29,22 @@ FOCUS, DISH_R = 2.6, 1.3
 FEED = (0.96, -3.5, 0.95)  # east, south; the others are mirrored
 REACH = (3.25, 1.5)  # middle of a reflector seen along the beam: |x|, |z|
 
-LOW = (4.1, 0.25, 2.7)
-LOW_WING = (12.8, 4.1, 0.25)  # length, width, gap to the body
+# The low satellite follows research/part-07/modelling-spacecraft.md, so that Parts 06 and 07 show the same machine.
+LOW = (2.7, 0.10, 4.1)  # x along the wings, z towards the thruster
+LOW_WING = (12.8, 4.1, 3.35)  # length, width, free space between body and wing
+LOW_PIVOT = (1.41, 0.50)  # axis of a wing: |x| of its drive, height above the middle of the body
+
+# Low satellite. Places as (x, z), heights above its Earth side, from the modelling sheet of Part 07.
+LOW_DISHES = ((2.51, 1.80), (-2.67, 1.62), (-2.51, -1.94))
+LOW_ARMS = ((1.80, 1.50), (-1.98, 1.36), (-1.84, -1.50))  # where the arms of the dishes leave the plates
+LOW_FIELDS = ((-0.66, 1.36, 1.32), (0.66, 1.36, 1.32), (-0.66, 0.065, 1.23), (0.66, 0.065, 1.23), (-0.66, -1.305, 1.43))  # x, z, length
+LOW_HEADS = ((-0.90, 2.22), (0.90, 2.22), (-0.90, -2.25))  # optical terminals
+LOW_PLATES = (
+    (0.15, ((-1.37, 0.41), (-2.00, 0.41), (-2.25, 1.10), (-1.77, 1.46), (-1.57, 1.51), (-1.37, 1.06))),
+    (0.14, ((-1.38, -0.85), (-1.88, -0.85), (-1.88, -1.73), (-1.38, -1.73))),
+    (0.08, ((1.37, 1.70), (1.87, 1.70), (1.87, 0.84), (1.37, 0.84))),
+    (0.10, ((1.37, -1.00), (2.05, -1.00), (2.05, -1.80), (1.90, -1.95), (1.37, -1.98))),
+)
 
 AXIS = 5.5  # height of the elevation axis of the large antenna
 BIG_R, BIG_F, VERTEX = 5.5, 4.0, 1.35  # radius, focal length, distance of the vertex from the elevation axis
@@ -103,21 +117,25 @@ def layout():
             ],
         },
         "low": {
-            "frame": "x forward, y up (away from the Earth), z right; origin in the middle of the body",
+            "frame": "x along the wings, y up (away from the Earth), z towards the edge with the thruster; origin in the middle of the body",
+            "flight": {
+                "comment": "The thruster pushes along -z, so flying along -z with the wings across the track is a reasonable choice. How this kind flies is not documented. `fore` and `aft` are only names: the wings on +x and -x.",
+                "direction": [0, 0, -1],
+            },
             "objects": {
                 "low-body": {"holds": "flat body with everything on it"},
-                "low-wing-fore": {"pivot": [LOW[0] / 2, 0, 0], "axis": [1, 0, 0], "cellsFace": [0, 1, 0]},
-                "low-wing-aft": {"pivot": [-LOW[0] / 2, 0, 0], "axis": [1, 0, 0], "cellsFace": [0, 1, 0]},
+                "low-wing-fore": {"pivot": [*LOW_PIVOT, 0], "axis": [1, 0, 0], "cellsFace": [0, 1, 0]},
+                "low-wing-aft": {"pivot": [-LOW_PIVOT[0], LOW_PIVOT[1], 0], "axis": [1, 0, 0], "cellsFace": [0, 1, 0]},
             },
             "tiny": "low-satellite-tiny",
             "wingTurn": "rotation.x = a makes the cells face (0, cos a, sin a).",
             "body": list(LOW),
-            "size": [30.2, 0.9, 4.1],
-            "radius": 15.3,
+            "size": [35.0, 0.8, 5.3],
+            "radius": 17.7,
             "earthSide": [0, -1, 0],
-            "userPanels": [r((x, -0.16, z)) for x in (-0.72, 0.72) for z in (-0.56, 0.56)],
-            "gatewayDishes": [[1.62, -0.36, -1.05], [-1.62, -0.36, 1.05]],
-            "views": [{"name": "from below and beside", "target": [0, 0, 0], "direction": r((0.35, -0.5, 0.79), 2), "distance": 30}],
+            "userPanels": [r((x, -0.06, z)) for x, z, _ in LOW_FIELDS],
+            "gatewayDishes": [r((x, 0.11, z)) for x, z in LOW_DISHES],
+            "views": [{"name": "from below and beside", "target": [0, 0, 0], "direction": r((0.35, -0.5, 0.79), 2), "distance": 35}],
         },
         "gateway": {
             "frame": "x east, y up, z south; origin on the ground in the middle of the pedestal of the antenna",
@@ -1226,127 +1244,182 @@ def geo_wing(detail=0):
 
 
 # ── Satellite in the low orbit ─────────────────────────────────────────────────
-def small_dish(at, axis, radius, detail=0):
-    """A steered dish of half a metre on its two-axis mount."""
-    axis = unit(axis)
-    m = facing(axis)
+def slab(outline, y, thick, paint, finish):
+    """A flat plate with straight sides; `outline` are the (x, z) corners of a convex shape."""
+    p = np.asarray(outline, float)
+    n, bag = len(p), Bag()
+    fan = [(0, i, i + 1) for i in range(1, n - 1)]
+    for s in (-1, 1):
+        bag.add(np.stack([p[:, 0], np.full(n, y + s * thick / 2), p[:, 1]], -1), (0, s, 0), fan, paint, finish)
+    middle = p.mean(0)
+    for a, b in zip(p, np.roll(p, -1, 0)):
+        out = np.array([b[1] - a[1], a[0] - b[0]])
+        out = out if out @ ((a + b) / 2 - middle) > 0 else -out
+        v = [(a[0], y - thick / 2, a[1]), (b[0], y - thick / 2, b[1]), (b[0], y + thick / 2, b[1]), (a[0], y + thick / 2, a[1])]
+        bag.add(v, (out[0], 0, out[1]), [(0, 1, 2), (0, 2, 3)], paint, finish)
+    return bag
+
+
+SOOT, SLATE, FILM = (44, 45, 48), (84, 87, 91), (128, 142, 160)
+
+
+def low_dish(x, z, root, detail=0):
+    """A dish of 0.7 m that looks at the Earth, its six-sided plate and its arm."""
+    full, mid = detail == 0, detail < 2
     bag = Bag()
-    s = (24, 12, 6)[detail]
-    r = np.linspace(0, 1, (6, 3, 2)[detail] + 1) * radius
-    face = [(q, q * q / (4 * 0.42 * radius * 2)) for q in r]
-    deep = face[-1][1]
-    prof = face + [(radius, deep + 0.006), (radius + 0.004, deep)] + [(q, h - 0.010) for q, h in face[::-1]]
-    g = lathe(np.array(prof), s, (214, 214, 210), "shell", sharp=50)
-    bag.put(g, at, m)
-    bag.put(lathe([(0.035, -0.11), (0.035, -0.01), (0.02, 0.0)], 10 if detail == 0 else 6, (150, 150, 150), "cast"), at, m)
-    if detail < 2:
-        top = np.array([0, radius * 0.82, 0])
-        bag.put(lathe([(0, 0.02), (0.055, 0.016), (0.055, 0.0), (0, -0.012)], 12, (190, 190, 186), "paint", top), at, m)
+    s = (24, 12, 8)[detail]
+    r = np.linspace(0, 0.35, (4, 2, 2)[detail] + 1)
+    face = [(q, 0.11 * (q / 0.35) ** 2) for q in r]
+    prof = face + [(0.354, 0.112)] + [(q, h - 0.010) for q, h in face[::-1]]
+    bag.put(lathe(prof, s, SOOT, "matt", (x, 0.205, z), (0, -1, 0), 50))
+    corner = np.radians(60 * np.arange(6) + 30)
+    bag.put(slab(np.stack([x + 0.41 * np.cos(corner), z + 0.41 * np.sin(corner)], -1), 0.295, 0.025, SLATE, "paint"))
+    bag.put(lathe([(0.07, 0), (0.07, 0.08)], 12 if full else 6, SOOT, "matt", (x, 0.205, z)))
+    if mid:
+        bag.put(lathe([(0, 0.016), (0.095, 0.010), (0.095, 0), (0, -0.004)], 14 if full else 8, (186, 188, 186), "paint", (x, 0.015, z), (0, 1, 0)))
         for k in range(3):
-            a = k * 2.094 + 0.4
-            p = np.array([radius * 0.72 * np.cos(a), deep * 0.5, radius * 0.72 * np.sin(a)])
-            bag.put(tube([p, top], 0.005, 5, (120, 120, 122), "carbon", caps=False), at, m)
+            a = k * 2.094 + 0.5
+            bag.put(tube([(x + 0.24 * np.cos(a), 0.152, z + 0.24 * np.sin(a)), (x + 0.06 * np.cos(a), 0.022, z + 0.06 * np.sin(a))], 0.006, 4, SOOT, "matt", caps=False))
+    a = np.array([root[0], 0.17, root[1]])
+    c = np.array([x, 0.25, z])
+    b = a + (c - a) * 0.55
+    b[1] = 0.25
+    bag.put(beam(a, b, 0.085, 0.075, SOOT, "matt", 0.008 if full else 0))
+    bag.put(beam(b, c, 0.085, 0.060, SOOT, "matt", 0.008 if full else 0))
+    if mid:
+        for q in (a, b):
+            bag.put(lathe([(0, -0.055), (0.058, -0.055), (0.058, 0.055), (0, 0.055)], 12 if full else 6, (70, 72, 75), "cast", q))
     return bag
 
 
 def low_body(detail=0):
+    """Body of the low satellite with everything that does not turn. Wings along x, thruster on +z."""
     lx, ly, lz = (c / 2 for c in LOW)
     full, mid = detail == 0, detail < 2
     bag = Bag()
-    b = 0.018 if mid else 0
-    bag.put(box((2 * lx, 2 * ly - 0.04, 2 * lz), paint=(150, 152, 155), finish="cast", bevel=b))
-    # Frame around the Earth side and around the upper side.
-    for y, paint, finish in ((-ly + 0.012, (64, 66, 70), "anodised"), (ly - 0.012, ALU, "cast")):
-        for s in (-1, 1):
-            bag.put(box((2 * lx, 0.028, 0.07), (0, y, s * (lz - 0.035)), paint, finish, 0.006 if mid else 0))
-            bag.put(box((0.07, 0.028, 2 * lz - 0.14), (s * (lx - 0.035), y, 0), paint, finish, 0.006 if mid else 0))
-    # Earth side: dark film with four flat antennas that steer their beams without moving.
-    bag.put(tiled((-lx + 0.07, -ly + 0.018, -lz + 0.07), (1, 0, 0), (0, 0, 1), 2 * lx - 0.14, 2 * lz - 0.14, "back", (44, 46, 52), size=(0.66, 0.64), most=0.7 if mid else 9))
-    for x in (-0.72, 0.72):
-        for z in (-0.56, 0.56):
-            bag.put(box((1.26, 0.045, 0.96), (x, -ly + 0.004, z), (92, 94, 98), "anodised", 0.008 if mid else 0))
-            bag.put(tiled((x - 0.60, -ly - 0.0195, z - 0.45), (1, 0, 0), (0, 0, 1), 1.2, 0.9, "array", (58, 60, 67)))
-            if full:
-                for dx in (-0.615, 0.615):
-                    for dz in np.linspace(-0.42, 0.42, 5):
-                        bag.put(stud((x + dx, -ly - 0.0225, z + dz), (0, -1, 0), 0.009, STEEL, "steel"))
-    if mid:
-        for s in (-1, 1):  # narrow radiators beside the antennas
-            bag.put(tiled((s * 1.66 - 0.22, -ly + 0.012, -0.62), (1, 0, 0), (0, 0, 1), 0.44, 1.24, "mirror", (214, 214, 214), size=(0.44, 0.413)))
-    # Upper side: chassis ribs, covers of batteries and electronics, tank and thruster.
-    rib = lambda p, q: bag.put(beam(p, q, 0.022, 0.035, (176, 178, 180), "cast", 0.004 if full else 0))  # noqa: E731
-    if mid:
-        y = ly - 0.012
-        for x in np.linspace(-lx + 0.41, lx - 0.41, 9):
-            rib((x, y, -lz + 0.07), (x, y, lz - 0.07))
-        for z in np.linspace(-lz + 0.34, lz - 0.34, 6):
-            rib((-lx + 0.07, y, z), (lx - 0.07, y, z))
-        for k, (x, z, w, d, h) in enumerate(((-1.15, -0.55, 0.80, 0.66, 0.10), (-1.15, 0.45, 0.80, 0.90, 0.07), (0.05, 0.72, 0.62, 0.62, 0.12), (1.22, 0.58, 0.74, 0.84, 0.08), (1.25, -0.62, 0.56, 0.50, 0.14))):
-            bag.put(box((w, h, d), (x, ly + h / 2 - 0.01, z), ((198, 200, 201), (58, 60, 64), (172, 174, 176))[k % 3], ("cast", "anodised", "cast")[k % 3], 0.012))
-        bag.put(blanket((-0.30, ly + 0.002, -0.05), (1, 0, 0), (0, 0, -1), 0.95, 0.95, 5, (176, 170, 160), detail, step=0.08))
-        bag.put(lathe([(0.0, -0.36), (0.09, -0.34), (0.15, -0.27), (0.16, -0.2), (0.16, 0.2), (0.15, 0.27), (0.09, 0.34), (0, 0.36)], 20 if full else 10, (88, 84, 78), "carbon", (0.42, ly + 0.10, -0.52), (1, 0, 0), 50))
-        for dx in (-0.14, 0.14):
-            bag.put(lathe([(0.166, -0.018), (0.166, 0.018)], 20 if full else 10, ALU, "cast", (0.42 + dx, ly + 0.10, -0.52), (1, 0, 0)))
-            bag.put(box((0.06, 0.10, 0.36), (0.42 + dx, ly + 0.02, -0.52), ALU, "cast", 0.008))
-        # Thruster on the rear edge: a ring-shaped channel around a pole, with its cathode.
-        at = np.array([0.0, 0.0, lz])
-        bag.put(box((0.30, 0.18, 0.06), at + (0, 0, 0.02), ALU, "cast", 0.01))
-        bag.put(lathe([(0.085, 0), (0.085, 0.075), (0.066, 0.075), (0.062, 0.04), (0.040, 0.04), (0.036, 0.075), (0.0, 0.075)], 24 if full else 10, (186, 180, 168), "matt", at + (0, 0, 0.05), (0, 0, 1)))
-        bag.put(tube([at + (0.11, 0.04, 0.05), at + (0.085, 0.02, 0.14)], 0.010, 6, STEEL, "steel"))
-        # Star sensors.
-        for s in (-1, 1):
-            bag.put(lathe([(0.045, 0), (0.045, 0.07), (0.075, 0.17), (0.071, 0.17), (0.04, 0.07), (0, 0.07)], 14 if full else 7, BLACK, "matt", (s * 1.72, ly, 0.10), (s * 0.35, 1, -0.3), 50))
-    # Optical heads on three edges: a turning drum with a dark window.
-    for at, look in (((-1.2, -0.02, -lz - 0.13), (-0.3, -0.25, -1)), ((1.2, -0.02, lz + 0.13), (0.3, -0.25, 1)), ((-1.2, -0.02, lz + 0.13), (-0.5, -0.2, 1))):
-        s = (20, 10, 6)[detail]
-        bag.put(box((0.26, 0.05, 0.14), (at[0], at[1] + 0.09, np.sign(at[2]) * (lz + 0.06)), ALU, "cast", 0.008 if mid else 0))
-        bag.put(lathe([(0.0, -0.10), (0.085, -0.10), (0.11, -0.085), (0.11, 0.05), (0.095, 0.065), (0, 0.065)], s, (206, 206, 203), "paint", at))
-        bag.put(lathe([(0.066, 0), (0.066, 0.06), (0.056, 0.06), (0.054, 0.035), (0, 0.035)], s, BLACK, "lens", np.array(at) + (0, -0.02, 0) + 0.065 * unit(look), look))
-    for (x, y, z), aim in zip(layout()["low"]["gatewayDishes"], ((0.25, -1, -0.3), (-0.35, -1, 0.15))):
-        hub = np.array([x, y, z])
-        bag.put(small_dish(hub, aim, 0.25, detail))
-        if mid:
-            edge = np.array([x, -ly + 0.02, z])
-            bag.put(box((0.16, 0.07, 0.16), edge + (0, -0.02, 0), ALU, "cast", 0.01))
-            bag.put(tube([edge, hub - 0.10 * unit(aim)], 0.028, 8, (150, 150, 150), "cast"))
-    # Drives of the wings.
+    soft = lambda b: b if full else 0  # noqa: E731
+    bag.put(box(LOW, (0, ly, 0), SOOT, "paint", 0.010 if mid else 0))
+    # Earth side: a thin light edge, metal strips, and the mirror film over five flat antennas.
     for s in (-1, 1):
-        bag.put(box((0.12, 0.17, 0.46), (s * (lx + 0.03), 0, 0), ALU, "cast", 0.012 if mid else 0))
-    if full:
-        for s in (-1, 1):  # catches that hold the stack together during the launch
-            for z in (-lz + 0.05, lz - 0.05):
-                bag.put(box((0.16, 2 * ly + 0.03, 0.09), (s * (lx - 0.30), 0, z), STEEL, "cast", 0.012))
-    return bag
+        bag.put(box((2 * lx + 0.012, 0.018, 0.020), (0, 0.006, s * lz), ALU, "cast", soft(0.004)))
+        bag.put(box((0.020, 0.018, 2 * lz), (s * lx, 0.006, 0), ALU, "cast", soft(0.004)))
+    bag.put(strip((0.018, 2 * lz - 0.03), (0, -0.0065, 0), (0, -1, 0), ALU, "cast"))
+    for z in (0.69, -0.57):
+        bag.put(strip((2 * lx - 0.03, 0.024), (0, -0.0070, z), (0, -1, 0), ALU, "cast"))
+    films = [(x, z, 1.28, d - 0.02) for x, z, d in LOW_FIELDS] + [(0.935, -1.305, 0.75, 1.41)]
+    for x, z, w, d in films:
+        bag.put(box((w, 0.012, d), (x, -0.004, z), FILM, "tape", soft(0.003)))
+        if full:  # screws along the fields
+            for sx in (-1, 1):
+                for q in np.linspace(-d / 2 + 0.08, d / 2 - 0.08, 4):
+                    bag.put(stud((x + sx * (w / 2 - 0.02), -0.011, z + q), (0, -1, 0), 0.007, STEEL, "steel"))
+    bag.put(box((0.42, 0.09, 1.46), (0.35, -0.045, -1.32), (190, 192, 190), "paint", 0.010 if mid else 0))
+    for y, outline in LOW_PLATES:
+        bag.put(slab(outline, y, 0.02, (186, 188, 186), "paint"))
+        if mid:  # two brackets hold each plate at the body
+            z = [p[1] for p in outline if abs(p[0]) < 1.40]
+            for q in (0.8 * min(z) + 0.2 * max(z), 0.2 * min(z) + 0.8 * max(z)):
+                s = np.sign(outline[0][0])
+                bag.put(box((0.14, 0.03, 0.05), (s * 1.39, max(y - 0.025, 0.055), q), SLATE, "cast", soft(0.004)))
+    # The side away from the Earth is our own choice: nobody shows it. Ribs, flat covers, the long cylinder.
+    if mid:
+        for x in (-0.92, -0.47, 0.47, 0.92):
+            bag.put(box((0.022, 0.03, 2 * lz - 0.10), (x, 0.112, 0), SLATE, "cast", 0))
+        for z in np.linspace(-1.64, 1.64, 5):
+            bag.put(box((2 * lx - 0.10, 0.03, 0.022), (0, 0.1115, z), SLATE, "cast", 0))
+        for x, z, w, d, h, tone in ((-0.70, 1.22, 0.78, 0.66, 0.09, SLATE), (0.74, 0.98, 0.70, 0.92, 0.07, (62, 64, 68)), (-0.72, -1.05, 0.72, 1.00, 0.07, (62, 64, 68)), (0.70, -0.62, 0.62, 0.56, 0.11, SLATE), (0.76, -1.45, 0.64, 0.50, 0.08, (104, 107, 110))):
+            bag.put(box((w, h, d), (x, 0.10 + h / 2, z), tone, "anodised", 0.010 if full else 0))
+    n = (14, 8, 6)[detail]
+    dome = [(0, -2.38), (0.06, -2.36), (0.09, -2.31), (0.09, 2.31), (0.06, 2.36), (0, 2.38)]
+    bag.put(lathe(dome, n, (30, 31, 34), "gloss", (0, 0.12, 0), (0, 0, 1), 50))
+    # Both short edges: tubes that join the stack at launch, a beam between them, reaction wheels.
+    for s in (-1, 1):
+        if mid:
+            bag.put(lathe([(0.090, -0.03), (0.115, -0.03), (0.115, 0.03), (0.090, 0.03)], n, SLATE, "cast", (0, 0.12, s * 2.24), (0, 0, 1)))
+            bag.put(box((0.97, 0.07, 0.11), (0, 0.075, s * 2.19), SOOT, "matt", soft(0.008)))
+            bag.put(box((0.26, 0.06, 0.16), (0, 0.06, s * 2.10), SOOT, "matt", 0))
+        for x in (-0.485, 0.485):
+            bag.put(lathe([(0, 0.0), (0.06, 0.0), (0.06, 0.28), (0.046, 0.28), (0.046, 0.20), (0, 0.20)], (12, 6, 5)[detail], SOOT, "paint", (x, 0, s * 2.19)))
+            if mid:
+                bag.put(lathe([(0.044, -0.006), (0.064, -0.006), (0.064, 0.018)], 12 if full else 6, STEEL, "bright", (x, 0, s * 2.19)))
+        for sx in (-1, 1):
+            axis = unit((sx * 0.28, 1, s * 0.42))
+            at = np.array([sx * 0.31, 0.19, s * 2.36])
+            bag.put(lathe([(0, -0.05), (0.175, -0.05), (0.175, 0.02), (0.15, 0.05), (0, 0.05)] if full else [(0, -0.05), (0.175, -0.05), (0.175, 0.03), (0, 0.05)], (16, 8, 6)[detail], SLATE, "cast", at, axis))
+            if full:
+                m = facing(axis)
+                for k in range(3):
+                    bag.put(box((0.30, 0.016, 0.016), at + 0.052 * axis, (104, 107, 110), "cast", 0, m @ turn((0, 1, 0), 60 * k)))
+    # Thruster on its plate, off. Four struts carry it.
+    if mid:
+        for x in (-1, 1):
+            for y in (0.06, 0.20):
+                bag.put(beam((x * 0.06, 0.06 + (y - 0.06) * 0.5, 2.20), (x * 0.13, y, 2.62), 0.020, 0.020, SOOT, "matt", 0))
+        bag.put(box((0.34, 0.24, 0.03), (0, 0.13, 2.635), SOOT, "matt", 0.012 if full else 0))
+        bag.put(lathe([(0.055, 0), (0.055, 0.08), (0.044, 0.08), (0.041, 0.045), (0.026, 0.045), (0.022, 0.075), (0, 0.075)], 18 if full else 8, (206, 200, 186), "matt", (0, 0.13, 2.65), (0, 0, 1)))
+        if full:
+            bag.put(tube([(0.10, 0.16, 2.65), (0.075, 0.15, 2.73)], 0.008, 6, STEEL, "steel"))
+    # Optical terminals: plate, two drums, head with its window, oval plate on the Earth side.
+    for x, z in LOW_HEADS:
+        s = np.sign(z)
+        n = (14, 8, 6)[detail]
+        bag.put(box((0.37, 0.17, 0.26), (x, 0.045, z), SOOT, "matt", 0.014 if mid else 0))
+        if mid:
+            bag.put(box((0.16, 0.025, 0.30), (x, 0.19, z - s * 0.06), SLATE, "cast", soft(0.004)))
+            bag.put(box((0.16, 0.09, 0.04), (x, 0.135, s * 2.03), SLATE, "cast", soft(0.004)))
+            bag.put(lathe([(0.09, 0.13), (0.09, 0.160), (0.045, 0.160), (0.045, 0.195)], n, (70, 72, 75), "cast", (x, 0, z)))
+            hole = (x + 0.09, 0.05, z + s * 0.130)
+            bag.put(lathe([(0.055, 0), (0.055, 0.012), (0.041, 0.012), (0.040, 0.004)], n, (120, 123, 126), "cast", hole, (0, 0, s)))
+            bag.put(lathe([(0.041, 0.0045), (0, 0.007)], n, (38, 46, 58), "lens", hole, (0, 0, s)))
+            a = np.linspace(0, 2 * np.pi, 13 if full else 9)[:-1]
+            oval = np.stack([x + 0.135 * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.7, z + 0.095 * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.7], -1)
+            bag.put(slab(oval, -0.054, 0.028, (176, 178, 177), "cast"))
+    # Star trackers: look up and to the side.
+    if mid:
+        for x, y, z in ((-1.21, 0.17, 2.24), (1.28, 0.13, 2.18)):
+            look = unit((np.sign(x) * 0.5, 0.8, 0.45))
+            bag.put(lathe([(0, -0.075), (0.04, -0.075), (0.055, -0.06), (0.055, 0.075), (0.047, 0.075), (0.042, -0.02), (0, -0.02)], 14 if full else 7, SOOT, "matt", (x, y, z), look))
+            bag.put(beam((x * 0.97, 0.07, 2.02), (x, y - 0.03, z), 0.045, 0.045, SLATE, "cast", 0))
+    for (x, z), root in zip(LOW_DISHES, LOW_ARMS):
+        bag.put(low_dish(x, z, root, detail))
+    # Posts with the drives of the wings.
+    for s in (-1, 1):
+        bag.put(box((0.10, 0.52, 0.14), (s * LOW_PIVOT[0], 0.33, 0), SLATE, "cast", 0.010 if mid else 0))
+        if mid:
+            bag.put(box((0.12, 0.08, 0.26), (s * (lx + 0.04), 0.06, 0), SLATE, "cast", soft(0.008)))
+            bag.put(lathe([(0.055, 0), (0.055, 0.03), (0, 0.03)], 14 if full else 8, (70, 72, 75), "cast", (s * (LOW_PIVOT[0] + 0.05), ly + LOW_PIVOT[1], 0), (s, 0, 0)))
+    return Bag().put(bag, (0, -ly, 0))
 
 
 def low_wing(detail=0):
-    """The wing on +x around its axis: twelve segments, still a little folded, cells on +y."""
+    """The wing on +x around the axis of its drive: a thin sheet, cells on +y, on a folding lattice."""
     length, width, gap = LOW_WING
     bag = Bag()
     full, mid = detail == 0, detail < 2
-    bag.put(tube([(0.06, 0, 0), (gap, 0, 0)], 0.05, (12, 8, 5)[detail], STEEL, "cast"))
+    start = LOW[0] / 2 + gap - LOW_PIVOT[0]
     n = 12 if mid else 4
-    step, half, t = length / n, width / 2, 0.02
-    fold = np.radians(1.6) if mid else 0
-    bag.put(box((0.09, 0.07, width - 0.5), (gap, 0, 0), ALU, "anodised", 0.008 if mid else 0))
+    step, half, t = length / n, width / 2, 0.012
+    fold = np.radians(0.7) if mid else 0  # still a little folded
     for k in range(n):
-        x0, up = gap + k * step, 1 if k % 2 else -1
-        y0, y1 = (0.5 - 0.5 * up) * np.sin(fold) * step, (0.5 + 0.5 * up) * np.sin(fold) * step
-        p, q = np.array([x0 + 0.012, y0, 0]), np.array([x0 + step - 0.012, y1, 0])
+        up = 1 if k % 2 else -1
+        y0, y1 = (0.13 + (0.5 + 0.5 * s * up) * np.sin(fold) * step for s in (-1, 1))
+        p, q = np.array([start + k * step + 0.006, y0, 0]), np.array([start + (k + 1) * step - 0.006, y1, 0])
         m = turn((0, 0, 1), np.degrees(np.arctan2(y1 - y0, step)))
         c, l = (p + q) / 2, np.linalg.norm(q - p)
-        bag.put(box((l, t, width), c, (44, 45, 49), "carbon", 0.003 if full else 0, m))
-        for zz, d in ((half - 0.04, width / 2 - 0.055), (-0.015, width / 2 - 0.055)) if mid else ((half - 0.04, width - 0.08),):
-            o = c + m @ np.array([-l / 2 + 0.03, t / 2 + 0.0015, zz])
-            bag.put(tiled(o, m @ (1, 0, 0), (0, 0, -1), l - 0.06, d, "low-cells", size=((l - 0.06) / (2 if mid else 4), d / (4 if mid else 6)), most=9))
-        o = c + m @ np.array([l / 2 - 0.02, -t / 2 - 0.001, half - 0.02])
-        bag.put(tiled(o, m @ (-1, 0, 0), (0, 0, -1), l - 0.04, width - 0.04, "back", (54, 54, 58), size=((l - 0.04) / 2, (width - 0.04) / 6), most=9))
-        if full:
-            for s in (-1, 1):
-                bag.put(box((l, 0.030, 0.030), c + m @ (0, -0.008, s * (half - 0.012)), (150, 152, 154), "anodised", 0.004, m))
-                bag.put(Bag().put(strip((l - 0.06, 0.06), (0, -t / 2 - 0.006, s * 0.55), (0, -1, 0), HARNESS, "rubber"), c, m))
-                if k < n - 1:
-                    bag.put(tube([q + (0.012, -0.012, s * 1.25 - 0.09), q + (0.012, -0.012, s * 1.25 + 0.09)], 0.014, 6, STEEL, "steel"))
+        bag.put(box((l, t, width), c, (186, 187, 182), "shell", 0, m))
+        for zz, d in ((half - 0.025, width / 2 - 0.035), (-0.010, width / 2 - 0.035)) if mid else ((half - 0.025, width - 0.05),):
+            o = c + m @ np.array([-l / 2 + 0.012, t / 2 + 0.002, zz])
+            bag.put(tiled(o, m @ (1, 0, 0), (0, 0, -1), l - 0.024, d, "low-cells", size=((l - 0.024) / (2 if mid else 4), d / (4 if mid else 6)), most=9))
+    # Two arms that cross every 3.15 m; they fold together with the sheet and lie under it.
+    bag.put(box((0.10, 0.06, 0.16), (0.07, 0, 0), SLATE, "cast", 0.008 if full else 0))
+    knees = [1.39 + 3.15 * k for k in range(5)]
+    for s in (-1, 1):
+        line = [(0.08, 0.0, s * 0.05)] + [(x, 0.0 if i == 0 else 0.085, s * 0.37 * (-1) ** i) for i, x in enumerate(knees)] + [(start + length - 0.2, 0.085, s * 0.10)]
+        for p, q in zip(line, line[1:]):
+            bag.put(beam(np.array(p) + (0, 0.014 * s, 0), np.array(q) + (0, 0.014 * s, 0), 0.050, 0.022, (62, 64, 68), "matt", 0.004 if full else 0))
+        if mid:
+            for i, (x, y, z) in enumerate(line[1:-1]):
+                bag.put(lathe([(0, -0.022), (0.042, -0.022), (0.042, 0.022), (0, 0.022)], 10 if full else 6, SLATE, "cast", (x, y + 0.014 * s, z)))
     return bag
 
 
@@ -1355,18 +1428,19 @@ def low_tiny():
     lx, ly, lz = (c / 2 for c in LOW)
     length, width, gap = LOW_WING
     bag = Bag()
-    bag.put(box(LOW, paint=(158, 160, 163), finish="cast", bevel=0))
-    bag.put(tiled((-1.35, -ly - 0.02, -1.04), (1, 0, 0), (0, 0, 1), 2.7, 2.08, "array", (62, 64, 70), size=(2.7, 2.08), most=99))
-    bag.put(tiled((-1.4, ly + 0.02, 0.9), (1, 0, 0), (0, 0, -1), 2.8, 1.8, "paint", (200, 201, 202), size=(2.8, 1.8), most=99))
+    bag.put(box(LOW, paint=SLATE, finish="cast", bevel=0))
+    bag.add([(-1.30, -ly - 0.02, -2.02), (1.30, -ly - 0.02, -2.02), (1.30, -ly - 0.02, 2.02), (-1.30, -ly - 0.02, 2.02)], (0, -1, 0), [(0, 1, 2), (0, 2, 3)], FILM, "tape")
+    y = LOW_PIVOT[1] + 0.13
     for s in (-1, 1):
         a, b = s * (lx + gap), s * (lx + gap + length)
         x0 = min(a, b)
         for k in range(3):
-            o = (x0 + k * length / 3 + 0.05, 0.012, width / 2)
+            o = (x0 + k * length / 3 + 0.05, y + 0.012, width / 2)
             bag.put(tiled(o, (1, 0, 0), (0, 0, -1), length / 3 - 0.1, width, "low-cells", size=(length / 3 - 0.1, width), most=99))
-        bag.put(tiled((x0, -0.012, -width / 2), (1, 0, 0), (0, 0, 1), length, width, "back", (54, 54, 58), size=(length, width), most=99))
-        bag.add([(s * lx, 0, -0.1), (s * lx, 0, 0.1), (a, 0, 0.1), (a, 0, -0.1)], (0, 1, 0), [(0, 1, 2), (0, 2, 3)], ALU, "cast")
-        bag.add([(s * lx, 0, -0.1), (s * lx, 0, 0.1), (a, 0, 0.1), (a, 0, -0.1)], (0, -1, 0), [(0, 1, 2), (0, 2, 3)], ALU, "cast")
+        bag.add([(x0, y - 0.012, -width / 2), (x0 + length, y - 0.012, -width / 2), (x0 + length, y - 0.012, width / 2), (x0, y - 0.012, width / 2)], (0, -1, 0), [(0, 1, 2), (0, 2, 3)], (186, 187, 182), "shell")
+        arm = [(s * lx, 0, -0.10), (s * lx, 0, 0.10), (a, y, 0.10), (a, y, -0.10)]
+        for d in (-1, 1):
+            bag.add(arm, (0, d, 0), [(0, 1, 2), (0, 2, 3)], (62, 64, 68), "matt")
     return bag
 
 
@@ -2401,7 +2475,7 @@ def satellites(quick=False):
         nodes += [(f"geo-body{level}", a, None), (f"geo-reflectors{level}", b, [((0, 0, 0), AS_IS), ((0, 0, 0), HALF_TURN)]), (f"geo-wing-south{level}", c, None), (f"geo-wing-north{level}", c, HALF_TURN)]
         if k < 2:
             body, wing = low_body(k), low_wing(k)
-            a, b = shade([(body, (0, 0, 0), None), (wing, (LOW[0] / 2, 0, 0), None)], [(wing, (-LOW[0] / 2, 0, 0), mirror)], 0.5, 0.8, n)
+            a, b = shade([(body, (0, 0, 0), None), (wing, (*LOW_PIVOT, 0), None)], [(wing, (-LOW_PIVOT[0], LOW_PIVOT[1], 0), mirror)], 0.5, 0.8, n)
             nodes += [(f"low-body{level}", a, None), (f"low-wing-fore{level}", b, None), (f"low-wing-aft{level}", b, HALF_TURN)]
     tiny = low_tiny()
     nodes.append(("low-satellite-tiny", {m: list(tiny.arrays(m)) for m in tiny.materials}, None))

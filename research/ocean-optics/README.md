@@ -22,6 +22,7 @@ Calculated for linear sRGB by `scripts/data/build_ocean_optics.py`, for a chloro
 - Chlorophyll 0.05 mg/m³, for clear open ocean. No measurement near the coast was looked for, so the first meters may be drawn too clear.
 - Scattering by the water itself, and the step from absorption to loss of daylight, are approximations that were not read from a source. The script says where.
 - **The picture is not exposed like a camera.** Light is shown to the power of 0.33, so that the dark grows over 1,000 m and not over 200 m. From far away the water is drawn clearer than it is, or no slope could be seen. A little red and green stays with the blue below 60 m. All of this stands in `src/lib/ocean/optics.ts`.
+- **The dark is not quite black.** Below the last daylight a very faint blue is added to the water, and some particles and the cable are drawn with a little light of their own, so that the movement can still be seen. The lamp lights the floor only near the bottom.
 
 ## Compared with photographs
 

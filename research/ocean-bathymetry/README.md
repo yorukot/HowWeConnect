@@ -10,13 +10,29 @@ Retrieved 2026-12-16. Source records: `data/sources/ocean-bathymetry.json`. Publ
   to California. Both may be used freely; GEBCO must be credited, NOAA asks for it.
 - The land at Toucheng comes from the **20 m elevation model of Taiwan's Ministry of the Interior** (2025;
   Turtle Island from 2020), under the Open Government Data License, version 1.0, with credit.
-- The **deep place** lies at 31.19° N, 133.55° E, 1,362 km along the course from the waterline, in the Shikoku
-  Basin, the northern part of the Philippine Sea. Depth in the model: **4,701 m**. Along the course the floor
-  changes by no more than 12 m over 20 km. All cells within 15 km rest on multibeam sonar.
-- The way down passes 0, 100, 500, 1,000, 2,000 and 4,000 m. It does **not** pass 5,000 m. The course reaches
-  5,000 m for the first time at km 2,229, on the way into the Japan Trench.
-- The drawing shows the way to the deep place **123 times shorter** than it is: 1,362 km in 11.1 km. Depths are
+- The **deep place** lies at 26.56° N, 132.75° E, 1,120 km along the course from the waterline, in the Kita-Daito
+  Basin of the Philippine Sea. Depth in the model: **5,376 m**. Along the course the floor changes by 74 m over 20 km.
+- The way down passes 0, 100, 500, 1,000, 2,000, 4,000 and 5,000 m. The course reaches 5,000 m for the first time at
+  km 753, on the wall of the Nansei-Shoto Trench.
+- The drawing shows the way to the deep place **86 times shorter** than it is: 1,120 km in 13.0 km. Depths are
   not changed.
+
+These numbers are those of 17 December 2026. Before that day the drawn course went past the Tokara Islands, met no
+trench, and the deep place was in the Shikoku Basin (4,701 m). Why the course changed is in
+[research/cables](../cables/README.md).
+
+## Why this place
+
+The rule is in `deep_place` in `scripts/data/build_ocean_profile.py`: the middle of the first wide plain beyond the
+Nansei-Shoto Trench. A plain is wide if the floor stays within 250 m over at least 40 km and nearly all of it is
+measured. Both limits are our choice.
+
+- Between the trench and the plain the course climbs over the Daito Ridge, up to 2,028 m. That is no plain.
+- The plain goes from km 1,067 to km 1,173, with depths from 5,186 to 5,434 m. Every cell on that stretch comes from
+  direct measurement. Along the meridian of 133° E, floor deeper than 5,000 m goes on for about 120 km.
+- Behind it the floor rises to 3,470 m, before the next basin and the Kyushu-Palau Ridge.
+- The GEBCO Gazetteer of Undersea Feature Names has the Kita-Daito Basin as a line from 27.0° N, 131.5° E
+  to 26.4° N, 135.0° E. The deep place is about 25 km from it.
 
 ## Credits to show
 
@@ -42,55 +58,57 @@ Retrieved 2026-12-16. Source records: `data/sources/ocean-bathymetry.json`. Publ
 
 **Against depths measured by ships.** 28 drill sites of the Ocean Drilling Program around the North Pacific have a
 published depth. ETOPO 2022 differs from them by 7 m in the middle case and 41 m at most. At the nine of them for
-which we hold GEBCO_2026, the difference is 6 m in the middle case and 31 m at most. Site 1177, 68 km from the deep
-place: 4,844.3 m measured, 4,844 m in GEBCO.
+which we compared GEBCO_2026, the difference is 6 m in the middle case and 31 m at most. No drill site is near the new
+deep place. The nearest one that we compared, Site 1177, lies 580 km away.
 
-**Between the two models**, from km 60 to km 1,497: 8 m in the middle case, below 65 m in 95 of 100 places.
+**Between the two models**, from km 60 to km 1,500: 7 m in the middle case, below 55 m in 95 of 100 places.
 
-**Where the depth is not measured.** GEBCO records the origin of each cell. From km 1,000 to the deep place 96
-percent of the course rests on direct measurements, but in the first 60 km off Taiwan only 7 percent. There the
+**Where the depth is not measured.** GEBCO records the origin of each cell. From km 700 to the deep place 97
+percent of the course rests on direct measurements, but in the first 60 km off Taiwan only 9 percent. There the
 depth is mostly predicted from satellite gravity. The distances of the marks at 100, 500 and 1,000 m can be wrong by
-kilometers, and the steep step near 550 m (km 23) may belong to the model, not to the sea.
+kilometers, and the steep step near 650 m (km 28) may belong to the model, not to the sea.
 
 **Against published depths of the large forms.**
 
 | Form | On our course | Published |
 |---|---|---|
-| Okinawa Trough | down to 2,016 m (km 308) | deepest 2,716 m ¹ |
-| Rise over the Ryukyu Arc | up to 255 m (km 898) | |
-| Between Ryukyu Trench and Nankai Trough | 4,885 m (km 1,286) | Ryukyu Trench deepest 7,460 m, elsewhere ¹ |
-| Shikoku Basin | 4,701 m | drill sites 4,751 to 4,844 m |
-| Izu Arc | up to 125 m (km 2,006) | |
-| Japan Trench, southern end | 8,224 m (km 2,293), 8,165 m after averaging | 8,046 m given as the deepest of the trench ¹ |
-| Beside Suiko Guyot | up to 1,078 m (km 4,877) | summit 951 m ¹ |
-| Emperor Trough | 7,689 m (km 5,191) | |
+| Okinawa Trough | down to 2,114 m (km 326) | deepest 2,716 m ¹ |
+| Nansei-Shoto Ridge (Ryukyu Arc) | up to 235 m (km 493) | |
+| Nansei-Shoto Trench (Ryukyu Trench) | 6,945 m (km 798), 6,936 m after averaging | deepest 7,460 m ¹ |
+| Daito Ridge | up to 2,028 m (km 894) | |
+| Kita-Daito Basin | 5,376 m at the deep place | |
+| Kyushu-Palau Ridge | up to 3,216 m (km 1,363) | |
+| Horeki Seamount | up to 556 m (km 1,882) | |
+| Izu-Ogasawara Trench | 9,512 m (km 2,206), 9,510 m after averaging | |
+| Emperor Seamount Chain | up to 1,227 m (km 4,957) | |
+| Emperor Trough | 6,508 m (km 5,384) | |
 
-¹ English Wikipedia, read 2026-12-16; used only to check plausibility, not to be cited on the site. The published
-deepest point of the Japan Trench is less deep than our model at its southern end. We have not resolved this.
+¹ English Wikipedia, read 2026-12-16; used only to check plausibility, not to be cited on the site.
 
-The slope off Taiwan falls by 3.3° on average between 100 and 1,000 m. That is ordinary for a continental slope
+The slope off Taiwan falls by 2.1° on average between 100 and 1,000 m. That is ordinary for a continental slope
 (average about 3° ¹).
 
 ## Trenches
 
-The course reaches the Philippine Sea between the northern end of the Ryukyu Trench and the western end of the
-Nankai Trough, where the Kyushu-Palau Ridge meets the margin. There is no deep trench at this place. The one deep
-trench it crosses is the Japan Trench at its southern end. This follows from our **generalized** course. Where the
-real cable crosses is not known to us. The course also runs over the flank of Suiko Guyot and over shallow ground
-among the Izu Islands and beside the Channel Islands of California, where a real cable would be laid around.
+The course crosses two trenches: the Nansei-Shoto Trench between Okinawa and the Daito Islands, and the
+Izu-Ogasawara Trench south-east of Japan, the deepest part of the course. Both are in the profile with their depth in
+the model. This follows from our **computed** course. Where the real cable crosses is not known to us. The course also
+runs over Horeki Seamount and the Emperor Seamount Chain, and over shallow ground beside the Channel Islands of
+California, where a real cable would be laid around.
 
 ## How the numbers are kept apart
 
 1. **True depth**: `depthAt(km)`, `firstAt(depth)`, `DEEP` in `src/lib/ocean/profile.ts`. Grid averaged over 1 km
-   (5 km beyond the deep place), stored as a line with 1,432 points. That line lies 4 m from the model in the middle
-   case, 14 m beyond the deep place.
-2. **The way down**: `descent(t)`. The floor sinks to 2,015 m in the Okinawa Trough, rises over the Ryukyu Arc, and
-   sinks again. A camera that followed it would rise in between. The way therefore consists only of the stretches
-   where the floor is deeper than anywhere before. Each depth it gives is the true one at the distance it gives.
-   What is passed over is listed in `LEFT_OUT`; the longest piece is km 309 to 1,017.
+   (5 km beyond the deep place), stored as a line with 1,298 points. That line lies 4 m from the model in the middle
+   case, 15 m beyond the deep place.
+2. **The way down**: `descent(t)`. The floor sinks to 2,113 m in the Okinawa Trough, rises over the Ryukyu Arc, and
+   sinks into the trench, deeper than the deep place behind it. A camera that followed it would rise in between. The way
+   therefore consists only of the stretches where the floor is deeper than anywhere before. Each depth it gives is the true one at the distance it gives.
+   What is passed over is listed in `LEFT_OUT`. The longest piece is km 764 to 1,120: the way leaves the wall of the trench
+   at 5,376 m and goes on at the same depth on the plain. The next one is the rise over the arc, km 329 to 624.
 3. **Drawing**: `drawnAt(x)`, `LENGTH`, `COMPRESSION`. Heights are true. A drawn slope is 2.4 times the square root
    of the true one, held between 6° and 31°, so gentle slopes gain more than steep ones. Over the stretches that are
-   shown this shortens the way 14 times on average; with those left out, 123 times.
+   shown this shortens the way 14 times on average; with those left out, 86 times.
 4. **The cut at the coast**: `src/lib/ocean/layout/section.json`, `cut`. One scale for everything, with a proposed
    enlargement of heights of 6. The true proportion of width to height is 32 to 1.
 
@@ -112,21 +130,20 @@ Turtle Island lies 11 to 14 km off the coast.
 ## What must not be said
 
 - That this is the depth profile, route or crossing of the real cable.
-- That the cable lies 4,701 m deep. Say: "about 4,700 m deep here, in a public model of the sea floor".
-- That the course passes 5,000 m before the deep place.
+- That the cable lies 5,376 m deep. Say: "about 5,400 m deep here, in a public model of the sea floor".
+- That the deep place is the deepest part of the way. The trench before it is deeper.
 - That the view shows where the cable lands. The town is right; the place on the beach is chosen.
 
 ## The ground at the deep place
 
-ODP Site 1177, on the same basin floor, drilled through mudstone with thin beds of volcanic ash, and sandy layers
-deeper down. The top of the sea floor was not cored there. Fine grey-brown mud is a reasonable picture, not an
-observation.
+We have no description of the sediment in the Kita-Daito Basin. ODP Site 1177, which we used before, lies in the
+Shikoku Basin, 580 km away, and says nothing about this place. Fine mud is our assumption and not an observation.
 
 ## Open questions
 
 - GEBCO reports an unresolved offset between its 2025 and 2026 grids in the North Pacific. ETOPO is used there.
 - The depth off Toucheng should be replaced if an open survey appears.
-- If `network.json` is built again and the course changes, run the three scripts below again.
+- If `network.json` is built again and the course changes, run the scripts below again.
   `tests/unit/ocean-profile.test.ts` fails when the deep place no longer lies on the line.
 
 ## Steps
@@ -135,6 +152,8 @@ observation.
 .venv/bin/python -I scripts/data/build_ocean_profile.py    # needs the 60″ file from fetch_terrain.py
 .venv/bin/python -I scripts/data/build_ocean_terrain.py
 node scripts/data/build_ocean_section.mjs
+node scripts/data/measure_scenes.mjs
+python3 scripts/data/build_ocean.py
 ```
 
 `scripts/data/bathymetry.py` reads blocks of 4° × 4° of GEBCO from the OPeNDAP service at CEDA, one at a time. On

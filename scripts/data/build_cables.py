@@ -659,6 +659,10 @@ def main():
     code = planning + version(trunks.sphere, trunks.weave, trunks.from_point, trunks.walk, trunks.lead, weave)
     for (c, n, spurs), found in zip(where, results.of("trunks with branches", trunks.lead, jobs, code, weave, len)):
         stops[c["id"], n] = [(p, spurs[i]) for p, i in found]
+        # A source may say where a branch begins, see `at` in merge.json.
+        said = [(unit(*b["at"]).tolist(), b["landing"]) for b in c["branches"] if "at" in b and b["landing"] in spurs]
+        if said:
+            stops[c["id"], n] = sorted(said, key=lambda e: angle(np.array(c["at"][c["pairs"][n][0]]), np.array(e[0])))
     jobs, where = [], []
     routing = str([CLOSED, AVOIDED]) + version(sample, beside, Water, noise, plan, along, densify, open_water, straighten, relax, aground, thin,
                                                simplify, snap, route, search, approach, course)
@@ -827,12 +831,65 @@ def tell(regions, facts):
     path.write_text(before + start + "\n" + "\n".join(table) + "\n" + end + rest.split(end)[1])
 
 
+def from_end_to_end(c):
+    """
+    The numbers of the landings as one meets them along the cable: from an end of the trunk to the other,
+    and each branch where it leaves. Wherever the cable parts, the shorter way comes first.
+    """
+    course = lambda n: np.array(c["lines"][n]["points"])
+    spurs, ways = {}, {}
+    for m, (n, k) in c.get("leaves", {}).items():
+        spurs.setdefault(n, []).append((k, course(m)))
+    for n, (i, j) in enumerate(c["pairs"]):
+        line = densify(course(n), 10)
+        along = np.concatenate([[0], np.cumsum(angle(line[:-1], line[1:]))])
+        far = float(along[-1])
+        passed = sorted((float(along[np.argmin(angle(line, r[0]))]), k, length_km(r) / R_KM) for k, r in spurs.get(n, []))
+        ways.setdefault(i, []).append((j, far, passed))
+        ways.setdefault(j, []).append((i, far, [(far - at, k, spur) for at, k, spur in reversed(passed)]))
+    seen, out = set(), []
+
+    def walk(at, into):
+        """Goes on from a landing that is already in the list. Returns how long the cable is from there."""
+        ahead = []
+        for to, far, passed in ways.get(at, []):
+            new = [p for p in passed if p[1] not in seen]
+            if to in seen and not new:
+                continue
+            seen.update(k for _, k, _ in new)
+            branch = []
+            if to not in seen:
+                seen.add(to)
+                branch.append(to)
+                far += walk(to, branch)
+            # A spur that is longer than the rest of the cable comes after it.
+            before = [k for where, k, spur in new if spur <= far - where]
+            ahead.append((far, [*before, *branch, *(k for _, k, _ in new if k not in before)]))
+        for _, branch in sorted(ahead):
+            into.extend(branch)
+        return sum(far for far, _ in ahead)
+
+    # A cable that is interrupted by land goes on at the end nearest to where it stopped.
+    at = np.array([unit(p["lat"], p["lon"]) for p in c["landings"]])
+    while len(out) < len(at):
+        left = [k for k in range(len(at)) if k not in seen]
+        ends = [k for k in left if len(ways.get(k, [])) == 1] or [k for k in left if k in ways] or left
+        start = min(ends, key=lambda k: angle(at[out[-1]], at[k])) if out else ends[0]
+        seen.add(start)
+        out.append(start)
+        walk(start, out)
+    return out
+
+
 def in_service(cables):
     """
     The cables without the lines that carry nothing yet. A section that is not in service has a record of its
     own with `partOf`, or it is the spur to a landing with the state "planned". The details list such sections
     with their course, but the globe does not draw them with the others.
     """
+    for c in cables:
+        for rank, k in enumerate(from_end_to_end(c)):
+            c["landings"][k]["rank"] = rank
     whole = {c["name"]: c for c in cables if not c.get("partOf")}
     for c in whole.values():
         legs = [k for k in sorted(c["lines"]) if k not in c.get("leaves", {}) or c["landings"][c["leaves"][k][1]].get("state") != "planned"]
@@ -950,12 +1007,12 @@ def write(cables, out_dir):
             "lengthKm": c.get("lengthKm"), "drawnKm": round(km) if km > 10 else round(km, 1),
             "region": places.region(c["landings"]), "countries": own_land, "territories": territories,
             "charted": round(own / km, 2) if km else 0,
-            "landings": [told(p) for p in c["landings"]],
+            "landings": [told(p) for p in sorted(c["landings"], key=lambda p: p["rank"])],
             "source": c["sourceUrl"], "kind": c["sourceKind"], "confidence": c["confidence"],
             **{k: c[k] for k in ("joins", "until", "projectLengthKm") if k in c},
             **({"countriesPlanned": planned} if planned else {}),
             **({"sections": [{**e, **({"lines": [encode(r["points"], e["landings"]) for r in e["lines"]],
-                                       "landings": [[*told(p), p["state"]] for p in e["landings"]]} if "lines" in e else {})}
+                                       "landings": [[*told(p), p["state"]] for p in sorted(e["landings"], key=lambda p: p["rank"])]} if "lines" in e else {})}
                              for e in c["sections"]]} if c["sections"] else {}),
         })
     hubs = [{"city": h["city"], "lat": round(h["lat"], 3), "lon": round(h["lon"], 3)} for h in json.loads((ROOT / "data/raw/network-hubs.json").read_text())]

@@ -2,9 +2,12 @@
  * Text of the notes panel. Links are written [label](target): a target starting with
  * `source:` points to a record in the source list, and one starting with `asset:` to a file in
  * `static/`. {placeholders} come from the computed
- * facts, so no number is typed twice.
+ * facts, so no number is typed twice. The numbers of the section `space` are typed here;
+ * tests/unit/panel-data.test.ts compares them with the data files.
  */
 import type { InfoSection } from '../../types';
+
+import { DIVIDE_INFO } from './divide';
 
 export const info: readonly InfoSection[] = [
 	{
@@ -28,6 +31,9 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				p: 'The fifth part follows a submarine cable from Taiwan to the deep sea and then shows how many cables there are. The sixth part looks for places that no cable reaches: an aircraft, a ship, a mountain and Antarctica.'
+			},
+			{
+				p: 'The seventh part looks at the Internet from space. It shows the active satellites of one day, explains why networks need so many of them, and lets light race through a cable and over satellites.'
 			}
 		]
 	},
@@ -50,10 +56,7 @@ export const info: readonly InfoSection[] = [
 				sources: [
 					'seagate-barracuda-datasheet-ds2131-2',
 					'seagate-barracuda-manual-100804187-rev-h',
-					'sata-revision-3-0-gold',
-					'kingston-dtx-datasheet',
-					'kingston-flash-memory-guide',
-					'usb-3-1-legacy-cable-connector-rev-1-0'
+					'sata-revision-3-0-gold'
 				]
 			},
 			{ h: 'Things for comparison' },
@@ -75,6 +78,7 @@ export const info: readonly InfoSection[] = [
 					'nssdca-moon-fact-sheet',
 					'nasa-space-place-moon-distance',
 					'esa-types-of-orbits',
+					'mcdowell-constellations-2026-12-14',
 					'space-com-starlink-lowering',
 					'newspaceeconomy-constellations-2026',
 					'ses-o3b-mpower-factsheet'
@@ -134,6 +138,7 @@ export const info: readonly InfoSection[] = [
 					'itu-hh-manual-2020',
 					'ericsson-mobility-report-nov-2026-devices',
 					'ericsson-iot-outlook-nov-2026',
+					'sandvine-gipr-2024-iot',
 					'bipt-market-2024',
 					'bipt-market-2025',
 					'bnetza-annual-report-2025',
@@ -248,6 +253,7 @@ export const info: readonly InfoSection[] = [
 			{
 				sources: [
 					'icpc-unep-2009-fig24',
+					'icpc-unep-2009-fig25',
 					'icpc-unep-2009-text',
 					'itu-g978-2025',
 					'itu-g654-2024',
@@ -258,6 +264,7 @@ export const info: readonly InfoSection[] = [
 					'rp-fiber-communications',
 					'nasa-visible-light',
 					'wikipedia-submarine-cable',
+					'wikipedia-wdm',
 					'tricoflex-tricogreen',
 					'cmc-ntd10-1981',
 					'cmc-ntd10-2011',
@@ -319,7 +326,6 @@ export const info: readonly InfoSection[] = [
 				sources: [
 					'bipm-metre',
 					'soler-eisemann-1994',
-					'mcdowell-constellations-2026-12-14',
 					'eoportal-alphasat',
 					'ookla-inflight-2025q1',
 					'raman-2023',
@@ -354,6 +360,88 @@ export const info: readonly InfoSection[] = [
 					'wikipedia-tristan',
 					'itu-coverage-2025'
 				]
+			},
+			{ h: 'Catalogs and orbits of satellites' },
+			{
+				sources: [
+					'celestrak-gp-active-2026-12-16',
+					'celestrak-satcat-status',
+					'space-track-redistribution',
+					'gcat-2026-12-15',
+					'vallado-2006',
+					'python-sgp4',
+					'esa-environment-statistics-2026-11',
+					'wikipedia-satellite-internet-constellation',
+					'fcc-21-48',
+					'fcc-26-36',
+					'cfr-47-2-1',
+					'gps-gov-space-segment',
+					'nasa-iss-reference',
+					'hyg-database',
+					'jpl-horizons'
+				]
+			},
+			{ h: 'Operators of satellites' },
+			{
+				sources: [
+					'celestrak-copy-2026-12-16',
+					'mcdowell-starlink-2026-12-14',
+					'mcdowell-oneweb-2026-12-14',
+					'mcdowell-leo-2026-12-14',
+					'mcdowell-qianfan-2026-12-14',
+					'mcdowell-guowang-2026-12-14',
+					'spacex-10q-2026q3',
+					'eutelsat-renewal-2026-12-07',
+					'oneweb-bmw-2020',
+					'amazon-oisl-2023-12-14',
+					'amazon-leo-uzbekistan-2026-09-22',
+					'amazon-leo-blue-origin-2026-12-03',
+					'ars-fcc-waiver-2026-06-08',
+					'cnbc-leo-4500-2026-02-10',
+					'spacenews-qianfan-2024-08-06',
+					'xinhua-telebras-2024-11-21',
+					'spacenews-guowang-2021',
+					'ars-guowang-2025-08-20',
+					'cht-oneweb-2023-11-22',
+					'tvbs-oneweb-licence-2025-06',
+					'cht-annual-report-2025-satellite',
+					'starlink-map-2026-12-17'
+				]
+			},
+			{ h: 'Capacity, spacecraft and lasers' },
+			{
+				sources: [
+					'meinrath-2025',
+					'fcc-26-26',
+					'fcc-24-27',
+					'spacex-fcc-2022-10',
+					'starlink-technology',
+					'heo-v2mini-2023',
+					'ieee-spectrum-2025',
+					'nasa-mascot-2021',
+					'carrasco-casado-2020',
+					'eoportal-iridium-next',
+					'esa-edrs'
+				]
+			},
+			{ h: 'Light and traffic through space' },
+			{
+				sources: [
+					'handley-2018',
+					'mohan-2024-reunion',
+					'wondernetwork-taipei-los-angeles',
+					'hackaday-laser-2024',
+					'cf-yir2026-ipv4-networks',
+					'apnic-aspop-2026-12-14',
+					'apnic-method-2024',
+					'itu-aggregates-nov-2026-regions',
+					'geonames-cities500',
+					'worldbank-population',
+					'worldbank-internet-users',
+					'fcc-csr-2003',
+					'fcc-csr-2013',
+					'fcc-capacity-2015'
+				]
 			}
 		]
 	},
@@ -366,13 +454,13 @@ export const info: readonly InfoSection[] = [
 				p: 'The International Telecommunication Union (ITU) estimates two figures for {year}: {fixed} over fixed broadband and {mobile} over mobile broadband. It does not publish their sum. We add them and get {annual}. [ITU, Facts and Figures 2026](source:itu-ff2026-pdf).'
 			},
 			{
-				p: 'ITU counts what people and organizations send and receive at their own connection, uploads and downloads together. A phone on Wi-Fi counts as fixed traffic. Traffic that never reaches such a connection, for example between data centers, is not part of the definition as we read it. [ITU handbook, 2026](source:itu-handbook-2026).'
+				p: 'ITU counts what people and organizations send and receive at their own connection, uploads and downloads together. A phone on Wi-Fi counts as fixed traffic. Traffic that never reaches such a connection, for example between data centers, is not part of the definition as we read it. ITU also leaves out television over the closed network of a provider. [ITU handbook, 2026](source:itu-handbook-2026).'
 			},
 			{ h: 'How the picture is built' },
 			{
 				list: [
 					'The drives stand at a point in Taipei. The stack grows straight up from there, and the maps under it are real elevation data.',
-					'The chain of USB drives runs alongside the line from the Earth to the Moon, {offset} to one side. It starts level with the center of the Earth and the Moon is shown at its mean distance.',
+					'The Moon is shown at its mean distance from the Earth.',
 					'The camera moves at an even pace in powers of ten. Distances on screen are true at every moment, and the bar at the bottom right gives the scale.',
 					'Close-up models are used while a drive is large on screen. Farther away, one textured shape stands for all of them.'
 				]
@@ -417,12 +505,9 @@ export const info: readonly InfoSection[] = [
 			{
 				p: 'Units are decimal: 1 TB is 10¹² bytes and 1 ZB is 10²¹ bytes. All results are computed with exact arithmetic.'
 			},
-			{ h: 'From one zettabyte to devices', id: 'devices' },
+			{ h: 'From one zettabyte to hard drives', id: 'devices' },
 			{
-				table: [
-					['1 ZB ÷ 1 TB', '{hddCount} hard drives'],
-					['1 ZB ÷ 128 GB', '{usbCount} USB flash drives']
-				]
+				table: [['1 ZB ÷ 1 TB', '{hddCount} hard drives']]
 			},
 			{ h: 'The stack of hard drives', id: 'stack' },
 			{
@@ -438,25 +523,18 @@ export const info: readonly InfoSection[] = [
 					['Drives to leave low Earth orbit (2,000 km)', '{orbit}']
 				]
 			},
-			{ h: 'The chain of USB flash drives', id: 'chain' },
-			{
-				p: 'One drive is 67.3 mm long, cap and keyring loop included. [Kingston data sheet](source:kingston-dtx-datasheet).'
-			},
-			{
-				table: [
-					['{usbCount} × 67.3 mm', '{chain}'],
-					['Mean distance to the Moon, center to center', '{moon}'],
-					['Chain ÷ distance to the Moon', '{chainMoons}'],
-					['Mean distance between the surfaces', '{moonSurface}']
-				]
-			},
 			{ h: 'A whole year', id: 'year' },
 			{
 				table: [
-					['{annual} ÷ 128 GB', '{usbYear} USB flash drives'],
-					['Laid end to end', '{chainYear}, {chainYearMoons} times the distance to the Moon'],
 					['{annual} ÷ 1 TB', '{hddYear} hard drives'],
 					['Stacked', '{stackYear}']
+				]
+			},
+			{ h: 'The distance to the Moon', id: 'moon' },
+			{
+				table: [
+					['Mean distance, center to center', '{moon}'],
+					['Mean distance between the surfaces', '{moonSurface}']
 				]
 			},
 			{ h: 'Every second', id: 'second' },
@@ -468,7 +546,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Each block in the scene holds 292 drives. The counter is this average multiplied by your own clock. It does not measure live traffic.'
+				p: 'Each block in the scene holds 292 drives, which is one second of traffic rounded up to whole drives. The counter is this average multiplied by your own clock. It does not measure live traffic.'
 			},
 			{ h: 'Shares of downloads', id: 'shares' },
 			{
@@ -552,6 +630,7 @@ export const info: readonly InfoSection[] = [
 					['{oceanLengthElsewhere} million km ÷ {oceanEquator}', 'more than {oceanTrips} trips around Earth'],
 					['{oceanLength} ÷ {oceanEquator}', 'about {oceanTripsReported} trips around Earth'],
 					['{oceanRecord} ÷ {oceanEquator}', 'about {oceanRecordOverEquator} more than one trip'],
+					['{oceanRecord} − {oceanEquator}', '{oceanRecordMore}'],
 					['{oceanMapLength} on our map ÷ {oceanLength}', '{oceanMapShare}']
 				]
 			},
@@ -565,6 +644,21 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				p: 'Each way has four parts: up to the satellite, down to the ground station, and the same for the answer. The positions are those of the picture. For these distances Earth is a sphere with a radius of 6,371 km. Its real shape is slightly flattened. That changes the results by little more than a tenth of a percent.'
+			},
+			{ h: 'Satellites and light' },
+			{
+				table: [
+					['11,149 ÷ 16,963 active satellites', '65.7%'],
+					['28 satellites in each of 22 orbits', '616 satellites'],
+					['n satellites above a city', '8 × 6 gigabits per second × (1 − (7/8)ⁿ)'],
+					['12,082 km ÷ {oceanGlassSpeed}', '59.0 ms'],
+					['12,579 km ÷ {oceanVacuum}', '42.0 ms'],
+					['17 ms ÷ 24 satellites', '0.7 ms each'],
+					['13.6 million ÷ 1,741 million subscriptions', '0.8%']
+				]
+			},
+			{
+				p: 'The places of the real satellites come from SGP4, the usual model for public orbit data. Our code is a port of a Python library. [sgp4](source:python-sgp4). The teaching constellation and the satellites of the race fly on circles around a sphere with a radius of 6,371 km.'
 			}
 		]
 	},
@@ -628,14 +722,14 @@ export const info: readonly InfoSection[] = [
 						'Voice calls',
 						'{contentVoiceCallsVolume}, {contentVoiceCalls} (printed {contentVoiceCallsPrinted})'
 					],
-					['Other', '{contentOtherVolume}, {contentOther}']
+					['Everything else', '{contentOtherVolume}, {contentOther}']
 				]
 			},
 			{
 				p: 'Streaming is the sum of on-demand and live: {figureStreamingVolume} of {mobileTotal}, or {figureStreaming}. It is not only films and series. The report says that on-demand streaming is larger than the video apps alone mainly because of social media.'
 			},
 			{
-				p: '“Other” is what remains when the rows above are taken from the total. Nearly all of it is a group of the same name in the report, which does not explain it. It also holds two groups far below 0.01%: machines talking to machines (68 KB) and augmented and virtual reality (1 KB).'
+				p: '“Everything else” is what remains when the rows above are taken from the total. Nearly all of it is a group of the same name in the report, which does not explain it. It also holds two groups far below 0.01%: machines talking to machines (68 KB) and augmented and virtual reality (1 KB).'
 			},
 			{
 				p: 'The report contradicts itself on this table. Its appendix repeats the same numbers in the same order, but five of the labels have changed places. There, live streaming has 11% and file delivery 7%, instead of 7% and 11%. The labels in the appendix follow the order of the table for fixed networks, so they were probably copied from it by mistake. We use Table 5. With the labels of the appendix, streaming would be 68% instead of 64%. Both are about two-thirds.'
@@ -804,11 +898,11 @@ export const info: readonly InfoSection[] = [
 			{
 				table: [
 					['A person', '1% of the people in the world'],
-					['A drive, “connections”', '1% of mobile connections, worldwide'],
-					['A drive, “SIM cards”', '1% of the SIM cards in Belgium'],
-					['A block, “mobile data”', '0.1% of the mobile data in Belgium'],
-					['A drive, “web pages”', '1% of the pages requested from Cloudflare'],
-					['A drive, “every file”', '1% of all requests to Cloudflare'],
+					['A drive, “World”', '1% of mobile connections, worldwide'],
+					['A drive, “Belgium, SIMs”', '1% of the SIM cards in Belgium'],
+					['A block, “Belgium, data”', '0.1% of the mobile data in Belgium'],
+					['A drive, “Web pages”', '1% of the pages requested from Cloudflare'],
+					['A drive, “All files”', '1% of all requests to Cloudflare'],
 					['A drive, “AI crawlers”', '1% of the requests of AI crawlers']
 				]
 			},
@@ -842,7 +936,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Online means having used the Internet at least once in the last three months, from any place and on any device. It says nothing about how often, how fast or at what price. [ITU manual](source:itu-hh-manual-2020).'
 			},
 			{
-				p: 'The number is an estimate, made before the end of the year. Only {usersSurveyed} of 197 economies have reported survey results for 2023 or later. For the others, ITU calculates from subscriptions, prices and income. Surveys rarely ask about children under five.'
+				p: 'The number is an estimate, made before the end of the year. Only {usersSurveyed} of the 197 economies have reported survey results for 2023 or later. For the others, ITU calculates from subscriptions, prices and income. Surveys rarely ask about children under five.'
 			},
 			{
 				p: 'Offline does not mean out of reach. {usersCovered} of people live where there is at least a 3G signal. Income makes a large difference:'
@@ -873,7 +967,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'How much the machines send' },
 			{
-				p: 'Nobody reports this for the world. Ericsson’s table of mobile data has no line for machines. That is a missing number, not a zero. The only open count we found is from Belgium, where the regulator publishes both the cards and their data. The figures are for 2024, the shares are our calculation. [BIPT](source:bipt-market-2024).'
+				p: 'Nobody reports this for the world. Ericsson’s table of mobile data has no line for machines. That is a missing number, not a zero. A report of 2024 gives connected things only 0.02% of the downloads over mobile networks, but not which things it counts. [Sandvine](source:sandvine-gipr-2024-iot). The only open count of cards and their data that we found is from Belgium, where the regulator publishes both the cards and their data. The figures are for 2024, the shares are our calculation. [BIPT](source:bipt-market-2024).'
 			},
 			{
 				table: [
@@ -893,7 +987,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Web pages', id: 'users-pages' },
 			{
-				p: 'Cloudflare runs a large network that stands between websites and their visitors. It counts the requests and sorts them into people and machines. These are its shares of all requests for web pages from 1 January to 2 December 2025. [Cloudflare, 2025](source:cloudflare-radar-2025-year-in-review-bots).'
+				p: 'Cloudflare runs a large network that stands between websites and their visitors. It counts the requests and sorts them into people and machines. These are its shares of all requests for web pages from January 1 to December 2, 2025. [Cloudflare, 2025](source:cloudflare-radar-2025-year-in-review-bots).'
 			},
 			{
 				table: [
@@ -992,7 +1086,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Wi-Fi', id: 'travel-wifi' },
 			{
-				p: 'Wi-Fi is a radio connection over a short distance, within a home or a building. [IEEE 802.11](source:ieee-802-11). Radio waves cannot be seen, and they spread in all directions. The arcs show only the part between the laptop and the router.'
+				p: 'Wi-Fi is a radio connection over a short distance, within a home or a building. [IEEE 802.11](source:ieee-802-11). Radio waves cannot be seen, and they spread in all directions. The circles are a drawing of that. Their distance from each other and their pace are our choice.'
 			},
 			{
 				p: 'Wi-Fi is not the Internet. It only reaches the router. A laptop can be connected to Wi-Fi and still have no Internet access. [Microsoft](source:microsoft-wifi-help).'
@@ -1030,7 +1124,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '4G and 5G', id: 'travel-cellular' },
 			{
-				p: 'A phone can also use a mobile network. Then its signal goes to an antenna outside and not to the router at home. 4G and 5G are two generations of these networks, and both are in use. On 30 November 2026, Taiwan had about {travelLicences4g} licenses for large 4G base stations and about {travelLicences5g} for 5G. [NCC](source:ncc-base-stations).'
+				p: 'A phone can also use a mobile network. Then its signal goes to an antenna outside and not to the router at home. 4G and 5G are two generations of these networks, and both are in use. On November 30, 2026, Taiwan had about {travelLicences4g} licenses for large 4G base stations and about {travelLicences5g} for 5G. [NCC](source:ncc-base-stations).'
 			},
 			{
 				p: 'These are not numbers of places. A license covers one station of one company and one generation. Most stations share their building or mast with another one. [NCC](source:ncc-cositing).'
@@ -1075,20 +1169,20 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'We took the sizes from these data sheets and from a standard for racks. [ETSI](source:etsi-en-300-119-2). That does not mean that a provider in Taiwan uses these products.'
+				p: 'We took the sizes from these data sheets and from a standard for racks. [ETSI](source:etsi-en-300-119-2). That does not mean that a provider in Taiwan uses these products. The other cables are shown paler than they are, so that the one with the signal can be found.'
 			},
 			{ h: 'Independent networks', id: 'travel-internet' },
 			{
 				p: 'Nobody runs the Internet as a whole. It consists of networks that decide for themselves. [Internet Society](source:isoc-critical-properties-2020). Engineers call them autonomous systems: a network, or a group of networks, with one routing policy of its own. [RFC 4271](source:rfc4271), [RIPE NCC](source:ripe-as-numbers).'
 			},
 			{
-				p: 'On 16 December 2026, about {travelNetworks} of them were visible from one observation point. [CIDR Report](source:cidr-report-2026-12-16). No point sees them all, so other counts differ. [Huston](source:huston-bgp-2025). The numbers that identify such networks belong to about {travelNetworkHolders} holders. [NRO](source:nro-delegated-stats-2026-12-16).'
+				p: 'On December 16, 2026, about {travelNetworks} of them were visible from one observation point. [CIDR Report](source:cidr-report-2026-12-16). No point sees them all, so other counts differ. [Huston](source:huston-bgp-2025). The numbers that identify such networks belong to about {travelNetworkHolders} holders. [NRO](source:nro-delegated-stats-2026-12-16).'
 			},
 			{
 				p: 'Most of them are not Internet service providers. A survey of 2021 counted {travelCarriers} providers and carriers. [PCH](source:pch-survey-2021). Companies, universities and public offices have networks too. {travelNetworksAtTheEnd} of the visible networks are only ever the end of a path. They carry no traffic for others. [Huston](source:potaroo-bgp-table-2026-12-16).'
 			},
 			{
-				p: 'The six networks in the picture are invented. We name no real company there, because a name beside a line would say something about its contracts and routes.'
+				p: 'The six networks in the picture are invented. We name no real company there, because a name beside a line would say something about its contracts and routes. The networks and exchange points that appear at the end are invented too.'
 			},
 			{ h: 'Peering', id: 'travel-peering' },
 			{
@@ -1099,7 +1193,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Transit', id: 'travel-transit' },
 			{
-				p: 'In transit, a network pays another one to reach the rest of the Internet. [PCH](source:pch-survey-2021). In the picture, Network C does this. It reaches all the others through Network D.'
+				p: 'In transit, a network pays another one to reach the rest of the Internet. [PCH](source:pch-survey-2021). Many networks use transit, direct connections and exchange points side by side.'
 			},
 			{ h: 'Internet exchange points', id: 'travel-exchange-point' },
 			{
@@ -1109,7 +1203,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Such a place consists of switches, not of one central computer. It can be spread over several buildings. [PeeringDB](source:peeringdb-ix-2026-12-16). A member does not automatically exchange traffic with every other member. [TPIX](source:tpix-site).'
 			},
 			{
-				p: 'On 16 December 2026 one directory listed about {travelExchangePoints} active exchange points in the world. [PCH](source:pch-ixp-directory). Another, which the operators fill in themselves, had about {travelExchangeRecords} entries. [PeeringDB](source:peeringdb-ix-2026-12-16). TPIX and TWIX are two in Taiwan. [TPIX](source:tpix-site), [TWIX](source:cht-twix). The one in the picture is neither of them.'
+				p: 'On December 16, 2026 one directory listed about {travelExchangePoints} active exchange points in the world. [PCH](source:pch-ixp-directory). Another, which the operators fill in themselves, had about {travelExchangeRecords} entries. [PeeringDB](source:peeringdb-ix-2026-12-16). TPIX and TWIX are two in Taiwan. [TPIX](source:tpix-site), [TWIX](source:cht-twix). The one in the picture is neither of them.'
 			},
 			{ h: 'How a path is found', id: 'travel-bgp' },
 			{
@@ -1127,17 +1221,17 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'The coast and the ocean', id: 'travel-coast' },
 			{
-				p: 'The beach is an unnamed place on the east coast. The line fades out there because the story pauses. No building or cable is meant.'
+				p: 'The line from the city ends at a place on the east coast, because the story pauses there. The next part shows what can stand at such a place. No real building or cable is meant.'
 			},
 			{
 				p: 'Los Angeles is an example of a destination on the other side of the Pacific, about {travelPacific} away. Not everything comes from that far. Some content is kept in Taiwan and sent from there. [Chunghwa Telecom](source:cht-20f-2025).'
 			},
 			{ h: 'Physical and logical view', id: 'travel-views' },
 			{
-				p: 'The physical view shows buildings, equipment and cables. The logical view shows networks and which of them are connected.'
+				p: 'The physical view shows buildings, equipment and cables. The logical view shows networks and which of them are connected. A view that has nothing physical to show does not offer the choice.'
 			},
 			{
-				p: 'A line in the logical view is a connection, not a cable. It can lead through many cables, and one cable can carry many connections. Its course on the map is not a route. Marks of the same city are drawn some kilometers apart so that they can be told apart.'
+				p: 'A line in the logical view is a connection, not a cable. It can lead through many cables, and one cable can carry many connections. The networks are drawn as a diagram, away from the map. Their place and size there have no meaning.'
 			},
 			{ h: 'The illustrated route', id: 'travel-assumptions' },
 			{
@@ -1159,7 +1253,7 @@ export const info: readonly InfoSection[] = [
 	},
 	{
 		id: 'ocean',
-		title: 'Beneath the Ocean',
+		title: 'Beneath the ocean',
 		blocks: [
 			{
 				p: 'This part follows one cable from the coast of Taiwan down to the deep sea. Then it looks at all the cables together. The cable system is real. The landing station, the beach and much of what you see underwater are invented.'
@@ -1184,7 +1278,7 @@ export const info: readonly InfoSection[] = [
 				p: 'The blue line is the Pacific Light Cable Network. It connects Toucheng, on the northeastern coast of Taiwan, with the Los Angeles area. This connection has been in use since the spring of 2020. [Taiwan’s digital ministry](source:moda-plan-2022). At first it ran under a temporary permission of the United States. [FCC, 2021](source:fcc-da-21-1128). The license followed in January 2022. [FCC, 2022](source:fcc-da-22-141).'
 			},
 			{
-				p: 'An earthquake damaged it in December 2025. [Report on cable damage](source:moda-damage-report-2025). On 15 December 2026 it was not on the official list of faults. [List of faults](source:moda-cable-faults-2026-12-15).'
+				p: 'An earthquake damaged it in December 2025. [Report on cable damage](source:moda-damage-report-2025). On December 15, 2026 it was not on the official list of faults. [List of faults](source:moda-cable-faults-2026-12-15).'
 			},
 			{
 				p: 'The cable is an example. Other cables leave Taiwan too, and your own data may take any of them or none. The story leaves out the branch to the Philippines and the units on the seabed where branches begin. The line on the map is simplified and does not show where the cable really lies.'
@@ -1237,24 +1331,24 @@ export const info: readonly InfoSection[] = [
 				p: 'The diameters of the layers are published. We measured the wires in the drawing and made some of them slightly thinner, so that they fit. The number of fibers is our choice. The current in the copper feeds the amplifiers along the way. The copper carries no data.'
 			},
 			{
-				p: 'Only some cables are as thin as a garden hose. A common half-inch hose is {oceanHose} thick on the outside. [Data sheet](source:tricoflex-tricogreen). The plain disc in the picture is as large as a Taiwanese 10-dollar coin, {oceanCoin}. [Central Mint](source:cmc-ntd10-1981). The pencil is {oceanPencil} thick. [Wikipedia](source:wikipedia-pencil).'
+				p: 'Only some cables are as thin as a garden hose. A common half-inch hose is {oceanHose} thick on the outside. [Data sheet](source:tricoflex-tricogreen). The coin in the picture is as large as a Taiwanese 10-dollar coin, {oceanCoin}. [Central Mint](source:cmc-ntd10-1981). What is stamped on it is our own ornament. The pencil is {oceanPencil} thick. [Wikipedia](source:wikipedia-pencil).'
 			},
 			{
 				p: 'Near the coast, steel armor is added. Cables of the same family are then {oceanSingleArmor} thick with one layer of armor and {oceanDoubleArmor} with two. [ICPC](source:icpc-unep-2009-fig24). Two layers are usual down to {oceanDoubleArmorTo}, one layer down to {oceanSingleArmorTo}. Cables without armor are used below {oceanNoArmorFrom}. [ITU-T G.978](source:itu-g978-2025). Down to a depth of about {oceanBuriedFrom} to {oceanBuriedTo} m, cables are commonly buried. [ICPC, 2009](source:icpc-unep-2009).'
 			},
 			{ h: 'Light in a fiber', id: 'ocean-light' },
 			{
-				p: 'Nobody could see this light. It is infrared, with wavelengths between about {oceanBandFrom} and {oceanBandTo} nanometers. [ITU-T](source:itu-gsup39-2025). The eye sees about {oceanVisibleFrom} to {oceanVisibleTo}. [NASA](source:nasa-visible-light). Blue is our color for data in the whole story. The other colors stand for other wavelengths, which are just as invisible.'
+				p: 'Nobody could see this light. It is infrared, with wavelengths between about {oceanBandFrom} and {oceanBandTo} nanometers. [ITU-T](source:itu-gsup39-2025). The eye sees about {oceanVisibleFrom} to {oceanVisibleTo} nanometers. [NASA](source:nasa-visible-light). Blue is our color for data in the whole story. The other colors stand for other wavelengths, which are just as invisible.'
 			},
 			{
-				p: 'The glass of a fiber is {oceanGlass} thick. The light fills about a tenth of that, in the middle. [Data sheet](source:lightera-scuba-125). It is guided along the fiber and does not bounce from side to side like a ball.'
+				p: 'The glass of a fiber is {oceanGlass} thick. The light fills about a tenth of that, in the middle. [Data sheet](source:lightera-scuba-125). It is guided along the fiber and does not bounce from side to side like a ball. The glass around the core keeps it in, also around a gentle bend. Our bend is much tighter than any in a cable.'
 			},
 			{
 				p: 'A moving pulse in the picture is a marker. It shows where the light is, not one bit. Real equipment changes a steady beam of light billions of times a second. One such change is only about {oceanSymbol} long in the fiber, by our calculation. [ITU-T](source:itu-gsup39-2025), [RP Photonics](source:rp-fiber-communications).'
 			},
 			{ h: 'How fast the light is', id: 'ocean-speed' },
 			{
-				p: 'In empty space, light moves at {oceanVacuum}. [NIST](source:nist-speed-of-light). In glass it is slower. The data sheet of one fiber for submarine cables says by how much: {oceanGroupIndex} times. [Data sheet](source:lightera-scuba-125). That makes about {oceanGlassSpeed}. We round it to {oceanRoundSpeed}. For {oceanExample} this means:'
+				p: 'In empty space, light moves at {oceanVacuum}. [NIST](source:nist-speed-of-light). In glass it is slower. The data sheet of one fiber for submarine cables gives its group index, {oceanGroupIndex}: the speed in empty space divided by it is the speed in the glass. [Data sheet](source:lightera-scuba-125). That makes about {oceanGlassSpeed}. We round it to {oceanRoundSpeed}. For {oceanExample} this means:'
 			},
 			{
 				table: [
@@ -1268,7 +1362,10 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Many signals at once', id: 'ocean-capacity' },
 			{
-				p: 'One fiber carries many wavelengths of light at the same time. The picture shows only a few. Two fibers form a pair, one for each direction. [Wikipedia](source:wikipedia-submarine-cable). Every {oceanAmplifierFrom} to {oceanAmplifierTo} kilometers, an amplifier on the seabed makes the light stronger again. [ICPC, 2009](source:icpc-unep-2009-text), [patent, 2021](source:hengtong-wo2021003805).'
+				p: 'One fiber carries many wavelengths of light at the same time. Each wavelength carries its own signal. They share the core, and equipment at the other end separates them again. [Wikipedia](source:wikipedia-wdm). The picture shows four. Two fibers form a pair, one for each direction. [Wikipedia](source:wikipedia-submarine-cable).'
+			},
+			{
+				p: 'Light gets weaker on its way through the glass. Every {oceanAmplifierFrom} to {oceanAmplifierTo} kilometers, an amplifier on the seabed makes it stronger again. [ICPC, 2009](source:icpc-unep-2009-text), [patent, 2021](source:hengtong-wo2021003805). The amplifier in the picture is simplified and not the product of one maker. It is about {oceanAmplifierLength} long and {oceanAmplifierWidth} thick, like one in a drawing of 2009. [ICPC](source:icpc-unep-2009-fig25). Its shape and color, and its place on the seabed, are our choice.'
 			},
 			{
 				p: 'The license of the Pacific Light Cable Network states at least {oceanPairCapacity} terabits per second for each pair of fibers in the main cable. [FCC](source:fcc-da-22-141). In 2018 the company behind it planned {oceanWavelengths} wavelengths with {oceanWavelengthRate} gigabits per second each, which gives the same number. [Pacific Light Data Communication](source:pldc-landing-2018).'
@@ -1281,7 +1378,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'All the cables', id: 'ocean-planet' },
 			{
-				p: 'Two industry databases count the cables. SubTel Forum lists {oceanSystems} systems in operation or ready for service on 25 October 2026. [SubTel Forum](source:stf-report-15). TeleGeography counts {oceanSystemsElsewhere} in service in September 2026. [TeleGeography](source:tg-how-many-2026). Each has its own rules. A system counts once, however many branches it has. Cables that are only planned are not included.'
+				p: 'Two industry databases count the cables. SubTel Forum lists {oceanSystems} systems in operation or ready for service on October 25, 2026. [SubTel Forum](source:stf-report-15). TeleGeography counts {oceanSystemsElsewhere} in service in September 2026. [TeleGeography](source:tg-how-many-2026). Each has its own rules. A system counts once, however many branches it has. Cables that are only planned are not included.'
 			},
 			{
 				p: 'Both put the length of the cables in service above {oceanLengthElsewhere} million kilometers. SubTel Forum adds up the reported lengths of {oceanSystemsWithLength} systems and gets {oceanLength}. [SubTel Forum](source:stf-report-15). TeleGeography gives an estimate. [TeleGeography](source:tg-faq). Nobody has surveyed them all. This is the length of cables, not of fibers. One cable holds many fibers.'
@@ -1308,7 +1405,10 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'The longest cable system', id: 'ocean-records' },
 			{
-				p: '2Africa was announced in 2020 as a cable of {oceanRecordCore} around Africa. [Meta, 2020](source:meta-2020). A year later its owners added an extension to the Persian Gulf, Pakistan and India, called Pearls. [Meta, 2021](source:meta-2021). The complete project is {oceanRecord} long. [Meta, 2025](source:meta-2025). That is about {oceanRecordOverEquator} more than the equator.'
+				p: '2Africa was announced in 2020 as a cable of {oceanRecordCore} around Africa. [Meta, 2020](source:meta-2020). A year later its owners added an extension to the Persian Gulf, Pakistan and India, called Pearls. [Meta, 2021](source:meta-2021). The complete project is {oceanRecord} long. [Meta, 2025](source:meta-2025). That is {oceanRecordMore} or about {oceanRecordOverEquator} more than the equator.'
+			},
+			{
+				p: 'For this comparison, the tour lays the complete project along the equator with its published length. On the map, our line for it is shorter than that, because it is simplified. Parts that are not finished have gaps there.'
 			},
 			{
 				p: 'It is not finished. The owners declared the core complete in November 2025. [Meta, 2025](source:meta-2025). But the part in the southern Red Sea has not been laid, because of attacks on ships and missing permits. [TeleGeography, 2024](source:tg-redsea-2024), [2026](source:tg-hormuz-2026). Work on Pearls stopped in March 2026 because of the war. [Capacity](source:capacity-pearls-2026). Nobody has published how many kilometers are in use today.'
@@ -1318,7 +1418,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'How many countries it connects', id: 'ocean-countries' },
 			{
-				p: 'By 16 December 2026, 2Africa had come ashore in {oceanCountries} countries. This is our count. The owners’ map of November 2025 shows {oceanCountriesOnMap} of them. [2Africa](source:2africa-site). Greece, where Vodafone reported a landing, is missing there. [Vodafone](source:land-gr). Another {oceanCountriesPlanned} are planned: Gabon, Sudan and Iraq. The owners speak of {oceanCountriesStated} countries, which is the whole project. [Meta, 2025](source:meta-2025).'
+				p: 'By December 16, 2026, 2Africa had come ashore in {oceanCountries} countries. This is our count. The owners’ map of November 2025 shows {oceanCountriesOnMap} of them. [2Africa](source:2africa-site). Greece, where Vodafone reported a landing, is missing there. [Vodafone](source:land-gr). Another {oceanCountriesPlanned} are planned: Gabon, Sudan and Iraq. The owners speak of {oceanCountriesStated} countries, which is the whole project. [Meta, 2025](source:meta-2025).'
 			},
 			{
 				p: 'A country counts once, however many landings it has. It counts as soon as a landing is documented, even if that landing is not in use. Territories are listed apart. We follow the list of ISO 3166-1. This is a rule for counting, not a statement on sovereignty.'
@@ -1358,7 +1458,7 @@ export const info: readonly InfoSection[] = [
 	},
 	{
 		id: 'remote',
-		title: 'Beyond the Reach of Cables',
+		title: 'Beyond the reach of cables',
 		blocks: [
 			{
 				p: 'This part visits four places that no cable reaches: an aircraft, a ship, a cabin in the mountains and a research station in Antarctica. All four are invented. So are the satellites, the towers and the ground stations. No airline, operator or maker is meant. A name in these notes only says where a fact comes from.'
@@ -1415,7 +1515,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Some aircraft connect to antennas on the ground instead. Such networks exist in North America and in Europe. [Gogo](source:gogo-atg), [Viasat](source:viasat-ean). They are built for aircraft. The antennas on the ground are tilted up, and those of the aircraft are below its body.'
 			},
 			{
-				p: 'The towers in the picture are invented. How far one reaches differs from network to network. A study for planning in Europe assumes {remoteCellFrom} to {remoteCellTo} km. [CEPT](source:ecc-report-233). We let the connection end at {remoteTowerReach}. The curve of Earth alone would allow about {remoteTowerHorizon} from this height, by our calculation.'
+				p: 'The towers in the picture are invented. How far one reaches differs from network to network. A study for planning in Europe assumes {remoteCellFrom} to {remoteCellTo} km. [CEPT](source:ecc-report-233). The circles in the picture show its typical value, {remoteTowerReach}, and there we let the connection end. The curve of Earth alone would allow about {remoteTowerHorizon} from this height, by our calculation.'
 			},
 			{
 				p: 'There are no such towers on the open ocean. Islands can have towers, but those are far apart.'
@@ -1435,7 +1535,7 @@ export const info: readonly InfoSection[] = [
 				p: 'In the picture the answer comes back the same way. That need not be so in reality.'
 			},
 			{
-				p: 'One low satellite could not do this job in the middle of the ocean. The ground station is about {remoteGatewayDistance} away. A satellite at {remoteLowAltitude} can link two places that are up to {remoteLowBridge} apart, by our calculation. But several low satellites can pass a signal on from one to the next. This has been measured on a flight over the Pacific. [Study, 2025](source:asad-ullah-2025).'
+				p: 'One low satellite could not do this job in the middle of the ocean. The ground station is about {remoteGatewayDistance} away. A satellite at {remoteLowAltitude} can link two places that are up to {remoteLowBridge} apart, if it has to stand at least 25° above the horizon of both. This is our calculation. But several low satellites can pass a signal on from one to the next. This has been measured on a flight over the Pacific. [Study, 2025](source:asad-ullah-2025).'
 			},
 			{ h: 'Two orbits', id: 'remote-distance' },
 			{
@@ -1460,7 +1560,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'One way is about {remoteWayRatio} times as long as the other. We calculated these times from the positions in the picture. They are not measured. A low satellite moves, so its time is that of one moment. On screen both signals are {remoteSlowed} times slower than in reality, by the same clock.'
+				p: 'One way is about {remoteWayRatio} times as long as the other. We calculated these times from the positions in the picture. They are not measured. A low satellite moves, so its time is that of one moment. On screen both signals run on one clock, {remoteSlowed} times slower than in reality, and slower still during the first few seconds. Over the low orbit, a new request leaves as soon as an answer is back. The picture counts these answers.'
 			},
 			{
 				p: 'This is travel time only. It leaves out the way from the ground station to the server, the work of the equipment, waiting in line, and Wi-Fi.'
@@ -1520,6 +1620,9 @@ export const info: readonly InfoSection[] = [
 				p: 'One antenna in the picture is moved by motors. The other has no moving parts. It consists of many small elements that steer the signal together. [Example](source:hughes-fdx), [SES](source:ses-esa). Two such panels on a large airliner are our choice.'
 			},
 			{
+				p: 'In the picture both stand side by side on pieces of a roof and follow the same satellite. On real aircraft each would be on a roof of its own. The beams stand for radio waves, which are invisible, and the movement is much faster than in flight.'
+			},
+			{
 				p: 'The shape does not tell which satellites an antenna uses. Some flat ones do have moving parts, and one of these is offered for high and for low satellites. [Example](source:thinkom-ka2517). A newer antenna is not always a faster connection.'
 			},
 			{
@@ -1530,7 +1633,7 @@ export const info: readonly InfoSection[] = [
 				p: 'The ship is invented. Its hull has the size of a real class of container ships, {remoteShipLength} long. [Trade press, 2004](source:marinelink-hugo-2004). It is {remoteShipCoast} from the nearest coast, by our calculation. [Natural Earth](source:natural-earth-10m). Ships from Asia to Los Angeles can come through here when they keep south because of the weather. [Example](source:maib-g-washington-2020). The shortest way lies farther north.'
 			},
 			{
-				p: 'The antenna stands under a radome, high above the deck. Motors cancel the movement of the ship, so that it keeps pointing at the satellite. [Manual](source:sailor-900-manual). Its size is that of a common model. [Data sheet](source:intellian-v100nx).'
+				p: 'The antenna stands under a radome, high above the deck. Motors cancel the movement of the ship, so that it keeps pointing at the satellite. [Manual](source:sailor-900-manual). Its size is that of a common model. [Data sheet](source:intellian-v100nx). In the picture the cover is lifted only so that you can see the antenna.'
 			},
 			{
 				p: 'Not every ship has such a connection, and crews cannot always use it as they like. An international convention has named social connectivity among the facilities for seafarers since December 2024. [ILO](source:ilo-mlc-compendium-2026), [date](source:ilo-mlc-dates). In a survey of 2026, seafarers still complained about limits, speed and price. [Seafarers Happiness Index](source:seafarers-happiness-q3-2026).'
@@ -1545,7 +1648,7 @@ export const info: readonly InfoSection[] = [
 			{
 				table: [
 					['Any Internet service', '{remoteCabinInternet}'],
-					['Mobile network', '{remoteCabinMobile}'],
+					['Mobile network or fixed wireless', '{remoteCabinMobile}'],
 					['Fiber to the home', '{remoteCabinFiber}']
 				]
 			},
@@ -1553,7 +1656,7 @@ export const info: readonly InfoSection[] = [
 				p: 'We calculated these distances from data of the Canadian government from June 2026. [Canada](source:ised-national-broadband-data). The data only cover areas where people live. They do not prove that there is no signal at this spot.'
 			},
 			{
-				p: 'A clear view of the sky is not enough. The antenna also needs a service that covers the place, permission to transmit, electricity and a subscription. [Permission in Canada](source:ised-satellite-licences). The maker of one such antenna states {remotePowerFrom} to {remotePowerTo} watts. [Data sheet](source:starlink-standard-spec). The solar panels on the cabin stand for that.'
+				p: 'A clear view of the sky is not enough. The antenna also needs a service that covers the place, permission to transmit, electricity and a subscription. [Permission in Canada](source:ised-satellite-licences). The maker of one such antenna states {remotePowerFrom} to {remotePowerTo} watts. [Data sheet](source:starlink-standard-spec). The solar panels on the cabin stand for that. In winter two of them would hardly be enough.'
 			},
 			{ h: 'A station on the ice', id: 'remote-ice' },
 			{
@@ -1570,20 +1673,337 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'All four together', id: 'remote-together' },
 			{
-				p: 'These places are beyond the reach of cables. Their connections are not. Each one comes down at a ground station and goes on through fiber, often below an ocean.'
+				p: 'These places are beyond the reach of cables. Their connections are not. Each one comes down at a ground station and goes on through fiber, often below an ocean. The aircraft is farther west on its route here than in its own scenes, so that it does not cover the ship.'
 			},
 			{
 				p: 'Other places like these are thinly settled mountains, forests and deserts, and some small islands. [Example](source:wikipedia-tristan). In 2025 an estimated {remoteUncovered} million people, {remoteUncoveredShare} of the world population, lived outside the reach of a 3G or better mobile signal. [ITU](source:itu-coverage-2025). This is not the number of people without Internet access, and it says nothing about cables.'
 			},
 			{ h: 'When a satellite moves on', id: 'remote-lookup' },
 			{
-				p: 'A low satellite does not stay. At the height in the picture it can serve one place for about {remoteLowPass} minutes at most, by our calculation. Then another one has to take over. The connection can be interrupted for a short time. [Study, 2024](source:mohan-2024), [APNIC](source:huston-starlink-2024), [Qantas](source:qantas-wifi).'
+				p: 'A low satellite does not stay. At the height in the picture it can serve one place for about {remoteLowPass} minutes at most, if it has to stand at least 25° above the horizon. This is our calculation. Then another one has to take over. The connection can be interrupted for a short time. [Study, 2024](source:mohan-2024), [APNIC](source:huston-starlink-2024), [Qantas](source:qantas-wifi).'
 			},
 			{
 				p: 'Time runs {remoteLapse} times faster here. A geostationary satellite moves as well, but together with Earth.'
 			},
 			{
 				p: 'Please do not count the satellites in the picture. Their number is ours and describes no real system. It does not answer the question at the end.'
+			}
+		]
+	},
+	{
+		id: 'space',
+		title: 'Internet from space',
+		blocks: [
+			{
+				p: 'This part asks what satellites do for the Internet, and what they do not do. It shows real satellites, calculated movement and models for teaching, sometimes in one picture. So these notes keep seven kinds of statement apart:'
+			},
+			{
+				table: [
+					['Observed', 'the list of active satellites, the requests that one network counted'],
+					['Published specification', 'the size of a satellite, the height in a license'],
+					['Claim of an operator', 'the speed of a laser link, the number of customers, plans'],
+					['Derived by us', 'shares, sums, groups of satellites'],
+					['Physical calculation', 'orbits, areas that see a satellite, travel times of light'],
+					[
+						'Teaching model',
+						'the constellation that is built up, the crowded city, the inside of the laser terminal'
+					],
+					[
+						'Illustrative route',
+						'the links between satellites, the two ways across the Pacific, the last message'
+					]
+				]
+			},
+			{
+				p: 'Companies are named because the part asks who operates the satellites. That is no recommendation, and no model carries a name. From far away, satellites are drawn as points or much larger than they are.'
+			},
+			{ h: 'Every dot', id: 'space-dots' },
+			{
+				p: 'The dots are the active satellites of a public catalog, as it stood on December 16, 2026. [CelesTrak](source:celestrak-gp-active-2026-12-16). The data come from the tracking network of the United States. The picture is not live. We calculated where each satellite was on that day at 16:00 UTC and in the hours around it. In the tour they move 60 times faster than in reality.'
+			},
+			{
+				table: [
+					['Active satellites with public orbit data', '16,963'],
+					['Of these, drawn', '16,962'],
+					['Active, but without public orbit data', '728']
+				]
+			},
+			{
+				p: 'The one that we left out was only about 200 km up and falling on December 15. For the time in the picture our calculation finds no orbit for it. Of the 728 that are missing, 670 are secret and 34 are not in orbit around Earth. Dead satellites, rocket stages and debris are not shown. 16 dots lie exactly on others, for example spacecraft that are docked to a space station.'
+			},
+			{
+				p: '“Active” does not mean “in service”. In this catalog a spare satellite is active too, and neither power nor communication is required. [CelesTrak](source:celestrak-satcat-status). We found no page on how it decides. ESA counted about 15,700 working satellites in November 2026. [ESA](source:esa-environment-statistics-2026-11).'
+			},
+			{
+				p: 'Public orbit data are good to about a kilometer when they are made, and they get worse from then on. [Study, 2006](source:vallado-2006). Our shorter form of the calculation adds at most 5.4 km within six hours.'
+			},
+			{
+				p: 'In free exploration you can follow one satellite and come close to it. Then a general model takes the place of the dot, for two kinds only: for networks for Internet access in low orbits the one described under “A communication satellite”, and for communication satellites in the geostationary orbit one that we invented. Its size is its own, not that of the satellite. Our data do not say what a satellite looks like or which way it points. All others stay dots, the space stations too.'
+			},
+			{ h: 'What they are for', id: 'space-purposes' },
+			{
+				p: 'Orbit data do not say what a satellite is for. Here that is decided by a second catalog, which one astronomer keeps, Jonathan McDowell. [GCAT](source:gcat-2026-12-15). We sorted the 16,963 satellites by his categories:'
+			},
+			{
+				table: [
+					['Navigation', '276'],
+					['Weather', '233'],
+					['Earth observation', '1,144'],
+					['Science', '170'],
+					['Communication', '14,274'],
+					['Of these, for Internet access', '12,891']
+				]
+			},
+			{
+				p: 'The groups overlap: 119 satellites have two purposes. Navigation is more than GPS, and Earth observation includes satellites that take pictures for the military. The last group is ours. We put together the networks that are built for Internet access. [List](source:wikipedia-satellite-internet-constellation). Its few satellites in high orbits are a selection.'
+			},
+			{
+				p: 'One network, Starlink, has 11,149 of the 16,963. That is 65.7%, about two of every three, by our calculation. The share depends on what is counted. It is 31% of all tracked objects, with debris, and 69% of the active satellites in low orbits. It is a share of satellites, not of users or of data.'
+			},
+			{ h: 'How high they fly', id: 'space-heights' },
+			{
+				table: [
+					['An airliner', 'about 11 km'],
+					['The International Space Station', 'about 420 km, drawn at 400 km'],
+					['Starlink', 'about 470 km, drawn at 480 km'],
+					['OneWeb', 'about 1,200 km'],
+					['GPS', 'about 20,200 km'],
+					['Geostationary satellites', '{remoteHighAltitude}'],
+					['The Moon', '{moon} from the middle of Earth']
+				]
+			},
+			{
+				p: 'All other heights are above the ground. We derived those of the station, Starlink and OneWeb from the orbit data of December 16, 2026. The station usually flies between 370 and 460 km. [NASA](source:nasa-iss-reference). The others are published. [GPS](source:gps-gov-space-segment), [ESA](source:esa-types-of-orbits), [Moon](source:nssdca-moon-fact-sheet).'
+			},
+			{
+				p: 'Many texts still give 550 km for Starlink. That was the height in its license of 2021. [FCC, 2021](source:fcc-21-48). In January 2026 the operator announced that it would bring these satellites down. [Space.com](source:space-com-starlink-lowering). A new license gives 480 km. [FCC, 2026](source:fcc-26-36). By our count, 9,106 of the 11,149 satellites flew 460 to 486 km above the radius of the equator on December 16, 2026.'
+			},
+			{ h: 'Three kinds of orbit', id: 'space-orbits' },
+			{
+				p: 'On a circle, height alone decides how long one trip around Earth takes. A higher satellite has a longer way, and it also flies more slowly, because the pull of Earth is weaker there. We calculated:'
+			},
+			{
+				table: [
+					['Starlink', '94 minutes, at 7.6 km per second'],
+					['GPS', '11 hours 58 minutes, at 3.9 km per second'],
+					['Geostationary satellites', '23 hours 56 minutes, at 3.1 km per second']
+				]
+			},
+			{
+				p: 'So a geostationary satellite is not at rest. It only appears to stand still, because it needs as long for one trip as Earth for one turn. It must also fly above the equator, on a circle, in the direction in which Earth turns. If one of these is missing, the satellite is only geosynchronous and wanders across the sky every day. [Definitions](source:cfr-47-2-1).'
+			},
+			{
+				p: 'When it seems to stop in the scene, the satellites do nothing new. The view begins to turn with Earth. Time runs 900 times faster here. The orbits are circles around a perfect sphere. Low orbits end at {remoteLowLimit} and medium ones below the geostationary height, by convention. [ESA](source:esa-types-of-orbits).'
+			},
+			{ h: 'Why one is not enough', id: 'space-cover' },
+			{
+				p: 'These satellites are a teaching model and no real network. We chose a height of {remoteLowAltitude} and orbits tilted by 53°, as in one license [FCC, 2026](source:fcc-26-36), and even spacing. The numbers of satellites follow from that.'
+			},
+			{
+				p: 'A satellite counts as in view when it stands at least 25° above the horizon. One license uses this limit. [FCC, 2021](source:fcc-21-48). This is a line of sight and not yet a service. A service also needs free frequencies, a way to the ground network, permission in the country and a subscription.'
+			},
+			{
+				table: [
+					['1 satellite', '0.4% of the surface of Earth'],
+					['28 in one orbit', '11%'],
+					['196 in 7 orbits', '53%'],
+					['616 in 22 orbits', '87%']
+				]
+			},
+			{
+				p: 'These are averages over time, by our calculation. The area that sees one satellite is a circle with a radius of about 840 km. One place keeps the satellite in view for about four minutes at best.'
+			},
+			{
+				p: 'With 616 satellites, every place between 58° south and 58° north always has one in view. Places beyond that have gaps or nothing at all. Oslo, Stockholm, Helsinki, Reykjavik and Anchorage lie outside, so even the closed belt does not reach everyone. More satellites in the same orbits hardly change this. Real networks add orbits that pass near the poles. 616 is not the smallest number that could do it, and it does not say how many a real network needs.'
+			},
+			{
+				p: 'The place in the picture has the position of Delhi. We say nothing about a service there. Time runs 50 times faster.'
+			},
+			{ h: 'In view is not enough', id: 'space-demand' },
+			{
+				p: 'People who see the same satellites also share them. This scene is a teaching model as well. It uses four numbers and describes no network:'
+			},
+			{
+				table: [
+					['One satellite, for this one place', '6 gigabits per second'],
+					['Satellites that can use the same frequencies there', 'at most 8'],
+					['What an active user would like to have', '100 megabits per second'],
+					['One mark on the ground', '20 active users']
+				]
+			},
+			{
+				p: 'The first number is an assumption of a study for one beam of a Starlink satellite. It was not measured, and the study has not been reviewed by others. [Meinrath and others, 2025](source:meinrath-2025). The second follows a rule in the United States. Since 2026, up to eight satellites of one network may serve the same area on the same frequencies. Before, it was one. [FCC, 2026](source:fcc-26-26). The third is what the same regulator expects of broadband at home. [FCC, 2024](source:fcc-24-27). The fourth is our choice.'
+			},
+			{
+				p: 'Two satellites can use the same frequencies for one place only if they stand in clearly different directions. In the model, chance decides where they stand. So each one adds a little less than the one before. With 6,000 active users:'
+			},
+			{
+				table: [
+					['1 satellite', '6.0 gigabits per second, 1.0 megabits for each user'],
+					['2 satellites', '11.3 gigabits per second, 1.9 megabits for each user'],
+					['4 satellites', '19.9 gigabits per second, 3.3 megabits for each user'],
+					['8 satellites', '31.5 gigabits per second, 5.3 megabits for each user']
+				]
+			},
+			{
+				p: 'Eight times as many satellites give about five times as much. Real networks plan their frequencies and do better than chance. But ground stations, weather, power and customers elsewhere hold them back. The model leaves all this out. Its marks are made up for the picture; they are not data about the city.'
+			},
+			{
+				p: 'The gray pattern is the built-up land around Delhi. Where the towns are and how many people they have is from [GeoNames](source:geonames-cities500). How much land that takes is our calculation, with 5,000 people for every square kilometer. So the towns stand in the right places, but their outlines are not exact. Villages are missing.'
+			},
+			{ h: 'Who operates them', id: 'space-owners' },
+			{
+				p: 'Five networks for Internet access light up one after another. For each one, the first number counts active satellites in the catalog of December 16, 2026. [CelesTrak](source:celestrak-copy-2026-12-16). The second counts those that had reached their working height on December 14, by the count of Jonathan McDowell.'
+			},
+			{
+				table: [
+					['Starlink (SpaceX, United States)', '11,149 active, 9,284 at their height'],
+					['OneWeb (Eutelsat, France)', '683 active, 637 at their height'],
+					['Amazon Leo (Amazon, United States)', '427 active, 384 at their height'],
+					['Qianfan (Shanghai Spacecom, China)', '274 active, 197 at their height'],
+					['Guowang (China SatNet, China)', '258 active, 229 at their height']
+				]
+			},
+			{
+				p: 'Neither number says how many satellites serve customers. We found no operator that publishes this. Of Qianfan, 22 satellites had failed and were sinking, but the first catalog still listed them as active. McDowell: [Starlink](source:mcdowell-starlink-2026-12-14), [OneWeb](source:mcdowell-oneweb-2026-12-14), [Amazon Leo](source:mcdowell-leo-2026-12-14), [Qianfan](source:mcdowell-qianfan-2026-12-14), [Guowang](source:mcdowell-guowang-2026-12-14).'
+			},
+			{ h: 'Service, lasers and plans', id: 'space-service' },
+			{
+				p: 'In orbit and in service are two things. This is what we found until December 17, 2026:'
+			},
+			{
+				list: [
+					'Starlink sells access to homes, companies, ships and aircraft. [SpaceX](source:spacex-10q-2026q3).',
+					'OneWeb serves governments, companies, ships and aircraft. [Eutelsat](source:eutelsat-renewal-2026-12-07).',
+					'Amazon Leo was tested by chosen customers in September. [Amazon](source:amazon-leo-uzbekistan-2026-09-22). In December it was preparing its first service. [Amazon](source:amazon-leo-blue-origin-2026-12-03).',
+					'For Qianfan and Guowang we found no evidence of a service. The operator of Qianfan had planned one in Brazil for 2026. [Xinhua, 2024](source:xinhua-telebras-2024-11-21). Guowang had shown no intention to sell to consumers. [Ars Technica, 2025](source:ars-guowang-2025-08-20).'
+				]
+			},
+			{
+				p: 'Laser links in use are confirmed only for Starlink. The first generation of OneWeb has none. [Paper, 2020](source:oneweb-bmw-2020). Amazon tested them on two prototypes in 2023 and announced them for every satellite. [Amazon](source:amazon-oisl-2023-12-14). We found no proof that they already carry data of customers. For the two Chinese networks we found no statement.'
+			},
+			{
+				p: 'For most networks, plans are much larger than what is in orbit. These numbers are permissions, filings and announcements, not satellites:'
+			},
+			{
+				table: [
+					['Starlink', 'up to 15,000 of the second generation'],
+					['OneWeb', '669, to replace old ones'],
+					['Amazon Leo', '3,232, and about 4,500 more'],
+					['Qianfan', '1,296 at first, more than 15,000 in the end'],
+					['Guowang', '12,992']
+				]
+			},
+			{
+				p: 'Sources in the same order: [FCC](source:fcc-26-36), [Eutelsat](source:eutelsat-renewal-2026-12-07), [Ars Technica](source:ars-fcc-waiver-2026-06-08) and [CNBC](source:cnbc-leo-4500-2026-02-10), [SpaceNews](source:spacenews-qianfan-2024-08-06) and [Xinhua](source:xinhua-telebras-2024-11-21), [SpaceNews](source:spacenews-guowang-2021).'
+			},
+			{ h: 'Service in Taiwan', id: 'space-taiwan' },
+			{
+				p: 'Satellites above Taiwan do not mean service in Taiwan. OneWeb is offered to companies and the government through Chunghwa Telecom. [Agreement, 2023](source:cht-oneweb-2023-11-22), [permission, June 2025](source:tvbs-oneweb-licence-2025-06), [annual report, 2025](source:cht-annual-report-2025-satellite). On December 17, 2026, the map of Starlink showed Taiwan as “Coming soon”, without a date. [Starlink](source:starlink-map-2026-12-17). For the other three networks we found no statement.'
+			},
+			{ h: 'A communication satellite', id: 'space-spacecraft' },
+			{
+				p: 'The model has the published size of one generation, Starlink V2 Mini. The body measures 2.7 by 4.1 m, and each of the two wings 12.8 by 4.1 m. [SpaceX, 2022](source:spacex-fcc-2022-10). From tip to tip it is about 35 m, as we measured in a picture taken in orbit. [Gizmodo](source:heo-v2mini-2023). We took the arrangement of the parts from public drawings of the operator. [Starlink](source:starlink-technology). Other satellites look different.'
+			},
+			{
+				p: 'Links between satellites are not new. Iridium uses radio for them. [eoPortal](source:eoportal-iridium-next). Two European relay satellites use lasers. [ESA](source:esa-edrs). With such links, data can travel on in space and come down somewhere else. In the end they still come down to a ground station.'
+			},
+			{ h: 'Lasers between satellites', id: 'space-lasers' },
+			{
+				p: 'SpaceX states three lasers for a satellite of this generation, with up to 200 gigabits per second each. [Starlink](source:starlink-technology). This is the highest rate of one link. We found no measurement by anyone else, and it is not the speed of a user. A magazine gives about 100 for the links in use, without a source. [IEEE Spectrum, 2025](source:ieee-spectrum-2025). The three rates should not be added, because data that pass through use two links at once. Not every satellite has lasers.'
+			},
+			{
+				p: 'The light is infrared, and in empty space almost nothing scatters it. So nobody could see the beam from the side. Our line is a symbol. After 1,000 km such a beam is only about 20 m wide, if it leaves an opening of 8 cm at a wavelength of 1,550 nm. We measured the opening in pictures and assumed the wavelength. The telescopes must aim very precisely.'
+			},
+			{
+				p: 'The inside of the laser terminal is a teaching model. SpaceX does not publish its own. Ours follows a terminal of NASA [NASA, 2021](source:nasa-mascot-2021) and a textbook. [Carrasco-Casado and Mata-Calvo, 2020](source:carrasco-casado-2020).'
+			},
+			{
+				p: 'Who is linked to whom is our example too, because operators do not publish it. In the picture each satellite has three links: ahead, behind, and to a neighboring orbit. The satellites are those of the teaching model. That data really travel from satellite to satellite has been measured indirectly, by the time they need. [Study, 2024](source:mohan-2024), [study, 2025](source:asad-ullah-2025).'
+			},
+			{ h: 'Two ways across the Pacific', id: 'space-paths' },
+			{
+				p: 'Both ways connect Taipei and Los Angeles, and both are illustrative. The blue one is the cable of part five. Its length under the sea is our example, {oceanExample}. We add 82 km of fiber on land.'
+			},
+			{
+				p: 'The orange one goes over satellites of a licensed pattern: 1,584 of them at 550 km, in 72 orbits. [FCC, 2021](source:fcc-21-48). We use it because it is complete and public, although the real satellites fly lower today. That changes little: at 480 km the typical time would be 41.8 instead of 42.0 ms. Our computer looks for the quickest way, and may choose among the four nearest neighbors of every satellite. Each satellite on the way needs only two of its three lasers. But if all three were fixed, as in the picture of the links, the way would be a little longer. Operators do not publish the way that real data take.'
+			},
+			{ h: 'A race of light', id: 'space-race' },
+			{
+				p: 'Light moves at {oceanVacuum} in empty space. [BIPM](source:bipm-metre). In the glass of a submarine cable it is {oceanGlassSpeed}. [Data sheet](source:lightera-scuba-125). On screen we say “about 300,000” and “about 200,000”. The times are calculated with the exact values, one way:'
+			},
+			{
+				table: [
+					['Through the cable', '12,082 km, 59.0 ms'],
+					['Over 24 satellites', '12,579 km, 42.0 ms'],
+					['Difference', '17 ms']
+				]
+			},
+			{
+				p: 'Nothing here is measured. The satellites move, so their time changes between 40.9 and 46.6 ms during one orbit. We show a typical moment. Between the shortest and the longest likely cable, the time in glass is 53.7 to 61.5 ms. Part five gives {oceanTime} for the cable, because it rounds the speed and leaves out the land. On screen both signals run once as fast as light is, and then again 200 times slower.'
+			},
+			{ h: 'What the race leaves out', id: 'space-race-limits' },
+			{
+				p: 'This is a race of light, not of two Internet connections. Equipment, waiting, weather, ground stations and the way to a server are missing. Little is needed to cancel the lead. If each of the 24 satellites held the signal for 0.7 ms, both would arrive together. How long real ones need is not published.'
+			},
+			{
+				p: 'Between a user, a satellite and a ground station, 30 to 40 ms there and back were measured at best. [Study, 2024](source:mohan-2024-reunion). Light needs about 7 ms of that. We estimate that the rest, 11 to 16 ms each way, would use up nearly the whole lead.'
+			},
+			{
+				p: 'In December 2026 a message from Taipei to Los Angeles and back took 133 ms over the ordinary Internet. [WonderNetwork](source:wondernetwork-taipei-los-angeles). Light alone would need 118 ms in our cable. We found no such measurement for lasers in space.'
+			},
+			{
+				p: 'On short distances glass wins. Below about 1,070 km, light in straight fiber always arrives before light over satellites at 550 km, by our calculation. From London to Paris light needs 1.7 ms in straight fiber and 4.1 ms over a satellite. A study of 2018 expected that satellites win beyond about 3,000 km, for a network that flies higher. [Handley](source:handley-2018).'
+			},
+			{ h: 'Why we still need cables', id: 'space-both' },
+			{
+				p: 'How much of the Internet travels through space? No share can be given. We found no published amount of what customers use, neither for all satellites nor for one network. There is one old number, told second-hand, for the lasers between the satellites of SpaceX. There the same data may count on several links, so we do not use it. [Hackaday, 2024](source:hackaday-laser-2024). Operators give the highest capacity of their satellites, and that is not what is used.'
+			},
+			{
+				p: 'What has been counted are web requests. Of all requests to Cloudflare in 2026, 0.525% came from Starlink, about 5 of every 1,000. [Cloudflare](source:cf-yir2026-ipv4-networks). This is one large company that delivers websites, not the whole Internet. It counted requests and not data, and only those over IPv4. Bots are not excluded. Other satellite networks are not in its list.'
+			},
+			{
+				p: 'The other 995 requests are not “by cable”, so they are gray here. Many never cross an ocean. And all 1,000 also went through networks on the ground, the 5 included. The places of the points of light are invented.'
+			},
+			{ h: 'Other ways to count', id: 'space-share' },
+			{
+				table: [
+					['People who use Starlink, among Internet users', 'about 1%, a rough estimate'],
+					['Subscriptions of Starlink, among fixed broadband', '0.8%']
+				]
+			},
+			{
+				p: 'The first comes from advertisements on web pages in late 2026. [APNIC](source:apnic-aspop-2026-12-14). It can be wrong by a fifth or more. [Method](source:apnic-method-2024). For the second we divided 13.6 million subscriptions, as stated by the operator for September 2026 [SpaceX](source:spacex-10q-2026q3), by 1,741 million in the world. [ITU, 2026](source:itu-aggregates-nov-2026-regions). The operator and ITU do not count subscriptions in quite the same way, so the share is approximate. Neither is a share of traffic.'
+			},
+			{
+				p: '“Over 99 percent” is often said of cables. We could not find its origin. See [How much goes through cables](#ocean-share). One country did count lines that were in service, not traffic: the United States. Of its lines to other countries by cable or satellite, satellites had 6.5% in 2000 and 0.02% in 2013. [FCC, 2003](source:fcc-csr-2003), [2013](source:fcc-csr-2013). For 2015 there is another count, of all capacity that was switched on, with its reserves: 0.006%. [FCC, 2015](source:fcc-capacity-2015). We found no later number, so networks like Starlink are not in it.'
+			},
+			{ h: 'One message, both ways', id: 'space-message' },
+			{
+				p: 'The shares of satellites and cables would not add up to 100% anyway, because one message can use both. This one is made up. It goes from the ship of part six to a satellite, on to a second one, down to a ground station, over land, through the Pacific cable and to a server in Taipei. Nobody has seen a message take this way. Its time on screen follows the story, not the light.'
+			},
+			{ h: 'People offline', id: 'space-offline' },
+			{
+				p: 'About {usersPeopleOffline} billion people do not use the Internet in {year}. This is the estimate of part three. [ITU, Facts and Figures 2026](source:itu-ff2026-internet-use). See also [People](#users-people). By region, calculated by us from ITU data [ITU, November 2026](source:itu-aggregates-nov-2026-regions):'
+			},
+			{
+				table: [
+					['Asia-Pacific', '886 million'],
+					['Africa', '736 million'],
+					['Americas', '134 million'],
+					['Arab States', '129 million'],
+					['Europe', '51 million'],
+					['Commonwealth of Independent States', '18 million']
+				]
+			},
+			{
+				p: 'These are the regions of ITU and not exactly continents. They say nothing about single countries. A satellite above a place does not bring anyone online by itself. The scene asks why, and these notes do not answer it.'
+			},
+			{
+				p: 'Each point stands for one million people and marks where people have their homes. It does not say who is offline at that place. We know the shares only for whole countries, so which points are offline is drawn by lot.'
+			},
+			{
+				p: 'The number of points in a country follows its population in 2025. [World Bank](source:worldbank-population). How many of them are offline follows its latest published share, fitted to the totals of ITU for 2026. [World Bank](source:worldbank-internet-users). Inside a country the points stand at the settlements in a list of [GeoNames](source:geonames-cities500). Only about half of all people are in that list. The others are placed at the same settlements, so the countryside looks emptier than it is. The list mixes numbers from different years. It decides only where in a country a point stands.'
 			}
 		]
 	},
@@ -1641,7 +2061,7 @@ export const info: readonly InfoSection[] = [
 					'The estimate of {annual} is spread evenly over the year. Real traffic rises and falls every day.',
 					'Every drive is filled to its nominal capacity. Formatting would leave slightly less room.',
 					'The drives stack and line up without gaps. No real column could carry that weight or stand that tall.',
-					'The person is 1.75 m tall, the average for men in the United States. [CDC](source:cdc-nchs-body-measurements). The worldwide average for adults is lower.',
+					'The outline of a person is 1.75 m tall, the average for men in the United States. [CDC](source:cdc-nchs-body-measurements). The worldwide average for adults is lower.',
 					'The six-story building is an example built to common story heights, 20 m in total.',
 					'Airliners cruise at different heights. 11 km is typical. The International Space Station is drawn at 400 km and usually flies between 370 and 460 km.'
 				]
@@ -1659,7 +2079,7 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'The hundred people stand for everyone in the world, small children included. ITU divides by the whole population.',
-					'Ericsson’s machines are added to its subscriptions and not counted as part of them.',
+					'Ericsson counts machine connections apart from its mobile subscriptions. We add the two together; the machines are not a part of the subscriptions.',
 					'All requests that Cloudflare does not class as automated are shown as people.'
 				]
 			},
@@ -1669,8 +2089,8 @@ export const info: readonly InfoSection[] = [
 					'The home has optical fiber into the flat, a terminal and a router in two devices, and a computer with a cable. Other homes have other arrangements.',
 					'One company provides the line and the Internet service.',
 					'The base station is connected by optical fiber.',
-					'The five networks at the exchange point have all agreed to exchange traffic with each other.',
-					'Which path a network prefers is made up.'
+					'The six networks at the exchange point have all agreed to exchange traffic with each other.',
+					'Which networks are connected to each other is made up.'
 				]
 			},
 			{ h: 'Beneath the ocean' },
@@ -1687,6 +2107,15 @@ export const info: readonly InfoSection[] = [
 					'The low satellites fly at {remoteLowAltitude}. A connection is possible when the satellite stands at least 25° above the horizon.',
 					'All {remotePassengers} passengers share {remoteCapacity} Mbps equally. Nothing is reserved and nothing is lost.',
 					'Radio waves travel at the speed of light in empty space, also in the air.'
+				]
+			},
+			{ h: 'Internet from space' },
+			{
+				list: [
+					'A satellite belongs to a network when its name in one catalog and its program in the other say so.',
+					'The satellites of the teaching constellation are evenly spaced, and none of them fails.',
+					'All active users want 100 megabits per second at the same moment, and all get equal shares.',
+					'In the race the antennas stand in the two cities themselves. The signal may use any satellite that is at least 25° above the horizon.'
 				]
 			}
 		]
@@ -1706,8 +2135,7 @@ export const info: readonly InfoSection[] = [
 			{ h: 'The drives' },
 			{
 				list: [
-					'Seagate’s product manual gives 20.20 mm for the same drive. With that value the stack would be 1.05% taller.',
-					'That the length of the USB drive includes its cap and loop is our reading of the data sheet photo.'
+					'Seagate’s product manual gives 20.20 mm for the same drive. With that value the stack would be 1.05% taller.'
 				]
 			},
 			{ h: 'The shares of downloads' },
@@ -1734,12 +2162,12 @@ export const info: readonly InfoSection[] = [
 			{ h: 'What is not to scale' },
 			{
 				list: [
-					'The stack and the chains are far too thin to see from a distance. They are drawn as lines of constant width. Their length is true.',
+					'The stack is far too thin to see from a distance. It is drawn as a line of constant width. Its height is true.',
 					'The airliner, the Space Station and the satellites are enlarged. Their height above the ground is true.',
 					'Satellites are a small sample of orbits used for Internet service, and they move 60 times faster than in reality.',
 					'Most of the lines of the submarine cables are computed and approximate, and not every cable is shown. See [Submarine cables](#cables). The moving light on them is an illustration, not a measurement.',
 					'Hills around the Taipei basin are at true height. On the globe, shading makes relief easier to see.',
-					'The distance to the Moon varies between about 363,300 and 405,500 km. The chain is longer than both.'
+					'The distance to the Moon varies. On average it is about 363,300 km at the nearest and 405,500 km at the farthest.'
 				]
 			},
 			{ h: 'The journey of a signal' },
@@ -1748,7 +2176,7 @@ export const info: readonly InfoSection[] = [
 					'Near by, devices and cables have their true size. From farther away, cables and signals are drawn much wider than they are, or they could not be seen.',
 					'The waves of Wi-Fi and of the mobile network are symbols. Real ones are invisible, and their number, distance and speed are different.',
 					'No source describes the equipment room of a provider in Taiwan. Its layout is ours.',
-					'The counts of networks and exchange points change every day. They are those of 16 December 2026.',
+					'The counts of networks and exchange points change every day. They are those of December 16, 2026.',
 					'Buildings, cables and equipment differ between places, companies and years.'
 				]
 			},
@@ -1757,7 +2185,7 @@ export const info: readonly InfoSection[] = [
 				list: [
 					'The databases of cables depend on what owners publish. Their numbers are close to each other, but they do not count the same systems.',
 					'A landing of 2Africa means that the cable has come ashore. It does not mean that people there already use it.',
-					'The depth of the sea between measured places is an estimate. Near the coast of Taiwan most of it is.',
+					'The depth of the sea between measured places is an estimate. Near the coast of Taiwan most of the depth is estimated: in the first 60 km only about one cell in ten was measured.',
 					'The cable that is cut open shows one family of cables as of 2009. Newer ones can hold more fibers.',
 					'Sea water, mud and daylight look different at every place and hour. Ours are typical, not observed.'
 				]
@@ -1770,6 +2198,16 @@ export const info: readonly InfoSection[] = [
 					'Services in aircraft and orbits of satellites change quickly. Each source describes its own date.',
 					'The four places are examples. They do not show how common such connections are.',
 					'What we say about Antarctica holds for the stations that we name, at the time of each source.'
+				]
+			},
+			{ h: 'Internet from space' },
+			{
+				list: [
+					'The catalog shows one day. Launches and losses after December 16, 2026 are missing.',
+					'Whether a satellite is active is a judgment. 403 satellites are active only in the first catalog, 895 only in the second. The author of the second says that his own status is often a guess.',
+					'CelesTrak does not state whether its status codes may be passed on. So we publish only the counts, and our groups cannot be rebuilt from the files of this page alone.',
+					'We found no independent measurement of what one satellite or one laser link can carry. These numbers come from an operator or from assumptions.',
+					'Coverage, demand and the race are models with round numbers. They do not predict the service of any network at any place.'
 				]
 			}
 		]
@@ -1796,10 +2234,13 @@ export const info: readonly InfoSection[] = [
 			{
 				p: 'Submarine cables: numbers from SubTel Forum, TeleGeography, the FCC, the ITU and the owners of the cables, each named where it is used. Satellites and aircraft: heights from [Jonathan McDowell](https://planet4589.org), CC BY, and speed tests from Ookla. A part of the route of the ship comes from a report that contains public sector information licensed under the Open Government Licence v3.0 (United Kingdom). None of these publishers endorses this page.'
 			},
+			{
+				p: 'The digital divide: the sources of each number are named in the notes of its scene. People online: ITU, through the World Bank and Our World in Data, CC BY 4.0, and ITU Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Taiwan: Ministry of Digital Affairs, CC0 1.0. Population: United Nations, World Population Prospects 2024, CC BY 3.0 IGO. Speed tests: Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, CC BY-NC-SA 4.0; Ookla trademarks used under license and reprinted with permission. Measurement Lab, CC0 1.0. Prices: ITU ICT Price Baskets, values cited. Incomes: World Bank, CC BY 4.0. Addresses: IANA, CC0 1.0, and the regional registries AFRINIC, APNIC, ARIN, LACNIC and RIPE NCC. IPv6: APNIC Labs, © APNIC. Networks: The CAIDA UCSD AS Relationships Dataset and The CAIDA UCSD AS Organizations Dataset, 2026-12-01, with routing data from RouteViews and RIPE RIS, used under CAIDA’s Acceptable Use Agreement. None of these publishers endorses this page.'
+			},
 			{ h: 'Maps and terrain', id: 'map-credits' },
 			{
 				list: [
-					'Coastlines, the maps of Taipei and Taiwan, the beach, and some cables and landing points: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Simplified by us. The cables and landing points taken from it, with our changes, are free to [download as GeoJSON](asset:assets/cables/openstreetmap.geojson) under the same license.',
+					'Coastlines, the maps of Taipei and Taiwan, the beach, and some cables and landing points: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (ODbL). Simplified by us. All steps: [How the maps were made](asset:openstreetmap-method.txt). The cables and landing points taken from it, with our changes, are free to [download as GeoJSON](asset:assets/cables/openstreetmap.geojson) under the same license.',
 					'Coastlines, lakes and land on the globe: [Natural Earth](https://www.naturalearthdata.com/), public domain.',
 					'Relief of the globe and a part of the sea floor: NOAA National Centers for Environmental Information, 2022: ETOPO 2022 Global Relief Model. [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74).',
 					'Sea floor near Taiwan: GEBCO Bathymetric Compilation Group 2026, The GEBCO_2026 Grid. [doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation.',
@@ -1825,12 +2266,30 @@ export const info: readonly InfoSection[] = [
 					'Places of towns: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Others come from public registers and permits of other countries.'
 				]
 			},
+			{ h: 'Satellites and stars', id: 'space-credits' },
+			{
+				list: [
+					'Orbit data: US Space Command, [Space-Track.org](source:space-track-redistribution), through [CelesTrak](https://celestrak.org/), as of December 16, 2026. Changed into a shorter form by us.',
+					'Purposes, programs and operators, and the counts of networks: data from [GCAT](https://planet4589.org/space/gcat/) (J. McDowell, planet4589.org/space/gcat), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sorted and counted by us.',
+					'Stars: [HYG database](source:hyg-database) 4.4 by David Nash, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We took the brightest ones and rounded their values. Our list is under the same license.',
+					'Position of the Sun: our formula was checked against the [Horizons system](source:jpl-horizons) of NASA’s Jet Propulsion Laboratory, data of December 17, 2026.',
+					'Orbit code: ported from the Python library [sgp4](source:python-sgp4) by Brandon Rhodes, MIT License. The full text is in [Licenses of software and fonts](asset:licenses.txt).',
+					'Points for people: settlements from [GeoNames](source:geonames-cities500), populations and shares online from the [World Bank](source:worldbank-population), both [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Joined, fitted to the totals of ITU and changed into points by us. The built-up land around Delhi is calculated from the same settlements.',
+					'Web requests: Cloudflare Radar, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Users of networks: APNIC. People offline: ITU.'
+				]
+			},
+			{
+				p: 'None of these publishers, and none of the operators of satellites, endorses this page.'
+			},
 			{ h: 'Models, typefaces and software' },
 			{
-				p: 'Every 3D model was made for this page from published dimensions. They show generic devices and carry no manufacturer’s marks. Product names are used only to cite measurements.'
+				p: 'Every 3D model was made for this page, most of them from published dimensions. They carry no manufacturer’s marks. Nearly all show generic or invented things. The space station and the navigation satellite follow real ones, and the beach and the mountains follow real terrain. Product names are used only to cite measurements.'
 			},
 			{
 				p: 'Typefaces: Instrument Serif, Inter and IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte and Blender. Full texts: [Licenses of software and fonts](asset:licenses.txt).'
+			},
+			{
+				p: 'Typefaces for Chinese and Japanese: Noto Sans TC, Noto Serif TC, Noto Sans JP and Noto Serif JP, SIL Open Font License 1.1. They come from the Google Fonts repository on GitHub and were reduced to the letters each language uses here.'
 			}
 		]
 	},
@@ -1838,5 +2297,7 @@ export const info: readonly InfoSection[] = [
 		id: 'updated',
 		title: 'Last updated',
 		blocks: [{ p: 'Data and sources were last checked on {updated}.' }]
-	}
+	},
+	// Part 08, one file for each scene.
+	...DIVIDE_INFO
 ];

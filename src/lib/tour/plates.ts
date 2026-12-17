@@ -15,7 +15,7 @@ import type { SceneId, Show } from '../stats/show';
 import { SITE } from '../world/layout';
 import { DEG, easeInOut, lookFrom } from '../world/math';
 import { blendPose, clonePose, FOV_DEG, type Pose } from '../world/pose';
-import type { Frame } from './frame';
+import { type Frame, textEnd } from './frame';
 
 const HALF_TAN = Math.tan((FOV_DEG / 2) * DEG);
 
@@ -39,6 +39,18 @@ export function roomFor(frame: Frame, pair: boolean): Room {
 	if (frame.short) return { left: 0.42, right: 0.94, top: 0.2, bottom: 1 - bar - 0.03 };
 	// The names on the left of the plates need some space between them and the text.
 	return { left: Math.min(0.45, (COLUMN + 104) / width), right: 0.915, top: 0.125, bottom: 1 - bar };
+}
+
+/** A large number and a sentence stand below the first one, so that the plate begins lower. */
+function leadRoom(frame: Frame): Room {
+	const room = roomFor(frame, false);
+	return frame.portrait ? { ...room, top: Math.max(room.top, textEnd(frame, [2, 1], true) + 0.02) } : room;
+}
+
+/** On a phone small groups are named at the right, where the plate leaves room for a few words. */
+export function namesRoom(frame: Frame): Room {
+	const room = roomFor(frame, false);
+	return frame.portrait && frame.width < 700 ? { ...room, right: 0.72 } : room;
 }
 
 /** A point on the floor of the plates: metres right, up and towards the viewer. */
@@ -157,16 +169,16 @@ function keys(show: Show, scene: SceneId): Key[] {
 		case 'lead':
 			return [
 				{ ...start, azimuth: -20, elevation: 37, field: end('matrix') },
-				{ from: 0.6, to: 3.8, azimuth: -25, elevation: 34, field: end('content') }
+				{ from: 0.6, to: 3.8, azimuth: -25, elevation: 34, field: end('content'), room: leadRoom }
 			];
 		case 'content':
 			return [
-				{ ...start, azimuth: -25, elevation: 34, field: end('content') },
-				{ from: 0.2, to: 4.8, azimuth: -17, elevation: 39, field: end('content') }
+				{ ...start, azimuth: -25, elevation: 34, field: end('content'), room: leadRoom },
+				{ from: 0.2, to: 4.8, azimuth: -17, elevation: 39, field: end('content'), room: namesRoom }
 			];
 		case 'apps':
 			return [
-				{ ...start, azimuth: -17, elevation: 39, field: end('content') },
+				{ ...start, azimuth: -17, elevation: 39, field: end('content'), room: namesRoom },
 				{ from: 0.4, to: 4, azimuth: -20, elevation: 37, field: end('apps') },
 				{ from: 7.6, to: 10.6, azimuth: -23, elevation: 37, field: end('apps') }
 			];

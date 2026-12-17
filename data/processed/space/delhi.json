@@ -1,0 +1,23 @@
+{
+	"source": "geonames-cities500",
+	"input": {
+		"file": "cities500.zip",
+		"sha256": "6083a3621e21cfbfaddcae58afdbca580d363a2e87aee452c83438c815a988aa"
+	},
+	"place": {
+		"lat": 28.6,
+		"lon": 77.2
+	},
+	"cellKm": 2.5,
+	"peoplePerSquareKm": 5000,
+	"settlements": 541,
+	"settlementsWithin100Km": 133,
+	"peopleWithin100Km": 22105037,
+	"largest": {
+		"geonamesId": 1273294,
+		"people": 11034555
+	},
+	"cells": 1681,
+	"builtUpSquareKm": 8960,
+	"users": 300
+}

@@ -25,7 +25,7 @@
 		const bounds = {
 			left: portrait || !text ? 8 : text.right - 24,
 			top: 8,
-			right: innerWidth - (innerWidth > 700 ? 136 : 8),
+			right: innerWidth - 8,
 			bottom: portrait && text ? text.top + 24 : innerHeight - 64
 		};
 		return feed.read((live) => {

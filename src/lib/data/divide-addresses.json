@@ -1,0 +1,1055 @@
+{
+	"checked": "2026-12-17",
+	"registriesDate": "2026-12-16",
+	"total": {
+		"value": 4294967296,
+		"sources": [
+			"hwc-ipv4-partition-2026-12-16"
+		]
+	},
+	"bits": {
+		"value": 32,
+		"sources": [
+			"iana-ipv4-address-space"
+		]
+	},
+	"slash8": {
+		"value": 16777216,
+		"sources": [
+			"iana-ipv4-address-space"
+		]
+	},
+	"cell": {
+		"value": 65536,
+		"sources": [
+			"hwc-ipv4-partition-2026-12-16"
+		]
+	},
+	"order": 16,
+	"notPublic": {
+		"value": 592709632,
+		"sources": [
+			"iana-ipv4-special-registry",
+			"iana-ipv4-address-space"
+		]
+	},
+	"registered": {
+		"value": 3687712672,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16"
+		]
+	},
+	"free": {
+		"value": 3413056,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16"
+		]
+	},
+	"categories": {
+		"registered": {
+			"value": 3687712672,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "unicast"
+		},
+		"multicast": {
+			"value": 268435456,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "multicast"
+		},
+		"future-use": {
+			"value": 268435455,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "other-reserved"
+		},
+		"private": {
+			"value": 17891328,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "private"
+		},
+		"this-network": {
+			"value": 16777216,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "other-reserved"
+		},
+		"loopback": {
+			"value": 16777216,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "loopback"
+		},
+		"rir-reserved": {
+			"value": 11131168,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "unicast"
+		},
+		"shared": {
+			"value": 4194304,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "other-reserved"
+		},
+		"rir-available": {
+			"value": 3413056,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "unicast"
+		},
+		"benchmarking": {
+			"value": 131072,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "documentation"
+		},
+		"link-local": {
+			"value": 65536,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "link-local"
+		},
+		"special-service": {
+			"value": 1024,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "other-reserved"
+		},
+		"iana-available": {
+			"value": 768,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "unicast"
+		},
+		"documentation": {
+			"value": 768,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "documentation"
+		},
+		"ietf-protocol": {
+			"value": 256,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "other-reserved"
+		},
+		"broadcast": {
+			"value": 1,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			],
+			"group": "other-reserved"
+		}
+	},
+	"groups": {
+		"unicast": {
+			"value": 3702257664,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		},
+		"other-reserved": {
+			"value": 289408256,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		},
+		"multicast": {
+			"value": 268435456,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		},
+		"private": {
+			"value": 17891328,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		},
+		"loopback": {
+			"value": 16777216,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		},
+		"documentation": {
+			"value": 131840,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		},
+		"link-local": {
+			"value": 65536,
+			"sources": [
+				"iana-ipv4-special-registry",
+				"iana-ipv4-address-space",
+				"hwc-ipv4-partition-2026-12-16"
+			]
+		}
+	},
+	"private": {
+		"prefixes": [
+			"10.0.0.0/8",
+			"172.16.0.0/12",
+			"192.168.0.0/16"
+		],
+		"home": "192.168.0.0/16",
+		"shared": "100.64.0.0/10",
+		"sources": [
+			"iana-ipv4-special-registry"
+		]
+	},
+	"registries": {
+		"arin": {
+			"value": 1644917248,
+			"sources": [
+				"arin-delegated-extended-2026-12-16"
+			],
+			"available": 0,
+			"reserved": 4775936
+		},
+		"ripencc": {
+			"value": 856990688,
+			"sources": [
+				"ripencc-delegated-extended-2026-12-16"
+			],
+			"available": 2560,
+			"reserved": 869152
+		},
+		"apnic": {
+			"value": 889098176,
+			"sources": [
+				"apnic-delegated-extended-2026-12-16"
+			],
+			"available": 2850624,
+			"reserved": 836096
+		},
+		"lacnic": {
+			"value": 180550912,
+			"sources": [
+				"lacnic-delegated-extended-2026-12-16"
+			],
+			"available": 1792,
+			"reserved": 113408
+		},
+		"afrinic": {
+			"value": 116155648,
+			"sources": [
+				"afrinic-delegated-extended-2026-12-16"
+			],
+			"available": 558080,
+			"reserved": 4536576
+		}
+	},
+	"history": {
+		"given": 221,
+		"legacy": 92,
+		"toRegistries": {
+			"arin": 36,
+			"ripencc": 35,
+			"apnic": 45,
+			"lacnic": 9,
+			"afrinic": 4
+		},
+		"reserved": 35,
+		"months": [
+			132,
+			132,
+			132,
+			138,
+			138,
+			138,
+			140,
+			143,
+			146,
+			150,
+			150,
+			150,
+			151,
+			155,
+			155,
+			158,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			160,
+			165,
+			165,
+			168,
+			169,
+			170,
+			170,
+			171,
+			172,
+			173,
+			173,
+			173,
+			174,
+			175,
+			176,
+			177,
+			178,
+			180,
+			180,
+			183,
+			183,
+			183,
+			184,
+			184,
+			184,
+			184,
+			185,
+			185,
+			185,
+			190,
+			195,
+			197,
+			197,
+			197,
+			206,
+			207,
+			207,
+			207,
+			213,
+			218,
+			218,
+			219,
+			234,
+			245,
+			246,
+			246,
+			251,
+			255,
+			255,
+			256,
+			256,
+			257,
+			260,
+			263,
+			270,
+			271,
+			274,
+			274,
+			277,
+			279,
+			279,
+			286,
+			286,
+			288,
+			291,
+			291,
+			291,
+			291,
+			291,
+			291,
+			295,
+			295,
+			300,
+			300,
+			300,
+			302,
+			303,
+			305,
+			305,
+			305,
+			305,
+			305,
+			305,
+			312,
+			312,
+			312,
+			319,
+			319,
+			319,
+			321,
+			321,
+			321,
+			321,
+			324,
+			324,
+			324,
+			324,
+			324,
+			326,
+			326,
+			330,
+			330,
+			332,
+			332,
+			333,
+			333,
+			337,
+			337,
+			340,
+			340,
+			345,
+			346,
+			346,
+			347,
+			347,
+			348,
+			348,
+			351,
+			351,
+			355,
+			355,
+			356,
+			356,
+			360,
+			360,
+			361,
+			361,
+			363,
+			363,
+			364,
+			364,
+			365,
+			365,
+			367,
+			367,
+			369,
+			369,
+			370,
+			370,
+			370,
+			370,
+			370,
+			372,
+			372,
+			373,
+			373,
+			373,
+			373,
+			373
+		],
+		"monthZero": "1980-01",
+		"first": "1991-01",
+		"last": "2011-02",
+		"sources": [
+			"iana-ipv4-address-space"
+		]
+	},
+	"countries": {
+		"US": {
+			"registered": 1607180192,
+			"rank": 1,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 349035494
+		},
+		"CN": {
+			"registered": 342984960,
+			"rank": 2,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 1412914089
+		},
+		"JP": {
+			"registered": 188719424,
+			"rank": 3,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 122427731
+		},
+		"GB": {
+			"registered": 138979840,
+			"rank": 4,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 69931528
+		},
+		"DE": {
+			"registered": 126449472,
+			"rank": 5,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 83644258
+		},
+		"KR": {
+			"registered": 112499520,
+			"rank": 6,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 51600388
+		},
+		"IN": {
+			"registered": 42049280,
+			"rank": 14,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 1476625576
+		},
+		"TW": {
+			"registered": 35744000,
+			"rank": 15,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 23011292
+		},
+		"VN": {
+			"registered": 16505344,
+			"rank": 28,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 102177431
+		},
+		"PK": {
+			"registered": 5622784,
+			"rank": 56,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 259299792
+		},
+		"NG": {
+			"registered": 3216384,
+			"rank": 63,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 242431832
+		},
+		"BD": {
+			"registered": 2101824,
+			"rank": 73,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 177818044
+		},
+		"ET": {
+			"registered": 371200,
+			"rank": 125,
+			"sources": [
+				"arin-delegated-extended-2026-12-16",
+				"ripencc-delegated-extended-2026-12-16",
+				"apnic-delegated-extended-2026-12-16",
+				"lacnic-delegated-extended-2026-12-16",
+				"afrinic-delegated-extended-2026-12-16",
+				"hwc-ipv4-partition-2026-12-16",
+				"un-wpp-2024-countries"
+			],
+			"population": 138902185
+		}
+	},
+	"countriesWithRegistered": 239,
+	"anchors": {
+		"arin": 70,
+		"ripencc": 2,
+		"apnic": 39,
+		"lacnic": 190,
+		"afrinic": 197,
+		"us": 3,
+		"vn": 14,
+		"four": 39,
+		"gb": 25,
+		"amazon": 3,
+		"dod": 215,
+		"free": 203
+	},
+	"lastSlash8": {
+		"afrinic": 102,
+		"apnic": 103,
+		"arin": 104,
+		"lacnic": 179,
+		"ripencc": 185
+	},
+	"perPersonWorld": {
+		"value": 0.4444,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"un-wpp-2024-countries"
+		]
+	},
+	"usShare": {
+		"value": 0.43582,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16"
+		]
+	},
+	"apple": {
+		"registered": 16777984,
+		"block": "17.0.0.0/8",
+		"blockStart": 285212672,
+		"blockSize": 16777216,
+		"holder": "Apple Inc.",
+		"sources": [
+			"rir-rdap-2026-12-17",
+			"arin-delegated-extended-2026-12-16",
+			"iana-ipv4-address-space"
+		]
+	},
+	"vietnam": {
+		"registered": 16505344,
+		"rank": 28,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16",
+			"un-wpp-2024-countries"
+		],
+		"population": 102177431,
+		"margin": 0.0165
+	},
+	"four": {
+		"codes": [
+			"PK",
+			"NG",
+			"BD",
+			"ET"
+		],
+		"registered": 11312192,
+		"population": 818451853,
+		"sources": [
+			"afrinic-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"arin-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"un-wpp-2024-countries"
+		]
+	},
+	"holdersChecked": 50,
+	"amazon": {
+		"registered": 178082560,
+		"atLeast": true,
+		"records": 2,
+		"countriesWithMore": [
+			"US",
+			"CN",
+			"JP"
+		],
+		"sources": [
+			"rir-rdap-2026-12-17",
+			"arin-delegated-extended-2026-12-16"
+		]
+	},
+	"dod": {
+		"registered": 300150784,
+		"wholeSlash8": 13,
+		"checkedRecords": 21,
+		"countriesWithMore": [
+			"US",
+			"CN"
+		],
+		"sources": [
+			"rir-rdap-2026-12-17",
+			"arin-delegated-extended-2026-12-16"
+		]
+	},
+	"uk": {
+		"registered": 138979840,
+		"rank": 4,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16",
+			"un-wpp-2024-countries"
+		],
+		"population": 69931528
+	},
+	"us": {
+		"registered": 1607180192,
+		"rank": 1,
+		"sources": [
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16",
+			"hwc-ipv4-partition-2026-12-16",
+			"un-wpp-2024-countries"
+		],
+		"population": 349035494
+	},
+	"afrinic": {
+		"value": 116155648,
+		"sources": [
+			"afrinic-delegated-extended-2026-12-16"
+		]
+	},
+	"exhaustion": [
+		{
+			"id": "iana",
+			"date": "2011-02-03",
+			"registry": "iana",
+			"sources": [
+				"nro-2011-ipv4-free-pool-depleted"
+			]
+		},
+		{
+			"id": "apnic",
+			"date": "2011-04-15",
+			"registry": "apnic",
+			"sources": [
+				"apnic-2011-final-8"
+			]
+		},
+		{
+			"id": "ripencc-last",
+			"date": "2012-09-14",
+			"registry": "ripencc",
+			"sources": [
+				"ripencc-2012-last-8"
+			]
+		},
+		{
+			"id": "lacnic-last",
+			"date": "2014-06-10",
+			"registry": "lacnic",
+			"sources": [
+				"lacnic-2014-last-10"
+			]
+		},
+		{
+			"id": "arin",
+			"date": "2015-09-24",
+			"registry": "arin",
+			"sources": [
+				"arin-2015-free-pool-zero"
+			]
+		},
+		{
+			"id": "afrinic-1",
+			"date": "2017-03-31",
+			"registry": "afrinic",
+			"sources": [
+				"afrinic-ipv4-exhaustion-page"
+			]
+		},
+		{
+			"id": "ripencc-out",
+			"date": "2019-11-25",
+			"registry": "ripencc",
+			"sources": [
+				"ripencc-2019-run-out"
+			]
+		},
+		{
+			"id": "afrinic-2",
+			"date": "2020-01-13",
+			"registry": "afrinic",
+			"sources": [
+				"afrinic-ipv4-exhaustion-page"
+			]
+		},
+		{
+			"id": "lacnic-out",
+			"date": "2020-08-19",
+			"registry": "lacnic",
+			"sources": [
+				"lacnic-2020-last-block"
+			]
+		}
+	],
+	"ipv6": {
+		"bits": 128,
+		"total": "340282366920938463463374607431768211456",
+		"ipv4Spaces": "79228162514264337593543950336",
+		"slash64": "18446744073709551616",
+		"slash64Spaces": "4294967296",
+		"slash96": "4294967296",
+		"steps": [
+			{
+				"prefix": "/96",
+				"addresses": "4294967296",
+				"ipv4Spaces": "1"
+			},
+			{
+				"prefix": "/88",
+				"addresses": "1099511627776",
+				"ipv4Spaces": "256"
+			},
+			{
+				"prefix": "/80",
+				"addresses": "281474976710656",
+				"ipv4Spaces": "65536"
+			},
+			{
+				"prefix": "/64",
+				"addresses": "18446744073709551616",
+				"ipv4Spaces": "4294967296"
+			},
+			{
+				"prefix": "/48",
+				"addresses": "1208925819614629174706176",
+				"ipv4Spaces": "281474976710656"
+			},
+			{
+				"prefix": "/32",
+				"addresses": "79228162514264337593543950336",
+				"ipv4Spaces": "18446744073709551616"
+			},
+			{
+				"prefix": "/0",
+				"addresses": "340282366920938463463374607431768211456",
+				"ipv4Spaces": "79228162514264337593543950336"
+			}
+		],
+		"globalUnicast": "2000::/3",
+		"registeredShare": 0.00011601005637729161,
+		"sources": [
+			"hwc-ipv6-scale",
+			"iana-ipv6-address-space",
+			"arin-delegated-extended-2026-12-16",
+			"ripencc-delegated-extended-2026-12-16",
+			"apnic-delegated-extended-2026-12-16",
+			"lacnic-delegated-extended-2026-12-16",
+			"afrinic-delegated-extended-2026-12-16"
+		]
+	},
+	"adoption": {
+		"world": 44.41,
+		"worldLater": 42.47,
+		"period": {
+			"start": "2026-10-17",
+			"end": "2026-11-15"
+		},
+		"economies": 236,
+		"lowSample": 18,
+		"russiaSamples": 58566,
+		"examples": {
+			"FR": 84.66,
+			"IN": 76.99,
+			"DE": 73.2,
+			"US": 65.68,
+			"JP": 63.87,
+			"TW": 62.4,
+			"BR": 60.71,
+			"GB": 55.41,
+			"CN": 49.06,
+			"KR": 30.67,
+			"ID": 30.06,
+			"NG": 6.92,
+			"ZA": 4.67,
+			"ET": 0.42
+		},
+		"attribution": "(C) APNIC Pty/Ltd",
+		"sources": [
+			"apnic-labs-ipv6-2026-11-15",
+			"apnic-ipv6-method-2025"
+		]
+	}
+}

@@ -1,0 +1,21 @@
+iso3,name,role,statistic,fixed_download_mbps,file_bytes,seconds,duration,tests,period,source_id,kind
+TWN,Taiwan,primary,mean_of_tests,260.4,100000000000,3072.2,51 minutes 12 seconds,1495762,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+TWN,Taiwan,primary,test_weighted_median_of_tile_means,264.62,100000000000,3023.2,50 minutes 23 seconds,1495762,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+USA,United States,primary,mean_of_tests,401.34,100000000000,1993.3,33 minutes 13 seconds,15575253,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+USA,United States,primary,test_weighted_median_of_tile_means,398.64,100000000000,2006.8,33 minutes 27 seconds,15575253,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+BRA,Brazil,primary,mean_of_tests,292.81,100000000000,2732.1,45 minutes 32 seconds,7650562,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+BRA,Brazil,primary,test_weighted_median_of_tile_means,308.74,100000000000,2591.2,43 minutes 11 seconds,7650562,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+IND,India,primary,mean_of_tests,90.79,100000000000,8811.5,2 hours 26 minutes 52 seconds,5315581,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+IND,India,primary,test_weighted_median_of_tile_means,88.09,100000000000,9081.6,2 hours 31 minutes 22 seconds,5315581,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+NGA,Nigeria,primary,mean_of_tests,43.76,100000000000,18281.5,5 hours 4 minutes 42 seconds,211269,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+NGA,Nigeria,primary,test_weighted_median_of_tile_means,36.47,100000000000,21935.8,6 hours 5 minutes 36 seconds,211269,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+DEU,Germany,alternate,mean_of_tests,186.87,100000000000,4281.1,1 hour 11 minutes 21 seconds,2441448,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+DEU,Germany,alternate,test_weighted_median_of_tile_means,169.3,100000000000,4725.3,1 hour 18 minutes 45 seconds,2441448,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+JPN,Japan,alternate,mean_of_tests,322.26,100000000000,2482.5,41 minutes 22 seconds,1009622,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+JPN,Japan,alternate,test_weighted_median_of_tile_means,296.47,100000000000,2698.4,44 minutes 58 seconds,1009622,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+IDN,Indonesia,alternate,mean_of_tests,81.49,100000000000,9817.2,2 hours 43 minutes 37 seconds,6580692,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+IDN,Indonesia,alternate,test_weighted_median_of_tile_means,83.57,100000000000,9572.8,2 hours 39 minutes 33 seconds,6580692,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+EGY,Egypt,alternate,mean_of_tests,80.42,100000000000,9947.8,2 hours 45 minutes 48 seconds,1304516,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+EGY,Egypt,alternate,test_weighted_median_of_tile_means,64.89,100000000000,12328.6,3 hours 25 minutes 29 seconds,1304516,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+PAK,Pakistan,alternate,mean_of_tests,23.62,100000000000,33869.6,9 hours 24 minutes 30 seconds,3371926,2026-Q3,ookla-open-data-2026q3-fixed,calculated
+PAK,Pakistan,alternate,test_weighted_median_of_tile_means,20.56,100000000000,38910.5,10 hours 48 minutes 31 seconds,3371926,2026-Q3,ookla-open-data-2026q3-fixed,calculated

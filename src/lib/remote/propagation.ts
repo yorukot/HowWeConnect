@@ -110,6 +110,22 @@ export function race(clock: number, slowed = SLOWED): Race {
 export const raceDuration = (slowed = SLOWED) => Math.max(RACE.high.seconds, RACE.low.seconds) * slowed;
 
 /**
+ * The first seconds on screen go slower still, so that the eye can follow the low signal up, down
+ * and back once. Both signals share this clock too, and so nothing changes between them.
+ */
+const GENTLE = { pace: 0.1, hold: 3, rise: 2 } as const;
+/** What the clock of the race says some seconds after both requests have set out on screen. */
+export function raceClock(seconds: number): number {
+	const { pace, hold, rise } = GENTLE;
+	const k = clamp((seconds - hold) / rise, 0, 1);
+	return pace * seconds + (1 - pace) * ((rise * k * k) / 2 + Math.max(0, seconds - hold - rise));
+}
+/** Seconds on screen after which the race is exactly `SLOWED` times slower than life. */
+export const STEADY_FROM = GENTLE.hold + GENTLE.rise;
+/** Seconds on screen until the last answer is back, with the gentle beginning. */
+export const raceSeconds = () => raceDuration() + (1 - GENTLE.pace) * (GENTLE.hold + GENTLE.rise / 2);
+
+/**
  * Four times straight up or down: the shortest a round trip can be, with everything in one
  * line. Only there to check the order of magnitude; never shown.
  */

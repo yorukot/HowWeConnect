@@ -65,6 +65,8 @@
 		if (feed.last) place(feed.last);
 	});
 
+	/** Width of all drives in pixels from which on they can be told apart. */
+	const SEEN = 60;
 	const area = (b: Box | null | undefined) => (b ? (b.right - b.left) * (b.bottom - b.top) : 0);
 
 	function place(live: Live) {
@@ -73,14 +75,19 @@
 		const narrow = width / height < 0.95;
 		const low = height < 520;
 		// Where there is little room, a chosen group is the only one with a name.
-		const tags = [...latest.values()].filter(
-			({ group: { id } }) => !hidden.includes(id) && !(narrow && chosen && !chosen.includes(id))
-		);
+		// From far away the drives are a point, and names around it would stand in the middle of something else.
+		const square = around(live.drivesAt.filter((b) => b !== null));
+		const tags =
+			square.right - square.left < SEEN
+				? []
+				: [...latest.values()].filter(
+						({ group: { id } }) => !hidden.includes(id) && !(narrow && chosen && !chosen.includes(id))
+					);
 		const keys = tags.map(keyOf);
 		if (keys.join() !== entries.map((e) => e.key).join())
 			entries = tags.map((tag, i) => ({
 				key: keys[i]!,
-				name: groupName(t, tag.group.id, users),
+				name: groupName(t, tag.group.id, users, look),
 				value: shareOf(t, tag.group)
 			}));
 		const sizes = keys.map((key) => {
@@ -231,16 +238,13 @@
 	i {
 		font-style: normal;
 		font-size: 13px;
-		color: var(--ink-2);
+		color: var(--ink);
 	}
 	/* A name on the drives themselves is printed on a strip of paper. */
 	span:global(.on) {
 		padding: 0 5px 1px;
 		margin-left: -5px;
 		background: var(--paper);
-	}
-	span:global(.on) i {
-		color: var(--ink);
 	}
 	p {
 		position: absolute;
@@ -279,6 +283,18 @@
 		}
 		span {
 			gap: 5px;
+		}
+	}
+	/* On a large screen the picture grows, and the words in it grow with it. */
+	@media (min-width: 1800px) and (min-height: 950px) {
+		b {
+			font-size: 24px;
+		}
+		i {
+			font-size: 15px;
+		}
+		p {
+			font-size: 16px;
 		}
 	}
 </style>

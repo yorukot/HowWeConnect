@@ -8,7 +8,7 @@ import { CAPACITY, clashes, DYE, type Field, makeField, PITCH } from '#lib/stats
 import { REFERENCE } from '#lib/stats/fixture.ts';
 import { fromFloor } from '#lib/stats/floor.ts';
 import { type Look, Show } from '#lib/stats/show.ts';
-import { Users, usersData, type UsersLook, type UsersSceneId, usersWorld } from '#lib/stats/users.ts';
+import { QUIET, Users, usersData, type UsersLook, type UsersSceneId, usersWorld } from '#lib/stats/users.ts';
 import { makeFrame } from '#lib/tour/frame.ts';
 import { platePose, unitCorners } from '#lib/tour/plates.ts';
 import { usersPose } from '#lib/tour/users-poses.ts';
@@ -105,7 +105,7 @@ describe('scenes about the users', () => {
 		const at = (scene: UsersSceneId, t: number) => users.sample(scene, t, makeField());
 		expect(plain(at('connections', 5.5), FIRST)).toBe(true);
 		expect(plain(at('quiet', 2.5), FIRST)).toBe(true);
-		expect(plain(at('quiet', 8.9), FIRST)).toBe(true);
+		expect(plain(at('quiet', QUIET.loosen), FIRST)).toBe(true);
 		expect(plain(at('pages', 4.9), FIRST)).toBe(true);
 		expect(plain(at('counting', 4.9), SECOND)).toBe(true);
 		expect(plain(at('crawlers', 4.7), FIRST)).toBe(true);
@@ -307,6 +307,26 @@ describe('cameras for the users', () => {
 				expect(y).toBeLessThan(0.98);
 			}
 		}
+	});
+	it.each(frames.slice(0, 3))('let nobody pass behind the sentence at $width × $height', (frame) => {
+		const out = { x: 0, z: 0, there: 0, pale: 0 };
+		const behind: string[] = [];
+		for (const scene of ['people', 'connections'] as const)
+			for (let t = 0; t < users.act(scene).duration; t += 0.1) {
+				const { crowd, offline } = usersWorld(scene, t);
+				if (crowd <= 0) continue;
+				const pose = usersPose(users, scene, t, frame);
+				for (let i = 0; i < PEOPLE; i++) {
+					const { x, z, there } = standing(i, crowd, offline, users.online, out);
+					// The first hint of a figure is too faint to disturb.
+					if (there < 0.12) continue;
+					const [feet, head] = [0, 1.8].map((y) => seen(pose, [x, y, z], frame.aspect));
+					const [top, bottom] = [head!.y * frame.height, feet!.y * frame.height];
+					const left = (Math.min(feet!.x, head!.x) - 0.25 * (feet!.y - head!.y)) * frame.width;
+					if (left < 396 && top < 380 && bottom > 190) behind.push(`${scene} ${t.toFixed(1)} s`);
+				}
+			}
+		expect([...new Set(behind)]).toEqual([]);
 	});
 	it.each(frames)('begin where the scene before has ended at $width × $height', (frame) => {
 		const ends = [

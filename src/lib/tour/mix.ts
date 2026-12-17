@@ -19,6 +19,9 @@ export const MIX: MixData = {
 	owners: mix.owners,
 	residual: mix.residual,
 	precision: 0.1,
+	// Every kind of content fills as many drives as its share in whole percent. For apps on fixed
+	// broadband the report gives no more than that.
+	digits: { content: 0, fixed: mix.distributions['apps-fixed'].digits },
 	compared: [
 		{ id: 'netflix', members: ['netflix'] },
 		{ id: 'social', members: SOCIAL }

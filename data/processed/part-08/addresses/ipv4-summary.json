@@ -1,0 +1,502 @@
+{
+ "title": "IPv4 address space: totals and checks",
+ "files": {
+  "rir": {
+   "afrinic": {
+    "version": "2",
+    "serial": "20261216",
+    "records": 20083,
+    "endDate": "20261216"
+   },
+   "apnic": {
+    "version": "2.3",
+    "serial": "20261217",
+    "records": 192157,
+    "endDate": "20261216"
+   },
+   "arin": {
+    "version": "2.3",
+    "serial": "1797429621800",
+    "records": 206565,
+    "endDate": "20261216"
+   },
+   "lacnic": {
+    "version": "2.3",
+    "serial": "20261217",
+    "records": 98425,
+    "endDate": "20261216"
+   },
+   "ripencc": {
+    "version": "2",
+    "serial": "1797461999",
+    "records": 261575,
+    "endDate": "20261216"
+   }
+  },
+  "nro": {
+   "version": "2",
+   "serial": "20261216",
+   "endDate": "20261216"
+  }
+ },
+ "total": 4294967296,
+ "categories": {
+  "registered": {
+   "addresses": 3687712672,
+   "group": "unicast",
+   "label": "Allocated or assigned by a Regional Internet Registry",
+   "share": 0.8586125150322914
+  },
+  "multicast": {
+   "addresses": 268435456,
+   "group": "multicast",
+   "label": "Multicast, RFC 5771",
+   "share": 0.0625
+  },
+  "future-use": {
+   "addresses": 268435455,
+   "group": "other-reserved",
+   "label": "Reserved for future use (former class E)",
+   "share": 0.062499999767169356
+  },
+  "private": {
+   "addresses": 17891328,
+   "group": "private",
+   "label": "Private use, RFC 1918",
+   "share": 0.0041656494140625
+  },
+  "this-network": {
+   "addresses": 16777216,
+   "group": "other-reserved",
+   "label": "\"This network\" (0.0.0.0/8)",
+   "share": 0.00390625
+  },
+  "loopback": {
+   "addresses": 16777216,
+   "group": "loopback",
+   "label": "Loopback",
+   "share": 0.00390625
+  },
+  "rir-reserved": {
+   "addresses": 11131168,
+   "group": "unicast",
+   "label": "Held by a Regional Internet Registry, reserved (returned, quarantined or kept for a policy)",
+   "share": 0.0025916770100593567
+  },
+  "shared": {
+   "addresses": 4194304,
+   "group": "other-reserved",
+   "label": "Shared address space for carrier-grade NAT, RFC 6598",
+   "share": 0.0009765625
+  },
+  "rir-available": {
+   "addresses": 3413056,
+   "group": "unicast",
+   "label": "Held by a Regional Internet Registry, free to be delegated",
+   "share": 0.0007946640253067017
+  },
+  "benchmarking": {
+   "addresses": 131072,
+   "group": "documentation",
+   "label": "Benchmarking tests, RFC 2544",
+   "share": 3.0517578125e-05
+  },
+  "link-local": {
+   "addresses": 65536,
+   "group": "link-local",
+   "label": "Link local",
+   "share": 1.52587890625e-05
+  },
+  "special-service": {
+   "addresses": 1024,
+   "group": "other-reserved",
+   "label": "Special-purpose global services (AS112, AMT, former 6to4 relay)",
+   "share": 2.384185791015625e-07
+  },
+  "iana-available": {
+   "addresses": 768,
+   "group": "unicast",
+   "label": "Held by IANA, recovered and not yet passed to a registry",
+   "share": 1.7881393432617188e-07
+  },
+  "documentation": {
+   "addresses": 768,
+   "group": "documentation",
+   "label": "Documentation (TEST-NET-1, -2, -3)",
+   "share": 1.7881393432617188e-07
+  },
+  "ietf-protocol": {
+   "addresses": 256,
+   "group": "other-reserved",
+   "label": "IETF protocol assignments (192.0.0.0/24)",
+   "share": 5.960464477539063e-08
+  },
+  "broadcast": {
+   "addresses": 1,
+   "group": "other-reserved",
+   "label": "Limited broadcast, 255.255.255.255",
+   "share": 2.3283064365386963e-10
+  }
+ },
+ "groups": {
+  "unicast": {
+   "addresses": 3702257664,
+   "share": 0.8619990348815918
+  },
+  "other-reserved": {
+   "addresses": 289408256,
+   "share": 0.06738311052322388
+  },
+  "multicast": {
+   "addresses": 268435456,
+   "share": 0.0625
+  },
+  "private": {
+   "addresses": 17891328,
+   "share": 0.0041656494140625
+  },
+  "loopback": {
+   "addresses": 16777216,
+   "share": 0.00390625
+  },
+  "documentation": {
+   "addresses": 131840,
+   "share": 3.069639205932617e-05
+  },
+  "link-local": {
+   "addresses": 65536,
+   "share": 1.52587890625e-05
+  }
+ },
+ "registered": 3687712672,
+ "notForPublicUnicast": 592709632,
+ "registryStatus": {
+  "afrinic": {
+   "allocated": 110332672,
+   "reserved": 4536576,
+   "assigned": 5822976,
+   "available": 558080
+  },
+  "apnic": {
+   "assigned": 7720128,
+   "allocated": 881378048,
+   "available": 2850624,
+   "reserved": 836096
+  },
+  "arin": {
+   "allocated": 1644917248,
+   "reserved": 4775936
+  },
+  "iana": {
+   "reserved": 592709632,
+   "available": 768
+  },
+  "lacnic": {
+   "allocated": 168282368,
+   "assigned": 12268544,
+   "reserved": 113408,
+   "available": 1792
+  },
+  "ripencc": {
+   "allocated": 659972864,
+   "reserved": 869152,
+   "assigned": 197017824,
+   "available": 2560
+  }
+ },
+ "registeredByRegistry": {
+  "afrinic": 116155648,
+  "apnic": 889098176,
+  "arin": 1644917248,
+  "lacnic": 180550912,
+  "ripencc": 856990688
+ },
+ "nroComparison": {
+  "afrinic": {
+   "thisTableRegistered": 116155648,
+   "nroAssigned": 116155648,
+   "difference": 0
+  },
+  "apnic": {
+   "thisTableRegistered": 889098176,
+   "nroAssigned": 889096128,
+   "difference": 2048
+  },
+  "arin": {
+   "thisTableRegistered": 1644917248,
+   "nroAssigned": 1644916224,
+   "difference": 1024
+  },
+  "lacnic": {
+   "thisTableRegistered": 180550912,
+   "nroAssigned": 180550912,
+   "difference": 0
+  },
+  "ripencc": {
+   "thisTableRegistered": 856990688,
+   "nroAssigned": 856989408,
+   "difference": 1280
+  }
+ },
+ "countriesWithRegistered": 239,
+ "worldPopulation2026SumOfEconomies": 8298395442,
+ "registeredPerPersonWorld": 0.44438864088540264,
+ "economiesWithoutPopulation": [
+  "EU",
+  "AX",
+  "IO",
+  "AQ",
+  "NF"
+ ],
+ "check": {
+  "rowsFull": 206040,
+  "rowsCompact": 157937,
+  "sumFull": 4294967296,
+  "sumCompact": 4294967296,
+  "expected": 4294967296,
+  "contiguousNoOverlapFull": true,
+  "contiguousNoOverlapCompact": true,
+  "detail": [
+   "ends at 4294967296",
+   "ends at 4294967296"
+  ],
+  "unaccountedAddresses": 0,
+  "rirRecordsOverlappingEachOther": [
+   {
+    "start": "45.62.56.0",
+    "size": 2048,
+    "records": [
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "20150116",
+      "status": "allocated"
+     },
+     {
+      "registry": "ripencc",
+      "country": "GB",
+      "date": "20150116",
+      "status": "allocated"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "103.164.96.0",
+    "size": 256,
+    "records": [
+     {
+      "registry": "ripencc",
+      "country": "AE",
+      "date": "20210317",
+      "status": "allocated"
+     },
+     {
+      "registry": "apnic",
+      "country": "JP",
+      "date": "20210317",
+      "status": "assigned"
+     }
+    ],
+    "kept": "apnic",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "132.243.32.0",
+    "size": 2048,
+    "records": [
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "19890329",
+      "status": "allocated"
+     },
+     {
+      "registry": "ripencc",
+      "country": "GB",
+      "date": "19890329",
+      "status": "assigned"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "153.79.0.0",
+    "size": 2048,
+    "records": [
+     {
+      "registry": "ripencc",
+      "country": "GB",
+      "date": "19910923",
+      "status": "assigned"
+     },
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "19910923",
+      "status": "allocated"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "174.128.216.0",
+    "size": 1024,
+    "records": [
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "20100701",
+      "status": "allocated"
+     },
+     {
+      "registry": "ripencc",
+      "country": "RO",
+      "date": "20100701",
+      "status": "allocated"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "179.197.0.0",
+    "size": 16384,
+    "records": [
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "20250220",
+      "status": "allocated"
+     },
+     {
+      "registry": "ripencc",
+      "country": "CH",
+      "date": "20250220",
+      "status": "allocated"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "192.119.172.0",
+    "size": 1024,
+    "records": [
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "20130325",
+      "status": "allocated"
+     },
+     {
+      "registry": "ripencc",
+      "country": "SI",
+      "date": "20130325",
+      "status": "allocated"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   },
+   {
+    "start": "201.8.40.0",
+    "size": 2048,
+    "records": [
+     {
+      "registry": "ripencc",
+      "country": "GB",
+      "date": "20250313",
+      "status": "allocated"
+     },
+     {
+      "registry": "arin",
+      "country": "US",
+      "date": "20250313",
+      "status": "allocated"
+     }
+    ],
+    "kept": "arin",
+    "rule": "registry named by the NRO combined file"
+   }
+  ],
+  "specialRangesAlsoInRirFiles": [
+   {
+    "start": "192.31.196.0",
+    "size": 256,
+    "special": "192.31.196.0/24",
+    "registry": "arin",
+    "country": "US",
+    "status": "allocated",
+    "date": "19960213"
+   },
+   {
+    "start": "192.175.48.0",
+    "size": 256,
+    "special": "192.175.48.0/24",
+    "registry": "arin",
+    "country": "US",
+    "status": "allocated",
+    "date": "19960105"
+   },
+   {
+    "start": "198.51.100.0",
+    "size": 256,
+    "special": "198.51.100.0/24",
+    "registry": "apnic",
+    "country": "",
+    "status": "reserved",
+    "date": ""
+   },
+   {
+    "start": "203.0.113.0",
+    "size": 256,
+    "special": "203.0.113.0/24",
+    "registry": "apnic",
+    "country": "",
+    "status": "reserved",
+    "date": ""
+   }
+  ]
+ },
+ "hilbertCheck": "passed",
+ "sizes": {
+  "ipv4-ranges.csv": {
+   "bytes": 11296689,
+   "gzipBytes": 1588776,
+   "rows": 206040,
+   "alignedBlocks": 237732
+  },
+  "ipv4-ranges-compact.csv": {
+   "bytes": 7326403,
+   "gzipBytes": 982514,
+   "rows": 157937
+  },
+  "ipv4-countries.csv": {
+   "bytes": 24215,
+   "gzipBytes": 9850,
+   "rows": 239
+  },
+  "ipv4-special.json": {
+   "bytes": 11935
+  },
+  "ipv4-slash8.json": {
+   "bytes": 78579
+  },
+  "ipv4-grid16.json": {
+   "bytes": 989087,
+   "gzipBytes": 38492
+  },
+  "hilbert-test-vectors.json": {
+   "bytes": 5723
+  }
+ },
+ "notes": [
+  "registered = allocated + assigned in the RIR files. ARIN reports all of its delegations as 'allocated', so the split between allocated and assigned is not comparable between registries.",
+  "country = the country of registration that the RIR records, not where the addresses are used.",
+  "special-purpose ranges take precedence over RIR records that cover the same addresses (see check.specialRangesAlsoInRirFiles), as in the NRO combined file."
+ ]
+}

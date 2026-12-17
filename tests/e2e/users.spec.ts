@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { en } from '#lib/i18n/locales/en/index.ts';
 import { accent } from '../support/pseudo';
 import {
 	arrive,
@@ -12,14 +13,21 @@ import {
 	everySentence,
 	fingers,
 	foreign,
+	go,
 	goTo,
 	holdings,
+	hurry,
+	idsOf,
+	lines,
 	look,
 	names,
+	nextStep,
 	open,
 	part,
 	picture,
+	pictureAt,
 	place,
+	previousStep,
 	pseudo,
 	raised,
 	read,
@@ -31,9 +39,11 @@ import {
 	settled,
 	spot,
 	state,
+	tab,
 	tables,
-	type Telling,
+	telling,
 	thereAndBack,
+	toldAt,
 	uncatalogued,
 	untidy,
 	visit,
@@ -43,53 +53,13 @@ import {
 
 const PLACE = 'Who is using it?';
 
-const STEPS: Telling = [
-	[
-		'people',
-		['Imagine the world as 100 people.', '76 of them use the Internet.', 'About 2 billion people don’t.'],
-		[]
-	],
-	[
-		'connections',
-		['Each drive now stands for 1% of the world’s mobile connections.', 'About 36% belong to machines.'],
-		['64% People’s connections', '36% Machines']
-	],
-	[
-		'quiet',
-		['Now take 1,000 gigabytes of that country’s mobile data.', 'Machines caused only 3 of them.'],
-		['0.28% Machines']
-	],
-	[
-		'pages',
-		[
-			'Each drive now stands for 1% of the requests for web pages on one large network.',
-			'In 2025, bots made more than half of them.',
-			'57%'
-		],
-		['47.9% Other bots', '43.5% People', '4.5% Googlebot', '4.2% AI bots']
-	],
-	[
-		'counting',
-		[
-			'But it depends on what you count.',
-			'Count every file instead of every page, and the bots’ share falls to around 30%.'
-		],
-		['56.6% Bots', '43.5% People', '30% Bots', '70% People']
-	],
-	[
-		'crawlers',
-		[
-			'Of every 100 requests they made, 80 were made to train AI models.',
-			'Only 2 were made because someone had asked a question.'
-		],
-		['80% Training AI models', '18% Search', '2% Answering a question']
-	]
-];
-const IDS = STEPS.map(([id]) => id);
+const CHAPTER = 'users';
 
 const data = JSON.parse(readFileSync(new URL('../../src/lib/data/users.json', import.meta.url), 'utf8')) as {
 	distributions: Record<string, { shares: [string, number][]; digits: number; period: string }>;
 };
+/** The name of a group in the tables of this part. */
+const group = (id: string) => String((en.ui as Record<string, unknown>)[`users.${id}`]);
 /** The published shares of some groups together, as they are printed. */
 const printed = (table: string, ...ids: string[]) => {
 	const { shares, digits } = data.distributions[table]!;
@@ -105,24 +75,25 @@ test('tells the third part forwards and backwards, and ends with the next questi
 	await open(page);
 	await page.getByTestId('start').click();
 	await part(page, 'Who is using it').click();
-	await thereAndBack(page, STEPS);
+	await thereAndBack(page, await telling(page, CHAPTER));
 
 	await goTo(page, 'crawlers');
 	await arrive(page);
 	await page.getByTestId('next').click();
 	expect(await current(page)).toBe('return');
-	await expect.poll(() => sentences(page)).toEqual(['But how does your data get there?']);
+	await arrive(page);
+	await expect.poll(() => sentences(page)).toEqual(lines((await toldAt(page, CHAPTER, 'return')).cues));
 	await expect.poll(async () => (await state(page)).settled).toBe(true);
 	expect(await state(page)).toMatchObject({ subject: 'earth', counter: false });
-	await page.getByRole('button', { name: 'Previous' }).click();
-	await says(page, STEPS.at(-1)!);
+	await previousStep(page);
+	await says(page, await toldAt(page, CHAPTER, 'crawlers'));
 	expect(errors).toEqual([]);
 });
 
 test('says every sentence of the part at its time', async ({ page }) => {
 	test.slow();
 	await open(page);
-	await everySentence(page, [...IDS, 'return']);
+	await everySentence(page, await idsOf(page, CHAPTER));
 });
 
 test('can be followed and explored with the keyboard alone', async ({ page }) => {
@@ -135,21 +106,22 @@ test('can be followed and explored with the keyboard alone', async ({ page }) =>
 	await expect(part(page, 'Who is using it')).toHaveAttribute('aria-current', 'step');
 	expect(await current(page)).toBe('people');
 	await page.locator('canvas').focus();
-	await page.keyboard.press('ArrowRight');
-	await page.keyboard.press('Space');
+	// Both keys go on from picture to picture, until the next step.
+	await nextStep(page, () => page.keyboard.press('ArrowRight'));
+	await nextStep(page, () => page.keyboard.press('Space'));
 	expect(await current(page)).toBe('quiet');
-	await page.keyboard.press('ArrowLeft');
-	await says(page, STEPS[1]!);
+	await previousStep(page, () => page.keyboard.press('ArrowLeft'));
+	await says(page, await toldAt(page, CHAPTER, 'connections'));
 
 	await page.keyboard.press('Escape');
 	expect(await state(page)).toMatchObject({ mode: 'explore', subject: 'plates' });
-	await choice(page, 'Requests').focus();
+	await choice(page, tab('requests')).focus();
 	await page.keyboard.press('Enter');
-	await expect(choice(page, 'Requests')).toHaveAttribute('aria-pressed', 'true');
-	await choice(page, 'All files').focus();
+	await expect(choice(page, tab('requests'))).toHaveAttribute('aria-pressed', 'true');
+	await choice(page, tab('of.files')).focus();
 	await page.keyboard.press('Space');
 	expect(await look(page)).toMatchObject({ by: 'files' });
-	await row(page, 'Bots').getByRole('button').focus();
+	await row(page, group('bots')).getByRole('button').focus();
 	await page.keyboard.press('Enter');
 	expect(await look(page)).toMatchObject({ by: 'files' });
 	expect(await chosen(page)).toEqual(['bots']);
@@ -167,13 +139,21 @@ test('survives impatient visitors and ends where it was sent', async ({ page }) 
 	await goTo(page, 'people');
 	await arrive(page);
 	await page.locator('canvas').focus();
-	for (const key of ['Right', 'Right', 'Right', 'Left', 'Left', 'Right', 'Right', 'Left', 'Right'])
-		await page.keyboard.press(`Arrow${key}`, { delay: 60 });
-	await says(page, STEPS[3]!);
+	// Each key goes one picture on or back, from step to step.
+	const to = await hurry(page, [
+		'Right',
+		'Right',
+		'Right',
+		'Left',
+		'Left',
+		'Right',
+		'Right',
+		'Left',
+		'Right'
+	]);
+	await rest(page);
 	const hurried = await picture(page);
-	await goTo(page, 'pages');
-	await arrive(page);
-	expect(await picture(page)).toEqual(hurried);
+	expect(await pictureAt(page, to, new Map())).toEqual(hurried);
 	expect(await page.evaluate(() => window.hwc.director.exhibit.opacity)).toBe(1);
 });
 
@@ -184,7 +164,7 @@ test('one can jump between the parts while groups have their names', async ({ pa
 	await arrive(page);
 	await expect.poll(() => names(page)).toContain('15% YouTube');
 	await part(page, 'Who is using it').click();
-	await says(page, STEPS[0]!);
+	await says(page, await toldAt(page, CHAPTER, 'people'));
 	await goTo(page, 'crawlers');
 	await arrive(page);
 	await expect.poll(() => names(page)).toContain('18% Search');
@@ -223,84 +203,84 @@ test('shows the published figures of every table', async ({ page }) => {
 	await visit(page, PLACE);
 	await expect(place(page, PLACE)).toHaveAttribute('aria-current', 'location');
 	const panel = tables(page);
-	const differ = panel.getByRole('group', { name: 'Choose where and how it is counted' });
+	const differ = panel.getByRole('group', { name: tab('scope') });
 	const about = panel.locator('.about');
 	const year = (table: string) => data.distributions[table]!.period.slice(-4);
 
 	// People: nothing to pick out, and everything that is known about them is in view.
-	await expect(choice(page, 'People')).toHaveAttribute('aria-pressed', 'true');
+	await expect(choice(page, tab('people'))).toHaveAttribute('aria-pressed', 'true');
 	expect(await read(page)).toEqual([
-		['Use the Internet', printed('people-online', 'online')],
-		['Do not use it', printed('people-online', 'offline')]
+		[group('online'), printed('people-online', 'online')],
+		[group('offline'), printed('people-online', 'offline')]
 	]);
-	await expect(row(page, 'Use the Internet')).toContainText('6.3 billion people');
-	await expect(row(page, 'Do not use it')).toContainText('2 billion people');
+	await expect(row(page, group('online'))).toContainText('6.3 billion people');
+	await expect(row(page, group('offline'))).toContainText('2 billion people');
 	await expect(about).toContainText(year('people-online'));
 	await expect(differ).toHaveCount(0);
 	await expect(panel.locator('tbody button')).toHaveCount(0);
-	await expect(choice(page, 'Group again')).toHaveCount(0);
+	await expect(choice(page, tab('regroup'))).toHaveCount(0);
 
-	await choice(page, 'Connections').click();
-	await expect(choice(page, 'Worldwide')).toHaveAttribute('aria-pressed', 'true');
+	await choice(page, tab('connections')).click();
+	await expect(choice(page, tab('of.connections'))).toHaveAttribute('aria-pressed', 'true');
 	expect(await read(page)).toEqual([
-		['People’s connections', printed('mobile-connections', 'personal')],
-		['Machines', printed('mobile-connections', 'machines')]
+		[group('personal'), printed('mobile-connections', 'personal')],
+		[group('machines'), printed('mobile-connections', 'machines')]
 	]);
-	await row(page, 'Machines').getByRole('button').click();
-	await expect(row(page, 'Machines')).toContainText('5 billion connections');
+	await row(page, group('machines')).getByRole('button').click();
+	await expect(row(page, group('machines'))).toContainText('5 billion connections');
 
-	await choice(page, 'Belgium, SIM cards').click();
+	await choice(page, tab('of.sims')).click();
 	expect(await read(page)).toEqual([
-		['People’s connections', printed('belgium-sims', 'personal')],
-		['Machines', printed('belgium-sims', 'machines')]
+		[group('personal'), printed('belgium-sims', 'personal')],
+		[group('machines'), printed('belgium-sims', 'machines')]
 	]);
-	await row(page, 'Machines').getByRole('button').click();
-	await expect(row(page, 'Machines')).toContainText('8.54 million SIM cards');
+	await row(page, group('machines')).getByRole('button').click();
+	await expect(row(page, group('machines'))).toContainText('8.54 million SIM cards');
 	await expect(about).toContainText(year('belgium-sims'));
 
-	await choice(page, 'Belgium, data').click();
+	await choice(page, tab('of.data')).click();
 	expect(await read(page)).toEqual([
-		['People’s connections', printed('belgium-data', 'personal')],
-		['Machines', printed('belgium-data', 'machines')]
+		[group('personal'), printed('belgium-data', 'personal')],
+		[group('machines'), printed('belgium-data', 'machines')]
 	]);
-	await expect(row(page, 'Machines')).toContainText('3.72 million gigabytes');
+	await expect(row(page, group('machines'))).toContainText('3.72 million gigabytes');
 	await expect(panel.locator('tbody button')).toHaveCount(0);
 	await settled(page);
 	await expect.poll(() => names(page)).toEqual(['0.28% Machines']);
 
-	await choice(page, 'Requests').click();
-	await expect(choice(page, 'Web pages')).toHaveAttribute('aria-pressed', 'true');
+	await choice(page, tab('requests')).click();
+	await expect(choice(page, tab('of.pages'))).toHaveAttribute('aria-pressed', 'true');
 	expect(await read(page)).toEqual([
-		['Other bots', printed('page-requests', 'other-bots')],
-		['People', printed('page-requests', 'people')],
-		['Googlebot', printed('page-requests', 'googlebot')],
-		['AI bots', printed('page-requests', 'ai-bots')]
+		[group('other-bots'), printed('page-requests', 'other-bots')],
+		[group('people'), printed('page-requests', 'people')],
+		[group('googlebot'), printed('page-requests', 'googlebot')],
+		[group('ai-bots'), printed('page-requests', 'ai-bots')]
 	]);
-	await choice(page, 'All files').click();
+	await choice(page, tab('of.files')).click();
 	expect(await read(page)).toEqual([
-		['People', printed('all-requests', 'people')],
-		['Bots', printed('all-requests', 'machines')]
+		[group('people'), printed('all-requests', 'people')],
+		[group('bots'), printed('all-requests', 'machines')]
 	]);
-	await differ.getByRole('button', { name: 'Side by side' }).click();
+	await differ.getByRole('button', { name: tab('of.both') }).click();
 	expect(await read(page)).toEqual([
 		[
-			'Bots',
+			group('bots'),
 			printed('page-requests', 'other-bots', 'googlebot', 'ai-bots'),
 			printed('all-requests', 'machines')
 		],
-		['People', printed('page-requests', 'people'), printed('all-requests', 'people')]
+		[group('people'), printed('page-requests', 'people'), printed('all-requests', 'people')]
 	]);
-	await expect(panel.getByRole('columnheader')).toHaveText(['Group', 'Web pages', 'All files']);
+	await expect(panel.getByRole('columnheader')).toHaveText([tab('group'), tab('of.pages'), tab('of.files')]);
 	await settled(page);
-	await row(page, 'Bots').getByRole('button').click();
+	await row(page, group('bots')).getByRole('button').click();
 	await settled(page);
 	expect(await raised(page)).toEqual(['mobile bots', 'fixed bots']);
 
-	await choice(page, 'AI crawlers').click();
+	await choice(page, tab('crawlers')).click();
 	expect(await read(page)).toEqual([
-		['Training AI models', printed('crawler-purpose', 'training')],
-		['Search', printed('crawler-purpose', 'search')],
-		['Answering a question', printed('crawler-purpose', 'user-action')]
+		[group('training'), printed('crawler-purpose', 'training')],
+		[group('search'), printed('crawler-purpose', 'search')],
+		[group('user-action'), printed('crawler-purpose', 'user-action')]
 	]);
 	await expect(about).toContainText(year('crawler-purpose'));
 	await whole(page);
@@ -315,7 +295,7 @@ test('groups are chosen with the pointer, people and blocks are not', async ({ p
 	await expect(page.locator('canvas')).not.toHaveClass(/pointing/);
 	expect(await chosen(page)).toEqual([]);
 
-	await choice(page, 'AI crawlers').click();
+	await choice(page, tab('crawlers')).click();
 	await settled(page);
 	const before = await drives(page);
 	const at = await spot(page, 'search');
@@ -323,17 +303,17 @@ test('groups are chosen with the pointer, people and blocks are not', async ({ p
 	await expect(page.locator('canvas')).toHaveClass(/pointing/);
 	await expect(page.locator('.tags .lit')).toHaveText(/Search/);
 	await page.mouse.click(at.x, at.y);
-	await expect(row(page, 'Search').getByRole('button')).toHaveAttribute('aria-pressed', 'true');
+	await expect(row(page, group('search')).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
 	await settled(page);
 	expect(await raised(page)).toEqual(['mobile search']);
 
-	await choice(page, 'Group again').click();
+	await choice(page, tab('regroup')).click();
 	await settled(page);
 	expect(await raised(page)).toEqual(['mobile search']);
-	await choice(page, 'Look at one drive').click();
+	await choice(page, tab('inspect')).click();
 	await settled(page);
 	expect(await page.evaluate(() => window.hwc.director.pose.dist)).toBeLessThan(1);
-	await choice(page, 'Whole picture').click();
+	await choice(page, tab('whole')).click();
 	await settled(page);
 	await page.keyboard.press('Escape');
 	expect(await chosen(page)).toEqual([]);
@@ -347,25 +327,25 @@ test('the tables of both parts follow each other in any order', async ({ page })
 	page.on('pageerror', (e) => errors.push(e.message));
 	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 	await visit(page, 'What we do online');
-	await choice(page, 'By app').click();
+	await choice(page, tab('apps')).click();
 	await settled(page);
 	await expect.poll(() => names(page)).toContain('15% YouTube');
-	await place(page, PLACE).click();
-	await expect(choice(page, 'People')).toHaveAttribute('aria-pressed', 'true');
+	await go(page, PLACE);
+	await expect(choice(page, tab('people'))).toHaveAttribute('aria-pressed', 'true');
 	await settled(page);
 	expect(await names(page)).toEqual([]);
 
-	await choice(page, 'Requests').click();
+	await choice(page, tab('requests')).click();
 	await settled(page);
 	await expect.poll(() => names(page)).toContain('4.5% Googlebot');
 	const pages = await picture(page);
-	await place(page, 'What we do online').click();
+	await go(page, 'What we do online');
 	await settled(page);
 	await expect.poll(() => names(page)).toContain('57% On-demand streaming');
 
 	// Without waiting for anything to finish.
-	await place(page, PLACE).click();
-	for (const name of ['Connections', 'Belgium, data', 'AI crawlers', 'People', 'Requests'])
+	await go(page, PLACE);
+	for (const name of [tab('connections'), tab('of.data'), tab('crawlers'), tab('people'), tab('requests')])
 		await choice(page, name).click();
 	await settled(page);
 	expect((await picture(page)).drives).toEqual(pages.drives);
@@ -376,12 +356,12 @@ test('the tables of both parts follow each other in any order', async ({ page })
 });
 
 for (const [id, pressed] of [
-	['people', ['People']],
-	['connections', ['Connections', 'Worldwide']],
-	['quiet', ['Connections', 'Belgium, data']],
-	['pages', ['Requests', 'Web pages']],
-	['counting', ['Requests', 'Side by side']],
-	['crawlers', ['AI crawlers']]
+	['people', [tab('people')]],
+	['connections', [tab('connections'), tab('of.connections')]],
+	['quiet', [tab('connections'), tab('of.data')]],
+	['pages', [tab('requests'), tab('of.pages')]],
+	['counting', [tab('requests'), tab('of.both')]],
+	['crawlers', [tab('crawlers')]]
 ] as const)
 	test(`leaving the tour at the end of ${id} opens its table, and the tour goes on from there`, async ({
 		page
@@ -399,7 +379,7 @@ for (const [id, pressed] of [
 		expect(left.drives).toEqual(before.drives);
 		await whole(page);
 
-		await choice(page, id === 'people' ? 'AI crawlers' : 'People').click();
+		await choice(page, id === 'people' ? tab('crawlers') : tab('people')).click();
 		await settled(page);
 		await resume(page);
 		expect(await current(page)).toBe(id);
@@ -410,7 +390,7 @@ for (const [id, pressed] of [
 test('the tour can be left in the middle of any step of both parts', async ({ page }) => {
 	test.slow();
 	await open(page);
-	const steps = ['sample', 'streaming', 'remaining', 'apps', 'companies', 'networks', 'asking', ...IDS];
+	const steps = [...(await idsOf(page, 'online')), ...(await idsOf(page, CHAPTER))];
 	const found: Record<string, unknown> = {};
 	for (const id of steps)
 		for (const part of [0.25, 0.6]) {
@@ -423,6 +403,8 @@ test('the tour can be left in the middle of any step of both parts', async ({ pa
 			await page.evaluate((k) => {
 				const m = window.hwc.director.machine;
 				m.state.time = m.step!.duration * k;
+				// The picture that the tour is on its way to at that moment, or it would go back to the one before.
+				m.state.stop = m.step!.stops.findIndex((t) => t >= m.state.time - 1e-9);
 				m.state.blendTime = m.state.blendDuration;
 			}, part);
 			const { frames } = await page.evaluate(() => window.hwc.stats);
@@ -430,12 +412,14 @@ test('the tour can be left in the middle of any step of both parts', async ({ pa
 			await page.getByTestId('exit').click();
 			await rest(page);
 			await whole(page);
-			const { opacity, finite } = await page.evaluate(() => {
+			const { opacity, finite, wanted } = await page.evaluate(() => {
 				const { exhibit, world, pose } = window.hwc.director;
 				const numbers = [...exhibit.field.at, ...Object.values(world).map(Number), pose.dist];
-				return { opacity: exhibit.opacity, finite: numbers.every(Number.isFinite) };
+				// Where the story has gone back to the Earth, there are no drives to be left with.
+				const wanted = window.hwc.director.step!.scene ? 1 : 0;
+				return { opacity: exhibit.opacity, finite: numbers.every(Number.isFinite), wanted };
 			});
-			if (opacity !== 1 || !finite) found[`${id} at ${part}`] = { opacity, finite };
+			if (opacity !== wanted || !finite) found[`${id} at ${part}`] = { opacity, finite };
 		}
 	expect(found).toEqual({});
 });
@@ -454,11 +438,11 @@ test('can be entered and left again and again without leaving anything behind', 
 			await arrive(page);
 		}
 		await page.getByTestId('exit').click();
-		for (const name of ['People', 'Connections', 'Belgium, data']) {
+		for (const name of [tab('people'), tab('connections'), tab('of.data')]) {
 			await choice(page, name).click();
 			await rest(page);
 		}
-		await place(page, 'Earth').click();
+		await go(page, 'Earth');
 		await page.waitForFunction(() => !window.hwc.state.flying, null, { timeout: 120_000, polling: 100 });
 		await resume(page);
 		await arrive(page);
@@ -482,7 +466,7 @@ for (const [width, height] of [
 		test('nothing in the part covers anything else or is cut off', async ({ page }) => {
 			test.slow();
 			await open(page);
-			expect(await crowded(page, [...IDS])).toEqual({});
+			expect(await crowded(page, await idsOf(page, CHAPTER))).toEqual({});
 			expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 		});
 
@@ -502,8 +486,14 @@ for (const [width, height] of [
 			] as const) {
 				await page.evaluate((b) => window.hwc.look({ by: b }), by);
 				await settled(page);
-				if (by !== 'people') expect((await names(page)).length, `names in ${by}`).toBeGreaterThan(0);
-				const trouble = await untidy(page);
+				const trouble: string[] = [];
+				// Every group that is picked out by its colour has its name in the picture too.
+				if (by !== 'people')
+					await expect
+						.poll(async () => (await names(page)).length, { timeout: 10_000 })
+						.toBeGreaterThan(0)
+						.catch(() => trouble.push('no group has a name in the picture'));
+				trouble.push(...(await untidy(page)));
 				if (trouble.length) found[by] = trouble;
 			}
 			expect(found).toEqual({});
@@ -515,20 +505,20 @@ test.describe('on a phone', () => {
 	test('a tap on the drives chooses a group, and every control is large enough', async ({ page }) => {
 		test.slow();
 		await open(page);
-		await place(page, PLACE).tap();
+		await go(page, PLACE, 'tap');
 		await settled(page);
 		await fingers(page);
-		await choice(page, 'Connections').tap();
+		await choice(page, tab('connections')).tap();
 		await settled(page);
 		const at = await spot(page, 'machines');
 		await page.touchscreen.tap(at.x, at.y);
-		await expect(row(page, 'Machines').getByRole('button')).toHaveAttribute('aria-pressed', 'true');
+		await expect(row(page, group('machines')).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
 		await settled(page);
 		expect(await raised(page)).toEqual(['mobile machines']);
 		const again = await spot(page, 'machines');
 		await page.touchscreen.tap(again.x, again.y);
 		expect(await chosen(page)).toEqual([]);
-		for (const name of ['Connections', 'Requests', 'AI crawlers']) {
+		for (const name of [tab('connections'), tab('requests'), tab('crawlers')]) {
 			await choice(page, name).tap();
 			await fingers(page);
 		}
@@ -540,19 +530,25 @@ test.describe('with reduced motion', () => {
 	test('shows the same states as still pictures, one after the other', async ({ page }) => {
 		test.slow();
 		await open(page);
-		await asStills(page, STEPS);
+		await asStills(page, await telling(page, CHAPTER, true));
 	});
 	test('tables change without a journey', async ({ page }) => {
 		test.slow();
 		await open(page);
-		await place(page, PLACE).click();
-		for (const name of ['Connections', 'Belgium, data', 'Requests', 'AI crawlers', 'People']) {
+		await go(page, PLACE);
+		for (const name of [
+			tab('connections'),
+			tab('of.data'),
+			tab('requests'),
+			tab('crawlers'),
+			tab('people')
+		]) {
 			await choice(page, name).click();
 			expect(await page.evaluate(() => window.hwc.director.exhibit.moving), name).toBe(false);
 			await expect.poll(async () => (await state(page)).flying, { timeout: 20_000 }).toBe(false);
 			await rest(page);
 			// There is no movement that could be repeated.
-			await expect(choice(page, 'Group again')).toHaveCount(0);
+			await expect(choice(page, tab('regroup'))).toHaveCount(0);
 		}
 		expect(await page.evaluate(() => window.hwc.director.exhibit.opacity)).toBe(1);
 	});
@@ -562,9 +558,10 @@ test.describe('in a language that needs more room', () => {
 	test('every text comes from the catalogs', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		expect(await uncatalogued(page, STEPS)).toEqual({});
-		await place(page, accent(PLACE)).click();
-		for (const name of ['People', 'Connections', 'Requests', 'AI crawlers']) {
+		expect(await uncatalogued(page, await telling(page, CHAPTER))).toEqual({});
+		await page.keyboard.press('Escape');
+		await go(page, accent(PLACE));
+		for (const name of [tab('people'), tab('connections'), tab('requests'), tab('crawlers')]) {
 			await choice(page, accent(name)).click();
 			await settled(page);
 			expect(await foreign(page), name).toEqual([]);
@@ -573,12 +570,12 @@ test.describe('in a language that needs more room', () => {
 	test('nothing in the part covers anything else or is cut off', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		expect(await crowded(page, IDS)).toEqual({});
+		expect(await crowded(page, await idsOf(page, CHAPTER))).toEqual({});
 	});
 	test('nothing covers anything else in any table', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		await place(page, accent(PLACE)).click();
+		await go(page, accent(PLACE));
 		const found: Record<string, string[]> = {};
 		for (const by of ['people', 'sims', 'data', 'both', 'crawlers'] as const) {
 			await page.evaluate((b) => window.hwc.look({ by: b }), by);

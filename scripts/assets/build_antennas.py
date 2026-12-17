@@ -158,11 +158,11 @@ def layout():
         layer("antenna-panel", 6, 1.5, "panel", p(CENTRE + 0.029, AXIS_Y + 0.03, 0.3), pivot=p(CENTRE, AXIS_Y, 0), axis=[0, 0, 1]),
         layer("turning-frame", 5, 1.16, "turning-frame", p(CENTRE, AXIS_Y, END[1] + 0.0052), pivot=p(CENTRE, ring[1], 0), axis=[0, 1, 0]),
         layer("antenna-base", 4, 0.86, "azimuth-bearing", p(CENTRE + 0.100, PLATE_TOP + 0.0195, 0.107), pivot=p(CENTRE, ring[1], 0)),
-        layer("adapter-plate", 3, 0.5, "adapter-plate", p(0.86, PLATE_TOP, 0.2)),
-        layer("antenna-cables", 3, 0.5, "coaxial-cables", r(tx[2]), note="lies on adapter-plate and moves with it"),
+        layer("adapter-plate", 3, 0.5, "adapter-plate", p(0.84, PLATE_TOP, 0.197)),
+        layer("antenna-cables", 3, 0.5, "coaxial-cables", p(-0.1635, 0.0642, 0.1559), note="lies on adapter-plate and moves with it"),
         layer("mounting-fittings", 2, 0.2, "fittings", p(LUGS[FRONT][0] + 0.045, PLATE_TOP - 0.0085, LUGS[FRONT][1])),
         layer("fuselage-skin", 1, 0, "fuselage-skin", r(skin_point(1.2, 0.5))),
-        layer("fuselage-frames", 1, 0, "frames", r(skin_point(1.46, 0.4, -0.05))),
+        layer("fuselage-frames", 1, 0, "frames", p(1.46, -0.0588, 0.3812)),
     ]
     unit = [0.411, 0, 0]
     flat = [
@@ -176,7 +176,7 @@ def layout():
         layer("flat-plate", 2, 0.25, "flat-plate", p(0.8, FLAT["plate"][1], 0.3)),
         layer("flat-cables", 2, 0.25, "cables", p(-0.2, 0.041, 0.345), note="moves with flat-plate"),
         layer("fuselage-skin", 1, 0, "fuselage-skin", r(skin_point(1.2, 0.5))),
-        layer("fuselage-frames", 1, 0, "frames", r(skin_point(1.46, 0.4, -0.05))),
+        layer("fuselage-frames", 1, 0, "frames", p(1.46, -0.0588, 0.3812)),
     ]
     data = {
         "about": "Satellite antennas on the crown of the aircraft and the antenna for ground networks on its belly. Written by scripts/assets/build_antennas.py --layout; do not edit by hand. Sizes: data/raw/remote/aircraft.json. What is published and what is our choice: research/part-06/modelling-antennas.md.",
@@ -246,7 +246,7 @@ def layout():
             "size": {"length": 0.383, "width": 0.115, "height": 0.198},
             "places": [{"name": a["name"], "at": a["at"]} for a in CRAFT["antennas"] if a.get("use") == "air to ground"],
             "key": "ground-antenna",
-            "touch": p(0.02, -0.12, 0.012),
+            "touch": p(0.02, -0.12, 0.022),
             "rule": "Modelled at the origin with its foot on y = 0, hanging down. Put it at `at` in the frame of the aircraft, no turn.",
         },
         "passages": {
@@ -314,22 +314,21 @@ FINISH = {
     "white-cable": ("matte", (222, 219, 208)),
     "black-cable": ("matte", (34, 35, 38)),
     "clamp": ("matte", (134, 158, 116)),
-    "plastic": ("matte", (56, 58, 61)),
-    "pad": ("matte", (164, 168, 172)),
+    "plastic": ("matte", (46, 48, 51)),
     "core": ("matte", (222, 214, 192)),
     "aluminium": ("metal", (226, 228, 229)),
     "cast": ("metal", (206, 208, 209)),
     "steel": ("metal", (186, 188, 190)),
     "dark-steel": ("metal", (96, 98, 101)),
     "brass": ("metal", (204, 170, 104)),
-    "copper": ("metal", (200, 134, 98)),
 }
 # Parts of the picture `detail`, pixels of 2048: left, top, width, height.
+SMOOTH = {"seal", "rubber", "white-cable", "black-cable", "clamp", "plastic", "core", "brass", "dark-steel", "black", "film", "laminate-edge"}  # without grain
 TILES = {
-    "cell": (16, 16, 256, 256),
+    "cell": (16, 16, 256, 256),  # two by two openings of the steered panel
     "patch": (16, 1056, 960, 960),  # four by four elements
-    "chips": (1008, 1056, 960, 960),  # two by two chips without the chips, which are modelled
-    "chips-far": (1120, 480, 512, 512),  # the same with them, for the lighter versions
+    "chips": (1008, 1056, 960, 960),  # two by two chips
+    "pads": (1120, 480, 512, 512),  # two by two pads of the cooling plate, one flat heat pipe
     "cells-far": (1680, 480, 256, 256),  # four by four openings of the steered panel
     "pins": (1136, 16, 256, 256),
     "pins-many": (1424, 16, 256, 256),
@@ -338,7 +337,6 @@ TILES = {
     "rivet": (1712, 176, 128, 128),
     "hole": (1872, 176, 128, 128),
     "coax": (1136, 304, 128, 128),
-    "bare": (1296, 304, 128, 128),
     "hex": (16, 576, 512, 448),
     "hex-edge": (560, 576, 512, 160),
     "board-edge": (560, 768, 512, 64),
@@ -415,14 +413,15 @@ def pictures():
     box = lambda x, y, a, b, r: np.hypot(np.maximum(np.abs(x) - a + r, 0), np.maximum(np.abs(y) - b + r, 0)) + np.minimum(np.maximum(np.abs(x) - a + r, np.abs(y) - b + r), 0) - r  # noqa: E731
 
     # One opening of the antenna face below its white film: 11.2 mm.
-    x, y = grid(256, 256)
+    four = lambda a, n=4: np.tile(a, (n, n, 1)[: np.ndim(a)])  # noqa: E731
+    two = lambda a: four(a, 2)  # noqa: E731
+    x, y = grid(128, 128)
     d = box(x, y, 0.415, 0.415, 0.07)
-    inside = smooth(d, 0.008)
-    put("cell", mix((244, 243, 239), (212, 214, 212), inside * 0.95) + noise((256, 256), 2)[..., None] * 0.8, -0.25 * smooth(d, 0.02), 0.52 - 0.12 * inside, px=256 / 11.2)
+    inside = smooth(d, 0.016)
+    put("cell", two(mix((244, 243, 239), (208, 210, 208), inside * 0.95)) + noise((256, 256), 1.5)[..., None] * 0.8, two(-0.5 * smooth(d, 0.03)), two(0.52 - 0.12 * inside), px=128 / 11.2, wrap="wrap")
     x, y = grid(64, 64)
     d = box(x, y, 0.415, 0.415, 0.07)
     inside = smooth(d, 0.02)
-    four = lambda a, n=4: np.tile(a, (n, n, 1)[: np.ndim(a)])  # noqa: E731
     put("cells-far", four(mix((244, 243, 239), (188, 190, 189), inside * 0.95)), four(-0.6 * smooth(d, 0.03)), four(0.52 - 0.12 * inside), px=64 / 11.2, wrap="wrap")
     # One element of the flat antenna: a copper square with its slot on a pale board, 12.5 mm.
     x, y = grid(240, 240)
@@ -463,12 +462,19 @@ def pictures():
     colour = mix(colour, (24, 40, 34), drill)
     colour = mix(colour, (186, 176, 158), smooth(small, 0.002))
     shine = np.clip(land * (1 - drill) + smooth(pads, 0.002), 0, 1)
-    two = lambda a: four(a, 2)  # noqa: E731
-    put("chips", two(colour), two(0.05 * track + 0.05 * shine), two(0.42 - 0.08 * shine), two(shine * 0.9), px=480 / 25, wrap="wrap")
-    chip = smooth(box(x, y, 0.096, 0.096, 0.008), 0.004)
-    half = lambda a: two(a.reshape(240, 2, 240, 2, *a.shape[2:]).mean((1, 3)))  # noqa: E731
-    fit = lambda a: np.asarray(a)[np.ix_(*[np.minimum(np.arange(512) * 480 // 512, 479)] * 2)]  # noqa: E731
-    put("chips-far", fit(half(mix(colour, (34, 35, 37), chip))), fit(half(1.1 * chip)) * 0.4, 0.45, fit(half(shine * 0.9 * (1 - chip))), px=240 / 25, wrap="wrap")
+    chip = smooth(box(x, y, 0.104, 0.104, 0.01), 0.004)
+    rim = smooth(np.abs(box(x, y, 0.097, 0.097, 0.01)) - 0.004, 0.003)
+    colour = mix(mix(colour, (24, 25, 27), chip), (44, 46, 49), chip * rim)
+    put("chips", two(colour), two(0.05 * track + 0.05 * shine * (1 - chip) + 1.1 * smooth(box(x, y, 0.104, 0.104, 0.01), 0.008)), two(0.42 - 0.08 * shine * (1 - chip)), two(shine * 0.9 * (1 - chip)), px=480 / 25, wrap="wrap")
+    # The cooling plate, 50 x 50 mm: soft pads for the chips, and a copper heat pipe pressed flat into every second row.
+    u, v = np.meshgrid((np.arange(512) + 0.5) / 10.24, (np.arange(512) + 0.5) / 10.24)
+    pad = smooth(box((u - 12.5 + 12.5) % 25 - 12.5, (v - 12.5 + 12.5) % 25 - 12.5, 4.6, 4.6, 0.6), 0.1)
+    far = np.abs(v - 12.5)
+    pipe, gap = smooth(far - 3.0, 0.08), smooth(np.abs(far - 3.3) - 0.25, 0.08)
+    brush = noise((512, 512), 0.6, 40)[..., None]
+    colour = mix(mix((222, 224, 225) + 3.0 * brush, (200, 138, 102) + 4.0 * brush, pipe), (92, 94, 96), gap)
+    colour = mix(colour, (164, 168, 172), pad)
+    put("pads", colour, 0.6 * pad - 0.5 * (1 - pad) * smooth(far - 3.5, 0.08), 0.36 + 0.004 * brush[..., 0] + 0.34 * pad + 0.2 * gap * (1 - pad), 1 - np.maximum(pad, gap * 0.6), px=10.24, wrap="wrap")
     # Faces of round connectors.
     x, y = grid(256, 256)
     rad = np.hypot(x, y)
@@ -484,14 +490,13 @@ def pictures():
     rad = np.hypot(x, y)
     pin, cup = smooth(rad - 0.07, 0.01), smooth(0.36 - rad, 0.01)
     put("coax", mix(mix((232, 230, 222), (212, 176, 104), pin), (196, 170, 116), cup), None, 0.4, np.maximum(pin, cup))
-    put("bare", (236, 237, 238), None, 0.34, 1.0)
     angle = np.arctan2(y, x)
     star = smooth(rad - 0.2 - 0.035 * np.cos(6 * angle), 0.012)
     edge = smooth(0.46 - rad, 0.012)
     put("screw", mix(mix((206, 207, 206), (60, 61, 63), star), (120, 122, 124), edge * 0.5), -0.8 * star - 0.2 * edge, 0.32 + 0.3 * star, 1.0, px=128 / 10)
     put("screw-dark", mix(mix((52, 54, 58), (18, 19, 21), star), (30, 31, 33), edge * 0.5), -0.8 * star - 0.2 * edge, 0.45 + 0.3 * star, 0.0, px=128 / 10)
     seam = np.exp(-(((rad - 0.4) / 0.045) ** 2))
-    put("rivet", mix((237, 236, 231), (168, 168, 164), seam * 0.75), -0.05 * seam, 0.33 + 0.2 * seam, 0.0, px=128 / 9.2)
+    put("rivet", mix((237, 236, 231), (168, 168, 164), seam * 0.75), -0.05 * seam, 0.33 + 0.2 * seam, 0.0, px=128 / 8)
     holes = np.full((128, 128), 9.0)
     for q, m in ((0, 1), (0.17, 6), (0.32, 12)):
         for t in np.linspace(0, TAU, m, endpoint=False):
@@ -562,10 +567,17 @@ class Part:
     def pick(self, *values):
         return values[min(self.level, len(values) - 1)]
 
+    def coarse(self, g):
+        """How far an outline may be off in the lighter versions."""
+        size = float(np.sqrt(g.area))
+        return (1e-5, min(1.6e-3, 0.02 * size), min(6e-3, 0.05 * size))[self.level]
+
     def take(self, ob, finish, normals=None):
         """Colour, texture coordinates and, where they are known exactly, normals of a piece."""
         me = ob.data
         material, colour = ("detail", (255, 255, 255)) if finish == "detail" else FINISH[finish]
+        if self.level == 2 and material == "metal":  # from afar fewer materials count for more than a shine
+            material, colour = "matte", tuple(0.8 * q for q in colour)
         me.materials.clear()
         me.materials.append(MATERIALS[material])
         me.polygons.foreach_set("material_index", np.zeros(len(me.polygons), np.int32))
@@ -576,6 +588,8 @@ class Part:
         a = me.attributes.new("exact", "FLOAT_VECTOR", "POINT")
         if normals is not None:
             a.data.foreach_set("vector", np.asarray(normals, np.float32).ravel())
+        plain = finish in SMOOTH or self.level > 0
+        me.attributes.new("grain", "FLOAT", "POINT").data.foreach_set("value", np.full(len(me.vertices), 0.0 if plain else 1.0, np.float32))
         self.pieces.append(ob)
         return ob
 
@@ -605,7 +619,7 @@ class Part:
         for g in getattr(poly, "geoms", [poly]):
             if g.is_empty or g.geom_type != "Polygon" or g.area < 1e-9:
                 continue
-            g = shapely.geometry.polygon.orient(g.simplify((1e-5, 1.4e-3, 2.5e-3)[self.level]))
+            g = shapely.geometry.polygon.orient(g.simplify(self.coarse(g)))
             if g.is_empty or g.area < 1e-9:
                 continue
             ob = f.prism(self.name, g, lo, hi, None, 0)
@@ -647,7 +661,7 @@ class Part:
         self.mesh([*row(a), *row(b)], [(i, i + 1, i + 5, i + 4) for i in range(3)] + [(3, 2, 1, 0), (4, 5, 6, 7)], finish, sharp=80)
 
     def curtain(self, hole, without, lo, hi, finish):
-        """Upright bands below the border of a cut-out, seen from inside it."""
+        """Thin upright walls below the border of a cut-out: the side in the opening, the lower edge, the side behind."""
         import shapely
 
         lines = shapely.line_merge(shapely.MultiLineString([hole.exterior.coords]).difference(without))
@@ -660,8 +674,12 @@ class Part:
             d = (q[k + 1] - q[k]) / np.linalg.norm(q[k + 1] - q[k])
             if not hole.contains(shapely.Point((q[k] + q[k + 1]) / 2 + 1e-4 * np.array([-d[1], d[0]]))):
                 q = q[::-1]
-            v = np.concatenate([np.column_stack([q[:, 0], np.full(n, y), q[:, 1]]) for y in (lo, hi)])
-            self.mesh(v, [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)], finish)
+            d = np.diff(q, axis=0)
+            d /= np.linalg.norm(d, axis=1, keepdims=True)
+            d = np.concatenate([d[:1], d[:-1] + d[1:], d[-1:]])
+            back = q + 0.002 * np.column_stack([d[:, 1], -d[:, 0]]) / np.linalg.norm(d, axis=1, keepdims=True)
+            v = np.concatenate([np.column_stack([u[:, 0], np.full(n, y), u[:, 1]]) for u, y in ((q, hi), (q, lo), (back, lo), (back, hi))])
+            self.mesh(v, [(k * n + n + i, k * n + n + i + 1, k * n + i + 1, k * n + i) for k in range(3) for i in range(n - 1)], finish)
 
     def box(self, lo, hi, finish, bevel=0.0, **more):
         import shapely
@@ -703,7 +721,7 @@ class Part:
         """A round cable or rod along a line with rounded corners."""
         import travel as t
 
-        sides, corner = self.pick(sides, 6, 4), self.pick(corner, 3, 2)
+        sides, corner = self.pick(sides, 5, 4), self.pick(corner, 2, 2)
         p = t.rounded(points, bend, corner) if len(points) > 2 else np.asarray(points, float)
         d = np.gradient(p, axis=0)
         d /= np.linalg.norm(d, axis=1)[:, None]
@@ -728,9 +746,9 @@ class Part:
     def studs(self, at, up, radius, height, tile, sides=8, cone=0.9, wall=True):
         """Many round heads at once; the picture `tile` lies on top of each."""
         at = np.atleast_2d(np.asarray(at, float))
-        if not len(at):
+        if not at.size:
             return None
-        sides = self.pick(sides, 6, 4)
+        sides = min(self.pick(sides, 6, 4), 6 if radius < 0.0034 else 8 if radius < 0.005 else 12)
         up = np.broadcast_to(np.asarray(up, float), at.shape)
         up = up / np.linalg.norm(up, axis=1, keepdims=True)
         x = np.cross(up, np.where(np.abs(up[:, :1]) < 0.9, [[1.0, 0, 0]], [[0, 0, 1.0]]))
@@ -758,19 +776,6 @@ class Part:
             normals = np.concatenate([(lean / np.linalg.norm(lean, axis=2, keepdims=True)).reshape(-1, 3), ring.reshape(-1, 3)])
         return self.mesh(np.concatenate(verts), faces, "detail", np.concatenate(uv), normals)
 
-    def pictures(self, at, up, half, tile):
-        """Small square pictures that lie just above a face, such as the heads of sunk rivets."""
-        at, up = np.asarray(at, float), np.asarray(up, float)
-        x = np.cross(up, [[0, 0, 1.0]])
-        x /= np.linalg.norm(x, axis=1, keepdims=True)
-        y = np.cross(up, x)
-        q = at + 0.0006 * up
-        corners = np.stack([q + half * (i * x + j * y) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1)
-        u0, v0, w, h = TILES[tile]
-        uv = np.array([(u0 + 1, v0 + h - 1), (u0 + w - 1, v0 + h - 1), (u0 + w - 1, v0 + 1), (u0 + 1, v0 + 1)], float)
-        uv[:, 1] = 2048 - uv[:, 1]
-        return self.mesh(corners.reshape(-1, 3), np.arange(4 * len(q)).reshape(-1, 4), "detail", np.tile(uv / 2048, (len(q), 1)), np.repeat(up, 4, 0))
-
     def quads(self, corners, tile, inset=2.0, spans=None):
         """Four-cornered faces that each show the whole of a picture: corners n × 4 × 3, from the lower left."""
         corners = np.asarray(corners, float)
@@ -786,7 +791,7 @@ class Part:
 
     def slab(self, poly, lo, hi, place, finish, grid=0.1, sides=None, faces="both", exact=False, wall=True):
         """A sheet over a plan (u, v), bent by place(u, v, w); w from `lo` to `hi`, the outside."""
-        pts, tris, rings = plan(poly.simplify((1e-5, 1.4e-3, 2.5e-3)[self.level]), grid)
+        pts, tris, rings = plan(poly.simplify(self.coarse(poly)), grid)
         e = 1e-4
         c = pts[tris[0]].mean(0)
         m = np.stack([place(*(c + d), hi) - place(*c, hi) for d in ((e, 0), (0, e))])
@@ -820,8 +825,8 @@ class Part:
         import forge as f
 
         if "--weigh" in sys.argv:
-            size = sorted(((sum(len(q.vertices) - 2 for q in o.data.polygons), k) for k, o in enumerate(self.pieces)), reverse=True)
-            print(self.name, len(size), "pieces; heaviest", size[:14])
+            size = sorted(((sum(len(q.vertices) - 2 for q in o.data.polygons), k, o.data.materials[0].name[9:] if o.data.materials else "") for k, o in enumerate(self.pieces)), reverse=True)
+            print(self.name, len(size), "pieces; heaviest", " ".join(f"{a}:{k}{m[:3]}" for a, k, m in size[:26]))
         ob = f.join(self.name, self.pieces)
         me = ob.data
         n, m = len(me.loops), len(me.polygons)
@@ -864,8 +869,10 @@ class Part:
         skew = co @ np.array([[1, 0], [0.6, 0.6], [0, 1]])
         uv[plain] = np.where(lines[:, None], flat, skew)[plain] / SPAN + 0.5
         uv[plain] = np.round(uv[plain] * 256) / 256  # 12 mm: enough for the grain, and it packs well
-        if self.level:
-            uv[plain] = 0.5  # seen from afar there is no grain
+        grain = np.empty(len(me.vertices), np.float32)
+        me.attributes["grain"].data.foreach_get("value", grain)
+        uv[plain & (grain[index] < 0.5)] = 0.5  # rubber, cables and everything seen from afar: no grain
+        me.attributes.remove(me.attributes["grain"])
         layer.foreach_set("uv", uv.ravel())
         me.attributes.remove(me.attributes["exact"])
         # Into Blender's axes, with the pivot at the origin of the object.
@@ -881,10 +888,16 @@ class Part:
 def plan(poly, grid):
     """Triangles over a polygon that follow its rings and have points on a grid of this pitch (one number or two)."""
     import shapely
+    import shapely.affinity
     from mathutils import Vector
     from mathutils.geometry import delaunay_2d_cdt
 
     du, dv = (grid, grid) if np.isscalar(grid) else grid
+    if du != dv:
+        # Triangulated in a plan that is squeezed until the grid is square. Otherwise long triangles cut across the bend.
+        k = np.array([min(1, dv / du), min(1, du / dv)])
+        p, t, rings = plan(shapely.affinity.scale(poly, *k, origin=(0, 0)), min(du, dv))
+        return p / k, t, [q / k for q in rings]
     verts, edges, rings = [], [], []
     for g in getattr(poly, "geoms", [poly]):
         for k, ring in enumerate([g.exterior, *g.interiors]):
@@ -954,7 +967,7 @@ def fuselage_skin(level):
 
     P = Part("fuselage-skin", level)
     (x0, x1), (s0, s1) = SKIN["x"], SKIN["s"]
-    grid = P.pick((0.3, 0.06), (0.5, 0.12), (1.5, 0.2))
+    grid = P.pick((0.3, 0.06), (0.5, 0.12), (1.5, 0.12))
     holes = shapely.union_all(opening_plans())
     sheet = shapely.box(x0, s0, x1, s1)
     at = lambda u, v, w: skin_point(u, v, w)  # noqa: E731
@@ -967,10 +980,10 @@ def fuselage_skin(level):
         P.slab(ring.difference(holes), DOUBLER, DOUBLER + 0.0016, at, "skin", grid, None, "top", exact=True)
     # Rivets: the edge of the doubler in two rows, frames, stringers.
     if level == 0:
-        rows = [along(plate.buffer(-d).exterior, 0.032, k * 0.5) for k, d in enumerate((0.014, 0.036))]
+        rows = [along(plate.buffer(-d).exterior, 0.029, k * 0.5) for k, d in enumerate((0.014, 0.036))]
         on = np.concatenate(rows)
-        inner = [np.column_stack([np.arange(x0 + 0.02, x1, 0.048), np.full(len(np.arange(x0 + 0.02, x1, 0.048)), s)]) for s in STRINGERS]
-        inner += [np.column_stack([np.full(37, f_ + 0.012), np.linspace(s0 + 0.02, s1 - 0.02, 37)]) for f_ in INNER]
+        inner = [np.column_stack([np.arange(x0 + 0.02, x1, 0.036), np.full(len(np.arange(x0 + 0.02, x1, 0.036)), s)]) for s in STRINGERS]
+        inner += [np.column_stack([np.full(48, f_ + 0.012), np.linspace(s0 + 0.02, s1 - 0.02, 48)]) for f_ in INNER]
         inner = np.concatenate(inner)
         blocked = shapely.union_all([*opening_plans(0.06), *[disc(x, arc(z), 0.05) for x, z in LUGS]])
         near = plate.buffer(0.012).difference(plate.buffer(-0.045))
@@ -979,7 +992,7 @@ def fuselage_skin(level):
         for pts, out in ((on, DOUBLER), (inner, None), (around, DOUBLER + 0.0016)):
             h = np.where(shapely.contains_xy(plate, pts[:, 0], pts[:, 1]), DOUBLER, 0.0) if out is None else out
             p = skin_point(pts[:, 0], pts[:, 1], h)
-            P.pictures(p, np.column_stack([np.zeros(len(p)), np.cos(pts[:, 1] / HALF), np.sin(pts[:, 1] / HALF)]), 0.0046, "rivet")
+            P.studs(p, np.column_stack([np.zeros(len(p)), np.cos(pts[:, 1] / HALF), np.sin(pts[:, 1] / HALF)]), 0.0038, 0.0006, "rivet", 6, 1.0, wall=False)
     # Sealed plates in the openings, with the plugs.
     for o, plan_, cover in zip(OPENINGS, opening_plans(), opening_plans(0.022)):
         base = DOUBLER + 0.0016
@@ -994,7 +1007,7 @@ def fuselage_skin(level):
         foot = np.array([x, float(skin_y(z)) + DOUBLER + 0.0046, z])
         w = round_ + 0.0045
         P.prism(rect(x - w, z - w, x + w, z + w, 0.003), foot[1] - 0.002, foot[1] + 0.0025, "steel", bevel=0.0005, on="hi")
-        P.lathe([(round_, 0), (round_, 0.011), (round_ * 0.93, 0.0115), (round_ * 0.93, 0.0165), (round_ * 0.86, 0.0165), (round_ * 0.86, 0.0145), (0, 0.0145)], "brass" if pins == "coax" else "cast", foot, sides=24)
+        P.lathe([(round_, 0), (round_, 0.011), (round_ * 0.93, 0.0115), (round_ * 0.93, 0.0165), (round_ * 0.86, 0.0165), (round_ * 0.86, 0.0145), (0, 0.0145)], "brass" if pins == "coax" else "cast", foot, sides=20)
         if level == 0:
             c = w - 0.0032
             P.studs([foot + [a * c, 0.0025, b * c] for a in (-1, 1) for b in (-1, 1)], (0, 1, 0), 0.002, 0.001, "screw", 6)
@@ -1003,9 +1016,11 @@ def fuselage_skin(level):
             uv = np.column_stack([0.5 + 0.47 * np.cos(a), 0.5 + 0.47 * np.sin(a)])
             u0, v0, tw, th = TILES[pins]
             P.mesh(q, [tuple(range(16))[::-1]], "detail", (np.column_stack([u0 + tw * uv[:, 0], 2048 - v0 - th * uv[:, 1]]) / 2048)[::-1])
+        if level == 2:
+            continue
         # The way on inside the aircraft: plug, nut and the first centimetres of cable.
         below = np.array([x, float(skin_y(z)) - 0.004, z])
-        P.lathe([(round_ * 1.15, 0), (round_ * 1.15, -0.006), (round_, -0.006), (round_, -0.018), (round_ * 1.2, -0.018), (round_ * 1.2, -0.036), (round_ * 0.8, -0.041), (0, -0.041)], "cast", below, sides=20)
+        P.lathe([(round_ * 1.15, 0), (round_ * 1.15, -0.006), (round_, -0.006), (round_, -0.018), (round_ * 1.2, -0.018), (round_ * 1.2, -0.036), (round_ * 0.8, -0.041), (0, -0.041)], "cast", below, sides=12)
         d = {"transmit": 0.009, "receive": 0.009, "power": 0.01, "control": 0.013}[key]
         P.tube([below - [0, 0.04, 0], below - [0, 0.056, 0]], d / 2, "white-cable" if pins == "coax" else "black-cable")
     # Lugs: a foot on the skin and two ears, a spherical bearing goes between them.
@@ -1052,7 +1067,7 @@ def fuselage_frames(level):
     P = Part("fuselage-frames", level)
     (x0, x1), (s0, s1) = SKIN["x"], SKIN["s"]
     grid = P.pick(0.07, 0.15, 0.3)
-    up = SKIN["thick"]
+    up = SKIN["thick"] + P.pick(0, 0.002, 0.004)  # the coarser skin sags between its points
     # Seen from below the stringers are closed by the skin, so the lighter versions need no sheet with two faces.
     hat = [(-0.032, 0.0011), (-0.0155, 0.0011), (-0.0115, 0.031), (0.0115, 0.031), (0.0155, 0.0011), (0.032, 0.0011)]
     for s in STRINGERS:
@@ -1062,25 +1077,26 @@ def fuselage_frames(level):
                 section = shapely.Polygon([(-0.0155, 0), (-0.0115, 0.031), (0.0115, 0.031), (0.0155, 0)])
             else:
                 section = shapely.LineString(hat).buffer(0.001, cap_style="flat", join_style="mitre")
-            P.slab(section, a, b, lambda u, v, w, s=s: skin_point(w, s + u, -up - v), "structure", 0.05, None, "both")
+            P.slab(section, a, b, lambda u, v, w, s=s: skin_point(w, s + u, -up - v), "structure", P.pick(0.05, 0.4, 0.4), None, "both")
     deep = 0.112
     beams = [(x, arc(z)) for x, z in LUGS]
     for x in FRAMES:
         if not x0 < x < x1:
             continue
         web = shapely.box(s0, 0.005, s1, deep)
-        if level < 2:
+        if level == 0:
             cuts = [shapely.Polygon([(s - 0.037, 0), (s - 0.02, 0.036), (s + 0.02, 0.036), (s + 0.037, 0)]) for s in STRINGERS if abs(s) != 0.375 or abs(x) > 0.9]
-            web = soften(web.difference(shapely.union_all(cuts)), 0.003, 2)
+            web = web.difference(shapely.union_all(cuts))
         P.slab(web, x - 0.0011, x + 0.0011, lambda u, v, w: skin_point(w, u, -up - v), "structure", (grid, 0.12))
         flat = lambda u, v, w: skin_point(u, v, -up - w)  # noqa: E731
         P.slab(shapely.box(x - 0.015, s0, x + 0.015, s1), deep, deep + 0.0022, flat, "structure", (0.05, grid))
-        P.slab(shapely.box(x - 0.015, s0, x - 0.0128, s1), deep - 0.012, deep, flat, "structure", (0.05, grid))
+        if level < 2:
+            P.slab(shapely.box(x - 0.015, s0, x - 0.0128, s1), deep - 0.012, deep, flat, "structure", (0.05, grid))
         if level == 0:
             edge = [s0, *[s + d for s in STRINGERS if abs(s) != 0.375 or abs(x) > 0.9 for d in (-0.04, 0.04)], s1]
             for a, b in zip(edge[::2], edge[1::2]):
                 if b - a > 0.01:
-                    P.slab(shapely.box(x + 0.0011, a, x + 0.024, b), 0.0002, 0.0022, flat, "structure", (0.05, grid))
+                    P.slab(shapely.box(x + 0.0011, a, x + 0.024, b), 0.0002, 0.0022, flat, "structure", (0.05, grid), faces="top")
     # Beams below the lugs and around the openings, from frame to frame.
     def beam(a, b, s, depth=0.07):
         lines = shapely.LineString([(-0.012, 0.0016), (0.0, 0.0016), (0.0, depth), (-0.014, depth)]) if s >= 0 else shapely.LineString([(0.012, 0.0016), (0.0, 0.0016), (0.0, depth), (0.014, depth)])
@@ -1088,7 +1104,7 @@ def fuselage_frames(level):
         P.slab(section, a, b, lambda u, v, w: skin_point(w, s + u, -up - v), "structure", 0.1)
 
     bays = [x0 - 1, *FRAMES, x1 + 1]
-    if level < 2:
+    if level == 0:
         for x, s in beams:
             k = np.searchsorted(bays, x)
             a, b = max(bays[k - 1] + 0.002, x0), min(bays[k] - 0.026, x1)
@@ -1133,6 +1149,8 @@ def mounting_fittings(level):
                 side = [(s * p, q) for p, q in web.exterior.coords]
                 if h - 0.016 > bolt + 0.014:
                     P.prism(affinity.translate(shapely.Polygon(side), mid, 0), centre - 0.0022, centre + 0.0022, "cast", "z" if across else "x")
+        if level == 2:
+            continue
         # The bolt stays with the fitting in the drawing: head, shank, nut.
         head = 0.0090 if level == 0 else 0.0085
         P.lathe([(0, -0.0245), (0.0046, -0.0245), (0.0046, 0.0245), (0, 0.0245)], "steel", at, way, 12)
@@ -1318,8 +1336,10 @@ def antenna_cables(level):
         round_ = {"transmit": 0.0095, "receive": 0.0095, "power": 0.0150, "control": 0.0165}[key]
         x, _, z = pts[-1]
         foot = np.array([x, float(skin_y(z)) + DOUBLER + 0.0046 + 0.0175, z])
+        if level == 2:
+            continue
         g = round_ * 1.12
-        P.lathe([(0, 0), (g, 0), (g, 0.002), (g * 0.96, 0.0025), (g, 0.003), (g, 0.011), (round_ * 0.9, 0.0125), (r_ * 1.5, 0.0155), (r_ * 1.45, 0.024), (r_, 0.027)], "brass" if coax else "cast", foot, sides=24)
+        P.lathe([(0, 0), (g, 0), (g, 0.002), (g * 0.96, 0.0025), (g, 0.003), (g, 0.011), (round_ * 0.9, 0.0125), (r_ * 1.5, 0.0155), (r_ * 1.45, 0.024), (r_, 0.027)], "brass" if coax else "cast", foot, sides=16)
         # At the rotary joint, below the hub of the bearing.
         wide = min(r_ * 1.45, 0.0074)
         a = pts[0]
@@ -1327,7 +1347,7 @@ def antenna_cables(level):
         way /= np.linalg.norm(way)
         P.lathe([(0, -0.002), (wide, -0.002), (wide, 0.008), (wide * 0.9, 0.0095), (wide * 0.9, 0.016), (r_, 0.018)], "brass" if coax else "cast", a, way, 14)
         # Clamps that hold the cable on the plate.
-        if level < 2:
+        if level == 0:
             p = clamp_places(pts, c["bend"])
             for q, d in p:
                 side = np.cross(d, (0, 1, 0))
@@ -1375,7 +1395,7 @@ def polar(radius, degrees, y):
 
 def pinion_at():
     """Middle of the pinion, plan x, z: one pitch radius of each wheel away from the axis."""
-    apart = 2 * GEAR / 134 * (132 + 15) / 2
+    apart = 2 * GEAR / 98 * (96 + 11) / 2
     return np.array([CENTRE - np.sqrt(apart**2 - 0.06**2), 0.06])
 
 
@@ -1400,10 +1420,10 @@ def antenna_base(level):
     flange = disc(CENTRE, 0, 0.150, P.pick(24, 12, 6)).difference(disc(CENTRE, 0, 0.100, P.pick(24, 12, 6)))
     P.prism(flange, y + 0.0165, y + 0.0195, "cast", bevel=0.0005, on="hi")
     if level == 0:
-        n = 132
+        n = 96
         a = np.arange(n * 4) * TAU / (n * 4) + gear_angle() - 3.5 * TAU / (n * 4)
         rad = np.tile([GEAR - 0.0042, GEAR, GEAR, GEAR - 0.0042], n)
-        shift = np.tile([0.0016, 0.0004, -0.0004, -0.0016], n)
+        shift = np.tile([0.0040, 0.0016, -0.0016, -0.0040], n)  # play between the teeth
         teeth = shapely.Polygon(np.column_stack([CENTRE + rad * np.cos(a + shift), rad * np.sin(a + shift)]))
     else:
         teeth = disc(CENTRE, 0, GEAR - 0.001, P.pick(24, 12, 6))
@@ -1496,9 +1516,9 @@ def turning_frame(level):
     # Drive in azimuth: motor on a gearbox; its pinion below the turntable runs on the fixed ring.
     g = pinion_at()
     if level < 2:
-        m = 15
-        a = np.arange(m * 4) * TAU / (m * 4) + gear_angle() + np.pi - 1.5 * TAU / (m * 4)
-        rad = np.tile([0.0130, 0.0172, 0.0172, 0.0130], m)
+        m = 11
+        a = np.arange(m * 4) * TAU / (m * 4) + gear_angle() + np.pi - 1.5 * TAU / (m * 4) + np.tile([0.035, 0.012, -0.012, -0.035], m)
+        rad = np.tile([0.0122, 0.0165, 0.0165, 0.0122], m)
         P.prism(shapely.Polygon(np.column_stack([g[0] + rad * np.cos(a), g[1] + rad * np.sin(a)])), PLATE_TOP + 0.0204, PLATE_TOP + 0.0242, "brass")
     motor = np.array([-0.062, 0.062])
     P.prism(rect(-0.090, 0.034, -0.0245, 0.092, 0.006), table + 0.008, table + 0.030, "cast", bevel=0.0015, on="hi")
@@ -1517,7 +1537,7 @@ def turning_frame(level):
         for k in range(P.pick(22, 8)):
             q = -0.209 + k * 0.198 / P.pick(21, 7)
             P.rib((-0.0655, 0.108, q), (-0.0655, 0.202, q), (-0.0125, 0, 0), 0.0012)
-        rows = [(-0.058 + 0.03 * i, 0.206, q) for i in (0, 1) for q in (-0.205, -0.11, -0.015)]
+        rows = [(-0.058 + 0.03 * i, 0.206, q) for i in (0, 1) for q in (-0.205, -0.11, -0.015)] if level == 0 else []
         P.studs(rows, (0, 1, 0), 0.0028, 0.002, "screw", 8)
     top = y1
     P.box((-0.016, top, -0.052), (0.048, top + 0.022, 0.052), "aluminium", 0.0016)
@@ -1592,7 +1612,7 @@ def antenna_panel(level):
     front = PANEL[0] / 2
     body = panel_outline()
     # Cast frame: the front tray, a smaller step behind it.
-    P.prism(to(body.difference(panel_outline(-0.0035))) if level == 0 else to(body), x(0.013), x(front) if level == 0 else x(front - 0.0005), "cast", "x", 0.0007)
+    P.prism(to(body.difference(panel_outline(-0.0035))) if level == 0 else to(body), x(0.013), x(front) if level == 0 else x(front - 0.002), "cast", "x", 0.0007)
     if level == 0:
         P.prism(to(panel_outline(-0.0035)), x(0.013), x(0.016), "cast", "x")
     P.prism(to(panel_outline(-0.006)), x(-0.002), x(0.013), "cast", "x", 0.001)
@@ -1610,22 +1630,9 @@ def antenna_panel(level):
     if level < 2:
         cells = shapely.union_all([shapely.box(a - pitch / 2 - 1e-5, b - pitch / 2 - 1e-5, a + pitch / 2 + 1e-5, b + pitch / 2 + 1e-5) for a, b in zip(U, V)])
         P.prism(to(panel_outline(-0.0036).difference(cells.buffer(-2e-5))), x(front - 0.004), plane, "film", "x")
-        corner = lambda q, d: np.stack([np.stack([np.full(len(U), plane - d), AXIS_Y + V + b * q, U - a * q], -1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1)  # noqa: E731
-        outer = corner(pitch / 2, 0)
-        if level == 0:
-            inner = corner(pitch / 2 * 0.80, 0.0010)
-            u0, v0, w, h = TILES["cell"]
-            full = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], float)
-            uv = np.concatenate([full, 0.5 + (full - 0.5) * 0.80])
-            uv = np.column_stack([u0 + uv[:, 0] * w, 2048 - v0 - uv[:, 1] * h]) / 2048
-            n = len(U)
-            at = 8 * np.arange(n)[:, None, None]
-            faces = at + np.array([(4, 5, 6, 7), *[(k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k) for k in range(4)]])
-            P.mesh(np.concatenate([outer, inner], 1).reshape(-1, 3), faces.reshape(-1, 4), "detail", np.tile(uv[faces[0] % 8].reshape(-1, 2), (n, 1)), np.tile([[1.0, 0, 0]], (8 * n, 1)))
-    if level:
-        grid_ = np.zeros((nv, nu), bool)
-        grid_[np.round((V / pitch) + (nv - 1) / 2).astype(int), np.round((U / pitch) + (nu - 1) / 2).astype(int)] = True
-        sheet_of(P, grid_[:, ::-1], "cells-far", 4, lambda i, j: (plane if level < 2 else x(front + 0.0001), AXIS_Y + (j - nv / 2) * pitch, -(i - nu / 2) * pitch))
+    grid_ = np.zeros((nv, nu), bool)
+    grid_[np.round((V / pitch) + (nv - 1) / 2).astype(int), np.round((U / pitch) + (nu - 1) / 2).astype(int)] = True
+    sheet_of(P, grid_[:, ::-1], "cell" if level == 0 else "cells-far", 2 if level == 0 else 4, lambda i, j: (plane if level < 2 else x(front + 0.0001), AXIS_Y + (j - nv / 2) * pitch, -(i - nu / 2) * pitch))
     if level == 2:
         P.prism(to(panel_outline(-0.004)), x(front - 0.001), x(front), "film", "x")
     # Back: amplifiers below a cover with fins, two smaller boxes, the waveguides that gather the signal.
@@ -1704,8 +1711,8 @@ def window(grow=0.0):
 
 def radome_grid(level):
     """Points of the disc, denser where the shell bends."""
-    k = {0: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.68, 0.75, 0.81, 0.86, 0.9, 0.93, 0.955, 0.974, 0.987, 0.995], 1: [0.2, 0.4, 0.6, 0.75, 0.86, 0.93, 0.975, 0.993], 2: [0.35, 0.65, 0.86, 0.96]}[level]
-    n = {0: 112, 1: 56, 2: 28}[level]
+    k = {0: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.68, 0.75, 0.81, 0.86, 0.9, 0.93, 0.955, 0.974, 0.987, 0.995], 1: [0.15, 0.3, 0.45, 0.6, 0.7, 0.78, 0.85, 0.9, 0.94, 0.97, 0.988], 2: [0.35, 0.65, 0.86, 0.96]}[level]
+    n = {0: 112, 1: 80, 2: 36}[level]
     out = [(0.0, 0.0)]
     for q in k:
         m = n if q > 0.55 else n // 2 if q > 0.25 else n // 4
@@ -1740,7 +1747,7 @@ def mesh_disc(level, rings, inside, under=()):
         from scipy.spatial import cKDTree
 
         # Beside the cut the lines are dense. Points in between keep long flat triangles off the bent surface.
-        pitch = (0.045, 0.09)[min(level, 1)]
+        pitch = (0.045, 0.06, 0.15)[level]
         q = np.arange(-1, 1 + pitch, pitch)
         more = np.stack(np.meshgrid(q, q), -1).reshape(-1, 2)
         more = np.concatenate([more, more + pitch / 2])
@@ -1773,8 +1780,8 @@ def shell(P, piece):
     """The sandwich around the window, or the piece that was cut out of it (`piece`)."""
     level = P.level
     place = disc_place
-    rings = [window(g)[:: 1 if level == 0 else 2] for g in STEP] if level < 2 else []
-    m = len(rings[0]) if rings else 0
+    rings = [window(g)[:: (1, 2, 5)[level]] for g in STEP]
+    m = len(rings[0])
 
     def face(depth, ring, finish, up, under=()):
         p, t = mesh_disc(level, ring, piece, under)
@@ -1783,8 +1790,16 @@ def shell(P, piece):
         # Seen from above the plan (x, z) is left-handed, so the order of the corners turns.
         P.mesh(q, t[:, ::-1] if up else t, finish, None, n if up else -n)
 
-    face(SKINS[0], rings[:1], "radome", True, rings[1:] if piece else ())
-    if level < 2:
+    face(SKINS[0], rings[:1], "radome", True, rings[1:] if piece and level == 0 else ())
+    if level:
+        face(SKINS[3], rings[:1], "laminate", False)
+    if level == 1:
+        near = lambda i, d: place(*rings[i].T, np.full(m, d))  # noqa: E731
+        length = np.linalg.norm(np.roll(near(0, 0), -1, 0) - near(0, 0), axis=1)
+        s = np.concatenate([[0], np.cumsum(length)])
+        s *= round(s[-1] / 0.032) * 0.032 / s[-1]
+        comb(P, near(0, SKINS[0]), near(0, SKINS[3]), s, "hex-edge", piece, 0)
+    if level == 0:
         face(SKINS[3], rings[2:], "laminate", False)
         near = lambda i, d: place(*rings[i].T, np.full(m, d))  # noqa: E731
         length = np.linalg.norm(np.roll(near(0, 0), -1, 0) - near(0, 0), axis=1)
@@ -1843,7 +1858,7 @@ def strip_band(P, line, side, up, finish, width, height, taper=True):
     test = np.cross(v[1] - v[0], v[4] - v[0])
     j = 4 * (n // 2)
     test = np.cross(v[j + 2] - v[j + 1], v[j + 5] - v[j + 1])
-    P.mesh(v, f_ if np.dot(test, up[n // 2]) > 0 else [q[::-1] for q in f_], finish)
+    P.mesh(v, f_ if np.dot(test, up[n // 2]) > 0 else [q[::-1] for q in f_], finish, sharp=80)
 
 
 def radome(level):
@@ -2056,13 +2071,16 @@ def housing(P, x):
 
     lo, hi = FLAT["housing"]
     a, b = UNIT[0] / 2, UNIT[1] / 2
-    outer = rect(x - a, -b, x + a, b, 0.018)
+    rib = 0.0045  # the ribs on the long sides end at the published width
+    outer = rect(x - a, -b + rib, x + a, b - rib, 0.018)
     inner = rect(x - a + 0.010, -b + 0.010, x + a - 0.010, b - 0.010, 0.010)
-    P.prism(outer.difference(inner), lo + 0.003, hi - 0.0045, "aluminium", bevel=0.0012)
+    P.prism(outer.difference(inner), lo, hi - 0.0045, "aluminium", bevel=0.0012)
+    if P.level == 0:  # a strip between the housing and the plate
+        P.prism(outer.buffer(-0.002).difference(outer.buffer(-0.0055)), FLAT["plate"][1], lo, "rubber")
     P.prism(inner.buffer(0.001), lo + 0.0060, lo + 0.0095, "aluminium")
     # A groove with a seal runs around the top of the wall.
     if P.level == 0:
-        groove = rect(x - a + 0.0042, -b + 0.0042, x + a - 0.0042, b - 0.0042, 0.014)
+        groove = rect(x - a + 0.0042, -b + 0.0062, x + a - 0.0042, b - 0.0062, 0.014)
         P.prism(groove.difference(groove.buffer(-0.0026)), hi - 0.0047, hi - 0.0040, "rubber")
     if P.level < 2:
         # Vertical ribs on the long sides.
@@ -2070,7 +2088,7 @@ def housing(P, x):
         for s in (-1, 1):
             for k in range(m):
                 q = x - a + 0.03 + k * (2 * a - 0.06) / (m - 1)
-                P.rib((q, lo + 0.010, s * b), (q, hi - 0.014, s * b), (0, 0, s * 0.0045), 0.0015)
+                P.rib((q, lo + 0.010, s * (b - rib)), (q, hi - 0.014, s * (b - rib)), (0, 0, s * rib), 0.0015)
         s = -1 if x > 0 else 1
         for q, r_, coax in SOCKETS["receive" if x > 0 else "transmit"]:
             at = (x + s * a, 0.056, q)
@@ -2124,13 +2142,17 @@ def sheet_of(P, ok, tile, group, place):
     """Covers the fields `ok` (across × along) with a picture that shows `group` × `group` of them."""
     u0, v0, w, h = TILES[tile]
     corners, uv = [], []
-    for j in range(0, ok.shape[0], group):
-        for i in range(0, ok.shape[1], group):
-            part = ok[j : j + group, i : i + group]
-            whole = [(i, j, part.shape[1], part.shape[0])] if part.all() else [(i + b, j + a, 1, 1) for a, b in np.argwhere(part)]
+    top, left = int(np.argmax(ok.mean(1) > 0.5)), int(np.argmax(ok.mean(0) > 0.5))  # start where the field is whole
+    for j in range(top - group if top else 0, ok.shape[0], group):
+        for i in range(left - group if left else 0, ok.shape[1], group):
+            i0, j0 = max(i, 0), max(j, 0)
+            part = ok[j0 : j + group, i0 : i + group]
+            if not part.any():
+                continue
+            whole = [(i0, j0, part.shape[1], part.shape[0])] if part.all() else [(i0 + b, j0 + a, 1, 1) for a, b in np.argwhere(part)]
             for a, b, n, m in whole:
                 corners.append([place(q, t) for q, t in ((a, b), (a + n, b), (a + n, b + m), (a, b + m))])
-                s0, t0 = (a % group) / group, (b % group) / group
+                s0, t0 = ((a - i) % group) / group, ((b - j) % group) / group
                 s1, t1 = s0 + n / group, t0 + m / group
                 uv += [(u0 + w * q, 2048 - v0 - h * (1 - t)) for q, t in ((s0, t0), (s1, t0), (s1, t1), (s0, t1))]
     P.mesh(np.array(corners, float).reshape(-1, 3), np.arange(len(uv)).reshape(-1, 4), "detail", np.array(uv) / 2048)
@@ -2173,13 +2195,13 @@ def flat_board(level):
     P.prism(outer, lo, hi - 0.0001, "structure")
     board = outer.difference(shapely.box(x - w, -d, x + w, d))
     edge(P, board, hi)
-    tiles_on(P, hi, step, count, x, "chips" if level == 0 else "chips-far", 2)
+    tiles_on(P, hi, step, count, x, "chips", 2)
     if level == 0:
         U, V = raster(step, count, x)
-        h = 0.0024
+        h = 0.0026
         way = np.array([(-1, -1), (1, -1), (1, 1), (-1, 1)])
         ring = lambda y, r_: np.stack([np.stack([U + i * r_, np.full(len(U), y), V - j * r_], -1) for i, j in way], 1)  # noqa: E731
-        body = np.concatenate([ring(hi + 0.0011, h - 0.0001), ring(hi, h)], 1)
+        body = np.concatenate([ring(hi + 0.0012, h - 0.0001), ring(hi, h)], 1)
         up = np.array([(i * 0.3, 0.9, -j * 0.3) for i, j in way] + [(i * 0.7, 0.2, -j * 0.7) for i, j in way])
         at = 8 * np.arange(len(U))[:, None, None]
         faces = at + np.array([(0, 1, 2, 3), *[(4 + k, 4 + (k + 1) % 4, (k + 1) % 4, k) for k in range(4)]])
@@ -2202,28 +2224,14 @@ def edge(P, poly, y):
 
 def flat_cooling(level):
     """Plate that takes the heat of the chips to the housing, with a pad below each group of them."""
-    import shapely
-
     P = Part("flat-cooling", level)
     x, (lo, hi) = UNITS["receive"], FLAT["cooling"]
     a, b = UNIT[0] / 2 - 0.012, UNIT[1] / 2 - 0.012
     outer = rect(x - a, -b, x + a, b, 0.006)
+    P.prism(outer, lo, hi - 0.0006, "aluminium", bevel=0.0005, on="hi")
+    tiles_on(P, hi - 0.0002, 2 * PITCH, (COUNT[0] // 2, COUNT[1] // 2), x, "pads", 2)
     if level == 0:
-        # Flat channels that spread the heat, as in heat pipes pressed into the plate.
-        n = 11
-        grooves = [rect(x - a + 0.03, q - 0.0035, x + a - 0.03, q + 0.0035, 0.0034) for q in (np.arange(n) - (n - 1) / 2) * 0.05]
-        P.prism(outer.difference(shapely.union_all(grooves)), hi - 0.003, hi - 0.0006, "aluminium")
-        for g in grooves:
-            P.prism(g.buffer(-0.0006), hi - 0.003, hi - 0.0010, "copper")
-    P.prism(outer, lo, hi - 0.003 if level == 0 else hi - 0.0006, "aluminium", bevel=0.0005)
-    if level < 2:
-        count, step = (COUNT[0] // 2, COUNT[1] // 2), 2 * PITCH
-        U, V = raster(step, count, x)
-        h = 0.0046
-        top = np.stack([np.stack([U + i * h, np.full(len(U), hi), V - j * h], -1) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 1)
-        P.mesh(top.reshape(-1, 3), np.arange(len(top) * 4).reshape(-1, 4), "pad")
-        if level == 0:
-            P.studs([(x + i * (a - 0.006), hi - 0.0006, j * (b - 0.006)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j], (0, 1, 0), 0.0030, 0.0010, "screw", 8)
+        P.studs([(x + i * (a - 0.006), hi - 0.0006, j * (b - 0.006)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j], (0, 1, 0), 0.0030, 0.0010, "screw", 8)
     return P
 
 
@@ -2249,11 +2257,13 @@ def flat_cables(level):
         points = [(x0 + side * 0.016, 0.056, z), (lane, 0.056, z + s * 0.004), (lane, 0.050, z + s * 0.05), (lane - 0.01, low, line)]
         points += [(px + 0.10, low, line), (px + 0.045, up, pz), (px, up, pz), (px, tip, pz)]
         P.tube(points, r_, finish, 8, 0.026, 5)
+        if level == 2:
+            continue
         P.lathe([(0, 0.0065), (width * 1.12, 0.0065), (width * 1.12, 0.0145), (r_ * 1.3, 0.0165), (r_, 0.021)], "brass" if coax else "cast", (x0, 0.056, z), (side, 0, 0), 16)
         round_ = {"transmit": 0.0095, "receive": 0.0095, "power": 0.0150, "control": 0.0165}[key]
         foot = np.array([px, float(skin_y(pz)) + DOUBLER + 0.0046 + 0.0175, pz])
         g = round_ * 1.12
-        P.lathe([(0, 0), (g, 0), (g, 0.002), (g * 0.96, 0.0025), (g, 0.003), (g, 0.010), (round_ * 0.9, 0.0115), (r_ * 1.5, 0.014), (r_ * 1.45, 0.020), (r_, 0.023)], "brass" if coax else "cast", foot, sides=24)
+        P.lathe([(0, 0), (g, 0), (g, 0.002), (g * 0.96, 0.0025), (g, 0.003), (g, 0.010), (round_ * 0.9, 0.0115), (r_ * 1.5, 0.014), (r_ * 1.45, 0.020), (r_, 0.023)], "brass" if coax else "cast", foot, sides=16)
     return P
 
 
@@ -2316,6 +2326,10 @@ FLATS = [flat_plate, flat_cables, flat_housing, flat_unit, flat_cooling, flat_bo
 MATERIALS = {}
 
 
+# Parts without corners where light would get lost: baked shade would add size and nothing to see.
+EVEN = {"radome", "radome-section", "flat-radome", "flat-board", "flat-elements", "flat-cover", "flat-cooling", "belly-antenna", "antenna-cables", "flat-cables"}
+
+
 def colour(ob, samples):
     """Finish times the shade that a part throws on itself, as vertex colours."""
     import travel as t
@@ -2346,7 +2360,7 @@ def colour(ob, samples):
     wide = np.zeros(len(me.vertices))
     np.maximum.at(wide, index, np.repeat(np.sqrt(area), sizes))
     total = 1 - (1 - total) * np.clip(0.06 / np.maximum(wide, 1e-6), 0, 1)
-    light = (np.round(total * 12) / 12)[index].astype(np.float32)
+    light = (np.round(total * 10) / 10)[index].astype(np.float32)
     # Painted shells have few vertices: shade would lie on them as stains. They get their shadows in the viewer.
     slot = np.empty(len(me.polygons), np.int32)
     me.polygons.foreach_get("material_index", slot)
@@ -2375,17 +2389,22 @@ def settle(path):
     text = json.dumps(doc, separators=(",", ":")).encode()
     text += b" " * (-len(text) % 4)
     rest = bytearray(raw[20 + size :])
-    # Normals in steps of one or two degrees, except on the glossy shells. They pack better and nobody sees the difference.
+    # The lighter versions show no grain, so their plain parts need no texture coordinates.
+    for node in doc["nodes"]:
+        if "mesh" in node and node["name"].endswith(("-mid", "-low")):
+            for p in doc["meshes"][node["mesh"]]["primitives"]:
+                if not doc["materials"][p["material"]]["name"].endswith("detail"):
+                    p["attributes"].pop("TEXCOORD_0", None)
+    # Normals in steps of two degrees, except on the glossy shells. They pack better and nobody sees the difference.
     for mesh in doc["meshes"]:
         for p in mesh["primitives"]:
             kind = doc["materials"][p["material"]]["name"].removeprefix("antennas-")
             if kind == "gloss":
                 continue
-            step = 64 if kind == "metal" else 32
             a = doc["accessors"][p["attributes"]["NORMAL"]]
             at = 8 + doc["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
             n = np.frombuffer(rest, np.float32, a["count"] * 3, at).reshape(-1, 3)
-            n = np.round(n * step) / step
+            n = np.round(n * 32) / 32
             n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-6)
             rest[at : at + n.nbytes] = n.astype(np.float32).tobytes()
     path.write_bytes(raw[:8] + struct.pack("<I", 12 + 8 + len(text) + len(rest)) + struct.pack("<I", len(text)) + raw[16:20] + text + rest)
@@ -2401,7 +2420,7 @@ def main():
     f.reset()
     MATERIALS.update(materials())
     only = next((a.split("=")[1].split(",") for a in sys.argv if a.startswith("--only=")), None)
-    levels = [0] if "--full-only" in sys.argv else [0, 1, 2]
+    levels = [0] if "--full-only" in sys.argv else [int(q) for q in next((a.split("=")[1] for a in sys.argv if a.startswith("--levels=")), "0,1,2").split(",")]
     samples = 0 if "--draft" in sys.argv else 64
     out, table = [], {}
     for level in levels:
@@ -2415,12 +2434,14 @@ def main():
             ob = part.finish()
             for other in bpy.context.scene.objects:
                 other.hide_render = other is not ob
-            colour(ob, (samples, samples // 2, 0)[level])
+            colour(ob, 0 if name in EVEN else (samples, samples // 2, 0)[level])
             table[ob.name] = sum(len(p.vertices) - 2 for p in ob.data.polygons)
             out.append(ob)
             print(f"{ob.name:28}{table[ob.name]:8d}", flush=True)
     for o in bpy.context.scene.objects:
         o.hide_render = False
+    if "--weigh" in sys.argv:
+        return
     path = f.WORK / ("antennas.glb" if not only else "antennas-part.glb")
     t.export(path.stem, out)
     settle(path)

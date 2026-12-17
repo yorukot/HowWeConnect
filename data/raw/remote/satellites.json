@@ -564,15 +564,15 @@
       "lookAt": "Pages 2 to 8 of [spacex-brightness-2022], for the layout only.",
       "orientation": {
         "earthSide": "-y, the large flat face with the user antennas",
-        "solarWings": "two, on opposite ends of the body, in one line (x)",
+        "solarWings": "two, on the long sides of the body, in one line (x)",
         "perimeter": "dish antennas for ground stations and small optical heads"
       },
       "parts": [
         {
           "part": "body, large face",
           "value": [
-            4.1,
-            2.7
+            2.7,
+            4.1
           ],
           "unit": "m (x, z)",
           "kind": "advertised",
@@ -580,15 +580,15 @@
             "teslarati-gen2-2022",
             "mallama-2023-gen2-mini"
           ],
-          "notes": "The paper prints 11.07 m2, which is 4.1 x 2.7."
+          "notes": "The paper prints 11.07 m2, which is 4.1 x 2.7. CHANGED on 2026-12-17: the wings start from the long sides, see research/part-07/modelling-spacecraft.md."
         },
         {
           "part": "body thickness",
-          "value": 0.25,
+          "value": 0.1,
           "unit": "m",
           "kind": "illustrative",
           "source": null,
-          "notes": "Not published in the sources we opened."
+          "notes": "CHANGED from 0.25. Measured by us at the edge in drawings of the operator, see research/part-07/modelling-spacecraft.md; with the equipment about 0.3 m."
         },
         {
           "part": "solar wings",
@@ -619,11 +619,11 @@
         },
         {
           "part": "span across both wings",
-          "value": 30.2,
+          "value": 35.0,
           "unit": "m",
           "kind": "illustrative",
           "source": null,
-          "notes": "4.1 body + 2 x (0.25 gap + 12.8)."
+          "notes": "CHANGED from 30.2. 2.7 body + 2 x (3.35 gap + 12.8). The gap was measured by us, uncertain by 0.5 m; the press gives 30 m."
         },
         {
           "part": "segments of a wing",

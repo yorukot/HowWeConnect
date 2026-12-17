@@ -6,9 +6,9 @@
 import { Vector3 } from 'three';
 import { EARTH_RADIUS } from '../physics/facts';
 import { type Frame, globeDistance } from '../tour/frame';
-import { roomBeside } from '../travel/camera';
+import { type Room, roomBeside } from '../travel/camera';
 import { globeFrame, ORIGIN } from '../world/layout';
-import { clamp, DEG, easeInOut, geoToUnit, lerp, lookFrom, loglerp, smoothstep } from '../world/math';
+import { clamp, DEG, easeInOut, geoToUnit, lerp, lookFrom, loglerp, smoothstep, track } from '../world/math';
 import type { Pose } from '../world/pose';
 import type { Line } from './course';
 import { TOTAL_LOOPS } from './lengths';
@@ -23,12 +23,12 @@ export interface Over {
 	lift?: number;
 }
 
-export function over(frame: Frame, { lat, lon, size, lift = 0 }: Over): Pose {
-	const room = roomBeside(frame);
+/** `room` is the part of the window that is free: beside the sentences of the tour, if nothing else is said. */
+export function over(frame: Frame, { lat, lon, size, lift = 0 }: Over, room: Room = roomBeside(frame)): Pose {
 	const wide = (room.right - room.left) * frame.aspect;
 	const high = room.bottom - room.top;
-	// On tall windows the width limits the globe, and it lies below the text.
-	const fraction = Math.min(wide * 1.04, frame.portrait ? Infinity : high * 1.06) * size;
+	// On a phone the width limits the globe; on a tablet, too, it leaves room for the numbers above it.
+	const fraction = Math.min(wide * 1.04, high * 1.06) * size;
 	return {
 		focus: ORIGIN.clone(),
 		dist: globeDistance(fraction),
@@ -81,73 +81,74 @@ export function towardsTaiwan(frame: Frame, k: number): Pose {
 	return pose;
 }
 
-/** Where the camera stands as each group of cables appears, one for every entry of REGIONS. */
-const STOPS: readonly (readonly [lat: number, lon: number])[] = [
-	[24, 152],
-	[22, 172],
-	[16, 118],
-	[12, 72],
-	[18, 18],
-	[24, -36],
-	[12, -80],
-	[-6, -172]
-];
+/** Where all cables have appeared and where they come back to: the ocean with the most of them, and its coasts. */
+export const ATLANTIC: Over = { lat: 25, lon: -44, size: 1.02 };
+
+/** Degrees that the camera travels from the Pacific to there, westwards over Asia and Africa. */
+const ROUND = PACIFIC.lon - ATLANTIC.lon;
 
 /**
- * The Earth turns westwards under the camera while the cables appear, once around in all.
- * `shown` is `Globe.regions`: 0 the one cable alone, 8 all of them.
+ * Longitudes of the camera between which each group of REGIONS appears: where most of its lines
+ * are in the half that can be seen. Counted westwards from the Pacific, so that they only fall.
  */
-export function regionsView(frame: Frame, shown: number): Pose {
-	const at = clamp(shown, 0, STOPS.length);
-	const stand = (i: number): readonly [number, number] =>
-		i <= 0 ? [PACIFIC.lat, PACIFIC.lon] : STOPS[Math.min(i, STOPS.length) - 1]!;
-	// Longitudes as one course: from the Pacific a little east for the crossings, then west.
-	const lons: number[] = [];
-	const lats: number[] = [];
-	for (let i = -1; i <= STOPS.length + 1; i++) {
-		const [lat, lon] = stand(i);
-		const last = lons.at(-1) ?? lon;
-		lons.push(lon - 360 * Math.round((lon - last) / 360));
-		lats.push(lat);
-	}
-	// A group is seen best while it grows: the camera arrives when it is half there.
-	const x = clamp(
-		at + 0.5 * smoothstep(0, 0.6, at) * smoothstep(STOPS.length, STOPS.length - 0.6, at),
-		0,
-		STOPS.length
-	);
-	const i = Math.min(STOPS.length - 1, Math.floor(x));
-	const size = lerp(1, frameSize(frame), smoothstep(0, 1.5, at));
-	return over(frame, { lat: spline(lats, i, x - i), lon: spline(lons, i, x - i), size });
-}
-const frameSize = (frame: Frame) => (frame.portrait ? 1.06 : 1.02);
+const APPEARS = [PACIFIC.lon, 172, 156, 141, 117, 72, 24, -10, ATLANTIC.lon + 1] as const;
+const appeared = track(APPEARS.map((lon, i) => [PACIFIC.lon - lon, i] as const));
 
-/** A smooth curve through keys at even distances (Catmull–Rom); `keys` has one more at each end. */
-function spline(keys: readonly number[], i: number, t: number): number {
-	const [a, b, c, d] = [keys[i]!, keys[i + 1]!, keys[i + 2]!, keys[i + 3] ?? keys[i + 2]!];
-	const [m, n] = [(c - a) / 2, (d - b) / 2];
-	const [t2, t3] = [t * t, t * t * t];
-	return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + t) * m + (3 * t2 - 2 * t3) * c + (t3 - t2) * n;
+/** Share of the way at a share of the time: one speed, with a soft start and a soft end. */
+function steady(t: number, soft = 0.18): number {
+	const x = clamp(t, 0, 1);
+	const top = 1 / (1 - soft);
+	if (x < soft) return (top * x * x) / (2 * soft);
+	if (x > 1 - soft) return 1 - (top * (1 - x) * (1 - x)) / (2 * soft);
+	return top * (x - soft / 2);
 }
+
+/**
+ * The turn in which all cables appear, once in one direction: the Pacific, Asia, Africa, the
+ * Atlantic. `k` is the share of its time, 0 to 1.
+ */
+export function turnView(frame: Frame, k: number): Pose {
+	const t = steady(k);
+	return over(frame, {
+		// Over Asia the camera is a little further south, where the cables run.
+		lat: lerp(PACIFIC.lat, ATLANTIC.lat, t) - 11 * Math.sin(Math.PI * t) ** 2,
+		lon: PACIFIC.lon - ROUND * t,
+		size: lerp(PACIFIC.size, wholeSize(frame), smoothstep(0, 0.3, t))
+	});
+}
+
+/** `Globe.regions` at the same moment: a group grows while its part of the Earth is in sight. */
+export const shownOnTurn = (k: number): number => appeared(ROUND * steady(k));
+
+/**
+ * On a phone the globe may be as wide as the window. On a tablet it would reach into the numbers
+ * above it: there the height limits it, see `over`.
+ */
+export const fitted = (frame: Frame, size: number, phone = size) =>
+	!frame.portrait ? size : frame.aspect < 0.6 ? phone : 0.93;
+const wholeSize = (frame: Frame) => fitted(frame, ATLANTIC.size, 1.06);
 
 /** Longitude at which the line round the equator ends, if it begins at `start`. */
 export const endOfLoops = (start: number, loops = TOTAL_LOOPS.exact) => start + 360 * loops;
 
 /**
  * The loops in three-quarter view, with the end of the last one in sight. `k` is how far the
- * camera has come from the last view of all cables; `start` is `Network.loopStart`.
+ * camera has come from the view of all cables; `start` is where the first loop begins, `Atlas.start`.
  */
-export function loopsView(frame: Frame, k: number, start: number): Pose {
-	const from = STOPS.at(-1)!;
-	const end = endOfLoops(start);
-	const to = end - 22;
-	const lon = to + 360 * Math.round((from[1] - to) / 360);
+export function loopsView(frame: Frame, k: number, start: number, room?: Room): Pose {
+	// The Atlantic stays in view, so that the cables come down where they have risen.
+	const to = endOfLoops(start) + 27;
+	const lon = to + 360 * Math.round((ATLANTIC.lon - to) / 360);
 	const t = easeInOut(k);
-	return over(frame, {
-		lat: lerp(from[0], frame.portrait ? 24 : 27, t),
-		lon: lerp(from[1], lon, t),
-		size: lerp(frameSize(frame), frame.portrait ? 1 : 1.04, t)
-	});
+	return over(
+		frame,
+		{
+			lat: lerp(ATLANTIC.lat, frame.portrait ? 24 : 26, t),
+			lon: lerp(ATLANTIC.lon, lon, t),
+			size: lerp(wholeSize(frame), fitted(frame, 1.04, 1), t)
+		},
+		room
+	);
 }
 
 /** Close to the end of the last loop, where the loops can be counted. */
@@ -180,7 +181,7 @@ export function systemView(frame: Frame, grown: number, line: Line | null, whole
 	return over(frame, {
 		lat: Math.asin(clamp(middle.y, -1, 1)) / DEG,
 		lon: Math.atan2(-middle.z, middle.x) / DEG,
-		size: whole.size
+		size: fitted(frame, whole.size)
 	});
 }
 

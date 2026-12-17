@@ -64,7 +64,8 @@ describe('the aircraft over land', () => {
 	it('keeps to the planning values of the research', () => {
 		const radius = research.facts.find((f) => f.id === 'atg-cell')!;
 		expect([radius.value, radius.unit]).toEqual(['70 to 150, typical 90', 'km']);
-		expect(REACH).toBe(150_000);
+		// The picture uses the typical value.
+		expect(REACH).toBe(90_000);
 		const mast = research.model['ground-antenna-for-aircraft'];
 		expect(TOWER_HEIGHT).toBe(mast.mastHeightM);
 		for (let i = 1; i < TOWERS.length; i++) {

@@ -11,7 +11,6 @@ import {
 import { SessionClock, transferredGigabytes } from '#lib/physics/session.ts';
 
 const HDD_UM = 19_990n;
-const USB_UM = 67_300n;
 
 describe('decimal byte conversions', () => {
 	it('uses powers of ten', () => {
@@ -45,22 +44,14 @@ describe('hard drives', () => {
 	});
 });
 
-describe('USB drives', () => {
-	const each = 128n * BYTES.GB;
-	it('needs 7,812,500,000 drives for a zettabyte', () => {
-		expect(devicesFor(zettabytes('1'), each)).toBe(7_812_500_000n);
-		expect(devicesFor(zettabytes('9.2'), each)).toBe(71_875_000_000n);
-	});
-	it('reaches 525,781.25 km, beyond the mean distance of the Moon', () => {
-		const one = rowLength(7_812_500_000n, USB_UM);
-		expect(one).toBe(525_781_250);
-		expect(one / 384_400_000).toBeCloseTo(1.3678, 4);
-		const all = rowLength(71_875_000_000n, USB_UM);
-		expect(all).toBe(4_837_187_500);
-		expect(all / 384_400_000).toBeCloseTo(12.58, 2);
+describe('the drives of a whole year', () => {
+	it('are 9.2 billion, in a stack of 183,908 km', () => {
+		const drives = devicesFor(zettabytes('9.2'), BYTES.TB);
+		expect(drives).toBe(9_200_000_000n);
+		expect(rowLength(drives, HDD_UM)).toBe(183_908_000);
 	});
 	it('rounds a partly filled device up', () => {
-		expect(devicesFor(each + 1n, each)).toBe(2n);
+		expect(devicesFor(BYTES.TB + 1n, BYTES.TB)).toBe(2n);
 	});
 });
 

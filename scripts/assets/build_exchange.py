@@ -488,7 +488,7 @@ def hall(k):
         with k.at(x, 0, (z0 + z1) / 2, turn):
             k.wall(-(z1 - z0) / 2, FLOOR, (z1 - z0) / 2, CEILING, "plaster", step=k.pick(2, 6, None))
     for x in AXES[2:5]:
-        k.box((x - 0.2, CEILING - 0.5, z0), (x + 0.2, CEILING, z1), "ceiling", "tns")
+        k.box((x - 0.2, CEILING - 0.5, z0), (x + 0.2, CEILING, z1), "ceiling", "tn")
         k.box((x - 0.3, FLOOR, z0), (x + 0.3, CEILING - 0.5, z0 + 0.5), "plaster", "ntb")
     if k.lod == 2:
         return

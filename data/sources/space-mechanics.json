@@ -1,0 +1,847 @@
+[
+  {
+    "id": "own-space-mechanics",
+    "title": "Orbits, coverage and capacity for Part 07",
+    "publisher": "This project",
+    "url": "scripts/part-07/calculate_coverage.py",
+    "published": "2026-12-17",
+    "retrieved": "2026-12-16",
+    "locator": "whole script; results in data/raw/space/mechanics.json",
+    "values": [
+      {
+        "quantity": "Satellites of the teaching constellation that close the belt",
+        "value": "616",
+        "unit": "satellites",
+        "kind": "physical calculation",
+        "note": "22 planes of 28 at 480 km, 53 degrees, 25 degrees of elevation"
+      },
+      {
+        "quantity": "Belt without a gap at any moment",
+        "value": [
+          -58,
+          58
+        ],
+        "unit": "degrees of latitude",
+        "kind": "physical calculation",
+        "note": "Proven by dividing the belt and the time, not by sampling"
+      }
+    ],
+    "definition": "A teaching model. Circular orbits above a sphere of 6,371 km. Independent of the code of the site.",
+    "license": "Project code",
+    "redistributable": true,
+    "limitations": [
+      "Describes no network that exists.",
+      "Line of sight above 25 degrees only: no service, no capacity."
+    ],
+    "verifiedBy": "run; compared with the library by tests/unit/space-mechanics.test.ts"
+  },
+  {
+    "id": "mcdowell-constellations-2026-12-14",
+    "title": "Satellite constellations: list of shells",
+    "publisher": "Jonathan McDowell, Jonathan's Space Pages",
+    "url": "https://planet4589.org/space/con/conlist.html",
+    "published": "2026-12-14",
+    "retrieved": "2026-12-16",
+    "locator": "Rows of Starlink (SG1, SG2), OneWeb (OW1); columns Perigee, Apogee, Inclination, Sats on stn",
+    "values": [
+      {
+        "quantity": "Starlink, 53 degrees, largest shells: height and satellites on station",
+        "value": [
+          [
+            462.7,
+            3433
+          ],
+          [
+            470.7,
+            255
+          ]
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": "836 + 2597 and 63 + 192"
+      },
+      {
+        "quantity": "Starlink, 43 degrees",
+        "value": [
+          483.0,
+          3147
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": "613 + 2534"
+      },
+      {
+        "quantity": "Starlink, 97.3 degrees",
+        "value": [
+          465.5,
+          1293
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Starlink, 70 degrees",
+        "value": [
+          474.5,
+          492
+        ],
+        "unit": "km, satellites",
+        "kind": "observed",
+        "note": "and 14 at 477.1 km"
+      },
+      {
+        "quantity": "Starlink, shells at 547 to 550 km",
+        "value": 0,
+        "unit": "satellites on station",
+        "kind": "observed",
+        "note": "The shells of the first licence are empty"
+      },
+      {
+        "quantity": "OneWeb: lowest and highest shell, satellites on station",
+        "value": [
+          1177.8,
+          1221.7,
+          637
+        ],
+        "unit": "km, km, satellites",
+        "kind": "observed",
+        "note": "12 occupied shells, 87.9 degrees"
+      }
+    ],
+    "definition": "Heights found by an astronomer from public tracking data. They agree with our own calculation if they count from the equatorial radius of 6,378.137 km; the page does not say so.",
+    "license": "CC BY; credit 'Jonathan McDowell, https://planet4589.org'",
+    "redistributable": true,
+    "limitations": [
+      "Changes from week to week: quote the date.",
+      "Numbers of satellites belong to research package A; they are here only to show which height is typical."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "own-heights-2026-12-16",
+    "title": "Heights worked out from public orbital elements",
+    "publisher": "This project, from the CelesTrak file \"active\" kept by research package A (celestrak-gp-active-2026-12-16 in space-catalog.json)",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv",
+    "published": "2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "MEAN_MOTION of all objects named STARLINK, ONEWEB, GPS / NAVSTAR, and of number 25544",
+    "values": [
+      {
+        "quantity": "International Space Station, mean height",
+        "value": 417.1,
+        "unit": "km above the equatorial radius",
+        "kind": "derived by us",
+        "note": "424.2 km above the sphere of 6,371 km; epoch 2026-12-16 05:23 UTC"
+      },
+      {
+        "quantity": "Starlink, median of 11,149 objects",
+        "value": 465.5,
+        "unit": "km above the equatorial radius",
+        "kind": "derived by us",
+        "note": "9,240 of them between 450 and 490 km, 944 between 340 and 370 km, 32 above 520 km"
+      },
+      {
+        "quantity": "OneWeb, median of 683 objects",
+        "value": 1197.8,
+        "unit": "km above the equatorial radius",
+        "kind": "derived by us",
+        "note": "Tenth and ninetieth percentile 1,177.8 and 1,217.7 km; includes satellites that are not in service"
+      },
+      {
+        "quantity": "GPS, median of 40 objects",
+        "value": 20182.3,
+        "unit": "km above the equatorial radius",
+        "kind": "derived by us",
+        "note": "26,560.4 km from the middle of the Earth; includes satellites that are no longer in service"
+      },
+      {
+        "quantity": "Satellites that stand still, median of 324 objects",
+        "value": 35786.8,
+        "unit": "km above the equatorial radius",
+        "kind": "derived by us",
+        "note": "Mean motion within 0.0008 of 1.0027 turns a day, inclination below 0.1 degrees"
+      }
+    ],
+    "definition": "Semi-major axis a from the mean motion n by a = (GM / n²)^(1/3). Height = a minus a radius of the Earth that is always named.",
+    "license": "Elements: terms of CelesTrak / US Space Force, see space-catalog.json. Derived figures: project data",
+    "redistributable": true,
+    "limitations": [
+      "A mean height over one orbit; the height above the ellipsoid swings by up to some 20 km.",
+      "The mean motion in these files is that of the SGP4 model, which can shift the semi-major axis by up to some 3 km.",
+      "Includes satellites that are still rising or on their way down."
+    ],
+    "verifiedBy": "calculated from the copy of research package A; not fetched again"
+  },
+  {
+    "id": "fcc-26-36",
+    "title": "Order DA 26-36 (second-generation Starlink, upgrade)",
+    "publisher": "US Federal Communications Commission, Space Bureau",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf",
+    "published": "2026-01-09",
+    "retrieved": "2026-12-16",
+    "locator": "Grant, pages 1 to 3; condition 4; paragraphs 6, 17, 19",
+    "values": [
+      {
+        "quantity": "New shells: height and inclination",
+        "value": [
+          [
+            480,
+            53
+          ],
+          [
+            485,
+            43
+          ],
+          [
+            475,
+            "28 or 32"
+          ]
+        ],
+        "unit": "km, degrees",
+        "kind": "regulatory document",
+        "note": "Satellites at 525, 530 and 535 km are to be lowered to 480, 485 and 475 km"
+      },
+      {
+        "quantity": "Most satellite beams in the same frequency in the same area at a time, Ku band, inside the United States",
+        "value": 8,
+        "unit": "beams",
+        "kind": "regulatory document",
+        "note": "Before: one"
+      },
+      {
+        "quantity": "Planes and satellites per plane allowed in the 480 km and 485 km shells",
+        "value": [
+          56,
+          120
+        ],
+        "unit": "planes, satellites",
+        "kind": "regulatory document",
+        "note": "Upper bounds"
+      }
+    ],
+    "definition": "What an operator may do, not where satellites are.",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "The text of the file comes from a scan.",
+      "The condition on beams was a waiver until new rules were made; those came with fcc-26-26."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-26-26",
+    "title": "Report and Order FCC 26-26: Modernizing Spectrum Sharing for Satellite Broadband",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-26-26A1.txt",
+    "published": "2026-05-01",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraphs 14, 18, 20, 23, 25 and 90",
+    "values": [
+      {
+        "quantity": "Satellites of one system that can serve the same area in the same frequencies at once: before and after",
+        "value": [
+          1,
+          8
+        ],
+        "unit": "satellites",
+        "kind": "regulatory document",
+        "note": "\"from one to as many as eight\" (paragraph 20)"
+      },
+      {
+        "quantity": "Possible growth of capacity in a given area in the United States",
+        "value": [
+          100,
+          700
+        ],
+        "unit": "percent",
+        "kind": "regulatory document",
+        "note": "From analyses of operators that the Commission quotes"
+      },
+      {
+        "quantity": "Least angle between a low satellite in use and the ring of geostationary ones",
+        "value": 3,
+        "unit": "degrees",
+        "kind": "regulatory document",
+        "note": ""
+      }
+    ],
+    "definition": "Operators limit how many beams serve a location with the same frequencies, \"limiting spectrum reuse and capacity\" (paragraph 18). Adopted 30 April 2026.",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "Holds in the United States only; elsewhere the older limits of the ITU apply unless a country decides otherwise.",
+      "The figures on capacity come from comments of two operators with an interest in the rule."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "fcc-21-48",
+    "title": "Order and Authorization FCC 21-48 (third modification)",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-21-48A1.pdf",
+    "published": "2021-04-27",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph 1 with note 3, paragraph 4",
+    "values": [
+      {
+        "quantity": "Lowest elevation for user terminals and gateways",
+        "value": 25,
+        "unit": "degrees",
+        "kind": "regulatory document",
+        "note": "5 degrees for gateways in the polar regions"
+      },
+      {
+        "quantity": "First shell of the licence: height, inclination, planes, satellites per plane",
+        "value": [
+          550,
+          53,
+          72,
+          22
+        ],
+        "unit": "km, degrees, planes, satellites",
+        "kind": "regulatory document",
+        "note": "No longer occupied, see mcdowell-constellations-2026-12-14"
+      }
+    ],
+    "definition": "What an operator may do.",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "Superseded in part by later licences."
+    ],
+    "verifiedBy": "read on page",
+    "note": "Read in the text version of the same order, FCC-21-48A1.txt."
+  },
+  {
+    "id": "fcc-24-27",
+    "title": "2024 Section 706 Report, FCC 24-27",
+    "publisher": "US Federal Communications Commission",
+    "url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.txt",
+    "published": "2024-03-18",
+    "retrieved": "2026-12-16",
+    "locator": "Paragraph 22",
+    "values": [
+      {
+        "quantity": "Benchmark for fixed broadband, download and upload",
+        "value": [
+          100,
+          20
+        ],
+        "unit": "Mbit/s",
+        "kind": "regulatory document",
+        "note": "Raised from 25 and 3"
+      }
+    ],
+    "definition": "\"We increase the fixed broadband speed benchmark from 25/3 Mbps to 100/20 Mbps\"",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "A benchmark for one country; no statement on what people need or get."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "meinrath-2025",
+    "title": "Starlink Capacity Analysis, working paper v0.2",
+    "publisher": "X-Lab, Penn State (S. Meinrath, K. Grindal, G. Fishbine, N. DeGidio); listed by the Benton Institute",
+    "url": "https://thexlab.org/wp-content/uploads/2025/07/Starlink_Analysis_Working_Paper_v0.2.pdf",
+    "published": "2025-07-21",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 2.1, 2.2 and 3.1",
+    "values": [
+      {
+        "quantity": "One satellite of the second version, download",
+        "value": 96,
+        "unit": "Gbit/s",
+        "kind": "study",
+        "note": "\"approximately\"; an assumption of the study"
+      },
+      {
+        "quantity": "Beams per satellite",
+        "value": 16,
+        "unit": "beams",
+        "kind": "study",
+        "note": "\"up to\""
+      },
+      {
+        "quantity": "One beam, download",
+        "value": 6,
+        "unit": "Gbit/s",
+        "kind": "study",
+        "note": "\"approximately\""
+      },
+      {
+        "quantity": "Area of one beam straight below",
+        "value": 163,
+        "unit": "km²",
+        "kind": "study",
+        "note": "1.5 degrees of beam width from 550 km"
+      }
+    ],
+    "definition": "A study that assumes what the operator does not publish.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "Not peer-reviewed, and no measurement.",
+      "Written to argue about public funding.",
+      "The authors leave out interference, weather and terrain."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "ogutu-oughton-2021",
+    "title": "A Techno-Economic Cost Framework for Satellite Networks Applied to Low Earth Orbit Constellations: Assessing Starlink, OneWeb and Kuiper",
+    "publisher": "O. B. Ogutu and E. J. Oughton, arXiv:2108.10834",
+    "url": "https://arxiv.org/abs/2108.10834",
+    "published": "2021-08-24",
+    "retrieved": "2026-12-16",
+    "locator": "Abstract",
+    "values": [
+      {
+        "quantity": "Starlink, mean capacity per user in the busiest hour at 0.1 and 1 users per km²",
+        "value": [
+          24.94,
+          2.49
+        ],
+        "unit": "Mbit/s",
+        "kind": "study",
+        "note": "Ten times the users, a tenth for each"
+      }
+    ],
+    "definition": "Simulation of coverage, capacity and cost with growing numbers of satellites and users.",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Preprint of 2021 with the satellites of that time; only the abstract was read."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "humphreys-2023",
+    "title": "Signal Structure of the Starlink Ku-Band Downlink",
+    "publisher": "T. E. Humphreys and others, IEEE Transactions on Aerospace and Electronic Systems 59(5); preprint arXiv:2210.11578",
+    "url": "https://arxiv.org/abs/2210.11578",
+    "published": "2023-10",
+    "retrieved": "2026-12-16",
+    "locator": "Section on the channel layout and section on the gap to capacity",
+    "values": [
+      {
+        "quantity": "Channels in the band from 10.7 to 12.7 GHz",
+        "value": 8,
+        "unit": "channels",
+        "kind": "observed",
+        "note": "240 MHz each, with 10 MHz between them"
+      },
+      {
+        "quantity": "Channels not in use at the time",
+        "value": 2,
+        "unit": "channels",
+        "kind": "observed",
+        "note": "\"likely\" left out to protect radio astronomy"
+      }
+    ],
+    "definition": "Found by listening to the signal. The authors assume that neighbouring cells use different channels and say that they could not verify it.",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "State of 2022."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "tanveer-2023",
+    "title": "Making Sense of Constellations: Methodologies for Understanding Starlink's Scheduling Algorithms",
+    "publisher": "H. B. Tanveer and others, arXiv:2307.00402",
+    "url": "https://arxiv.org/abs/2307.00402",
+    "published": "2023-07-01",
+    "retrieved": "2026-12-16",
+    "locator": "Sections 2, 3 and 5.1",
+    "values": [
+      {
+        "quantity": "Interval at which satellites are assigned to terminals",
+        "value": 15,
+        "unit": "s",
+        "kind": "observed",
+        "note": "Four terminals"
+      },
+      {
+        "quantity": "Satellites above 25 degrees for a terminal",
+        "value": [
+          35,
+          44
+        ],
+        "unit": "satellites",
+        "kind": "observed",
+        "note": "Average, 2023"
+      },
+      {
+        "quantity": "Satellites that a terminal uses at a time",
+        "value": 1,
+        "unit": "satellite",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "Real terminals are given a new satellite by a schedule, not when the old one sets.",
+    "license": "arXiv; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Preprint; terminals in a few places only."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "huston-starlink-2024",
+    "title": "A transport protocol's view of Starlink",
+    "publisher": "Geoff Huston, APNIC",
+    "url": "https://blog.apnic.net/2024/05/17/a-transport-protocols-view-of-starlink/",
+    "published": "2024-05-17",
+    "retrieved": "2026-12-16",
+    "locator": "Introduction",
+    "values": [
+      {
+        "quantity": "Radius of the area of one satellite at 550 km and 25 degrees",
+        "value": 940,
+        "unit": "km",
+        "kind": "physical calculation",
+        "note": "Ours: 940.5 km"
+      },
+      {
+        "quantity": "Least number of satellites at 550 km",
+        "value": 500,
+        "unit": "satellites",
+        "kind": "physical calculation",
+        "note": "Stated without a proof"
+      }
+    ],
+    "definition": "Geometry of one shell.",
+    "license": "Not stated; facts quoted with a link only",
+    "redistributable": false,
+    "limitations": [
+      "A blog of a regional registry, not peer-reviewed."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "esa-types-of-orbits",
+    "title": "Types of orbits",
+    "publisher": "European Space Agency",
+    "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
+    "published": "2020-03-30",
+    "retrieved": "2026-12-16",
+    "locator": "Geostationary orbit; Low Earth orbit; Medium Earth orbit; Polar orbit",
+    "values": [
+      {
+        "quantity": "Geostationary orbit: height, speed, time for one turn",
+        "value": [
+          35786,
+          3,
+          "23 h 56 min 4 s"
+        ],
+        "unit": "km, km/s",
+        "kind": "physical calculation",
+        "note": ""
+      },
+      {
+        "quantity": "Upper limit of low Earth orbit",
+        "value": 2000,
+        "unit": "km",
+        "kind": "definition",
+        "note": "\"considered to be under altitudes of 2000 km\""
+      }
+    ],
+    "definition": "Medium orbits: everything \"between LEO ... and GEO\".",
+    "license": "ESA standard terms; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "Marked as archive content."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "cfr-47-2-1",
+    "title": "47 CFR 2.1, Terms and definitions (with the definitions of the ITU Radio Regulations)",
+    "publisher": "US Federal Communications Commission; text at the Legal Information Institute, Cornell",
+    "url": "https://www.law.cornell.edu/cfr/text/47/2.1",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Geosynchronous satellite; geostationary satellite; inclination; altitude of the apogee or perigee",
+    "values": [],
+    "definition": "Geosynchronous: \"period of revolution is equal to the period of rotation of the Earth about its axis\". Geostationary: geosynchronous with a \"circular and direct orbit\" in \"the plane of the Earth's equator\", so that it \"remains fixed relative to the Earth\". Altitude counts from \"a specified reference surface\".",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "Definitions marked (RR) are those of the Radio Regulations."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "gps-gov-space-segment",
+    "title": "Space Segment",
+    "publisher": "GPS.gov, US government",
+    "url": "https://www.gps.gov/space-segment",
+    "published": "no date; last dated statement July 2023",
+    "retrieved": "2026-12-16",
+    "locator": "First paragraphs",
+    "values": [
+      {
+        "quantity": "Height",
+        "value": 20200,
+        "unit": "km",
+        "kind": "published hardware specification",
+        "note": "\"approximately\""
+      },
+      {
+        "quantity": "Planes and slots per plane",
+        "value": [
+          6,
+          4
+        ],
+        "unit": "planes, slots",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Turns a day",
+        "value": 2,
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "\"circles the Earth twice a day\""
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "Rounded."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "navipedia-gps-space-segment",
+    "title": "GPS Space Segment",
+    "publisher": "Navipedia, European Space Agency",
+    "url": "https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Orbits",
+    "values": [
+      {
+        "quantity": "Distance from the middle of the Earth",
+        "value": 26560,
+        "unit": "km",
+        "kind": "published hardware specification",
+        "note": "Height 20,200 km"
+      },
+      {
+        "quantity": "Time for one turn",
+        "value": "11 h 58 min 2 s",
+        "unit": "",
+        "kind": "published hardware specification",
+        "note": "Half a sidereal day"
+      },
+      {
+        "quantity": "Inclination",
+        "value": 55,
+        "unit": "degrees",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "ESA; facts quoted",
+    "redistributable": false,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nasa-iss-reference",
+    "title": "International Space Station",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/reference/international-space-station/",
+    "published": "2025-11-27",
+    "retrieved": "2026-12-16",
+    "locator": "Characteristics",
+    "values": [
+      {
+        "quantity": "Height, range",
+        "value": [
+          370,
+          460
+        ],
+        "unit": "km",
+        "kind": "published hardware specification",
+        "note": ""
+      },
+      {
+        "quantity": "Inclination",
+        "value": 51.6,
+        "unit": "degrees",
+        "kind": "published hardware specification",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "The height changes with drag and with every push; the range is for all years."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nssdca-moon-fact-sheet",
+    "title": "Moon Fact Sheet",
+    "publisher": "NASA NSSDCA",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+    "published": "2024-01-11",
+    "retrieved": "2026-12-16",
+    "locator": "Orbital parameters",
+    "values": [
+      {
+        "quantity": "Semi-major axis of the orbit",
+        "value": 384400,
+        "unit": "km",
+        "kind": "observed",
+        "note": "From middle to middle; not a height above the surface"
+      },
+      {
+        "quantity": "Mean perigee and apogee",
+        "value": [
+          363300,
+          405500
+        ],
+        "unit": "km",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "nssdca-earth-fact-sheet",
+    "title": "Earth Fact Sheet",
+    "publisher": "NASA NSSDCA",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "published": "2024-11-15",
+    "retrieved": "2026-12-16",
+    "locator": "Bulk and orbital parameters",
+    "values": [
+      {
+        "quantity": "Mean radius and equatorial radius",
+        "value": [
+          6371.0,
+          6378.137
+        ],
+        "unit": "km",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Turn against the stars",
+        "value": 23.9345,
+        "unit": "h",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "GM",
+        "value": 398600,
+        "unit": "km³/s²",
+        "kind": "observed",
+        "note": ""
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "iers-useful-constants",
+    "title": "Useful Constants",
+    "publisher": "IERS Earth Orientation Centre, Paris Observatory",
+    "url": "https://hpiers.obspm.fr/eop-pc/models/constants.html",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Table",
+    "values": [
+      {
+        "quantity": "Geocentric gravitational constant",
+        "value": 398600441800000.0,
+        "unit": "m³/s²",
+        "kind": "observed",
+        "note": "Uncertainty 8 in the last digit"
+      },
+      {
+        "quantity": "Nominal angular velocity of the Earth",
+        "value": 7.2921151467064e-05,
+        "unit": "rad/s",
+        "kind": "observed",
+        "note": ""
+      },
+      {
+        "quantity": "Mean sidereal day",
+        "value": 86164.09053083288,
+        "unit": "s",
+        "kind": "observed",
+        "note": "Turn against the equinox: 7.2921159e-5 rad/s, the value in our code"
+      }
+    ],
+    "definition": "",
+    "license": "Not stated; facts quoted",
+    "redistributable": false,
+    "limitations": [
+      "The two turning rates differ by one part in ten million, 4 m over the ground in a day."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "usno-gast",
+    "title": "Computing Greenwich Apparent Sidereal Time",
+    "publisher": "US Naval Observatory",
+    "url": "https://aa.usno.navy.mil/faq/GAST",
+    "published": "read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Formulas for GMST",
+    "values": [
+      {
+        "quantity": "GMST at 0 h UT",
+        "value": "18.697375 + 24.065709824279 D",
+        "unit": "h",
+        "kind": "physical calculation",
+        "note": "D: days since 2000-01-01 12:00 UT"
+      }
+    ],
+    "definition": "",
+    "license": "Public domain (US government)",
+    "redistributable": true,
+    "limitations": [
+      "The short formula loses 0.1 s in a century."
+    ],
+    "verifiedBy": "read on page"
+  },
+  {
+    "id": "wikipedia-satellite-constellation",
+    "title": "Satellite constellation",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Satellite_constellation",
+    "published": "live article, read 2026-12-16",
+    "retrieved": "2026-12-16",
+    "locator": "Walker constellation",
+    "values": [],
+    "definition": "Notation i: t/p/f. \"the relative spacing between satellites in adjacent planes\" is f. Names the papers of J. G. Walker of 1970, 1977 and 1984.",
+    "license": "CC BY-SA 4.0",
+    "redistributable": true,
+    "limitations": [
+      "The reports of Walker themselves were not read: the archive refused the request."
+    ],
+    "verifiedBy": "read on page"
+  }
+]

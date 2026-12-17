@@ -89,6 +89,9 @@ describe('the numbers of the surroundings', () => {
 		expect(naturalAt(35_786_000)).toBe(0);
 		expect(naturalAt(40_000)).toBe(1);
 		expect(naturalAt(5)).toBe(1);
+		// Where the land has a picture of its own, the map comes later.
+		expect(naturalAt(100_000, 110_000)).toBe(1);
+		expect(naturalAt(600_000, 110_000)).toBe(0);
 		let before = 1;
 		for (let h = 40_000; h < 600_000; h *= 1.05) {
 			const k = naturalAt(h);

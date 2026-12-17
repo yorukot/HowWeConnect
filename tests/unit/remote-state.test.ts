@@ -108,7 +108,7 @@ describe('signals', () => {
 
 	it('slide along a course over a short piece', () => {
 		const now = at(withSignal(remoteSignal('first', 0.5)), withSignal(remoteSignal('first', 0.54)), 0.5);
-		expect(now.signals[0]).toEqual({ on: 'first', at: 0.52, glow: 1, trail: 0 });
+		expect(now.signals[0]).toEqual({ on: 'first', at: 0.52, glow: 1, trail: 0, from: 0 });
 	});
 
 	it('fade out before they appear on another course, and never leap', () => {

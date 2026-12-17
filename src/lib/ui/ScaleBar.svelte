@@ -3,14 +3,25 @@
 	import { type LiveFeed, useTranslator } from './context';
 	import Icon from './Icon.svelte';
 
-	const { feed, tour, buttons }: { feed: LiveFeed; tour: Experience; buttons: boolean } = $props();
+	const {
+		feed,
+		tour,
+		buttons,
+		part
+	}: { feed: LiveFeed; tour: Experience; buttons: boolean; part: string | null } = $props();
 	const t = useTranslator();
 	let bar: HTMLElement | undefined = $state();
 	let text: HTMLElement | undefined = $state();
+	/** Metres in a pixel between which coasts, streets or cables from OpenStreetMap can be seen. */
+	const MAP = [1.5, 40_000] as const;
+	let onMap = $state(false);
 
 	$effect(() =>
-		feed.read(({ metresPerPixel }) => {
+		feed.read(({ metresPerPixel, earth }) => {
 			if (!bar || !text) return;
+			onMap = earth && metresPerPixel > MAP[0] && metresPerPixel < MAP[1];
+			bar.parentElement!.style.visibility = metresPerPixel > 0 ? '' : 'hidden';
+			if (!(metresPerPixel > 0)) return;
 			// The longest 1–2–5 length that fits in the space.
 			const room = metresPerPixel * 118;
 			const decade = 10 ** Math.floor(Math.log10(room));
@@ -22,6 +33,20 @@
 	);
 </script>
 
+<!-- The licence asks for this beside the map. It leaves after a while; the notes have all credits. -->
+{#if onMap}
+	{#key part}
+		<a
+			class="credit"
+			class:up={buttons}
+			href="https://www.openstreetmap.org/copyright"
+			target="_blank"
+			rel="noopener"
+		>
+			{t.ui('scale.credit')}
+		</a>
+	{/key}
+{/if}
 <div class="scale">
 	{#if buttons}
 		<button onclick={() => tour.zoom(0.45)} aria-label={t.ui('explore.zoomOut')}>
@@ -54,6 +79,36 @@
 		font: 400 12px/1 var(--mono);
 		color: var(--ink-2);
 	}
+	.credit {
+		position: absolute;
+		inset-inline-end: var(--edge-r);
+		bottom: calc(var(--edge-b) + 38px);
+		/* As high as a finger needs; most of it above, where nothing else is. */
+		padding-block: 22px 6px;
+		font-size: 11.5px;
+		line-height: 1.4;
+		color: var(--ink-2);
+		text-decoration: none;
+		text-shadow: 0 0 5px var(--paper);
+		animation: leave 10s forwards;
+	}
+	.credit:hover {
+		color: var(--data);
+	}
+	.credit:focus-visible {
+		opacity: 1;
+	}
+	@keyframes leave {
+		0%,
+		92% {
+			opacity: 1;
+			visibility: visible;
+		}
+		100% {
+			opacity: 0;
+			visibility: hidden;
+		}
+	}
 	i {
 		display: block;
 		height: 5px;
@@ -74,9 +129,29 @@
 		margin-inline: 4px;
 		justify-items: center;
 	}
+	/* The line of the parts is as wide as the window there. */
+	/* In the tour, above the line of its parts, which can reach this corner at any width. */
+	.credit:not(.up) {
+		bottom: calc(var(--edge-b) + 68px);
+	}
+	@media (pointer: coarse) {
+		.credit:not(.up) {
+			bottom: calc(var(--edge-b) + 80px);
+		}
+	}
 	@media (max-width: 700px) {
 		button {
 			display: none;
+		}
+		/* Never in the way of a finger. */
+		.credit {
+			pointer-events: none;
+		}
+		.credit.up {
+			bottom: calc(var(--edge-b) + 82px);
+		}
+		.scale:has(button) {
+			bottom: calc(var(--edge-b) + 42px);
 		}
 		.measure {
 			width: 70px;

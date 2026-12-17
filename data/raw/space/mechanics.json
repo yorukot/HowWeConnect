@@ -460,5 +460,112 @@
 			"satellites": 12,
 			"mbit_s": 38332.0
 		}
-	]
+	],
+	"published": {
+		"note": "Heights as published or worked out from published elements. above: what the height counts from. None of the keys below is written by calculate_coverage.py.",
+		"records": [
+			{
+				"id": "station",
+				"height_km": 417.1,
+				"above": "equatorial radius",
+				"date": "2026-12-16",
+				"kind": "derived by us",
+				"source": "own-heights-2026-12-16",
+				"show": "about 420 km"
+			},
+			{
+				"id": "station-range",
+				"height_km": [
+					370,
+					460
+				],
+				"above": "not stated",
+				"date": "2025-11-27",
+				"kind": "published hardware specification",
+				"source": "nasa-iss-reference"
+			},
+			{
+				"id": "starlink-median",
+				"height_km": 465.5,
+				"above": "equatorial radius",
+				"date": "2026-12-16",
+				"kind": "derived by us",
+				"source": "own-heights-2026-12-16",
+				"show": "about 470 km; most between 460 and 485 km"
+			},
+			{
+				"id": "starlink-largest-shell",
+				"height_km": 462.7,
+				"above": "equatorial radius (inferred)",
+				"inclination_deg": 53.2,
+				"date": "2026-12-14",
+				"kind": "observed",
+				"source": "mcdowell-constellations-2026-12-14"
+			},
+			{
+				"id": "starlink-licensed",
+				"height_km": 480,
+				"above": "not stated",
+				"inclination_deg": 53,
+				"date": "2026-01-09",
+				"kind": "regulatory document",
+				"source": "fcc-26-36"
+			},
+			{
+				"id": "starlink-former",
+				"height_km": 550,
+				"above": "not stated",
+				"inclination_deg": 53,
+				"date": "2021-04-27",
+				"kind": "regulatory document",
+				"source": "fcc-21-48",
+				"show": "no longer"
+			},
+			{
+				"id": "oneweb",
+				"height_km": 1197.8,
+				"above": "equatorial radius",
+				"inclination_deg": 87.9,
+				"date": "2026-12-16",
+				"kind": "derived by us",
+				"source": "own-heights-2026-12-16",
+				"show": "about 1,200 km"
+			},
+			{
+				"id": "gps",
+				"height_km": 20200,
+				"above": "not stated",
+				"date": "read 2026-12-16",
+				"kind": "published hardware specification",
+				"source": "gps-gov-space-segment",
+				"show": "about 20,200 km"
+			},
+			{
+				"id": "gps-radius",
+				"radius_km": 26560,
+				"above": "middle of the Earth",
+				"date": "read 2026-12-16",
+				"kind": "published hardware specification",
+				"source": "navipedia-gps-space-segment"
+			},
+			{
+				"id": "geostationary",
+				"height_km": 35786,
+				"above": "equator",
+				"date": "2020-03-30",
+				"kind": "physical calculation",
+				"source": "esa-types-of-orbits",
+				"show": "35,786 km"
+			},
+			{
+				"id": "moon",
+				"radius_km": 384400,
+				"above": "middle of the Earth",
+				"date": "2024-01-11",
+				"kind": "observed",
+				"source": "nssdca-moon-fact-sheet",
+				"show": "384,400 km from the middle of the Earth"
+			}
+		]
+	}
 }

@@ -1,0 +1,329 @@
+[
+ {
+  "id": "ookla-open-data-2026q3-fixed",
+  "title": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps: fixed tiles, 2026 Q3 (shapefile)",
+  "publisher": "Ookla, LLC, on the Registry of Open Data on AWS",
+  "url": "https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.zip",
+  "published": "2026-10-09",
+  "retrieved": "2026-12-17",
+  "locator": "Table gps_fixed_tiles.dbf in the zip: columns tile_x, tile_y, avg_d_kbps, avg_u_kbps, avg_lat_ms, tests, devices; all 6,640,362 records. Published date: LastModified of the object in the bucket listing.",
+  "values": [
+   {
+    "quantity": "Tiles, world",
+    "value": 6640362,
+    "unit": "tiles",
+    "note": "Zoom 16, about 610 m at the equator"
+   },
+   {
+    "quantity": "Tests, world",
+    "value": 104953622,
+    "unit": "tests",
+    "note": "Sum of the tests column"
+   },
+   {
+    "quantity": "Mean download of all tests, world",
+    "value": 241.95,
+    "unit": "Mbps",
+    "note": "Calculated: sum(avg_d_kbps x tests) / sum(tests) / 1000. Weighted by where people test, not by population: the United States alone has 15 percent of the tests."
+   },
+   {
+    "quantity": "Median over 205 countries of the country mean download",
+    "value": 160.99,
+    "unit": "Mbps",
+    "note": "Calculated; countries with at least 1,000 tests that the release covers"
+   },
+   {
+    "quantity": "Mean upload of all tests, world",
+    "value": 144.49,
+    "unit": "Mbps",
+    "note": "Calculated as above"
+   },
+   {
+    "quantity": "Mean idle latency of all tests, world",
+    "value": 14.2,
+    "unit": "ms",
+    "note": "Calculated as above; latency to the test server"
+   },
+   {
+    "quantity": "Taiwan, mean download of 1,495,762 tests",
+    "value": 260.4,
+    "unit": "Mbps",
+    "note": "Calculated; test-weighted median of tile means 264.62 Mbps"
+   },
+   {
+    "quantity": "Taiwan, mean upload",
+    "value": 176.17,
+    "unit": "Mbps",
+    "note": "Calculated"
+   },
+   {
+    "quantity": "Taiwan, mean idle latency",
+    "value": 6.4,
+    "unit": "ms",
+    "note": "Calculated"
+   }
+  ],
+  "definition": "README: 'avg_d_kbps: The average download speed of all tests performed in the tile, represented in kilobits per second.' 'performance_fixed_tiles - Tiles containing tests taken from mobile devices with GPS-quality location and a non-cellular connection type (e.g. WiFi, ethernet).' So 'fixed' here means a phone or tablet on Wi-Fi, not a computer on a cable.",
+  "licence": "README, section License: 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)'. Suggested attribution: 'Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps was accessed on [DAY MONTH YEAR] from AWS. Based on [LICENSEE'S] analysis of Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps for [DATA TIME PERIOD]. Ookla trademarks used under license and reprinted with permission.'",
+  "redistributable": true,
+  "period": "2026-07-01 to 2026-09-30",
+  "scope": "World. Tests in the Speedtest apps for Android and iOS that have a GPS-quality location and a non-cellular connection. 233 countries have tiles; Cuba, North Korea, Iran, Russia, Belarus and Syria have only border tiles or none.",
+  "kind": "measured",
+  "verified": "Bucket listed and file downloaded; every record read by scripts/part-08/prepare_performance.py; schema checked against the README (ookla-open-data-readme). File deleted after aggregation; fetch again with --fetch.",
+  "limitations": [
+   "People who chose to run a test in the app. Not a sample of residents.",
+   "Only app tests with GPS-quality location: no web or desktop tests. A phone on Wi-Fi measures the Wi-Fi as well as the line, so fast plans can be under-measured.",
+   "By the definition, a phone on Wi-Fi behind a 4G or 5G home router or hotspot counts as fixed. In countries with little wired broadband, fixed and mobile can overlap.",
+   "Tiles give the mean of their tests, not the distribution. The median of all tests cannot be computed.",
+   "Tests are not people: one device can test many times (3.35 tests per device and tile on average).",
+   "Data may be re-aggregated to honour data subject requests, so a later download can differ slightly.",
+   "README, 2026-04-16: 'supported regions have been updated. Users may notice that certain geographic areas are no longer available in the current data set.' No country is named."
+  ],
+  "sha256": "bbfe3e6ea3e13649ea920cb479930efbd11e4e2bda85de5f514b9303ecb06a21",
+  "license": "CC BY-NC-SA 4.0",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "ookla-open-data-2026q3-mobile",
+  "title": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps: mobile tiles, 2026 Q3 (shapefile)",
+  "publisher": "Ookla, LLC, on the Registry of Open Data on AWS",
+  "url": "https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=mobile/year=2026/quarter=3/2026-07-01_performance_mobile_tiles.zip",
+  "published": "2026-10-09",
+  "retrieved": "2026-12-17",
+  "locator": "Table gps_mobile_tiles.dbf in the zip, same columns as the fixed file; all 3,477,926 records",
+  "values": [
+   {
+    "quantity": "Tiles, world",
+    "value": 3477926,
+    "unit": "tiles",
+    "note": ""
+   },
+   {
+    "quantity": "Tests, world",
+    "value": 21003048,
+    "unit": "tests",
+    "note": ""
+   },
+   {
+    "quantity": "Mean download of all tests, world",
+    "value": 142.48,
+    "unit": "Mbps",
+    "note": "Calculated as for the fixed file"
+   },
+   {
+    "quantity": "Median over 164 countries of the country mean download",
+    "value": 108.42,
+    "unit": "Mbps",
+    "note": "Calculated; countries with at least 1,000 tests that the release covers"
+   },
+   {
+    "quantity": "Mean upload of all tests, world",
+    "value": 22.45,
+    "unit": "Mbps",
+    "note": "Calculated"
+   },
+   {
+    "quantity": "Mean idle latency of all tests, world",
+    "value": 32.9,
+    "unit": "ms",
+    "note": "Calculated"
+   },
+   {
+    "quantity": "Taiwan, mean download of 360,593 tests",
+    "value": 152.28,
+    "unit": "Mbps",
+    "note": "Calculated; test-weighted median of tile means 148.2 Mbps"
+   },
+   {
+    "quantity": "Taiwan, mean upload",
+    "value": 27.14,
+    "unit": "Mbps",
+    "note": "Calculated"
+   },
+   {
+    "quantity": "Taiwan, mean idle latency",
+    "value": 21.8,
+    "unit": "ms",
+    "note": "Calculated"
+   }
+  ],
+  "definition": "README: 'performance_mobile_tiles - Tiles containing tests taken from mobile devices with GPS-quality location and a cellular connection type (e.g. 4G LTE, 5G NR).'",
+  "licence": "CC BY-NC-SA 4.0, as ookla-open-data-2026q3-fixed",
+  "redistributable": true,
+  "period": "2026-07-01 to 2026-09-30",
+  "scope": "World. App tests over a cellular connection with GPS-quality location. 231 countries have tiles; 164 have at least 1,000 tests.",
+  "kind": "measured",
+  "verified": "As ookla-open-data-2026q3-fixed",
+  "limitations": [
+   "As ookla-open-data-2026q3-fixed, apart from the Wi-Fi points.",
+   "Five times fewer tests than fixed: 62 countries have fewer than 1,000 mobile tests.",
+   "Mobile results depend on the phone (5G or not), the place and the hour, more than fixed results do."
+  ],
+  "sha256": "2cf5774df52c0407e60fa0ce34ebad3f57b54d0b412f33635f19445408c74826",
+  "license": "CC BY-NC-SA 4.0",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "ookla-open-data-readme",
+  "title": "Ookla Open Data, README of the repository teamookla/ookla-open-data (commit 71a1575a5b)",
+  "publisher": "Ookla, LLC",
+  "url": "https://github.com/teamookla/ookla-open-data",
+  "published": "2026-04-16",
+  "retrieved": "2026-12-17",
+  "locator": "Sections Tiles, Tile Attributes, Layers, Data Subject Access Requests, License, Suggested Attribution, Change log",
+  "values": [
+   {
+    "quantity": "Tile size at the equator",
+    "value": 610.8,
+    "unit": "m",
+    "note": "Web mercator zoom level 16"
+   }
+  ],
+  "definition": "'Download speed, upload speed, and latency are collected via the Speedtest by Ookla applications for Android and iOS and averaged for each tile. Measurements are filtered to results containing GPS-quality location accuracy.'",
+  "licence": "The data: CC BY-NC-SA 4.0. The README text itself is quoted with a link only.",
+  "redistributable": false,
+  "period": "Describes the series from 2019 Q1",
+  "scope": "Method of the tiles",
+  "kind": "measured",
+  "verified": "Read in the downloaded README (sha256 below) and through a fetch tool; commit date from the GitHub API. The README still names Q1 2026 as the latest quarter and says loaded latency is in Parquet only; the 2026 Q3 shapefile has Q3 data and loaded-latency columns.",
+  "limitations": [
+   "No minimum number of tests per tile is stated.",
+   "No list of the regions removed on 2026-04-16."
+  ],
+  "sha256": "551ee9d499b3c7e40a6779d60ffb68bcf27942056b819f18a8ee0e55e442465f",
+  "license": "Data CC BY-NC-SA 4.0; README quoted with a link",
+  "verifiedBy": "read in the README"
+ },
+ {
+  "id": "mlab-monthly-stats-2026q3",
+  "title": "M-Lab Monthly Stats: NDT downloads and uploads by country, July, August and September 2026",
+  "publisher": "Measurement Lab (M-Lab)",
+  "url": "https://measurementlab.net/data/stats",
+  "published": "2026-10-21",
+  "retrieved": "2026-12-17",
+  "locator": "Files cache/v1/<month>/{downloads,uploads}_by_country/data.parquet under https://storage.googleapis.com/mlab-sandbox-iqb-us-central1/ as linked from the page; columns country_code, sample_count, download_pN, upload_pN, latency_pN. Published: query_start_time in stats.json of the September downloads file. Column meanings: https://kb.mlab-sandbox.measurementlab.net/monthly-stats-dataset/. Licence: https://www.measurementlab.net/data",
+  "values": [
+   {
+    "quantity": "Taiwan, median NDT download, July / August / September 2026",
+    "value": 90.24,
+    "unit": "Mbps",
+    "note": "91.54 and 89.18 in August and September; 133,056, 118,949 and 123,751 tests"
+   },
+   {
+    "quantity": "United States, median NDT download, September 2026",
+    "value": 131.4,
+    "unit": "Mbps",
+    "note": "19,411,846 tests"
+   },
+   {
+    "quantity": "India, median NDT download, September 2026",
+    "value": 30.51,
+    "unit": "Mbps",
+    "note": "27,753,048 tests"
+   },
+   {
+    "quantity": "Countries in each monthly file",
+    "value": 243,
+    "unit": "countries",
+    "note": "Some with very few tests"
+   }
+  ],
+  "definition": "Data catalog: 'NDT is a single-stream performance measurement of a connection's capacity for bulk transport.' Knowledge base: 'download_pN: Nth percentile download speed in Mbit/s', 'sample_count: Number of NDT tests that contributed to this row', computed from the NDT7 dataset. Fixed and mobile connections are not separated.",
+  "licence": "Data catalog: 'All data collected by M-Lab tests are available to the public without restriction under a No Rights Reserved Creative Commons Zero Waiver.' Enriched datasets, Monthly Stats among them: 'released under CC0 1.0 Universal with no restrictions on use.'",
+  "redistributable": true,
+  "period": "2026-07-01 to 2026-09-30, one file per month",
+  "scope": "World, 243 countries and territories; NDT7 tests from any client and connection",
+  "kind": "measured",
+  "verified": "Six Parquet files downloaded without an account, kept in data/raw/part-08/performance/mlab/, decoded by scripts/part-08/prepare_mlab_stats.py with its own reader; p25 <= p50 <= p75 holds in every download and upload row. Licence read on the data catalog page through a fetch tool.",
+  "limitations": [
+   "Knowledge base: 'NDT tests are opt-in and typically run by users who suspect a problem or are doing research', a 'non-representative sample'.",
+   "One TCP stream gives lower values than Ookla's several streams; across 155 countries the Ookla fixed mean is a median 4.5 times the NDT median.",
+   "The latency columns run the other way round (p25 above p75); only their median is used.",
+   "Medians of single months cannot be combined into a median of the quarter."
+  ],
+  "sha256": {
+   "downloads_by_country-2026-07.parquet": "9f716ed5ed075cb381ddf8d262c40429a4462e864e28219b0998da54066c3b07",
+   "downloads_by_country-2026-08.parquet": "44ec2b91f7941df5724b4f1d4e6419c1c3a21f818470df5b6b1bebae1ceb314f",
+   "downloads_by_country-2026-09.parquet": "db1315cc49210abd2e0a03d4f9f8b112154339cdea5916822b236c43e4926e0c",
+   "uploads_by_country-2026-07.parquet": "071e35b408a2e10c6d0951dc7b9ccc9c39a7695749c96208df5deb7b667851a4",
+   "uploads_by_country-2026-08.parquet": "f899683c2e3dabaf5a17b51efbf7e03643ff5090cc48201eb30ff3930c1a4131",
+   "uploads_by_country-2026-09.parquet": "c77b6b6ad74ab5e4f284c82c4fc55116ae6431c5a3278ee1b795da32f89bcc32"
+  },
+  "license": "CC0 1.0",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "macmillan-2023-ookla-ndt7",
+  "title": "A Comparative Analysis of Ookla Speedtest and Measurement Labs Network Diagnostic Test (NDT7)",
+  "publisher": "Kyle MacMillan, Tarun Mangla, James Saxon, Nicole P. Marwell, Nick Feamster; Proceedings of the ACM on Measurement and Analysis of Computing Systems (doi 10.1145/3579448); arXiv:2205.12376",
+  "url": "https://arxiv.org/abs/2205.12376",
+  "published": "2023-01-25",
+  "retrieved": "2026-12-17",
+  "locator": "Abstract (arXiv version 2 of 25 January 2023)",
+  "values": [
+   {
+    "quantity": "Paired Ookla and NDT7 measurements",
+    "value": 80000,
+    "unit": "pairs",
+    "note": "'more than 80,000 pairs ... across nine months and 126 households'"
+   }
+  ],
+  "definition": "'Ookla and NDT7 report similar speeds under most in-lab conditions, with the exception of networks that experience high latency, where Ookla consistently reports higher throughput.' Field data showed 'high variability in NDT7 test results and systematically under-performing servers in the Ookla network.'",
+  "licence": "CC BY 4.0 (arXiv abstract page)",
+  "redistributable": true,
+  "period": "Nine months of paired tests, published 2022 to 2023",
+  "scope": "126 households (abstract); the paper was not read beyond the abstract",
+  "kind": "measured",
+  "verified": "Abstract read through the arXiv API; licence and DOI seen on the abstract page through a fetch tool",
+  "limitations": [
+   "Households in one country; says why the tools differ, not by how much in other countries."
+  ],
+  "license": "CC BY 4.0",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "cf-yir2026-performance-method",
+  "title": "Cloudflare Radar 2026 Year in Review: method of the speed-test comparisons",
+  "publisher": "Cloudflare Radar",
+  "url": "https://radar.cloudflare.com/year-in-review/2026",
+  "published": "2026-12-16",
+  "retrieved": "2026-12-17",
+  "locator": "Methodology of 'Networks that gained ground' and 'Starlink deep dive', Performance",
+  "values": [],
+  "definition": "'Each test gives download and upload speed (90th percentile of its samples), idle latency (median)'; per network 'the trimean, (p25 + 2×median + p75) / 4'; window 'Sep 2 – Nov 30, 2026'. Values are given for chosen networks, not for every country, and are not split into fixed and mobile.",
+  "licence": "CC BY 4.0 named in the page metadata; data files of the page were taken as CC BY-NC 4.0 in Part 07 (cf-yir2026-starlink)",
+  "redistributable": true,
+  "period": "2026-09-02 to 2026-11-30",
+  "scope": "Selected networks in selected countries",
+  "kind": "measured",
+  "verified": "Read on page through a fetch tool. The Radar API, which has country values, needs a token and was not used.",
+  "limitations": [
+   "No country table for all countries; cannot colour a globe.",
+   "The page itself says: 'Results depend on the user's device, Wi-Fi and distance to the Cloudflare server, not only on the network.'"
+  ],
+  "license": "CC BY 4.0 (page metadata); data files taken as CC BY-NC 4.0",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "speedtest-global-index",
+  "title": "Speedtest Global Index",
+  "publisher": "Ookla, LLC",
+  "url": "https://www.speedtest.net/global-index",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Not read",
+  "values": [],
+  "definition": "Not confirmed: the page could not be read.",
+  "licence": "Not read. The terms of the site could not be opened either.",
+  "redistributable": false,
+  "period": "Monthly",
+  "scope": "Not confirmed",
+  "kind": "measured",
+  "verified": "Not verified: one request answered HTTP 403 with a robot check ('Just a moment...'); the site was not requested again, per the network rules. Copies on other domains were not used.",
+  "limitations": [
+   "No value of this index may be used in Part 08: none could be checked, and its terms are unknown."
+  ],
+  "license": "Not read; not used",
+  "verifiedBy": "not verified"
+ }
+]

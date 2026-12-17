@@ -1,0 +1,464 @@
+[
+ {
+  "id": "itu-ff2026-internet-use-chapters",
+  "title": "Facts and Figures 2026: Internet use; Internet use in urban and rural areas; Data availability; Methodology (online chapters)",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/",
+  "published": "2026-11-03",
+  "retrieved": "2026-12-17",
+  "locator": "Chapters ff26-internet-use, ff26-internet-use-in-urban-and-rural-areas, ff26-data-availability, ff26-methodology (same folder); the statistics home page https://www.itu.int/en/ITU-D/Statistics/Pages/stat/default.aspx repeats the first paragraph",
+  "values": [
+   {
+    "quantity": "Share of the world's population online, 2026",
+    "value": 76,
+    "unit": "percent",
+    "note": "\"compared with 74 per cent in 2025\""
+   },
+   {
+    "quantity": "People online, 2026",
+    "value": 6.3,
+    "unit": "billion",
+    "note": "\"up from 6.1 billion last year\""
+   },
+   {
+    "quantity": "People offline, 2026",
+    "value": 2,
+    "unit": "billion",
+    "note": "\"2 billion people remain offline\""
+   },
+   {
+    "quantity": "Year-on-year growth of people online, 2026",
+    "value": 3,
+    "unit": "percent",
+    "note": "up from 2.5 per cent"
+   },
+   {
+    "quantity": "High-income and low-income countries, 2026",
+    "value": "93 and 32",
+    "unit": "percent of the population",
+    "note": ""
+   },
+   {
+    "quantity": "LDCs and LLDCs, 2026",
+    "value": "41 and 43",
+    "unit": "percent of the population",
+    "note": "Growth in 2026 estimated at 8.7 and 6.5 per cent"
+   },
+   {
+    "quantity": "Urban and rural, world, 2026",
+    "value": "82 and 63",
+    "unit": "percent of the population",
+    "note": "Ratio 1.3, from 1.4 in 2023; Africa 2.2 (3.1 in 2023); low-income countries 41 and 17, ratio 2.5 (3.8 in 2023)"
+   },
+   {
+    "quantity": "Economies with official data on Internet use for 2023 or later",
+    "value": 48,
+    "unit": "percent of economies",
+    "note": "\"Fewer than half of economies have reported data on Internet use (48 per cent)\""
+   },
+   {
+    "quantity": "Universal Internet use, by ITU convention",
+    "value": 95,
+    "unit": "percent of the population or more",
+    "note": "Footnote 2 of the Internet use chapter"
+   }
+  ],
+  "definition": "Individuals who used the Internet from any location in the last three months (itu-hh-manual-2020).",
+  "licence": "Page footer \"©ITU 2026 All right reserved.\" The PDF of the same report (itu-ff2026-internet-use) is CC BY-NC-SA 3.0 IGO. Numbers are cited as facts with the source.",
+  "period": "2023-2026; 2026 values are nowcasts",
+  "scope": "World, ITU regions, World Bank income groups (July 2026), LDCs, LLDCs, SIDS",
+  "kind": "estimated",
+  "verified": "Read on the pages on 2026-12-17; the numbers agree with the workbook itu-aggregates-nov-2026-people (6303.6 million, 76.3 percent) and the PDF record itu-ff2026-internet-use.",
+  "limitations": [
+   "Methodology chapter: missing values are modelled from mobile broadband subscriptions, affordability, GNI per capita and others; 2026 is a nowcast. No error range is given.",
+   "Methodology chapter: surveys rarely include children under five, so totals \"should be interpreted with caution\".",
+   "Methodology chapter: the 2026 urban and rural split uses UN DESA's new classification into cities, towns and rural areas; the rural share of the world population fell sharply as a result. Urban and rural values before and after are not comparable."
+  ],
+  "license": "© ITU (web page); report PDF CC BY-NC-SA 3.0 IGO; facts cited",
+  "verifiedBy": "read on page",
+  "redistributable": false
+ },
+ {
+  "id": "un-sdg-internet-use",
+  "title": "SDG Global Database, series IT_USE_ii99 \"Proportion of individuals using the Internet (%)\", indicator 17.8.1",
+  "publisher": "United Nations Statistics Division; custodian agency ITU",
+  "url": "https://unstats.un.org/sdgapi/v1/sdg/Series/Data?seriesCode=IT_USE_ii99&pageSize=20000",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "All 9,005 rows; attribute Nature (C country data, E estimated, N non-relevant for aggregates), fields source and footnotes. File: .work/part-08/adoption/un-sdg/IT_USE_ii99.json, SHA-256 9671d63229730daf...",
+  "values": [
+   {
+    "quantity": "Country-years, both sexes, economies, 2000-2025",
+    "value": 5095,
+    "unit": "values",
+    "note": "2,490 marked C (country data), 2,605 marked E (estimate; source mostly \"ITU estimate.\")"
+   },
+   {
+    "quantity": "Values of 2024 that match the World Bank: country data / ITU estimate",
+    "value": "71 / 112",
+    "unit": "economies",
+    "note": "Counted by fetch_adoption.py"
+   },
+   {
+    "quantity": "Economies whose latest value is country data of 2023 or later",
+    "value": 88,
+    "unit": "economies",
+    "note": "70.1 percent of the world's people in 2026 (WPP); ITU says 48 percent of economies have reported data for 2023 or later"
+   },
+   {
+    "quantity": "Values that match the World Bank release of 2026-11-11",
+    "value": "4,892 of 4,894",
+    "unit": "country-years",
+    "note": "Within 0.05 points; differ: Belarus 2015 (62.2 vs 67.3), Tunisia 2024 (76.5 vs 70.0)"
+   },
+   {
+    "quantity": "Taiwan (M49 158, \"Other non-specified areas in Eastern Asia\"), 2024",
+    "value": 96.7,
+    "unit": "percent",
+    "note": "Source field: National Communications Commission; footnote \"Aged 16 and older\". Not in the World Bank's list."
+   }
+  ],
+  "definition": "Same indicator as worldbank-internet-users (ITU's individuals using the Internet).",
+  "licence": "No licence on the API. The SDG site links to the United Nations Terms of Use (https://www.un.org/en/about-us/terms-of-use): \"for the User's personal, non-commercial use, without any right to resell or redistribute them or to compile or create derivative works therefrom\". Not shipped: the per-value flags and the values for Taiwan and 16 territories stay in .work/part-08/adoption/processed/country-year-with-un.csv.",
+  "period": "2000-2025",
+  "scope": "Economies (M49 codes) and UN regions",
+  "kind": "estimated",
+  "verified": "Downloaded; compared value by value with the World Bank release (see values).",
+  "limitations": [
+   "Nature E covers ITU's estimates and a few other estimates (Gallup World Poll, World Bank Findex).",
+   "Footnotes give the surveyed ages, which differ: 16-74 in Eurostat countries, 5+, 6+, 10+, 15+ and others elsewhere. ITU publishes them as shares of the whole population.",
+   "No values before 2000.",
+   "Kind per value: survey or administrative data of a country (measured) or an estimate of ITU; the field kind here is the more cautious of the two."
+  ],
+  "license": "UN terms of use: no redistribution, no derivative works",
+  "verifiedBy": "downloaded and parsed",
+  "redistributable": false
+ },
+ {
+  "id": "owid-internet-share",
+  "title": "Share of the population using the Internet (grapher CSV and metadata)",
+  "publisher": "Our World in Data; original data ITU via World Bank WDI",
+  "url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.csv?v=1&csvType=full&useColumnShortNames=true",
+  "published": "2026-07-27",
+  "retrieved": "2026-12-17",
+  "locator": "Column it_net_user_zs, years 1990-1999 used; metadata https://api.ourworldindata.org/v1/indicators/1294130.metadata.json (origin: WDI release 129 of 2026-07-15, accessed 2026-07-27)",
+  "values": [
+   {
+    "quantity": "Economies with a value for 1990",
+    "value": 208,
+    "unit": "economies",
+    "note": "189 of them 0, 19 above 0"
+   },
+   {
+    "quantity": "Economies with a value for 1991, 1995, 1999",
+    "value": "39, 138, 194",
+    "unit": "economies",
+    "note": ""
+   },
+   {
+    "quantity": "Values 2000-2025 equal to the World Bank release of 2026-11-11",
+    "value": "4,898 of 4,898",
+    "unit": "country-years",
+    "note": "So the older release is used only for 1990-1999"
+   }
+  ],
+  "definition": "IT.NET.USER.ZS: \"individuals who have used the Internet (from any location) in the last 3 months\".",
+  "licence": "OWID metadata of the origin: \"license\": {\"name\": \"CC BY 4.0\", \"url\": \"https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators\"}. OWID's own work is CC BY 4.0. Redistributable with attribution.",
+  "period": "1990-2025 (used: 1990-1999)",
+  "scope": "Economies; Kosovo under the code OWID_KOS",
+  "kind": "estimated",
+  "verified": "Downloaded; equal to the World Bank values wherever both exist.",
+  "limitations": [
+   "The 1990s values are not marked as survey or estimate anywhere we could read.",
+   "Values are given for today's borders back to 1990 (for example Eritrea and the successors of the Soviet Union); Serbia and Montenegro start in 2004, South Sudan in 2012.",
+   "Kind per value: survey or administrative data of a country (measured) or an estimate of ITU; the field kind here is the more cautious of the two."
+  ],
+  "license": "CC BY 4.0",
+  "verifiedBy": "downloaded and parsed",
+  "redistributable": true
+ },
+ {
+  "id": "un-wpp-2024-countries",
+  "title": "World Population Prospects 2024, demographic indicators, medium variant: total population of every country or area",
+  "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+  "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+  "published": "2024-07",
+  "retrieved": "2026-12-17",
+  "locator": "Rows with LocTypeName 'Country/Area', column TPopulation1July (thousands), years 1990-2026; notes in WPP2024_Locations_notes.csv. Same file as un-wpp-2024 (machines-connected.json), which uses only the world row.",
+  "values": [
+   {
+    "quantity": "Countries and areas",
+    "value": 237,
+    "unit": "locations",
+    "note": "Including Taiwan (ISO3 TWN), Kosovo (XKX), Western Sahara (ESH); their sum equals the world"
+   },
+   {
+    "quantity": "World population, 1 July 1990",
+    "value": 5327.8,
+    "unit": "million",
+    "note": "Sum of the countries"
+   },
+   {
+    "quantity": "World population, 1 July 2024",
+    "value": 8162.0,
+    "unit": "million",
+    "note": ""
+   },
+   {
+    "quantity": "World population, 1 July 2026",
+    "value": 8300.7,
+    "unit": "million",
+    "note": "Projection"
+   },
+   {
+    "quantity": "Sum over countries of the largest population between 1990 and 2026",
+    "value": 8368.7,
+    "unit": "million",
+    "note": "Calculated; the base of the point file"
+   }
+  ],
+  "definition": "De facto population on 1 July; estimates to 2023, medium-variant projections from 2024.",
+  "licence": "Footer of the download pages (assets/downloads.json): \"Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO: http://creativecommons.org/licenses/by/3.0/igo/\". Redistributable with attribution.",
+  "period": "1990-2026",
+  "scope": "237 countries and areas",
+  "kind": "estimated",
+  "verified": "Downloaded; the countries add up to the world row; compared with World Bank SP.POP.TOTL 2025 (216 economies).",
+  "limitations": [
+   "2024-2026 are projections made in 2024.",
+   "Borders and definitions differ from the World Bank: Moldova includes Transnistria (WPP 20.7 percent more than the World Bank in 2025), Serbia excludes Kosovo, China excludes Hong Kong, Macao and Taiwan, France excludes its overseas departments, Australia includes Christmas, Cocos and Norfolk Islands.",
+   "ITU's percentages imply a slightly smaller world (8,262 million in 2026)."
+  ],
+  "license": "CC BY 3.0 IGO",
+  "verifiedBy": "downloaded and parsed",
+  "redistributable": true
+ },
+ {
+  "id": "worldbank-country-metadata",
+  "title": "World Bank API: list of economies with region and income group",
+  "publisher": "World Bank",
+  "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Copy made by Part 07 at 01:31 the same day (.work/part-07/people/worldbank/countries.json); fields incomeLevel and region",
+  "values": [
+   {
+    "quantity": "Economies (without aggregates)",
+    "value": 217,
+    "unit": "economies",
+    "note": "High 86, upper middle 59, lower middle 47, low 25"
+   }
+  ],
+  "definition": "Income groups of the World Bank's fiscal year 2027 (released July 2026), the same as ITU's workbook uses.",
+  "licence": "CC BY 4.0, the default licence for datasets of the World Bank (https://datacatalog.worldbank.org/public-licenses).",
+  "period": "Classification of July 2026",
+  "scope": "217 economies",
+  "kind": "published-offer",
+  "verified": "Read from the file. The API did not answer on 2026-12-17 (no bytes in 90 s), so it was not asked again.",
+  "limitations": [
+   "Income group is today's for all years."
+  ],
+  "license": "CC BY 4.0",
+  "verifiedBy": "downloaded and parsed",
+  "redistributable": true
+ },
+ {
+  "id": "natural-earth-admin0-50m",
+  "title": "Natural Earth 1:50m Cultural Vectors, Admin 0 – Countries (GeoJSON)",
+  "publisher": "Natural Earth (repository nvkelso/natural-earth-vector)",
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Whole file, 3,083,490 bytes, SHA-256 3e458fc036ad0a66...; VERSION file of the repository: 5.2.0-pre. Kept unchanged as data/raw/part-08/geography/ne_50m_admin_0_countries.geojson.xz",
+  "values": [
+   {
+    "quantity": "Shapes",
+    "value": 242,
+    "unit": "shapes",
+    "note": "Somaliland, Northern Cyprus, Kosovo, Western Sahara, Siachen Glacier drawn apart"
+   }
+  ],
+  "definition": "De facto boundaries as drawn by Natural Earth.",
+  "licence": "Public domain (terms of use: https://www.naturalearthdata.com/about/terms-of-use/, recorded as natural-earth-vectors in geographic-data.json).",
+  "period": "Repository master on 2026-12-17",
+  "scope": "World",
+  "kind": "published-offer",
+  "verified": "Downloaded; codes compared with WPP and the World Bank in data/processed/part-08/geography/admin0-codes.csv",
+  "limitations": [
+   "The shape of France includes French Guiana, Guadeloupe, Martinique, Mayotte and Réunion, which WPP counts apart (2.3 million people); coloured by France's value.",
+   "ISO_A3 is -99 for France, Norway, Kosovo, Somaliland, Northern Cyprus; the codes of our tables are in admin0-codes.csv.",
+   "A border on the map is not a statement about sovereignty."
+  ],
+  "license": "Public domain",
+  "verifiedBy": "downloaded and parsed",
+  "redistributable": true
+ },
+ {
+  "id": "part08-adoption-interpolation",
+  "title": "Shares between two published values of an economy (How We Connect calculation)",
+  "publisher": "How We Connect",
+  "url": "scripts/part-08/fetch_adoption.py",
+  "published": "2026-12-17",
+  "retrieved": "2026-12-17",
+  "locator": "data/processed/part-08/adoption/country-year.csv, rows with flag 'interpolated'",
+  "values": [
+   {
+    "quantity": "Published country-years 1990-2025",
+    "value": 6224,
+    "unit": "values",
+    "note": "252 of them 0"
+   },
+   {
+    "quantity": "Interpolated country-years",
+    "value": 853,
+    "unit": "values",
+    "note": "575 of them in 1991-1994, between the published values of 1990 (mostly 0) and the next published value"
+   },
+   {
+    "quantity": "Missing country-years",
+    "value": 1491,
+    "unit": "values",
+    "note": "Before the first or after the last published value; never filled"
+   }
+  ],
+  "definition": "Linear in the share between the nearest published years before and after. No extrapolation.",
+  "licence": "Ours; derived from CC BY 4.0 data.",
+  "period": "1990-2025",
+  "scope": "238 economies",
+  "kind": "calculated",
+  "verified": "World sums agree with ITU's world estimates to 0.2 points in 2005-2015 (world-check.csv).",
+  "limitations": [
+   "Growth was not linear; in the early 1990s it was faster than exponential in some countries. Interpolated values are a smooth guess, not data."
+  ],
+  "license": "Ours (from CC BY 4.0 data)",
+  "verifiedBy": "calculated",
+  "redistributable": true
+ },
+ {
+  "id": "part08-present-calibration",
+  "title": "2025 and 2026 shares of economies moved to ITU's regional estimates (How We Connect calculation)",
+  "publisher": "How We Connect",
+  "url": "scripts/part-08/fetch_adoption.py",
+  "published": "2026-12-17",
+  "retrieved": "2026-12-17",
+  "locator": "data/processed/part-08/adoption/present.csv",
+  "values": [
+   {
+    "quantity": "Factor of the odds, 2026: Africa, Americas, Arab States, Asia-Pacific, CIS, Europe",
+    "value": "1.48, 1.10, 1.89, 1.32, 1.78, 1.23",
+    "unit": "factor",
+    "note": "1 means no change"
+   },
+   {
+    "quantity": "People online on the 2026 globe (WPP population, points of 10,000)",
+    "value": 6305.5,
+    "unit": "million",
+    "note": "ITU: 6,303.6 million"
+   }
+  ],
+  "definition": "Method of Part 07: each economy starts at its latest published share; within an ITU region all odds s/(1-s) are multiplied by one factor so that the region has ITU's share. Economies in none of the six regions keep their latest value.",
+  "licence": "Ours.",
+  "period": "2025, 2026",
+  "scope": "Economies of the six ITU regions",
+  "kind": "modelled",
+  "verified": "Each region equals ITU's share to 0.01 points by construction.",
+  "limitations": [
+   "Not a published value of any economy. Must not be shown or quoted per country.",
+   "Large factors where latest values are old (Arab States: Sudan 2017, Yemen 2019, Syria 2018)."
+  ],
+  "license": "Ours",
+  "verifiedBy": "calculated",
+  "redistributable": true
+ },
+ {
+  "id": "part08-population-points",
+  "title": "Humanity as points of about 10,000 people (How We Connect calculation)",
+  "publisher": "How We Connect",
+  "url": "scripts/part-08/prepare_population.py",
+  "published": "2026-12-17",
+  "retrieved": "2026-12-17",
+  "locator": ".work/part-08/population/people-10k.bin and people-100k.bin; numbers in data/processed/part-08/population/points.json",
+  "values": [
+   {
+    "quantity": "Points (all that exist in some year 1990-2026)",
+    "value": 836867,
+    "unit": "points",
+    "note": "830,066 exist in 2026, 532,777 in 1990"
+   },
+   {
+    "quantity": "File size, 6 bytes per point plus header",
+    "value": 5.08,
+    "unit": "MB",
+    "note": "2.85 MB with gzip -9, 2.53 MB with zstd -19"
+   },
+   {
+    "quantity": "Lighter file, about 100,000 people per point",
+    "value": 83680,
+    "unit": "points",
+    "note": "557 KB, 364 KB with gzip"
+   }
+  ],
+  "definition": "Settlements of geonames-cities500 weighted to the national totals of un-wpp-2024-countries (method of research/part-07/people.md); one point per stretch of Hilbert's curve within an economy.",
+  "licence": "Ours; derived from CC BY 4.0 (GeoNames), CC BY 3.0 IGO (WPP) and public domain (Natural Earth) data.",
+  "period": "Population 1990-2026; places as listed in December 2026",
+  "scope": "237 economies",
+  "kind": "illustrative",
+  "verified": "Checks in points.json: no point at sea; alive and online counts within 0.5 and 8 points of the exact numbers.",
+  "limitations": [
+   "Where people live is today's pattern for every year; only the national totals change.",
+   "A point's online or offline state says nothing about that place."
+  ],
+  "license": "Ours (from CC BY 4.0, CC BY 3.0 IGO and public-domain data)",
+  "verifiedBy": "calculated",
+  "redistributable": true
+ },
+ {
+  "id": "moda-digital-access-2025",
+  "title": "114年數位近用調查報告及摘要 (Digital access survey 2025: report and summary)",
+  "publisher": "Ministry of Digital Affairs (MODA), Taiwan",
+  "url": "https://moda.gov.tw/digital-affairs/digital-service/dv-survey/18672",
+  "published": "2026-01-13",
+  "retrieved": "2026-12-17",
+  "locator": "Summary PDF https://www-api.moda.gov.tw/File/Get/moda/zh-tw/cdwPJ6nenJuqfxN: PDF page 17 (printed 15), sentence on 90.3/90.0/89.9; PDF page 18 (printed 16), Figure 8 '臺灣12歲以上民眾不同時間範圍之上網率比較' (2020, 2022-2025). Full report https://www-api.moda.gov.tw/File/Get/moda/zh-tw/UtFPqDu90WXGz2h: survey design and 99.6% of ever-users online in the last three months. Copies in .work/part-08/verification/taiwan/",
+  "values": [
+   {
+    "quantity": "Used the Internet in the last three months, citizens aged 12 and older, 2025",
+    "value": 89.9,
+    "unit": "percent",
+    "note": "\"最近三個月的89.9%\"; ever used 90.3, last year 90.0"
+   },
+   {
+    "quantity": "Used the Internet in the last three months, 2024",
+    "value": 86.6,
+    "unit": "percent",
+    "note": "Figure 8 label; ever used 87.6 (the often quoted '87.6' is ever used, not three months)"
+   },
+   {
+    "quantity": "Used the Internet in the last three months, 2020 / 2022 / 2023",
+    "value": "86.0 / 86.7 / 85.6",
+    "unit": "percent",
+    "note": "Figure 8 labels; no survey in 2021 in this series"
+   },
+   {
+    "quantity": "Sample, 2025",
+    "value": 15142,
+    "unit": "interviews",
+    "note": "CATI, landline and mobile, 2025-05-19 to 2025-07-18, 22 counties and cities, margin ±0.8 points at 95%"
+   }
+  ],
+  "definition": "Share of nationals aged 12 and older who used the Internet (any device, any place) in the last three months. The report's headline '個人上網率' (90.3 in 2025) is ever used, although its indicator table defines the rate by the last three months.",
+  "licence": "MODA website declaration (https://moda.gov.tw/announcement/publicdeclare/951): 「數位發展部全球資訊網」刊載之所有資料與素材，其得受著作權保護之範圍，採「公眾領域貢獻宣告」（CC0 1.0）發布. The ever-used series 2004-2025 is also on data.gov.tw (dataset 151161, 政府資料開放授權條款-第1版).",
+  "license": "CC0 1.0",
+  "redistributable": true,
+  "period": "2020, 2022-2025 (2025: fieldwork 2025-05-19 to 2025-07-18)",
+  "scope": "Taiwan; nationals (本國籍人口) aged 12 and older living in its 22 counties and cities, reached by telephone (21.25 million people in the frame)",
+  "kind": "measured",
+  "limitations": [
+   "Not ITU's value: ITU and the UN SDG database use NCC's survey (ages 16 and older, face to face; 96.7 percent in 2024), which could not be read (commsurvey.ncc.gov.tw answered 403).",
+   "Nationals aged 12 and older only; ITU's indicator covers all individuals, with age limits chosen by each country. Not directly comparable with other economies' values.",
+   "Telephone sample: people without a telephone are missed.",
+   "The 2020-2024 three-month values are chart labels; the report's tables give the ever-used rate only."
+  ],
+  "verified": "Read in the text of both PDFs by the verifier (research/part-08/verification.md): the 89.9/90.0/90.3 sentence, Figure 8 labels, survey design, and the CC0 declaration on the MODA site.",
+  "verifiedBy": "read in the PDF text"
+ }
+]

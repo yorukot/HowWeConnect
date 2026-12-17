@@ -1,0 +1,5 @@
+edition,reference,scope,connected_pct,connected_bn,usage_gap_pct,usage_gap_bn,coverage_gap_pct,coverage_gap_bn,not_using_bn,sources,note
+SOMIC 2026,end of 2025,World,59,4.8,38,3.1,3,,3.4,gsma-somic-2026;gsma-somic-2026-developingtelecoms;gsma-somic-2026-telefonica,"Users of mobile internet on their own device (press wording). The coverage gap in people is not on the open pages; 3% of about 8.2 billion would be about 0.25 billion, and 3.4 - 3.1 = 0.3 billion: both are rounding, not published values."
+SOMIC 2026,end of 2025,Sub-Saharan Africa (GSMA region),,,66,,9,,,gsma-somic-2026-telefonica,Reported by Telefonica's summary only. GSMA regions are not ITU regions.
+SOMIC 2026,end of 2025,Europe and Central Asia (GSMA region),,,21,,1,,,gsma-somic-2026-telefonica,Reported by Telefonica's summary only. GSMA regions are not ITU regions.
+SOMIC 2025,end of 2024,World,58,4.7,38,3.1,4,0.3,3.4,gsma-somic-2025-press,GSMA press release of 9 September 2025 as reproduced by TelecomTV. 'Around 300 million' for the coverage gap.

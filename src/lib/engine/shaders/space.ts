@@ -99,6 +99,14 @@ export const inkAt = (night: number): { light: boolean; strength: number } => {
 	return { light: night > 0.5, strength: x * x * (3 - 2 * x) };
 };
 
+/** A number from 0 to 1 that belongs to a point of a cloud and never changes. */
+export const OWN = /* glsl */ `
+float own(int i) {
+	uint h = uint(i + 1) * 0x9e3779b1u;
+	h = (h ^ (h >> 15)) * 0x85ebca6bu;
+	return float((h ^ (h >> 13)) >> 8) / 16777216.0;
+}`;
+
 /** Light on the globe in space. After `SURFACE_PARS` and `GLOBE_LIGHT`. */
 export const SPACE_LIGHT = /* glsl */ `
 uniform float uNight, uFill;

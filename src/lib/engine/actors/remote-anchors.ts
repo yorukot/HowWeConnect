@@ -14,11 +14,10 @@ import ice from '../../remote/layout/ice.json';
 import mountain from '../../remote/layout/mountain.json';
 import ship from '../../remote/layout/ship.json';
 import space from '../../remote/layout/space.json';
-import { CONSTELLATION, satelliteAt } from '../../remote/orbits';
+import { CONSTELLATION, type LowPlace, satelliteAt } from '../../remote/orbits';
 import { type PlaceId, positionOf } from '../../remote/places';
-import { race } from '../../remote/propagation';
 import type { Remote } from '../../remote/state';
-import { contactAt, towerTop } from '../../remote/towers';
+import { contactAt, phoneTop, towerFrame, towerTop } from '../../remote/towers';
 import {
 	CROWN,
 	type ExplodedId,
@@ -27,12 +26,16 @@ import {
 	LAYERS,
 	layerShift,
 	lowShown,
-	satellitePlace
+	satellitePlace,
+	touchOf
 } from './remote-layers';
+import { handover, servedBefore } from './remote-lines';
 import {
 	fillWay,
+	GROUND_NODES,
 	makeWay,
 	outOf,
+	racers,
 	radioEnd,
 	type RadioPlace,
 	signalAt,
@@ -69,7 +72,9 @@ type Key<K extends ExplodedId> = K extends 'steered'
  * - `satellite:high` and `satellite:low`, the one that is shown from close by; `satellite:first` …
  *   the one that serves this place, and `satellite:station-2` the second one on that way
  * - `height:high`, `height:low` halfway up the line that shows how high an orbit is
- * - `tower` the one in charge, `tower:0` … each of them
+ * - `tower` the one in charge, `tower:0` … each of them; `mast:0`, `phone-mast:0` the middle of the
+ *   antennas for aircraft and for phones there, `mast-foot:0` the ground below the first
+ * - `node:0` … where fibres meet on the way from the ground station to the server
  * - `race:high`, `race:low` the two signals of the race; `signal:0` … the four of the story
  */
 export type RemoteAnchorId =
@@ -85,8 +90,9 @@ export type RemoteAnchorId =
 	| `satellite:${'high' | 'low' | 'station-2' | SkyPlace}`
 	| `height:${'high' | 'low'}`
 	| 'tower'
-	| `tower:${0 | 1 | 2}`
+	| `${'tower' | 'mast' | 'phone-mast' | 'mast-foot'}:${0 | 1 | 2}`
 	| `race:${'high' | 'low'}`
+	| `node:${0 | 1 | 2}`
 	| `signal:${0 | 1 | 2 | 3}`;
 
 const v = (p: readonly number[], x = 0, y = 0, z = 0) => new Vector3(p[0]! + x, p[1]! + y, p[2]! + z);
@@ -99,7 +105,7 @@ const THINGS: Readonly<Record<string, readonly [PlaceId, Vector3]>> = {
 	'cabin:modem': ['first', v(aircabin.equipment.modem.at, 0, 0.1, 0.16)],
 	'cabin:antenna-power-unit': ['first', v(aircabin.equipment['antenna-power-unit'].at)],
 	'cabin:antenna': ['first', v(aircraft.radome.at, 0, aircraft.radome.height)],
-	'cabin:antenna-ground': ['overland', v(aircraft.antennas.find((a) => a.name === 'ground-fore')!.at)],
+	'cabin:antenna-ground': ['overland', v(aircraft.antennas.find((a) => a.name === 'ground-aft')!.at)],
 	'ship:terminal': ['ship', v(ship.antennas.dish.at)],
 	'ship:flat': ['ship', v(ship.antennas.flat.at)],
 	'ship:bridge': ['ship', v(ship.rooms.bridge.rack)],
@@ -118,6 +124,8 @@ const THINGS: Readonly<Record<string, readonly [PlaceId, Vector3]>> = {
 	'gateway:fibre': ['gateway', v(space.gateway.fibre.points.at(-1)!)]
 };
 
+/** Share of the opening from which the layers of an antenna have names. */
+const OPEN = 0.35;
 const _shift = new Vector3();
 const _way = makeWay();
 
@@ -148,30 +156,52 @@ export function remoteAnchor(id: RemoteAnchorId, r: Remote, out: Vector3): boole
 			const layer = LAYERS[kind].find((l) => l.key === name);
 			if (!layer) return false;
 			const open = kind === 'flat' ? r.flat : r.radome;
+			// The names of the parts go when the antenna closes.
+			if (open < OPEN) return false;
 			const at = layerShift(kind, layer.part, open, _shift).add(CROWN);
-			const [x, y, z] = layer.touch;
+			const [x, y, z] = touchOf(layer);
 			at.set(at.x + x!, at.y + y!, at.z + z!);
-			outOf(kind === 'flat' ? 'second' : 'first', at, kind === 'flat' ? r.orbit : r.flown, out);
+			const second = kind === 'flat';
+			outOf(second ? 'second' : 'first', at, second ? r.orbit : r.flown, out);
 			return true;
 		}
 		case 'satellite': {
 			if (name === 'high' || name === 'low') return satellitePlace(name, r.orbit, out).lengthSq() > 0;
 			const second = name === 'station-2';
-			const by = fillWay(second ? 'station' : (name as SkyPlace), r, _way).over[second ? 1 : 0];
+			const place = second ? 'station' : (name as SkyPlace);
+			const by = fillWay(place, r, _way).over[second ? 1 : 0];
 			if (by === undefined) return false;
-			if (by < 0) out.copy(HIGH_POSE.origin);
-			else satelliteAt(CONSTELLATION[by]!, r.orbit, out);
-			return true;
+			if (by < 0) {
+				out.copy(HIGH_POSE.origin);
+				return true;
+			}
+			// Between two satellites there is nothing: a name goes at the one, where it still is while it
+			// fades, and then comes at the other.
+			const before =
+				handover(place as LowPlace, r) < 0.5 ? servedBefore(place as LowPlace, r)[second ? 1 : 0] : undefined;
+			const leaves = before !== undefined && before !== by;
+			satelliteAt(CONSTELLATION[leaves ? before : by]!, r.orbit, out);
+			return !leaves;
 		}
 		case 'height':
 			if (name === 'low' && lowShown(r.orbit) < 0) return false;
 			heightPoint(name as 'high' | 'low', 0.5, r.orbit, out);
 			return true;
 		case 'tower':
+		case 'mast':
 			towerTop(Number(name), out);
 			return true;
+		case 'phone-mast':
+			phoneTop(Number(name), out);
+			return true;
+		case 'mast-foot':
+			out.copy(towerFrame(Number(name)).origin);
+			return true;
 		case 'race':
-			out.copy(race(r.race)[name as 'high' | 'low'].position);
+			out.copy(racers(r.race)[name as 'high' | 'low'].position);
+			return true;
+		case 'node':
+			out.copy(GROUND_NODES[Number(name)]!);
 			return true;
 		case 'signal': {
 			const s = r.signals[Number(name) as 0];

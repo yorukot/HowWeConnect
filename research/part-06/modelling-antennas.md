@@ -20,14 +20,20 @@ The antennas are representative. They are no product of any maker. No part has a
 Axes: x forward, y up, z starboard, metres. The origin lies on the outer skin at the crown, below the middle of the
 radome. The skin is the surface of `aircraft.json` at that place, so the piece lies exactly on the aircraft.
 
-RESULT
+| Version | Triangles | Pieces to draw |
+| --- | --- | --- |
+| Full | 137,916 (35,772 of them the flat antenna) | 53 |
+| `-mid` | 35,545 | 46 |
+| `-low` | 11,778 | 28 |
+
+20 parts, each in three versions. Four materials. Textures up to 1,024 pixels. 2.13 MB after compression.
 
 ## Published, and our choice
 
 | What | Value in the model | Published | Ours |
 | --- | --- | --- | --- |
 | Radome | 2,440 x 1,120 x 391 mm | 2,441 x 1,031 x 391 mm [aeroshield] | width, for the same reason as in the aircraft package; the height is measured from the crown |
-| Adapter plate | about 2.27 m long, 81 mm high in all | 2,189 x 1,001 x 81 mm [aeroshield] | its rim follows our shell, so it is longer and wider |
+| Adapter plate | about 2.3 m long at the top, 81 mm high in all | 2,189 x 1,001 x 81 mm [aeroshield] | its rim follows our shell, so it is longer and wider |
 | Lugs | seven, at the places in `aircraft.json` | seven; places measured in a drawing without scale [lugs] | form of lug and fitting |
 | Turning antenna | swept diameter 947 mm | 947 mm, 218 mm high [viasat], [f310] | it stands 150 mm before the middle |
 | Panel | 830 mm wide between its brackets, 165 x 60 mm | 762 to 914 x 152 to 203 mm are usual [aperture] | 830 mm |
@@ -53,9 +59,10 @@ RESULT
 
 ## Decisions
 
-- **Shape of the shell.** Footprint and top are those of the radome in `aircraft.json`. The section across is fuller
-  than the shell of the aircraft package, because the turning panel needs the room at its ends. Anyone who wants both
-  to match finds the outline in `antennas.json`, `radome.outline`.
+- **Shape of the shell.** Footprint and top are those of the radome in `aircraft.json`. The section across is full,
+  because the turning panel needs the room at its ends. The aircraft package takes this shell, its seal, screws and
+  strips, and the rivets of the piece of skin from `build_antennas.py`, because the tour replaces one model with the
+  other in a single frame. After a change of the shell or the skin here, build the aircraft again.
 - **Piece of the radome.** `radome-section` fits the shell without a gap. It is our device for the picture: nobody
   cuts a radome in service. The skins are stepped back at the cut so that the layers read.
 - **Adapter plate.** It ends in a rim that leans against the shell from inside, with the screws through both, as on the
@@ -66,16 +73,17 @@ RESULT
   cabin package uses (`aircabin.json`, `equipment.crown`).
 - **Second flat antenna.** It stays closed. One opens, so that the picture stays clear.
 - **Layers of the flat antenna.** Cover, elements, board, cooling plate, housing. No source shows the inside of such an
-  antenna for aircraft in detail. The layers stand for functions that the sources name. Chips have no number, no name
-  and no claim on how many there are.
+  antenna for aircraft in detail. Chips have no name, and their number is ours.
 
 ## Simpler than in reality
 
 - No bonding straps, sealant beads, shims, placards, drain holes or lock wires.
-- Rivets are 32 and 42 mm apart, wider than usual, because each costs triangles.
-- The gear ring has 132 teeth of a simple shape. The inside of bearing and rotary joint is not modelled.
+- Rivets are 29 and 36 mm apart, about one and a half times as far as usual, because each costs triangles.
+- The gear ring has 96 teeth of a simple shape, the pinion 11. The inside of bearing and rotary joint is not modelled.
 - The boxes are closed. The panel has no inside: amplifiers and waveguides are named in the text, not shown.
 - The seal of the radome is one bead.
+- The panel's openings, the radiating elements, the tracks and the pads of the cooling plate are drawn in one picture
+  with relief, not modelled. The chips are modelled.
 
 ## Photographs and drawings
 
@@ -90,9 +98,45 @@ Nothing was traced or copied, and no copy is part of the site.
 | Blades below the belly, in the data sheet [gogo] | Thick white blade, swept back, round at the end, on an oval foot with dark screws |
 | Lugs, fittings and plugs, drawings on [lugs] and on [another page](https://www.satcom.guru/2018/01/pp792-focused-on-finish-line.html) | Seven lugs with two ears, fittings below the plate, two groups of plugs |
 
-ROUNDS
+## Rounds
 
-CHECKS
+Each round: pictures from the directions of the story (closed, radome lifted, all apart, flat antenna apart, belly
+antenna) and close-ups, compared with the photographs above, then changed.
+
+1. **Weaker than the photographs:** metals and film too dark; dirty clouds on the white paint; dark specks on the shell;
+   strips against lightning uneven; panel half hidden below the lifted radome. **Changed:** the dark colours came from
+   the test picture, not from the model. Calmer paint. Window with bowed sides. Strips with even steps to the rim.
+   Radome lifted to 2.2 m. Cables of the flat antenna added.
+2. **Found by measuring:** the shell cut into the doubler, the panel's brackets into the flanges of the axis, the pinion into
+   the gear ring, two cables into the bearing. **Changed:** shell and seal stand on the doubler, brackets
+   5 mm in from before, pinion and ring with one pitch and play, plugs below the hub. The plugs in the skin moved by about
+   10 mm to the places that the cabin package uses.
+3. **Seen:** specks on the shell still there; one strip below the surface at the rear; baked shade like stains beside strips,
+   lugs and on large faces. **Changed:** the outer skin of the cut-out piece follows the lines of the core below it, so no
+   flat triangle lies under it; strips have more points where the shell bends; no baked shade on painted shells, and less on
+   large faces.
+4. **Too large:** 4.1 MB. **Changed:** shade per vertex, patterns moved into the picture, fewer materials and less detail in the
+   middle and low versions. Rivets drawn as squares looked wrong close up and became heads again.
+5. **Seen in the lighter versions:** face of the panel hidden, shell drawn twice, stringers through the skin, uneven
+   shade near the rim. **Changed:** all four. The stringers showed because triangles up to 0.72 m wide cut across the
+   bend of the skin; now they are at most 0.16 m wide.
+6. **Found by measuring and from below:** the housing of the flat antenna was 9 mm too wide and stood 4.5 mm above its plate;
+   three points for leader lines lay 4 to 20 mm beside their part; the walls below the plates had no back.
+   **Changed:** all of them.
+
+## Checks
+
+Done on 17 December 2026 with the last build.
+
+| Check | Result |
+| --- | --- |
+| Assembled, each part against each other | Two contacts, both meant: the cut-out piece in its window, the stringers on the skin |
+| Panel and frame turned: headings every 30°, elevations -10° to 90° every 20° | No contact |
+| Least distance to the inside of the shell: headings and elevations every 10°, every seventh point | Frame 32 mm, panel 49 mm |
+| Apart, share of each layer that the camera of the story sees | Turning antenna: 73 to 100 %. Flat antenna: cables 51 %, plate 60 %, all others 74 to 100 %. The frames lie below the skin and show only their ends (2 %) |
+| Points for leader lines | At most 0.5 mm from their part, none hidden |
+| Faces turned the wrong way, pictures from above and below | None seen |
+| Compressed file, unpacked and drawn again | 60 names, textures of 512 and 1,024 pixels, same picture as before compression |
 
 ## Open
 

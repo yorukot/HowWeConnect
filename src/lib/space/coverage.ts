@@ -118,8 +118,9 @@ function along(sine: number, n: number, atLeast: number): number {
  * wants it). Two bytes for each point: how deep it lies inside the area of the satellite that is
  * best for it, and of the second best. 128 is the edge.
  *
- * With 256 × 128 points an edge is out of place by at most 6 km, and by up to 80 km in the corners
- * where two areas meet; with 512 × 256 by 2 km and 40 km, for about three times the work.
+ * With 256 × 128 points an edge is out of place by 4 km as a rule and 8 km at most, and by up to
+ * 80 km in the corners where two areas meet. With 512 × 256 it is a quarter of that, 1 and 2 km,
+ * and up to 40 km in the corners, for about three times the work.
  */
 export class CoverageMask {
 	readonly width: number;
@@ -263,7 +264,8 @@ export const MOST_CIRCLES = 64;
  * `vec2 circlesDepth(vec3 n)`, the same values as `coverDepth`, from the satellites themselves.
  * `uCircles[i]` is the direction to a satellite and 1 − cos(angle); see `writeCircle`. The distance
  * between two directions is used instead of their dot product, which is too coarse near the camera:
- * this way the edge is right to about a metre with 32-bit numbers.
+ * this way the edge is right to about a metre with 32-bit numbers. `n` has to come from the vertices
+ * or from the position of the pixel; sine and cosine of a graphics card are off by hundreds of metres.
  */
 export const circlesGlsl = (most = MOST_CIRCLES): string => /* glsl */ `
 uniform vec4 uCircles[${most}];

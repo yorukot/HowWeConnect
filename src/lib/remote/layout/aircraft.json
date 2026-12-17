@@ -270,15 +270,15 @@
 		{
 			"name": "ground-fore",
 			"at": [17.6, -3.01, 0.0],
-			"height": -0.3,
-			"chord": 0.25,
+			"height": -0.198,
+			"chord": 0.27,
 			"use": "air to ground"
 		},
 		{
 			"name": "ground-aft",
 			"at": [-11.3, -3.009, 0.0],
-			"height": -0.3,
-			"chord": 0.25,
+			"height": -0.198,
+			"chord": 0.27,
 			"use": "air to ground"
 		},
 		{

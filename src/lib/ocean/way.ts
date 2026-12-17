@@ -16,7 +16,7 @@ import { clamp, lerp, smoothstep, surfaceFrame } from '../world/math';
 import seabed from './layout/seabed.json';
 import section from './layout/section.json';
 import subsea from './layout/subsea.json';
-import { DRAWN_WAY } from './profile';
+import { DRAWN_WAY, firstAt } from './profile';
 
 /** The coast at Toucheng, sea level; the town is right, the place on the beach is not a real one. */
 export const COAST_LAT = 24.86;
@@ -25,13 +25,24 @@ export const COAST = surfaceFrame(COAST_LAT, COAST_LON, EARTH_RADIUS);
 /** Compass bearing in which the way leaves the beach. */
 export const SEAWARD = 77;
 
+/**
+ * Where the way goes into the water, in metres east and south of `COAST`: `axis.waterline` of
+ * `layout/landing.json`, so that the ground, the beach and the cable of the station go on here without
+ * a step. The numbers are repeated because that file is only loaded together with its model.
+ */
+export const WATERLINE = { east: 141.2, south: 771.4 } as const;
+
 /** Axes of the way in the axes of the Earth; `quat` turns the way's x, y, z into them. */
 export const WAY = (() => {
 	const a = (SEAWARD * Math.PI) / 180;
 	const along = COAST.east.clone().multiplyScalar(Math.sin(a)).addScaledVector(COAST.north, Math.cos(a));
 	const right = new Vector3().crossVectors(along, COAST.up).normalize();
 	const quat = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(along, COAST.up, right));
-	return { origin: COAST.origin, along, up: COAST.up, right, quat };
+	const origin = COAST.origin
+		.clone()
+		.addScaledVector(COAST.east, WATERLINE.east)
+		.addScaledVector(COAST.north, -WATERLINE.south);
+	return { origin, along, up: COAST.up, right, quat };
 })();
 
 /** A point of the way in Earth-centred metres. */
@@ -43,6 +54,19 @@ const _rel = new Vector3();
 export function fromEarth(p: Vector3, out = new Vector3()): Vector3 {
 	const r = _rel.copy(p).sub(WAY.origin);
 	return out.set(r.dot(WAY.along), r.dot(WAY.up), r.dot(WAY.right));
+}
+
+/**
+ * The beach does not lie square to the way. Its line is turned by 32°, as in the model of the coast
+ * (static/assets/models/coast-1k.glb) around the place where the cable goes into the water; farther out
+ * the slope is square to the way again, and so are the hills behind `plain`. `turn` is the share of the
+ * metres across the way, `from` and `to` the distances between which it ends.
+ */
+export const SHORE = { turn: 0.62, from: 60, to: 1500, plain: -110 } as const;
+/** Metres from the line of the beach, like x on the cable itself: the ground is as high as there. */
+export function fromShore(x: number, z: number): number {
+	const s = x + SHORE.turn * z * (1 - smoothstep(SHORE.from, SHORE.to, x));
+	return s < x ? Math.max(s, Math.min(x, SHORE.plain)) : s;
 }
 
 /** What the way needs to know about the depths: `DRAWN_WAY` of src/lib/ocean/profile.ts. */
@@ -228,7 +252,7 @@ export class Way {
 		return lerp(from[i * 4 + column]!, from[i * 4 + 4 + column]!, at - i);
 	}
 
-	/** Height of the ground after the depth model, without any of the invented forms. */
+	/** Height of the ground on the cable after the depth model, without any of the invented forms. */
 	bed(x: number): number {
 		// With the slopes at both ends, so that the ground has no creases between the samples.
 		const at = clamp((x - this.from) / this.step, 0, SAMPLES - 1.001);
@@ -282,12 +306,14 @@ export class Way {
 		const across = z - this.across(x);
 		const wide = lerp(NARROW, 1, smoothstep(CORRIDOR[0], CORRIDOR[1], Math.abs(across)));
 		const trough = troughAt(across) * (this.radius(x) / CABLE_RADIUS.deep);
-		return this.bed(x) + this.zone(x, 0) * wide * this.#gullies(x, z) + trough;
+		const s = fromShore(x, z);
+		return this.bed(s) + this.zone(s, 0) * wide * this.#gullies(x, z) + trough;
 	}
 
 	/** Height of the axis of the cable: it rests in its trough and has sunk in a little. */
 	axis(x: number): number {
-		return this.ground(x, this.across(x)) + this.radius(x) * lieAt(-this.bed(x));
+		const z = this.across(x);
+		return this.ground(x, z) + this.radius(x) * lieAt(-this.bed(fromShore(x, z)));
 	}
 
 	/**
@@ -328,9 +354,23 @@ export const readLarge = (bytes: ArrayBuffer): Int16Array => new Int16Array(byte
 
 /**
  * The opened block of the coast, in drawn metres of the way: its ends, how far it reaches back, where
- * its front is and how deep it is drawn. The cable lies just behind the front.
+ * its front is and how deep it is drawn. The cable lies just behind the front. It ends on the slope,
+ * where the sea is 950 m deep or after 2,300 m, whichever comes first.
  */
-export const BLOCK = { from: -1200, to: 2250, back: 1300, front: 26, foot: -1500 } as const;
+export const BLOCK = (() => {
+	const { depthAt } = eased(DRAWN_WAY);
+	let to = 2300;
+	while (to > 600 && depthAt(to) > 950) to -= 10;
+	return { from: -1200, to, back: 1300, front: 26, foot: -1200 } as const;
+})();
+/** On tall windows the block is shorter and not so deep, so that all of it can stand there, seen over its corner. */
+export const blockFor = (tall: boolean): { from: number; to: number; back: number } =>
+	tall ? { from: -620, to: BLOCK.to, back: 900 } : { from: BLOCK.from, to: BLOCK.to, back: BLOCK.back };
+/**
+ * How many times steeper than it is the sea floor of the opened block is drawn: true metres of the
+ * course from the waterline to the depth at its right end, against drawn ones. For the note beside it.
+ */
+export const STEEPER = (firstAt(eased(DRAWN_WAY).depthAt(BLOCK.to))! * 1000) / BLOCK.to;
 /**
  * Where the line of the cable begins in the opened block: the hall of the station in
  * `layout/landing.json` (first point of its `course`), in metres of the way. An invented station.

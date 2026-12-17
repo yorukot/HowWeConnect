@@ -1,0 +1,35 @@
+{
+ "note": "Derived metrics for scene 06. ITU only, one year (2026), the world. Copy is not here.",
+ "offline": {
+  "value_m": 1958.0,
+  "rounded": "2 billion",
+  "kind": "estimated (nowcast)",
+  "definition": "Did not use the Internet in the last three months, any device, any place.",
+  "source": "itu-ff2026-internet-use; itu-aggregates-nov-2026-people"
+ },
+ "beyond_reach": {
+  "value_m": 282.0,
+  "share_pct": 3.4,
+  "rounded": "about 280 million, 3 in every 100 people",
+  "kind": "estimated (nowcast of the aggregate)",
+  "definition": "Live outside the reach of a 3G-or-better mobile signal (ITU: mobile broadband).",
+  "source": "itu-aggregates-nov-2026-coverage; itu-ff2026-coverage"
+ },
+ "within_reach_offline": {
+  "min_m": 1677.1,
+  "max_m": 1958.0,
+  "min_share_of_offline_pct": 85.7,
+  "rounded": "at least 1.7 billion, more than 8 in 10 of the people offline",
+  "kind": "calculated (lower bound)",
+  "method": "offline share minus the share beyond 3G, times ITU's population. Exact only if nobody beyond the reach of 3G is online; otherwise more.",
+  "source": "itu-aggregates-nov-2026-people; itu-aggregates-nov-2026-coverage"
+ },
+ "ratio_within_to_beyond_min": 5.9,
+ "online": {
+  "value_m": 6303.6,
+  "share_pct": 76.3,
+  "rounded": "6.3 billion, 76 percent",
+  "source": "itu-ff2026-internet-use"
+ },
+ "do_not_mix_with": "gsma-mobile-internet.csv (GSMA: mobile internet on one's own device, end of 2025)"
+}

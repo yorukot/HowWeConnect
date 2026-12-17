@@ -24,7 +24,7 @@ import {
 } from 'three';
 import { type Branch, branches } from '../../travel/branches';
 import { inQuarter, QUARTER } from '../../travel/place';
-import { isLink, leg, route, type RouteId } from '../../travel/routes';
+import { FOOT, isLink, leg, route, type RouteId } from '../../travel/routes';
 import type { Travel } from '../../travel/state';
 import { clamp, DEG, smoothstep } from '../../world/math';
 import { FOV_DEG } from '../../world/pose';
@@ -32,6 +32,7 @@ import { color } from '../palette';
 import { RIBBON } from '../shaders/line';
 import { PAPER, paperUniforms, setPaper } from '../shaders/paper';
 import type { View } from '../view';
+import { inHall } from './quarter';
 
 const ROUTES: readonly RouteId[] = ['home', 'mobile'];
 const SIGNALS = 3;
@@ -60,6 +61,7 @@ export class SignalLines {
 		uBeat: { value: 0 },
 		uShort: { value: 1 },
 		uDash: { value: 1 },
+		uOpen: { value: 0 },
 		/** Seen from afar, what lies under a street is drawn on it. */
 		uRise: { value: 0 }
 	};
@@ -134,7 +136,7 @@ export class SignalLines {
 				uniform vec4 uPulse[${SIGNALS}];
 				uniform float uTrail[${SIGNALS}];
 				uniform vec3 uMark[${ROUTES.length}];
-				uniform float uTraffic, uBeat, uShort, uDash, uDpr, uThrough, uRise;
+				uniform float uTraffic, uBeat, uShort, uDash, uDpr, uThrough, uOpen, uRise;
 				${PAPER}
 
 				/** Brightness of a pulse, x metres behind its head; y is its short bright part. */
@@ -185,10 +187,10 @@ export class SignalLines {
 						line = uTraffic * mix(0.4, 0.9, sqrt(fract(vLine.y)));
 					}
 					if (max(lit.x, line) < 0.004) discard;
-					float thin = max(vHalf * 0.26, (own ? mix(1.45, 1.6, uRise) : 0.8) * uDpr);
+					float thin = max(vHalf * 0.26, (own ? 2.2 + 0.4 * uOpen : 0.8) * uDpr);
 					float wide = vHalf * mix(0.42, own ? 1.0 : 0.82, lit.x) + lit.y * 0.4 * uDpr;
 					float body = strip(wide) * smoothstep(0.0, 0.35, lit.x);
-					float mark = strip(thin) * line * 0.8 * broken(vRun);
+					float mark = strip(thin) * line * mix(0.8, 0.95, uOpen) * mix(broken(vRun), 1.0, own ? uOpen : 0.0);
 					// A breath of light beside the head; not enough to turn the cable into a tube.
 					float beside = abs(vEdge) / (vHalf * 2.4 + 1.5 * uDpr);
 					float glow = own ? 0.38 * lit.y * pow(max(1.0 - beside, 0.0), 2.0) : 0.0;
@@ -198,7 +200,7 @@ export class SignalLines {
 					vec3 c = mix(uBlue, vec3(0.82, 0.88, 1.0), middle * (own ? 0.62 : 0.3));
 					alpha *= (1.0 - (own ? 0.8 : 1.0) * behindText()) * (1.0 - beyondRim());
 					#if HIDDEN
-						alpha *= own ? uThrough : uThrough * 0.24;
+						alpha *= own ? mix(uThrough, 0.92, uOpen) : uThrough * 0.24;
 					#endif
 					if (alpha < 0.004) discard;
 					gl_FragColor = vec4(c, alpha);
@@ -241,7 +243,8 @@ export class SignalLines {
 			home,
 			Math.max(travel.ethernet, travel.wifi)
 		);
-		u.uMark.value[1]!.set(0, route('mobile').length, travel.cellular);
+		// Under a closed road nothing is drawn: there it would lie on the houses in front of it.
+		u.uMark.value[1]!.set(0, travel.ground > 0.5 ? route('mobile').length : FOOT + 1.6, travel.cellular);
 		u.uTraffic.value = travel.traffic;
 		u.uBeat.value = travel.beat;
 		u.uShort.value = clamp(0.55 * length * perPixel, 2, SPACING * 0.4);
@@ -249,6 +252,8 @@ export class SignalLines {
 		u.uRise.value = smoothstep(70, 220, view.dist);
 		// Close by a wall is a wall; from further away the line matters more than what is in front.
 		this.#hidden.material.uniforms.uThrough!.value = 0.55 + 0.17 * smoothstep(22, 110, view.dist);
+		// In the open hall trays and racks are all that is in front, and the line runs inside them.
+		u.uOpen.value = inHall(travel, view);
 	}
 
 	dispose(): void {

@@ -171,7 +171,7 @@ def make_layout():
             "near": {"part": "snow-near", "x": [-80.0, 48.0], "z": [-128.0, 128.0]},
             "plain": {"part": "snow-plain", "reach": 620.0, "rule": "from the border of snow-near to this distance from it"},
             "far": {"part": "snow-far", "reach": 9000.0, "rule": "from there on; behind it lies the endless plain of the engine"},
-            "baked": "The picture of snow-near holds the sunlight and the shadows of everything that stands still, bluish where only the sky shines. Let the ground receive real-time shadows only from what moves, or none.",
+            "light": "All `snow-` materials: diffuse only, no reflections, no shadows of anything that stands still. Colour = picture × (sun on level ground × fine + sky from above). `fine` is between 0 and 2. For `snow-near` it is (n · sun) / max(N · sun, 0.12) with n from the normal map and N of the surface, because the picture already holds the slope of the surface, the sunlight and all shadows; usual lighting darkens each drift twice. For `snow-plain` and `snow-far` it is (n · sun) / (up · sun). With one rule for all three their borders cannot be seen. Without `fine` the snow looks blurred from closer than 40 m.",
         },
         "horizon": {"part": "peaks", "azimuth": 180, "distance": 44000, "elevation": 0.2, "rule": "dark specks on the horizon in the south and nowhere else"},
         "camera": {
@@ -231,6 +231,7 @@ def write_layout():
     """Tabs, and short lists on one line, as the other layouts."""
     text = json.dumps(layout(), indent="\t", ensure_ascii=False)
     text = re.sub(r"\[\s*([^\[\]{}]*?)\s*\]", lambda m: "[" + re.sub(r"\s*\n\s*", " ", m.group(1)) + "]", text)
+    text = re.sub(r"\[\n\t+(\[[^\[\]]*\])\n\t+\]", r"[\1]", text)
     LAYOUT.write_text(text + "\n")
     print(f"{LAYOUT.relative_to(ROOT)}: {len(text) / 1024:.1f} kB")
 
@@ -481,9 +482,10 @@ class Snow:
 TILE = 16.0  # side of the square with the finest relief, metres
 WIDE_TILE = 256.0  # side of the square of the plain
 SUNLIGHT = np.array([1.0, 0.9, 0.765])  # on flat snow with the sun this low, and the light of the sky
-SKYLIGHT = np.array([0.5, 0.63, 0.8])
+SKYLIGHT = np.array([0.46, 0.62, 0.84])
 ROUGH = 0.78  # of snow on average
-SNOW = 0.74  # reflectance that flat, sunlit snow has in the picture; slopes towards the sun need room above
+SNOW = 0.88  # reflectance that flat, sunlit snow has in the picture
+KNEE = 0.86  # from here on slopes towards the sun come ever closer to 1 without reaching it
 
 
 def sunlit(h, px, wrap=True, reach=9.0, gain=1.0):
@@ -526,7 +528,8 @@ def openness(h, px, sizes=(0.2, 0.6, 1.8), gain=1.5, wrap=True):
 def snow_colour(sun, sky, albedo=1.0):
     """Reflectance whose product with the light of the viewer is what the eye would see: 1 on flat, lit snow."""
     share = (sun[..., None] * SUNLIGHT + sky[..., None] * SKYLIGHT) / (SUNLIGHT + SKYLIGHT)
-    return SNOW * share * np.asarray(albedo)[..., None]
+    out = SNOW * share * np.asarray(albedo)[..., None]
+    return np.where(out > KNEE, 1 - (1 - KNEE) * np.exp(-(out - KNEE) / (1 - KNEE)), out)
 
 
 def to_srgb(c):
@@ -550,9 +553,9 @@ def fine_tile(size=1024):
     px = TILE / size
     shape = (size, size)
     patches = smooth(0.5 + 0.45 * noise(shape, (60, 44), 21, True))
-    first = sastrugi(shape, px, 0.66, 0.44, 0.046, 100, 0.14, density=0.9 * (patches - 0.5))
-    second = sastrugi(shape, px, 0.24, 0.17, 0.016, 110, 0.2, density=0.9 * (patches - 0.5))
-    third = noise(shape, (4.2, 2.6), 24, True) * 0.0011 * (0.4 + 0.8 * patches) + noise(shape, (12, 8), 27, True) * 0.0028
+    first = sastrugi(shape, px, 0.66, 0.44, 0.046, 100, 0.14, density=0.4 * (patches - 0.5))
+    second = sastrugi(shape, px, 0.24, 0.17, 0.016, 110, 0.2, density=0.4 * (patches - 0.5))
+    third = noise(shape, (4.2, 2.6), 24, True) * 0.0011 + noise(shape, (12, 8), 27, True) * 0.0028
     grain = noise(shape, (0.8, 0.8), 26, True) * 0.00032
     h = first + second + third + grain
     # Nothing in it may be wider than two metres, or its repetition shows from far above.
@@ -615,11 +618,13 @@ WALL_BANDS = (0.0, 1.97, 4.47, 5.6)  # developed height of the section: splay, w
 PAINT = {
     "grey": (184, 188, 188),
     "grey-low": (134, 140, 143),
+    "membrane": (206, 211, 214),
+    "concrete": (170, 173, 172),
     "red": (130, 66, 58),
     "red-low": (96, 53, 49),
     "trim": (122, 127, 129),
     "dark": (58, 62, 65),
-    "graphite": (88, 94, 98),
+    "graphite": (106, 112, 116),
     "zinc": (180, 185, 187),
     "steel": (198, 201, 203),
     "glass": (48, 55, 61),
@@ -697,9 +702,11 @@ def atlas():
     # Roof membrane with seams; the wind leaves snow along them and in the lee.
     at, u, v, du, dv = cell("roof", 10.0, 5.0)
     seam = np.exp(-(((u % 1.25 - 0.625) / 0.02) ** 2)) + np.exp(-(((v % 2.5 - 1.25) / 0.02) ** 2))
-    drift = smooth(0.2 + 0.55 * noise(u.shape, (12, 34), 65) + 0.5 * seam)
-    rgb = (0.86 - 0.1 * np.clip(seam, 0, 1))[..., None] * (1 - drift[..., None]) + drift[..., None] * np.array([1.28, 1.31, 1.34])
-    put(at, 0.004 * seam + 0.02 * gaussian_filter(drift, 2), du, dv, rgb, 0.65 + 0.25 * drift)
+    lie = 0.4 * noise(u.shape, (46, 15), 65) + 0.3 * noise(u.shape, (20, 4.5), 77) + 0.2 * noise(u.shape, (8, 2), 78)
+    drift = smooth((0.22 + lie + 0.35 * np.clip(seam, 0, 1)) / 0.9)
+    worn = 0.9 + 0.02 * noise(u.shape, (9, 30), 79) - 0.16 * np.clip(seam, 0, 1)
+    rgb = worn[..., None] * (1 - 0.85 * drift[..., None]) + 0.85 * drift[..., None] * np.array([1.22, 1.24, 1.25])
+    put(at, 0.004 * seam + 0.006 * gaussian_filter(drift, 5), du, dv, rgb, 0.86 + 0.1 * drift)
     # Steel wall of a container.
     at, u, v, du, dv = cell("corrugated", 2.4, 2.4)
     p = np.abs((u / 0.3) % 1 - 0.5) * 2
@@ -710,7 +717,7 @@ def atlas():
     # Bar grating: light bars over dark gaps.
     at, u, v, du, dv = cell("grating", 1.0, 0.5)
     bar = np.maximum(np.exp(-(((u % 0.04 - 0.02) / 0.0065) ** 4)), 0.8 * np.exp(-(((v % 0.1 - 0.05) / 0.006) ** 4)))
-    put(at, np.zeros_like(u), du, dv, 0.34 + 0.66 * bar, 0.6, 0.2 * bar)
+    put(at, np.zeros_like(u), du, dv, 0.5 + 0.5 * bar, 0.6, 0.2 * bar)
     at, u, v, du, dv = cell("louvre", 0.8, 0.8)
     p = (v / 0.1) % 1
     put(at, 0.0 * u, du, dv, 0.2 + 0.8 * smooth((p - 0.15) / 0.6), 0.5)
@@ -737,7 +744,7 @@ def atlas():
     at, u, v, du, dv = cell("wood", 0.5, 0.5)
     put(at, 0.0004 * noise(u.shape, (1.2, 14), 73), du, dv, 0.95 + 0.06 * noise(u.shape, (1.4, 18), 74), 0.8)
     at, u, v, du, dv = cell("frost", 1.0, 1.0)
-    put(at, 0.004 * noise(u.shape, (4, 8), 75), du, dv, 1 + 0.01 * noise(u.shape, (6, 6), 76), 0.88)
+    put(at, 0.0012 * noise(u.shape, (5, 5), 75), du, dv, 1 + 0.01 * noise(u.shape, (6, 6), 76), 0.95)
     for k, (ro, me) in enumerate(PLAIN.values()):
         at = np.s_[896:1024, k * 128 : k * 128 + 128]
         rough[at], metal[at] = ro, me
@@ -863,6 +870,16 @@ class Shape:
                         faces.append((index[0, s0, s1, s2], index[1, s1, s2, s0], index[2, s2, s0, s1]))
         return self.add(np.array(v) @ m + c, np.array(n) @ m, np.array(uv), paint, faces)
 
+    def walls(self, centre, size, paint, finish="satin", cuts=4):
+        """The four sides of a box, cut across, for boxes whose edges are covered by other things."""
+        c, h = np.asarray(centre, float), np.asarray(size, float) / 2
+        for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            out, along = np.array([x, 0, z]), np.array([-z, 0, x])
+            foot = c + out * h - [0, h[1], 0]
+            a, b, up = foot - along * h, foot + along * h, np.array([0, 2 * h[1], 0])
+            self.patch([a, b, b + up, a + up], paint, finish, (1, cuts), normal=out)
+        return self
+
     def beam(self, a, b, wide, high, paint, finish="zinc", edge=0.0, up=(0, 1, 0), cell=None):
         a, b = np.asarray(a, float), np.asarray(b, float)
         x = unit(b - a)
@@ -963,8 +980,9 @@ class Shape:
             for k in range(n + 1):
                 p = a + (b - a) * k / n
                 self.tube([p, p + up * high], r, paint, "zinc", sides, caps=False)
+            near = unit(b - a) * 0.18  # points away from the posts, where the light is not hidden
             for level in (high, *bars):
-                self.tube([a + up * level, b + up * level], r if level == high else r * 0.8, paint, "zinc", sides, caps=level == high)
+                self.tube([p + up * level for p in ((a, a + near, b - near, b) if sides > 3 else (a, b))], r if level == high else r * 0.8, paint, "zinc", sides, caps=level == high)
             if kick:
                 self.beam(a + up * 0.06, b + up * 0.06, 0.012, 0.11, paint)
         return self
@@ -1052,7 +1070,7 @@ def body(s, floor, roof, paint, low, windows, lod, storeys=1):
     n = (8, 4, 1)[lod]
     for k in range(2):
         z0, z1 = -inset + inset * k, inset * k
-        s.patch([(-4.2, roof, z0), (-4.2, roof, z1), (4.2, roof, z1), (4.2, roof, z0)], "grey" if paint == "grey" else "grey-low", cuts=(n, (4, 2, 1)[lod]), cell=("roof", 0, 1, 0, 1), normal=(0, 1, 0))
+        s.patch([(-4.2, roof, z0), (-4.2, roof, z1), (4.2, roof, z1), (4.2, roof, z0)], "membrane" if paint == "grey" else "grey", cuts=(n, (4, 2, 1)[lod]), cell=("roof", 0, 1, 0, 1), normal=(0, 1, 0))
     s.patch([(-3.4, floor, -inset), (-3.4, floor, inset), (3.4, floor, inset), (3.4, floor, -inset)], low, "matte", (2 * n, (3, 1, 1)[lod]), normal=(0, -1, 0))
     loop = [(x, y) for x, y, _ in section] + [(-x, y) for x, y, _ in section[::-1]]
     small = [(x * 0.925, floor + 0.3 + (y - floor) * (1 - 0.55 / (roof - floor))) for x, y in loop]
@@ -1061,9 +1079,9 @@ def body(s, floor, roof, paint, low, windows, lod, storeys=1):
             s.patch([(*a, sign * inset), (*b, sign * inset), (*d, sign * end), (*c, sign * end)], low if a[1] + b[1] < 2 * knee + 0.1 else paint, "satin", normal=np.cross(np.subtract((*b, 0), (*a, 0)), np.subtract((*c, sign * end), (*a, sign * inset))) * (1 if np.dot(np.cross(np.subtract((*b, 0), (*a, 0)), np.subtract((*c, sign * end), (*a, sign * inset))), (a[0] + b[0], a[1] + b[1] - floor - roof, 0)) > 0 else -1))
         pts = np.array([(*q, sign * end) for q in small])
         middle = np.array([[0, (floor + roof) / 2, sign * end]])
-        both = np.concatenate([middle, pts])
+        both = np.concatenate([middle, pts, middle + (pts - middle) * [0.8, 0.8, 1]])
         level = np.interp(both[:, 1], [floor, knee, shoulder, roof], [0, WALL_BANDS[1], WALL_BANDS[2], WALL_BANDS[3]])
-        s.add(both, (0, 0, sign), wall_uv(both[:, 0], level), paint, [(0, i + 1, (i + 1) % 8 + 1) for i in range(8)])
+        s.add(both, (0, 0, sign), wall_uv(both[:, 0], level), paint, [t for i in range(8) for t in ((0, i + 9, (i + 1) % 8 + 9), (i + 1, (i + 1) % 8 + 1, (i + 1) % 8 + 9), (i + 1, (i + 1) % 8 + 9, i + 9))])
     # Cover strips over the main joints give the hull its ribs.
     if lod < 2:
         wide, proud = 0.11, 0.035
@@ -1149,9 +1167,9 @@ def module_middle(lod):
     return s
 
 
-def snow_on(s, at, half, high, seed, lod=0):
+def snow_on(s, at, half, high, seed, lod=0, sink=0.004, power=2.4):
     """Snow that lies on a thing: a low mound with an irregular outline. Sizes in metres."""
-    n, rows = (18, (0.0, 0.45, 0.8, 1.0)) if lod == 0 else (9, (0.0, 1.0))
+    n, rows = (18, (0.0, 0.45, 0.8, 1.0)) if lod == 0 else (12, (0.0, 0.6, 0.92, 1.0)) if sink > 0.01 else (9, (0.0, 1.0))
     rng = np.random.default_rng(seed)
     t = 2 * np.pi * np.arange(n) / n
     out = 1 + 0.14 * np.sin(2 * t + rng.uniform(0, 6)) + 0.1 * np.sin(3 * t + rng.uniform(0, 6)) + 0.07 * rng.uniform(-1, 1, n)
@@ -1159,9 +1177,9 @@ def snow_on(s, at, half, high, seed, lod=0):
     v, nn = [], []
     for k, r_ in enumerate(rows[1:]):
         q = r_ * out * corner * 0.86
-        y = high * (1 - r_**2.4) * (1 + 0.25 * rng.uniform(-1, 1, n)) - 0.004 * (r_ == 1)
+        y = high * (1 - r_**power) * (1 + 0.25 * rng.uniform(-1, 1, n)) - sink * (r_ == 1)
         v.append(np.column_stack([q * np.cos(t) * half[0], y, q * np.sin(t) * half[1]]))
-        lean = 2.0 * high * r_**1.4
+        lean = power / 1.2 * high * r_ ** (power - 1)
         nn.append(np.column_stack([np.cos(t) * lean / half[0], np.ones(n), np.sin(t) * lean / half[1]]))
     v, nn = np.concatenate([[[0, high, 0]], *v]), np.concatenate([[[0, 1, 0]], *nn])
     f_ = [(0, 1 + k, 1 + (k + 1) % n) for k in range(n)]
@@ -1171,6 +1189,54 @@ def snow_on(s, at, half, high, seed, lod=0):
             f_ += [(p, q, q + n), (p, q + n, p + n)]
     uv = region("frost", np.clip(0.5 + v[:, 0] / half[0] / 2.6, 0, 1), np.clip(0.5 + v[:, 2] / half[1] / 2.6, 0, 1)).reshape(-1, 2)
     s.add(v + np.asarray(at, float), nn, uv, "snow", f_)
+
+
+def drift_on(s, at, long, wide, high, seed, lod=0, under="membrane", fine=True):
+    """Snow that the wind left behind a thing on a roof: steep in the east, a thin tail to the west."""
+    n, rows = (9, (0.0, 0.55, 1.0)) if lod else (22, (0.0, 0.3, 0.6, 0.84, 1.0)) if fine else (16, (0.0, 0.36, 0.72, 1.0))
+    rng = np.random.default_rng(seed)
+    t = 2 * np.pi * np.arange(n) / n
+    c, q = np.cos(t), np.sin(t)
+    out = 1 + sum(h * np.sin(k * t + rng.uniform(0, 6)) for k, h in ((2, 0.09), (3, 0.08), (5, 0.06)))
+    reach = np.where(c > 0, 0.2 * long * c, long * c) * out
+    side = wide * np.sign(q) * np.abs(q) ** 0.7 * out * np.where(c < 0, 1 + 0.35 * c, 1)
+    v = [np.array([[0, high, 0]])]
+    for r_ in rows[1:]:
+        fall = np.where(c > 0, 1 - r_**2, (1 - r_) ** 1.7 * (1 + 1.1 * r_))
+        v.append(np.column_stack([reach * r_, high * fall * (1 + 0.05 * np.sin(2 * t + 5 * r_ + seed)) + (0.002 if r_ == 1 else 0), side * r_]))
+    v = np.concatenate(v)
+    f_ = [(0, 1 + k, 1 + (k + 1) % n) for k in range(n)]
+    for a in range(len(rows) - 2):
+        for k in range(n):
+            p, w = 1 + a * n + k, 1 + a * n + (k + 1) % n
+            f_ += [(p, w, w + n), (p, w + n, p + n)]
+    f_ = np.array(f_)
+    cross = np.cross(v[f_[:, 1]] - v[f_[:, 0]], v[f_[:, 2]] - v[f_[:, 0]])
+    cross *= np.where(cross[:, 1] < 0, -1, 1)[:, None]
+    nn = np.zeros_like(v)
+    for k in range(3):
+        np.add.at(nn, f_[:, k], cross)
+    nn = unit(nn)
+    nn[-n:] = unit(nn[-n:] + [0, 3, 0])
+    snow, below = (to_linear(np.array(PAINT[k]) / 255) for k in ("snow", under))
+    share = np.ones(len(v))
+    share[-n:] = 0.45  # the edge is thin, so the roof shows through
+    colour = snow * share[:, None] + below * (1 - share[:, None])
+    uv = region("frost", np.clip(0.5 + v[:, 0] / long / 2.6, 0, 1), np.clip(0.5 + v[:, 2] / wide / 2.6, 0, 1)).reshape(-1, 2)
+    s.add(v + np.asarray(at, float), nn, uv, colour, f_)
+
+
+def rounded(points, bend, n=5):
+    """Corners as parabolas, as `rounded` in src/lib/travel/path.ts does it: the signal runs in the cable."""
+    p = np.asarray(points, float)
+    out = [p[0]]
+    for a, b, c in zip(p, p[1:], p[2:]):
+        la, lc = np.linalg.norm(a - b), np.linalg.norm(c - b)
+        u, w = b + (a - b) * min(bend, la / 2) / la, b + (c - b) * min(bend, lc / 2) / lc
+        for k in range(n + 1):
+            t = k / n
+            out.append(u * (1 - t) ** 2 + 2 * b * t * (1 - t) + w * t**2)
+    return np.array([*out, p[-1]])
 
 
 def leg(lod):
@@ -1204,7 +1270,7 @@ def leg(lod):
     low, top = -0.36 + rise, -0.36 + np.maximum(thick - 0.5 * rise, 0.07) + rise * 0.35
     for a in range(len(steps) - 1):
         z0, z1 = steps[a] * half, steps[a + 1] * half
-        s.patch([(-wide, top[a], z0), (wide, top[a], z0), (wide, top[a + 1], z1), (-wide, top[a + 1], z1)], "graphite" if lod else "graphite", "matte", (1, 4 if lod == 0 and a == len(steps) // 2 - 1 else 1), normal=(0, 1, 0))
+        s.patch([(-wide, top[a], z0), (wide, top[a], z0), (wide, top[a + 1], z1), (-wide, top[a + 1], z1)], "snow" if lod == 2 and 0 < a < len(steps) - 2 else "graphite", "matte", (1, 4 if lod == 0 and a == len(steps) // 2 - 1 else 1), normal=(0, 1, 0))
         for q in (-1, 1):
             s.patch([(q * wide, low[a], z0), (q * wide, low[a + 1], z1), (q * wide, top[a + 1], z1), (q * wide, top[a], z0)], "graphite", "matte", normal=(q, 0, 0))
     for a, q in ((0, -1), (-1, 1)):
@@ -1214,8 +1280,9 @@ def leg(lod):
             s.box((q, 0.03, 0), (0.06, 0.1, 4.4), "graphite", "matte")
         for z in (-2.15, 2.15):
             s.box((0, 0.03, z), (1.06, 0.1, 0.06), "graphite", "matte")
-        snow_on(s, (0, 0.0, -1.2), (0.62, 1.5), 0.12, 3)
-        snow_on(s, (0.05, 0.0, 1.35), (0.6, 1.35), 0.11, 4)
+    if lod < 2:
+        snow_on(s, (0.03, 0.0, -1.5), (1.02, 1.62), 0.15, 3, lod, 0.12, 5)
+        snow_on(s, (-0.03, 0.0, 1.55), (1.0, 1.6), 0.15, 4, lod, 0.12, 5)
     return s
 
 
@@ -1269,7 +1336,7 @@ def flight(s, top, foot, wide, across, lod):
             p = top + (foot - top) * k / n
             s.box(p, (0.27, 0.035, wide), "zinc", "zinc", frame=frame, cell="grating" if lod == 0 else None)
     else:
-        s.patch([top - across * wide / 2, top + across * wide / 2, foot + across * wide / 2, foot - across * wide / 2], "graphite", "matte", normal=(0, 1, 0))
+        s.patch([top - across * wide / 2, top + across * wide / 2, foot + across * wide / 2, foot - across * wide / 2], "steel", "matte", normal=(0, 1, 0))
     for q in (-1, 1):
         side = across * q * wide / 2
         s.beam(top + side - [0, 0.05, 0], foot + side - [0, 0.05, 0], 0.05, 0.24, "zinc", "zinc")
@@ -1388,6 +1455,128 @@ def ladder(s, foot, top, out, lod, cage=False):
             s.tube([p - side, p + side], 0.012, "zinc", "zinc", 4, caps=False)
 
 
+def roof_north(s, lod):
+    """Roof of the northern module, seen from 2 to 6 m: flat terminals on their frame, cable tray, walkway."""
+    full = lod == 0
+    a, y = MODULES[0], ROOF
+    bars = (0.55,) if full else ()
+    sides = (6, 4, 3)[lod]
+    # Walkway along the middle.
+    s.patch([(-0.35, y + 0.09, a - 8.6), (0.45, y + 0.09, a - 8.6), (0.45, y + 0.09, a + 4.0), (-0.35, y + 0.09, a + 4.0)], "zinc", cell=("grating", 0, 1, 0, 1), cuts=(1, 8 if full else 1), normal=(0, 1, 0))
+    if lod < 2:
+        for x in (-0.35, 0.45):
+            s.box((x, y + 0.065, a - 2.3), (0.04, 0.07, 12.6), "zinc", "zinc")
+        for k in range(9 if full else 0):
+            s.box((0.05, y + 0.015, a - 8.4 + 1.5 * k), (0.95, 0.03, 0.12), "rubber", "rubber")
+        s.rail([(0.45, y + 0.09, a - 8.6), (-0.35, y + 0.09, a - 8.6), (-0.35, y + 0.09, a - 7.6)], bars=bars, sides=sides)
+        s.rail([(0.45, y + 0.09, a - 8.6), (0.45, y + 0.09, a + 4.0)], post=2.1, bars=bars, sides=sides)
+    # Frame of the two flat terminals: a beam on two trestles, which stand loose on slabs.
+    z0, z1 = FLAT[0][2], FLAT[1][2]
+    x, high = FLAT[0][0], FLAT[0][1] - 0.04
+    beam, middle = high - 0.15, (z0 + z1) / 2
+    for z, inwards in ((z0 - 0.45, 1), (z1 + 0.45, -1)):
+        for q in (-1, 1):
+            s.tube([(x + q * 0.4, y + 0.1, z), (x + q * 0.14, beam, z)], 0.026, "zinc", "zinc", (10, 5, 3)[lod])
+            if lod < 2:
+                s.box((x + q * 0.4, y + 0.052, z), (0.4, 0.065, 0.4), "concrete", "matte", 0.008 if full else 0)
+            if full:
+                s.box((x + q * 0.4, y + 0.01, z), (0.46, 0.02, 0.46), "rubber", "rubber")
+                s.box((x + q * 0.4, y + 0.092, z), (0.17, 0.014, 0.17), "zinc", "zinc", 0.003)
+                for m in (-0.055, 0.055):
+                    s.lathe([(0.011, 0.0), (0.011, 0.012), (0.0, 0.014)], (x + q * 0.4 + q * 0.055, y + 0.099, z + m), "steel", "steel", 6)
+        if lod < 2:
+            s.beam((x - 0.29, y + 0.46, z), (x + 0.29, y + 0.46, z), 0.012, 0.045, "zinc")
+            s.beam((x, y + 0.46, z), (x, beam - 0.03, z + inwards * 0.62), 0.03, 0.03, "zinc")
+        if full:
+            s.box((x, beam - 0.047, z), (0.34, 0.014, 0.12), "zinc", "zinc", 0.003)
+    s.beam((x, beam, z0 - 0.75), (x, beam, z1 + 0.75), 0.08, 0.08, "zinc", "zinc", 0.008 if full else 0)
+    if full:
+        for z in (z0 - 0.75, z1 + 0.75):
+            s.box((x, beam, z + (0.012 if z > middle else -0.012)), (0.078, 0.078, 0.024), "dark", "satin", 0.004)
+    # Box of the power supply under the beam.
+    if lod < 2:
+        s.box((x, beam - 0.21, middle), (0.16, 0.3, 0.44), "white", "satin", 0.012 if full else 0)
+    if full:
+        s.box((x - 0.083, beam - 0.21, middle), (0.012, 0.262, 0.402), "white", "satin", 0.005)
+        s.box((x - 0.094, beam - 0.21, middle + 0.165), (0.014, 0.07, 0.018), "dark", "satin", 0.003)
+        for q in (-0.08, 0.08):
+            s.tube([(x - 0.088, beam - 0.21 + q - 0.02, middle - 0.205), (x - 0.088, beam - 0.21 + q + 0.02, middle - 0.205)], 0.008, "steel", "steel", 6)
+        for q in (-0.14, 0.14):
+            s.box((x, beam - 0.02, middle + q), (0.1, 0.1, 0.035), "zinc", "zinc", 0.003)
+        for q in (-0.13, -0.045, 0.045, 0.13):
+            s.lathe([(0.0, 0.034), (0.013, 0.034), (0.017, 0.022), (0.017, 0.0)][::-1], (x, beam - 0.36, middle + q), "dark", "satin", 8, axis=(0, -1, 0))
+        # Leads from the terminals along the beam into the box.
+        for z, q in ((z0, 1), (z1, -1)):
+            edge = middle - q * 0.22
+            s.tube(rounded([(x - 0.052, beam + 0.01, z), (x - 0.052, beam + 0.01, edge - q * 0.1), (x - 0.052, beam - 0.12, edge - q * 0.1), (x - 0.052, beam - 0.12, edge + q * 0.01)], 0.05, 4), 0.008, "cable", "rubber", 6)
+            for k in (0.12, 0.45, 0.75):
+                s.box((x - 0.046, beam + 0.01, z + q * k), (0.03, 0.03, 0.016), "zinc", "zinc")
+    # The cable to the network: down a pipe, then in a tray to the hood over the hole in the roof.
+    level, turn, hood = y + 0.12, -0.6, ROOM[2]
+    course = rounded([(x, beam - 0.04, z0), (x, level, z0), (turn, level, z0), (turn, level, hood), (turn, y, hood)], 0.35, (8, 3, 1)[lod])
+    s.tube(course, 0.015, "cable", "rubber", (8, 4, 3)[lod])
+    if lod < 2:
+        s.tube([(x, beam - 0.03, z0), (x, level + 0.4, z0)], 0.025, "zinc", "zinc", (10, 5)[lod])
+        wide, foot = 0.11, level - 0.015
+        rails = [((x + 0.33, z0 - wide), (turn + wide, z0 - wide)), ((turn + wide, z0 - wide), (turn + wide, hood - 0.28)), ((x + 0.33, z0 + wide), (turn - 0.33, z0 + wide)), ((turn - 0.33, z0 + wide), (turn - wide, z0 + 0.33)), ((turn - wide, z0 + 0.33), (turn - wide, hood - 0.28))]
+        for (xa, za), (xb, zb) in rails:
+            s.beam((xa, foot, za), (xb, foot, zb), 0.012, 0.07, "zinc")
+        for k in np.arange(x + 0.42, turn - 0.2, 0.24) if full else ():
+            s.box((k, foot - 0.011, z0), (0.028, 0.016, 2 * wide), "zinc", "zinc")
+        for k in np.arange(z0 + 0.1, hood - 0.3, 0.24) if full else ():
+            s.box((turn, foot - 0.011, k), (2 * wide, 0.016, 0.028), "zinc", "zinc")
+        for k in (x + 0.5, turn - 0.5):
+            s.box((k, y + 0.035, z0), (0.1, 0.07, 0.36), "rubber", "rubber")
+        for k in np.linspace(z0 + 0.5, hood - 0.55, 6):
+            s.box((turn, y + 0.035, k), (0.36, 0.07, 0.1), "rubber", "rubber")
+        # Hood: a curb on the roof, a cover that slopes to the west.
+        s.box((turn, y + 0.012, hood + 0.02), (0.72, 0.024, 0.8), "zinc", "zinc")
+        s.walls((turn, y + 0.2, hood + 0.025), (0.4, 0.34, 0.55), "white", cuts=4 if full else 1)
+        for q in (-0.25, 0.3):  # gables
+            s.add([(turn - 0.2, y + 0.37, hood + q), (turn + 0.2, y + 0.37, hood + q), (turn + 0.2, y + 0.46, hood + q)], (0, 0, np.sign(q)), spot("satin"), "white", [(0, 1, 2)])
+        s.patch([(turn + 0.2, y + 0.37, hood - 0.25), (turn + 0.2, y + 0.37, hood + 0.3), (turn + 0.2, y + 0.46, hood + 0.3), (turn + 0.2, y + 0.46, hood - 0.25)], "white", "satin", normal=(1, 0, 0))
+        s.beam((turn - 0.24, y + 0.365, hood + 0.025), (turn + 0.24, y + 0.485, hood + 0.025), 0.64, 0.018, "white", "satin", 0.005 if full else 0)
+    if full:
+        s.lathe([(0.034, 0.0), (0.034, 0.02), (0.024, 0.034), (0.018, 0.05)], (turn, level, hood - 0.25), "dark", "satin", 10, axis=(0, 0, -1))
+        s.lathe([(0.024, 0.0), (0.024, 0.02), (0.012, 0.04)], (turn - 0.07, level - 0.01, hood - 0.25), "dark", "satin", 8, axis=(0, 0, -1))
+        # Power for the box, over the roof and into the same tray.
+        p = middle + 0.13
+        s.tube(rounded([(x, beam - 0.38, p), (x + 0.02, y + 0.014, p), (turn - 0.32, y + 0.014, p - 0.12), (turn - 0.2, level + 0.06, p - 0.12), (turn - 0.07, level - 0.012, p + 0.05), (turn - 0.07, level - 0.012, hood - 0.26)], 0.13, 4), 0.011, "cable", "rubber", 6)
+        for k, m in ((x + 0.35, 0.03), (x + 0.95, 0.08)):
+            s.box((k, y + 0.016, p - m), (0.05, 0.034, 0.12), "rubber", "rubber", 0.006)
+        # Edges of the roof, and a line to hook on to.
+        for q in (-1, 1):
+            s.box((q * 4.16, y + 0.03, a), (0.07, 0.06, 18.7), "trim", "satin")
+            posts = np.arange(a - 8.1, a + 8.2, 3.24)
+            for z in posts:
+                s.lathe([(0.085, 0.0), (0.085, 0.012), (0.022, 0.016), (0.017, 0.4)], (q * 3.72, y, z), "zinc", "zinc", 7)
+                s.lathe([(0.018, -0.018), (0.028, -0.008), (0.028, 0.012), (0.0, 0.02)], (q * 3.72, y + 0.41, z), "steel", "steel", 7)
+            line = [(q * 3.72, y + 0.41 - 0.05 * (k % 4 in (1, 3)) - 0.07 * (k % 4 == 2), posts[0] + (posts[-1] - posts[0]) * k / 20) for k in range(21)]
+            s.tube(line, 0.006, "steel", "steel", 4)
+    # Hatch, vents, air handling unit, whip.
+    if lod < 2:
+        hatch = np.array([2.3, y, a - 3.0])
+        s.walls(hatch + [0, 0.15, 0], (1.05, 0.3, 1.05), "white", cuts=4 if full else 1)
+        s.box(hatch + [0, 0.335, 0], (1.16, 0.09, 1.16), "grey", "satin", 0.02 if full else 0)
+        if full:
+            s.box(hatch + [0, 0.012, 0], (1.3, 0.024, 1.3), "zinc", "zinc")
+            s.tube(rounded([hatch + [-0.6, 0.31, -0.14], hatch + [-0.68, 0.31, -0.14], hatch + [-0.68, 0.31, 0.14], hatch + [-0.6, 0.31, 0.14]], 0.04, 3), 0.012, "steel", "steel", 6)
+            for q in (-0.35, 0.35):
+                s.box(hatch + [0.585, 0.3, q], (0.03, 0.1, 0.12), "steel", "steel")
+            snow_on(s, hatch + [0.05, 0.38, 0], (0.5, 0.5), 0.05, 31, lod)
+        for q, (px, pz, r_) in enumerate(((1.5, a + 0.2, 0.17), (2.7, a + 1.6, 0.17), (1.3, a - 7.4, 0.13))):
+            s.lathe([(r_ * 1.7, 0.0), (r_ * 1.5, 0.05), (r_, 0.09), (r_, 0.42)], (px, y, pz), "zinc", "zinc", (16, 8)[lod])
+            s.lathe([(r_ * 1.2, 0.36), (r_ * 1.75, 0.38), (r_ * 1.7, 0.45), (r_ * 0.9, 0.53), (0.0, 0.56)], (px, y, pz), "white", "satin", (16, 8)[lod])
+    unit_box(s, (2.6, y, a + 5.5), (1.8, 1.0, 2.4), lod)
+    whip(s, (3.6, y, a - 7.8), 2.6, lod)
+    if full:
+        s.box((3.6, y + 0.01, a - 7.8), (0.3, 0.02, 0.3), "zinc", "zinc")
+        s.lathe([(0.0, 0.0), (0.06, 0.0), (0.075, 0.12), (0.075, 0.15), (0.0, 0.15)], (0.39, y + 1.06, a - 2.3), "dark", "satin", 12, axis=unit((-0.8, -0.6, 0)))
+    if lod < 2:
+        for px, pz, long, wide, deep, seed in ((1.75, a - 3.0, 1.1, 0.75, 0.15, 3), (1.6, a + 5.5, 2.0, 1.25, 0.2, 4), (1.35, a + 0.2, 0.75, 0.22, 0.07, 5), (-3.1, z0 - 0.42, 0.95, 0.27, 0.07, 6), (-3.12, z1 + 0.48, 0.9, 0.27, 0.07, 7), (1.15, a - 7.4, 0.6, 0.18, 0.06, 8), (-0.85, hood + 0.05, 1.5, 0.42, 0.15, 9), (-0.62, a - 8.3, 1.2, 0.34, 0.06, 10), (-1.1, a + 6.6, 2.2, 0.9, 0.08, 11), (3.5, a - 5.6, 1.3, 0.5, 0.06, 12)):
+            drift_on(s, (px, y, pz), long, 1.15 * wide, 0.62 * deep, seed, lod)
+
+
 def roof_gear(lod):
     """What stands on the five roofs, different on each. One part, because it never moves."""
     s = Shape("roof-gear")
@@ -1395,28 +1584,7 @@ def roof_gear(lod):
     y, top = ROOF, ROOF_MIDDLE
     bars = (0.55,) if lod == 0 else ()
     sides = (6, 4, 3)[lod]
-    # North: walkway and frame for the flat terminals, hatch, small unit.
-    s.patch([(-0.35, y + 0.09, a - 8.6), (0.45, y + 0.09, a - 8.6), (0.45, y + 0.09, a + 4.0), (-0.35, y + 0.09, a + 4.0)], "zinc", cell=("grating", 0, 1, 0, 1), cuts=(1, 8 if lod == 0 else 1), normal=(0, 1, 0))
-    if lod < 2:
-        for x in (-0.35, 0.45):
-            s.box((x, y + 0.05, a - 2.3), (0.05, 0.1, 12.6), "zinc", "zinc")
-        s.rail([(0.45, y + 0.09, a - 8.6), (-0.35, y + 0.09, a - 8.6), (-0.35, y + 0.09, a - 7.6)], bars=bars, sides=sides)
-        s.rail([(0.45, y + 0.09, a - 8.6), (0.45, y + 0.09, a + 4.0)], post=2.1, bars=bars, sides=sides)
-    z0, z1 = FLAT[0][2], FLAT[1][2]
-    x, high = FLAT[0][0], FLAT[0][1] - 0.04
-    for z in (z0 - 0.45, z1 + 0.45):
-        for q in (-0.4, 0.4):
-            s.tube([(x + q, y, z), (x + q * 0.35, high - 0.16, z)], 0.03, "zinc", "zinc", (8, 5, 3)[lod])
-        if lod < 2:
-            s.box((x, y + 0.02, z), (1.05, 0.04, 0.2), "zinc", "zinc")
-            s.box((x, y + 0.09, z), (0.9, 0.1, 0.24), "graphite", "matte", 0.015)  # ballast
-    s.beam((x, high - 0.15, z0 - 0.75), (x, high - 0.15, z1 + 0.75), 0.08, 0.08, "zinc", "zinc", 0.008 if lod == 0 else 0)
-    if lod < 2:
-        s.beam((x, high - 0.18, z0 - 0.45), (x, y + 0.2, z1 + 0.45), 0.03, 0.03, "zinc", "zinc")
-        s.box((x + 0.02, y + 0.62, z0 + 1.2), (0.16, 0.4, 0.5), "white", "satin", 0.02)
-        s.tube([(x, high - 0.2, z0 + 1.2), (x, y + 0.82, z0 + 1.2)], 0.03, "zinc", "zinc", sides)
-    unit_box(s, (2.6, y, a + 5.5), (1.8, 1.0, 2.4), lod)
-    whip(s, (3.6, y, a - 7.8), 2.6, lod)
+    roof_north(s, lod)
     # Second: power; two exhausts, large unit, tank vent.
     unit_box(s, (1.2, y, b + 3.8), (2.6, 1.35, 4.2), lod)
     for x in (-2.6, -1.6):
@@ -1459,13 +1627,10 @@ def roof_gear(lod):
         stack(s, (2.9, y, e + z), 0.5, 0.11, lod)
     whip(s, (-3.6, y, e + 8.0), 3.2, lod)
     if lod < 2:
-        # Cables and drifts of snow on the roofs.
-        s.tube([(-2.3, y + 0.04, a - 5.0), (-0.6, y + 0.04, a - 5.0), (-0.6, y + 0.04, a + 2.0)], 0.03, "cable", "rubber", sides)
+        # Snow in the lee of what stands there.
         rng = np.random.default_rng(8)
-        for m in (a, b, d, e, 0.0):
-            for _ in range(4):
-                z, x = rng.uniform(-8, 8), rng.uniform(-3.4, 2.2)
-                snow_on(s, (x, top if m == 0 else y, m + z), (rng.uniform(0.7, 1.5), rng.uniform(0.4, 0.8)), 0.09, int(rng.integers(1000)), lod)
+        for m, x, z, wide in ((b, 0.0, 3.8, 1.9), (b, -3.0, -4.2, 0.6), (b, 2.3, -4.0, 0.35), (0, 0.9, -1.2, 0.9), (0, -2.1, -4.5, 0.6), (0, 0.3, 4.6, 0.7), (d, -2.2, 4.6, 1.8), (d, -1.6, -5.0, 1.2), (e, 1.0, -4.6, 1.1), (e, -2.7, 2.6, 0.7), (e, 2.75, 1.2, 0.2), (e, 2.75, 6.4, 0.2)):
+            drift_on(s, (x, top if m == 0 else y, m + z), min(1.5 * wide + 0.5, x + 4.0), wide, 0.04 + 0.05 * wide, int(rng.integers(1000)), lod, "grey" if m == 0 else "membrane", False)
     return s
 
 
@@ -1520,11 +1685,11 @@ def dish_tower(lod):
 def dome(lod):
     """The white cover. Origin in the middle of its foot; it comes off upwards."""
     s = Shape("dome")
-    n = (17, 9, 5)[lod]
+    n = (17, 9, 7)[lod]
     t = np.linspace(np.radians(-39), np.pi / 2, n)
     outside = [(1.62, 0.0), (1.62, 0.05), (1.53, 0.07), *[(DOME_R * np.cos(q), DOME_MIDDLE + DOME_R * np.sin(q)) for q in t]]
     outside[-1] = (0.0, 4.31)
-    s.lathe(outside, (0, 0, 0), "shell", "white", (64, 28, 12)[lod], sharp=30, cell="shell")
+    s.lathe(outside, (0, 0, 0), "shell", "white", (64, 28, 16)[lod], sharp=(30, 30, 60)[lod], cell="shell")
     if lod < 2:
         inner = DOME_R - 0.03
         inside = [(1.5, 0.0), *[(inner * np.cos(q), DOME_MIDDLE + inner * np.sin(q)) for q in t]]
@@ -1636,13 +1801,22 @@ def flat_terminal(lod):
         s.box((0, -thick - 0.012, 0), (0.3, 0.026, 0.2), "trim", "satin", 0.004)
         for q in np.linspace(-0.12, 0.12, 7 if lod == 0 else 3):
             s.box((q, -thick - 0.03, 0), (0.006, 0.02, 0.18), "trim", "satin")
+        if lod == 0:  # joint between cover and tray
+            turn = np.vstack([ring(-0.0006, -0.0125), ring(-0.0006, -0.0165)])
+            s.add(turn, np.vstack([away, away]), spot("satin"), "trim", grid(2, k, True))
         for q in (-0.2, 0.2):
             s.box((0, -thick - 0.03, q * 0.7), (0.36, 0.03, 0.035), "zinc", "zinc", 0.004)
             s.lathe([(0.0, 0.012), (0.011, 0.012), (0.011, 0.0)], (0.16, -thick - 0.06, q * 0.7), "steel", "steel", 6, axis=(0, -1, 0))
     s.tube([(0, -thick - 0.02, 0), (0, -0.2, 0)], 0.024, "zinc", "zinc", (12, 6, 4)[lod])
     if lod == 0:
-        s.box((0, -0.15, 0), (0.1, 0.06, 0.1), "zinc", "zinc", 0.006)
-        s.tube([(-0.16, -thick - 0.01, 0.06), (-0.22, -0.09, 0.07), (-0.2, -0.19, 0.1), (-0.08, -0.22, 0.09), (-0.06, -0.21, 0.4)], 0.007, "cable", "rubber", 8)
+        s.box((0, -0.143, 0), (0.15, 0.014, 0.15), "zinc", "zinc", 0.003)
+        s.lathe([(0.034, 0.0), (0.034, 0.03), (0.0, 0.03)], (0, -0.137, 0), "zinc", "zinc", 12)
+        for q in (-0.055, 0.055):
+            for m in (-0.055, 0.055):
+                s.lathe([(0.009, 0.0), (0.009, 0.009), (0.0, 0.011)], (q, -0.136, m), "steel", "steel", 6)
+        s.box((-0.17, -thick - 0.016, 0.05), (0.05, 0.024, 0.03), "dark", "satin", 0.004)
+        s.tube(rounded([(-0.19, -thick - 0.016, 0.05), (-0.25, -thick - 0.02, 0.045), (-0.235, -0.15, 0.02), (-0.12, -0.2, 0.0), (-0.052, -0.18, 0.0)], 0.05, 3), 0.008, "cable", "rubber", 8)
+        s.box((-0.05, -0.18, 0.0), (0.03, 0.034, 0.05), "dark", "satin", 0.004)
     return s
 
 
@@ -2180,7 +2354,7 @@ def person_mesh(name, lod, material):
     return ob
 
 
-def shade(obs, distance=2.6, strength=0.82, samples=64):
+def shade(obs, distance=2.6, strength=0.7, samples=64):
     """Light that things take from each other, multiplied into the paint. Places must be set."""
     import bpy
 
@@ -2231,6 +2405,14 @@ def shade(obs, distance=2.6, strength=0.82, samples=64):
             mean = np.bincount(a[fine_], each[b[fine_]], minlength=len(each)) / np.maximum(weight, 1)
             each = np.where(hidden_ & (weight > 0) & (mean > 0.46), mean, each)
         ao = each[same]
+        # The flat roofs have so few corners that a thing on one of them would darken two metres around it.
+        uv = np.zeros((len(me.vertices), 2))
+        flat_uv = np.empty(len(me.loops) * 2, np.float32)
+        me.uv_layers[0].data.foreach_get("uv", flat_uv)
+        uv[loops] = flat_uv.reshape(-1, 2)
+        r, c, h, w = (q / ATLAS for q in CELLS["roof"])
+        roof = (uv[:, 0] > c) & (uv[:, 0] < c + w) & (1 - uv[:, 1] > r) & (1 - uv[:, 1] < r + h)
+        ao = np.where(roof, np.maximum(ao, 0.9), ao)
         light = 1 - strength * (1 - ao)
         paint = me.color_attributes["paint"]
         p = np.empty(len(paint.data) * 4, np.float32)
@@ -2364,11 +2546,19 @@ def far_mesh(snow, lod):
         d = min(d + step * 0.87 * grow, 9000)
         rings.append((box.buffer(d, quad_segs=24), step * grow))
         step = 9.0 + d * 0.095
+    # The border between the two parts is the same in every version, because the engine mixes versions.
+    border = box.buffer(PLAIN_REACH, quad_segs=24).exterior
+    border = np.array([border.interpolate(k / 96, normalized=True).coords[0] for k in range(96)])
+    points += [tuple(p) for p in border]
+    edges += [(k, (k + 1) % 96) for k in range(96)]
+    fence = shapely.Polygon(border)
     rng = np.random.default_rng(17)
     for i, (ring, step) in enumerate(rings):
         line = ring.exterior
+        if abs(line.distance(shapely.Point(border[0]))) < 0.3 * step:
+            continue
         n = max(12, round(line.length / step))
-        p = np.array([line.interpolate((k + (i % 2) / 2) / n, True).coords[0] for k in range(n)])
+        p = np.array([line.interpolate((k + (i % 2) / 2) / n, normalized=True).coords[0] for k in range(n)])
         if 1 < i < len(rings) - 1:
             p += rng.uniform(-0.18, 0.18, p.shape) * step
         points += [tuple(q) for q in p]
@@ -2408,21 +2598,24 @@ def far_mesh(snow, lod):
     on = np.zeros(len(tri), bool)
     for strip in strips:
         on |= shapely.contains_xy(strip.buffer(0.01), centre[:, 0], centre[:, 1])
-    distant = shapely.distance(shapely.points(centre), box) > PLAIN_REACH
+    distant = ~shapely.contains_xy(fence, centre[:, 0], centre[:, 1])
     out = Shape(), Shape()
-    for s, chosen, worn in ((out[k], (distant == bool(k)) & (on == worn), worn) for k in range(2) for worn in (False, True)):
-        if not chosen.any():
-            continue
-        used, t2 = np.unique(tri[chosen], return_inverse=True)
-        q = p[used]
+
+    def lay(s, q, worn, faces, down=0.0):
         x, z = q[:, 0], q[:, 1]
         y = snow.waves(x, z) - (x**2 + z**2) / (2 * EARTH)
         y = y - 0.16 * shapely.contains_xy(box.buffer(-0.5), x, z)
+        # The rim dives below the endless plain of the engine.
+        y = y - 7 * smooth((np.hypot(x, z) - 7900) / 1100)
+        y = y - down
         e = 6.0
         sx = (snow.waves(x + e, z) - snow.waves(x - e, z)) / (2 * e) - x / EARTH
         sz = (snow.waves(x, z + e) - snow.waves(x, z - e)) / (2 * e) - z / EARTH
         tone = plain_tone(x, z)
-        shade_ = 0.93 * (1 + 0.042 * tone)[:, None] * (1 + np.array([0.008, 0, -0.01]) * tone[:, None])
+        # Towards the rim it becomes the even snow of the engine's endless plain.
+        calm = smooth((np.hypot(x, z) - 800) / 4200)
+        tone = tone * (1 - calm)
+        shade_ = (0.93 + 0.07 * calm)[:, None] * (1 + 0.042 * tone)[:, None] * (1 + np.array([0.008, 0, -0.01]) * tone[:, None])
         if worn:
             shade_ = shade_ * np.array([0.78, 0.815, 0.86])
         # The picture is stretched a little here and there, so that its repetition does not show.
@@ -2430,7 +2623,18 @@ def far_mesh(snow, lod):
         bend = away * 0.16
         u = z / WIDE_TILE + bend * np.sin(x / 210 + 1) * 1.0 + bend * np.sin(z / 330)
         v = x / WIDE_TILE + bend * np.sin(z / 190 + 2) + bend * np.sin(x / 290)
-        s.add(np.column_stack([x, y, z]), np.column_stack([-sx, np.ones(len(x)), -sz]), np.column_stack([u, v]), np.clip(shade_, 0, 1), t2.reshape(-1, 3))
+        s.add(np.column_stack([x, y, z]), np.column_stack([-sx, np.ones(len(x)), -sz]), np.column_stack([u, v]), np.clip(shade_, 0, 1), faces)
+
+    for s, chosen, worn in ((out[k], (distant == bool(k)) & (on == worn), worn) for k in range(2) for worn in (False, True)):
+        if not chosen.any():
+            continue
+        used, t2 = np.unique(tri[chosen], return_inverse=True)
+        lay(s, p[used], worn, t2.reshape(-1, 3))
+    # Places of the far part are rounded to 1 m. A hem on both sides closes the gaps of the border.
+    for s, side in zip(out, (-1, 1)):
+        hem = np.concatenate([border, border - side * 1.6 * unit(border - np.array(middle))])
+        k, m = np.arange(96), (np.arange(96) + 1) % 96
+        lay(s, hem, False, np.concatenate([np.column_stack([k, m, m + 96]), np.column_stack([k, m + 96, k + 96])]), np.repeat([0.0, 2.6], 96))
     return out
 
 
@@ -2575,15 +2779,11 @@ def near_picture(snow, sun, sky, fine, wide):
     small = np.tile(small, (ROWS // n + 1, COLS // n + 1))[:ROWS, :COLS]
     total = snow.height + relief + 0.6 * small
     direct = sunlit(total, PX, False, 14.0) * sun
-    own_light = sunlit(snow.smooth, PX, False, 0.15)  # what the surface gets from its own slope in the engine
     open_ = openness(total, PX, (0.35, 1.2, 3.5), 1.1, False) * (0.42 + 0.58 * np.clip(sky, 0, 1.05))
     albedo = tone * inner + tone * (1 - inner)
     albedo = albedo * (1 - 0.05 * np.clip(snow.pressed, 0, 1)) * (1 - 0.05 * np.clip(snow.steps * 1.5, 0, 1))
     del k, r, c
     colour = snow_colour(direct, open_, albedo)
-    # Where the surface itself leans away from the sun, the picture must not darken it a second time.
-    flat = SUNLIGHT + SKYLIGHT
-    colour = np.minimum(colour * flat / (np.clip(own_light, 0.12, 1.6)[..., None] * SUNLIGHT + SKYLIGHT), 0.95)
     # Light that the sunlit snow sends into the shade, warm and weak.
     bounce = gaussian_filter(direct, 18) * np.clip(1 - direct, 0, 1)
     colour += SNOW * 0.035 * bounce[..., None] * np.array([1.0, 0.95, 0.86])
@@ -2601,14 +2801,14 @@ def rough_picture(patches, size=512):
     from scipy.ndimage import zoom
 
     p = zoom(patches, size / patches.shape[0], order=1)
-    ro = ROUGH + 0.16 * (p - p.mean()) + 0.03 * noise((size, size), (2, 2), 81, True)
+    ro = ROUGH + 0.05 * (p - p.mean()) + 0.03 * noise((size, size), (2, 2), 81, True)
     grains = np.random.default_rng(82).uniform(0, 1, (size, size))
     ro = np.where(grains > 0.985, ro - 0.28 * (grains - 0.985) / 0.015, ro)
     ro = np.clip(ro, 0.3, 1)
     return eight(np.dstack([np.ones_like(ro), ro, np.zeros_like(ro)]))
 
 
-NEAR_TRIANGLES = (92_000, 30_000, 9_000)
+NEAR_TRIANGLES = (91_000, 30_000, 9_000)
 
 
 def main():
@@ -2625,7 +2825,8 @@ def main():
     grain, rough = picture("snow-normal", normals_of(fine[0], fine[2])), picture("snow-orm", rough_picture(fine[1]))
     blank = picture("snow-near-blank", np.full((8, 16, 3), 220, np.uint8))
     near = surface_material("snow-near", blank, grain, rough, ((NEAR_Z[1] - NEAR_Z[0]) / TILE, (NEAR_X[1] - NEAR_X[0]) / TILE))
-    far = far_material("snow-far", picture("snow-far", wide_picture(wide)), ROUGH)
+    endless = picture("snow-far", wide_picture(wide))
+    far = surface_material("snow-plain", endless, grain, rough, (WIDE_TILE / TILE,) * 2), far_material("snow-far", endless, ROUGH)
 
     ends = ("", "-mid", "-low")
     levels = {}
@@ -2635,7 +2836,7 @@ def main():
         levels[name] = [person_mesh(name, k, built) for k in range(3)]
     levels["peaks"] = [mesh_of("peaks" + ends[k], peaks(k), built) for k in range(3)]
     ground = [mesh_of("snow-near" + ends[k], near_mesh("snow-near" + ends[k], snow, NEAR_TRIANGLES[k], (0.5, 0.5, 1.0)[k]), near) for k in range(3)]
-    plain = [mesh_of(n + ends[k], s, far) for k in range(3) for n, s in zip(("snow-plain", "snow-far"), far_mesh(snow, k))]
+    plain = [mesh_of(n + ends[k], s, m) for k in range(3) for n, s, m in zip(("snow-plain", "snow-far"), far_mesh(snow, k), far)]
 
     # Everything stands at its first place, with copies at the others, while the light is worked out.
     copies = []

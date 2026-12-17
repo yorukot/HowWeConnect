@@ -30,8 +30,6 @@ MOON_R = F("1737.4")             # km, volumetric mean radius (NSSDCA)
 MOON_D = F("384400")             # km, centre to centre (NASA Space Place; semi-major axis)
 MOON_E = F("0.0549")             # orbital eccentricity (NSSDCA)
 MOON_PERIGEE, MOON_APOGEE = F(363300), F(405500)    # km, mean values (NSSDCA)
-USB_CHAIN = F("525781.25")       # km, supplied claim
-LONG_CHAIN = F("4837187.5")      # km, supplied claim
 
 
 def drives(metres):
@@ -55,28 +53,17 @@ print(f"  height {float(stack_km):,.1f} km = {float(diam):.4f} mean Earth diamet
 check("19,990 km", stack_km == 19990)
 check("1.569 Earth diameters", round(float(diam), 3) == 1.569)
 
-print("3. Chains against the mean Earth-Moon distance")
-for label, km, want in (("USB chain", USB_CHAIN, 1.3678), ("4,837,187.5 km", LONG_CHAIN, 12.5837)):
-    ratio = km / MOON_D
-    print(f"  {label}: {float(km):,.2f} km / 384,400 km = {float(ratio):.4f}")
-    check(label, round(float(ratio), 4) == want)
-
-print("4. Earth-Moon geometry")
+print("3. Earth-Moon geometry")
 surface = MOON_D - EARTH_R - MOON_R
 far_side = MOON_D - EARTH_R + MOON_R
-far_side_apogee = MOON_APOGEE - EARTH_R + MOON_R
 time_avg = MOON_D * (1 + MOON_E**2 / 2)
 print(f"  mean surface to surface {float(surface):,.1f} km; Earth surface to lunar far side {float(far_side):,.1f} km")
 print(f"  mean perigee/apogee {int(MOON_PERIGEE):,}/{int(MOON_APOGEE):,} km; time-averaged distance a(1+e^2/2) = {float(time_avg):,.0f} km")
-print(f"  USB chain from Earth's near surface ends {float(USB_CHAIN - far_side):,.2f} km beyond the far side "
-      f"({float(USB_CHAIN - far_side_apogee):,.2f} km at mean apogee)")
 check("surface to surface 376,291.6 km", surface == F("376291.6"))
 check("far side at 379,766.4 km", far_side == F("379766.4"))
-check("USB chain passes the far side at mean distance", USB_CHAIN > far_side)
-check("USB chain passes the far side even at mean apogee", USB_CHAIN > far_side_apogee)
 check("mean radius agrees with (2a+b)/3", abs((2 * EARTH_EQ + EARTH_POL) / 3 - EARTH_R) < F("0.02"))
 
-print("5. Building, aircraft and orbit figures")
+print("4. Building, aircraft and orbit figures")
 six_storeys = F("3.3") + F("0.4") + 5 * (F("2.7") + F("0.4"))   # NSW ADG: ceiling + 0.4 m per floor
 print(f"  6 storeys = {float(six_storeys)} m to roof level; {float(20 - six_storeys):.1f} m parapet/rooftop makes 20 m")
 check("6 storeys fit in 20 m", 19 < six_storeys < 20)
@@ -94,7 +81,7 @@ geo = (398600.4418 * (86164.0905 / (2 * math.pi)) ** 2) ** (1 / 3) - float(EARTH
 check("GEO altitude", abs(geo - 35786) < 1, f"{geo:,.1f} km above the equator")
 
 
-print("6. Data files")
+print("5. Data files")
 for name, keys, low in (("network-hubs.json", {"city", "country", "lat", "lon", "note", "sourceUrl"}, 40),):
     rows = json.loads((ROOT / "data/raw" / name).read_text(encoding="utf-8"))
     check(f"{name}: {len(rows)} rows with the agreed keys", len(rows) >= low and all(set(r) == keys for r in rows))

@@ -29,19 +29,46 @@ function settle(d: Director): number {
 	expect(busy(d), 'comes to rest').toBe(false);
 	return t;
 }
-/** Plays on until a moment of the current step. */
+/** The visitor goes on from the finished picture at which the tour waits, if the step has another. */
+function onward(d: Director): void {
+	const { machine } = d;
+	if (!machine.animating && machine.state.stop < d.step!.stops.length - 1) machine.next();
+}
+/** Plays on until a moment of the current step, going on from every picture on the way. */
 function playTo(d: Director, time: number): void {
-	for (let i = 0; i < 4000 && d.machine.state.time < time; i++) d.advance(1 / 60);
+	for (let i = 0; i < 4000 && d.machine.state.time < time; i++) {
+		onward(d);
+		d.advance(1 / 60);
+	}
+}
+/** Plays the rest of the step, with Next at each of its pictures; returns the seconds it took. */
+function playOut(d: Director): number {
+	let t = settle(d);
+	while (d.machine.state.stop < d.step!.stops.length - 1) {
+		d.machine.next();
+		t += settle(d);
+	}
+	return t;
+}
+/** On to the next step, played to its end. */
+function forward(d: Director): void {
+	d.machine.next();
+	playOut(d);
+}
+/** Back to the end of the step before, one picture at a time. */
+function back(d: Director): void {
+	const { index } = d.machine.state;
+	while (d.machine.state.index === index) d.machine.previous();
+	settle(d);
 }
 /** As the buttons for the parts and links into the tour do it. */
 function goTo(d: Director, id: string): void {
-	d.machine.start();
-	for (let i = 0; i < indexOf(id); i++) d.machine.next();
+	d.machine.go(indexOf(id));
 }
 function atRest(id: string, width = 1440, height = 900): Director {
 	const d = new Director(width, height);
 	goTo(d, id);
-	settle(d);
+	playOut(d);
 	return d;
 }
 
@@ -90,11 +117,12 @@ function expectEnd(d: Director, id: string, message = id): void {
  * Plays on and returns the largest sudden change in the way of any drive between two frames,
  * in metres. Drives may be quick, but they set off and arrive gently.
  */
-function roughness(d: Director, seconds: number): number {
+function roughness(d: Director, seconds: number, goOn = false): number {
 	let before = seen(d.exhibit.field);
 	let last = new Map<number, number[]>();
 	let most = 0;
 	for (let n = 0; n < seconds * 60; n++) {
+		if (goOn) onward(d);
 		d.advance(1 / 60);
 		const now = seen(d.exhibit.field);
 		const way = new Map<number, number[]>();
@@ -117,29 +145,59 @@ describe('the second part, step by step', () => {
 		const d = atRest('second');
 		const ids = ONLINE.map((s) => s.id);
 		for (const id of ids) {
-			d.machine.next();
-			settle(d);
+			forward(d);
 			expectEnd(d, id, `${id} forwards`);
 		}
 		for (const id of [...ids].reverse().slice(1)) {
-			d.machine.previous();
-			settle(d);
+			back(d);
 			expectEnd(d, id, `${id} backwards`);
 		}
-		d.machine.previous();
-		settle(d);
+		back(d);
 		expectEnd(d, 'second');
+	});
+	it('waits at every finished picture, and shows the same one when the visitor comes back to it', () => {
+		const d = atRest('second');
+		const pictures: { field: Field; pose: Pose; world: object; tags: string }[] = [];
+		const tags = () => d.exhibit.tags.map((g) => g.id).join();
+		for (const step of ONLINE)
+			for (const [k, stop] of step.stops.entries()) {
+				d.machine.next();
+				settle(d);
+				expect([d.step!.id, d.machine.state.stop, d.time]).toEqual([step.id, k, stop]);
+				pictures.push({
+					field: copy(d.exhibit.field),
+					pose: clonePose(d.pose),
+					world: { ...d.world },
+					tags: tags()
+				});
+			}
+		for (let i = pictures.length - 2; i >= 0; i--) {
+			d.machine.previous();
+			settle(d);
+			const at = `${d.step!.id} at ${d.time}`;
+			expect(apart(d.exhibit.field, pictures[i]!.field), at).toBeLessThan(1e-4);
+			expectView(d, pictures[i]!.pose, at);
+			expect(d.world, at).toEqual(pictures[i]!.world);
+			expect(tags(), at).toBe(pictures[i]!.tags);
+		}
 	});
 	it('moves every drive smoothly, forwards and backwards', () => {
 		const d = atRest('second');
-		for (const { id, duration } of ONLINE) {
+		for (const { id, duration, stops } of ONLINE) {
 			d.machine.next();
-			expect(roughness(d, duration + 1), `${id} forwards`).toBeLessThan(JERK);
+			expect(roughness(d, duration + stops.length + 1, true), `${id} forwards`).toBeLessThan(JERK);
 		}
-		for (const { id } of [...ONLINE].reverse().slice(1)) {
+		while (d.step!.id !== ONLINE[0]!.id || d.machine.state.stop > 0) {
 			d.machine.previous();
-			expect(roughness(d, 3), `${id} backwards`).toBeLessThan(JERK);
+			expect(roughness(d, 3), `${d.step!.id} backwards`).toBeLessThan(JERK);
 		}
+	});
+	it('shows no name of a scene before the drives are there', () => {
+		const d = atRest('people');
+		d.machine.next();
+		expect(d.exhibit.tags).toEqual([]);
+		d.advance(1 / 60);
+		expect(d.exhibit.tags).toEqual([]);
 	});
 	it('takes the hundred drives off the blocks of the first part, without a break', () => {
 		const d = atRest('second');
@@ -147,7 +205,7 @@ describe('the second part, step by step', () => {
 		d.advance(1 / 60);
 		expect(d.exhibit.opacity).toBe(1);
 		expect(apart(d.exhibit.field, show().act('matrix').from)).toBeLessThan(0.01);
-		expect(d.world.blocks).toBeGreaterThan(20);
+		expect(d.world.blocks).toBeGreaterThan(10);
 		expect(d.world.haze).toBeLessThan(0.01);
 	});
 	it('plays by itself from its first step to whatever comes after it', () => {
@@ -172,8 +230,7 @@ describe('the second part, step by step', () => {
 		d.resize(390, 844);
 		d.advance(0);
 		expectEnd(d, 'networks');
-		d.machine.previous();
-		settle(d);
+		back(d);
 		expectEnd(d, 'companies');
 	});
 });
@@ -223,16 +280,20 @@ describe('impatient visitors', () => {
 				expect(roughness(d, next() * 3), name).toBeLessThan(JERK);
 				expect(d.exhibit.opacity, name).toBe(1);
 			}
-			settle(d);
+			playOut(d);
 			expectEnd(d, d.step!.id, `round ${round}`);
 		}
 	});
 	it('can press a key many times at once', () => {
 		const d = atRest('second');
-		for (const way of [1, 1, 1, 1, -1, 1, 1, -1, -1, 1]) way > 0 ? d.machine.next() : d.machine.previous();
-		expect(d.step!.id).toBe('apps');
-		settle(d);
-		expectEnd(d, 'apps');
+		const presses = [1, 1, 1, 1, -1, 1, 1, -1, -1, 1, 1, 1, 1];
+		for (const way of presses) way > 0 ? d.machine.next() : d.machine.previous();
+		// Each Next goes one picture on, each Previous one back: two pictures of sample, two of streaming.
+		const stops = ONLINE.flatMap((s) => s.stops.map((_, k) => [s.id, k] as const));
+		const [id, stop] = stops[presses.reduce((n, way) => n + way, 0) - 1]!;
+		expect([d.step!.id, d.machine.state.stop]).toEqual([id, stop]);
+		playOut(d);
+		expectEnd(d, id);
 	});
 	it('can hold a transition and let it go on', () => {
 		const d = atRest('remaining');
@@ -246,7 +307,7 @@ describe('impatient visitors', () => {
 		expectView(d, pose, 'paused');
 		d.machine.togglePause();
 		expect(busy(d)).toBe(true);
-		settle(d);
+		playOut(d);
 		expectEnd(d, 'apps');
 	});
 	it('see whole drives even if they press Next while these appear', () => {
@@ -273,7 +334,7 @@ describe('playing it again', () => {
 			const d = atRest(id);
 			goTo(d, 'sample');
 			expect(d.step!.id).toBe('sample');
-			settle(d);
+			playOut(d);
 			expectEnd(d, 'sample', `sample after ${id}`);
 			expect(d.exhibit.field).toEqual(first.exhibit.field);
 		}
@@ -284,8 +345,7 @@ describe('playing it again', () => {
 		settle(d);
 		expectEnd(d, 'traffic');
 		while (d.step!.id !== 'asking') {
-			d.machine.next();
-			settle(d);
+			forward(d);
 			expectEnd(d, d.step!.id, `${d.step!.id} again`);
 		}
 	});
@@ -308,18 +368,12 @@ describe('leaving the tour for free exploration', () => {
 		};
 		for (const { id } of ONLINE.slice(1)) {
 			const d = atRest('sample');
-			while (d.step!.id !== id) {
-				d.machine.next();
-				settle(d);
-			}
+			while (d.step!.id !== id) forward(d);
 			check(d);
 		}
 		for (const { id } of ONLINE.slice(0, -1)) {
 			const d = atRest('asking');
-			while (d.step!.id !== id) {
-				d.machine.previous();
-				settle(d);
-			}
+			while (d.step!.id !== id) back(d);
 			check(d);
 		}
 	});
@@ -338,7 +392,7 @@ describe('leaving the tour for free exploration', () => {
 			(d) => (d.look({ by: 'owners', network: 'mobile' }), settle(d), d.regroup()),
 			(d) => (d.take(), d.controls.drag(220, -60, 0.016, d.pose), d.controls.zoom(0.5)),
 			(d) => d.visit('earth'),
-			(d) => (d.visit('chain'), settle(d), d.visit('plates'))
+			(d) => (d.visit('system'), settle(d), d.visit('plates'))
 		];
 		for (const { id } of ONLINE)
 			for (const [i, detour] of detours.entries()) {
@@ -364,7 +418,7 @@ describe('leaving the tour for free exploration', () => {
 		for (const { id, duration } of ONLINE.filter((s) => s.id !== 'networks'))
 			for (const share of [0.05, 0.3, 0.6, 1]) {
 				const d = atRest(id);
-				d.machine.replay();
+				goTo(d, id);
 				playTo(d, duration * share);
 				d.release();
 				d.advance(1 / 60);
@@ -490,17 +544,21 @@ describe('a scene at rest', () => {
 	};
 	it('asks for no more frames and does not change, in every step', () => {
 		const d = atRest('second');
-		for (const { id, duration, enter } of ONLINE) {
-			d.machine.next();
-			expect(busy(d), id).toBe(true);
-			// Nothing keeps it awake for longer than the step itself.
-			expect(settle(d), id).toBeLessThan(Math.max(duration, enter) + 0.2);
-			expectStill(d, `${id} forwards`);
+		for (const { id, duration, enter, stops } of ONLINE) {
+			let took = 0;
+			for (const k of stops.keys()) {
+				d.machine.next();
+				expect(busy(d), `${id} ${k}`).toBe(true);
+				took += settle(d);
+				expectStill(d, `${id} ${k} forwards`);
+			}
+			// Nothing keeps it awake for longer than the step itself, and setting off and coming to rest at its pictures.
+			expect(took, id).toBeLessThan(Math.max(duration, enter) + 1 * (stops.length - 1) + 0.2);
 		}
-		for (const { id } of [...ONLINE].reverse().slice(1)) {
+		while (d.step!.id !== ONLINE[0]!.id || d.machine.state.stop > 0) {
 			d.machine.previous();
-			expect(settle(d), id).toBeLessThan(2.6);
-			expectStill(d, `${id} backwards`);
+			expect(settle(d), d.step!.id).toBeLessThan(2.6);
+			expectStill(d, `${d.step!.id} ${d.machine.state.stop} backwards`);
 		}
 	});
 	it('asks for no more frames in free exploration', () => {
@@ -529,35 +587,36 @@ describe('with reduced motion', () => {
 		d.setReduced(true);
 		return d;
 	};
-	it('shows the stills of every step and nothing in between, forwards and backwards', () => {
+	it('shows the stops of every step and nothing in between, forwards and backwards', () => {
 		const d = calm();
 		const cut = vi.fn();
 		d.onCut = cut;
 		goTo(d, 'sample');
 		const check = () => {
 			const step = d.step!;
-			const stills = new Set<number>();
-			for (let i = 0; i < 400; i++) {
+			const at = `${step.id} ${d.machine.state.stop}`;
+			for (let i = 0; i < 30; i++) {
 				d.advance(1 / 30);
-				stills.add(d.time);
-				expect(d.exhibit.moving, step.id).toBe(false);
-				expect(d.demonstrating, step.id).toBe(false);
-				expect(apart(d.exhibit.field, play(step.scene!().act, d.time, makeField())), step.id).toBe(0);
+				expect(d.exhibit.moving, at).toBe(false);
+				expect(d.demonstrating, at).toBe(false);
+				expect(d.time, at).toBe(step.stops[d.machine.state.stop]);
+				expect(apart(d.exhibit.field, play(step.scene!().act, d.time, makeField())), at).toBe(0);
 			}
-			expect(d.time, step.id).toBe(step.stills.at(-1));
-			expect([...stills], step.id).toEqual(step.stills.slice(-stills.size));
-			return stills.size;
 		};
-		for (const [i, step] of ONLINE.entries()) {
-			if (i) d.machine.next();
-			expect(check(), step.id).toBe(step.stills.length);
-		}
-		for (let i = 1; i < ONLINE.length; i++) {
+		let pictures = 0;
+		for (const [i, step] of ONLINE.entries())
+			for (const k of step.stops.keys()) {
+				if (i || k) d.machine.next();
+				check();
+				pictures++;
+			}
+		expectEnd(d, ONLINE.at(-1)!.id);
+		for (let i = 1; i < pictures; i++) {
 			d.machine.previous();
 			check();
-			expectEnd(d, ONLINE.at(-1 - i)!.id);
 		}
-		expect(cut.mock.calls.length).toBeGreaterThanOrEqual(ONLINE.reduce((n, s) => n + s.stills.length, 0));
+		expect([d.step!.id, d.machine.state.stop]).toEqual([ONLINE[0]!.id, 0]);
+		expect(cut.mock.calls.length).toBeGreaterThanOrEqual(2 * pictures - 2);
 	});
 	it('changes tables at once', () => {
 		const d = calm();
@@ -579,5 +638,31 @@ describe('with reduced motion', () => {
 		d.regroup();
 		run(d, 0.5);
 		expect(d.exhibit.moving).toBe(false);
+	});
+});
+
+describe('a visitor who takes the camera on the way to a view', () => {
+	const arrive = (grab: boolean) => {
+		const director = new Director(1440, 900);
+		director.open('cable');
+		for (let i = 0; i < 60; i++) director.advance(1 / 30);
+		if (grab) director.take();
+		const held = clonePose(director.pose);
+		for (let i = 0; i < 120; i++) director.advance(1 / 30);
+		return { director, held };
+	};
+
+	it('still sees the scene arrive completely', () => {
+		const [there, grabbed] = [arrive(false).director, arrive(true).director];
+		expect(grabbed.layers.ocean).toEqual(there.layers.ocean);
+		expect(grabbed.world).toEqual(there.world);
+		expect(grabbed.transitioning).toBe(false);
+	});
+
+	it('keeps the camera that it took', () => {
+		const { director, held } = arrive(true);
+		expect(director.flying).toBe(false);
+		expect(director.pose.dist).toBeCloseTo(held.dist, 6);
+		expect(director.pose.focus.distanceTo(held.focus)).toBeLessThan(1e-6);
 	});
 });

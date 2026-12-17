@@ -57,6 +57,8 @@ export interface MixData {
 	readonly residual: string;
 	/** Size of the last digit of the shares, in percentage points. */
 	readonly precision?: number;
+	/** Decimals of the shares named beside the drives; a small group has one if nothing is given. */
+	readonly digits?: Readonly<Partial<Record<Table, number>>>;
 	/** What is set side by side at the end; the widest differences if not given. */
 	readonly compared?: readonly Bundle[];
 }
@@ -91,6 +93,8 @@ const SEAM = 0.026;
 /** Seconds between two groups of a table, and for each comparison. */
 const BEAT = 0.4;
 const SPELL = 3.8;
+/** With two plates on show, only groups of so many drives are named; a table names all of them. */
+const NAMED = 6;
 
 export class Show {
 	readonly counts: Record<Table, Apportionment>;
@@ -164,7 +168,8 @@ export class Show {
 			this.counts[table],
 			table === 'fixed' ? 'fixed' : 'mobile',
 			residual,
-			table === 'content' ? undefined : table === 'fixed' ? 'left' : 'right'
+			table === 'content' ? undefined : table === 'fixed' ? 'left' : 'right',
+			this.#data.digits?.[table]
 		);
 		this.#plates.set(table, plate);
 		return plate;
@@ -238,10 +243,19 @@ export class Show {
 				compare: (l) => this.#compare(l),
 				closing: () => this.#settle()
 			};
-			known = { act: build[scene](labels), labels };
+			const act = build[scene](labels);
+			const ofApps = scene === 'apps' || scene === 'owners' || scene === 'compare';
+			known = { act, labels: ofApps ? labels.map((cue) => this.#unnamed(cue)) : labels };
 			this.#acts.set(scene, known);
 		}
 		return known;
+	}
+
+	/** Between apps, the largest group is all the others: its name says so instead of "other". */
+	#unnamed(cue: LabelCue): LabelCue {
+		const { residual } = this.#data;
+		if (cue.group.id !== residual) return cue;
+		return { ...cue, group: { ...cue.group, id: `${residual}-apps`, parts: [residual] } };
 	}
 
 	act(scene: SceneId): Act {
@@ -428,10 +442,17 @@ export class Show {
 			...fixed.reveal(groups, cut, beat, [], { x: this.apart, hidden: () => PLAIN, colours }, labels, both)
 		);
 		let at = cut + groups.length * beat + 2.6;
-		// From then on only the compared groups are named.
-		if (this.compared.length) labels.forEach((cue, i) => (labels[i] = { ...cue, to: at }));
+		// The small groups stay without a name, and from then on only the compared ones have one.
+		const named = labels.filter(({ group }) => group.units.length >= NAMED);
+		labels.splice(
+			0,
+			labels.length,
+			...(this.compared.length ? named.map((cue) => ({ ...cue, to: at })) : named)
+		);
 		for (const { id, members } of this.compared) {
-			const field = this.#pair(() => spotlight(members, this.#colours.apps));
+			// Apps that are added up have one colour, so that one name can stand for all of them.
+			const one = full(colours.get(members[0]!));
+			const field = this.#pair(() => spotlight(members, colours, () => one));
 			changes.push(travel(field.at, at, 1.5), dyeing(field.dye, at, 1.1));
 			for (const plate of [mobile, fixed])
 				labels.push({ group: plate.group(id, members), from: at + 0.8, to: at + SPELL, sum: true });

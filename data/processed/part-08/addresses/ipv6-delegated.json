@@ -1,0 +1,1577 @@
+{
+ "definition": "IPv6 allocated or assigned by the RIRs (delegated-extended files, 16 December 2026), counted in /64 subnets (exact) and in /32 equivalents. Allocation, not use: a delegated prefix says nothing about how many people reach the Internet over IPv6.",
+ "ianaToRirsSlash32s": {
+  "APNIC": 2115584,
+  "ARIN": 2099712,
+  "RIPE NCC": 2131968,
+  "LACNIC": 1049088,
+  "AFRINIC": 1049088
+ },
+ "ianaToRirsShareOfAllIpv6": 0.0019663572311401367,
+ "registeredWorldSlash64s": "2140007819968515",
+ "registeredWorldSlash32Equivalent": 498259.3981475837,
+ "registeredWorldShareOfAllIpv6": 0.00011601005637729161,
+ "registries": {
+  "afrinic": {
+   "registeredSlash64s": "50058274340864",
+   "registeredSlash32Equivalent": 11655.100234985352,
+   "records": 1702,
+   "availableSlash32Equivalent": 984713.8278961182,
+   "reservedSlash32Equivalent": 52719.071868896484
+  },
+  "apnic": {
+   "registeredSlash64s": "606497787740163",
+   "registeredSlash32Equivalent": 141211.27029419015,
+   "records": 17444,
+   "availableSlash32Equivalent": 1522192.5987853992,
+   "reservedSlash32Equivalent": 452181.1309204106
+  },
+  "arin": {
+   "registeredSlash64s": "624548248813568",
+   "registeredSlash32Equivalent": 145413.97076416016,
+   "records": 11687,
+   "availableSlash32Equivalent": 1209616.399093628,
+   "reservedSlash32Equivalent": 744681.6301574707
+  },
+  "lacnic": {
+   "registeredSlash64s": "74040875089920",
+   "registeredSlash32Equivalent": 17238.984603881836,
+   "records": 13659,
+   "availableSlash32Equivalent": 977104.4784240723,
+   "reservedSlash32Equivalent": 54744.5369720459
+  },
+  "ripencc": {
+   "registeredSlash64s": "784862633984000",
+   "registeredSlash32Equivalent": 182740.0722503662,
+   "records": 26899,
+   "availableSlash32Equivalent": 746753.7260894775,
+   "reservedSlash32Equivalent": 1202473.2016601562
+  }
+ },
+ "countries": {
+  "": {
+   "registeredSlash32Equivalent": 1.52587890625e-05,
+   "registeredSlash64s": "65536",
+   "records": 1
+  },
+  "AD": {
+   "registeredSlash32Equivalent": 10.0,
+   "registeredSlash64s": "42949672960",
+   "records": 2
+  },
+  "AE": {
+   "registeredSlash32Equivalent": 4460.000259399414,
+   "registeredSlash64s": "19155555254272",
+   "records": 599
+  },
+  "AF": {
+   "registeredSlash32Equivalent": 26.0001220703125,
+   "registeredSlash64s": "111669673984",
+   "records": 34
+  },
+  "AG": {
+   "registeredSlash32Equivalent": 12.062774658203125,
+   "registeredSlash64s": "51809222656",
+   "records": 9
+  },
+  "AI": {
+   "registeredSlash32Equivalent": 1.06640625,
+   "registeredSlash64s": "4580179968",
+   "records": 3
+  },
+  "AL": {
+   "registeredSlash32Equivalent": 657.0000762939453,
+   "registeredSlash64s": "2821793841152",
+   "records": 102
+  },
+  "AM": {
+   "registeredSlash32Equivalent": 302.0000915527344,
+   "registeredSlash64s": "1297080516608",
+   "records": 56
+  },
+  "AO": {
+   "registeredSlash32Equivalent": 41.00404357910156,
+   "registeredSlash64s": "176111026176",
+   "records": 44
+  },
+  "AQ": {
+   "registeredSlash32Equivalent": 1.0,
+   "registeredSlash64s": "4294967296",
+   "records": 1
+  },
+  "AR": {
+   "registeredSlash32Equivalent": 5331.099365234375,
+   "registeredSlash64s": "22896897425408",
+   "records": 1175
+  },
+  "AS": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "AT": {
+   "registeredSlash32Equivalent": 2466.0028686523438,
+   "registeredSlash64s": "10591401672704",
+   "records": 603
+  },
+  "AU": {
+   "registeredSlash32Equivalent": 9691.021209716797,
+   "registeredSlash64s": "41622619160576",
+   "records": 1745
+  },
+  "AW": {
+   "registeredSlash32Equivalent": 2.0000152587890625,
+   "registeredSlash64s": "8590000128",
+   "records": 3
+  },
+  "AX": {
+   "registeredSlash32Equivalent": 9.0,
+   "registeredSlash64s": "38654705664",
+   "records": 2
+  },
+  "AZ": {
+   "registeredSlash32Equivalent": 439.0,
+   "registeredSlash64s": "1885490642944",
+   "records": 75
+  },
+  "BA": {
+   "registeredSlash32Equivalent": 170.00003051757812,
+   "registeredSlash64s": "730144571392",
+   "records": 39
+  },
+  "BB": {
+   "registeredSlash32Equivalent": 17.06640625,
+   "registeredSlash64s": "73299656704",
+   "records": 4
+  },
+  "BD": {
+   "registeredSlash32Equivalent": 743.0150299072266,
+   "registeredSlash64s": "3191225253888",
+   "records": 1711
+  },
+  "BE": {
+   "registeredSlash32Equivalent": 1702.0011749267578,
+   "registeredSlash64s": "7310039384064",
+   "records": 330
+  },
+  "BF": {
+   "registeredSlash32Equivalent": 21.0001220703125,
+   "registeredSlash64s": "90194837504",
+   "records": 29
+  },
+  "BG": {
+   "registeredSlash32Equivalent": 1187.000991821289,
+   "registeredSlash64s": "5098130440192",
+   "records": 265
+  },
+  "BH": {
+   "registeredSlash32Equivalent": 92.0,
+   "registeredSlash64s": "395136991232",
+   "records": 15
+  },
+  "BI": {
+   "registeredSlash32Equivalent": 5.000030517578125,
+   "registeredSlash64s": "21474967552",
+   "records": 7
+  },
+  "BJ": {
+   "registeredSlash32Equivalent": 12.000076293945312,
+   "registeredSlash64s": "51539935232",
+   "records": 17
+  },
+  "BL": {
+   "registeredSlash32Equivalent": 0.062530517578125,
+   "registeredSlash64s": "268566528",
+   "records": 3
+  },
+  "BM": {
+   "registeredSlash32Equivalent": 11.0,
+   "registeredSlash64s": "47244640256",
+   "records": 11
+  },
+  "BN": {
+   "registeredSlash32Equivalent": 6.0000762939453125,
+   "registeredSlash64s": "25770131456",
+   "records": 11
+  },
+  "BO": {
+   "registeredSlash32Equivalent": 37.00422668457031,
+   "registeredSlash64s": "158931943424",
+   "records": 59
+  },
+  "BQ": {
+   "registeredSlash32Equivalent": 13.0,
+   "registeredSlash64s": "55834574848",
+   "records": 6
+  },
+  "BR": {
+   "registeredSlash32Equivalent": 8499.68766784668,
+   "registeredSlash64s": "36505880559616",
+   "records": 8975
+  },
+  "BS": {
+   "registeredSlash32Equivalent": 3.0664215087890625,
+   "registeredSlash64s": "13170180096",
+   "records": 6
+  },
+  "BT": {
+   "registeredSlash32Equivalent": 14.000244140625,
+   "registeredSlash64s": "60130590720",
+   "records": 29
+  },
+  "BW": {
+   "registeredSlash32Equivalent": 18.00030517578125,
+   "registeredSlash64s": "77310722048",
+   "records": 23
+  },
+  "BY": {
+   "registeredSlash32Equivalent": 159.00009155273438,
+   "registeredSlash64s": "682900193280",
+   "records": 32
+  },
+  "BZ": {
+   "registeredSlash32Equivalent": 58.0,
+   "registeredSlash64s": "249108103168",
+   "records": 27
+  },
+  "CA": {
+   "registeredSlash32Equivalent": 1425.8560333251953,
+   "registeredSlash64s": "6124005031936",
+   "records": 1155
+  },
+  "CD": {
+   "registeredSlash32Equivalent": 35.00006103515625,
+   "registeredSlash64s": "150324117504",
+   "records": 24
+  },
+  "CG": {
+   "registeredSlash32Equivalent": 8.000076293945312,
+   "registeredSlash64s": "34360066048",
+   "records": 13
+  },
+  "CH": {
+   "registeredSlash32Equivalent": 4209.002990722656,
+   "registeredSlash64s": "18077530193920",
+   "records": 879
+  },
+  "CI": {
+   "registeredSlash32Equivalent": 44.0001220703125,
+   "registeredSlash64s": "188979085312",
+   "records": 21
+  },
+  "CK": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "CL": {
+   "registeredSlash32Equivalent": 295.0673828125,
+   "registeredSlash64s": "1267304759296",
+   "records": 339
+  },
+  "CM": {
+   "registeredSlash32Equivalent": 15.0003662109375,
+   "registeredSlash64s": "64426082304",
+   "records": 24
+  },
+  "CN": {
+   "registeredSlash32Equivalent": 68596.06378173828,
+   "registeredSlash64s": "294617850576896",
+   "records": 2066
+  },
+  "CO": {
+   "registeredSlash32Equivalent": 440.8358459472656,
+   "registeredSlash64s": "1893375541248",
+   "records": 777
+  },
+  "CR": {
+   "registeredSlash32Equivalent": 100.06370544433594,
+   "registeredSlash64s": "429770342400",
+   "records": 111
+  },
+  "CU": {
+   "registeredSlash32Equivalent": 6.0,
+   "registeredSlash64s": "25769803776",
+   "records": 6
+  },
+  "CV": {
+   "registeredSlash32Equivalent": 3.00006103515625,
+   "registeredSlash64s": "12885164032",
+   "records": 7
+  },
+  "CW": {
+   "registeredSlash32Equivalent": 38.00007629394531,
+   "registeredSlash64s": "163209084928",
+   "records": 21
+  },
+  "CY": {
+   "registeredSlash32Equivalent": 2856.0000762939453,
+   "registeredSlash64s": "12266426925056",
+   "records": 387
+  },
+  "CZ": {
+   "registeredSlash32Equivalent": 3075.0020141601562,
+   "registeredSlash64s": "13207033085952",
+   "records": 678
+  },
+  "DE": {
+   "registeredSlash32Equivalent": 24473.013244628906,
+   "registeredSlash64s": "105110791520256",
+   "records": 3144
+  },
+  "DJ": {
+   "registeredSlash32Equivalent": 2.000030517578125,
+   "registeredSlash64s": "8590065664",
+   "records": 4
+  },
+  "DK": {
+   "registeredSlash32Equivalent": 1833.001205444336,
+   "registeredSlash64s": "7872680230912",
+   "records": 412
+  },
+  "DM": {
+   "registeredSlash32Equivalent": 10.062530517578125,
+   "registeredSlash64s": "43218239488",
+   "records": 6
+  },
+  "DO": {
+   "registeredSlash32Equivalent": 211.0050048828125,
+   "registeredSlash64s": "906259595264",
+   "records": 224
+  },
+  "DZ": {
+   "registeredSlash32Equivalent": 9.0,
+   "registeredSlash64s": "38654705664",
+   "records": 9
+  },
+  "EC": {
+   "registeredSlash32Equivalent": 260.00880432128906,
+   "registeredSlash64s": "1116729311232",
+   "records": 288
+  },
+  "EE": {
+   "registeredSlash32Equivalent": 818.0003051757812,
+   "registeredSlash64s": "3513284558848",
+   "records": 169
+  },
+  "EG": {
+   "registeredSlash32Equivalent": 4141.000106811523,
+   "registeredSlash64s": "17785460031488",
+   "records": 22
+  },
+  "ES": {
+   "registeredSlash32Equivalent": 5688.000823974609,
+   "registeredSlash64s": "24429777518592",
+   "records": 885
+  },
+  "ET": {
+   "registeredSlash32Equivalent": 260.0000305175781,
+   "registeredSlash64s": "1116691628032",
+   "records": 7
+  },
+  "FI": {
+   "registeredSlash32Equivalent": 1474.0008697509766,
+   "registeredSlash64s": "6330785529856",
+   "records": 311
+  },
+  "FJ": {
+   "registeredSlash32Equivalent": 9.000167846679688,
+   "registeredSlash64s": "38655426560",
+   "records": 18
+  },
+  "FM": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "FO": {
+   "registeredSlash32Equivalent": 25.0,
+   "registeredSlash64s": "107374182400",
+   "records": 4
+  },
+  "FR": {
+   "registeredSlash32Equivalent": 15351.19790649414,
+   "registeredSlash64s": "65932892962816",
+   "records": 1417
+  },
+  "GA": {
+   "registeredSlash32Equivalent": 7.000030517578125,
+   "registeredSlash64s": "30064902144",
+   "records": 9
+  },
+  "GB": {
+   "registeredSlash32Equivalent": 21040.129287719727,
+   "registeredSlash64s": "90366667194368",
+   "records": 2025
+  },
+  "GD": {
+   "registeredSlash32Equivalent": 18.070602416992188,
+   "registeredSlash64s": "77612646400",
+   "records": 10
+  },
+  "GE": {
+   "registeredSlash32Equivalent": 463.0000457763672,
+   "registeredSlash64s": "1988570054656",
+   "records": 81
+  },
+  "GF": {
+   "registeredSlash32Equivalent": 6.0,
+   "registeredSlash64s": "25769803776",
+   "records": 6
+  },
+  "GG": {
+   "registeredSlash32Equivalent": 44.0,
+   "registeredSlash64s": "188978561024",
+   "records": 9
+  },
+  "GH": {
+   "registeredSlash32Equivalent": 286.0013885498047,
+   "registeredSlash64s": "1228366610432",
+   "records": 59
+  },
+  "GI": {
+   "registeredSlash32Equivalent": 47.00001525878906,
+   "registeredSlash64s": "201863528448",
+   "records": 13
+  },
+  "GL": {
+   "registeredSlash32Equivalent": 10.0,
+   "registeredSlash64s": "42949672960",
+   "records": 3
+  },
+  "GM": {
+   "registeredSlash32Equivalent": 9.000015258789062,
+   "registeredSlash64s": "38654771200",
+   "records": 10
+  },
+  "GN": {
+   "registeredSlash32Equivalent": 12.000030517578125,
+   "registeredSlash64s": "51539738624",
+   "records": 14
+  },
+  "GP": {
+   "registeredSlash32Equivalent": 11.00390625,
+   "registeredSlash64s": "47261417472",
+   "records": 5
+  },
+  "GQ": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "GR": {
+   "registeredSlash32Equivalent": 557.0002746582031,
+   "registeredSlash64s": "2392297963520",
+   "records": 107
+  },
+  "GT": {
+   "registeredSlash32Equivalent": 72.00428771972656,
+   "registeredSlash64s": "309256060928",
+   "records": 83
+  },
+  "GU": {
+   "registeredSlash32Equivalent": 8.00006103515625,
+   "registeredSlash64s": "34360000512",
+   "records": 11
+  },
+  "GW": {
+   "registeredSlash32Equivalent": 2.000030517578125,
+   "registeredSlash64s": "8590065664",
+   "records": 4
+  },
+  "GY": {
+   "registeredSlash32Equivalent": 7.0000152587890625,
+   "registeredSlash64s": "30064836608",
+   "records": 8
+  },
+  "HK": {
+   "registeredSlash32Equivalent": 2025.0085449221078,
+   "registeredSlash64s": "8697345474561",
+   "records": 957
+  },
+  "HN": {
+   "registeredSlash32Equivalent": 103.00454711914062,
+   "registeredSlash64s": "442401161216",
+   "records": 120
+  },
+  "HR": {
+   "registeredSlash32Equivalent": 364.00018310546875,
+   "registeredSlash64s": "1563368882176",
+   "records": 76
+  },
+  "HT": {
+   "registeredSlash32Equivalent": 5.0000762939453125,
+   "registeredSlash64s": "21475164160",
+   "records": 10
+  },
+  "HU": {
+   "registeredSlash32Equivalent": 757.0001983642578,
+   "registeredSlash64s": "3251291095040",
+   "records": 173
+  },
+  "ID": {
+   "registeredSlash32Equivalent": 840.0354461669922,
+   "registeredSlash64s": "3607924768768",
+   "records": 2906
+  },
+  "IE": {
+   "registeredSlash32Equivalent": 1117.0003814697266,
+   "registeredSlash64s": "4797480108032",
+   "records": 214
+  },
+  "IL": {
+   "registeredSlash32Equivalent": 1006.0001831054688,
+   "registeredSlash64s": "4320737886208",
+   "records": 161
+  },
+  "IM": {
+   "registeredSlash32Equivalent": 100.00001525878906,
+   "registeredSlash64s": "429496795136",
+   "records": 17
+  },
+  "IN": {
+   "registeredSlash32Equivalent": 6839.027893066406,
+   "registeredSlash64s": "29373401137152",
+   "records": 2959
+  },
+  "IO": {
+   "registeredSlash32Equivalent": 1.0,
+   "registeredSlash64s": "4294967296",
+   "records": 1
+  },
+  "IQ": {
+   "registeredSlash32Equivalent": 757.0000305175781,
+   "registeredSlash64s": "3251290374144",
+   "records": 121
+  },
+  "IR": {
+   "registeredSlash32Equivalent": 4124.000183105469,
+   "registeredSlash64s": "17712445915136",
+   "records": 579
+  },
+  "IS": {
+   "registeredSlash32Equivalent": 335.0001525878906,
+   "registeredSlash64s": "1438814699520",
+   "records": 72
+  },
+  "IT": {
+   "registeredSlash32Equivalent": 10752.067108154297,
+   "registeredSlash64s": "46179776593920",
+   "records": 1062
+  },
+  "JE": {
+   "registeredSlash32Equivalent": 60.0,
+   "registeredSlash64s": "257698037760",
+   "records": 11
+  },
+  "JM": {
+   "registeredSlash32Equivalent": 261.0627746582031,
+   "registeredSlash64s": "1121256079360",
+   "records": 10
+  },
+  "JO": {
+   "registeredSlash32Equivalent": 249.00001525878906,
+   "registeredSlash64s": "1069446922240",
+   "records": 40
+  },
+  "JP": {
+   "registeredSlash32Equivalent": 10232.401855468983,
+   "registeredSlash64s": "43947831328769",
+   "records": 788
+  },
+  "KE": {
+   "registeredSlash32Equivalent": 165.00038146972656,
+   "registeredSlash64s": "708671242240",
+   "records": 190
+  },
+  "KG": {
+   "registeredSlash32Equivalent": 129.0001220703125,
+   "registeredSlash64s": "554051305472",
+   "records": 32
+  },
+  "KH": {
+   "registeredSlash32Equivalent": 61.00047302246094,
+   "registeredSlash64s": "261995036672",
+   "records": 91
+  },
+  "KI": {
+   "registeredSlash32Equivalent": 3.0000152587890625,
+   "registeredSlash64s": "12884967424",
+   "records": 4
+  },
+  "KM": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "KN": {
+   "registeredSlash32Equivalent": 8.066436767578125,
+   "registeredSlash64s": "34645082112",
+   "records": 5
+  },
+  "KR": {
+   "registeredSlash32Equivalent": 5280.066650390858,
+   "registeredSlash64s": "22677713584129",
+   "records": 183
+  },
+  "KW": {
+   "registeredSlash32Equivalent": 203.00001525878906,
+   "registeredSlash64s": "871878426624",
+   "records": 36
+  },
+  "KY": {
+   "registeredSlash32Equivalent": 4.0625,
+   "registeredSlash64s": "17448304640",
+   "records": 5
+  },
+  "KZ": {
+   "registeredSlash32Equivalent": 555.0000915527344,
+   "registeredSlash64s": "2383707242496",
+   "records": 96
+  },
+  "LA": {
+   "registeredSlash32Equivalent": 18.000152587890625,
+   "registeredSlash64s": "77310066688",
+   "records": 28
+  },
+  "LB": {
+   "registeredSlash32Equivalent": 667.0000610351562,
+   "registeredSlash64s": "2864743448576",
+   "records": 110
+  },
+  "LC": {
+   "registeredSlash32Equivalent": 18.000015258789062,
+   "registeredSlash64s": "77309476864",
+   "records": 4
+  },
+  "LI": {
+   "registeredSlash32Equivalent": 83.00009155273438,
+   "registeredSlash64s": "356482678784",
+   "records": 29
+  },
+  "LK": {
+   "registeredSlash32Equivalent": 17.000137329101562,
+   "registeredSlash64s": "73015033856",
+   "records": 26
+  },
+  "LR": {
+   "registeredSlash32Equivalent": 6.000030517578125,
+   "registeredSlash64s": "25769934848",
+   "records": 8
+  },
+  "LS": {
+   "registeredSlash32Equivalent": 6.000030517578125,
+   "registeredSlash64s": "25769934848",
+   "records": 8
+  },
+  "LT": {
+   "registeredSlash32Equivalent": 2452.000244140625,
+   "registeredSlash64s": "10531260858368",
+   "records": 358
+  },
+  "LU": {
+   "registeredSlash32Equivalent": 515.0001220703125,
+   "registeredSlash64s": "2211908681728",
+   "records": 108
+  },
+  "LV": {
+   "registeredSlash32Equivalent": 351.0004425048828,
+   "registeredSlash64s": "1507535421440",
+   "records": 93
+  },
+  "LY": {
+   "registeredSlash32Equivalent": 16.000030517578125,
+   "registeredSlash64s": "68719607808",
+   "records": 18
+  },
+  "MA": {
+   "registeredSlash32Equivalent": 271.00018310546875,
+   "registeredSlash64s": "1163936923648",
+   "records": 28
+  },
+  "MC": {
+   "registeredSlash32Equivalent": 34.0,
+   "registeredSlash64s": "146028888064",
+   "records": 6
+  },
+  "MD": {
+   "registeredSlash32Equivalent": 1436.0001068115234,
+   "registeredSlash64s": "6167573495808",
+   "records": 197
+  },
+  "ME": {
+   "registeredSlash32Equivalent": 96.00004577636719,
+   "registeredSlash64s": "412317057024",
+   "records": 19
+  },
+  "MF": {
+   "registeredSlash32Equivalent": 1.0703125,
+   "registeredSlash64s": "4596957184",
+   "records": 4
+  },
+  "MG": {
+   "registeredSlash32Equivalent": 5.00006103515625,
+   "registeredSlash64s": "21475098624",
+   "records": 9
+  },
+  "MH": {
+   "registeredSlash32Equivalent": 25.0,
+   "registeredSlash64s": "107374182400",
+   "records": 4
+  },
+  "MK": {
+   "registeredSlash32Equivalent": 239.00003051757812,
+   "registeredSlash64s": "1026497314816",
+   "records": 42
+  },
+  "ML": {
+   "registeredSlash32Equivalent": 5.00006103515625,
+   "registeredSlash64s": "21475098624",
+   "records": 9
+  },
+  "MM": {
+   "registeredSlash32Equivalent": 77.0008544921875,
+   "registeredSlash64s": "330716151808",
+   "records": 133
+  },
+  "MN": {
+   "registeredSlash32Equivalent": 31.000381469726562,
+   "registeredSlash64s": "133145624576",
+   "records": 56
+  },
+  "MO": {
+   "registeredSlash32Equivalent": 9.000030517578125,
+   "registeredSlash64s": "38654836736",
+   "records": 11
+  },
+  "MP": {
+   "registeredSlash32Equivalent": 1.0,
+   "registeredSlash64s": "4294967296",
+   "records": 1
+  },
+  "MQ": {
+   "registeredSlash32Equivalent": 27.0,
+   "registeredSlash64s": "115964116992",
+   "records": 6
+  },
+  "MR": {
+   "registeredSlash32Equivalent": 6.0,
+   "registeredSlash64s": "25769803776",
+   "records": 6
+  },
+  "MT": {
+   "registeredSlash32Equivalent": 103.00001525878906,
+   "registeredSlash64s": "442381697024",
+   "records": 26
+  },
+  "MU": {
+   "registeredSlash32Equivalent": 22.004287719726562,
+   "registeredSlash64s": "94507696128",
+   "records": 33
+  },
+  "MV": {
+   "registeredSlash32Equivalent": 4.0001678466796875,
+   "registeredSlash64s": "17180590080",
+   "records": 15
+  },
+  "MW": {
+   "registeredSlash32Equivalent": 288.00022888183594,
+   "registeredSlash64s": "1236951564288",
+   "records": 33
+  },
+  "MX": {
+   "registeredSlash32Equivalent": 784.1121978759766,
+   "registeredSlash64s": "3367736246272",
+   "records": 634
+  },
+  "MY": {
+   "registeredSlash32Equivalent": 188.0297393798828,
+   "registeredSlash64s": "807581581312",
+   "records": 343
+  },
+  "MZ": {
+   "registeredSlash32Equivalent": 15.00006103515625,
+   "registeredSlash64s": "64424771584",
+   "records": 19
+  },
+  "NA": {
+   "registeredSlash32Equivalent": 7.00006103515625,
+   "registeredSlash64s": "30065033216",
+   "records": 11
+  },
+  "NC": {
+   "registeredSlash32Equivalent": 11.000045776367188,
+   "registeredSlash64s": "47244836864",
+   "records": 14
+  },
+  "NE": {
+   "registeredSlash32Equivalent": 5.0000457763671875,
+   "registeredSlash64s": "21475033088",
+   "records": 8
+  },
+  "NF": {
+   "registeredSlash32Equivalent": 1.52587890625e-05,
+   "registeredSlash64s": "65536",
+   "records": 1
+  },
+  "NG": {
+   "registeredSlash32Equivalent": 140.00511169433594,
+   "registeredSlash64s": "601317376000",
+   "records": 137
+  },
+  "NI": {
+   "registeredSlash32Equivalent": 20.00006103515625,
+   "registeredSlash64s": "85899608064",
+   "records": 24
+  },
+  "NL": {
+   "registeredSlash32Equivalent": 11248.013397216797,
+   "registeredSlash64s": "48309849686016",
+   "records": 1959
+  },
+  "NO": {
+   "registeredSlash32Equivalent": 2307.005630493164,
+   "registeredSlash64s": "9908513734656",
+   "records": 460
+  },
+  "NP": {
+   "registeredSlash32Equivalent": 81.00532531738281,
+   "registeredSlash64s": "347915223040",
+   "records": 169
+  },
+  "NR": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "NU": {
+   "registeredSlash32Equivalent": 1.0000152587890625,
+   "registeredSlash64s": "4295032832",
+   "records": 2
+  },
+  "NZ": {
+   "registeredSlash32Equivalent": 302.0030975341797,
+   "registeredSlash64s": "1297093427200",
+   "records": 440
+  },
+  "OM": {
+   "registeredSlash32Equivalent": 127.00003051757812,
+   "registeredSlash64s": "545460977664",
+   "records": 24
+  },
+  "PA": {
+   "registeredSlash32Equivalent": 122.06732177734375,
+   "registeredSlash64s": "524275154944",
+   "records": 86
+  },
+  "PE": {
+   "registeredSlash32Equivalent": 222.0013427734375,
+   "registeredSlash64s": "953488506880",
+   "records": 231
+  },
+  "PF": {
+   "registeredSlash32Equivalent": 5.000030517578125,
+   "registeredSlash64s": "21474967552",
+   "records": 7
+  },
+  "PG": {
+   "registeredSlash32Equivalent": 14.00018310546875,
+   "registeredSlash64s": "60130328576",
+   "records": 26
+  },
+  "PH": {
+   "registeredSlash32Equivalent": 229.0690460205078,
+   "registeredSlash64s": "983844061184",
+   "records": 403
+  },
+  "PK": {
+   "registeredSlash32Equivalent": 202.0029296875,
+   "registeredSlash64s": "867595976704",
+   "records": 360
+  },
+  "PL": {
+   "registeredSlash32Equivalent": 6362.0042724609375,
+   "registeredSlash64s": "27324600287232",
+   "records": 989
+  },
+  "PM": {
+   "registeredSlash32Equivalent": 1.0,
+   "registeredSlash64s": "4294967296",
+   "records": 1
+  },
+  "PR": {
+   "registeredSlash32Equivalent": 49.31648254394531,
+   "registeredSlash64s": "211812679680",
+   "records": 74
+  },
+  "PS": {
+   "registeredSlash32Equivalent": 231.00006103515625,
+   "registeredSlash64s": "992137707520",
+   "records": 46
+  },
+  "PT": {
+   "registeredSlash32Equivalent": 681.0001525878906,
+   "registeredSlash64s": "2924873383936",
+   "records": 120
+  },
+  "PW": {
+   "registeredSlash32Equivalent": 2.0000152587890625,
+   "registeredSlash64s": "8590000128",
+   "records": 3
+  },
+  "PY": {
+   "registeredSlash32Equivalent": 95.00068664550781,
+   "registeredSlash64s": "408024842240",
+   "records": 110
+  },
+  "QA": {
+   "registeredSlash32Equivalent": 113.00006103515625,
+   "registeredSlash64s": "485331566592",
+   "records": 23
+  },
+  "RE": {
+   "registeredSlash32Equivalent": 28.0,
+   "registeredSlash64s": "120259084288",
+   "records": 6
+  },
+  "RO": {
+   "registeredSlash32Equivalent": 1287.001235961914,
+   "registeredSlash64s": "5527628218368",
+   "records": 273
+  },
+  "RS": {
+   "registeredSlash32Equivalent": 435.0001678466797,
+   "registeredSlash64s": "1868311494656",
+   "records": 92
+  },
+  "RU": {
+   "registeredSlash32Equivalent": 10745.00505065918,
+   "registeredSlash64s": "46149445287936",
+   "records": 2175
+  },
+  "RW": {
+   "registeredSlash32Equivalent": 266.0001678466797,
+   "registeredSlash64s": "1142462021632",
+   "records": 22
+  },
+  "SA": {
+   "registeredSlash32Equivalent": 630.0003662109375,
+   "registeredSlash64s": "2705830969344",
+   "records": 126
+  },
+  "SB": {
+   "registeredSlash32Equivalent": 4.00006103515625,
+   "registeredSlash64s": "17180131328",
+   "records": 8
+  },
+  "SC": {
+   "registeredSlash32Equivalent": 5658.000076293945,
+   "registeredSlash64s": "24300925288448",
+   "records": 728
+  },
+  "SD": {
+   "registeredSlash32Equivalent": 15.000045776367188,
+   "registeredSlash64s": "64424706048",
+   "records": 11
+  },
+  "SE": {
+   "registeredSlash32Equivalent": 6979.005569458008,
+   "registeredSlash64s": "29974600679424",
+   "records": 863
+  },
+  "SG": {
+   "registeredSlash32Equivalent": 34553.31233215332,
+   "registeredSlash64s": "148405346435072",
+   "records": 535
+  },
+  "SI": {
+   "registeredSlash32Equivalent": 481.0011291503906,
+   "registeredSlash64s": "2065884119040",
+   "records": 149
+  },
+  "SK": {
+   "registeredSlash32Equivalent": 640.0004730224609,
+   "registeredSlash64s": "2748781101056",
+   "records": 149
+  },
+  "SL": {
+   "registeredSlash32Equivalent": 6.00006103515625,
+   "registeredSlash64s": "25770065920",
+   "records": 10
+  },
+  "SM": {
+   "registeredSlash32Equivalent": 45.00006103515625,
+   "registeredSlash64s": "193273790464",
+   "records": 14
+  },
+  "SN": {
+   "registeredSlash32Equivalent": 6.0001068115234375,
+   "registeredSlash64s": "25770262528",
+   "records": 13
+  },
+  "SO": {
+   "registeredSlash32Equivalent": 11.00006103515625,
+   "registeredSlash64s": "47244902400",
+   "records": 15
+  },
+  "SR": {
+   "registeredSlash32Equivalent": 4.000244140625,
+   "registeredSlash64s": "17180917760",
+   "records": 5
+  },
+  "SS": {
+   "registeredSlash32Equivalent": 7.0000457763671875,
+   "registeredSlash64s": "30064967680",
+   "records": 10
+  },
+  "ST": {
+   "registeredSlash32Equivalent": 1.0,
+   "registeredSlash64s": "4294967296",
+   "records": 1
+  },
+  "SV": {
+   "registeredSlash32Equivalent": 45.00035095214844,
+   "registeredSlash64s": "193275035648",
+   "records": 47
+  },
+  "SX": {
+   "registeredSlash32Equivalent": 6.0000152587890625,
+   "registeredSlash64s": "25769869312",
+   "records": 7
+  },
+  "SY": {
+   "registeredSlash32Equivalent": 220.0,
+   "registeredSlash64s": "944892805120",
+   "records": 37
+  },
+  "SZ": {
+   "registeredSlash32Equivalent": 8.000030517578125,
+   "registeredSlash64s": "34359869440",
+   "records": 10
+  },
+  "TC": {
+   "registeredSlash32Equivalent": 0.0625,
+   "registeredSlash64s": "268435456",
+   "records": 1
+  },
+  "TD": {
+   "registeredSlash32Equivalent": 3.0000457763671875,
+   "registeredSlash64s": "12885098496",
+   "records": 6
+  },
+  "TG": {
+   "registeredSlash32Equivalent": 6.0000457763671875,
+   "registeredSlash64s": "25770000384",
+   "records": 9
+  },
+  "TH": {
+   "registeredSlash32Equivalent": 119.18899536132812,
+   "registeredSlash64s": "511912837120",
+   "records": 246
+  },
+  "TJ": {
+   "registeredSlash32Equivalent": 149.00003051757812,
+   "registeredSlash64s": "639950258176",
+   "records": 25
+  },
+  "TK": {
+   "registeredSlash32Equivalent": 1.00006103515625,
+   "registeredSlash64s": "4295229440",
+   "records": 5
+  },
+  "TL": {
+   "registeredSlash32Equivalent": 9.000091552734375,
+   "registeredSlash64s": "38655098880",
+   "records": 15
+  },
+  "TM": {
+   "registeredSlash32Equivalent": 16.000015258789062,
+   "registeredSlash64s": "68719542272",
+   "records": 3
+  },
+  "TN": {
+   "registeredSlash32Equivalent": 26.000015258789062,
+   "registeredSlash64s": "111669215232",
+   "records": 12
+  },
+  "TO": {
+   "registeredSlash32Equivalent": 4.0000152587890625,
+   "registeredSlash64s": "17179934720",
+   "records": 5
+  },
+  "TR": {
+   "registeredSlash32Equivalent": 4424.000549316406,
+   "registeredSlash64s": "19000937676800",
+   "records": 670
+  },
+  "TT": {
+   "registeredSlash32Equivalent": 32.000030517578125,
+   "registeredSlash64s": "137439084544",
+   "records": 16
+  },
+  "TV": {
+   "registeredSlash32Equivalent": 2.0,
+   "registeredSlash64s": "8589934592",
+   "records": 2
+  },
+  "TW": {
+   "registeredSlash32Equivalent": 2594.0159759521484,
+   "registeredSlash64s": "11141213782016",
+   "records": 327
+  },
+  "TZ": {
+   "registeredSlash32Equivalent": 59.000885009765625,
+   "registeredSlash64s": "253406871552",
+   "records": 86
+  },
+  "UA": {
+   "registeredSlash32Equivalent": 2700.003173828125,
+   "registeredSlash64s": "11596425330688",
+   "records": 626
+  },
+  "UG": {
+   "registeredSlash32Equivalent": 27.00018310546875,
+   "registeredSlash64s": "115964903424",
+   "records": 39
+  },
+  "US": {
+   "registeredSlash32Equivalent": 147765.9245147705,
+   "registeredSlash64s": "634649813254144",
+   "records": 10980
+  },
+  "UY": {
+   "registeredSlash32Equivalent": 41.063751220703125,
+   "registeredSlash64s": "176367468544",
+   "records": 45
+  },
+  "UZ": {
+   "registeredSlash32Equivalent": 267.0000915527344,
+   "registeredSlash64s": "1146756661248",
+   "records": 49
+  },
+  "VA": {
+   "registeredSlash32Equivalent": 24.0,
+   "registeredSlash64s": "103079215104",
+   "records": 3
+  },
+  "VC": {
+   "registeredSlash32Equivalent": 16.062515258789062,
+   "registeredSlash64s": "68987977728",
+   "records": 3
+  },
+  "VE": {
+   "registeredSlash32Equivalent": 517.0005645751953,
+   "registeredSlash64s": "2220500516864",
+   "records": 247
+  },
+  "VG": {
+   "registeredSlash32Equivalent": 208.20347595214844,
+   "registeredSlash64s": "894227120128",
+   "records": 48
+  },
+  "VI": {
+   "registeredSlash32Equivalent": 6.0,
+   "registeredSlash64s": "25769803776",
+   "records": 6
+  },
+  "VN": {
+   "registeredSlash32Equivalent": 430.3834686279297,
+   "registeredSlash64s": "1848482922496",
+   "records": 976
+  },
+  "VU": {
+   "registeredSlash32Equivalent": 14.00030517578125,
+   "registeredSlash64s": "60130852864",
+   "records": 12
+  },
+  "WF": {
+   "registeredSlash32Equivalent": 1.0,
+   "registeredSlash64s": "4294967296",
+   "records": 1
+  },
+  "WS": {
+   "registeredSlash32Equivalent": 4.00006103515625,
+   "registeredSlash64s": "17180131328",
+   "records": 8
+  },
+  "YE": {
+   "registeredSlash32Equivalent": 48.0,
+   "registeredSlash64s": "206158430208",
+   "records": 6
+  },
+  "ZA": {
+   "registeredSlash32Equivalent": 5372.080856323242,
+   "registeredSlash64s": "23072911589376",
+   "records": 551
+  },
+  "ZM": {
+   "registeredSlash32Equivalent": 10.000076293945312,
+   "registeredSlash64s": "42950000640",
+   "records": 15
+  },
+  "ZW": {
+   "registeredSlash32Equivalent": 15.000091552734375,
+   "registeredSlash64s": "64424902656",
+   "records": 21
+  }
+ },
+ "iana": [
+  {
+   "prefix": "2001::/23",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:200::/23",
+   "designation": "APNIC",
+   "date": "1999-07-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:400::/23",
+   "designation": "ARIN",
+   "date": "1999-07-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:600::/23",
+   "designation": "RIPE NCC",
+   "date": "1999-07-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:800::/22",
+   "designation": "RIPE NCC",
+   "date": "2002-11-02",
+   "status": "ALLOCATED",
+   "slash32s": 1024
+  },
+  {
+   "prefix": "2001:c00::/23",
+   "designation": "APNIC",
+   "date": "2002-05-02",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:e00::/23",
+   "designation": "APNIC",
+   "date": "2003-01-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:1200::/23",
+   "designation": "LACNIC",
+   "date": "2002-11-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:1400::/22",
+   "designation": "RIPE NCC",
+   "date": "2003-07-01",
+   "status": "ALLOCATED",
+   "slash32s": 1024
+  },
+  {
+   "prefix": "2001:1800::/23",
+   "designation": "ARIN",
+   "date": "2003-04-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:1a00::/23",
+   "designation": "RIPE NCC",
+   "date": "2004-01-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:1c00::/22",
+   "designation": "RIPE NCC",
+   "date": "2004-05-04",
+   "status": "ALLOCATED",
+   "slash32s": 1024
+  },
+  {
+   "prefix": "2001:2000::/19",
+   "designation": "RIPE NCC",
+   "date": "2019-03-12",
+   "status": "ALLOCATED",
+   "slash32s": 8192
+  },
+  {
+   "prefix": "2001:4000::/23",
+   "designation": "RIPE NCC",
+   "date": "2004-06-11",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:4200::/23",
+   "designation": "AFRINIC",
+   "date": "2004-06-01",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:4400::/23",
+   "designation": "APNIC",
+   "date": "2004-06-11",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:4600::/23",
+   "designation": "RIPE NCC",
+   "date": "2004-08-17",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:4800::/23",
+   "designation": "ARIN",
+   "date": "2004-08-24",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:4a00::/23",
+   "designation": "RIPE NCC",
+   "date": "2004-10-15",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:4c00::/23",
+   "designation": "RIPE NCC",
+   "date": "2004-12-17",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2001:5000::/20",
+   "designation": "RIPE NCC",
+   "date": "2004-09-10",
+   "status": "ALLOCATED",
+   "slash32s": 4096
+  },
+  {
+   "prefix": "2001:8000::/19",
+   "designation": "APNIC",
+   "date": "2004-11-30",
+   "status": "ALLOCATED",
+   "slash32s": 8192
+  },
+  {
+   "prefix": "2001:a000::/20",
+   "designation": "APNIC",
+   "date": "2004-11-30",
+   "status": "ALLOCATED",
+   "slash32s": 4096
+  },
+  {
+   "prefix": "2001:b000::/20",
+   "designation": "APNIC",
+   "date": "2006-03-08",
+   "status": "ALLOCATED",
+   "slash32s": 4096
+  },
+  {
+   "prefix": "2002::/16",
+   "designation": "6to4",
+   "date": "2001-02-01",
+   "status": "ALLOCATED",
+   "slash32s": 65536
+  },
+  {
+   "prefix": "2003::/18",
+   "designation": "RIPE NCC",
+   "date": "2005-01-12",
+   "status": "ALLOCATED",
+   "slash32s": 16384
+  },
+  {
+   "prefix": "2400::/12",
+   "designation": "APNIC",
+   "date": "2006-10-03",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2410::/12",
+   "designation": "APNIC",
+   "date": "2024-11-01",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2600::/12",
+   "designation": "ARIN",
+   "date": "2006-10-03",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2610::/23",
+   "designation": "ARIN",
+   "date": "2005-11-17",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2620::/23",
+   "designation": "ARIN",
+   "date": "2006-09-12",
+   "status": "ALLOCATED",
+   "slash32s": 512
+  },
+  {
+   "prefix": "2630::/12",
+   "designation": "ARIN",
+   "date": "2019-11-06",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2800::/12",
+   "designation": "LACNIC",
+   "date": "2006-10-03",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2a00::/12",
+   "designation": "RIPE NCC",
+   "date": "2006-10-03",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2a10::/12",
+   "designation": "RIPE NCC",
+   "date": "2019-06-05",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2c00::/12",
+   "designation": "AFRINIC",
+   "date": "2006-10-03",
+   "status": "ALLOCATED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "2d00::/8",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 16777216
+  },
+  {
+   "prefix": "2e00::/7",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 33554432
+  },
+  {
+   "prefix": "3000::/5",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 134217728
+  },
+  {
+   "prefix": "3800::/6",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 67108864
+  },
+  {
+   "prefix": "3c00::/7",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 33554432
+  },
+  {
+   "prefix": "3e00::/8",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 16777216
+  },
+  {
+   "prefix": "3f00::/9",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 8388608
+  },
+  {
+   "prefix": "3f80::/10",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 4194304
+  },
+  {
+   "prefix": "3fc0::/11",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 2097152
+  },
+  {
+   "prefix": "3fe0::/12",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 1048576
+  },
+  {
+   "prefix": "3ff0::/13",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 524288
+  },
+  {
+   "prefix": "3ff8::/14",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 262144
+  },
+  {
+   "prefix": "3ffc::/15",
+   "designation": "IANA",
+   "date": "1999-07-01",
+   "status": "RESERVED",
+   "slash32s": 131072
+  },
+  {
+   "prefix": "3ffe::/16",
+   "designation": "IANA",
+   "date": "2008-04",
+   "status": "RESERVED",
+   "slash32s": 65536
+  },
+  {
+   "prefix": "3fff::/20",
+   "designation": "Documentation",
+   "date": "2024-07-23",
+   "status": "RESERVED",
+   "slash32s": 4096
+  }
+ ]
+}

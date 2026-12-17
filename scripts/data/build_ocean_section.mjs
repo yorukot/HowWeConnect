@@ -27,8 +27,11 @@ const angle = (slope) => round((Math.atan(slope) * 180) / Math.PI, slope < 0.1 ?
 const CUT = { enlargement: 6, landKm: 9, seaKm: 45 };
 
 // Depths at which one part of the way ends and the next begins. The shelf ends where the floor begins to fall
-// faster, the trough floor where the way leaves out the rise over the arc, the last slope at the plain.
-const [arc] = p.LEFT_OUT;
+// faster, the trough floor where the way leaves out the rise over the arc, the last slope at the depth of the plain.
+// That depth is first reached on the wall of the trench. From there the way leaps over the trench and the Daito
+// Ridge to the plain.
+const arc = p.LEFT_OUT.find((g) => g.depth < p.DEEP.depth);
+const { plain } = JSON.parse(readFileSync(`${root}data/processed/ocean/profile.json`, 'utf8')).deepPlace;
 const end = p.DEEP.depth;
 const foot = end - 40;
 const ZONES = [
@@ -36,15 +39,15 @@ const ZONES = [
 	['shelf', 'Continental shelf', 20, 100],
 	['upper-slope', 'Slope into the Okinawa Trough', 100, 1000],
 	['trough', 'Floor of the Okinawa Trough', 1000, arc.depth],
-	['outer-slope', 'Outer slope of the Ryukyu Arc', arc.depth, foot],
-	['plain', 'Plain of the Shikoku Basin', foot, end]
+	['outer-slope', 'Slope from the Ryukyu Arc into the Nansei-Shoto Trench', arc.depth, foot],
+	['plain', 'Plain of the Kita-Daito Basin', foot, end]
 ];
 const zones = ZONES.map(([id, name, from, to]) => {
 	const a = p.atDepth(from);
 	const b = p.atDepth(to);
 	// Where a part begins with a gap, it begins behind the gap.
 	const gap = p.LEFT_OUT.find((g) => Math.abs(g.depth - from) < 0.5);
-	const fromKm = gap ? gap.toKm : a.km;
+	const fromKm = id === 'plain' ? plain.km[0] : gap ? gap.toKm : a.km;
 	const left = p.LEFT_OUT.filter((g) => g.fromKm >= fromKm - 1e-6 && g.toKm <= b.km + 1e-6);
 	const gaps = left.reduce((s, g) => s + g.toKm - g.fromKm, 0);
 	// The plain is the way over it, which the descent leaps.
@@ -56,7 +59,7 @@ const zones = ZONES.map(([id, name, from, to]) => {
 		name,
 		depth: [round(from), round(to)],
 		km: [round(fromKm, 1), round(b.km, 1)],
-		leftOutKm: id === 'plain' ? 0 : round(gaps, 1),
+		leftOutKm: id === 'plain' ? round(fromKm - a.km, 1) : round(gaps, 1),
 		trueSlope: round(slope, 5),
 		trueDegrees: angle(slope),
 		x: [round(a.x), round(b.x)],
@@ -99,7 +102,7 @@ for (let x = -800; x <= p.LENGTH + 1; x += 20) drawnLine.push([x, -p.drawnAt(x)]
 const way = thin(drawnLine, 3).map(([x, h]) => [round(x), round(h, 1)]);
 
 const section = {
-	note: 'Written by scripts/data/build_ocean_section.mjs. Heights in true meters above the sea, depths negative. The land is that behind the beach of Toucheng; the sea floor is GEBCO_2026 along the generalized course, which leaves the coast some kilometers north of it.',
+	note: 'Written by scripts/data/build_ocean_section.mjs. Heights in true meters above the sea, depths negative. The land is that behind the beach of Toucheng; the sea floor is GEBCO_2026 along the computed course, which begins on the same beach.',
 	cut: {
 		what: 'Mountains, plain, beach, shelf and slope in one uniform scale. Points: kilometers from the waterline (land negative), height in meters.',
 		enlargement: CUT.enlargement,
@@ -118,15 +121,15 @@ const section = {
 		points: way
 	},
 	zones,
-	leftOut: p.LEFT_OUT.filter((g) => g.toKm - g.fromKm > 20).map((g) => ({
-		km: [round(g.fromKm, 1), round(g.toKm, 1)],
-		depth: round(g.depth),
-		shallowest: round(
-			Math.min(
-				...Array.from({ length: 400 }, (_, i) => p.depthAt(g.fromKm + ((g.toKm - g.fromKm) * i) / 399))
-			)
-		)
-	}))
+	leftOut: p.LEFT_OUT.filter((g) => g.toKm - g.fromKm > 20).map((g) => {
+		const inside = p.PROFILE.depth.filter((_, i) => p.PROFILE.km[i] >= g.fromKm && p.PROFILE.km[i] <= g.toKm);
+		return {
+			km: [round(g.fromKm, 1), round(g.toKm, 1)],
+			depth: round(g.depth),
+			shallowest: round(Math.min(g.depth, ...inside)),
+			deepest: round(Math.max(g.depth, ...inside))
+		};
+	})
 };
 const text = JSON.stringify(section, null, '\t').replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1, $2]');
 writeFileSync(`${root}src/lib/ocean/layout/section.json`, text + '\n');

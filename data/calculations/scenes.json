@@ -1,9 +1,9 @@
 {
 	"about": "Numbers of the scenes of Parts 05 and 06, as src/lib/ocean and src/lib/remote calculate them. Written by scripts/data/measure_scenes.mjs. Lengths in kilometers, heights of aircraft and towers and the depth in meters, times in milliseconds, rates in megabits per second unless the name says otherwise.",
 	"ocean": {
-		"depth": 4701,
-		"distance": 1362.2,
-		"compression": 13.946234,
+		"depth": 5376,
+		"distance": 1120,
+		"compression": 14.319276,
 		"example": 12000,
 		"fiber_speed": 200000,
 		"slower": 100,
@@ -34,7 +34,7 @@
 		"share_50": 4,
 		"share_100": 2,
 		"share_200": 1,
-		"tower_reach": 150,
+		"tower_reach": 90,
 		"tower_height": 30,
 		"tower_horizon": 387.983583
 	}

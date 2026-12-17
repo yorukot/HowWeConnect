@@ -23,11 +23,18 @@ const indexOf = (id: string) => SEQUENCE.findIndex((s) => s.id === id);
 const run = (d: Director, seconds: number) => {
 	for (let k = 0; k < seconds * 30; k++) d.advance(1 / 30);
 };
+/** Plays the rest of the step, going on from each of its pictures. */
+function playOut(d: Director, seconds = 30): void {
+	run(d, seconds);
+	while (d.machine.state.stop < d.step!.stops.length - 1) {
+		d.machine.next();
+		run(d, seconds);
+	}
+}
 function atEnd(id: string): Director {
 	const d = new Director(1440, 900);
-	d.machine.start();
-	for (let i = 0; i < indexOf(id); i++) d.machine.next();
-	run(d, 30);
+	d.machine.go(indexOf(id));
+	playOut(d);
 	return d;
 }
 
@@ -57,10 +64,10 @@ describe('the steps of the third part', () => {
 		}
 	});
 	it.each(SCENES.map((s) => s.id))('%s has come to rest at its end, with every name on show', (id) => {
-		const { duration, compose, scene, stills } = SEQUENCE[indexOf(id)]!;
+		const { duration, compose, scene, stops } = SEQUENCE[indexOf(id)]!;
 		const { act, labels } = scene!();
 		expect(duration).toBeGreaterThanOrEqual(act.duration);
-		expect(stills.at(-1)).toBe(duration);
+		expect(stops.at(-1)).toBe(duration);
 		const end = compose(duration, makeFrame(1440, 900));
 		const later = compose(duration + 5, makeFrame(1440, 900));
 		expect(later.pose.quat.angleTo(end.pose.quat)).toBeLessThan(1e-6);
@@ -78,11 +85,13 @@ describe('the steps of the third part', () => {
 		});
 		for (let i = 0; i < SCENES.length; i++) {
 			d.machine.next();
-			run(d, 26);
+			playOut(d, 26);
 			ends.push(picture());
 		}
 		for (let i = SCENES.length - 2; i >= 0; i--) {
-			d.machine.previous();
+			// Back to the last picture of the step before, one picture at a time.
+			const { index } = d.machine.state;
+			while (d.machine.state.index === index) d.machine.previous();
 			run(d, 4);
 			expect(picture()).toEqual(ends[i]);
 		}
@@ -92,14 +101,16 @@ describe('the steps of the third part', () => {
 describe('the sentences of the third part', () => {
 	it('say what the sources say', () => {
 		expect(said('people.online')).toBe('76 of them use the Internet.');
-		expect(said('people.offline')).toBe('About 2 billion people don’t.');
+		expect(said('people.offline')).toBe('The other 24 stand for about 2 billion people.');
 		expect(said('connections.machines')).toBe('About 36% belong to machines.');
 		expect(said('quiet.cards')).toBe('In Belgium, they held about 40% of all SIM cards in 2024.');
 		expect(said('quiet.thousand')).toBe('Now take 1,000 gigabytes of that country’s mobile data.');
-		expect(said('quiet.data')).toBe('Machines caused only 3 of them.');
+		expect(said('quiet.data')).toBe('Machines caused only about 3 of them.');
 		expect(said('pages.share')).toBe('57%');
 		expect(said('counting.files')).toMatch(/falls to around 30%\.$/);
-		expect(said('crawlers.training')).toMatch(/^Of every 100 .*, 80 were/);
+		expect(said('crawlers.training')).toMatch(
+			/^On the same network, 80 of every 100 requests .* for training/
+		);
 		expect(said('crawlers.asked')).toMatch(/^Only 2 were/);
 	});
 	it('agree with what is standing on the floor', () => {
@@ -185,7 +196,11 @@ describe('the tables of the third part', () => {
 		for (const part of [0.15, 0.4, 0.7]) {
 			const d = atEnd('asking');
 			while (d.step!.id !== id) d.machine.next();
-			while (d.machine.state.time < d.step!.duration * part) d.advance(1 / 30);
+			// The visitor goes on from every picture on the way.
+			while (d.machine.state.time < d.step!.duration * part) {
+				if (!d.machine.animating) d.machine.next();
+				d.advance(1 / 30);
+			}
 			d.release();
 			run(d, 5);
 			const { look, field } = d.exhibit;

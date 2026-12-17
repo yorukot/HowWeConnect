@@ -1,0 +1,798 @@
+[
+ {
+  "id": "itu-ff2026-affordability",
+  "title": "Measuring digital development: Facts and Figures 2026 (PDF): Affordability of ICT services",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+  "published": "2026-11-03",
+  "retrieved": "2026-12-17",
+  "locator": "Affordability: pp. 18-20 (PDF 24-26). Income groups: note 1, p. 2 (PDF 8). Price method: pp. 33-34 (PDF 39-40). Same text online: https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-affordability-of-ict-services/ (read 2026-12-17)",
+  "values": [
+   {
+    "quantity": "Data-only mobile broadband basket (5 GB), median price, High-income economies, 2026",
+    "value": 0.4,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 0.4. Chart p. 18"
+   },
+   {
+    "quantity": "Data-only mobile broadband basket (5 GB), median price, Upper-middle-income economies, 2026",
+    "value": 1.2,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 1.4. Chart p. 18"
+   },
+   {
+    "quantity": "Data-only mobile broadband basket (5 GB), median price, Lower-middle-income economies, 2026",
+    "value": 2.8,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 3.1. Chart p. 18"
+   },
+   {
+    "quantity": "Data-only mobile broadband basket (5 GB), median price, Low-income economies, 2026",
+    "value": 8.0,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 8.8. Chart p. 18"
+   },
+   {
+    "quantity": "Data-only mobile broadband basket (5 GB), median price, World economies, 2026",
+    "value": 1.2,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 1.3. Chart p. 18"
+   },
+   {
+    "quantity": "Fixed broadband basket (5 GB), median price, High-income economies, 2026",
+    "value": 0.9,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 1.0. Chart p. 19"
+   },
+   {
+    "quantity": "Fixed broadband basket (5 GB), median price, Upper-middle-income economies, 2026",
+    "value": 2.5,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 2.6. Chart p. 19"
+   },
+   {
+    "quantity": "Fixed broadband basket (5 GB), median price, Lower-middle-income economies, 2026",
+    "value": 6.2,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 7.2. Chart p. 19"
+   },
+   {
+    "quantity": "Fixed broadband basket (5 GB), median price, Low-income economies, 2026",
+    "value": 25.3,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 28.0. Chart p. 19"
+   },
+   {
+    "quantity": "Fixed broadband basket (5 GB), median price, World economies, 2026",
+    "value": 2.3,
+    "unit": "percent of monthly GNI per capita",
+    "note": "2025: 2.5. Chart p. 19"
+   },
+   {
+    "quantity": "Economies meeting the 2 percent target, data-only mobile basket, 2026",
+    "value": 138,
+    "unit": "economies of 202",
+    "note": "Eight more than in 2025. p. 19"
+   },
+   {
+    "quantity": "Economies meeting the 2 percent target, fixed basket, 2026",
+    "value": 91,
+    "unit": "economies of 192",
+    "note": "Five more than in 2025. p. 19"
+   },
+   {
+    "quantity": "Low-income versus high-income, mobile basket",
+    "value": "about 20",
+    "unit": "times the share of income",
+    "note": "ITU's own words: 'Subscribers in low-income economies spend about 20 times as much.' p. 19"
+   },
+   {
+    "quantity": "Lower-middle-income versus high-income, mobile basket",
+    "value": "over 7",
+    "unit": "times the share of income",
+    "note": "p. 19"
+   },
+   {
+    "quantity": "Affordability target",
+    "value": 2,
+    "unit": "percent of monthly GNI per capita",
+    "note": "'The universal and meaningful connectivity target for affordability is two per cent of GNI per capita.' p. 19"
+   }
+  ],
+  "definition": "Data-only mobile broadband basket: the cheapest published non-promotional offer of the operator with the largest market share, 3G or above, at least 5 GB of data a month. Fixed broadband basket: the cheapest fixed subscription of the provider with the largest market share, most common technology, at least 5 GB a month and at least 256 kbit/s. Prices in effect February/March 2026. Denominator: GNI per capita in local currency, World Bank WDI, latest year (2025 or 2024), retrieved July 2026. Medians over the economies with data for both 2025 and 2026 (202 mobile, 192 fixed). Income groups: World Bank classification, July 2026 release.",
+  "licence": "CC BY-NC-SA 3.0 IGO (inside front cover, PDF p. 2; https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). The online chapter carries '©ITU 2026 All right reserved.'; cite the PDF.",
+  "license": "CC BY-NC-SA 3.0 IGO",
+  "redistributable": true,
+  "period": "Prices of February/March 2026 (and 2025 for comparison)",
+  "scope": "World; ITU regions; World Bank income groups (July 2026); LDCs, LLDCs, SIDS",
+  "kind": "calculated",
+  "verified": "Read in the PDF text (pdf page text extracted by Part 03, .work/part-03/connected/text/itu-ff2026.txt). Each chart lists 2026 then 2025 for every group; the order was checked against five pairs the text states (world mobile 1.3 to 1.2, world fixed 2.5 to 2.3, LLDC 2.7 to 1.7, SIDS 2.1 to 1.9, LDC 6.3 to 6.1). Online chapter read on 2026-12-17: same text. scripts/part-08/prepare_affordability.py stops if the PDF text differs from the copied numbers.",
+  "verifiedBy": "read on page",
+  "limitations": [
+   "Values are rounded to 0.1 percentage point. 8.0 / 0.4 = 20, but rounding alone allows 17.7 to 23.0; ITU itself writes 'about 20 times'.",
+   "Medians of basket prices relative to GNI per capita, an average income per person of the whole population. Not what households or subscribers actually pay or earn. ITU's wording 'subscribers spend' and 'on average' is loose: the numbers are medians of a price ratio.",
+   "Country-level 2026 values are not yet published: the report says they 'will be released by December 2026'; on 2026-12-17 the ITU ICT prices page still offered 2025 data only.",
+   "One basket per economy: the representative operator's cheapest qualifying plan. It says nothing about coverage, quality or whether a person can buy a smaller top-up.",
+   "Same report as itu-ff2026-pdf and itu-ff2026-internet-use (other chapters). Non-commercial use, with citation, same licence on adaptations, no ITU logo."
+  ]
+ },
+ {
+  "id": "itu-ipb-2025-baskets",
+  "title": "ITU ICT Price Baskets 2025: basket prices and additional information (ITU_ICTPriceBaskets_Allowance_2025.xlsx, v1.0)",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/ICT_Prices/ITU_ICTPriceBaskets_Allowance_2025.xlsx",
+  "published": "2025-11-26",
+  "retrieved": "2026-12-17",
+  "locator": "Sheets Overview (method, date 2025-11-26, 'November 2025 release'), MobileBB, FixedBB, GNI. Linked from https://www.itu.int/en/ITU-D/Statistics/Pages/ICTprices/default.aspx",
+  "values": [
+   {
+    "quantity": "United Kingdom: data-only mobile basket 2025, EE, 8 GB, LTE",
+    "value": 0.294,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 12.59; tax included 20.0 percent; ITU monthly GNI per capita 3401.822 Pound sterling (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "United States: data-only mobile basket 2025, Verizon, 5 GB, 5G",
+    "value": 0.607,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 43.52; tax included 8.8 percent; ITU monthly GNI per capita 7165.089 U.S. dollar (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "Indonesia: data-only mobile basket 2025, Telkomsel (Telkom Indonesia), 5 GB, 3G & 4G",
+    "value": 0.237,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 0.92; tax included 11.0 percent; ITU monthly GNI per capita 6336108.667 Indonesian rupiah (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "Brazil: data-only mobile basket 2025, Vivo, 10 GB, 5G",
+    "value": 0.648,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 4.96; tax included 27.63 percent; ITU monthly GNI per capita 4474.882 Brazilian real (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "India: data-only mobile basket 2025, Reliance Jio Infocomm Limited, 10 GB, 4G",
+    "value": 0.934,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 2.02; tax included 18.0 percent; ITU monthly GNI per capita 18737.859 Indian rupee (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "Pakistan: data-only mobile basket 2025, Jazz, 6 GB, 3G & LTE",
+    "value": 1.738,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 2.13; tax included 34.5 percent; ITU monthly GNI per capita 34183.682 Pakistani rupee (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "Mali: data-only mobile basket 2025, Orange Mali, 8 GB, LTE",
+    "value": 9.382,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 8.02; tax included 18.0 percent; ITU monthly GNI per capita 53293.854 West African CFA franc (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "Burkina Faso: data-only mobile basket 2025, ORANGE BURKINA FASO SA, 8 GB, 4G+",
+    "value": 8.801,
+    "unit": "percent of monthly GNI per capita",
+    "note": "USD 6.74; tax included 18.0 percent; ITU monthly GNI per capita 47722.932 West African CFA franc (2024); sheets MobileBB and GNI"
+   },
+   {
+    "quantity": "Taiwan: data-only mobile basket 2025, Chunghwa Telecom, 5 GB, LTE",
+    "value": 16.2,
+    "unit": "USD a month",
+    "note": "Share of GNI per capita 'n.a.': the file has no GNI for Taiwan. No local-currency price in the file. USD 16.20 rounded from 16.2008"
+   }
+  ],
+  "definition": "Prices of February-March 2025, cheapest offer of a representative operator meeting the allowance threshold, taxes included. Share of GNI = monthly price / monthly GNI per capita; GNI per capita in current local currency (WDI NY.GNP.PCAP.CN, previous or last available year, retrieved July 2025) when the price is in local currency, Atlas USD when the price is in USD.",
+  "licence": "No licence statement in the file or on the ICT prices page. ITU website default: all rights reserved. Values are cited as facts with attribution; the file itself is not shipped.",
+  "license": "none stated (ITU, all rights reserved by default)",
+  "redistributable": false,
+  "period": "February-March 2025",
+  "scope": "About 200 economies; this project uses the data-only mobile and fixed baskets",
+  "kind": "published-offer",
+  "verified": "File downloaded 2026-12-17 and read with the standard library. Local prices recomputed as share x monthly GNI give the round tariff numbers one expects (GBP 10.00, INR 175, BRL 29.00, IDR 15,000, XOF 5,000 and 4,200, USD 43.52 = 40 x 1.088 tax).",
+  "verifiedBy": "file downloaded; values in data/processed/part-08/affordability/working-time.csv",
+  "limitations": [
+   "2025 prices, not 2026: country-level 2026 data were not yet published on 2026-12-17.",
+   "The local-currency price is not printed in the file. We recompute it from two numbers of the same file (share of GNI and monthly GNI); this inverts ITU's own division.",
+   "Taxes are included. Some operators add fees not in the basket."
+  ]
+ },
+ {
+  "id": "itu-ipb-2008-2025",
+  "title": "ITU ICT Price Baskets, historical data series, Dec 2025 release (ITU_ICTPriceBaskets_2008-2025.xlsx)",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/ICT_Prices/ITU_ICTPriceBaskets_2008-2025.xlsx",
+  "published": "2025-12-02",
+  "retrieved": "2026-12-17",
+  "locator": "Sheets Overview, BasketHistory, economies_2008-2025 (ISO codes), medians (rows i271mb_5GB_GNI and i154_FBB5_GNI, grouping Income_2025)",
+  "values": [
+   {
+    "quantity": "Data-only mobile basket (5 GB), median, high-income, 2025",
+    "value": 0.43,
+    "unit": "percent of monthly GNI per capita",
+    "note": "Yearly median, all economies with 2025 data, income groups 2025"
+   },
+   {
+    "quantity": "Data-only mobile basket (5 GB), median, upper-middle-income, 2025",
+    "value": 1.31,
+    "unit": "percent of monthly GNI per capita",
+    "note": ""
+   },
+   {
+    "quantity": "Data-only mobile basket (5 GB), median, lower-middle-income, 2025",
+    "value": 3.05,
+    "unit": "percent of monthly GNI per capita",
+    "note": ""
+   },
+   {
+    "quantity": "Data-only mobile basket (5 GB), median, low-income, 2025",
+    "value": 9.42,
+    "unit": "percent of monthly GNI per capita",
+    "note": ""
+   },
+   {
+    "quantity": "Data-only mobile basket (5 GB), median, world, 2025",
+    "value": 1.38,
+    "unit": "percent of monthly GNI per capita",
+    "note": ""
+   }
+  ],
+  "definition": "Country groups 'defined according to the 2025 classifications (... World Bank income groups 2025 ...)'. Data-only mobile 5 GB basket from 2025; 2 GB from 2021 to 2024.",
+  "licence": "No licence statement in the file. ITU website default: all rights reserved. Used for ISO codes and a cross-check only.",
+  "license": "none stated (ITU, all rights reserved by default)",
+  "redistributable": false,
+  "period": "2008-2025",
+  "scope": "About 200 economies and their groups",
+  "kind": "calculated",
+  "verified": "File downloaded 2026-12-17; medians read from sheet 'medians'.",
+  "verifiedBy": "file downloaded",
+  "limitations": [
+   "Income groups of 2025 (FY2026), not those of July 2026 that FF2026 uses; the 2025 medians therefore differ from the 2025 values printed in FF2026 (low-income 9.42 here, 8.8 there)."
+  ]
+ },
+ {
+  "id": "broadband-commission-target-2",
+  "title": "Broadband Commission advocacy targets: Make broadband affordable (Target 2)",
+  "publisher": "Broadband Commission for Sustainable Development (ITU, UNESCO)",
+  "url": "https://www.broadbandcommission.org/advocacy-targets/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Section 'Make broadband affordable'",
+  "values": [
+   {
+    "quantity": "Affordability target for entry-level broadband in low- and middle-income countries, by 2025",
+    "value": 2,
+    "unit": "percent of monthly GNI per capita",
+    "note": "'By 2025, entry-level broadband services should be made affordable in low- and middle-income countries at less than 2% of monthly Gross National Income (GNI) per capita'"
+   }
+  ],
+  "definition": null,
+  "licence": "Page footer: 'Copyright 2010-2026 © Broadband Commission for Sustainable Development, ITU, UNESCO'. Cited as a fact.",
+  "license": "all rights reserved",
+  "redistributable": false,
+  "period": "Target year 2025",
+  "scope": "Low- and middle-income countries",
+  "kind": "illustrative",
+  "verified": "Page read 2026-12-17. The page's progress text still quotes ITU Facts and Figures 2023.",
+  "verifiedBy": "read on page",
+  "limitations": [
+   "A policy target, not a measurement. Its date (2025) has passed; ITU FF2026 keeps 2 percent as the 'universal and meaningful connectivity target'."
+  ]
+ },
+ {
+  "id": "ilostat-ear-ehrm-2026-12",
+  "title": "Median hourly earnings of employees by sex (local currency), EAR_EHRM_SEX_NB_A",
+  "publisher": "International Labour Organization (ILO), ILOSTAT",
+  "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EHRM_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+  "published": "2026-11-29",
+  "retrieved": "2026-12-17",
+  "locator": "Dataset EAR_EHRM_SEX_NB_A, sex = SEX_T (total); code lists from https://rplumber.ilo.org/metadata/dic/ (note_indicator, note_source, source). 'Last update' 29/11/2026 in the ILOSTAT table of contents",
+  "values": [
+   {
+    "quantity": "United Kingdom, median hourly earnings of employees, 2025",
+    "value": 17.3,
+    "unit": "British pound (GBP) per hour",
+    "note": "LFS - Labour Force Survey (BA:666)"
+   },
+   {
+    "quantity": "United States, median hourly earnings of employees, 2025",
+    "value": 26.8,
+    "unit": "United States dollar (USD) per hour",
+    "note": "LFS - Current Population Survey (BA:453); Break in series: Methodology revised; Repository: Annual estimates for 2025 are 11-month averages that exclude October. Data for October 2025 were not collected due to the federal government shutdown; Age coverage - minimum age: 16 years old"
+   },
+   {
+    "quantity": "Indonesia, median hourly earnings of employees, 2024",
+    "value": 12650.204,
+    "unit": "Indonesian rupiah (IDR) per hour",
+    "note": "LFS - National Labour Force Survey (BA:510)"
+   },
+   {
+    "quantity": "Brazil, median hourly earnings of employees, 2025",
+    "value": 13.112,
+    "unit": "Real (BRL) per hour",
+    "note": "HS - Continuous National Household Sample Survey (BX:6355)"
+   },
+   {
+    "quantity": "India, median hourly earnings of employees, 2025",
+    "value": 61.813,
+    "unit": "Indian rupee (INR) per hour",
+    "note": "LFS - Periodic Labour Force Survey (BA:14121)"
+   },
+   {
+    "quantity": "Pakistan, median hourly earnings of employees, 2025",
+    "value": 124.904,
+    "unit": "Pakistani rupee (PKR) per hour",
+    "note": "LFS - Labour Force Survey (BA:538); Data reference period: Noncalendar year"
+   },
+   {
+    "quantity": "Mali, median hourly earnings of employees, 2024",
+    "value": 395.604,
+    "unit": "West African CFA franc (XOF) per hour",
+    "note": "LFS - Continuous Household Employment Survey (BA:219)"
+   },
+   {
+    "quantity": "Burkina Faso, median hourly earnings of employees, 2025",
+    "value": 247.253,
+    "unit": "West African CFA franc (XOF) per hour",
+    "note": "LFS - Labour Force Survey (BA:904)"
+   }
+  ],
+  "definition": "Median of gross hourly earnings of employees. Earnings 'relate to the gross remuneration in cash and in kind paid to employees ... for time worked or work done together with remuneration for time not worked'; they exclude employers' social contributions and severance pay (ILOSTAT indicator description).",
+  "licence": "CC BY 4.0. ILO Rights and permissions (https://www.ilo.org/rights-and-permissions, read 2026-12-17): 'As of 3 May 2023, databases and datasets together with the accompanying referential metadata are covered by the Creative Commons CC BY 4.0 licence.' Credit the ILO (ILOSTAT).",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2024 and 2025 (Pakistan: a non-calendar survey year that ILO files under 2025)",
+  "scope": "Employees (not the self-employed), national coverage",
+  "kind": "measured",
+  "verified": "Downloaded through the public ILO API without an account on 2026-12-17; notes and source codes decoded with the API dictionaries. ilostat.ilo.org itself answered with a robot check (403) and was not used.",
+  "verifiedBy": "file downloaded; values in data/processed/part-08/affordability/working-time.csv",
+  "limitations": [
+   "Sample survey estimates. Repository note: 'ILO-STATISTICS - Micro data processing': ILO computes them from national survey microdata; they may differ from national figures.",
+   "Employees only. Employees are 13 percent of all employed people in Mali (2024) and 16 percent in Burkina Faso (2025), 25 percent in India (ilostat-emp-ste-2026-12); the earnings of the self-employed and of family workers are not in these figures.",
+   "United States 2025: break in series ('Methodology revised') and an 11-month average without October 2025 (federal government shutdown)."
+  ]
+ },
+ {
+  "id": "ilostat-ear-ehra-2026-12",
+  "title": "Average hourly earnings of employees by sex (local currency), EAR_EHRA_SEX_NB_A",
+  "publisher": "International Labour Organization (ILO), ILOSTAT",
+  "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EHRA_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+  "published": "2026-11-29",
+  "retrieved": "2026-12-17",
+  "locator": "Dataset EAR_EHRA_SEX_NB_A, sex = SEX_T (total); code lists from https://rplumber.ilo.org/metadata/dic/ (note_indicator, note_source, source). 'Last update' 29/11/2026 in the ILOSTAT table of contents",
+  "values": [
+   {
+    "quantity": "United Kingdom, mean hourly earnings of employees, 2025",
+    "value": 21.668,
+    "unit": "British pound (GBP) per hour",
+    "note": "LFS - Labour Force Survey (BA:666)"
+   },
+   {
+    "quantity": "United States, mean hourly earnings of employees, 2025",
+    "value": 43.487,
+    "unit": "United States dollar (USD) per hour",
+    "note": "LFS - Current Population Survey (BA:453)"
+   },
+   {
+    "quantity": "Indonesia, mean hourly earnings of employees, 2024",
+    "value": 16994.945,
+    "unit": "Indonesian rupiah (IDR) per hour",
+    "note": "LFS - National Labour Force Survey (BA:510)"
+   },
+   {
+    "quantity": "Brazil, mean hourly earnings of employees, 2025",
+    "value": 20.973,
+    "unit": "Real (BRL) per hour",
+    "note": "HS - Continuous National Household Sample Survey (BX:6355)"
+   },
+   {
+    "quantity": "India, mean hourly earnings of employees, 2025",
+    "value": 91.719,
+    "unit": "Indian rupee (INR) per hour",
+    "note": "LFS - Periodic Labour Force Survey (BA:14121)"
+   },
+   {
+    "quantity": "Pakistan, mean hourly earnings of employees, 2025",
+    "value": 139.217,
+    "unit": "Pakistani rupee (PKR) per hour",
+    "note": "LFS - Labour Force Survey (BA:538)"
+   },
+   {
+    "quantity": "Mali, mean hourly earnings of employees, 2024",
+    "value": 826.738,
+    "unit": "West African CFA franc (XOF) per hour",
+    "note": "LFS - Continuous Household Employment Survey (BA:219)"
+   },
+   {
+    "quantity": "Burkina Faso, mean hourly earnings of employees, 2025",
+    "value": 589.268,
+    "unit": "West African CFA franc (XOF) per hour",
+    "note": "LFS - Labour Force Survey (BA:904)"
+   }
+  ],
+  "definition": "Mean of gross hourly earnings of employees. Earnings 'relate to the gross remuneration in cash and in kind paid to employees ... for time worked or work done together with remuneration for time not worked'; they exclude employers' social contributions and severance pay (ILOSTAT indicator description).",
+  "licence": "CC BY 4.0. ILO Rights and permissions (https://www.ilo.org/rights-and-permissions, read 2026-12-17): 'As of 3 May 2023, databases and datasets together with the accompanying referential metadata are covered by the Creative Commons CC BY 4.0 licence.' Credit the ILO (ILOSTAT).",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2024 and 2025 (Pakistan: a non-calendar survey year that ILO files under 2025)",
+  "scope": "Employees (not the self-employed), national coverage",
+  "kind": "measured",
+  "verified": "Downloaded through the public ILO API without an account on 2026-12-17; notes and source codes decoded with the API dictionaries. ilostat.ilo.org itself answered with a robot check (403) and was not used.",
+  "verifiedBy": "file downloaded; values in data/processed/part-08/affordability/working-time.csv",
+  "limitations": [
+   "Sample survey estimates. Repository note: 'ILO-STATISTICS - Micro data processing': ILO computes them from national survey microdata; they may differ from national figures.",
+   "Employees only. Employees are 13 percent of all employed people in Mali (2024) and 16 percent in Burkina Faso (2025), 25 percent in India (ilostat-emp-ste-2026-12); the earnings of the self-employed and of family workers are not in these figures.",
+   "The mean is pulled up by high earners: 2.1 to 2.4 times the median in Mali and Burkina Faso, 1.25 in the United Kingdom. Used only as a sensitivity check."
+  ]
+ },
+ {
+  "id": "ilostat-ear-emtm-2026-12",
+  "title": "Median monthly earnings of employees by sex (local currency), EAR_EMTM_SEX_NB_A",
+  "publisher": "International Labour Organization (ILO), ILOSTAT",
+  "url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTM_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+  "published": "2026-11-29",
+  "retrieved": "2026-12-17",
+  "locator": "Dataset EAR_EMTM_SEX_NB_A, sex = SEX_T (total); code lists from https://rplumber.ilo.org/metadata/dic/ (note_indicator, note_source, source). 'Last update' 29/11/2026 in the ILOSTAT table of contents",
+  "values": [
+   {
+    "quantity": "United Kingdom, median monthly earnings of employees, 2025",
+    "value": 2708.333,
+    "unit": "British pound (GBP) per month",
+    "note": "LFS - Labour Force Survey (BA:666)"
+   },
+   {
+    "quantity": "United States, median monthly earnings of employees, 2025",
+    "value": 4480.666,
+    "unit": "United States dollar (USD) per month",
+    "note": "LFS - Current Population Survey (BA:453)"
+   },
+   {
+    "quantity": "Indonesia, median monthly earnings of employees, 2024",
+    "value": 2302539.127,
+    "unit": "Indonesian rupiah (IDR) per month",
+    "note": "LFS - National Labour Force Survey (BA:510)"
+   },
+   {
+    "quantity": "Brazil, median monthly earnings of employees, 2025",
+    "value": 2200.0,
+    "unit": "Real (BRL) per month",
+    "note": "HS - Continuous National Household Sample Survey (BX:6355)"
+   },
+   {
+    "quantity": "India, median monthly earnings of employees, 2025",
+    "value": 15000.0,
+    "unit": "Indian rupee (INR) per month",
+    "note": "LFS - Periodic Labour Force Survey (BA:14121)"
+   },
+   {
+    "quantity": "Pakistan, median monthly earnings of employees, 2025",
+    "value": 25980.0,
+    "unit": "Pakistani rupee (PKR) per month",
+    "note": "LFS - Labour Force Survey (BA:538)"
+   },
+   {
+    "quantity": "Mali, median monthly earnings of employees, 2024",
+    "value": 70000.0,
+    "unit": "West African CFA franc (XOF) per month",
+    "note": "LFS - Continuous Household Employment Survey (BA:219)"
+   },
+   {
+    "quantity": "Burkina Faso, median monthly earnings of employees, 2025",
+    "value": 50000.0,
+    "unit": "West African CFA franc (XOF) per month",
+    "note": "LFS - Labour Force Survey (BA:904)"
+   }
+  ],
+  "definition": "Median of gross monthly earnings of employees. Earnings 'relate to the gross remuneration in cash and in kind paid to employees ... for time worked or work done together with remuneration for time not worked'; they exclude employers' social contributions and severance pay (ILOSTAT indicator description).",
+  "licence": "CC BY 4.0. ILO Rights and permissions (https://www.ilo.org/rights-and-permissions, read 2026-12-17): 'As of 3 May 2023, databases and datasets together with the accompanying referential metadata are covered by the Creative Commons CC BY 4.0 licence.' Credit the ILO (ILOSTAT).",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2024 and 2025 (Pakistan: a non-calendar survey year that ILO files under 2025)",
+  "scope": "Employees (not the self-employed), national coverage",
+  "kind": "measured",
+  "verified": "Downloaded through the public ILO API without an account on 2026-12-17; notes and source codes decoded with the API dictionaries. ilostat.ilo.org itself answered with a robot check (403) and was not used.",
+  "verifiedBy": "file downloaded; values in data/processed/part-08/affordability/working-time.csv",
+  "limitations": [
+   "Sample survey estimates. Repository note: 'ILO-STATISTICS - Micro data processing': ILO computes them from national survey microdata; they may differ from national figures.",
+   "Employees only. Employees are 13 percent of all employed people in Mali (2024) and 16 percent in Burkina Faso (2025), 25 percent in India (ilostat-emp-ste-2026-12); the earnings of the self-employed and of family workers are not in these figures.",
+   "Used for the share of a month's pay and for a units check against GNI per capita."
+  ]
+ },
+ {
+  "id": "ilostat-how-xees-2026-12",
+  "title": "Average weekly hours actually worked per employee by sex, HOW_XEES_SEX_NB_A",
+  "publisher": "International Labour Organization (ILO), ILOSTAT",
+  "url": "https://rplumber.ilo.org/data/indicator/?id=HOW_XEES_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+  "published": "2026-11-29",
+  "retrieved": "2026-12-17",
+  "locator": "Dataset HOW_XEES_SEX_NB_A, sex = SEX_T (total); code lists from https://rplumber.ilo.org/metadata/dic/ (note_indicator, note_source, source). 'Last update' 29/11/2026 in the ILOSTAT table of contents",
+  "values": [
+   {
+    "quantity": "United Kingdom, mean weekly hours actually worked per employee, 2025",
+    "value": 35.08,
+    "unit": "hours per week",
+    "note": "LFS - Labour Force Survey (BA:666)"
+   },
+   {
+    "quantity": "United States, mean weekly hours actually worked per employee, 2025",
+    "value": 37.75,
+    "unit": "hours per week",
+    "note": "LFS - Current Population Survey (BA:453)"
+   },
+   {
+    "quantity": "Indonesia, mean weekly hours actually worked per employee, 2024",
+    "value": 41.63,
+    "unit": "hours per week",
+    "note": "LFS - National Labour Force Survey (BA:510)"
+   },
+   {
+    "quantity": "Brazil, mean weekly hours actually worked per employee, 2025",
+    "value": 39.36,
+    "unit": "hours per week",
+    "note": "HS - Continuous National Household Sample Survey (BX:6355)"
+   },
+   {
+    "quantity": "India, mean weekly hours actually worked per employee, 2025",
+    "value": 56.19,
+    "unit": "hours per week",
+    "note": "LFS - Periodic Labour Force Survey (BA:14121)"
+   },
+   {
+    "quantity": "Pakistan, mean weekly hours actually worked per employee, 2025",
+    "value": 48.86,
+    "unit": "hours per week",
+    "note": "LFS - Labour Force Survey (BA:538)"
+   },
+   {
+    "quantity": "Mali, mean weekly hours actually worked per employee, 2024",
+    "value": 43.56,
+    "unit": "hours per week",
+    "note": "LFS - Continuous Household Employment Survey (BA:219)"
+   },
+   {
+    "quantity": "Burkina Faso, mean weekly hours actually worked per employee, 2025",
+    "value": 52.3,
+    "unit": "hours per week",
+    "note": "LFS - Labour Force Survey (BA:904)"
+   }
+  ],
+  "definition": "Hours actually worked in the main job, per employee, per week (13th ICLS based series).",
+  "licence": "CC BY 4.0. ILO Rights and permissions (https://www.ilo.org/rights-and-permissions, read 2026-12-17): 'As of 3 May 2023, databases and datasets together with the accompanying referential metadata are covered by the Creative Commons CC BY 4.0 licence.' Credit the ILO (ILOSTAT).",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2024 and 2025 (Pakistan: a non-calendar survey year that ILO files under 2025)",
+  "scope": "Employees (not the self-employed), national coverage",
+  "kind": "measured",
+  "verified": "Downloaded through the public ILO API without an account on 2026-12-17; notes and source codes decoded with the API dictionaries. ilostat.ilo.org itself answered with a robot check (403) and was not used.",
+  "verifiedBy": "file downloaded; values in data/processed/part-08/affordability/working-time.csv",
+  "limitations": [
+   "Sample survey estimates. Repository note: 'ILO-STATISTICS - Micro data processing': ILO computes them from national survey microdata; they may differ from national figures.",
+   "Employees only. Employees are 13 percent of all employed people in Mali (2024) and 16 percent in Burkina Faso (2025), 25 percent in India (ilostat-emp-ste-2026-12); the earnings of the self-employed and of family workers are not in these figures.",
+   "Mean, not median; used only to express working time as a share of a working week."
+  ]
+ },
+ {
+  "id": "ilostat-emp-ste-2026-12",
+  "title": "Employment by sex and status in employment (thousands), EMP_TEMP_SEX_STE_NB_A",
+  "publisher": "International Labour Organization (ILO), ILOSTAT",
+  "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_STE_NB_A&format=.csv&timefrom=2018&sex=SEX_T&type=code",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "classif1 STE_AGGREGATE_EES (employees) and STE_AGGREGATE_TOTAL, sex SEX_T, same survey and year as the earnings",
+  "values": [
+   {
+    "quantity": "United Kingdom, employees as a share of all employed persons, 2025",
+    "value": 86.8,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "United States, employees as a share of all employed persons, 2025",
+    "value": 94.0,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "Indonesia, employees as a share of all employed persons, 2024",
+    "value": 47.0,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "Brazil, employees as a share of all employed persons, 2025",
+    "value": 69.4,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "India, employees as a share of all employed persons, 2025",
+    "value": 25.3,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "Pakistan, employees as a share of all employed persons, 2025",
+    "value": 42.5,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "Mali, employees as a share of all employed persons, 2024",
+    "value": 13.2,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   },
+   {
+    "quantity": "Burkina Faso, employees as a share of all employed persons, 2025",
+    "value": 15.5,
+    "unit": "percent",
+    "note": "Calculated: employees / total employment"
+   }
+  ],
+  "definition": "Employees (paid employment) against all employed persons, including own-account workers, employers and contributing family workers.",
+  "licence": "CC BY 4.0. ILO Rights and permissions (https://www.ilo.org/rights-and-permissions, read 2026-12-17): 'As of 3 May 2023, databases and datasets together with the accompanying referential metadata are covered by the Creative Commons CC BY 4.0 licence.' Credit the ILO (ILOSTAT).",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2024 and 2025",
+  "scope": "Employed persons, national",
+  "kind": "measured",
+  "verified": "Downloaded through the ILO API on 2026-12-17; share calculated in scripts/part-08/prepare_affordability.py.",
+  "verifiedBy": "file downloaded",
+  "limitations": [
+   "Shows how many workers the earnings figures describe; it is not used in the working-time result."
+  ]
+ },
+ {
+  "id": "worldbank-income-fy2027",
+  "title": "World Bank country list with income level (API v2, /country)",
+  "publisher": "World Bank",
+  "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Field incomeLevel of each economy",
+  "values": [
+   {
+    "quantity": "United Kingdom: income group",
+    "value": "High-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "United States: income group",
+    "value": "High-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "Indonesia: income group",
+    "value": "Upper-middle-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "Brazil: income group",
+    "value": "Upper-middle-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "India: income group",
+    "value": "Lower-middle-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "Pakistan: income group",
+    "value": "Lower-middle-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "Mali: income group",
+    "value": "Low-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "Burkina Faso: income group",
+    "value": "Low-income",
+    "unit": "World Bank income group",
+    "note": ""
+   },
+   {
+    "quantity": "Highest 2025 GNI per capita (Atlas) among economies the API calls low income",
+    "value": 1150,
+    "unit": "USD",
+    "note": "Rwanda; lowest lower-middle-income is Zambia at 1,200: the groups follow the 2025 GNI"
+   },
+   {
+    "quantity": "Philippines and Viet Nam",
+    "value": "Upper middle income",
+    "unit": "World Bank income group",
+    "note": "Lower middle income in ITU's 2025 file (income groups 2025); moved with their 2025 GNI"
+   }
+  ],
+  "definition": "Income groups by GNI per capita, Atlas method. The API serves the current classification. We take it to be FY2027 (July 2026 release, 2025 GNI): it agrees with the 2025 Atlas GNI of the API, and it differs from the 2025 groups in ITU's file.",
+  "licence": "CC BY 4.0, the default licence for datasets of the World Bank (https://datacatalog.worldbank.org/public-licenses), as recorded for worldbank-population in data/sources/space-people.json. The licence page was not fetched again: World Bank web pages refused our program before.",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "FY2027 (1 July 2026 to 30 June 2027), inferred",
+  "scope": "All economies the World Bank classifies; Taiwan is not among them",
+  "kind": "calculated",
+  "verified": "API read 2026-12-17. The classification page of the World Bank was not opened (it refused our program before). The API does not print the fiscal year; it is inferred as described.",
+  "verifiedBy": "API read",
+  "limitations": [
+   "Türkiye (UMC) has a higher 2025 Atlas GNI (16,300) in the API than Russia (HIC, 15,960); values may have been revised after the July classification. Not relevant to the economies used here."
+  ]
+ },
+ {
+  "id": "worldbank-gni-atlas-2025",
+  "title": "GNI per capita, Atlas method (current US$), NY.GNP.PCAP.CD, World Development Indicators (API)",
+  "publisher": "World Bank",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GNP.PCAP.CD?format=json&per_page=20000&date=2022:2025",
+  "published": "2026-11-11",
+  "retrieved": "2026-12-17",
+  "locator": "Values for 2025; 'lastupdated': '2026-11-11'",
+  "values": [
+   {
+    "quantity": "United Kingdom, GNI per capita (Atlas), 2025",
+    "value": 54550,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "United States, GNI per capita (Atlas), 2025",
+    "value": 88810,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "Indonesia, GNI per capita (Atlas), 2025",
+    "value": 5120,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "Brazil, GNI per capita (Atlas), 2025",
+    "value": 10550,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "India, GNI per capita (Atlas), 2025",
+    "value": 2760,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "Pakistan, GNI per capita (Atlas), 2025",
+    "value": 1500,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "Mali, GNI per capita (Atlas), 2025",
+    "value": 1120,
+    "unit": "current USD per year",
+    "note": ""
+   },
+   {
+    "quantity": "Burkina Faso, GNI per capita (Atlas), 2025",
+    "value": 980,
+    "unit": "current USD per year",
+    "note": ""
+   }
+  ],
+  "definition": "Gross national income in USD converted with the World Bank Atlas method (three-year average of exchange rates, adjusted for inflation), divided by mid-year population.",
+  "licence": "CC BY 4.0, the default licence for datasets of the World Bank (https://datacatalog.worldbank.org/public-licenses), as recorded for worldbank-population in data/sources/space-people.json. The licence page was not fetched again: World Bank web pages refused our program before.",
+  "license": "CC BY 4.0",
+  "redistributable": true,
+  "period": "2025",
+  "scope": "Economies",
+  "kind": "estimated",
+  "verified": "API read 2026-12-17.",
+  "verifiedBy": "API read",
+  "limitations": [
+   "An average over the whole population, children included. Not a wage and not a household income.",
+   "ITU divides by GNI per capita in local currency (not Atlas USD) when the price is in local currency."
+  ]
+ }
+]

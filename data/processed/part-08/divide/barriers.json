@@ -1,0 +1,233 @@
+[
+ {
+  "concept": "infrastructure",
+  "id": "beyond-mobile-broadband",
+  "statement": "People who live beyond the reach of a 3G-or-better mobile signal",
+  "value": 282.0,
+  "unit": "million people",
+  "year": 2026,
+  "measures": "Residents outside the predicted signal footprint of the best operator, by where they live. Not land area, not signal quality indoors.",
+  "kind": "estimated",
+  "source": "itu-aggregates-nov-2026-coverage; itu-ff2026-coverage (\"approximately 282 million\")"
+ },
+ {
+  "concept": "infrastructure",
+  "id": "beyond-mobile-broadband-africa-share",
+  "statement": "Share of those beyond mobile broadband who live in Africa (ITU region)",
+  "value": 52.4,
+  "unit": "percent",
+  "year": 2026,
+  "measures": "Calculated from ITU's regional and world estimates. ITU writes 'just over half'.",
+  "kind": "calculated",
+  "source": "itu-aggregates-nov-2026-coverage; itu-ff2026-coverage"
+ },
+ {
+  "concept": "infrastructure",
+  "id": "rural-3g-coverage",
+  "statement": "Population with 3G or better: urban and rural",
+  "value": "100.0 / 91.9",
+  "unit": "percent",
+  "year": 2026,
+  "measures": "Rural coverage is not measured: ITU subtracts the urban population from the covered population, assuming that towns are covered.",
+  "kind": "modelled",
+  "source": "itu-aggregates-nov-2026-coverage; itu-ff2026-coverage"
+ },
+ {
+  "concept": "infrastructure",
+  "id": "rural-without-mobile-broadband",
+  "statement": "Rural population without 3G or better: LDCs 19 %, LLDCs 13 %, SIDS 34 %",
+  "value": "19 / 13 / 34",
+  "unit": "percent of the rural population",
+  "year": 2026,
+  "measures": "As above; geographic isolation shows here, not in a separate statistic.",
+  "kind": "modelled",
+  "source": "itu-ff2026-coverage"
+ },
+ {
+  "concept": "infrastructure",
+  "id": "beyond-4g",
+  "statement": "People who live beyond the reach of 4G",
+  "value": 498.1,
+  "unit": "million people",
+  "year": 2026,
+  "measures": "Same definition, 4G/LTE or better. Low-income economies: 4G reaches 68 percent.",
+  "kind": "estimated",
+  "source": "itu-aggregates-nov-2026-coverage"
+ },
+ {
+  "concept": "geography",
+  "id": "urban-rural-use",
+  "statement": "Internet users in cities and towns / in rural areas",
+  "value": "82.3 / 63.0",
+  "unit": "percent of the population",
+  "year": 2026,
+  "measures": "Used the Internet in the last three months. Low-income economies: 41 urban, 17 rural.",
+  "kind": "estimated",
+  "source": "itu-ff2026-internet-use"
+ },
+ {
+  "concept": "affordability",
+  "id": "mobile-broadband-price-income",
+  "statement": "Median price of 5 GB of mobile data a month, share of monthly GNI per capita: world 1.2, low-income economies 8.0, high-income 0.4",
+  "value": "1.2 / 8.0 / 0.4",
+  "unit": "percent of GNI per capita",
+  "year": 2026,
+  "measures": "The cheapest published plan of the largest operator. GNI per capita is an average, not the income of the poor. Target: 2 percent.",
+  "kind": "published-offer",
+  "source": "itu-ff2026-affordability"
+ },
+ {
+  "concept": "affordability",
+  "id": "fixed-broadband-price-low-income",
+  "statement": "A fixed broadband plan costs more than one quarter of average income in a low-income economy",
+  "value": 25.3,
+  "unit": "percent of GNI per capita",
+  "year": 2026,
+  "measures": "Median, 5 GB fixed basket.",
+  "kind": "published-offer",
+  "source": "itu-ff2026-affordability"
+ },
+ {
+  "concept": "devices",
+  "id": "handset-poorest-20",
+  "statement": "An entry-level internet-enabled handset costs the poorest 20 percent in low- and middle-income countries 44 percent of their average monthly income; 76 percent in Sub-Saharan Africa",
+  "value": "44 / 76",
+  "unit": "percent of monthly income",
+  "year": "end of 2025",
+  "measures": "GSMA's affordability analysis of the cheapest handset against the income of the poorest fifth. Not a survey of what people paid.",
+  "kind": "calculated",
+  "source": "gsma-somic-2026-developingtelecoms; gsma-somic-2026-techtrends"
+ },
+ {
+  "concept": "devices",
+  "id": "handset-average",
+  "statement": "Entry-level handset: 16 percent of average monthly income in low- and middle-income countries, 48 percent for the poorest 20 percent",
+  "value": "16 / 48",
+  "unit": "percent of monthly income",
+  "year": 2024,
+  "measures": "Previous edition, for comparison.",
+  "kind": "calculated",
+  "source": "gsma-somic-2025-press"
+ },
+ {
+  "concept": "devices",
+  "id": "phone-ownership",
+  "statement": "People aged 10 and over who own a mobile phone: world 84 percent, low-income economies 57 percent",
+  "value": "84 / 57",
+  "unit": "percent of people aged 10+",
+  "year": 2026,
+  "measures": "Any mobile phone, not necessarily a smartphone. Only 56 economies reported survey data since 2023; the rest is modelled.",
+  "kind": "estimated",
+  "source": "itu-ff2026-skills-ownership"
+ },
+ {
+  "concept": "devices",
+  "id": "cost-main-reason-no-phone",
+  "statement": "Cost is the main reason for not having a mobile phone, cited by 68 percent of adults in low-income countries",
+  "value": 68,
+  "unit": "percent",
+  "year": 2024,
+  "measures": "World Bank Global Findex survey, quoted by ITU. ITU's sentence does not say whether the base is all adults or adults without a phone; most likely the latter.",
+  "kind": "measured",
+  "source": "itu-gcr-2025-ch2"
+ },
+ {
+  "concept": "electricity",
+  "id": "without-electricity",
+  "statement": "People without access to electricity",
+  "value": 655,
+  "unit": "million people",
+  "year": 2024,
+  "measures": "Household access to electricity (SDG 7.1.1). A person without it may still charge a phone elsewhere; it is not a count of people offline.",
+  "kind": "estimated",
+  "source": "tracking-sdg7-2026-seforall; worldbank-pr-sdg7-2026"
+ },
+ {
+  "concept": "electricity",
+  "id": "electricity-urban-rural",
+  "statement": "Access to electricity, urban / rural",
+  "value": "97.8 / 84.9",
+  "unit": "percent of the population",
+  "year": 2024,
+  "measures": "World values of SDG 7.1.1, World Bank WDI (release of 2026-11-11). The UN SDG database gives 97.8 / 84.5 for the same year (its own world aggregate).",
+  "kind": "estimated",
+  "source": "worldbank-wdi-electricity-2024"
+ },
+ {
+  "concept": "digital-skills",
+  "id": "survey-reasons",
+  "statement": "In household surveys, the reasons given most consistently for not using the Internet are: no need, lack of skills, high cost of service",
+  "value": null,
+  "unit": null,
+  "year": "2025 report",
+  "measures": "ITU's reading of national household surveys; no global percentages.",
+  "kind": "measured",
+  "source": "itu-gcr-2025-ch2"
+ },
+ {
+  "concept": "digital-skills",
+  "id": "literacy",
+  "statement": "Youth and adults who lack basic literacy skills",
+  "value": 739,
+  "unit": "million people",
+  "year": 2024,
+  "measures": "Reading and writing, not digital skills. Many of them are online, many offline people can read.",
+  "kind": "estimated",
+  "source": "unesco-literacy-2024"
+ },
+ {
+  "concept": "digital-skills",
+  "id": "digital-skills-data",
+  "statement": "Countries that reported any digital-skills data to ITU since 2023",
+  "value": 73,
+  "unit": "countries",
+  "year": 2026,
+  "measures": "Data gap: there is no global estimate of digital skills. Skills are measured among Internet users, by activities done.",
+  "kind": "measured",
+  "source": "itu-ff2026-skills-ownership"
+ },
+ {
+  "concept": "classroom",
+  "id": "schools-internet",
+  "statement": "Schools with Internet for teaching: primary / lower secondary / upper secondary",
+  "value": "48.0 / 62.0 / 69.7",
+  "unit": "percent of schools",
+  "year": 2024,
+  "measures": "SDG 4.a.1, world aggregate of UNESCO's Institute for Statistics. Share of schools, not of pupils.",
+  "kind": "estimated",
+  "source": "unsd-sdg-database-2026q4"
+ },
+ {
+  "concept": "accessibility",
+  "id": "disability",
+  "statement": "People who experience significant disability",
+  "value": 1300,
+  "unit": "million people (16 percent)",
+  "year": "WHO estimate (2021 base)",
+  "measures": "Not a count of people offline. GSMA finds a disability gap in mobile internet use in 11 of 12 surveyed low- and middle-income countries.",
+  "kind": "estimated",
+  "source": "who-disability-2026; gsma-disability-gap-2026"
+ },
+ {
+  "concept": "relevance-safety",
+  "id": "gsma-barriers",
+  "statement": "GSMA's surveys name awareness, handset affordability, literacy and digital skills, lack of relevant content and safety concerns",
+  "value": null,
+  "unit": null,
+  "year": "2024-2025 surveys",
+  "measures": "Among people in low- and middle-income countries who know of mobile internet but do not use it. Percentages are in the reports, which need an account.",
+  "kind": "measured",
+  "source": "gsma-somic-2025-press; gsma-somic-2026-techtrends"
+ },
+ {
+  "concept": "income",
+  "id": "low-income-online",
+  "statement": "Internet users: high-income economies 93 percent, low-income economies 32 percent",
+  "value": "93.2 / 32.3",
+  "unit": "percent of the population",
+  "year": 2026,
+  "measures": "Used the Internet in the last three months.",
+  "kind": "estimated",
+  "source": "itu-ff2026-internet-use"
+ }
+]

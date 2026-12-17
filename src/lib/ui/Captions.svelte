@@ -1,29 +1,31 @@
 <script lang="ts">
-	import { CHAINS } from '../physics/facts';
-	import { easeInOut } from '../world/math';
 	import { SEQUENCE } from '../tour/sequence';
 	import type { CueKey } from '../i18n/types';
 	import type { Status } from '../engine/experience';
-	import { type LiveFeed, useTranslator } from './context';
+	import { useTranslator } from './context';
 	import { cueParams } from './values';
+	import { DIVIDE_LAYOUT, type Layout } from './layouts';
 
-	const { status, feed, reduced }: { status: Status; feed: LiveFeed; reduced: boolean } = $props();
+	const {
+		status,
+		live
+	}: {
+		status: Status;
+		/** The text of a cue that changes while it is on show (`Layout.live`), as it reads now. */
+		live?: (key: CueKey) => string;
+	} = $props();
 	const t = useTranslator();
 
 	/** Row of the text column each cue sits in, and whether it is a sentence or a figure. */
-	const LAYOUT: Record<CueKey, { row: number; figure?: 'large' | 'medium' }> = {
+	const LAYOUT: Record<CueKey, Layout> = {
 		'traffic.lead': { row: 1 },
 		'traffic.figure': { row: 2, figure: 'large' },
-		'question.figure': { row: 2, figure: 'large' },
-		'question.lead': { row: 3 },
+		'question.lead': { row: 1 },
 		'stack.this': { row: 1 },
 		'stack.need': { row: 1 },
 		'stack.count': { row: 2, figure: 'medium' },
 		'stack.result': { row: 1 },
-		'chain.what': { row: 1 },
-		'chain.fill': { row: 1 },
-		'chain.reach': { row: 1 },
-		'chain.just': { row: 2 },
+		'stack.just': { row: 2 },
 		'multiply.by': { row: 1 },
 		'multiply.year': { row: 2 },
 		'second.figure': { row: 1, figure: 'large' },
@@ -76,16 +78,19 @@
 		'cellular.physical': { row: 1 },
 		'provider.lead': { row: 1 },
 		'internet.single': { row: 1 },
-		'internet.independent': { row: 2 },
+		'internet.independent': { row: 1 },
 		'internet.direct': { row: 1 },
+		'internet.pairs': { row: 1 },
 		'internet.shared': { row: 1 },
-		'internet.information': { row: 1 },
+		'internet.each': { row: 1 },
 		'internet.together': { row: 1 },
 		'coast.cities': { row: 1 },
 		'coast.ocean': { row: 1 },
 		'coast.how': { row: 2 },
 		'crossing.beneath': { row: 1 },
 		'crossing.toucheng': { row: 1 },
+		'crossing.station': { row: 1 },
+		'crossing.chamber': { row: 1 },
 		'descent.deep': { row: 1 },
 		'descent.expect': { row: 1 },
 		'descent.thin': { row: 1 },
@@ -93,10 +98,10 @@
 		'light.inside': { row: 1 },
 		'light.speed': { row: 1 },
 		'light.example': { row: 1 },
-		'light.question': { row: 1 },
-		'light.multiple': { row: 1 },
-		'light.pair': { row: 1 },
-		'light.drives': { row: 1 },
+		'capacity.question': { row: 1 },
+		'capacity.multiple': { row: 1 },
+		'capacity.pair': { row: 1 },
+		'capacity.drives': { row: 1 },
 		'planet.one': { row: 1 },
 		'planet.hundreds': { row: 1 },
 		'planet.length': { row: 1 },
@@ -123,11 +128,6 @@
 		'distance.high': { row: 2 },
 		'distance.matters': { row: 1 },
 		'distance.latency': { row: 1 },
-		'sharing.imagine': { row: 1 },
-		'sharing.fast': { row: 1 },
-		'sharing.until': { row: 2 },
-		'equipment.same': { row: 1 },
-		'equipment.matter': { row: 1 },
 		'adrift.plane': { row: 1 },
 		'adrift.nowhere': { row: 2 },
 		'adrift.coast': { row: 1 },
@@ -147,7 +147,6 @@
 		'dots.navigate': { row: 1 },
 		'dots.watch': { row: 2 },
 		'dots.connect': { row: 3 },
-		'dots.single': { row: 1 },
 		'heights.far': { row: 1 },
 		'heights.closer': { row: 1 },
 		'orbits.speed': { row: 1 },
@@ -163,25 +162,37 @@
 		'owners.thousands': { row: 1 },
 		'owners.who': { row: 2 },
 		'spacecraft.always': { row: 1 },
-		'spacecraft.other': { row: 2 },
+		'spacecraft.other': { row: 1 },
 		'lasers.using': { row: 1 },
 		'paths.two': { row: 1 },
 		'race.which': { row: 1 },
 		'race.glass': { row: 1 },
 		'race.longer': { row: 1 },
-		'race.physics': { row: 1 },
-		'race.more': { row: 2 },
+		'race.real': { row: 2 },
+		'race.answer': { row: 1 },
+		'race.physics': { row: 2 },
+		'race.more': { row: 3 },
 		'both.question': { row: 1 },
 		'both.reach': { row: 1 },
 		'both.carry': { row: 1 },
 		'both.share': { row: 1 },
 		'both.count': { row: 1 },
-		'both.requests': { row: 2 },
+		'both.requests': { row: 1 },
 		'message.both': { row: 1 },
 		'offline.continents': { row: 1 },
 		'offline.oceans': { row: 2 },
 		'offline.sky': { row: 3 },
-		'offline.question': { row: 1 }
+		'offline.question': { row: 1 },
+		// Part 08, one file for each scene in `layouts/`.
+		...DIVIDE_LAYOUT
+	};
+
+	/** A text with its figure set apart: what comes before `[[`, the figure, and what follows `]]`. */
+	const parts = (text: string) => {
+		// A number stays on the line of the word that counts it: "about 2 billion", never "2 / billion".
+		text = text.replace(/(\d) (?=\p{L})/gu, '$1\u00a0');
+		const [, before = '', large = '', after = ''] = /^(.*?)\[\[(.*?)\]\](.*)$/s.exec(text) ?? [];
+		return { before, large, after };
 	};
 
 	const shown = $derived(new Set(status.mode === 'tour' ? status.cues.split(' ') : []));
@@ -192,62 +203,67 @@
 			const key = cue.id as CueKey;
 			const { params, count } = cueParams(t, key);
 			const text = t.cue(key, params, count);
-			const [, before = '', large = '', after = ''] = /^(.*?)\[\[(.*?)\]\](.*)$/s.exec(text) ?? [];
-			return { key, text, before, large, after, ...LAYOUT[key] };
+			return { key, text, ...parts(text), ...LAYOUT[key] };
 		})
 	}));
+	// Said once as they appear; the numbers that keep running are not read out again and again.
 	const spoken = $derived(
 		steps[status.index]?.cues
 			.filter((c) => shown.has(c.key))
-			.map((c) => c.text.replace(/\[\[|\]\]/g, ''))
+			.map((c) => (c.live && live ? live(c.key) : c.text).replace(/\[\[|\]\]/g, ''))
 			.join(' ') ?? ''
 	);
+
+	/** What the changing cues on show read now, written some times a second. */
+	let running: Partial<Record<CueKey, ReturnType<typeof parts> & { text: string }>> = $state({});
+	$effect(() => {
+		const keys = live ? (steps[status.index]?.cues.filter((c) => c.live && shown.has(c.key)) ?? []) : [];
+		if (!live || !keys.length) return;
+		const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const write = () => {
+			const next: typeof running = {};
+			for (const { key } of keys) {
+				const text = live(key);
+				next[key] = { text, ...parts(text) };
+			}
+			running = next;
+		};
+		let timer = 0;
+		const run = () => {
+			clearInterval(timer);
+			if (document.hidden) return;
+			write();
+			timer = window.setInterval(write, quiet ? 1000 : 1000 / 12);
+		};
+		run();
+		document.addEventListener('visibilitychange', run);
+		return () => {
+			clearInterval(timer);
+			document.removeEventListener('visibilitychange', run);
+		};
+	});
 	const scene = $derived(
 		status.mode === 'tour' && steps[status.index]
 			? t.scene(steps[status.index]!.id as Parameters<typeof t.scene>[0])
 			: ''
-	);
-
-	// The figure of the first step turns into the one of the second: 9.2 falls to 1.
-	let morph: HTMLElement | undefined = $state();
-	let unit: HTMLElement | undefined = $state();
-	const question = SEQUENCE.findIndex((s) => s.id === 'question');
-	$effect(() =>
-		feed.read((live) => {
-			if (!morph || !unit || status.index !== question) return;
-			const k = reduced ? 1 : easeInOut((live.time - 0.5) / 1.6);
-			const value = CHAINS + (1 - CHAINS) * k;
-			const text = k >= 1 ? t.format.decimal(1) : t.format.number(value, 1);
-			if (morph.textContent === text) return;
-			morph.textContent = text;
-			const whole = t.cue('question.figure', { value: text }, k >= 1 ? 1 : value);
-			unit.textContent = whole.slice(whole.indexOf(']]') + 2);
-		})
 	);
 </script>
 
 <div class="captions" aria-hidden="true">
 	{#each steps as step (step.id)}
 		<div class="step" class:current={status.mode === 'tour' && step.index === status.index}>
-			{#if step.id === 'question'}
-				<!-- Holds the space of the sentence above, so the figure stays where it was. -->
-				<p class="line ghost" style:grid-row={1}>{steps[0]!.cues[0]!.text}</p>
-			{/if}
 			{#each step.cues as cue (cue.key)}
+				{@const now = (cue.live && running[cue.key]) || cue}
 				<p
-					class={['line', cue.figure, cue.key === 'question.figure' && 'instant']}
+					class={['line', cue.figure, cue.wrap && 'wrap']}
 					class:on={step.index === status.index && shown.has(cue.key)}
 					data-caption
-					style:grid-row={cue.row}
+					style:grid-row={cue.span ? `${cue.row} / span ${cue.span}` : cue.row}
 				>
-					{#if cue.key === 'question.figure'}
-						<span class="value" bind:this={morph}>{cue.large}</span><span class="unit" bind:this={unit}>
-							{cue.after}
-						</span>
-					{:else if cue.large}
-						{cue.before}<span class="value">{cue.large}</span><span class="unit">{cue.after}</span>
+					{#if now.large}
+						{now.before}<span class="value">{now.large}</span><span class="unit">{now.after}</span>
 					{:else}
-						{cue.text}
+						{now.text}
 					{/if}
 				</p>
 			{/each}
@@ -262,7 +278,7 @@
 		position: absolute;
 		top: clamp(112px, 23vh, 260px);
 		inset-inline-start: var(--edge-l);
-		width: min(400px, 34vw);
+		width: min(max(400px, 27.8vw), 34vw, 540px);
 		pointer-events: none;
 	}
 	.step {
@@ -280,7 +296,7 @@
 	.line {
 		grid-column: 1;
 		margin: 0;
-		font: 400 clamp(26px, 2.35vw, 38px) / 1.16 var(--serif);
+		font: 400 clamp(26px, 2.35vw, 45px) / 1.16 var(--serif);
 		letter-spacing: -0.008em;
 		text-wrap: balance;
 		opacity: 0;
@@ -306,30 +322,38 @@
 	.line[style*='grid-row: 1'] {
 		margin-top: 0;
 	}
-	.ghost {
-		visibility: hidden;
-	}
-	.instant {
-		transition: none;
-	}
 	.large,
 	.medium {
 		white-space: nowrap;
 		margin-top: 0.1em;
 	}
 	.large .value {
-		font-size: clamp(92px, 9.4vw, 168px);
+		font-size: clamp(92px, 9.4vw, 180px);
 		line-height: 0.92;
 		letter-spacing: -0.035em;
 	}
 	.medium .value {
-		font-size: clamp(44px, 4vw, 66px);
+		font-size: clamp(44px, 4vw, 77px);
 		line-height: 1;
 		letter-spacing: -0.02em;
 		color: var(--data);
 	}
 	.large .unit {
 		margin-inline-start: 0.14em;
+	}
+	.wrap {
+		white-space: normal;
+		text-wrap: balance;
+	}
+	.title {
+		margin-top: 0;
+	}
+	.title .value {
+		display: block;
+		font-size: clamp(56px, 5.6vw, 108px);
+		line-height: 0.98;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
 	}
 
 	@media (max-aspect-ratio: 95/100) {
@@ -348,6 +372,9 @@
 		.medium .value {
 			font-size: clamp(42px, 11vw, 76px);
 		}
+		.title .value {
+			font-size: clamp(50px, 13.5vw, 96px);
+		}
 	}
 	@media (max-height: 480px) and (min-aspect-ratio: 95/100) {
 		.captions {
@@ -362,6 +389,9 @@
 		}
 		.medium .value {
 			font-size: 34px;
+		}
+		.title .value {
+			font-size: 46px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

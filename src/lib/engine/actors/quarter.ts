@@ -9,6 +9,7 @@
  */
 import {
 	Color,
+	Frustum,
 	Group,
 	InstancedBufferAttribute,
 	InstancedMesh,
@@ -20,6 +21,7 @@ import {
 	Quaternion,
 	type Scene,
 	ShaderMaterial,
+	Sphere,
 	Vector3
 } from 'three';
 import cellLayout from '../../travel/layout/cell.json';
@@ -28,8 +30,9 @@ import homeLayout from '../../travel/layout/home.json';
 import streetLayout from '../../travel/layout/street.json';
 import { houses, type Placed, treesAround } from '../../travel/city';
 import { QUARTER } from '../../travel/place';
+import { isLink } from '../../travel/routes';
 import type { Travel } from '../../travel/state';
-import { DEG, lerp, smoothstep } from '../../world/math';
+import { DEG, lerp, loglerp, smoothstep } from '../../world/math';
 import { sightline } from '../../world/layout';
 import type { Model } from '../models';
 import type { TierSpec } from '../quality';
@@ -38,6 +41,7 @@ import type { View } from '../view';
 import { Assembly, type Copy, type Thing } from './assembly';
 import { type Cut, cutAt, type Cuts, dissolvingDepth, DISSOLVE } from './cutaway';
 import { PhoneScreen } from './screen';
+import { TRAIN_TRIANGLES } from './waves';
 
 export type PackageId = 'home' | 'devices' | 'street' | 'city' | 'cell' | 'exchange';
 
@@ -141,24 +145,74 @@ const INSIDE: Partial<Record<PackageId, RegExp>> = {
 type Tier = 'low' | 'medium' | 'high';
 type Sizes = readonly [number, number];
 /** Pixels across from which a thing is drawn in full and in its middle version. */
-const FINE: Record<Tier, Sizes> = { high: [240, 60], medium: [420, 110], low: [1100, 320] };
+const FINE: Record<Tier, Sizes> = { high: [240, 60], medium: [460, 130], low: [1100, 320] };
 /** The devices are what the close views are about. */
 const FINE_DEVICES: Record<Tier, Sizes> = { high: [200, 60], medium: [260, 110], low: [340, 160] };
 /** There are many houses, and most of what they have to show is in their middle version. */
-const FINE_CITY: Record<Tier, Sizes> = { high: [430, 120], medium: [1100, 230], low: [6000, 620] };
+const FINE_CITY: Record<Tier, Sizes> = { high: [430, 120], medium: [1100, 300], low: [6000, 620] };
 /** How far the model goes before it fades and is gone, in metres from its middle. */
 const RIM: Record<Tier, Sizes> = { high: [540, 880], medium: [480, 760], low: [300, 490] };
+/** From high above the whole model is in the picture; further out it has gaps, so it ends before them. */
+const EDGE_ALOFT = 475;
+/** There the edge is a line, and the model is clear up to this part of it. */
+const CLEAR_ALOFT = 0.82;
+/** The other cables in the open hall are yellow and green, and step back behind the one of the signal. */
+const MUTED = 0.8;
 /** Half the size of a device, in metres. */
 const DEVICE = 0.2;
+/** Metres from which on only a strong machine draws the shadows of the model, and where they begin to go. */
+const SHADE_ENDS = [900, 600] as const;
 /** Things smaller than this many pixels are left out. */
-const SMALLEST: Record<Tier, number> = { high: 1.6, medium: 2.4, low: 5 };
+const SMALLEST: Record<Tier, number> = { high: 1.6, medium: 3, low: 5 };
+/**
+ * Triangles of everything else in the picture on a weak machine: the globe near the ground, with
+ * the maps from some hundred metres on, and with all their streets higher up, each with the
+ * distances between which that comes; and the lines of the signal. The waves come on top.
+ */
+export const BESIDE = {
+	ground: 30_500,
+	maps: { triangles: 58_000, from: [560, 760] },
+	streets: { triangles: 82_000, from: [1500, 2800] },
+	lines: 8_200
+} as const;
+/** At most so much larger than usual must a thing be to be drawn as finely, to stay within the budget. */
+const STRICTEST = 8;
+/** How soon a package becomes simpler for that, as a power: the city first, the devices last. */
+const YIELDS: Record<PackageId, number> = {
+	city: 2,
+	street: 1,
+	cell: 1,
+	home: 1,
+	exchange: 1,
+	devices: 0.5
+};
+
+interface Amount {
+	value: number;
+}
+
+interface Item {
+	readonly thing: Thing;
+	readonly cut: Cut | null;
+	readonly inside: boolean;
+	readonly opening: Opening;
+	/** Pixels across at the moment, or −1 if it is not to be drawn at all. */
+	size: number;
+	/** It is in the picture, and not beside it. */
+	seen: boolean;
+}
 
 interface Package {
 	id: PackageId;
 	assembly: Assembly;
-	items: { thing: Thing; cut: Cut | null; inside: boolean; opening: Opening }[];
+	items: Item[];
+	sizes: Sizes;
+	/** Everything in its simplest version, because nobody can make out more. */
+	plain: boolean;
 	/** How far it steps back when the surroundings do. */
-	haze: { value: number };
+	haze: Amount;
+	/** How far its vivid colours are taken back. */
+	muted: Amount;
 }
 
 /** How much each package gives way to what the scene is about. */
@@ -179,6 +233,11 @@ export class Quarter {
 	readonly #shared = paperUniforms();
 	/** Metres in one unit of the scene. */
 	readonly #unit = { value: 1 };
+	/** From high above the model stands on a map, not on paper, and dissolves instead of turning pale. */
+	readonly #aloft = { value: 0 };
+	readonly #frustum = new Frustum();
+	readonly #toScreen = new Matrix4();
+	readonly #ball = new Sphere();
 	readonly #turn = new Quaternion();
 	readonly #ground: Mesh<PlaneGeometry, MeshStandardMaterial>;
 	#pools: InstancedMesh<PlaneGeometry, ShaderMaterial> | null = null;
@@ -203,7 +262,7 @@ export class Quarter {
 
 		const soil = new MeshStandardMaterial({ color: '#dedbd1', roughness: 1, transparent: true });
 		this.#ground = new Mesh(new PlaneGeometry(1000, 1000).rotateX(-Math.PI / 2), soil);
-		this.#paper(soil, { value: 0 }, true);
+		this.#paper(soil, { value: 0 }, { value: 0 }, true);
 		this.#ground.position.set(PAPER_MIDDLE.x, -0.06, PAPER_MIDDLE.y);
 		this.#ground.receiveShadow = true;
 		this.#ground.renderOrder = -3;
@@ -231,6 +290,7 @@ export class Quarter {
 		const layout = LAYOUTS[id] ?? {};
 		const opens = cuts ?? layout.cuts ?? {};
 		const haze = { value: 0 };
+		const muted = { value: 0 };
 		const screen = model.get('phone-screen')?.[0];
 		if (screen) {
 			this.#phone = new PhoneScreen(screen.geometry, homeLayout.devices.phone, this.label, this.#shared);
@@ -243,7 +303,7 @@ export class Quarter {
 			own.envMap = this.#scene.environment;
 			own.envMapIntensity = 0.82;
 			own.envMapRotation.setFromQuaternion(this.#turn);
-			this.#paper(own, haze, false);
+			this.#paper(own, haze, muted, false);
 			return own;
 		};
 		const places = copies ?? (id === 'city' ? cityCopies(rest) : copiesOf(rest, layout.places));
@@ -257,11 +317,16 @@ export class Quarter {
 			id,
 			assembly,
 			haze,
+			muted,
+			sizes: FINE.high,
+			plain: false,
 			items: assembly.things.map((thing) => ({
 				thing,
 				cut: trenchCut(thing.name) ?? opens[thing.name] ?? null,
 				opening: id === 'street' && WEST.test(thing.name) ? 'trench' : OPENING[id],
-				inside: INSIDE[id]?.test(thing.name) ?? false
+				inside: INSIDE[id]?.test(thing.name) ?? false,
+				size: -1,
+				seen: false
 			}))
 		});
 	}
@@ -325,10 +390,15 @@ export class Quarter {
 	}
 
 	/** Lets a material fade into the paper; things also dissolve, the ground becomes clear. */
-	#paper(material: MeshStandardMaterial, haze: { value: number }, ground: boolean): void {
+	#paper(material: MeshStandardMaterial, haze: Amount, muted: Amount, ground: boolean): void {
 		const glass = !ground && material.transparent;
 		material.onBeforeCompile = (shader) => {
-			Object.assign(shader.uniforms, this.#shared, { uHaze: haze, uUnit: this.#unit });
+			Object.assign(shader.uniforms, this.#shared, {
+				uHaze: haze,
+				uMuted: muted,
+				uUnit: this.#unit,
+				uAloft: this.#aloft
+			});
 			shader.vertexShader = shader.vertexShader
 				.replace('#include <common>', '#include <common>\nvarying vec3 vPlace;')
 				.replace(
@@ -344,7 +414,7 @@ export class Quarter {
 			shader.fragmentShader = shader.fragmentShader
 				.replace(
 					'#include <common>',
-					`#include <common>\nvarying vec3 vPlace;\nuniform float uHaze, uUnit;\n${PAPER}\n${DISSOLVE}`
+					`#include <common>\nvarying vec3 vPlace;\nuniform float uHaze, uMuted, uUnit, uAloft;\n${PAPER}\n${DISSOLVE}`
 				)
 				.replace(
 					'#include <clipping_planes_fragment>',
@@ -352,10 +422,14 @@ export class Quarter {
 						? `float gone = inPaper();
 							if (gone > 0.995 ${HOLES}) discard;`
 						: /* glsl */ `
-							float gone = inPaper();
+							// First the edge dissolves where it is paper already, then the rest takes its colours back.
+							float pale = 1.0 - smoothstep(0.5, 1.0, uAloft);
+							float left = (1.0 - beyondRim() * smoothstep(0.0, 0.5, uAloft)) * mix(uPresence, smoothstep(0.0, 0.3, uPresence), pale);
+							float gone = mix(behindText(), inPaper(), pale);
 							#ifdef USE_COLOR_ALPHA
-								if (dissolved(min(vColor.a, smoothstep(0.0, 0.3, uPresence)))) discard;
-							#endif`
+								left = min(left, vColor.a);
+							#endif
+							if (dissolved(left)) discard;`
 				)
 				.replace(
 					'#include <dithering_fragment>',
@@ -363,6 +437,10 @@ export class Quarter {
 						? `#include <dithering_fragment>
 							gl_FragColor.a *= 1.0 - gone;`
 						: /* glsl */ `#include <dithering_fragment>
+							vec3 tone = gl_FragColor.rgb;
+							float vivid = max(tone.r, max(tone.g, tone.b)) - min(tone.r, min(tone.g, tone.b));
+							vec3 muted = mix(vec3(dot(tone, vec3(0.3, 0.59, 0.11))), vec3(0.8), 0.3);
+							gl_FragColor.rgb = mix(tone, muted, uMuted * smoothstep(0.06, 0.24, vivid));
 							gl_FragColor.rgb = mix(gl_FragColor.rgb, sRGBTransferOETF(vec4(uPaper, 1.0)).rgb,
 								1.0 - (1.0 - gone) * (1.0 - uHaze));
 							${glass ? '// A pane is not noticed on the way through it.\ngl_FragColor.a *= smoothstep(0.1, 1.5, length(vViewPosition) * uUnit);' : ''}`
@@ -386,54 +464,124 @@ export class Quarter {
 		// Where the map takes over a weak machine has both to draw, and lets go of the edge first.
 		const near = low * (tier === 'low' ? lerp(1, 0.5, smoothstep(600, 1150, view.dist)) : 1);
 		const [clear, gone] = RIM[tier];
-		const rim = this.#shared.uRim.value.set(clear * near, gone * near);
-		const perPixel = view.metresPerPixel(1);
+		const aloft = smoothstep(700, 1300, view.dist);
+		const edge = Math.min(gone * near, EDGE_ALOFT);
+		const rim = this.#shared.uRim.value.set(
+			lerp(clear * near, CLEAR_ALOFT * edge, aloft),
+			lerp(gone * near, edge, aloft)
+		);
+		this.#aloft.value = smoothstep(900, 1600, view.dist);
+		// A large window does not make the machine stronger: there things get larger, but not finer.
+		const large = tier === 'high' ? 1 : Math.max(1, view.height / 900);
+		const perPixel = view.metresPerPixel(1) * large;
 		const indoors = travel.home > 0.002;
-		// In front of the open hall its walls hide whatever stands behind them.
-		const inHall = travel.hall > 0.9 && view.dist < 20;
-		// From the flat hardly anything of the street is seen.
-		const upstairs = tier !== 'high' && view.dist < 20 && travel.ground < 0.01;
-		for (const { id, assembly, items, haze } of this.#packages.values()) {
-			const [fine, middle] = (id === 'city' ? FINE_CITY : id === 'devices' ? FINE_DEVICES : FINE)[tier];
+		for (const pack of this.#packages.values()) {
+			const { id, assembly, items } = pack;
 			assembly.visible = id !== 'devices' || indoors;
-			haze.value = QUIET[id] * travel.quiet;
-			if (id === 'devices' && !indoors) continue;
-			for (const { thing, cut, inside, opening } of items) {
-				const open = travel[opening];
-				if (inside && open <= 0.002) {
-					assembly.show(thing, -1);
-					continue;
-				}
-				if (
-					id === 'city' &&
-					Math.hypot(thing.sphere.center.x - PAPER_MIDDLE.x, thing.sphere.center.z - PAPER_MIDDLE.y) >
-						rim.y + thing.sphere.radius
-				) {
-					assembly.show(thing, -1);
-					continue;
-				}
+			pack.haze.value = QUIET[id] * travel.quiet;
+			if (id === 'exchange') pack.muted.value = MUTED * inHall(travel, view);
+			pack.sizes = (id === 'city' ? FINE_CITY : id === 'devices' ? FINE_DEVICES : FINE)[tier];
+			// In front of the open hall its walls hide whatever stands behind them, and from the flat
+			// hardly anything of the street is seen.
+			pack.plain =
+				view.dist < 20 &&
+				((id === 'city' && travel.hall > 0.9) ||
+					(id === 'street' && tier !== 'high' && travel.ground < 0.01));
+			for (const item of items) {
+				const { thing, cut, inside, opening } = item;
 				const { center, radius } = thing.sphere;
+				const open = travel[opening];
+				const there =
+					(id !== 'devices' || indoors) &&
+					!(inside && open <= 0.002) &&
+					!(cut && cutAt(cut, open, this.#move) < 0.002) &&
+					!(
+						id === 'city' && Math.hypot(center.x - PAPER_MIDDLE.x, center.z - PAPER_MIDDLE.y) > rim.y + radius
+					);
 				const distance = Math.max(center.distanceTo(eye) - radius, view.dist * 0.2);
 				// A lead is long, but what there is to see on it is small.
-				const px = (2 * (id === 'devices' ? Math.min(radius, DEVICE) : radius)) / (perPixel * distance);
-				const level =
-					px < SMALLEST[tier]
-						? -1
-						: (id === 'city' && inHall) || (id === 'street' && upstairs)
-							? 2
-							: px > fine
-								? 0
-								: px > middle
-									? 1
-									: 2;
-				const solid = cut ? cutAt(cut, open, this.#move) : 1;
-				assembly.show(thing, level, solid, cut ? this.#move : null);
+				const width = 2 * (id === 'devices' ? Math.min(radius, DEVICE) : radius);
+				item.size = there ? width / (perPixel * distance) : -1;
+			}
+		}
+		this.#shade = tier === 'high' ? 1 : smoothstep(...SHADE_ENDS, view.dist);
+		const strict = tier === 'low' ? this.#strictness(view, travel) : 1;
+		for (const pack of this.#packages.values()) {
+			for (const mesh of pack.assembly.meshes) mesh.castShadow = this.#shade > 0;
+			for (const item of pack.items) {
+				const { thing, cut, opening } = item;
+				const solid = cut ? cutAt(cut, travel[opening], this.#move) : 1;
+				pack.assembly.show(thing, this.#level(pack, item.size, strict), solid, cut ? this.#move : null);
 			}
 		}
 		if (this.#phone) {
 			this.#phone.mesh.visible = indoors && view.dist < 12;
 			this.#phone.update(travel.phone);
 		}
+	}
+
+	#shade = 1;
+	/** How strong the shadows are that the model casts. */
+	get shade(): number {
+		return this.#shade;
+	}
+
+	/** How finely a thing of this many pixels is drawn; −1 not at all. */
+	#level({ id, sizes, plain }: Package, size: number, strict: number): number {
+		const k = strict === 1 ? 1 : strict ** YIELDS[id];
+		if (size < SMALLEST[this.#tier] * k) return -1;
+		return plain ? 2 : size > sizes[0] * k ? 0 : size > sizes[1] * k ? 1 : 2;
+	}
+
+	/**
+	 * How much stricter than usual the levels of detail have to be, so that the whole picture stays
+	 * within the triangles that a weak machine is given. It follows the camera without a step.
+	 */
+	#strictness(view: View, travel: Travel): number {
+		this.group.updateMatrix();
+		const { projectionMatrix, matrixWorldInverse } = view.near;
+		this.#toScreen.multiplyMatrices(projectionMatrix, matrixWorldInverse).multiply(this.group.matrix);
+		this.#frustum.setFromProjectionMatrix(this.#toScreen);
+		for (const { items } of this.#packages.values())
+			for (const item of items) {
+				item.seen = item.size > 0;
+				if (!item.seen) continue;
+				const ball = this.#ball.copy(item.thing.sphere);
+				// Where a part has been moved to while a wall or the street is open.
+				if (item.cut) {
+					cutAt(item.cut, travel[item.opening], this.#move);
+					ball.center.add(this.#move);
+				}
+				item.seen = this.#frustum.intersectsSphere(ball);
+			}
+		const { ground, maps, streets, lines } = BESIDE;
+		const mapped = lerp(ground, maps.triangles, smoothstep(maps.from[0], maps.from[1], view.dist));
+		const beside = lerp(mapped, streets.triangles, smoothstep(streets.from[0], streets.from[1], view.dist));
+		let budget = this.#spec.triangles - beside;
+		let lined = Math.max(travel.ethernet, travel.wifi, travel.cellular, travel.traffic) > 0.004;
+		for (const { on, glow } of travel.signals) {
+			if (!on || glow <= 0.004) continue;
+			if (isLink(on)) budget -= TRAIN_TRIANGLES;
+			else lined = true;
+		}
+		if (lined) budget -= lines;
+		const fits = (strict: number) => {
+			let left = budget;
+			for (const pack of this.#packages.values())
+				for (const { thing, size, seen } of pack.items) {
+					const level = seen ? this.#level(pack, size, strict) : -1;
+					if (level >= 0) left -= thing.triangles[level]!;
+				}
+			return left >= 0;
+		};
+		if (fits(1)) return 1;
+		let [loose, strict] = [1, STRICTEST];
+		for (let i = 0; i < 7; i++) {
+			const k = loglerp(loose, strict, 0.5);
+			if (fits(k)) strict = k;
+			else loose = k;
+		}
+		return strict;
 	}
 
 	get #tier(): Tier {
@@ -466,6 +614,10 @@ export class Quarter {
 		this.#phone?.dispose();
 	}
 }
+
+/** How far the camera is in the open hall of the exchange, where the equipment is what there is to see. */
+export const inHall = (travel: Travel, view: View): number =>
+	smoothstep(0.85, 1, travel.hall) * (1 - smoothstep(22, 40, view.dist));
 
 /** The ground is left out where the street has its own, and where it is dug up. */
 const HOLES = (() => {

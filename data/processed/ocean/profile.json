@@ -1,104 +1,163 @@
 {
-	"what": "Sea floor below the generalized course of the Pacific Light Cable Network. Kilometers from the waterline, depths in meters.",
+	"what": "Sea floor below the computed course of the Pacific Light Cable Network. Kilometers from the waterline, depths in meters.",
 	"features": [
 		{
 			"name": "Okinawa Trough",
-			"km": 697.5,
-			"lat": 26.23,
-			"lon": 128.58,
-			"deepest": 2644,
-			"note": "back-arc basin behind the Ryukyu Arc"
+			"km": 325.5,
+			"lat": 25.51,
+			"lon": 124.99,
+			"deepest": 2114,
+			"note": "back-arc basin behind the Nansei-Shoto Ridge"
 		},
 		{
-			"name": "Rise over the Ryukyu Arc (Nansei-Shoto Ridge)",
-			"km": 714.3,
-			"lat": 26.31,
-			"lon": 128.72,
-			"shallowest": 2375,
-			"note": "between Amami and the Tokara Islands"
+			"name": "Nansei-Shoto Ridge (Ryukyu Arc)",
+			"km": 492.8,
+			"lat": 25.78,
+			"lon": 126.63,
+			"shallowest": 235,
+			"note": "between Miyako and Okinawa"
 		},
 		{
-			"name": "Foot of the Kyushu-Palau Ridge",
-			"km": 1256.5,
-			"lat": 29.45,
-			"lon": 132.95,
-			"deepest": 4299,
-			"note": "where the course passes between the northern end of the Nansei-Shoto (Ryukyu) Trench and the western end of the Nankai Trough; no deep trench at this place"
-		},
-		{
-			"name": "Izu Arc",
-			"km": 2088.8,
-			"lat": 33.77,
-			"lon": 140.13,
-			"shallowest": 320,
-			"note": "among the Izu Islands"
-		},
-		{
-			"name": "Japan Trench, southern end",
-			"km": 2305.0,
-			"lat": 34.82,
-			"lon": 142.11,
-			"deepest": 8678,
-			"note": "deepest part of the course"
-		},
-		{
-			"name": "Emperor Seamount Chain, beside Suiko Guyot",
-			"km": 4934.0,
-			"lat": 44.23,
-			"lon": 170.44,
-			"shallowest": 1794,
-			"note": "a cable would go round it; the course is generalized"
-		},
-		{
-			"name": "Emperor Trough",
-			"km": 5246.3,
-			"lat": 44.83,
-			"lon": 174.29,
-			"deepest": 7060,
+			"name": "Nansei-Shoto Trench (Ryukyu Trench)",
+			"km": 797.8,
+			"lat": 26.22,
+			"lon": 129.55,
+			"deepest": 6945,
 			"note": ""
 		},
 		{
-			"name": "Mendocino Fracture Zone",
-			"km": 9562.0,
-			"lat": 38.5,
-			"lon": -133.54,
-			"shallowest": 4312,
+			"name": "Daito Ridge",
+			"km": 893.8,
+			"lat": 26.29,
+			"lon": 130.51,
+			"shallowest": 2028,
+			"note": "its western end"
+		},
+		{
+			"name": "Kita-Daito Basin",
+			"km": 1081.3,
+			"lat": 26.47,
+			"lon": 132.38,
+			"deepest": 5434,
+			"note": "the plain of the deep place"
+		},
+		{
+			"name": "Kyushu-Palau Ridge",
+			"km": 1363.3,
+			"lat": 27.7,
+			"lon": 134.85,
+			"shallowest": 3216,
+			"note": "at the Saikaido Seamount Chain"
+		},
+		{
+			"name": "Shikoku Basin",
+			"km": 1474.8,
+			"lat": 28.25,
+			"lon": 135.79,
+			"deepest": 5308,
+			"note": "its western edge"
+		},
+		{
+			"name": "Horeki Seamount, between the Shikoku Basin and the Izu-Ogasawara Trench",
+			"km": 1881.5,
+			"lat": 30.34,
+			"lon": 139.24,
+			"shallowest": 556,
+			"note": ""
+		},
+		{
+			"name": "Izu-Ogasawara Trench",
+			"km": 2206.3,
+			"lat": 31.95,
+			"lon": 142.09,
+			"deepest": 9512,
+			"note": "deepest part of the course"
+		},
+		{
+			"name": "Shatsky Rise, northern end",
+			"km": 4400.3,
+			"lat": 40.77,
+			"lon": 164.11,
+			"shallowest": 4181,
+			"note": ""
+		},
+		{
+			"name": "Emperor Seamount Chain",
+			"km": 4957.0,
+			"lat": 42.27,
+			"lon": 170.49,
+			"shallowest": 1227,
+			"note": "a cable would go round it; the course is computed"
+		},
+		{
+			"name": "Emperor Trough",
+			"km": 5383.8,
+			"lat": 43.17,
+			"lon": 175.57,
+			"deepest": 6508,
+			"note": ""
+		},
+		{
+			"name": "Chinook Trough",
+			"km": 6297.3,
+			"lat": 44.07,
+			"lon": -173.14,
+			"deepest": 6479,
+			"note": ""
+		},
+		{
+			"name": "Mendocino Escarpment",
+			"km": 9061.3,
+			"lat": 40.02,
+			"lon": -139.88,
+			"shallowest": 4110,
 			"note": ""
 		},
 		{
 			"name": "Rise beside the northern Channel Islands of California",
-			"km": 10922.3,
-			"lat": 33.73,
-			"lon": -120.02,
-			"shallowest": 122,
+			"km": 10989.3,
+			"lat": 33.67,
+			"lon": -120.01,
+			"shallowest": 118,
 			"note": "the floor falls again behind it, before the coast"
 		}
 	],
 	"deepPlace": {
-		"km": 1089.8,
-		"lat": 28.483,
-		"lon": 131.634,
-		"depth": 4217,
+		"km": 1120.0,
+		"lat": 26.564,
+		"lon": 132.753,
+		"depth": 5376,
 		"range": [
-			4165,
-			4218
+			5312,
+			5386
 		],
-		"rangeOver": "20 km"
+		"rangeOver": "20 km",
+		"plain": {
+			"km": [
+				1067.5,
+				1172.8
+			],
+			"depth": [
+				5186,
+				5434
+			],
+			"directlyMeasured": 1.0
+		}
 	},
 	"directlyMeasured": {
-		"toDeepPlace": 0.61,
-		"first60Km": 0.1,
-		"from1000KmToDeepPlace": 1.0
+		"toDeepPlace": 0.68,
+		"first60Km": 0.09,
+		"from700KmToDeepPlace": 0.97
 	},
 	"etopoAgainstGebco": {
 		"from": 60,
 		"to": 1500,
-		"meanDifference": -1.3,
-		"medianAbsolute": 7.8,
-		"share95": 51.6
+		"meanDifference": -2.0,
+		"medianAbsolute": 7.1,
+		"share95": 55.3
 	},
 	"storedLineAgainstModel": {
-		"medianAbsolute": 3.9,
-		"beyond": 14.0
+		"medianAbsolute": 4.0,
+		"beyond": 15.1
 	}
 }

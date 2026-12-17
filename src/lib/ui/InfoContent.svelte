@@ -10,8 +10,19 @@
 	const t = useTranslator();
 	const params = infoParams(t);
 	const fill = (text: string) => interpolate(text, params);
-	const records: Record<string, { title: string; publisher: string; url: string; published: string | null }> =
-		sources;
+	interface Source {
+		title: string;
+		publisher: string;
+		url: string;
+		published: string | null;
+		retrieved: string;
+	}
+	const records: Record<string, Source> = sources;
+	/** When we read a source that bears no date, "2026-12-16" in words. */
+	const monthOf = (date: string) => {
+		const [year, month] = date.split('-').map(Number);
+		return t.format.month(year!, month!);
+	};
 </script>
 
 {#each sections as section (section.id)}
@@ -43,7 +54,11 @@
 						{@const record = records[id]!}
 						<li id="source-{id}" tabindex="-1">
 							<a href={record.url} target="_blank" rel="noreferrer">{record.title}</a>
-							<span>{record.publisher}{record.published ? `, ${record.published.slice(0, 4)}` : ''}</span>
+							<span>
+								{record.publisher}, {record.published
+									? record.published.slice(0, 4)
+									: t.ui('info.read', { date: monthOf(record.retrieved) })}
+							</span>
 						</li>
 					{/each}
 				</ol>

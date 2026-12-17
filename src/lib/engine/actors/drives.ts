@@ -66,7 +66,8 @@ export class Drives {
 		const count = 10 ** logCount;
 		const px = HDD.height / view.metresPerPixel();
 		const inBlocks = seconds > 0.001;
-		const shown = opacity > 0.02 && !inBlocks && view.altitude < 2e8;
+		// From far away there is something to see only of a stack that reaches far.
+		const shown = opacity > 0.02 && !inBlocks && view.altitude < Math.max(2e8, 20 * count * HDD.height);
 		const whole = Math.floor(count + 1e-6);
 		const close = shown && px > 0.4;
 

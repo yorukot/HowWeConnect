@@ -1,209 +1,1532 @@
 {
-	"measured": "2026-12-16",
+	"measured": "2026-12-17",
 	"notes": [],
+	"budgets": {
+		"low": [
+			50,
+			100000
+		],
+		"medium": [
+			100,
+			300000
+		],
+		"high": [
+			150,
+			800000
+		]
+	},
+	"over": [],
 	"load": {
 		"unlimited": {
-			"firstContentfulPaintMs": 688,
-			"interactiveMs": 1257,
-			"transferBeforeInteractive": 703560,
-			"requestsBeforeInteractive": 28,
-			"transferAfterIdle": 2608958,
-			"transferWholeTour": 2842109
+			"firstContentfulPaintMs": 684,
+			"interactiveMs": 1430,
+			"transferBeforeInteractive": 1434443,
+			"requestsBeforeInteractive": 37,
+			"transferAfterIdle": 3325041,
+			"transferWholeTour": 24757306
 		},
 		"10 Mbit/s, 40 ms": {
-			"firstContentfulPaintMs": 256,
-			"interactiveMs": 1321,
-			"transferBeforeInteractive": 703560,
-			"requestsBeforeInteractive": 28
+			"firstContentfulPaintMs": 268,
+			"interactiveMs": 2176,
+			"transferBeforeInteractive": 1434443,
+			"requestsBeforeInteractive": 37
 		},
 		"1.6 Mbit/s, 150 ms": {
-			"firstContentfulPaintMs": 492,
-			"interactiveMs": 4700,
-			"transferBeforeInteractive": 703560,
-			"requestsBeforeInteractive": 28
+			"firstContentfulPaintMs": 740,
+			"interactiveMs": 8584,
+			"transferBeforeInteractive": 1434443,
+			"requestsBeforeInteractive": 37
 		},
 		"unlimited, low, phone": {
-			"transferBeforeInteractive": 810459,
-			"requestsBeforeInteractive": 29
+			"transferBeforeInteractive": 1434443,
+			"requestsBeforeInteractive": 37
 		},
 		"unlimited, medium, phone": {
-			"transferBeforeInteractive": 810459,
-			"requestsBeforeInteractive": 29
+			"transferBeforeInteractive": 1434443,
+			"requestsBeforeInteractive": 37
 		}
 	},
 	"scenes": {
 		"low": {
 			"opening": {
-				"calls": 8,
-				"triangles": 46970,
-				"geometries": 8,
-				"textures": 14,
-				"programs": 16
+				"calls": 7,
+				"triangles": 48348,
+				"geometries": 7,
+				"textures": 13,
+				"programs": 16,
+				"frames": 12,
+				"limit": 24,
+				"frameMs": 2.2000000178813934,
+				"tier": "low",
+				"dpr": 1
 			},
 			"traffic": {
-				"calls": 8,
-				"triangles": 46970,
-				"geometries": 8,
-				"textures": 14,
+				"calls": 6,
+				"triangles": 48024,
+				"at": 0.8,
+				"geometries": 7,
+				"textures": 13,
 				"programs": 16
 			},
 			"question": {
-				"calls": 7,
+				"calls": 5,
 				"triangles": 62190,
-				"geometries": 13,
-				"textures": 22,
+				"at": 0.8,
+				"geometries": 12,
+				"textures": 21,
 				"programs": 17
 			},
 			"stack": {
 				"calls": 14,
-				"triangles": 117246,
-				"geometries": 25,
+				"triangles": 80930,
+				"at": 9.8,
+				"geometries": 28,
 				"textures": 28,
-				"programs": 20
+				"programs": 21
 			},
 			"chain": {
 				"calls": 9,
-				"triangles": 67424,
-				"geometries": 30,
+				"triangles": 55670,
+				"at": 9,
+				"geometries": 33,
 				"textures": 31,
-				"programs": 20
+				"programs": 21
 			},
 			"multiply": {
 				"calls": 13,
 				"triangles": 41576,
-				"geometries": 39,
+				"at": 6.8,
+				"geometries": 42,
 				"textures": 31,
-				"programs": 20
+				"programs": 21
 			},
 			"second": {
 				"calls": 9,
-				"triangles": 33412,
-				"geometries": 40,
+				"triangles": 24176,
+				"at": 16.5,
+				"geometries": 43,
 				"textures": 32,
-				"programs": 20
+				"programs": 27
+			},
+			"sample": {
+				"calls": 17,
+				"triangles": 48440,
+				"at": 6,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 27
+			},
+			"streaming": {
+				"calls": 5,
+				"triangles": 48440,
+				"at": 0.8,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 27
+			},
+			"remaining": {
+				"calls": 5,
+				"triangles": 48440,
+				"at": 0.8,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 27
+			},
+			"apps": {
+				"calls": 5,
+				"triangles": 48440,
+				"at": 0.8,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 27
+			},
+			"companies": {
+				"calls": 5,
+				"triangles": 48440,
+				"at": 0.8,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 27
+			},
+			"networks": {
+				"calls": 5,
+				"triangles": 73840,
+				"at": 3,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 27
+			},
+			"asking": {
+				"calls": 5,
+				"triangles": 73840,
+				"at": 0.8,
+				"geometries": 48,
+				"textures": 34,
+				"programs": 29
+			},
+			"people": {
+				"calls": 5,
+				"triangles": 73840,
+				"at": 0.8,
+				"geometries": 52,
+				"textures": 34,
+				"programs": 29
+			},
+			"connections": {
+				"calls": 9,
+				"triangles": 59934,
+				"at": 0.8,
+				"geometries": 55,
+				"textures": 34,
+				"programs": 29
+			},
+			"quiet": {
+				"calls": 7,
+				"triangles": 48440,
+				"at": 0.8,
+				"geometries": 60,
+				"textures": 34,
+				"programs": 29
+			},
+			"pages": {
+				"calls": 7,
+				"triangles": 48440,
+				"at": 3,
+				"geometries": 60,
+				"textures": 34,
+				"programs": 29
+			},
+			"counting": {
+				"calls": 5,
+				"triangles": 73840,
+				"at": 3,
+				"geometries": 60,
+				"textures": 34,
+				"programs": 29
+			},
+			"crawlers": {
+				"calls": 5,
+				"triangles": 73840,
+				"at": 0.8,
+				"geometries": 60,
+				"textures": 34,
+				"programs": 29
 			},
 			"return": {
+				"calls": 6,
+				"triangles": 48024,
+				"at": 0.8,
+				"geometries": 60,
+				"textures": 34,
+				"programs": 51
+			},
+			"connect": {
+				"calls": 13,
+				"triangles": 99008,
+				"at": 8.3,
+				"geometries": 75,
+				"textures": 82,
+				"programs": 54
+			},
+			"local": {
+				"calls": 17,
+				"triangles": 97025,
+				"at": 13.5,
+				"geometries": 78,
+				"textures": 83,
+				"programs": 54
+			},
+			"cellular": {
+				"calls": 15,
+				"triangles": 94862,
+				"at": 5.3,
+				"geometries": 79,
+				"textures": 88,
+				"programs": 54
+			},
+			"provider": {
+				"calls": 15,
+				"triangles": 99042,
+				"at": 1.5,
+				"geometries": 82,
+				"textures": 89,
+				"programs": 57
+			},
+			"internet": {
+				"calls": 13,
+				"triangles": 81071,
+				"at": 31.5,
+				"geometries": 92,
+				"textures": 92,
+				"programs": 59
+			},
+			"coast": {
+				"calls": 11,
+				"triangles": 78771,
+				"at": 0.8,
+				"geometries": 92,
+				"textures": 96,
+				"programs": 81
+			},
+			"crossing": {
+				"calls": 25,
+				"triangles": 90151,
+				"at": 8.3,
+				"geometries": 116,
+				"textures": 133,
+				"programs": 97
+			},
+			"descent": {
+				"calls": 21,
+				"triangles": 44553,
+				"at": 19.5,
+				"geometries": 141,
+				"textures": 136,
+				"programs": 97
+			},
+			"light": {
+				"calls": 17,
+				"triangles": 33256,
+				"at": 9.8,
+				"geometries": 145,
+				"textures": 136,
+				"programs": 97
+			},
+			"capacity": {
+				"calls": 28,
+				"triangles": 59011,
+				"at": 16.5,
+				"geometries": 155,
+				"textures": 136,
+				"programs": 102
+			},
+			"planet": {
+				"calls": 6,
+				"triangles": 46590,
+				"at": 2.3,
+				"geometries": 156,
+				"textures": 136,
+				"programs": 102
+			},
+			"records": {
+				"calls": 8,
+				"triangles": 48408,
+				"at": 6.8,
+				"geometries": 159,
+				"textures": 136,
+				"programs": 103
+			},
+			"above": {
+				"calls": 7,
+				"triangles": 46592,
+				"at": 1.5,
+				"geometries": 158,
+				"textures": 136,
+				"programs": 120
+			},
+			"aloft": {
+				"calls": 15,
+				"triangles": 66480,
+				"at": 22.5,
+				"geometries": 174,
+				"textures": 181,
+				"programs": 124
+			},
+			"onboard": {
+				"calls": 20,
+				"triangles": 99268,
+				"at": 9,
+				"geometries": 175,
+				"textures": 181,
+				"programs": 125
+			},
+			"radome": {
+				"calls": 19,
+				"triangles": 76782,
+				"at": 4.5,
+				"geometries": 179,
+				"textures": 202,
+				"programs": 125
+			},
+			"towers": {
+				"calls": 20,
+				"triangles": 68264,
+				"at": 1.5,
+				"geometries": 181,
+				"textures": 205,
+				"programs": 131
+			},
+			"relay": {
+				"calls": 14,
+				"triangles": 68940,
+				"at": 19.5,
+				"geometries": 185,
+				"textures": 224,
+				"programs": 131
+			},
+			"gateway": {
+				"calls": 19,
+				"triangles": 91135,
+				"at": 21.8,
+				"geometries": 185,
+				"textures": 224,
+				"programs": 131
+			},
+			"distance": {
+				"calls": 20,
+				"triangles": 98104,
+				"at": 31.5,
+				"geometries": 185,
+				"textures": 224,
+				"programs": 131
+			},
+			"sharing": {
+				"calls": 20,
+				"triangles": 89982,
+				"at": 0.8,
+				"geometries": 186,
+				"textures": 224,
+				"programs": 131
+			},
+			"equipment": {
+				"calls": 18,
+				"triangles": 98540,
+				"at": 0.8,
+				"geometries": 186,
+				"textures": 224,
+				"programs": 131
+			},
+			"adrift": {
+				"calls": 18,
+				"triangles": 68901,
+				"at": 0.8,
+				"geometries": 190,
+				"textures": 236,
+				"programs": 138
+			},
+			"mountains": {
+				"calls": 20,
+				"triangles": 49082,
+				"at": 15,
+				"geometries": 198,
+				"textures": 266,
+				"programs": 142
+			},
+			"ice": {
+				"calls": 20,
+				"triangles": 59959,
+				"at": 16.5,
+				"geometries": 202,
+				"textures": 285,
+				"programs": 142
+			},
+			"together": {
+				"calls": 14,
+				"triangles": 57374,
+				"at": 1.5,
+				"geometries": 202,
+				"textures": 285,
+				"programs": 142
+			},
+			"lookup": {
+				"calls": 10,
+				"triangles": 53362,
+				"at": 0.8,
+				"geometries": 202,
+				"textures": 285,
+				"programs": 142
+			},
+			"dots": {
+				"calls": 6,
+				"triangles": 38984,
+				"at": 3.8,
+				"geometries": 203,
+				"textures": 285,
+				"programs": 147
+			},
+			"heights": {
+				"calls": 13,
+				"triangles": 70301,
+				"at": 3.8,
+				"geometries": 214,
+				"textures": 321,
+				"programs": 150
+			},
+			"orbits": {
 				"calls": 9,
-				"triangles": 46646,
-				"geometries": 40,
-				"textures": 32,
-				"programs": 20
+				"triangles": 41812,
+				"at": 0.8,
+				"geometries": 215,
+				"textures": 321,
+				"programs": 151
+			},
+			"cover": {
+				"calls": 10,
+				"triangles": 55582,
+				"at": 34.5,
+				"geometries": 221,
+				"textures": 323,
+				"programs": 157
+			},
+			"demand": {
+				"calls": 9,
+				"triangles": 56866,
+				"at": 22.5,
+				"geometries": 221,
+				"textures": 323,
+				"programs": 157
+			},
+			"owners": {
+				"calls": 8,
+				"triangles": 56860,
+				"at": 0.8,
+				"geometries": 221,
+				"textures": 323,
+				"programs": 163
+			},
+			"spacecraft": {
+				"calls": 12,
+				"triangles": 65245,
+				"at": 22.5,
+				"geometries": 229,
+				"textures": 326,
+				"programs": 163
+			},
+			"lasers": {
+				"calls": 12,
+				"triangles": 44296,
+				"at": 0.8,
+				"geometries": 232,
+				"textures": 326,
+				"programs": 166
+			},
+			"paths": {
+				"calls": 8,
+				"triangles": 41706,
+				"at": 0.8,
+				"geometries": 234,
+				"textures": 326,
+				"programs": 167
+			},
+			"race": {
+				"calls": 8,
+				"triangles": 33898,
+				"at": 15,
+				"geometries": 235,
+				"textures": 326,
+				"programs": 168
+			},
+			"both": {
+				"calls": 10,
+				"triangles": 47520,
+				"at": 1.5,
+				"geometries": 236,
+				"textures": 326,
+				"programs": 169
+			},
+			"message": {
+				"calls": 6,
+				"triangles": 36672,
+				"at": 18,
+				"geometries": 236,
+				"textures": 326,
+				"programs": 169
+			},
+			"offline": {
+				"calls": 11,
+				"triangles": 47478,
+				"at": 1.5,
+				"geometries": 237,
+				"textures": 326,
+				"programs": 170
 			}
 		},
 		"medium": {
 			"opening": {
-				"calls": 9,
-				"triangles": 75838,
-				"geometries": 8,
-				"textures": 16,
-				"programs": 17
+				"calls": 8,
+				"triangles": 82044,
+				"geometries": 7,
+				"textures": 15,
+				"programs": 17,
+				"frames": 6,
+				"limit": 24,
+				"frameMs": 1312.5,
+				"tier": "medium",
+				"dpr": 1
 			},
 			"traffic": {
-				"calls": 9,
-				"triangles": 75838,
-				"geometries": 8,
-				"textures": 16,
+				"calls": 6,
+				"triangles": 81396,
+				"at": 0.8,
+				"geometries": 7,
+				"textures": 15,
 				"programs": 17
 			},
 			"question": {
 				"calls": 9,
 				"triangles": 126684,
-				"geometries": 14,
-				"textures": 24,
+				"at": 0.8,
+				"geometries": 13,
+				"textures": 23,
 				"programs": 19
 			},
 			"stack": {
-				"calls": 24,
-				"triangles": 375070,
-				"geometries": 25,
+				"calls": 23,
+				"triangles": 260396,
+				"at": 11.3,
+				"geometries": 29,
 				"textures": 30,
-				"programs": 24
+				"programs": 25
 			},
 			"chain": {
 				"calls": 12,
-				"triangles": 113886,
-				"geometries": 30,
+				"triangles": 104196,
+				"at": 9,
+				"geometries": 34,
 				"textures": 33,
-				"programs": 25
+				"programs": 26
 			},
 			"multiply": {
 				"calls": 23,
 				"triangles": 73360,
-				"geometries": 39,
+				"at": 6.8,
+				"geometries": 43,
 				"textures": 33,
-				"programs": 25
+				"programs": 26
 			},
 			"second": {
-				"calls": 23,
-				"triangles": 73360,
-				"geometries": 40,
+				"calls": 16,
+				"triangles": 50098,
+				"at": 16.5,
+				"geometries": 44,
 				"textures": 34,
-				"programs": 26
+				"programs": 33
+			},
+			"sample": {
+				"calls": 25,
+				"triangles": 171986,
+				"at": 6,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"streaming": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"remaining": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"apps": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"companies": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"networks": {
+				"calls": 7,
+				"triangles": 119986,
+				"at": 3,
+				"geometries": 53,
+				"textures": 36,
+				"programs": 33
+			},
+			"asking": {
+				"calls": 7,
+				"triangles": 119986,
+				"at": 0.8,
+				"geometries": 53,
+				"textures": 36,
+				"programs": 35
+			},
+			"people": {
+				"calls": 12,
+				"triangles": 167097,
+				"at": 5.3,
+				"geometries": 63,
+				"textures": 36,
+				"programs": 35
+			},
+			"connections": {
+				"calls": 12,
+				"triangles": 171986,
+				"at": 3.8,
+				"geometries": 66,
+				"textures": 36,
+				"programs": 35
+			},
+			"quiet": {
+				"calls": 10,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 70,
+				"textures": 36,
+				"programs": 35
+			},
+			"pages": {
+				"calls": 10,
+				"triangles": 171986,
+				"at": 3,
+				"geometries": 70,
+				"textures": 36,
+				"programs": 35
+			},
+			"counting": {
+				"calls": 7,
+				"triangles": 119986,
+				"at": 3,
+				"geometries": 70,
+				"textures": 36,
+				"programs": 35
+			},
+			"crawlers": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 4.5,
+				"geometries": 70,
+				"textures": 36,
+				"programs": 35
 			},
 			"return": {
-				"calls": 17,
-				"triangles": 75190,
-				"geometries": 40,
-				"textures": 34,
-				"programs": 26
+				"calls": 6,
+				"triangles": 81396,
+				"at": 0.8,
+				"geometries": 70,
+				"textures": 36,
+				"programs": 57
+			},
+			"connect": {
+				"calls": 22,
+				"triangles": 262714,
+				"at": 5.3,
+				"geometries": 85,
+				"textures": 84,
+				"programs": 61
+			},
+			"local": {
+				"calls": 25,
+				"triangles": 200633,
+				"at": 3.8,
+				"geometries": 88,
+				"textures": 85,
+				"programs": 61
+			},
+			"cellular": {
+				"calls": 25,
+				"triangles": 264218,
+				"at": 5.3,
+				"geometries": 89,
+				"textures": 90,
+				"programs": 61
+			},
+			"provider": {
+				"calls": 24,
+				"triangles": 288467,
+				"at": 4.5,
+				"geometries": 92,
+				"textures": 91,
+				"programs": 64
+			},
+			"internet": {
+				"calls": 16,
+				"triangles": 145975,
+				"at": 31.5,
+				"geometries": 102,
+				"textures": 94,
+				"programs": 69
+			},
+			"coast": {
+				"calls": 14,
+				"triangles": 143675,
+				"at": 0.8,
+				"geometries": 102,
+				"textures": 98,
+				"programs": 91
+			},
+			"crossing": {
+				"calls": 35,
+				"triangles": 200626,
+				"at": 21,
+				"geometries": 126,
+				"textures": 135,
+				"programs": 108
+			},
+			"descent": {
+				"calls": 35,
+				"triangles": 125501,
+				"at": 24,
+				"geometries": 158,
+				"textures": 138,
+				"programs": 111
+			},
+			"light": {
+				"calls": 29,
+				"triangles": 134181,
+				"at": 0.8,
+				"geometries": 162,
+				"textures": 138,
+				"programs": 111
+			},
+			"capacity": {
+				"calls": 40,
+				"triangles": 108821,
+				"at": 11.3,
+				"geometries": 172,
+				"textures": 138,
+				"programs": 116
+			},
+			"planet": {
+				"calls": 8,
+				"triangles": 80598,
+				"at": 2.3,
+				"geometries": 173,
+				"textures": 138,
+				"programs": 116
+			},
+			"records": {
+				"calls": 10,
+				"triangles": 82416,
+				"at": 6.8,
+				"geometries": 176,
+				"textures": 138,
+				"programs": 117
+			},
+			"above": {
+				"calls": 9,
+				"triangles": 80600,
+				"at": 1.5,
+				"geometries": 175,
+				"textures": 138,
+				"programs": 134
+			},
+			"aloft": {
+				"calls": 21,
+				"triangles": 216028,
+				"at": 22.5,
+				"geometries": 191,
+				"textures": 184,
+				"programs": 140
+			},
+			"onboard": {
+				"calls": 30,
+				"triangles": 277949,
+				"at": 9.8,
+				"geometries": 192,
+				"textures": 184,
+				"programs": 143
+			},
+			"radome": {
+				"calls": 32,
+				"triangles": 231371,
+				"at": 16.5,
+				"geometries": 196,
+				"textures": 205,
+				"programs": 143
+			},
+			"towers": {
+				"calls": 32,
+				"triangles": 220616,
+				"at": 1.5,
+				"geometries": 199,
+				"textures": 208,
+				"programs": 149
+			},
+			"relay": {
+				"calls": 23,
+				"triangles": 188794,
+				"at": 8.3,
+				"geometries": 203,
+				"textures": 227,
+				"programs": 151
+			},
+			"gateway": {
+				"calls": 29,
+				"triangles": 257290,
+				"at": 19.5,
+				"geometries": 203,
+				"textures": 227,
+				"programs": 151
+			},
+			"distance": {
+				"calls": 30,
+				"triangles": 235395,
+				"at": 31.5,
+				"geometries": 203,
+				"textures": 227,
+				"programs": 151
+			},
+			"sharing": {
+				"calls": 30,
+				"triangles": 282958,
+				"at": 4.5,
+				"geometries": 204,
+				"textures": 227,
+				"programs": 151
+			},
+			"equipment": {
+				"calls": 30,
+				"triangles": 241626,
+				"at": 7.5,
+				"geometries": 204,
+				"textures": 227,
+				"programs": 151
+			},
+			"adrift": {
+				"calls": 31,
+				"triangles": 244756,
+				"at": 0.8,
+				"geometries": 208,
+				"textures": 239,
+				"programs": 158
+			},
+			"mountains": {
+				"calls": 32,
+				"triangles": 247094,
+				"at": 15.8,
+				"geometries": 216,
+				"textures": 269,
+				"programs": 164
+			},
+			"ice": {
+				"calls": 31,
+				"triangles": 211773,
+				"at": 1.5,
+				"geometries": 220,
+				"textures": 288,
+				"programs": 164
+			},
+			"together": {
+				"calls": 22,
+				"triangles": 167117,
+				"at": 2.3,
+				"geometries": 220,
+				"textures": 288,
+				"programs": 164
+			},
+			"lookup": {
+				"calls": 10,
+				"triangles": 86722,
+				"at": 0.8,
+				"geometries": 220,
+				"textures": 288,
+				"programs": 164
+			},
+			"dots": {
+				"calls": 8,
+				"triangles": 68176,
+				"at": 3.8,
+				"geometries": 221,
+				"textures": 288,
+				"programs": 169
+			},
+			"heights": {
+				"calls": 19,
+				"triangles": 276930,
+				"at": 12,
+				"geometries": 232,
+				"textures": 324,
+				"programs": 173
+			},
+			"orbits": {
+				"calls": 11,
+				"triangles": 72412,
+				"at": 0.8,
+				"geometries": 233,
+				"textures": 324,
+				"programs": 174
+			},
+			"cover": {
+				"calls": 12,
+				"triangles": 114214,
+				"at": 34.5,
+				"geometries": 239,
+				"textures": 326,
+				"programs": 180
+			},
+			"demand": {
+				"calls": 11,
+				"triangles": 114602,
+				"at": 22.5,
+				"geometries": 239,
+				"textures": 326,
+				"programs": 180
+			},
+			"owners": {
+				"calls": 10,
+				"triangles": 114596,
+				"at": 0.8,
+				"geometries": 239,
+				"textures": 326,
+				"programs": 186
+			},
+			"spacecraft": {
+				"calls": 19,
+				"triangles": 194362,
+				"at": 22.5,
+				"geometries": 249,
+				"textures": 329,
+				"programs": 189
+			},
+			"lasers": {
+				"calls": 18,
+				"triangles": 143438,
+				"at": 0.8,
+				"geometries": 252,
+				"textures": 329,
+				"programs": 192
+			},
+			"paths": {
+				"calls": 10,
+				"triangles": 70898,
+				"at": 0.8,
+				"geometries": 254,
+				"textures": 329,
+				"programs": 193
+			},
+			"race": {
+				"calls": 10,
+				"triangles": 63090,
+				"at": 15,
+				"geometries": 255,
+				"textures": 329,
+				"programs": 194
+			},
+			"both": {
+				"calls": 11,
+				"triangles": 81528,
+				"at": 1.5,
+				"geometries": 256,
+				"textures": 329,
+				"programs": 195
+			},
+			"message": {
+				"calls": 8,
+				"triangles": 64198,
+				"at": 0.8,
+				"geometries": 256,
+				"textures": 329,
+				"programs": 195
+			},
+			"offline": {
+				"calls": 11,
+				"triangles": 81486,
+				"at": 1.5,
+				"geometries": 257,
+				"textures": 329,
+				"programs": 196
 			}
 		},
 		"high": {
 			"opening": {
-				"calls": 9,
-				"triangles": 75838,
-				"geometries": 8,
-				"textures": 16,
-				"programs": 17
+				"calls": 6,
+				"triangles": 81396,
+				"geometries": 6,
+				"textures": 4,
+				"programs": 6,
+				"frames": 8,
+				"limit": 24,
+				"frameMs": 2.5,
+				"tier": "high",
+				"dpr": 1
 			},
 			"traffic": {
-				"calls": 9,
-				"triangles": 75838,
-				"geometries": 8,
-				"textures": 16,
-				"programs": 17
+				"calls": 6,
+				"triangles": 81396,
+				"at": 0.8,
+				"geometries": 6,
+				"textures": 11,
+				"programs": 16
 			},
 			"question": {
 				"calls": 9,
 				"triangles": 126684,
-				"geometries": 14,
-				"textures": 24,
-				"programs": 19
+				"at": 0.8,
+				"geometries": 12,
+				"textures": 22,
+				"programs": 18
 			},
 			"stack": {
 				"calls": 24,
-				"triangles": 375070,
-				"geometries": 25,
-				"textures": 29,
-				"programs": 24
-			},
-			"chain": {
-				"calls": 17,
-				"triangles": 77196,
-				"geometries": 26,
+				"triangles": 371524,
+				"at": 12,
+				"geometries": 29,
 				"textures": 30,
 				"programs": 25
+			},
+			"chain": {
+				"calls": 12,
+				"triangles": 104196,
+				"at": 9,
+				"geometries": 34,
+				"textures": 33,
+				"programs": 26
 			},
 			"multiply": {
 				"calls": 23,
 				"triangles": 73360,
-				"geometries": 35,
-				"textures": 30,
-				"programs": 25
+				"at": 6.8,
+				"geometries": 43,
+				"textures": 33,
+				"programs": 26
 			},
 			"second": {
-				"calls": 23,
-				"triangles": 73360,
-				"geometries": 36,
-				"textures": 31,
-				"programs": 26
+				"calls": 16,
+				"triangles": 50098,
+				"at": 16.5,
+				"geometries": 44,
+				"textures": 34,
+				"programs": 33
+			},
+			"sample": {
+				"calls": 25,
+				"triangles": 171986,
+				"at": 6,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"streaming": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"remaining": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"apps": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"companies": {
+				"calls": 7,
+				"triangles": 171986,
+				"at": 0.8,
+				"geometries": 50,
+				"textures": 36,
+				"programs": 33
+			},
+			"networks": {
+				"calls": 10,
+				"triangles": 185292,
+				"at": 1.5,
+				"geometries": 53,
+				"textures": 36,
+				"programs": 33
+			},
+			"asking": {
+				"calls": 10,
+				"triangles": 322538,
+				"at": 6,
+				"geometries": 55,
+				"textures": 36,
+				"programs": 35
+			},
+			"people": {
+				"calls": 10,
+				"triangles": 295586,
+				"at": 0.8,
+				"geometries": 62,
+				"textures": 36,
+				"programs": 35
+			},
+			"connections": {
+				"calls": 12,
+				"triangles": 192317,
+				"at": 0.8,
+				"geometries": 65,
+				"textures": 36,
+				"programs": 35
+			},
+			"quiet": {
+				"calls": 12,
+				"triangles": 216250,
+				"at": 10.5,
+				"geometries": 69,
+				"textures": 36,
+				"programs": 35
+			},
+			"pages": {
+				"calls": 10,
+				"triangles": 171986,
+				"at": 3,
+				"geometries": 69,
+				"textures": 36,
+				"programs": 35
+			},
+			"counting": {
+				"calls": 10,
+				"triangles": 180834,
+				"at": 1.5,
+				"geometries": 69,
+				"textures": 36,
+				"programs": 35
+			},
+			"crawlers": {
+				"calls": 10,
+				"triangles": 171986,
+				"at": 3.8,
+				"geometries": 69,
+				"textures": 36,
+				"programs": 35
 			},
 			"return": {
-				"calls": 17,
-				"triangles": 75190,
-				"geometries": 36,
-				"textures": 31,
-				"programs": 26
+				"calls": 6,
+				"triangles": 81396,
+				"at": 0.8,
+				"geometries": 69,
+				"textures": 36,
+				"programs": 57
+			},
+			"connect": {
+				"calls": 22,
+				"triangles": 440991,
+				"at": 6,
+				"geometries": 84,
+				"textures": 84,
+				"programs": 61
+			},
+			"local": {
+				"calls": 25,
+				"triangles": 263963,
+				"at": 11.3,
+				"geometries": 87,
+				"textures": 85,
+				"programs": 61
+			},
+			"cellular": {
+				"calls": 25,
+				"triangles": 403341,
+				"at": 6,
+				"geometries": 88,
+				"textures": 90,
+				"programs": 61
+			},
+			"provider": {
+				"calls": 26,
+				"triangles": 460676,
+				"at": 6,
+				"geometries": 91,
+				"textures": 91,
+				"programs": 64
+			},
+			"internet": {
+				"calls": 16,
+				"triangles": 145975,
+				"at": 31.5,
+				"geometries": 101,
+				"textures": 94,
+				"programs": 69
+			},
+			"coast": {
+				"calls": 14,
+				"triangles": 143675,
+				"at": 0.8,
+				"geometries": 101,
+				"textures": 98,
+				"programs": 91
+			},
+			"crossing": {
+				"calls": 35,
+				"triangles": 319564,
+				"at": 21,
+				"geometries": 125,
+				"textures": 135,
+				"programs": 108
+			},
+			"descent": {
+				"calls": 35,
+				"triangles": 228201,
+				"at": 13.5,
+				"geometries": 157,
+				"textures": 138,
+				"programs": 111
+			},
+			"light": {
+				"calls": 29,
+				"triangles": 164517,
+				"at": 0.8,
+				"geometries": 161,
+				"textures": 138,
+				"programs": 111
+			},
+			"capacity": {
+				"calls": 40,
+				"triangles": 212165,
+				"at": 11.3,
+				"geometries": 171,
+				"textures": 138,
+				"programs": 116
+			},
+			"planet": {
+				"calls": 8,
+				"triangles": 80598,
+				"at": 2.3,
+				"geometries": 172,
+				"textures": 138,
+				"programs": 116
+			},
+			"records": {
+				"calls": 10,
+				"triangles": 82416,
+				"at": 6.8,
+				"geometries": 175,
+				"textures": 138,
+				"programs": 117
+			},
+			"above": {
+				"calls": 9,
+				"triangles": 80600,
+				"at": 1.5,
+				"geometries": 174,
+				"textures": 138,
+				"programs": 134
+			},
+			"aloft": {
+				"calls": 25,
+				"triangles": 545893,
+				"at": 22.5,
+				"geometries": 190,
+				"textures": 184,
+				"programs": 140
+			},
+			"onboard": {
+				"calls": 33,
+				"triangles": 747979,
+				"at": 23.3,
+				"geometries": 191,
+				"textures": 184,
+				"programs": 143
+			},
+			"radome": {
+				"calls": 32,
+				"triangles": 609062,
+				"at": 3,
+				"geometries": 195,
+				"textures": 205,
+				"programs": 143
+			},
+			"towers": {
+				"calls": 32,
+				"triangles": 637982,
+				"at": 1.5,
+				"geometries": 198,
+				"textures": 208,
+				"programs": 149
+			},
+			"relay": {
+				"calls": 24,
+				"triangles": 498576,
+				"at": 8.3,
+				"geometries": 202,
+				"textures": 227,
+				"programs": 151
+			},
+			"gateway": {
+				"calls": 32,
+				"triangles": 692048,
+				"at": 24,
+				"geometries": 202,
+				"textures": 227,
+				"programs": 151
+			},
+			"distance": {
+				"calls": 33,
+				"triangles": 506005,
+				"at": 31.5,
+				"geometries": 202,
+				"textures": 227,
+				"programs": 151
+			},
+			"sharing": {
+				"calls": 33,
+				"triangles": 693039,
+				"at": 3,
+				"geometries": 203,
+				"textures": 227,
+				"programs": 151
+			},
+			"equipment": {
+				"calls": 32,
+				"triangles": 652930,
+				"at": 2.3,
+				"geometries": 203,
+				"textures": 227,
+				"programs": 151
+			},
+			"adrift": {
+				"calls": 31,
+				"triangles": 500543,
+				"at": 2.3,
+				"geometries": 207,
+				"textures": 239,
+				"programs": 158
+			},
+			"mountains": {
+				"calls": 32,
+				"triangles": 296084,
+				"at": 15,
+				"geometries": 215,
+				"textures": 269,
+				"programs": 164
+			},
+			"ice": {
+				"calls": 31,
+				"triangles": 301779,
+				"at": 16.5,
+				"geometries": 219,
+				"textures": 288,
+				"programs": 164
+			},
+			"together": {
+				"calls": 22,
+				"triangles": 293725,
+				"at": 2.3,
+				"geometries": 219,
+				"textures": 288,
+				"programs": 164
+			},
+			"lookup": {
+				"calls": 10,
+				"triangles": 86722,
+				"at": 0.8,
+				"geometries": 219,
+				"textures": 288,
+				"programs": 164
+			},
+			"dots": {
+				"calls": 8,
+				"triangles": 68176,
+				"at": 3.8,
+				"geometries": 220,
+				"textures": 288,
+				"programs": 169
+			},
+			"heights": {
+				"calls": 19,
+				"triangles": 276930,
+				"at": 12,
+				"geometries": 231,
+				"textures": 324,
+				"programs": 173
+			},
+			"orbits": {
+				"calls": 11,
+				"triangles": 73820,
+				"at": 0.8,
+				"geometries": 232,
+				"textures": 324,
+				"programs": 174
+			},
+			"cover": {
+				"calls": 12,
+				"triangles": 114214,
+				"at": 34.5,
+				"geometries": 238,
+				"textures": 326,
+				"programs": 180
+			},
+			"demand": {
+				"calls": 11,
+				"triangles": 114602,
+				"at": 22.5,
+				"geometries": 238,
+				"textures": 326,
+				"programs": 180
+			},
+			"owners": {
+				"calls": 10,
+				"triangles": 114596,
+				"at": 0.8,
+				"geometries": 238,
+				"textures": 326,
+				"programs": 186
+			},
+			"spacecraft": {
+				"calls": 21,
+				"triangles": 371302,
+				"at": 20.3,
+				"geometries": 250,
+				"textures": 329,
+				"programs": 189
+			},
+			"lasers": {
+				"calls": 18,
+				"triangles": 143438,
+				"at": 0.8,
+				"geometries": 253,
+				"textures": 329,
+				"programs": 192
+			},
+			"paths": {
+				"calls": 10,
+				"triangles": 70898,
+				"at": 0.8,
+				"geometries": 255,
+				"textures": 329,
+				"programs": 193
+			},
+			"race": {
+				"calls": 10,
+				"triangles": 63090,
+				"at": 15,
+				"geometries": 256,
+				"textures": 329,
+				"programs": 194
+			},
+			"both": {
+				"calls": 11,
+				"triangles": 81528,
+				"at": 1.5,
+				"geometries": 257,
+				"textures": 329,
+				"programs": 195
+			},
+			"message": {
+				"calls": 8,
+				"triangles": 64198,
+				"at": 0.8,
+				"geometries": 257,
+				"textures": 329,
+				"programs": 195
+			},
+			"offline": {
+				"calls": 11,
+				"triangles": 81486,
+				"at": 1.5,
+				"geometries": 258,
+				"textures": 329,
+				"programs": 196
 			}
 		}
 	},
@@ -211,94 +1534,358 @@
 		"desktop 1440×900, low": {
 			"resting": {
 				"limit": 24,
-				"reached": 3
+				"reached": 1.5
 			},
 			"transition": {
 				"limit": 60,
-				"reached": 3.1
+				"reached": 1.9
 			},
 			"stacking": {
 				"limit": 60,
-				"reached": 2.5
+				"reached": 1.4
 			},
 			"still": {
 				"limit": 0,
 				"reached": 0
+			},
+			"moving": {
+				"sample": {
+					"limit": 60,
+					"reached": 3.7
+				},
+				"apps": {
+					"limit": 60,
+					"reached": 5.3
+				},
+				"networks": {
+					"limit": 60,
+					"reached": 5.3
+				},
+				"people": {
+					"limit": 60,
+					"reached": 3.7
+				},
+				"quiet": {
+					"limit": 60,
+					"reached": 4.3
+				},
+				"local": {
+					"limit": 60,
+					"reached": 1.3
+				},
+				"cellular": {
+					"limit": 60,
+					"reached": 1.3
+				},
+				"internet": {
+					"limit": 60,
+					"reached": 1.7
+				},
+				"crossing": {
+					"limit": 60,
+					"reached": 1.3
+				},
+				"descent": {
+					"limit": 60,
+					"reached": 1.7
+				},
+				"planet": {
+					"limit": 60,
+					"reached": 2.3
+				},
+				"onboard": {
+					"limit": 60,
+					"reached": 1
+				},
+				"towers": {
+					"limit": 60,
+					"reached": 1.7
+				},
+				"gateway": {
+					"limit": 60,
+					"reached": 1.7
+				},
+				"adrift": {
+					"limit": 60,
+					"reached": 0.7
+				},
+				"mountains": {
+					"limit": 60,
+					"reached": 4.7
+				},
+				"ice": {
+					"limit": 60,
+					"reached": 2.7
+				},
+				"heights": {
+					"limit": 60,
+					"reached": 1.8
+				},
+				"demand": {
+					"limit": 60,
+					"reached": 3
+				},
+				"owners": {
+					"limit": 60,
+					"reached": 0.7
+				},
+				"spacecraft": {
+					"limit": 60,
+					"reached": 3
+				},
+				"both": {
+					"limit": 60,
+					"reached": 3.3
+				},
+				"offline": {
+					"limit": 60,
+					"reached": 2
+				}
 			}
 		},
 		"desktop 1440×900, high": {
 			"resting": {
 				"limit": 24,
-				"reached": 2.5
+				"reached": 1
 			},
 			"transition": {
 				"limit": 60,
-				"reached": 3.1
+				"reached": 1.9
 			},
 			"stacking": {
 				"limit": 60,
-				"reached": 2.2
+				"reached": 1.5
 			},
 			"still": {
 				"limit": 0,
 				"reached": 0
+			},
+			"moving": {
+				"sample": {
+					"limit": 60,
+					"reached": 2.3
+				},
+				"apps": {
+					"limit": 60,
+					"reached": 3.3
+				},
+				"networks": {
+					"limit": 60,
+					"reached": 2.7
+				},
+				"people": {
+					"limit": 60,
+					"reached": 2.7
+				},
+				"quiet": {
+					"limit": 60,
+					"reached": 1.9
+				},
+				"local": {
+					"limit": 60,
+					"reached": 1
+				},
+				"cellular": {
+					"limit": 60,
+					"reached": 1.3
+				},
+				"internet": {
+					"limit": 60,
+					"reached": 0.3
+				},
+				"crossing": {
+					"limit": 60,
+					"reached": 1
+				},
+				"descent": {
+					"limit": 60,
+					"reached": 0.3
+				},
+				"planet": {
+					"limit": 60,
+					"reached": 0.3
+				},
+				"onboard": {
+					"limit": 60,
+					"reached": 0.2
+				},
+				"towers": {
+					"limit": 60,
+					"reached": 0.3
+				},
+				"gateway": {
+					"limit": 60,
+					"reached": 0.5
+				},
+				"adrift": {
+					"limit": 60,
+					"reached": 1
+				},
+				"mountains": {
+					"limit": 60,
+					"reached": 0.3
+				},
+				"ice": {
+					"limit": 60,
+					"reached": 2.3
+				},
+				"heights": {
+					"limit": 60,
+					"reached": 1.6
+				},
+				"demand": {
+					"limit": 60,
+					"reached": 2.3
+				},
+				"owners": {
+					"limit": 60,
+					"reached": 0.6
+				},
+				"spacecraft": {
+					"limit": 60,
+					"reached": 1.7
+				},
+				"both": {
+					"limit": 60,
+					"reached": 2.7
+				},
+				"offline": {
+					"limit": 60,
+					"reached": 3.3
+				}
 			}
 		},
 		"phone 390×844, low": {
 			"resting": {
 				"limit": 20,
-				"reached": 5.2
+				"reached": 2.7
 			},
 			"transition": {
 				"limit": 30,
-				"reached": 5
+				"reached": 3.1
 			},
 			"stacking": {
 				"limit": 30,
-				"reached": 6.7
+				"reached": 3.2
 			},
 			"still": {
 				"limit": 0,
 				"reached": 0
+			},
+			"moving": {
+				"sample": {
+					"limit": 30,
+					"reached": 10.7
+				},
+				"apps": {
+					"limit": 30,
+					"reached": 12
+				},
+				"networks": {
+					"limit": 30,
+					"reached": 9.3
+				},
+				"people": {
+					"limit": 30,
+					"reached": 9
+				},
+				"quiet": {
+					"limit": 30,
+					"reached": 11.7
+				},
+				"local": {
+					"limit": 30,
+					"reached": 3.7
+				},
+				"cellular": {
+					"limit": 30,
+					"reached": 3.3
+				},
+				"internet": {
+					"limit": 30,
+					"reached": 2
+				},
+				"crossing": {
+					"limit": 30,
+					"reached": 1.3
+				},
+				"descent": {
+					"limit": 30,
+					"reached": 1.3
+				},
+				"planet": {
+					"limit": 30,
+					"reached": 3
+				},
+				"onboard": {
+					"limit": 30,
+					"reached": 1
+				},
+				"towers": {
+					"limit": 30,
+					"reached": 4
+				},
+				"gateway": {
+					"limit": 30,
+					"reached": 3.3
+				},
+				"adrift": {
+					"limit": 30,
+					"reached": 5.3
+				},
+				"mountains": {
+					"limit": 30,
+					"reached": 7.1
+				},
+				"ice": {
+					"limit": 30,
+					"reached": 4.3
+				},
+				"heights": {
+					"limit": 30,
+					"reached": 7
+				},
+				"demand": {
+					"limit": 30,
+					"reached": 6.3
+				},
+				"owners": {
+					"limit": 30,
+					"reached": 6.3
+				},
+				"spacecraft": {
+					"limit": 30,
+					"reached": 11
+				},
+				"both": {
+					"limit": 30,
+					"reached": 4
+				},
+				"offline": {
+					"limit": 30,
+					"reached": 4
+				}
 			}
 		}
 	},
 	"cycles": [
 		{
-			"geometries": 7,
-			"textures": 12,
-			"programs": 16,
-			"heapMB": 15.8
+			"geometries": 256,
+			"textures": 329,
+			"programs": 196,
+			"heapMB": 268.5
 		},
 		{
-			"geometries": 13,
-			"textures": 23,
-			"programs": 18,
-			"heapMB": 12.8
+			"geometries": 256,
+			"textures": 329,
+			"programs": 196,
+			"heapMB": 270.3
 		},
 		{
-			"geometries": 26,
-			"textures": 27,
-			"programs": 21,
-			"heapMB": 13.2
-		},
-		{
-			"geometries": 26,
-			"textures": 27,
-			"programs": 21,
-			"heapMB": 13.2
-		},
-		{
-			"geometries": 27,
-			"textures": 27,
-			"programs": 22,
-			"heapMB": 13.3
-		},
-		{
-			"geometries": 27,
-			"textures": 27,
-			"programs": 22,
-			"heapMB": 13.4
+			"geometries": 256,
+			"textures": 329,
+			"programs": 196,
+			"heapMB": 271.2
 		}
 	],
 	"renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"

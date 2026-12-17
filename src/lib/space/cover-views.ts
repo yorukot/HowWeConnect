@@ -8,13 +8,14 @@
  *
  * Satellites are those of the teaching model (`constellation.ts`), at `clock` seconds of its time.
  */
-import { Vector3 } from 'three';
+import { Quaternion, Vector3 } from 'three';
 import { over } from '../ocean/globe-views';
 import { EARTH_RADIUS } from '../physics/facts';
 import { orderOf, type Seat } from '../remote/sharing';
-import type { Frame } from '../tour/frame';
-import { type Aim, frameShot } from '../travel/camera';
+import { type Frame, textEnd } from '../tour/frame';
+import { type Aim, frameShot, type Room, roomBeside } from '../travel/camera';
 import type { Triple } from '../travel/path';
+import { globeFrame } from '../world/layout';
 import {
 	clamp,
 	DEG,
@@ -26,9 +27,10 @@ import {
 	surfaceFrame,
 	track
 } from '../world/math';
-import { blendPose, clonePose, type Pose } from '../world/pose';
+import { blendPose, clonePose, FOV_DEG, type Pose } from '../world/pose';
 import { DEMO, ONE, shareOf } from './capacity';
 import { FOOTPRINT, PLACE, PLACE_AT, SATELLITES, STAGES, TEACHING } from './constellation';
+import { USERS } from './delhi';
 import { positionAt } from './orbit';
 import type { Coverage } from './state';
 import { elevationAt } from './visibility';
@@ -145,8 +147,11 @@ export const DEMAND = {
 /** The first satellite comes into the picture. */
 const START = -320;
 export const coverClock = (time: number): number => START + LAPSE.cover * time;
-/** Time slows down while the camera comes down, and goes on slowly. */
-const SLOWING = 4.5;
+/**
+ * Time slows down while the camera comes down, and goes on slowly. As long as this, so that the satellites
+ * over the city have passed each other, seen from the camera, before the second one begins to serve.
+ */
+const SLOWING = 5;
 export function demandClock(time: number): number {
 	const t = Math.max(0, time);
 	const x = Math.min(1, t / SLOWING);
@@ -171,79 +176,73 @@ export const widthOf = (users: number, satellites: number): number =>
 
 /**
  * Marks for people around the place, `DEMO.usersPerMark` of them each: directions from the middle of the
- * Earth, in the order in which they become active. Invented, densest in the middle; no data of the city.
+ * Earth, in the order in which they become active. Invented: they stand on built-up land, densest in the
+ * middle, but nobody has counted anything there.
  */
 export const PEOPLE: readonly Vector3[] = (() => {
-	const many = DEMO.mostUsers / DEMO.usersPerMark;
-	const [sigma, most, apart] = [48_000, 112_000, 5_000];
-	// A fixed sequence of numbers that look random, so that the picture is always the same.
-	let seed = 20_261_216;
-	const next = () => {
-		seed = (seed + 0x6d2b79f5) | 0;
-		let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-		r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
-		return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-	};
-	const seats: Seat[] = [{ x: 0, z: 0 }];
-	let gap = apart * 1.6;
-	while (seats.length < many) {
-		const r = sigma * Math.sqrt(-2 * Math.log(1 - next() * 0.97));
-		const a = next() * 2 * Math.PI;
-		const seat = { x: r * Math.cos(a), z: r * Math.sin(a) };
-		if (r > most || seats.some((s) => Math.hypot(s.x - seat.x, s.z - seat.z) < gap)) {
-			gap = Math.max(apart * 0.55, gap * 0.9995);
-			continue;
-		}
-		seats.push(seat);
-	}
-	const { east, north, up } = surfaceFrame(PLACE.lat, PLACE.lon, EARTH_RADIUS);
-	return orderOf(seats, 0).map((i) => {
-		const { x, z } = seats[i]!;
-		return up
-			.clone()
-			.addScaledVector(east, x / EARTH_RADIUS)
-			.addScaledVector(north, z / EARTH_RADIUS)
-			.normalize();
-	});
+	const { east, north } = surfaceFrame(PLACE.lat, PLACE.lon, EARTH_RADIUS);
+	const seats = USERS.map((p): Seat => ({ x: p.dot(east) * EARTH_RADIUS, z: p.dot(north) * EARTH_RADIUS }));
+	return orderOf(seats, 0).map((i) => USERS[i]!);
 })();
 
 /** Compass bearing from which the camera of `demand` looks, and degrees above the ground. */
 const ASIDE = { az: 270, el: 28 };
-/**
- * Which of the crew serves each person when so many of it are at work: as many people each, side by side
- * in the order in which the satellites stand in the sky of the picture, so that no beam crosses another.
- */
-const SERVED: readonly (readonly number[])[] = (() => {
+/** People and satellites from left to right, as the camera sees them while more satellites join. */
+const [ROW, SKY] = (() => {
 	const { east, north } = surfaceFrame(PLACE.lat, PLACE.lon, EARTH_RADIUS);
 	const a = ASIDE.az * DEG;
 	const right = new Vector3().addScaledVector(east, -Math.cos(a)).addScaledVector(north, Math.sin(a));
-	const people = PEOPLE.map((p, person) => ({ person, x: p.dot(right) })).sort((p, q) => p.x - q.x);
 	const at = demandClock(DEMAND.better);
-	const crew = CREW.map((index, c) => ({
-		c,
-		x: positionAt(SATELLITES[index]!, at, new Vector3()).normalize().dot(right)
-	}));
-	return CREW.map((_, last) => {
-		const now = crew.slice(0, last + 1).sort((p, q) => p.x - q.x);
-		const by: number[] = [];
-		people.forEach(({ person }, i) => {
-			by[person] = now[Math.floor((i / people.length) * now.length)]!.c;
-		});
-		return by;
-	});
+	const crew = CREW.map((i) => positionAt(SATELLITES[i]!, at, new Vector3()).normalize());
+	const sorted = (list: readonly Vector3[]): readonly number[] =>
+		list
+			.map((p, i) => [p.dot(right), i] as const)
+			.sort(([p], [q]) => p - q)
+			.map(([, i]) => i);
+	return [sorted(PEOPLE), sorted(crew)];
 })();
 
-/** How much of the line of a person goes to one of the crew, 0 to 1, with `added` besides the first. */
-export function satelliteOf(person: number, added: number, crew: number): number {
-	const low = clamp(Math.floor(added), 0, CREW.length - 1);
-	const before = SERVED[low]![person]!;
-	const after = SERVED[Math.min(low + 1, CREW.length - 1)]![person]!;
-	if (before === after) return crew === before ? 1 : 0;
-	// One after the other they change over: the old line goes, then the new one comes.
-	const turn = ((person * 0.6180339887) % 1) * 0.6;
-	const x = saturate((added - low - turn) / 0.4);
-	return crew === before ? saturate(1 - 2 * x) : crew === after ? saturate(2 * x - 1) : 0;
+/**
+ * Deals the active people out to the satellites: everybody gets as much, every satellite gives as much,
+ * and both stand in the same order from left to right, so that no beam crosses another. A mark stands for
+ * many people, so one at the border between two satellites is served by both.
+ * @param active marks that are active; the last one may be on its way
+ * @param added satellites besides the first; the last one may be on its way, and gives less
+ * @param out for each mark and each of the crew how much of the line of this mark goes there
+ */
+export function deal(active: number, added: number, out: Float32Array): Float32Array {
+	out.fill(0);
+	if (active <= 0) return out;
+	const each = active / (1 + added);
+	let turn = 0;
+	// Up to here, counted in marks, people have been dealt out, and satellites can serve.
+	let done = 0;
+	let room = each * saturate(added + 1 - SKY[0]!);
+	for (const person of ROW) {
+		const end = done + saturate(active - person);
+		while (done < end) {
+			while (room <= done + 1e-6 && turn < SKY.length - 1) room += each * saturate(added + 1 - SKY[++turn]!);
+			const to = turn === SKY.length - 1 || room > end - 1e-6 ? end : room;
+			out[person * CREW.length + SKY[turn]!]! += to - done;
+			done = to;
+		}
+	}
+	return out;
 }
+
+// ── The edge of the belt ────────────────────────────────────────────────────
+
+/**
+ * Why a part of the Earth stays pale, in the tour and in free exploration: the northernmost ground that
+ * ever sees a satellite of the model. `lon` is where the camera of the closed belt stands.
+ */
+export const EDGE = {
+	id: 'no-further',
+	at: { lat: TEACHING.inclination + FOOTPRINT / DEG, lon: 64 }
+} as const;
+
+/** The city has a name: it is a real place, and everything else about it in this step is our own example. */
+export const CITY = { id: 'delhi', at: PLACE, side: 'below' } as const;
 
 // ── What is there when ──────────────────────────────────────────────────────
 
@@ -285,7 +284,7 @@ export function demandAt(time: number): Coverage {
 		presence: 1,
 		count: lerp(counts.band, counts.double, smoothstep(DEMAND.more, DEMAND.more + 4, time)),
 		area: 1,
-		planes: smoothstep(DEMAND.more, DEMAND.more + 1, time),
+		planes: 0,
 		place: lerp(0.4, 1, smoothstep(0, 2, time)),
 		city: smoothstep(DEMAND.few - 1.6, DEMAND.few + 0.6, time),
 		active: Math.exp(using(time)) / DEMO.mostUsers,
@@ -333,51 +332,82 @@ function beside(aim: Aim): (frame: Frame) => Pose {
 	};
 }
 
-/** The edge of the ground that sees a satellite, as seen from the place. */
-function edgeOf(index: number, clock: number): Triple[] {
-	const up = positionAt(SATELLITES[index]!, clock, new Vector3()).normalize();
-	const side = new Vector3(0, 1, 0).cross(up).normalize();
-	const ahead = up.clone().cross(side);
-	return Array.from({ length: 12 }, (_, i) => {
-		const a = (i / 12) * 2 * Math.PI;
-		return fromPlace(
-			up
-				.clone()
-				.multiplyScalar(Math.cos(FOOTPRINT))
-				.addScaledVector(side, Math.cos(a) * Math.sin(FOOTPRINT))
-				.addScaledVector(ahead, Math.sin(a) * Math.sin(FOOTPRINT))
-				.multiplyScalar(EARTH_RADIUS)
-		);
-	});
+/**
+ * One satellite passes over the place. The camera stands over the Indian Ocean, so that the satellite is
+ * seen above the ground; the Earth begins to the right of the sentences, or below them in a tall window.
+ */
+const PASS = { wide: { lat: -2, lon: 95 }, tall: { lat: -8, lon: 82 } } as const;
+function passView(frame: Frame): Pose {
+	const { width, height, portrait } = frame;
+	const { lat, lon } = portrait ? PASS.tall : PASS.wide;
+	// Where the place is in the window. Its distance from the edge of the Earth goes with the height.
+	const x = portrait ? 0.55 : clamp(roomBeside(frame).left + (0.508 * height) / width, 0.56, 0.745);
+	const y = portrait ? 0.585 : 0.44;
+	const pose: Pose = {
+		focus: new Vector3(),
+		// In a tall window the width limits the ground that sees the satellite.
+		dist: EARTH_RADIUS * (portrait ? Math.max(1.7, 0.8 + (0.62 * height) / width) : 1.65),
+		quat: lookFrom(globeFrame, -lon, lat),
+		shiftX: 0,
+		shiftY: 0
+	};
+	_at.copy(PLACE_AT).applyQuaternion(_turn.copy(pose.quat).invert());
+	const scale = 2 * Math.tan((FOV_DEG / 2) * DEG) * (pose.dist - _at.z);
+	pose.shiftX = x - 0.5 - _at.x / (scale * frame.aspect);
+	pose.shiftY = 0.5 - y - _at.y / scale;
+	return pose;
 }
-
-/** One satellite passes: the ground that sees it from its first contact with the place to the last one. */
-const passView = beside({
-	points: [...edgeOf(0, -95), ...edgeOf(0, 95), satelliteFrom(0, 0)],
-	az: 152,
-	el: 42
-});
+const _turn = new Quaternion();
 const globeView = (frame: Frame, lat: number, lon: number): Pose => over(frame, { lat, lon, size: 0.88 });
+
+/**
+ * For a way between two cameras that both look at the middle of the Earth: its place in the window goes
+ * with its size there, so that its edge moves in one direction only.
+ */
+export function steady(a: Pose, b: Pose, pose: Pose): Pose {
+	const size = ({ dist }: Pose) => 1 / Math.sqrt((dist / EARTH_RADIUS) ** 2 - 1);
+	const [from, to] = [size(a), size(b)];
+	if (Math.abs(to - from) < 1e-6) return pose;
+	const k = saturate((size(pose) - from) / (to - from));
+	pose.shiftX = lerp(a.shiftX, b.shiftX, k);
+	pose.shiftY = lerp(a.shiftY, b.shiftY, k);
+	return pose;
+}
 
 /** The camera of `cover`. */
 export function coverView(frame: Frame, time: number): Pose {
 	const near = passView(frame);
 	if (time <= COVER.out) return near;
-	const lon = lerp(48, 64, smoothstep(COVER.gaps - 2, COVER.end, time));
+	const lon = lerp(48, EDGE.at.lon, smoothstep(COVER.gaps - 2, COVER.end, time));
 	const far = globeView(frame, 24, lon);
 	const t = easeInOut((time - COVER.out) / (COVER.gaps - COVER.out + 0.8));
-	return blendPose(near, far, t, clonePose(near));
+	return steady(near, far, blendPose(near, far, t, clonePose(near)));
 }
 
+/** In a tall window two sentences stand above this picture, and the numbers: in two rows on a phone. */
+export function belowNumbers(frame: Frame): Room {
+	const { width, height } = frame;
+	const phone = width < 480;
+	// Where they begin, as in Figures.svelte.
+	const begin = Math.max(
+		92 + clamp(0.32 * width, 120, 200),
+		textEnd(frame, phone ? [2, 1] : [1, 1]) * height + 16
+	);
+	return { ...roomBeside(frame), top: (begin + (phone ? 106 : 57) + 30) / height };
+}
 /** The city from the side, with the satellites that serve it in the sky above. */
 const cityView = beside({
 	points: [
-		...PEOPLE.filter((_, i) => i % 3 === 0).map((p) => fromPlace(p.clone().multiplyScalar(EARTH_RADIUS))),
-		...CREW.flatMap((i) =>
-			[DEMAND.few, (DEMAND.few + DEMAND.end) / 2, DEMAND.end].map((t) => satelliteFrom(i, demandClock(t)))
+		...PEOPLE.map((p) => fromPlace(p.clone().multiplyScalar(EARTH_RADIUS))),
+		// The others are of interest only from when they serve.
+		...CREW.flatMap((i, c) =>
+			[c ? DEMAND.more : DEMAND.few, DEMAND.better, DEMAND.end].map((t) => satelliteFrom(i, demandClock(t)))
 		)
 	],
-	...ASIDE
+	...ASIDE,
+	tall: { room: belowNumbers },
+	// On a phone on its side the satellites stay below the buttons at the top.
+	short: { room: (frame) => ({ ...roomBeside(frame), top: 54 / frame.height }) }
 });
 /** The camera of `demand`. */
 export function demandView(frame: Frame, time: number): Pose {

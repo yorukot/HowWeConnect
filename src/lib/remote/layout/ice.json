@@ -190,7 +190,7 @@
 			"reach": 9000.0,
 			"rule": "from there on; behind it lies the endless plain of the engine"
 		},
-		"baked": "The picture of snow-near holds the sunlight and the shadows of everything that stands still, bluish where only the sky shines. Let the ground receive real-time shadows only from what moves, or none."
+		"light": "All `snow-` materials: diffuse only, no reflections, no shadows of anything that stands still. Colour = picture × (sun on level ground × fine + sky from above). `fine` is between 0 and 2. For `snow-near` it is (n · sun) / max(N · sun, 0.12) with n from the normal map and N of the surface, because the picture already holds the slope of the surface, the sunlight and all shadows; usual lighting darkens each drift twice. For `snow-plain` and `snow-far` it is (n · sun) / (up · sun). With one rule for all three their borders cannot be seen. Without `fine` the snow looks blurred from closer than 40 m."
 	},
 	"horizon": {
 		"part": "peaks",
@@ -310,24 +310,12 @@
 			[-9.0, -0.123, 90.0, 2.0],
 			[-8.0, -0.169, 98.5, -3.0]
 		],
-		"sledge-drums": [
-			[-7.0, -0.078, 108.0, 5.0]
-		],
-		"vehicle": [
-			[24.0, -0.129, 17.0, 152.0]
-		],
-		"hut": [
-			[34.0, 0.031, -58.0, 0.0]
-		],
-		"person-a": [
-			[12.4, -0.037, -89.2, 152.0]
-		],
-		"person-b": [
-			[19.6, 0.075, 21.4, 38.0]
-		],
-		"person-c": [
-			[18.2, 0.185, 19.9, -18.0]
-		],
+		"sledge-drums": [[-7.0, -0.078, 108.0, 5.0]],
+		"vehicle": [[24.0, -0.129, 17.0, 152.0]],
+		"hut": [[34.0, 0.031, -58.0, 0.0]],
+		"person-a": [[12.4, -0.037, -89.2, 152.0]],
+		"person-b": [[19.6, 0.075, 21.4, 38.0]],
+		"person-c": [[18.2, 0.185, 19.9, -18.0]],
 		"flag": [
 			[-1.2, 0.02, -64.46, 5.0],
 			[0.46, -0.01, -68.34, 6.7],

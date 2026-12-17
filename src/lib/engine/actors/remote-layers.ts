@@ -6,6 +6,7 @@
  * cable, the light on it and its name stay together while its part floats away.
  */
 import { Matrix4, Quaternion, Vector3 } from 'three';
+import type { Remote } from '../../remote/state';
 import aircraft from '../../remote/layout/aircraft.json';
 import antennas from '../../remote/layout/antennas.json';
 import space from '../../remote/layout/space.json';
@@ -123,13 +124,13 @@ const SWEEP = 19;
  * apart, it shows how it follows one: the same slow movement for both kinds, so that one sees
  * what turns in one of them and what stands still in the other.
  * @param open how far it is taken apart
- * @param time clock of the movement, in seconds
+ * @param sweep clock of the movement, in seconds
  */
-export function lookOf(id: VehicleId, flown: number, open: number, time: number, out: Pointing): Pointing {
+export function lookOf(id: VehicleId, flown: number, open: number, sweep: number, out: Pointing): Pointing {
 	pointingOf(towards(id, flown, atSpot(HIGH, _to), _to), out);
 	const show = easeInOut(open);
 	if (show <= 0) return out;
-	const a = (time / SWEEP) * 2 * Math.PI;
+	const a = (sweep / SWEEP) * 2 * Math.PI;
 	out.azimuth += show * (44 * Math.sin(a) - 8);
 	out.elevation += show * (7 - 15 * Math.cos(a) * Math.cos(a) + 6);
 	return out;
@@ -137,6 +138,16 @@ export function lookOf(id: VehicleId, flown: number, open: number, time: number,
 
 const PIVOT_AZIMUTH = new Vector3(...(antennas.steered.azimuth.pivot as [number, number, number]));
 const PIVOT_PANEL = new Vector3(...(antennas.steered.elevation.pivot as [number, number, number]));
+/**
+ * Where a line to the name of a layer ends, in the axes of the layout. What turns is touched on the
+ * axis that it turns about, so that the line stays on it wherever the antenna looks.
+ */
+export function touchOf({ part, touch }: Layer): readonly number[] {
+	if (part === 'antenna-panel') return antennas.steered.elevation.pivot;
+	// The upper side of the disc that carries the two arms.
+	if (part === 'turning-frame') return [PIVOT_AZIMUTH.x, 0.093, PIVOT_AZIMUTH.z];
+	return touch;
+}
 const X = new Vector3(1, 0, 0);
 const Y = new Vector3(0, 1, 0);
 const Z = new Vector3(0, 0, 1);
@@ -174,6 +185,17 @@ export function antennaPart(
 	return out;
 }
 
+const _pointing: Pointing = { azimuth: 0, elevation: 0 };
+/**
+ * What happens to a point of a course, given in the axes of the closed aircraft, that runs through a
+ * part of its antenna: it is lifted with its layer, and turns with it where the layer turns.
+ */
+export function tieTo(part: string, r: Pick<Remote, 'flown' | 'radome' | 'sweep'>, out: Matrix4): Matrix4 {
+	lookOf('first', r.flown, r.radome, r.sweep, _pointing);
+	return antennaPart('steered', part, r.radome, _pointing, out).multiply(FROM_CROWN);
+}
+const FROM_CROWN = new Matrix4().makeTranslation(-CROWN.x, -CROWN.y, -CROWN.z);
+
 // ── Satellites ──────────────────────────────────────────────────────────────
 
 /** Axes of the high satellite: x east, y away from the Earth, z south. */
@@ -187,7 +209,7 @@ export const HIGH_POSE = (() => {
 
 const _next = new Vector3();
 
-/** Position and attitude of a low satellite: x along its way, y away from the Earth. */
+/** Position and attitude of a low satellite: x along its wings, y away from the Earth, z against its way. */
 export function poseSatellite(s: Satellite, t: number, origin: Vector3, quat: Quaternion): void {
 	satelliteAt(s, t, origin);
 	_up.copy(origin).normalize();
@@ -197,7 +219,8 @@ export function poseSatellite(s: Satellite, t: number, origin: Vector3, quat: Qu
 	_ahead.copy(intoEarthAxes(_next, t));
 	_right.crossVectors(_ahead, _up).normalize();
 	_ahead.crossVectors(_up, _right);
-	quat.setFromRotationMatrix(_basis.makeBasis(_ahead, _up, _right));
+	// It flies with its wings across its way and the thruster behind, see `flight` in the layout.
+	quat.setFromRotationMatrix(_basis.makeBasis(_right, _up, _ahead.negate()));
 }
 
 /** Angle by which the wings of the high satellite turn their cells to the sun, given in its own axes. */

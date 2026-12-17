@@ -1,0 +1,183 @@
+{
+	"about": "One broadband satellite in low orbit, and its optical terminal. Read by scripts/assets/build_spacecraft.py and by src/lib/engine/actors/spacecraft.ts. Sizes of one generation (launched since 2023); the model bears no name. Sources and method: research/part-07/modelling-spacecraft.md and data/raw/space/optical.json, key `model`.",
+	"frame": "Metres. x along the wings, y away from the Earth, z towards the edge with the thruster, y = 0 on the Earth side of the body, origin in its middle. A terminal has a frame of its own: origin where its two axes cross, y as above, z the way it looks.",
+	"basis": {
+		"published": "In a filing or on the page of the operator.",
+		"measured": "Read by us in public drawings or pictures; positions to about 0.05 m, the terminal to about 20 percent.",
+		"estimated": "Our estimate. Nothing is published.",
+		"teaching": "Shows how such a terminal works, after a published NASA terminal (MAScOT). Not the inside of the real one, which nobody has described."
+	},
+	"body": {
+		"size": [2.7, 0.1, 4.1],
+		"basis": { "width and length": "published", "depth": "measured" }
+	},
+	"antennas": {
+		"basis": { "number": "published", "size and place": "measured", "tiles under the film": "estimated" },
+		"depth": 0.012,
+		"fields": [
+			{ "at": [-0.66, 1.36], "size": [1.3, 1.32] },
+			{ "at": [0.66, 1.36], "size": [1.3, 1.32] },
+			{ "at": [-0.66, 0.065], "size": [1.3, 1.23] },
+			{ "at": [0.66, 0.065], "size": [1.3, 1.23] },
+			{ "at": [-0.66, -1.305], "size": [1.3, 1.43] }
+		]
+	},
+	"box": {
+		"basis": { "size and place": "measured", "use": "not stated by anyone: never name it" },
+		"at": [0.35, -0.045, -1.32],
+		"size": [0.42, 0.09, 1.46],
+		"film": [0.56, 1.31]
+	},
+	"dishes": {
+		"basis": { "number": "published", "size and place": "measured", "arms and joints": "estimated" },
+		"radius": 0.35,
+		"depth": 0.12,
+		"places": [
+			{ "at": [-2.67, 0.18, 1.62], "tilt": [5, -7], "arm": [-2.02, 0.15, 1.28] },
+			{ "at": [-2.51, 0.18, -1.94], "tilt": [-6, -4], "arm": [-1.83, 0.14, -1.6] },
+			{ "at": [2.51, 0.18, 1.8], "tilt": [4, 6], "arm": [1.82, 0.08, 1.5] }
+		]
+	},
+	"plates": {
+		"basis": { "outline": "measured", "use": "not stated by anyone: never name them" },
+		"depth": 0.02,
+		"outlines": [
+			{
+				"y": 0.15,
+				"corners": [
+					[-1.37, 0.41],
+					[-2.0, 0.41],
+					[-2.25, 1.1],
+					[-1.77, 1.46],
+					[-1.57, 1.51],
+					[-1.37, 1.06]
+				]
+			},
+			{
+				"y": 0.14,
+				"corners": [
+					[-1.38, -0.85],
+					[-1.88, -0.85],
+					[-1.88, -1.73],
+					[-1.38, -1.73]
+				]
+			},
+			{
+				"y": 0.08,
+				"corners": [
+					[1.37, 1.7],
+					[1.87, 1.7],
+					[1.87, 0.84],
+					[1.37, 0.84]
+				]
+			},
+			{
+				"y": 0.1,
+				"corners": [
+					[1.37, -1.0],
+					[2.05, -1.0],
+					[2.05, -1.8],
+					[1.9, -1.95],
+					[1.37, -1.98]
+				]
+			}
+		]
+	},
+	"cylinder": {
+		"basis": { "size and place": "measured", "use": "a gas tank in our reading only" },
+		"y": 0.12,
+		"radius": 0.09,
+		"half": 2.35
+	},
+	"thruster": {
+		"basis": {
+			"kind": "published",
+			"size and place": "measured",
+			"rings": "after a NASA photograph of a thruster of the same kind"
+		},
+		"at": [0, 0.13, 2.7]
+	},
+	"posts": {
+		"basis": { "size and place": "measured" },
+		"x": 0.485,
+		"z": 2.19,
+		"radius": 0.06,
+		"height": 0.28
+	},
+	"wheels": {
+		"basis": { "number": "published", "size": "measured", "tilt": "estimated" },
+		"at": [0.31, 0.19, 2.36],
+		"radius": 0.175,
+		"tilt": 30
+	},
+	"trackers": {
+		"basis": { "number": "published", "size and place": "measured" },
+		"at": [
+			[-1.21, 0.17, 2.24],
+			[1.28, 0.13, 2.18]
+		]
+	},
+	"topSide": { "basis": { "everything": "estimated: no picture of the side away from the Earth was found" } },
+	"wing": {
+		"basis": {
+			"length and width": "published",
+			"place and lattice": "measured",
+			"thickness, cells, hinges, sag and colour": "estimated"
+		},
+		"axis": 0.58,
+		"root": 1.41,
+		"from": 4.7,
+		"to": 17.5,
+		"width": 4.1,
+		"sheet": 0.1,
+		"panels": 16,
+		"knees": [2.8, 5.95, 9.1, 12.25, 15.4],
+		"lattice": 0.37
+	},
+	"terminals": {
+		"basis": {
+			"number": "published",
+			"outer form and place": "measured",
+			"everything inside": "teaching",
+			"bracket": "estimated"
+		},
+		"places": [
+			{ "id": "left", "at": [-0.9, 0.045, 2.22], "facing": 0 },
+			{ "id": "right", "at": [0.9, 0.045, 2.22], "facing": 0 },
+			{ "id": "back", "at": [-0.9, 0.045, -2.25], "facing": 180 }
+		],
+		"opens": "right",
+		"swing": 100,
+		"tilt": [-25, 12],
+		"window": { "at": [0.09, 0, 0.142], "clear": 0.04, "ring": 0.055 },
+		"cover": [0.37, 0.17, 0.26],
+		"telescope": { "at": [0.09, 0, 0], "back": -0.088, "front": 0.114, "radius": 0.05 },
+		"mirrors": { "main": 0.04, "small": 0.0095, "fast": 0.0125, "second": 0.009 },
+		"bench": {
+			"plate": [-0.062, 0.152, -0.196, 0.05],
+			"deck": -0.034,
+			"fast": [0, 0],
+			"divider": [0.062, 0],
+			"second": [0.122, 0],
+			"splitter": [0.062, -0.078],
+			"detector": [0.062, -0.146],
+			"receiver": [0.012, -0.078],
+			"transmitter": [0.122, -0.078]
+		}
+	},
+	"exhibit": {
+		"about": "Where the opened terminal hangs. `at` is the middle of the row in the axes of the spacecraft; the row runs the way the terminal looks, so towards the partner. `s`: metres along it, towards the window. `up`, `out`: metres across, away from the Earth and towards the viewer. `roll`: degrees about the row. Each part moves while the opening goes `from` one value `to` another; the bench is not part of the moving head: it comes from `home`, a place inside the body, in the axes of the spacecraft.",
+		"at": [0.5, 0.42, 3.4],
+		"leave": [0, 0.5],
+		"home": [0.5, 0.045, 1.8],
+		"parts": {
+			"cover": { "s": 0.28, "up": 0.33, "out": -0.06, "roll": 0, "from": 0.28, "to": 0.68 },
+			"shoe": { "s": 0.28, "up": -0.22, "out": 0, "roll": 0, "from": 0.28, "to": 0.68 },
+			"window": { "s": 0.56, "up": 0, "out": 0, "roll": 0, "from": 0.5, "to": 0.86 },
+			"telescope": { "s": 0.3, "up": 0, "out": 0, "roll": 130, "from": 0.52, "to": 0.9 },
+			"fork": { "s": 0.08, "up": 0, "out": 0, "roll": 75, "from": 0.55, "to": 0.94 },
+			"drum": { "s": 0.04, "up": 0, "out": 0, "roll": 75, "from": 0.55, "to": 0.97 },
+			"bench": { "s": -0.24, "up": 0, "out": 0, "roll": 72, "from": 0.46, "to": 0.97 }
+		}
+	}
+}

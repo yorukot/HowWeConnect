@@ -24,27 +24,24 @@ import {
 	type Scene,
 	ShaderMaterial,
 	Vector2,
-	Vector3,
-	Vector4
+	Vector3
 } from 'three';
 import { EARTH_RADIUS } from '../../physics/facts';
 import aircraft from '../../remote/layout/aircraft.json';
 import { EARTH_SPIN } from '../../remote/orbits';
 import {
-	besideLine,
 	COURSES,
-	FOOT,
 	type Kind,
+	MACHINES,
 	MOON_SURFACE,
 	momentAfter,
 	onLine,
 	STANDS_OVER,
-	STATION_ORBIT,
 	STOP_IDS,
 	STOPS
 } from '../../space/height-views';
 import layout from '../../space/layout/orbiters.json';
-import { GEO_RADIUS, groundVelocityAt, orbitOf, positionAt } from '../../space/orbit';
+import { GEO_RADIUS, positionAt } from '../../space/orbit';
 import type { Heights } from '../../space/state';
 import { DEG, geoToUnit, lerp, saturate, smoothstep, surfaceFrame } from '../../world/math';
 import type { Model } from '../models';
@@ -62,7 +59,7 @@ const _a = new Vector3();
 const _b = new Vector3();
 const _c = new Vector3();
 const _d = new Vector3();
-const _m = new Matrix4();
+const _s = new Vector3();
 const X = new Vector3(1, 0, 0);
 
 /** What all lines and points know about the camera. Lengths in units of the far layer. */
@@ -82,23 +79,31 @@ uniform float uScale, uDpr;
 ${BEHIND_GLOBE}
 `;
 const line = (uniforms: Record<string, { value: unknown }>, vertexShader: string, fragmentShader: string) =>
-	new ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms, vertexShader, fragmentShader });
+	new ShaderMaterial({
+		transparent: true,
+		depthTest: false,
+		depthWrite: false,
+		uniforms,
+		vertexShader,
+		fragmentShader
+	});
 
 // ── Straight lines ──────────────────────────────────────────────────────────
 
 /** Straight strokes of constant width on screen, given anew for every picture. */
 class Strokes {
 	readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-	readonly #ends: InstancedBufferAttribute;
 	readonly #looks: InstancedBufferAttribute;
 	#count = 0;
 
 	constructor(scene: Scene, uniforms: Shared, most: number) {
 		const g = new InstancedBufferGeometry();
-		g.setAttribute('position', new BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0]), 3));
+		g.setAttribute(
+			'position',
+			new BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0]), 3)
+		);
 		g.setIndex([0, 1, 2, 0, 2, 3]);
-		this.#ends = new InstancedBufferAttribute(new Float32Array(most * 8), 4);
-		this.#looks = new InstancedBufferAttribute(new Float32Array(most * 2), 2);
+		this.#looks = new InstancedBufferAttribute(new Float32Array(most * 3), 3);
 		g.setAttribute('aA', new InstancedBufferAttribute(new Float32Array(most * 3), 3));
 		g.setAttribute('aB', new InstancedBufferAttribute(new Float32Array(most * 3), 3));
 		g.setAttribute('aLook', this.#looks);
@@ -107,8 +112,7 @@ class Strokes {
 			line(
 				uniforms,
 				/* glsl */ `
-				attribute vec3 aA, aB;
-				attribute vec2 aLook;
+				attribute vec3 aA, aB, aLook;
 				varying vec3 vP;
 				varying float vEdge, vWidth, vTone;
 				uniform vec3 uCam;
@@ -119,7 +123,7 @@ class Strokes {
 					vec4 b = projectionMatrix * vec4(mat3(viewMatrix) * aB, 1.0);
 					vWidth = aLook.x * uDpr;
 					vTone = aLook.y;
-					vP = uCam + mix(aA, aB, position.x) * uScale;
+					vP = uCam + mix(aA, aB, position.x) * aLook.z * uScale;
 					gl_Position = ribbon(a, b, position.x, position.y, vWidth, vEdge);
 					// The test against the Earth is made below, so no near plane may cut the line.
 					gl_Position.z = 0.0;
@@ -148,9 +152,16 @@ class Strokes {
 	add(a: Vector3, b: Vector3, width: number, tone: number): void {
 		if (tone < 0.004 || this.#count >= this.#looks.count) return;
 		const g = this.mesh.geometry;
-		a.toArray(g.getAttribute('aA').array, this.#count * 3);
-		b.toArray(g.getAttribute('aB').array, this.#count * 3);
-		this.#looks.setXY(this.#count++, width, tone);
+		// A picture does not change with the size of everything in it. Measured by its far end, a line
+		// that begins thirty metres away keeps clear of the least depth that `ribbon` can draw.
+		const size = Math.max(a.length(), b.length());
+		_s.copy(a)
+			.divideScalar(size)
+			.toArray(g.getAttribute('aA').array, this.#count * 3);
+		_s.copy(b)
+			.divideScalar(size)
+			.toArray(g.getAttribute('aB').array, this.#count * 3);
+		this.#looks.setXYZ(this.#count++, width, tone, size);
 	}
 	end(): void {
 		const g = this.mesh.geometry;
@@ -180,7 +191,10 @@ class Circles {
 
 	constructor(scene: Scene, uniforms: Shared, pieces: number) {
 		const g = new InstancedBufferGeometry();
-		g.setAttribute('position', new BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0]), 3));
+		g.setAttribute(
+			'position',
+			new BufferAttribute(new Float32Array([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0]), 3)
+		);
 		g.setIndex([0, 1, 2, 0, 2, 3]);
 		const at = new Float32Array(CIRCLES * pieces * 2);
 		for (let i = 0; i < CIRCLES * pieces; i++) at.set([Math.floor(i / pieces), (i % pieces) / pieces], i * 2);
@@ -209,7 +223,17 @@ class Circles {
 					int i = int(aAt.x + 0.5);
 					vec3 look = uLooks[i];
 					if (look.y < 0.004) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-					vec2 angle = 6.283185307 * vec2(aAt.y, aAt.y + uPiece);
+					// Pieces grow with the root of their distance from the camera, counted from the point that
+					// is nearest to it: then each is as far from the true circle on screen as any other. Pieces
+					// of equal length would show their corners where an orbit passes close by.
+					vec3 eye = -uCentres[i];
+					float radius = max(length(uP[i]), 1e-9);
+					vec2 over = vec2(dot(eye, uP[i]), dot(eye, uQ[i])) / radius;
+					float nearest = abs(over.x) + abs(over.y) > 1e-9 ? atan(over.y, over.x) : 0.0;
+					float gap = max(distance(eye, uP[i] * cos(nearest) + uQ[i] * sin(nearest)) / radius, 1e-5);
+					vec2 share = 2.0 * vec2(aAt.y, aAt.y + uPiece) - 1.0;
+					vec2 root = sqrt(gap) + abs(share) * (sqrt(gap + 3.141592654) - sqrt(gap));
+					vec2 angle = nearest + sign(share) * (root * root - gap);
 					vec3 a = uCentres[i] + uP[i] * cos(angle.x) + uQ[i] * sin(angle.x);
 					vec3 b = uCentres[i] + uP[i] * cos(angle.y) + uQ[i] * sin(angle.y);
 					vec4 pa = projectionMatrix * vec4(mat3(viewMatrix) * a, 1.0);
@@ -338,16 +362,27 @@ class Dots {
  * Earth sends up from below, and as much of `Daylight.fill` as the globe gets. Shadows are black in
  * reality; the fill keeps shapes readable and is not natural.
  */
-const spaceLight = () => ({
+export const spaceLight = () => ({
 	uNight: { value: 0 },
 	uFill: { value: 0 },
 	/** In the axes of the camera: down to the Earth, and to the upper left. */
 	uDown: { value: new Vector3(0, -1, 0) },
 	uLeft: { value: new Vector3(-0.5, 0.55, 0.67).normalize() },
-	/** How strongly the ground below is lit, 0 to 1. */
+	/** How much light comes up from the ground below, 0 to 1. */
 	uGround: { value: 1 }
 });
 type SpaceLight = ReturnType<typeof spaceLight>;
+
+/** Sets it for a machine at `at`, or for everything near the camera. */
+export function lightUp(u: SpaceLight, view: View, at: Vector3, light: Daylight): void {
+	u.uNight.value = light.night;
+	u.uFill.value = light.fill;
+	const radius = at.length();
+	_a.copy(at).divideScalar(radius);
+	u.uDown.value.copy(_a).negate().applyQuaternion(_q.copy(view.quat).invert());
+	// Light from below grows weaker with the part of the sky that the Earth fills.
+	u.uGround.value = smoothstep(-0.1, 0.35, _a.dot(light.sun)) * (EARTH_RADIUS / radius) ** 2;
+}
 
 function inSpace(source: MeshStandardMaterial, light: SpaceLight): MeshStandardMaterial {
 	const m = source.clone();
@@ -391,7 +426,7 @@ function inSpace(source: MeshStandardMaterial, light: SpaceLight): MeshStandardM
 }
 
 /** A model at one place, in one of its three versions. */
-class Machine {
+export class Machine {
 	readonly #assembly: Assembly;
 	readonly #limits: readonly [number, number];
 	readonly #size: number;
@@ -418,15 +453,31 @@ class Machine {
 		this.#finest = finest;
 	}
 
-	/** Returns how many pixels wide it is. */
-	update(view: View, origin: Vector3, quat: Quaternion, there: boolean): number {
-		const pixel = view.metresPerPixel(Math.max(_a.copy(origin).sub(view.position).length() - this.#size * 0.3, 1));
+	/**
+	 * Returns how many pixels wide it is.
+	 * @param moved things whose matrix in `copies` has changed
+	 */
+	update(
+		view: View,
+		origin: Vector3,
+		quat: Quaternion,
+		there: boolean,
+		moved: readonly string[] = []
+	): number {
+		const pixel = view.metresPerPixel(
+			Math.max(_a.copy(origin).sub(view.position).length() - this.#size * 0.3, 1)
+		);
 		const pixels = this.#size / pixel;
 		const on = there && pixels > 1.5;
 		this.#assembly.visible = on;
 		if (!on) return 0;
 		const level = Math.max(this.#finest, pixel < this.#limits[0] ? 0 : pixel < this.#limits[1] ? 1 : 2);
-		for (const thing of this.#assembly.things) this.#assembly.show(thing, level);
+		for (const thing of this.#assembly.things) {
+			this.#assembly.show(thing, level);
+			if (moved.includes(thing.name))
+				for (const { batch, instance } of thing.pieces)
+					this.#assembly.meshes[batch]!.setMatrixAt(instance, thing.matrix);
+		}
 		for (const mesh of this.#assembly.meshes) view.place(mesh, origin, quat, view.nearUnit);
 		return pixels;
 	}
@@ -443,15 +494,16 @@ class Machine {
 function attitude(up: Vector3, ahead: Vector3): Quaternion {
 	const y = up.clone().normalize();
 	const x = ahead.clone().addScaledVector(y, -ahead.dot(y)).normalize();
-	return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, y, new Vector3().crossVectors(x, y)));
+	return new Quaternion().setFromRotationMatrix(
+		new Matrix4().makeBasis(x, y, new Vector3().crossVectors(x, y))
+	);
 }
-
-const turnedZ = (pivot: readonly number[], angle: number) =>
-	new Matrix4().makeRotationZ(angle).setPosition(pivot[0]!, pivot[1]!, pivot[2]!);
 
 // ── The actor ───────────────────────────────────────────────────────────────
 
 export type HeightPackage = 'orbiters' | 'aircraft';
+/** Places whose names move. */
+type Anchor = 'low' | 'medium' | 'fixed' | 'ground';
 const AIRCRAFT_PARTS = [
 	'aircraft-fuselage',
 	'shell-crown',
@@ -462,8 +514,6 @@ const AIRCRAFT_PARTS = [
 	'aircraft-wings',
 	'aircraft-engines'
 ] as const;
-/** Of Honolulu to Papeete where it crosses the equator. */
-const AIRCRAFT_BEARING = 167;
 
 /** Widths in CSS pixels and tones of all lines. */
 const LOOK = {
@@ -488,12 +538,11 @@ export class Orbiters {
 	readonly #near: Scene;
 	readonly #finest: number;
 	readonly #machines: Partial<Record<'station' | 'gps' | 'aircraft', Machine>> = {};
-	readonly #places: Readonly<Record<'station' | 'gps' | 'aircraft', { origin: Vector3; quat: Quaternion }>>;
+	readonly places: Readonly<Record<'station' | 'gps' | 'aircraft', { origin: Vector3; quat: Quaternion }>>;
 	readonly #sun = new Vector3();
 	/** Seconds after the epoch of the catalogue at which the orbits begin: the moment of `heights`. */
 	readonly start: number;
-	#ready = false;
-	readonly #anchors: Record<'low' | 'medium' | 'fixed' | 'ground', { at: Vector3; seen: boolean }> = {
+	readonly #anchors: Record<Anchor, { at: Vector3; seen: boolean }> = {
 		low: { at: new Vector3(), seen: false },
 		medium: { at: new Vector3(), seen: false },
 		fixed: { at: new Vector3(), seen: false },
@@ -504,7 +553,7 @@ export class Orbiters {
 	constructor(far: Scene, near: Scene, spec: TierSpec, epoch: number) {
 		const fine = spec.triangles > 500_000 ? 256 : spec.triangles > 200_000 ? 192 : 128;
 		this.#circles = new Circles(far, this.#shared, fine);
-		this.#strokes = new Strokes(far, this.#shared, 2 + STOP_IDS.length + 2);
+		this.#strokes = new Strokes(far, this.#shared, 16 + STOP_IDS.length + 1);
 		this.#dots = new Dots(far, this.#shared, 24);
 		this.#near = near;
 		this.#finest = spec.triangles > 200_000 ? 0 : 1;
@@ -512,16 +561,13 @@ export class Orbiters {
 		sunDirection(epoch / 1000 + this.start, this.#sun);
 
 		const up = onLine(0).normalize();
-		const ground = surfaceFrame(FOOT.lat, FOOT.lon, EARTH_RADIUS);
-		const heading = ground.north.clone().multiplyScalar(Math.cos(AIRCRAFT_BEARING * DEG));
-		heading.addScaledVector(ground.east, Math.sin(AIRCRAFT_BEARING * DEG));
-		const along = groundVelocityAt(orbitOf(STATION_ORBIT), 0, new Vector3());
+		const { aircraft: plane, station, navigation } = MACHINES;
 		// Navigation satellites turn around the line to the Earth until their wings can face the Sun.
 		const wings = new Vector3().crossVectors(up, this.#sun).normalize();
-		this.#places = {
-			aircraft: { origin: onLine(STOPS.aircraft), quat: attitude(up, heading) },
-			station: { origin: besideLine('station'), quat: attitude(up, along) },
-			gps: { origin: besideLine('navigation'), quat: attitude(up, new Vector3().crossVectors(up, wings)) }
+		this.places = {
+			aircraft: { origin: plane.origin, quat: attitude(up, plane.ahead) },
+			station: { origin: station.origin, quat: attitude(up, station.ahead) },
+			gps: { origin: navigation.origin, quat: attitude(up, new Vector3().crossVectors(up, wings)) }
 		};
 	}
 
@@ -541,39 +587,46 @@ export class Orbiters {
 						.setPosition(p[0]!, p[1]!, p[2]!)
 				)
 			);
-			this.#machines.aircraft ??= make([...AIRCRAFT_PARTS.map((n) => at(n)), ...fans], aircraft.span, [0.03, 0.2]);
+			this.#machines.aircraft ??= make(
+				[...AIRCRAFT_PARTS.map((n) => at(n)), ...fans],
+				aircraft.span,
+				[0.03, 0.2]
+			);
 			return;
 		}
 		const toSun = (id: 'station' | 'gps') =>
-			_b.copy(this.#sun).applyQuaternion(new Quaternion().copy(this.#places[id].quat).invert());
+			_b.copy(this.#sun).applyQuaternion(new Quaternion().copy(this.places[id].quat).invert());
 		const wing = toSun('station');
-		const a = Math.atan2(wing.y, wing.x);
+		const a = new Matrix4().makeRotationZ(Math.atan2(wing.y, wing.x));
 		const { station, gps } = layout;
+		const wings = station.wings.z.flatMap((z) =>
+			[0, Math.PI].map((over) =>
+				at('station-wing', a.clone().multiply(new Matrix4().makeRotationX(over).setPosition(0, 0, z)))
+			)
+		);
 		this.#machines.station ??= make(
-			[
-				at('station-body'),
-				at('station-starboard', turnedZ(station.objects['station-starboard'].pivot, a)),
-				at('station-port', turnedZ(station.objects['station-port'].pivot, a))
-			],
+			[at('station-body'), at('station-starboard', a), at('station-port', a), ...wings],
 			station.size[2]!,
 			[0.2, 0.7]
 		);
 		const cell = toSun('gps');
-		const b = Math.atan2(-cell.x, cell.y);
+		const b = new Matrix4().makeRotationZ(Math.atan2(-cell.x, cell.y));
 		this.#machines.gps ??= make(
 			[
 				at('gps-body'),
-				at('gps-wing-south', turnedZ(gps.objects['gps-wing-south'].pivot, b)),
-				at('gps-wing-north', turnedZ(gps.objects['gps-wing-north'].pivot, b))
+				...gps.pivots.map(([x, y, z], i) =>
+					at(
+						'gps-wing',
+						b
+							.clone()
+							.multiply(new Matrix4().makeRotationY(i * Math.PI))
+							.setPosition(x!, y!, z!)
+					)
+				)
 			],
 			gps.size[2]!,
 			[0.03, 0.12]
 		);
-	}
-
-	/** Shaders are compiled when first seen; called ahead of time it avoids a pause later. */
-	get ready(): boolean {
-		return this.#ready && !!this.#machines.station && !!this.#machines.aircraft;
 	}
 
 	/** @param clock seconds after the epoch, the clock of the whole part */
@@ -601,7 +654,6 @@ export class Orbiters {
 		this.#circles.mesh.visible = any;
 		if (any) this.#circles.end();
 		this.#drawMachines(view, lineOn > 0.01, light);
-		this.#ready = true;
 	}
 
 	#hide(i: number): void {
@@ -617,9 +669,24 @@ export class Orbiters {
 		if (tone < 0.004) return;
 		const [width, strong] = LOOK.line;
 		const top = Math.min(reach, MOON_SURFACE);
-		const foot = this.#far(view, onLine(0, _c), _a);
-		const head = this.#far(view, onLine(top, _c), _b);
-		this.#strokes.add(foot, head, width, strong * tone);
+		// In pieces, each no more than some twenty times as far away at one end as at the other: from a
+		// camera beside the line a single one would run from thirty metres to the Moon.
+		const nearest = Math.min(top, Math.max(0, view.position.dot(onLine(1, _d).normalize()) - EARTH_RADIUS));
+		const first = onLine(nearest, _c).distanceTo(view.position);
+		for (const end of [0, top]) {
+			const sign = Math.sign(end - nearest);
+			let from = nearest;
+			for (let away = first * 20; from !== end; away *= 20) {
+				const to = away < Math.abs(end - nearest) ? nearest + sign * away : end;
+				this.#strokes.add(
+					this.#far(view, onLine(from, _c), _a),
+					this.#far(view, onLine(to, _c), _b),
+					width,
+					strong * tone
+				);
+				from = to;
+			}
+		}
 		// Marks across the line, of the same size on screen wherever they are.
 		const up = onLine(1, _d).normalize();
 		const low = view.project(onLine(0, _c), new Vector3());
@@ -628,8 +695,8 @@ export class Orbiters {
 			const shown = smoothstep(height * 0.82, height * 0.999, reach);
 			if (shown <= 0) continue;
 			const p = onLine(height, _c);
-			const across = _m.elements && new Vector3().copy(view.position).sub(p);
-			const depth = -across.dot(view.back) * -1;
+			const across = new Vector3().copy(view.position).sub(p);
+			const depth = across.dot(view.back);
 			if (depth <= 0) continue;
 			const side = across.cross(up).normalize();
 			const screen = view.project(p, new Vector3());
@@ -659,7 +726,15 @@ export class Orbiters {
 			// From close by, a circle of straight pieces would pass beside the machine that flies on it.
 			const far = smoothstep(0.02, 0.2, view.dist / orbit.radius);
 			const [width, tone] = LOOK[kind];
-			this.#circles.set(i, centre, placed(orbit.p, orbit.radius, p), placed(orbit.q, orbit.radius, q), width, tone * on * far, 0.62);
+			this.#circles.set(
+				i,
+				centre,
+				placed(orbit.p, orbit.radius, p),
+				placed(orbit.q, orbit.radius, q),
+				width,
+				tone * on * far,
+				0.62
+			);
 			// In `heights` the orbits are there for their height; their satellites come when they move.
 			const dots = on * (1 - state.line);
 			if (dots < 0.004) return;
@@ -668,11 +743,25 @@ export class Orbiters {
 				const chosen = kind === 'ring' && k === 0;
 				const mark = chosen ? saturate(state.fixed * 2) : 0;
 				this.#dots.add(this.#far(view, at, rel), DOT[kind] + 0.8 * mark, dots, 9 * mark * (2 - mark));
-				const anchor = chosen ? this.#anchors.fixed : k === 0 && kind === 'low' ? this.#anchors.low : k === 0 && kind === 'medium' ? this.#anchors.medium : null;
+				const anchor = chosen
+					? this.#anchors.fixed
+					: k === 0 && kind === 'medium'
+						? this.#anchors.medium
+						: null;
 				if (!anchor || anchor.seen) return;
 				anchor.at.copy(at);
 				anchor.seen = !view.behindEarth(at);
 			});
+			// A satellite close to the Earth would carry its name across it: the name stands above the orbit.
+			const { low: top } = this.#anchors;
+			if (kind !== 'low' || top.seen) return;
+			const high = Math.atan2(q.dot(view.up), p.dot(view.up));
+			top.at
+				.copy(p)
+				.multiplyScalar(Math.cos(high))
+				.addScaledVector(q, Math.sin(high))
+				.multiplyScalar(view.farUnit);
+			top.seen = !view.behindEarth(top.at);
 		});
 
 		// The line from the satellite that stands still down to the place below it.
@@ -703,7 +792,8 @@ export class Orbiters {
 		[STOPS.broadband, STOPS.oneweb].forEach((height, k) => {
 			const r = EARTH_RADIUS + height;
 			const pixels = height / view.metresPerPixel(eye);
-			const on = state.line * state.low * strength * smoothstep(0.35, 1, pixels) * (1 - smoothstep(40, 90, pixels));
+			const on =
+				state.line * state.low * strength * smoothstep(0.35, 1, pixels) * (1 - smoothstep(40, 90, pixels));
 			if (on < 0.004 || eye < r * 1.5) return this.#hide(i + 1 + k);
 			const toward = _a.copy(view.position).divideScalar(eye);
 			const radius = (r * Math.sqrt(1 - (r / eye) ** 2)) / view.farUnit;
@@ -716,14 +806,9 @@ export class Orbiters {
 	}
 
 	#drawMachines(view: View, there: boolean, light: Daylight): void {
-		const u = this.#light;
-		u.uNight.value = light.night;
-		u.uFill.value = light.fill;
-		const turn = _q.copy(view.quat).invert();
-		u.uDown.value.copy(view.position).normalize().negate().applyQuaternion(turn);
-		u.uGround.value = smoothstep(-0.1, 0.35, _a.copy(view.position).normalize().dot(light.sun));
+		lightUp(this.#light, view, view.position, light);
 		for (const id of ['aircraft', 'station', 'gps'] as const) {
-			const { origin, quat } = this.#places[id];
+			const { origin, quat } = this.places[id];
 			this.#machines[id]?.update(view, origin, quat, there);
 		}
 	}
@@ -734,11 +819,12 @@ export class Orbiters {
 	}
 
 	/**
-	 * Where a thing is whose name moves: `low` and `medium`, one satellite of each kind; `fixed`, the
-	 * geostationary one; `ground`, the place below it. False while the Earth is in front of it.
+	 * Where a thing is whose name moves: `low`, the highest point of a low orbit in the picture; `medium`,
+	 * a satellite; `fixed`, the geostationary one; `ground`, the place below it. False while the Earth is
+	 * in front of it.
 	 */
 	anchor(part: string, out: Vector3): boolean {
-		const a = this.#anchors[part as keyof typeof this.#anchors];
+		const a = this.#anchors[part as Anchor];
 		if (!a) return false;
 		out.copy(a.at);
 		return a.seen;

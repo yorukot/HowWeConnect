@@ -1,0 +1,1237 @@
+{
+ "source": "apnic-labs-ipv6-series",
+ "world": {
+  "label": "World (XA)",
+  "first": "2013-10-07",
+  "last": "2026-12-15",
+  "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+  "smoothing": "30-day simple smoothing as published in the file ('30')",
+  "points": [
+   {
+    "date": "2014-01-01",
+    "capable": 1.86,
+    "preferred": 1.72
+   },
+   {
+    "date": "2014-07-01",
+    "capable": 2.32,
+    "preferred": 2.1
+   },
+   {
+    "date": "2015-01-01",
+    "capable": 3.23,
+    "preferred": 2.99
+   },
+   {
+    "date": "2015-07-01",
+    "capable": 4.34,
+    "preferred": 3.35
+   },
+   {
+    "date": "2016-01-01",
+    "capable": 5.72,
+    "preferred": 5.09
+   },
+   {
+    "date": "2016-07-01",
+    "capable": 6.45,
+    "preferred": 5.79
+   },
+   {
+    "date": "2017-01-01",
+    "capable": 9.06,
+    "preferred": 8.09
+   },
+   {
+    "date": "2017-07-01",
+    "capable": 14.14,
+    "preferred": 13.44
+   },
+   {
+    "date": "2018-01-01",
+    "capable": 17.47,
+    "preferred": 16.82
+   },
+   {
+    "date": "2018-07-01",
+    "capable": 18.62,
+    "preferred": 17.88
+   },
+   {
+    "date": "2019-01-01",
+    "capable": 19.29,
+    "preferred": 18.52
+   },
+   {
+    "date": "2019-07-01",
+    "capable": 23.19,
+    "preferred": 22.39
+   },
+   {
+    "date": "2020-01-01",
+    "capable": 24.45,
+    "preferred": 23.65
+   },
+   {
+    "date": "2020-07-01",
+    "capable": 25.66,
+    "preferred": 24.5
+   },
+   {
+    "date": "2021-01-01",
+    "capable": 28.03,
+    "preferred": 26.66
+   },
+   {
+    "date": "2021-07-01",
+    "capable": 27.33,
+    "preferred": 25.9
+   },
+   {
+    "date": "2022-01-01",
+    "capable": 29.58,
+    "preferred": 27.91
+   },
+   {
+    "date": "2022-07-01",
+    "capable": 31.57,
+    "preferred": 30.24
+   },
+   {
+    "date": "2023-01-01",
+    "capable": 32.71,
+    "preferred": 31.92
+   },
+   {
+    "date": "2023-07-01",
+    "capable": 35.34,
+    "preferred": 34.43
+   },
+   {
+    "date": "2024-01-01",
+    "capable": 36.5,
+    "preferred": 35.68
+   },
+   {
+    "date": "2024-07-01",
+    "capable": 37.93,
+    "preferred": 36.91
+   },
+   {
+    "date": "2025-01-01",
+    "capable": 39.69,
+    "preferred": 38.48
+   },
+   {
+    "date": "2025-07-01",
+    "capable": 39.33,
+    "preferred": 37.23
+   },
+   {
+    "date": "2026-01-01",
+    "capable": 42.84,
+    "preferred": 41.32
+   },
+   {
+    "date": "2026-07-01",
+    "capable": 42.94,
+    "preferred": 41.25
+   },
+   {
+    "date": "2026-11-15",
+    "capable": 44.59,
+    "preferred": 40.99
+   },
+   {
+    "date": "2026-12-15",
+    "capable": 42.79,
+    "preferred": 39.6
+   }
+  ]
+ },
+ "economies": {
+  "IN": {
+   "label": "IN",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 0.02,
+     "preferred": 0.03
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 0.03,
+     "preferred": 0.05
+    },
+    {
+     "date": "2015-01-01",
+     "capable": 0.07,
+     "preferred": 0.08
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 0.99,
+     "preferred": 0.48
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 1.22,
+     "preferred": 1.14
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 2.02,
+     "preferred": 1.3
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 12.26,
+     "preferred": 10.04
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 40.96,
+     "preferred": 40.05
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 56.39,
+     "preferred": 55.24
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 58.69,
+     "preferred": 57.27
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 53.37,
+     "preferred": 51.65
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 65.67,
+     "preferred": 65.38
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 63.75,
+     "preferred": 62.78
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 68.49,
+     "preferred": 67.77
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 72.77,
+     "preferred": 70.98
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 74.05,
+     "preferred": 70.22
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 72.42,
+     "preferred": 69.39
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 76.18,
+     "preferred": 74.94
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 75.61,
+     "preferred": 75.01
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 77.61,
+     "preferred": 77.24
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 82.02,
+     "preferred": 81.45
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 79.35,
+     "preferred": 78.49
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 78.77,
+     "preferred": 77.9
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 70.57,
+     "preferred": 65.07
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 78.59,
+     "preferred": 77.72
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 78.68,
+     "preferred": 76.97
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 76.96,
+     "preferred": 74.0
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 79.25,
+     "preferred": 77.09
+    }
+   ]
+  },
+  "TW": {
+   "label": "TW",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 0.62,
+     "preferred": 0.54
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 0.72,
+     "preferred": 0.69
+    },
+    {
+     "date": "2015-01-01",
+     "capable": 0.89,
+     "preferred": 0.85
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 1.32,
+     "preferred": 0.57
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 0.67,
+     "preferred": 0.49
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 0.17,
+     "preferred": 0.16
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 1.67,
+     "preferred": 0.1
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 0.41,
+     "preferred": 0.37
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 0.9,
+     "preferred": 0.83
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 12.65,
+     "preferred": 12.02
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 30.0,
+     "preferred": 28.87
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 33.7,
+     "preferred": 33.28
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 42.17,
+     "preferred": 41.2
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 46.46,
+     "preferred": 45.35
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 50.63,
+     "preferred": 49.41
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 36.9,
+     "preferred": 35.56
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 45.41,
+     "preferred": 43.48
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 37.92,
+     "preferred": 36.97
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 47.62,
+     "preferred": 46.47
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 52.71,
+     "preferred": 49.22
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 59.52,
+     "preferred": 53.79
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 58.4,
+     "preferred": 48.65
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 60.28,
+     "preferred": 51.93
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 58.96,
+     "preferred": 51.79
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 56.7,
+     "preferred": 53.93
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 58.27,
+     "preferred": 56.4
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 62.51,
+     "preferred": 58.17
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 63.86,
+     "preferred": 58.18
+    }
+   ]
+  },
+  "US": {
+   "label": "US",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 6.23,
+     "preferred": 5.8
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 7.95,
+     "preferred": 7.34
+    },
+    {
+     "date": "2015-01-01",
+     "capable": 14.51,
+     "preferred": 13.41
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 23.96,
+     "preferred": 19.02
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 30.24,
+     "preferred": 27.3
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 33.59,
+     "preferred": 30.98
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 33.67,
+     "preferred": 30.97
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 42.96,
+     "preferred": 40.27
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 44.66,
+     "preferred": 42.85
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 44.75,
+     "preferred": 42.71
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 47.81,
+     "preferred": 46.97
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 54.69,
+     "preferred": 53.92
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 55.17,
+     "preferred": 54.29
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 52.73,
+     "preferred": 51.62
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 51.97,
+     "preferred": 51.15
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 44.46,
+     "preferred": 43.53
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 47.36,
+     "preferred": 45.06
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 51.87,
+     "preferred": 50.62
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 54.91,
+     "preferred": 53.72
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 56.07,
+     "preferred": 54.19
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 53.82,
+     "preferred": 52.72
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 56.26,
+     "preferred": 55.5
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 54.83,
+     "preferred": 53.95
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 58.04,
+     "preferred": 57.28
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 58.71,
+     "preferred": 57.81
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 59.83,
+     "preferred": 58.55
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 65.64,
+     "preferred": 60.44
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 68.99,
+     "preferred": 60.45
+    }
+   ]
+  },
+  "CN": {
+   "label": "CN",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 0.68,
+     "preferred": 0.6
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 1.95,
+     "preferred": 1.64
+    },
+    {
+     "date": "2015-01-01",
+     "capable": 0.77,
+     "preferred": 0.66
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 1.05,
+     "preferred": 0.61
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 1.36,
+     "preferred": 1.07
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 0.51,
+     "preferred": 0.26
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 4.73,
+     "preferred": 3.91
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 0.37,
+     "preferred": 0.26
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 0.4,
+     "preferred": 0.29
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 2.95,
+     "preferred": 2.75
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 6.72,
+     "preferred": 5.62
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 13.0,
+     "preferred": 10.59
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 17.07,
+     "preferred": 14.98
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 17.0,
+     "preferred": 13.13
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 21.13,
+     "preferred": 16.72
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 18.79,
+     "preferred": 16.47
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 24.58,
+     "preferred": 21.18
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 25.81,
+     "preferred": 21.86
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 25.65,
+     "preferred": 23.81
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 31.4,
+     "preferred": 29.37
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 32.37,
+     "preferred": 30.53
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 36.3,
+     "preferred": 33.72
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 40.86,
+     "preferred": 38.44
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 44.29,
+     "preferred": 40.63
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 52.65,
+     "preferred": 48.87
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 49.9,
+     "preferred": 44.74
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 49.57,
+     "preferred": 39.46
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 36.08,
+     "preferred": 30.1
+    }
+   ]
+  },
+  "FR": {
+   "label": "FR",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 5.39,
+     "preferred": 5.02
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 5.03,
+     "preferred": 4.73
+    },
+    {
+     "date": "2015-01-01",
+     "capable": 5.96,
+     "preferred": 5.75
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 6.06,
+     "preferred": 4.99
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 7.12,
+     "preferred": 6.54
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 13.59,
+     "preferred": 13.02
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 18.98,
+     "preferred": 18.1
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 24.69,
+     "preferred": 23.77
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 24.54,
+     "preferred": 23.66
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 21.14,
+     "preferred": 20.48
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 21.54,
+     "preferred": 20.71
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 32.32,
+     "preferred": 31.59
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 38.76,
+     "preferred": 37.19
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 41.27,
+     "preferred": 37.17
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 43.51,
+     "preferred": 43.05
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 40.21,
+     "preferred": 38.33
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 42.18,
+     "preferred": 38.18
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 43.58,
+     "preferred": 42.6
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 61.85,
+     "preferred": 61.13
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 65.55,
+     "preferred": 65.19
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 66.76,
+     "preferred": 66.38
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 65.57,
+     "preferred": 65.09
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 70.71,
+     "preferred": 70.03
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 75.99,
+     "preferred": 74.68
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 78.74,
+     "preferred": 77.88
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 83.17,
+     "preferred": 82.53
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 84.83,
+     "preferred": 83.58
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 85.94,
+     "preferred": 83.84
+    }
+   ]
+  },
+  "BR": {
+   "label": "BR",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 0.02,
+     "preferred": 0.02
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 0.04,
+     "preferred": 0.04
+    },
+    {
+     "date": "2015-01-01",
+     "capable": 0.14,
+     "preferred": 0.14
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 2.17,
+     "preferred": 1.64
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 8.67,
+     "preferred": 8.19
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 10.55,
+     "preferred": 9.99
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 11.67,
+     "preferred": 11.31
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 17.12,
+     "preferred": 16.33
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 20.87,
+     "preferred": 20.29
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 28.06,
+     "preferred": 26.48
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 25.47,
+     "preferred": 25.03
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 27.55,
+     "preferred": 27.0
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 31.64,
+     "preferred": 30.85
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 32.57,
+     "preferred": 32.27
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 36.47,
+     "preferred": 36.04
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 38.65,
+     "preferred": 37.04
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 38.66,
+     "preferred": 38.33
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 39.91,
+     "preferred": 39.34
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 40.93,
+     "preferred": 40.63
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 46.33,
+     "preferred": 46.0
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 46.17,
+     "preferred": 45.68
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 49.18,
+     "preferred": 48.8
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 50.46,
+     "preferred": 49.99
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 51.72,
+     "preferred": 51.27
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 54.17,
+     "preferred": 53.61
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 53.97,
+     "preferred": 53.01
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 60.7,
+     "preferred": 58.62
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 61.89,
+     "preferred": 59.11
+    }
+   ]
+  },
+  "NG": {
+   "label": "NG",
+   "first": "2013-10-08",
+   "last": "2026-12-15",
+   "copyright": "(C) APNIC Pty/Ltd. re-use with attribution permitted",
+   "smoothing": "30-day simple smoothing as published in the file ('30')",
+   "points": [
+    {
+     "date": "2014-01-01",
+     "capable": 0.0,
+     "preferred": 0.0
+    },
+    {
+     "date": "2014-07-01",
+     "capable": 0.0,
+     "preferred": 0.0
+    },
+    {
+     "date": "2015-07-01",
+     "capable": 0.13,
+     "preferred": 0.0
+    },
+    {
+     "date": "2016-01-01",
+     "capable": 0.01,
+     "preferred": 0.0
+    },
+    {
+     "date": "2016-07-01",
+     "capable": 0.01,
+     "preferred": 0.0
+    },
+    {
+     "date": "2017-01-01",
+     "capable": 0.02,
+     "preferred": 0.0
+    },
+    {
+     "date": "2017-07-01",
+     "capable": 0.0,
+     "preferred": 0.0
+    },
+    {
+     "date": "2018-01-01",
+     "capable": 0.01,
+     "preferred": 0.01
+    },
+    {
+     "date": "2018-07-01",
+     "capable": 0.01,
+     "preferred": 0.0
+    },
+    {
+     "date": "2019-01-01",
+     "capable": 0.0,
+     "preferred": 0.0
+    },
+    {
+     "date": "2019-07-01",
+     "capable": 3.34,
+     "preferred": 0.01
+    },
+    {
+     "date": "2020-01-01",
+     "capable": 0.01,
+     "preferred": 0.01
+    },
+    {
+     "date": "2020-07-01",
+     "capable": 0.14,
+     "preferred": 0.01
+    },
+    {
+     "date": "2021-01-01",
+     "capable": 0.05,
+     "preferred": 0.01
+    },
+    {
+     "date": "2021-07-01",
+     "capable": 0.13,
+     "preferred": 0.01
+    },
+    {
+     "date": "2022-01-01",
+     "capable": 0.12,
+     "preferred": 0.04
+    },
+    {
+     "date": "2022-07-01",
+     "capable": 0.59,
+     "preferred": 0.53
+    },
+    {
+     "date": "2023-01-01",
+     "capable": 0.37,
+     "preferred": 0.33
+    },
+    {
+     "date": "2023-07-01",
+     "capable": 0.68,
+     "preferred": 0.66
+    },
+    {
+     "date": "2024-01-01",
+     "capable": 0.6,
+     "preferred": 0.59
+    },
+    {
+     "date": "2024-07-01",
+     "capable": 1.74,
+     "preferred": 1.67
+    },
+    {
+     "date": "2025-01-01",
+     "capable": 3.55,
+     "preferred": 3.24
+    },
+    {
+     "date": "2025-07-01",
+     "capable": 3.46,
+     "preferred": 3.27
+    },
+    {
+     "date": "2026-01-01",
+     "capable": 4.35,
+     "preferred": 4.04
+    },
+    {
+     "date": "2026-07-01",
+     "capable": 5.48,
+     "preferred": 4.96
+    },
+    {
+     "date": "2026-11-15",
+     "capable": 6.91,
+     "preferred": 6.44
+    },
+    {
+     "date": "2026-12-15",
+     "capable": 6.88,
+     "preferred": 6.48
+    }
+   ]
+  }
+ },
+ "worldTableValue": {
+  "period": {
+   "start": "2026-10-17",
+   "end": "2026-11-15"
+  },
+  "capable": 44.41,
+  "preferred": 40.8,
+  "samples": 958116646
+ },
+ "worldTableValueLater": {
+  "period": {
+   "start": "2026-11-16",
+   "end": "2026-12-15"
+  },
+  "capable": 42.47,
+  "preferred": 39.39,
+  "samples": 896852880
+ },
+ "notes": [
+  "Points are the file's 30-day smoothed values on 1 January and 1 July, on 15 November 2026 (end of the primary window) and on the last day.",
+  "China (CN): between 19 November and 4 December 2026 the measured share fell to about 4 percent while the daily sample stayed above 1 million; from 5 December the sample fell to about 100,000 a day at about 54 percent. The points after 15 November 2026 are not comparable with the earlier ones."
+ ],
+ "unstableBetweenWindows": [
+  {
+   "cc": "CN",
+   "capable": 49.06,
+   "laterCapable": 20.76,
+   "samples": 32814397,
+   "laterSamples": 20748167
+  },
+  {
+   "cc": "LI",
+   "capable": 54.96,
+   "laterCapable": 40.79,
+   "samples": 13393,
+   "laterSamples": 12875
+  },
+  {
+   "cc": "PR",
+   "capable": 56.53,
+   "laterCapable": 71.31,
+   "samples": 953731,
+   "laterSamples": 924299
+  }
+ ]
+}

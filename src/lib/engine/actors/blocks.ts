@@ -9,6 +9,7 @@ import {
 	Vector3
 } from 'three';
 import { HDD } from '../../physics/facts';
+import { LAYERS } from '../../stats/floor';
 import { BLOCK_BEARING, DRIVE_AXES, beside } from '../../world/layout';
 import { easeOut } from '../../world/math';
 import type { World } from '../../world/state';
@@ -16,7 +17,7 @@ import { color } from '../palette';
 import type { View } from '../view';
 
 /** Blocks shown at most; after that the picture is complete and nothing more is added. */
-export const MAX_BLOCKS = 24;
+export const MAX_BLOCKS = 12;
 const STACKS = 4;
 const PER_ROW = 6;
 const PITCH = { x: 0.62, z: 0.56 };
@@ -26,6 +27,12 @@ export function blockPosition(index: number): { right: number; away: number } {
 	const row = Math.floor(index / PER_ROW);
 	const column = index % PER_ROW;
 	return { right: 1.72 + column * PITCH.x, away: row * PITCH.z };
+}
+
+/** The middle of the top of the first block. */
+export function firstBlock(out: Vector3): Vector3 {
+	const { right, away } = blockPosition(0);
+	return out.copy(beside(BLOCK_BEARING, right, away, LAYERS * HDD.height));
 }
 
 /**

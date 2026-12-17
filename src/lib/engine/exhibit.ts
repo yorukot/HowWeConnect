@@ -77,13 +77,13 @@ export class Exhibit {
 
 	/**
 	 * The tour goes to another step.
-	 * @param settled the step is shown as it stands at its end
+	 * @param finished it goes directly to a picture that is finished, by going back
 	 * @param placed the drives are already there under another name, so they need no entrance
 	 * @param time of the scene at which it goes on, if it is not played from its beginning
 	 * @param delay seconds that the step has to wait for something else in any case
 	 * @returns seconds the step has to wait until the drives are where it starts
 	 */
-	follow(step: Step, settled: boolean, reduced: boolean, placed: boolean, time = 0, delay = 0): number {
+	follow(step: Step, finished: boolean, reduced: boolean, placed: boolean, time = 0, delay = 0): number {
 		const shown = this.opacity > 0.01;
 		this.#depart();
 		this.look = null;
@@ -92,6 +92,8 @@ export class Exhibit {
 			this.#leaving = true;
 			return 0;
 		}
+		// Names go by the time of the new scene from its first picture on.
+		this.#time = time;
 		if (reduced) {
 			this.opacity = 1;
 			return 0;
@@ -99,18 +101,26 @@ export class Exhibit {
 		const { act, labels } = this.#scene;
 		// While the drives are on their way, the scene already runs up to that moment.
 		const onset = Math.max(0, time - Math.max(TIDY_S, delay) + TIDY_S);
-		play(act, settled ? act.duration + 1 : onset, this.#goal);
+		play(act, finished ? time : onset, this.#goal);
 		if (!shown) {
 			if (!placed) this.#arriving = REVISIT_S;
 			this.opacity = placed ? 1 : 0;
 			return 0;
 		}
-		if (alike(this.#from, this.#goal) && (settled || !delay || !onset)) return 0;
+		if (alike(this.#from, this.#goal) && (finished || !delay || !onset)) return 0;
 		const groupOf = new Int16Array(CAPACITY).fill(-1);
 		labels.forEach(({ group }, k) => group.units.forEach((u) => (groupOf[u] = k)));
-		const move = passage(this.#from, this.#goal, settled ? REVISIT_S : TIDY_S, groupOf).act;
+		const move = passage(this.#from, this.#goal, finished ? REVISIT_S : TIDY_S, groupOf).act;
 		this.#moves = [move];
-		return settled ? 0 : move.duration;
+		return finished ? 0 : move.duration;
+	}
+
+	/** Shows drives that were not on show, where they belong; returns the seconds it takes. */
+	#appear(field: Field, reduced: boolean): number {
+		copyField(field, this.field);
+		this.opacity = reduced ? 1 : 0;
+		this.#arriving = reduced ? 0 : REVISIT_S;
+		return this.#arriving;
 	}
 
 	/** Goes to a table of one's own choice; returns the seconds it takes. */
@@ -124,12 +134,7 @@ export class Exhibit {
 		const to = tableOf(look);
 		this.#groups = to.groups;
 		copyField(to.field, this.#goal);
-		if (reduced || !shown) {
-			copyField(to.field, this.field);
-			this.opacity = reduced ? 1 : 0;
-			this.#arriving = reduced ? 0 : REVISIT_S;
-			return this.#arriving;
-		}
+		if (reduced || !shown) return this.#appear(to.field, reduced);
 		// Between tables that nobody has matched, the drives first become plain and equal again.
 		if (before && unrelated(before, look)) {
 			const between = plain(look);
@@ -171,7 +176,10 @@ export class Exhibit {
 			this.#moves = [];
 			return;
 		}
+		const shown = this.opacity > 0.01;
 		this.#depart();
+		// Their entrance had only begun, so there is nothing yet that could go on.
+		if (!shown) return void this.#appear(to.field, reduced);
 		copyField(to.field, reduced ? this.field : this.#goal);
 		if (!reduced) this.#moves = [passageTo(this.#from, to, TIDY_S).act];
 	}

@@ -51,7 +51,7 @@ Distances, elevations, delays, satellites in reach, shared capacity. Calculated 
 | Low satellites | 480 km and 53°, 72 planes of 22; 490 km and 97.4°, 15 planes of 20 | chosen, illustration |
 | Lowest elevation in use | 25° at both ends | chosen; one real system advertises 25° (`elevation-limits` in `satellites.json`) |
 | Handover between satellites | when another one is 3° better, or the old one falls below 25° | assumption |
-| Reach of a tower | 150 km, upper end of 70 to 150 km | planning assumption for Europe, ECC Report 233 (`atg-cell` in `aircraft.json`) |
+| Reach of a tower | 90 km, typical value within 70 to 150 km | planning assumption for Europe, ECC Report 233 (`atg-cell` in `aircraft.json`) |
 | Towers | three, 30 m high, 150 and 155 km apart | height and spacing from research A, places chosen |
 | Handover between towers | when another one is 15 km nearer | assumption |
 
@@ -75,9 +75,9 @@ The numbers of planes and satellites must not be shown or quoted. They describe 
 | First to second tower | 217 s | 54 km |
 | Second to third tower | 827 s | 207 km |
 | Coast | 1,248 s | 312 km |
-| Last tower out of reach | 1,702 s | 426 km, 114 km beyond the coast |
+| Last tower out of reach | 1,461 s | 365 km, 53 km beyond the coast |
 
-Geometry alone would allow 388 km from this height to a tower of 30 m. The reach of 150 km is the upper end of a planning assumption for Europe, no general value. That the last tower is lost there is our decision.
+Geometry alone would allow 388 km from this height to a tower of 30 m. The reach of 90 km is the typical value of a planning assumption for Europe (70 to 150 km), no general value. The scene draws it as a circle around each tower, and a circle should show what is typical, not what is possible at best. That the last tower is lost there is our decision.
 
 ## Shared capacity
 

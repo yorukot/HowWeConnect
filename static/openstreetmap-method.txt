@@ -1,0 +1,180 @@
+HOW THE MAPS FROM OPENSTREETMAP WERE MADE
+
+"How We Connect" shows maps that were derived from OpenStreetMap. This text describes the method of
+making the alterations, as section 4.6 b of the Open Database License asks, so that anybody can
+repeat them.
+
+Contains information from OpenStreetMap, (c) OpenStreetMap contributors, which is made available
+under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+https://www.openstreetmap.org/copyright
+
+What we derived from OpenStreetMap, as described here, is offered under the same license, ODbL 1.0.
+Heights of land and sea floor come from other sources. They are named below and keep their own
+terms. Cables and landing points are not described here. They are offered as a file:
+assets/cables/openstreetmap.geojson
+
+
+1. SOURCES
+
+[A] Extract of Taiwan as shapefiles, by Geofabrik. State of the data: 2026-12-09, 21:20:55 UTC.
+    https://download.geofabrik.de/asia/taiwan/taiwan-261209-free.shp.zip
+    "Kind" below is the column fclass. The tags of OpenStreetMap behind it are listed in
+    https://download.geofabrik.de/osm-data-in-gis-formats-free.pdf
+[B] Simplified land polygons, EPSG:3857. State of the data: 2026-12-15, 07:00 UTC.
+    https://osmdata.openstreetmap.de/data/land-polygons.html
+    https://osmdata.openstreetmap.de/download/simplified-land-polygons-complete-3857.zip
+
+Not from OpenStreetMap:
+[C] Heights: Terrain Tiles, zoom 10. https://registry.opendata.aws/terrain-tiles/
+[D] Heights: Copernicus DEM GLO-30, cell N24 E121. https://dataspace.copernicus.eu/
+[E] Places of cities: Natural Earth, populated places. https://www.naturalearthdata.com/
+
+If the file of that date is no longer offered, a later one gives nearly the same result.
+
+
+2. IN GENERAL
+
+Pictures are grids in plain longitude and latitude, north at the top. A polygon fills the cells
+whose centre lies inside. "Blur" is a Gaussian blur with the given standard deviation. "Distance" is
+counted in cells from the centre of a cell to the nearest cell of the other kind, less one half. It
+is positive inside (land, or water in section 5) and negative outside. Pictures have 256 levels and
+are stored as WebP, with a small loss.
+
+Lines are simplified by the method of Douglas and Peucker, with the tolerance in metres. Metres lie
+on a plane: one degree of latitude is 111,194.93 m, and one degree of longitude is that times the
+cosine of the latitude of the origin. The origin is 25.0405 N, 121.5455 E, and for the beach
+24.86 N, 121.83 E.
+
+
+3. COASTLINE OF THE WORLD (assets/textures/coast, 119 pictures), from [B]
+
+1. Turn the polygons from Web Mercator into degrees.
+2. Divide the world into 16 x 8 tiles of 22.5 degrees. A tile is named by column and row, counted
+   from 0 at 180 W and 90 N.
+3. For each tile fill the polygons, then empty their holes, in a grid of 4,096 x 4,096 cells with a
+   margin of 112 more cells on every side.
+4. Measure the distance from the shore, divide it by 2, average 2 x 2 cells and cut off the margin.
+   The result has 2,048 x 2,048 cells.
+5. Store 0.5 + distance / 48, limited to 0 and 1. The shore is at 0.5.
+6. Leave out tiles without any shore.
+
+
+4. TAIWAN (assets/maps/taiwan-*), 119.2 to 122.3 E, 21.7 to 25.5 N
+
+Fill [B] in a fine grid of 3,344 x 4,096 cells.
+- taiwan-coast, 1,672 x 2,048 cells: measure the distance from the shore in the fine grid, store
+  0.5 + distance / 112, limited to 0 and 1, and average 2 x 2 cells.
+- taiwan-relief, 1,672 x 2,048 cells: heights from [C]. A cell is land if at least two of its four
+  fine cells are land. Land is at least 0 m high. The sea takes heights blurred by 3 cells, at most
+  0 m. The picture is the shading of these heights, with light from 315, 260 and 10 degrees (62, 20
+  and 18 percent), 45 degrees high.
+- taiwan-height, 418 x 512 cells: as before, but land is at least 1 m high, and the sea takes
+  heights blurred by 8 cells. Store 0.5 + 0.5 x root(height / 9,000 m) for land and
+  0.5 - 0.5 x root(depth / 11,000 m) for the sea, and average 4 x 4 cells.
+- taiwan-built: see section 6.
+
+
+5. WATER OF GREATER TAIPEI (assets/maps/taipei-water), 121.2 to 121.8 E, 24.86 to 25.24 N
+
+1. Take the water areas of [A] of the kinds water, river, riverbank and reservoir. Leave out those
+   whose outer ring holds less than 45,000 square metres (water) or 9,000 square metres (the rest).
+2. Fill them in a grid of 4,096 x 2,864 cells. Islands stay land. Everything that is not land in [B]
+   is water too.
+3. Blur by 1 cell and cut at one half.
+4. Measure the distance from the bank, store 0.5 + distance / 48, limited to 0 and 1, and average
+   2 x 2 cells. The result has 2,048 x 1,432 cells. Water is above 0.5.
+
+
+6. BUILT-UP AREAS (taiwan-built, 836 x 1,024 cells; taipei-built, 1,024 x 716 cells), from [A]
+
+The boxes are those of sections 4 and 5. The grid for the work is twice as fine: cells 206 m high
+for Taiwan and 29.5 m for Taipei.
+1. Streets: roads of the kinds residential, living_street and pedestrian. Metres of street for each
+   square metre of ground, counted by a point every 20 m, blurred by 190 m, divided by 0.0085.
+2. Zones: outer rings of the land use of the kinds residential, commercial, retail and industrial,
+   filled, blurred by 90 m, divided by 0.62.
+3. Houses: for each building the area of its box along the axes, times 0.91, at most 4,000 square
+   metres, set at the middle of the box. Square metres of house for each square metre of ground,
+   blurred by 130 m, divided by 0.2.
+4. Let d be the largest of the three. Take 0.5 + 1.1 x (d - 1), limited to 0 and 1, blur by 50 m
+   and average 2 x 2 cells. Built-up area is above 0.5.
+
+
+7. RIVERS AND ROADS (assets/maps/lines.bin), from [A]
+
+Join the ways of a class where their ends meet, cut them to the area, leave out lines shorter than
+the given length, simplify them, and round them to the grid. All values are in metres.
+
+  Level    Class     Kinds                                     Shortest  Tolerance  Grid
+  island   river     river (from the waterways)                   9,000        130    60
+  island   motorway  motorway                                     3,000        120    60
+  island   main      trunk, primary                               3,000        120    60
+  city     motorway  motorway                                       400         12     4
+  city     main      trunk, primary                                 300         12     4
+  city     second    secondary                                      250         12     4
+  streets  third     tertiary                                        80          5     2
+  streets  small     residential, unclassified, living_street        60          4     2
+  streets  lane      service, only those with a name                 40          4     2
+
+Areas: "island" is the box of section 4 without the box of section 5. "city" is the box of section 5.
+"streets" are circles around the origin, of 11,000 m for third, 6,000 m for small and 3,600 m for
+lane. The longest lines come first, in "streets" the nearest ones.
+
+The file has four bytes with the length of the header (lowest byte first), the header as JSON, and
+then two blocks for each class. The header gives their lengths in bytes. The first block has the
+number of points of each line. The second has the steps from point to point, east and north, in
+units of the grid. The first step of a line starts at the last point of the line before it, and in
+the first line of a class at the origin. A number n is written as 2n, or as -2n - 1 if it is
+negative, seven bits in a byte, the lowest first. The highest bit says that another byte follows.
+
+The file keeps the real streets around the origin. The story puts an invented neighborhood there.
+While the page draws it, it fades out the real streets, water and built-up areas around it.
+
+
+8. LINES OF THE DRAWN NETWORKS (in the program of the page), from [A], [B] and [E]
+
+The networks are invented. Only the way of their lines over the land follows the map.
+1. Read the places of 30 districts from [A], kinds suburb and town, between 121.2 and 121.7 E and
+   24.86 and 25.24 N, to four decimals: Xinyi, Daan, Songshan, Zhongshan, Zhongzheng, Datong,
+   Wanhua, Wenshan, Nangang, Neihu, Shilin, Beitou, Banqiao, Sanchong, Zhonghe, Yonghe, Xinzhuang,
+   Xindian, Tucheng, Luzhou, Shulin, Xizhi, Tamsui, Wugu, Taishan, Linkou, Yingge, Sanxia,
+   Shenkeng, Guishan.
+2. Join the roads of [A] to a network. Multiply each length by a factor: motorway 0.8, trunk 0.85,
+   primary 1, secondary 1.15, tertiary 1.6 (only in the box of section 5). For the kinds that end in
+   _link multiply it by 1.1 as well. Keep the largest connected part.
+3. Greater Taipei: take a point 420 m west and 5.4 m south of the origin, and the 30 districts, each
+   at the nearest point of the network. Find the shortest ways between every two of them, up to
+   45,000 m with the factors. Keep the shortest tree that connects all. Add the ways from Banqiao to
+   Xinzhuang, Neihu to Shilin, Xindian to Wenshan, Luzhou to Datong and Zhonghe to Tucheng. Simplify
+   by 15 m and round to 5 m.
+4. Between cities: take the shortest ways from Neihu to Taoyuan, Taichung, Tainan, Kaohsiung,
+   Taitung, Hualien, Yilan and back to Neihu. The cities come from [E], to 0.01 degree. Put a point
+   about every 400 m and blur the line along its length by 5,000 m, or by a sixth of its length if
+   that is less. The ends stay. Simplify by 90 m and round to 20 m.
+5. From Neihu to the beach at 24.853 N, 121.8311 E: the same, with 4,000 m, 60 m and 20 m.
+6. Outline of the main island: its polygon in [B], simplified by 900 m and rounded to 100 m.
+
+
+9. THE BEACH AT TOUCHENG (assets/models/coast-1k.glb, and places of trees in the program)
+
+Heights and the line of the shore come from [D]. From [A], between 121.745 and 121.915 E and 24.78
+and 24.94 N, come fields, woods, roads and houses. "The point" is where the cable reaches the beach:
+24.853 N, 121.8311 E.
+1. Fill the outer rings of the land use in a grid of 10 m. Woods: forest, scrub. Fields: farmland,
+   farmyard, orchard, meadow. Town: residential, commercial, industrial, retail.
+2. We added two kinds of wood that are not in the map: on higher land (nothing at 22 m, all at 42 m,
+   in heights blurred by 80 m), and a belt about 105 m behind the shore.
+3. Blur the masks by 15 m and tint the ground with them: fields with 70, town with 75 and woods with
+   100 percent of a color of their own. The colors are our choice.
+4. Houses: the smallest rectangle around each building, if it has 45 to 4,000 square metres and lies
+   more than 330 m from the point. Keep the nearest 400, and 160 and 50 for two simpler versions.
+   Heights and colors are invented.
+5. Roads: motorway, trunk, primary, secondary and tertiary up to 5,200 m from the point, simplified
+   by 5 m and drawn 13 m wide. The simpler versions have no tertiary roads. They reach 3,600 and
+   2,400 m, are simplified by 12 and 20 m and drawn 14 and 16 m wide. Lines that come within 60 m of
+   the point are left out.
+6. Trees: 751 places, drawn by lot in the woods of steps 1 and 2. They become fewer with the
+   distance from the point.
+
+The ground around the landing station (assets/models/landing-1k.glb) starts from the heights and
+colors of this beach. The station is invented.

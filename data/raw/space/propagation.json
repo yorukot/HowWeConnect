@@ -490,18 +490,18 @@
       }
     },
     "teaching": {
-      "leastMs": 40.7432,
-      "medianMs": 42.4396,
-      "mostMs": 46.2976,
-      "leastKm": 12214.5,
-      "medianKm": 12723.1,
-      "mostKm": 13879.7,
+      "leastMs": 40.7428,
+      "medianMs": 43.2675,
+      "mostMs": 46.0826,
+      "leastKm": 12214.4,
+      "medianKm": 12971.3,
+      "mostKm": 13815.2,
       "satellites": [
         8,
         9
       ],
       "reach": 1.0,
-      "typical": 620
+      "typical": 4600
     },
     "breakEvenKm": {
       "340": [

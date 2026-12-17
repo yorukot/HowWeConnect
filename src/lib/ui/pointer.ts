@@ -5,7 +5,8 @@ const SLOP = 6;
 
 /**
  * Turns pointer, wheel and key events on the canvas into camera movement. During the tour
- * a small threshold keeps accidental touches from interrupting it.
+ * a small threshold keeps accidental touches from interrupting it. Names lie over the picture and
+ * carry `data-over`: a movement that begins on one is meant for the picture, a tap for the name.
  */
 export function attachPointer(
 	canvas: HTMLCanvasElement,
@@ -15,6 +16,9 @@ export function attachPointer(
 	const active = new Map<number, { x: number; y: number }>();
 	const listeners = new AbortController();
 	const { signal } = listeners;
+	const area = canvas.parentElement!;
+	const meant = ({ target }: Event) =>
+		target === canvas || (target instanceof Element && target.closest('[data-over]') !== null);
 	let moved = false;
 	let travelled = 0;
 	let last = 0;
@@ -27,9 +31,10 @@ export function attachPointer(
 		return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
 	};
 	const down = (e: PointerEvent) => {
-		if (e.button > 0) return;
+		if (e.button > 0 || !meant(e)) return;
 		active.set(e.pointerId, { x: e.clientX, y: e.clientY });
-		canvas.setPointerCapture(e.pointerId);
+		// Taken at once, a tap on a name would never reach it.
+		if (e.target === canvas) canvas.setPointerCapture(e.pointerId);
 		last = e.timeStamp;
 		if (active.size === 1) {
 			moved = false;
@@ -48,6 +53,7 @@ export function attachPointer(
 			const now = distance();
 			if (spread && now && Math.abs(now - spread) > 0.5) {
 				moved = true;
+				for (const id of active.keys()) canvas.setPointerCapture(id);
 				it.zoom(Math.log(spread / now) * 1.25);
 				spread = now;
 			}
@@ -56,6 +62,7 @@ export function attachPointer(
 		travelled += Math.hypot(dx, dy);
 		if (!moved && travelled < SLOP) return;
 		moved = true;
+		if (!canvas.hasPointerCapture(e.pointerId)) canvas.setPointerCapture(e.pointerId);
 		canvas.dataset.dragging = '';
 		it.drag(dx, dy, (e.timeStamp - last) / 1000);
 		last = e.timeStamp;
@@ -66,15 +73,16 @@ export function attachPointer(
 		if (active.size) return;
 		delete canvas.dataset.dragging;
 		if (moved) tour()?.release(e.timeStamp - last);
-		else if (e.type === 'pointerup') onTap(e);
+		else if (e.type === 'pointerup' && e.target === canvas) onTap(e);
 	};
-	canvas.addEventListener('pointerdown', down, { signal });
-	canvas.addEventListener('pointermove', move, { signal });
-	canvas.addEventListener('pointerup', up, { signal });
-	canvas.addEventListener('pointercancel', up, { signal });
-	canvas.addEventListener(
+	area.addEventListener('pointerdown', down, { signal });
+	area.addEventListener('pointermove', move, { signal });
+	area.addEventListener('pointerup', up, { signal });
+	area.addEventListener('pointercancel', up, { signal });
+	area.addEventListener(
 		'wheel',
 		(e) => {
+			if (!meant(e)) return;
 			e.preventDefault();
 			const it = tour();
 			if (!it) return;

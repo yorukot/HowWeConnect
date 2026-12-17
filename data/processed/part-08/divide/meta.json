@@ -1,0 +1,89 @@
+{
+ "title": "Part 08, scene 06: coverage gap, usage gap and barriers",
+ "script": "scripts/part-08/prepare_digital_divide.py",
+ "notes": "research/part-08/digital-divide.md",
+ "sources": "data/sources/part08-divide.json",
+ "inputs": {
+  "itu_xlsx": {
+   "path": ".work/part-08/divide/itu/itu-aggregates-nov-2026.xlsx",
+   "sha256": "f9a4f91991981105f05f536873ca6b6519a19b3bf57a92ffc4061bdc1dc5e0c7"
+  },
+  "itu_dh": {
+   "path": ".work/part-08/divide/wb-itu-datahub/ITU_DH.csv",
+   "sha256": "0cf5466ff48d6a4597559de282e938fb08117dfcb6776dda414c80e3a7e7de29"
+  },
+  "pop": {
+   "path": ".work/part-08/divide/worldbank/SP.POP.TOTL.json",
+   "sha256": "98dcea78375a1e428067eeb08f01339dbb085b9cf10d8b2425615f87bdfff7fe"
+  },
+  "sdg_3g": {
+   "path": ".work/part-08/divide/unsdg/IT_MOB_3GNTWK.json",
+   "sha256": "6daa0c82452a88d97bc5cf801b1e6e39c87db81f01110f5551e8d02957010905"
+  },
+  "wb_elec": {
+   "path": ".work/part-08/divide/worldbank-electricity/EG.ELC.ACCS.ZS-2024.json",
+   "sha256": "0f802e9d91312bba75a36062e645f4c9b6d3e8b2e7067a1fbb2933999686cb62"
+  },
+  "wb_elec_urban": {
+   "path": ".work/part-08/divide/worldbank-electricity/EG.ELC.ACCS.UR.ZS-2024.json",
+   "sha256": "e2d1aa31930ff77714f3f2b8522d13a9605b7c0be07e4606a3667c21813c082c"
+  },
+  "wb_elec_rural": {
+   "path": ".work/part-08/divide/worldbank-electricity/EG.ELC.ACCS.RU.ZS-2024.json",
+   "sha256": "757a0a6bebd04452d3d7a050a6fdf1886a608758192dca0fadf445a9379b7c46"
+  },
+  "sdg_school": {
+   "path": ".work/part-08/divide/unsdg/SE_ACS_INTNT-world.json",
+   "sha256": "6839c316c98ac5aab76f71c574ec0d35acc1aeb68701104b33959ee6df9e8bef"
+  },
+  "ne": {
+   "path": ".work/part-08/divide/natural-earth/ne_10m_admin_0_countries.geojson",
+   "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255"
+  }
+ },
+ "columns": {
+  "coverage-usage.csv": {
+   "pop_basis_online_m": "Population implied by ITU's Internet users and their share (millions). Calculated.",
+   "online_m / online_pct": "Individuals who used the Internet in the last three months, any device, any place. ITU estimate (2026 nowcast).",
+   "offline_m": "pop_basis_online_m minus online_m. Calculated; ITU rounds the world to '2 billion'.",
+   "pop_basis_coverage_m": "Population implied by ITU's 3G coverage number and share. Differs from pop_basis_online_m (base_difference_pct).",
+   "covered_*_pct / covered_*_m": "Inhabitants within range of at least that standard (any = 2G or better). ITU estimate; 2026 aggregates are predictions from past growth.",
+   "beyond_*_m": "Implied population minus covered population of the same series. Calculated.",
+   "offline_within_3g_min_m": "(offline_pct - beyond_3g_pct) x pop_basis_online_m. Lower bound of offline people within reach of 3G; calculated.",
+   "*_urban_pct / *_rural_pct": "ITU. Rural coverage is modelled by assuming urban areas are covered. Urban = cities and towns (UN DESA, 2025 classification).",
+   "phone_owners_10plus_pct": "Individuals aged 10 and over who own a mobile phone. ITU estimate.",
+   "Other economies": "ITU world minus its six regions (Taiwan, Puerto Rico, Kosovo, other territories). Calculated."
+  },
+  "country-coverage.csv": {
+   "year": "Latest year with a 3G value in the World Bank's copy of the ITU Data Hub (version of November 2025). Other technologies are of the same year; empty if missing there. Missing is not zero.",
+   "UN SDG flags": "Whether each 3G value is country data (C) or an ITU estimate (E) is known only from the UN SDG database, whose terms forbid redistribution; kept in .work/part-08/divide/country-coverage-un-flags.csv.",
+   "population": "World Bank SP.POP.TOTL of the same year (worldbank-population). Empty if the World Bank has none (e.g. Taiwan).",
+   "beyond_3g_people / beyond_4g_people": "population x (100 - coverage) / 100. Calculated.",
+   "beyond_3g_2026_modelled_people": "Modelled, for drawing only: ITU's 2026 regional total beyond 3G shared out by the latest country values (factors in checks). Not an ITU country estimate; do not quote."
+  },
+  "country-electricity.csv": {
+   "access_pct / access_urban_pct / access_rural_pct": "SDG 7.1.1, share of the population with access to electricity, 2024; World Bank WDI (EG.ELC.ACCS.ZS, .UR.ZS, .RU.ZS, release of 2026-11-11, CC BY 4.0). Identical to the UN SDG copy used before for all 214 economies.",
+   "without_electricity_people": "population x (100 - access) / 100. Calculated."
+  }
+ },
+ "checks": [
+  "world beyond 3G 282.0 M = ITU text 'approximately 282 million'",
+  "world coverage 97 / 94 / 59 percent as in ITU's text",
+  "world offline 1958.0 M; ITU writes '2 billion'",
+  "urban 82, rural 63 percent online as in ITU's text",
+  "5G urban 70, rural 45 as in ITU's text",
+  "4G urban 99, rural 87 as in ITU's text",
+  "'just over half' of those beyond 3G live in Africa",
+  "regions and remainder add up to the world",
+  "the lower bound is positive everywhere",
+  "the two ITU series differ by 0.4 percent in population",
+  "countries with a 3G value: 226; years {2016: 2, 2020: 1, 2022: 5, 2023: 1, 2024: 217}",
+  "beyond 3G, sum of latest country values: 342 M (ITU world 2024: 342.5 M, 2026: 282.0 M)",
+  "sum of countries within 15 percent of ITU's world value for 2024",
+  "without electricity 2024: sum of countries 655 M; world share x population 659 M; report 655 M",
+  "world share of electricity access agrees with the report's 655 million",
+  "scaling of latest country values to ITU's 2026 regional totals: {'Africa': 0.875, 'Americas': 0.768, 'Arab States': 0.668, 'Asia-Pacific': 0.8, 'CIS': 0.742, 'Europe': 0.987}",
+  "modelled 2026 count above the people offline (World Bank's latest share): ABW (2017), KIR (2024), PSE (2023)"
+ ],
+ "written": "2026-12-17"
+}

@@ -302,11 +302,11 @@ def results():
 
 
 def teaching(a, b):
-    """21 planes of 28 at 480 km, the first satellite above 28.6° N, 77.2° E at time 0 on its way north."""
+    """22 planes of 28 at 480 km, step -1, the first satellite above 28.6° N, 77.2° E at time 0 on its way north."""
     tilt = math.radians(53)
     along = math.asin(math.sin(math.radians(28.6)) / math.sin(tilt))
     east = math.atan2(math.cos(tilt) * math.sin(along), math.cos(along))
-    s = Shell(480_000, 53, 21, 28, 18, node=77.2 - math.degrees(east), phase=math.degrees(along))
+    s = Shell(480_000, 53, 22, 28, -1, node=77.2 - math.degrees(east), phase=math.degrees(along))
     return spread(s, a, b, s.period, 20)
 
 

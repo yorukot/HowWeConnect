@@ -5,6 +5,7 @@ import { DEG, lookFrom, smoothstep } from '../../world/math';
 import type { Model } from '../models';
 import { Contact } from '../studio';
 import type { View } from '../view';
+import { Silhouette } from './silhouette';
 
 export type ReferenceId = 'person' | 'building' | 'tower' | 'airliner' | 'station';
 
@@ -35,7 +36,7 @@ export const REFERENCES: readonly Spec[] = [
 		heading: BLOCK_BEARING,
 		size: PERSON,
 		minPx: 0,
-		footprint: [0.2, 0.14, 0.16]
+		footprint: [0.13, 0.03, 0.12]
 	},
 	{
 		id: 'building',
@@ -89,20 +90,24 @@ function tinted(material: Material, tint: string): Material {
 /** Things of familiar size, standing beside the stack where their size can be compared. */
 export class References {
 	readonly #tinted: Material[] = [];
+	/** The person is only a measure: a flat outline, always in front of plain paper. */
+	readonly #person = new Silhouette();
 	readonly #items: { spec: Spec; group: Group; contact: Contact | null; at: Vector3; quat: Quaternion }[] =
 		[];
 
 	constructor(scene: Scene, model: Model) {
 		for (const spec of REFERENCES) {
 			const group = new Group();
-			for (const part of model.get(spec.id) ?? []) {
-				// A white aircraft would vanish against the paper; it is drawn in grey instead.
-				const material = spec.tint ? tinted(part.material, spec.tint) : part.material;
-				if (spec.tint) this.#tinted.push(material);
-				const mesh = new Mesh(part.geometry, material);
-				mesh.castShadow = mesh.receiveShadow = true;
-				group.add(mesh);
-			}
+			if (spec.id === 'person') group.add(new Mesh(this.#person.geometry, this.#person.material));
+			else
+				for (const part of model.get(spec.id) ?? []) {
+					// A white aircraft would vanish against the paper; it is drawn in grey instead.
+					const material = spec.tint ? tinted(part.material, spec.tint) : part.material;
+					if (spec.tint) this.#tinted.push(material);
+					const mesh = new Mesh(part.geometry, material);
+					mesh.castShadow = mesh.receiveShadow = true;
+					group.add(mesh);
+				}
 			group.visible = false;
 			scene.add(group);
 			this.#items.push({
@@ -120,12 +125,16 @@ export class References {
 	/** @param alone show only the person, beside the blocks of drives */
 	update(view: View, presence: number, alone: boolean): void {
 		const perPixel = view.metresPerPixel();
+		// The person has gone before the camera passes by.
+		const there = smoothstep(0.75, 1, presence);
+		this.#person.show(there);
 		for (const { spec, group, contact, at, quat } of this.#items) {
 			const distance = at.distanceTo(view.position);
 			const px = spec.size / view.metresPerPixel(distance);
 			let scale = 1;
 			let visible = presence > 0.01 && !(alone && spec.id !== 'person') && distance < view.dist * 400;
 			if (!spec.minPx) visible &&= px > 1.6;
+			if (spec.id === 'person') visible &&= there > 0.01;
 			if (spec.minPx) {
 				// A symbol at the right altitude while that altitude is worth reading.
 				const reach = spec.up / perPixel;
@@ -140,7 +149,7 @@ export class References {
 			view.place(group, at, quat, view.nearUnit, scale);
 			if (contact && spec.footprint) {
 				view.place(contact.mesh, at, quat, view.nearUnit);
-				contact.set(...spec.footprint, 0.3);
+				contact.set(...spec.footprint, spec.id === 'person' ? 0.22 * there : 0.3);
 			}
 		}
 	}
@@ -151,5 +160,6 @@ export class References {
 			contact?.dispose();
 		}
 		for (const material of this.#tinted) material.dispose();
+		this.#person.dispose();
 	}
 }

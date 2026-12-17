@@ -1,6 +1,7 @@
 """Two real machines for "Internet from space": .work/assets/orbiters.glb.
 
 Run:  .work/with-blender.sh .venv/bin/python scripts/assets/build_orbiters.py [station] [gps] [--quick]   (model)
+      (with --quick there is no baked shade, all goes to .work/part-07/heights/render/test.glb, no Blender)
       .venv/bin/python scripts/assets/build_orbiters.py --layout                                          (layout only)
 
 The International Space Station as it flew in December 2026, and a navigation satellite of the
@@ -49,10 +50,12 @@ def layout():
             "frame": "origin in the middle of the truss",
             "objects": {
                 "station-body": {"holds": "inner truss, modules, large radiators, docked ships"},
-                "station-starboard": {"pivot": [0, 0, 0], "axis": [0, 0, 1], "cellsFace": [1, 0, 0]},
-                "station-port": {"pivot": [0, 0, 0], "axis": [0, 0, 1], "cellsFace": [1, 0, 0]},
+                "station-starboard": {"holds": "outer truss with two narrow radiators; turns about z"},
+                "station-port": {"holds": "the same on the other side"},
+                "station-wing": {"holds": "one old array with the newer one in front of it", "cellsFace": [1, 0, 0]},
             },
-            "wingTurn": "rotation.z = a on both outer parts makes the cells face (cos a, sin a, 0).",
+            "wings": {"z": [side * z for side in (1, -1) for z in MASTS], "rule": "One stands upwards at each place, one turned over: half a turn about x."},
+            "wingTurn": "rotation.z = a on both outer parts and all wings makes the cells face (cos a, sin a, 0).",
             "size": [71, 73, 109],
             "radius": 62,
         },
@@ -60,9 +63,9 @@ def layout():
             "frame": "origin in the middle of the body",
             "objects": {
                 "gps-body": {"holds": "body, antennas, boom"},
-                "gps-wing-south": {"pivot": [0, 0, GPS[2] / 2], "axis": [0, 0, 1], "cellsFace": [0, 1, 0]},
-                "gps-wing-north": {"pivot": [0, 0, -GPS[2] / 2], "axis": [0, 0, 1], "cellsFace": [0, 1, 0]},
+                "gps-wing": {"holds": "the southern wing; the northern one is the same after half a turn about y", "cellsFace": [0, 1, 0]},
             },
+            "pivots": [[0, 0, GPS[2] / 2], [0, 0, -GPS[2] / 2]],
             "wingTurn": "rotation.z = a on both wings makes the cells face (-sin a, cos a, 0).",
             "body": list(GPS),
             "size": [3.6, 5.2, round(GPS[2] + 2 * (GPS_WING[0] + 2 * GPS_WING[1] + 0.06), 2)],
@@ -94,7 +97,7 @@ for _name, _at, _tile in (
     S.FIELD[_name], S.TILE[_name] = _at, _tile
 
 WHITE, CLOTH, DULL = (226, 225, 219), (214, 211, 203), (176, 175, 170)
-METAL, DARK, BLACK = (188, 192, 196), (74, 74, 76), (34, 34, 37)
+METAL, DARK, BLACK = (206, 209, 211), (74, 74, 76), (34, 34, 37)
 TAN, GOLD, ORANGE = (178, 152, 112), (188, 146, 70), (186, 96, 34)
 OLIVE, STEEL = (128, 130, 118), (166, 168, 170)
 PLAIN = (255, 255, 255)
@@ -132,11 +135,11 @@ def part_maps():
 
     def wing(u, v, px, py):
         """Older arrays from the front: dark cells, pale gaps, copper-coloured film along the edges."""
-        cell = np.array((0.150, 0.120, 0.150)) * (1 + pick(u, v, 0.23, 0.2, 1, 0.10))[..., None]
-        gap = np.maximum(0.80 * line(off(v, 0.2), 0.015, py), 0.62 * line(off(u, 0.23), 0.015, px))
-        c = cell * (1 - gap[..., None]) + np.array((0.70, 0.66, 0.62)) * gap[..., None]
+        cell = np.array((0.132, 0.120, 0.124)) * (1 + pick(u, v, 0.23, 0.2, 1, 0.10))[..., None]
+        gap = np.maximum(0.85 * line(off(v, 0.2), 0.017, py), 0.85 * line(off(u, 0.23), 0.020, px))
+        c = cell * (1 - gap[..., None]) + np.array((0.74, 0.71, 0.66)) * gap[..., None]
         fold = line(off(v, 0.4), 0.02, py)[..., None] * 0.5
-        c = c * (1 - fold) + np.array((0.62, 0.50, 0.42)) * fold
+        c = c * (1 - fold) + np.array((0.66, 0.60, 0.53)) * fold
         edge = np.clip((0.07 - np.minimum(u, 4.6 - u)) / px, 0, 1)
         c = c * (1 - edge[..., None]) + np.array((0.72, 0.38, 0.14)) * edge[..., None]
         return c, 0.34 + 0.25 * np.maximum(gap, edge), 0.10, 0.0, np.dstack([pick(u, v, 2.3, 0.4, 2, 0.004), pick(u, v, 4.6, 0.4, 3, 0.012)])
@@ -151,7 +154,7 @@ def part_maps():
 
     def roll(u, v, px, py):
         """Newer arrays: strings of small cells on a dark mesh, a pale seam in the middle."""
-        c = np.array((0.135, 0.088, 0.092)) * (1 + pick(u, v, 0.3, 0.375, 6, 0.10))[..., None]
+        c = np.array((0.122, 0.090, 0.093)) * (1 + pick(u, v, 0.3, 0.375, 6, 0.10))[..., None]
         grid = np.maximum(0.45 * line(off(u, 0.075), 0.012, px), 0.55 * line(off(v, 0.125), 0.012, py))[..., None]
         c = c * (1 - grid) + np.array((0.42, 0.28, 0.24)) * grid
         bus = line(off(v, 0.75), 0.03, py)[..., None] * 0.7
@@ -170,20 +173,20 @@ def part_maps():
 
     def shield(u, v, px, py):
         c, seam, _, a, b = plates(u, v, px, py, 10, 1.1, 1.1)
-        return c, 0.38 + 0.2 * seam, 0.72 - 0.5 * seam, -0.006 * seam, np.dstack([a, b])
+        return c, 0.38 + 0.2 * seam, 0.30 - 0.2 * seam, -0.006 * seam, np.dstack([a, b])
 
     def ribs(u, v, px, py):
         """The laboratory: plates stiffened by crossed ribs."""
         c, seam, _, a, b = plates(u, v, px, py, 13, 1.1, 2.2)
         rib = np.maximum(line(off(u + v, 1.1) * 0.707, 0.035, px), line(off(u - v, 1.1) * 0.707, 0.035, px))
         rib *= np.clip((np.minimum(np.abs(off(u, 1.1)), np.abs(off(v, 2.2))) - 0.08) / 0.02, 0, 1)
-        return c * (1 + 0.05 * rib), 0.38 + 0.2 * seam, 0.72 - 0.5 * seam, -0.006 * seam + 0.008 * rib, np.dstack([a, b])
+        return c * (1 + 0.05 * rib), 0.38 + 0.2 * seam, 0.30 - 0.2 * seam, -0.006 * seam + 0.008 * rib, np.dstack([a, b])
 
     def slats(u, v, px, py):
         """The Japanese module: long plates between raised frames."""
         c, seam, _, a, b = plates(u, v, px, py, 16, 1.1, 0.55)
         rail = line(off(u, 1.1, 0.5), 0.07, px)
-        return c * (1 - 0.10 * rail), 0.36 + 0.2 * seam, 0.72 - 0.5 * seam, -0.006 * seam + 0.010 * rail, np.dstack([a, b])
+        return c * (1 - 0.10 * rail), 0.36 + 0.2 * seam, 0.30 - 0.2 * seam, -0.006 * seam + 0.010 * rail, np.dstack([a, b])
 
     def cells(u, v, px, py):
         c = np.array((0.085, 0.105, 0.215)) * (1 + pick(u, v, 0.08, 0.04, 19, 0.12))[..., None]
@@ -380,10 +383,6 @@ def module(r, length, field, detail, seed=0, paint=METAL, ends=(1.25, 1.25), con
     return bag
 
 
-def ring(y, r, width, high, sides, paint=STEEL, finish="cast"):
-    return lathe([(r, y), (r + high, y), (r + high, y + width), (r, y + width)], sides, paint, finish)
-
-
 def port(detail, r=1.15, l=0.35, paint=METAL):
     """A round docking port with its hatch and the petals around it."""
     sides = (28, 14, 8)[detail]
@@ -450,7 +449,7 @@ def ship(kind, detail):
     bag.put(lathe([(1.10, 5.35), (1.36, 6.35), (1.36, 6.75), (1.22, 6.80), (1.10, 6.62), (0.5, 6.62), (0.36, 6.5), (0.42, 6.9), (0.36, 6.9), (0, 6.6)], sides, (214, 216, 212), "paint", sharp=20))
     for s in (-1, 1):
         wing = panels(1.35, 4.15, 4, detail, "cells", back=(168, 152, 118))
-        bag.put(wing, (0, 5.9, s * 1.45), turn((0, 1, 0), 0 if s > 0 else 180) @ turn((0, 0, 1), 0))
+        bag.put(wing, (0, 5.9, s * 1.45), turn((0, 1, 0), 0 if s > 0 else 180))
     if detail == 0:
         g = np.random.default_rng(len(kind))
         for k in range(18):
@@ -460,7 +459,7 @@ def ship(kind, detail):
         for b in (0.7, 3.84):
             out = np.array([np.cos(b), 0, np.sin(b)])
             bag.put(rod(out * 0.8 + (0, 0.9, 0), out * 1.9 + (0, 0.3, 0), 0.03, STEEL, "steel", 5))
-            bag.put(S.small_dish(out * 1.9 + (0, 0.3, 0), (0, -1, 0), 0.24, 1))
+            bag.put(dish(0.24, 1), out * 1.9 + (0, 0.3, 0), facing((0, -1, 0)))
     return bag
 
 
@@ -493,7 +492,7 @@ def inner_truss(detail):
     for s in (-1, 1):
         bag.put(cloth((1.56, -1.95, s * 10.3 + 10.0), (0, 0, -1), (0, 1, 0), 20.0, 0.62, 41 + s, detail=detail))
         bag.put(cloth((1.56, 1.15, s * 10.3 + 10.0), (0, 0, -1), (0, 1, 0), 20.0, 0.75, 44 + s, (196, 194, 188), detail))
-        bag.put(cloth((-0.9, 2.02, s * 10.3 + 10.0), (0, 0, -1), (1, 0, 0), 20.0, 2.3, 47 + s, detail=detail) if False else cloth((-0.9, 2.02, s * 10.3 + 10.0), (1, 0, 0), (0, 0, -1), 2.3, 20.0, 47 + s, detail=detail))
+        bag.put(cloth((-0.9, 2.02, s * 10.3 + 10.0), (1, 0, 0), (0, 0, -1), 2.3, 20.0, 47 + s, detail=detail))
         bag.put(cloth((1.4, -2.02, s * 10.3 + 10.0), (-1, 0, 0), (0, 0, -1), 2.5, 20.0, 50 + s, detail=detail))
         bag.put(cloth((-1.56, 0.4, s * 10.3 - 10.0), (0, 0, 1), (0, 1, 0), 20.0, 1.3, 53 + s, (204, 201, 192), detail))
     # The white roof over the middle segment, and the rails on which the robot arm travels.
@@ -579,7 +578,7 @@ def radiators(columns, count, size, detail, zig=5.0):
             right, out = np.array([0, 0, 1.0]), m @ np.array([-1.0, 0, 0])
             up = m @ np.array([0, 1.0, 0])
             for s in (1, -1):
-                o = at + up * t / 2 * s - right * (w / 2) * s
+                o = at - up * t / 2 * s - right * (w / 2) * s  # faces −up · s
                 bag.put(S.tiled(o, right * s, out, w, l - 0.07, "radiator", (242, 243, 242), size=(w, l - 0.07), most=99))
             if detail < 2:
                 for s in (-1, 1):
@@ -818,7 +817,7 @@ def capsule(detail):
         for k in range(4):
             q = np.radians(45 + 90 * k)
             out = np.array([np.cos(q), 0, np.sin(q)])
-            bag.put(box((0.9, 1.5, 0.28), out * 1.78 + (0, 3.2, 0), (232, 232, 230), "gloss", 0.05, facing((0, 1, 0), np.cross((0, 1, 0), out)) @ turn((0, 0, 1), 0)))
+            bag.put(box((0.9, 1.5, 0.28), out * 1.78 + (0, 3.2, 0), (232, 232, 230), "gloss", 0.05, facing((0, 1, 0), np.cross((0, 1, 0), out))))
             bag.put(box((0.5, 0.35, 0.30), out * 1.80 + (0, 3.05, 0), BLACK, "matt", 0.02, facing(out)))
     return bag
 
@@ -854,7 +853,7 @@ def functional(detail, kind):
         if nauka:  # blue wings, open
             bag.put(rod((0, 7.4, side * 1.4), (0, 7.4, side * 3.2), 0.12, WHITE, sides=6))
             for dx in (-1.05, 1.05):
-                bag.put(panels(1.95, 8.4, 6, detail, "cells", (150, 190, 255), WHITE), (dx, 7.4, side * 3.2), turn((0, 0, 1), 90) @ turn((0, 1, 0), 0) if False else m)
+                bag.put(panels(1.95, 8.4, 6, detail, "cells", (150, 190, 255), WHITE), (dx, 7.4, side * 3.2), m)
         else:  # arrays folded again, like a screen
             bag.put(panels(3.0, 4.2 / np.cos(np.radians(62)), 8, detail, "cells", (150, 130, 116), (170, 160, 140), fold=62, gap=0.05), (0, 4.6, side * 1.6), m)
     rails(bag, 2.05, 8.6, 12.2, 14, detail, 30 + nauka)
@@ -956,7 +955,7 @@ def wing(detail):
             bag.add(v, (face, 0, 0), f, PLAIN, uv=uv)
             if detail < 2:  # bare film next to both boxes
                 for a, b in ((y0 - 0.02, y0 + 0.42), (y1 - 0.40, y1 + 0.01)):
-                    m = strip((b - a, w), ((0), 0, 0), (0, 1, 0), (206, 120, 44) if face > 0 else (190, 110, 44), "gloss")
+                    m = strip((w, b - a), (0, 0, 0), (0, 1, 0), (206, 120, 44) if face > 0 else (190, 110, 44), "gloss")
                     bag.put(m, (0.022 * face, (a + b) / 2, z), facing((face, 0, 0), (0, 0, 1)))
     # The mast between the two blankets: three long bars in a web of thin ones.
     r = 0.42
@@ -1035,14 +1034,13 @@ def gps_body(detail):
                     bag.put(box((0.16, 0.022, 0.03), (x, y, s * (lz / 2 + 0.012)), BLACK, "paint", 0.004, turn((0, 0, 1), m + 20)))
                 bag.put(lathe([(0.028, 0), (0.028, 0.05), (0, 0.055)], 8, GOLD, "tape", (x, y, s * (lz / 2 + 0.01)), (0, 0, s)))
             for k in range(6):
-                bag.put(strip((0.012, 0.34), (0.40 + 0.04 * k, -1.2, s * (lz / 2 + 0.004)), (0, 0, s), (52, 54, 58), "paint") if False else box((0.016, 0.34, 0.006), (0.42 + 0.04 * k, -1.25, s * (lz / 2 + 0.002)), (54, 56, 60), "matt", 0))
+                bag.put(box((0.016, 0.34, 0.006), (0.42 + 0.04 * k, -1.25, s * (lz / 2 + 0.002)), (54, 56, 60), "matt", 0))
             bag.put(box((0.42, 0.5, 0.012), (-0.45, 0.75, s * (lz / 2 + 0.004)), (58, 60, 64), "matt", 0.004))
             bag.put(box((0.30, 0.3, 0.012), (0.36, 1.1, s * (lz / 2 + 0.004)), (58, 60, 64), "matt", 0.004))
     # Foil in the hollow between the walls.
     for s in (-1, 1):
         x = s * (core[0] / 2 + 0.01)
-        sheet_ = S.blanket((x, -core[1] / 2, -s * -1 * core[2] / 2 * 1), (0, 0, -s), (0, 1, 0), core[2], core[1], 140 + s, (206, 208, 210), detail, None, 0.055, 0.075)
-        bag.put(sheet_)
+        bag.put(S.blanket((x, -core[1] / 2, s * core[2] / 2), (0, 0, -s), (0, 1, 0), core[2], core[1], 140 + s, (206, 208, 210), detail, None, 0.055, 0.075))
     # Upper end: boxes, small thrusters, the nozzle that brought it to its orbit.
     top = ly / 2
     bag.put(box((lx - 0.2, 0.10, lz - 0.1), (0, top - 0.02, 0), deck, "paint", b))
@@ -1130,6 +1128,10 @@ def gps_wing(detail):
 
 
 # ── Shade and file ─────────────────────────────────────────────────────────────
+def unshaded(things):
+    return [{mat: list(bag.arrays(mat)) for mat in bag.materials} for bag, _ in things]
+
+
 def shade(things, ghosts=(), distance=4.0, strength=0.8, samples=48, threads=12):
     """How open each place lies, multiplied into its colour.
 
@@ -1207,28 +1209,25 @@ FLIP = turn((1, 0, 0), 180)
 
 
 def station(quick=False):
-    """Nodes of the station in three levels. One wing is stored and placed eight times."""
+    """Meshes of the station in three levels. One wing stands for all eight."""
     nodes = []
-    for k, level in enumerate(LEVELS[: 1 if quick else 3]):
+    for k, level in enumerate(LEVELS):
         body, right, left, one = station_body(k), outer_truss(1, k), outer_truss(-1, k), wing(k)
         spots = [[((0, 0, s * z), m) for z in MASTS for m in (None, FLIP)] for s in (1, -1)]
-        a, b, c, d = shade([(body, ORIGIN), (right, ORIGIN), (left, ORIGIN), (one, spots[0] + spots[1])], (), 5.0, 0.80, 12 if quick else 48)
-        turned = [(np.array(at, float).tolist(), S.AS_IS if m is None else [1, 0, 0, 0]) for at, m in spots[0]], [(np.array(at, float).tolist(), S.AS_IS if m is None else [1, 0, 0, 0]) for at, m in spots[1]]
-        nodes.append((f"station-body{level}", [(a, (0, 0, 0), S.AS_IS)]))
-        nodes.append((f"station-starboard{level}", [(b, (0, 0, 0), S.AS_IS)] + [(d, *t) for t in turned[0]]))
-        nodes.append((f"station-port{level}", [(c, (0, 0, 0), S.AS_IS)] + [(d, *t) for t in turned[1]]))
+        things = [(body, ORIGIN), (right, ORIGIN), (left, ORIGIN), (one, spots[0] + spots[1])]
+        a, b, c, d = unshaded(things) if quick else shade(things, (), 5.0, 0.80, 48)
+        nodes += [(f"station-{n}{level}", data) for n, data in zip(("body", "starboard", "port", "wing"), (a, b, c, d))]
     return nodes
 
 
 def gps(quick=False):
     nodes = []
-    for k, level in enumerate(LEVELS[: 1 if quick else 3]):
+    for k, level in enumerate(LEVELS):
         body, one = gps_body(k), gps_wing(k)
         half = GPS[2] / 2
-        a, b = shade([(body, ORIGIN), (one, [((0, 0, half), None), ((0, 0, -half), turn((0, 1, 0), 180))])], (), 0.9, 0.85, 12 if quick else 96)
-        nodes.append((f"gps-body{level}", [(a, (0, 0, 0), S.AS_IS)]))
-        nodes.append((f"gps-wing-south{level}", [(b, (0, 0, 0), S.AS_IS)]))
-        nodes.append((f"gps-wing-north{level}", [(b, (0, 0, 0), S.HALF_TURN)]))
+        things = [(body, ORIGIN), (one, [((0, 0, half), None), ((0, 0, -half), turn((0, 1, 0), 180))])]
+        a, b = unshaded(things) if quick else shade(things, (), 0.9, 0.85, 96)
+        nodes += [(f"gps-body{level}", a), (f"gps-wing{level}", b)]
     return nodes
 
 
@@ -1242,7 +1241,7 @@ def materials():
 
 
 def write_glb(path, nodes, looks):
-    """Every node is a group of meshes, each with its place; a mesh that occurs twice is stored once."""
+    """One mesh for each name, with one primitive for each material."""
     js = {
         "asset": {"version": "2.0", "generator": "build_orbiters.py"}, "scene": 0, "scenes": [{"nodes": []}],
         "nodes": [], "meshes": [], "accessors": [], "bufferViews": [], "materials": [], "textures": [], "images": [],
@@ -1270,7 +1269,7 @@ def write_glb(path, nodes, looks):
             images[id(array)] = len(js["textures"]) - 1
         return {"index": images[id(array)]}
 
-    used = [m for m in looks if any(m in data for _, parts in nodes for data, _, _ in parts)]
+    used = [m for m in looks if any(m in data for _, data in nodes)]
     for name in used:
         m = looks[name]
         pbr = {"metallicFactor": m.get("metal", 1.0), "roughnessFactor": m.get("rough", 1.0)}
@@ -1281,33 +1280,26 @@ def write_glb(path, nodes, looks):
             pbr["metallicRoughnessTexture"] = texture("orbiters-orm", m["maps"]["orm"])
         entry["normalTexture"] = texture(f"orbiters-{name}-normal", m["maps"]["normal"])
         js["materials"].append(entry)
-    stored = {}
-    for name, parts in nodes:
-        group = {"name": name, "children": []}
+    for name, data in nodes:
+        prims = []
+        for mat, (v, n, uv, col, f) in data.items():
+            v = v.astype("<f4")
+            c = np.full((len(v), 4), 255, np.uint8)
+            c[:, :3] = np.clip(col * 255 + 0.5, 0, 255)
+            small = len(v) < 65536
+            prims.append({
+                "attributes": {
+                    "POSITION": accessor(v, "VEC3", 5126, 34962, min=v.min(0).tolist(), max=v.max(0).tolist()),
+                    "NORMAL": accessor(unit(n).astype("<f4"), "VEC3", 5126, 34962),
+                    "TEXCOORD_0": accessor((uv if mat == "parts" else np.round(uv * 1024) / 1024).astype("<f4"), "VEC2", 5126, 34962),
+                    "COLOR_0": accessor(c, "VEC4", 5121, 34962, normalized=True),
+                },
+                "indices": accessor(f.ravel().astype("<u2" if small else "<u4"), "SCALAR", 5123 if small else 5125, 34963),
+                "material": used.index(mat),
+            })
         js["scenes"][0]["nodes"].append(len(js["nodes"]))
-        js["nodes"].append(group)
-        for data, shift, turned in parts:
-            if id(data) not in stored:
-                prims = []
-                for mat, (v, n, uv, col, f) in data.items():
-                    v = v.astype("<f4")
-                    c = np.full((len(v), 4), 255, np.uint8)
-                    c[:, :3] = np.clip(col * 255 + 0.5, 0, 255)
-                    small = len(v) < 65536
-                    prims.append({
-                        "attributes": {
-                            "POSITION": accessor(v, "VEC3", 5126, 34962, min=v.min(0).tolist(), max=v.max(0).tolist()),
-                            "NORMAL": accessor(unit(n).astype("<f4"), "VEC3", 5126, 34962),
-                            "TEXCOORD_0": accessor((uv if mat == "parts" else np.round(uv * 1024) / 1024).astype("<f4"), "VEC2", 5126, 34962),
-                            "COLOR_0": accessor(c, "VEC4", 5121, 34962, normalized=True),
-                        },
-                        "indices": accessor(f.ravel().astype("<u2" if small else "<u4"), "SCALAR", 5123 if small else 5125, 34963),
-                        "material": used.index(mat),
-                    })
-                stored[id(data)] = len(js["meshes"])
-                js["meshes"].append({"name": name, "primitives": prims})
-            group["children"].append(len(js["nodes"]))
-            js["nodes"].append({"name": f"{name}.{len(group['children'])}", "mesh": stored[id(data)], "translation": list(shift), "rotation": list(turned)})
+        js["nodes"].append({"name": name, "mesh": len(js["meshes"])})
+        js["meshes"].append({"name": name, "primitives": prims})
     while len(blob) % 4:
         blob.append(0)
     js["buffers"] = [{"byteLength": len(blob)}]
@@ -1326,8 +1318,8 @@ def main():
         nodes += station(quick)
     if not only or "gps" in only:
         nodes += gps(quick)
-    for name, parts in nodes:
-        print(f"{name:26}{sum(len(d[4]) for data, _, _ in parts for d in data.values()):8} triangles")
+    for name, data in nodes:
+        print(f"{name:26}{sum(len(d[4]) for d in data.values()):8} triangles")
     whole = not only and not quick
     target = ROOT / (".work/assets/orbiters.glb" if whole else ".work/part-07/heights/render/test.glb")
     write_glb(target, nodes, materials())

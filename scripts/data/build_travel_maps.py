@@ -491,19 +491,9 @@ def routes():
         "island": {"grid": 20, "links": island},
         "outline": {"grid": 100, "points": encode(outline, 100)},
     }
-    keep = {
-        "note": "From research/network-interconnection/topology.json, by scripts/data/build_travel_maps.py. "
-        "Invented for illustration: no real provider, site, route or agreement. Only the cities are real.",
-        "networks": [{k: n[k] for k in ("id", "label", "colour")} for n in topology["networks"]],
-        "exchange": topology["exchange"],
-        "nodes": [{k: n[k] for k in ("id", "kind", "network", "city", "lat", "lon", "drawingOffsetKm")} for n in topology["nodes"]],
-        "links": [{k: n[k] for k in ("id", "from", "to", "relation")} for n in topology["links"]],
-        "paths": [{k: v for k, v in p.items() if k in ("id", "nodes", "alternatives")} for p in topology["paths"]],
-    }
-    for name, value in (("travel-routes", data), ("travel-topology", keep)):
-        path = DATA / f"{name}.json"
-        path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n")
-        print(f"  {path.name} {path.stat().st_size / 1024:.0f} kB")
+    path = DATA / "travel-routes.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"  {path.name} {path.stat().st_size / 1024:.0f} kB")
     print(f"  {len(metro)} links in greater Taipei, {len(island)} between cities")
 
 

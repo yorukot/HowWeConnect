@@ -197,7 +197,7 @@ Everything below is recommendation [J], based on the observations above.
 2. **Never allow an empty frame.** Planet to drive needs about one landmark per 1.5 decades: continent, city, building, room, drive.
 3. Show a **live** scale readout throughout the move, on a logarithmic rail with named stops. It must track the camera, not the destination.
 4. Use Earth as the ruler once it fits. The 20,000 km stack is 1.57 Earth diameters, so both fit in one frame, which is the strongest image available to us. The Moon is 30.2 Earth diameters away: across 1,024px Earth is about 34px and the Moon about 9px. Keep them true to size and annotate them.
-5. The stack and the USB chain are far below one pixel wide at that scale. Draw them at a constant screen width and **say so on screen** ("line width not to scale").
+5. The stack is far below one pixel wide at that scale. Draw it at a constant screen width and **say so on screen** ("line width not to scale").
 6. Cross-fade detail levels over about half a decade: drive → bar with seams → solid line.
 
 ### Avoid

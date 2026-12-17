@@ -20,12 +20,6 @@
     "hdd.stackEarthDiameters": "zettabyte / hdd.capacity * hdd.height / (2 * earth.radius)",
     "hdd.countYear": "(traffic.fixed + traffic.mobile) * zettabyte / hdd.capacity",
     "hdd.stackYear": "(traffic.fixed + traffic.mobile) * zettabyte / hdd.capacity * hdd.height",
-    "usb.count": "zettabyte / usb.capacity",
-    "usb.chain": "zettabyte / usb.capacity * usb.length",
-    "usb.chainMoon": "zettabyte / usb.capacity * usb.length / moon.distance",
-    "usb.countYear": "(traffic.fixed + traffic.mobile) * zettabyte / usb.capacity",
-    "usb.chainYear": "(traffic.fixed + traffic.mobile) * zettabyte / usb.capacity * usb.length",
-    "usb.chainYearMoon": "(traffic.fixed + traffic.mobile) * zettabyte / usb.capacity * usb.length / moon.distance",
     "moon.surfaceDistance": "moon.distance - earth.radius - moon.radius"
   },
   "milestones": {

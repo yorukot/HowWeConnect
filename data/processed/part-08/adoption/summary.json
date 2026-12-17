@@ -1,0 +1,360 @@
+{
+ "built": "2026-12-17",
+ "economies": 238,
+ "economiesWithPopulation": 237,
+ "economiesWithAnyValue": 213,
+ "economiesWithoutValue": [
+  "AIA",
+  "BES",
+  "BLM",
+  "CHI",
+  "COK",
+  "ESH",
+  "FLK",
+  "GGY",
+  "GLP",
+  "GUF",
+  "IMN",
+  "JEY",
+  "MAF",
+  "MSR",
+  "MTQ",
+  "MYT",
+  "NIU",
+  "REU",
+  "SHN",
+  "SPM",
+  "SXM",
+  "TKL",
+  "TWN",
+  "VAT",
+  "WLF"
+ ],
+ "onlyInUnSdg": {
+  "AIA": {
+   "years": "2000-2016"
+  },
+  "COK": {
+   "years": "2000-2016"
+  },
+  "FLK": {
+   "years": "2000-2016"
+  },
+  "GGY": {
+   "years": "2000-2011"
+  },
+  "GLP": {
+   "years": "2000-2009"
+  },
+  "GUF": {
+   "years": "2000-2009"
+  },
+  "JEY": {
+   "years": "2000-2012"
+  },
+  "MSR": {
+   "years": "2006-2011"
+  },
+  "MTQ": {
+   "years": "2000-2009"
+  },
+  "MYT": {
+   "years": "2000-2000"
+  },
+  "NIU": {
+   "years": "2000-2011"
+  },
+  "REU": {
+   "years": "2000-2009"
+  },
+  "SHN": {
+   "years": "2000-2012"
+  },
+  "TKL": {
+   "years": "2003-2003"
+  },
+  "TWN": {
+   "years": "2000-2024"
+  },
+  "VAT": {
+   "years": "2019-2024"
+  },
+  "WLF": {
+   "years": "2000-2012"
+  }
+ },
+ "releasesDisagree2000to2025": [],
+ "flags": {
+  "published": 6224,
+  "interpolated": 853,
+  "missing": 1491
+ },
+ "publishedZero": 252,
+ "latestYearByPopulation2026Percent": {
+  "2025": 36.43,
+  "2024": 60.32,
+  "2023": 0.08,
+  "2022": 0.04,
+  "2021": 0.02,
+  "2020": 0.71,
+  "2019": 0.67,
+  "2018": 0.34,
+  "2017": 0.66,
+  "2016": 0.09,
+  "2015": 0.0,
+  "2014": 0.0,
+  "2004": 0.32,
+  "1990": 0.0
+ },
+ "latestOlderThan2023": [
+  {
+   "iso3": "MMR",
+   "year": 2020,
+   "share": 45.4477005,
+   "million2026": 55.18
+  },
+  {
+   "iso3": "SDN",
+   "year": 2017,
+   "share": 18.60000038,
+   "million2026": 53.28
+  },
+  {
+   "iso3": "YEM",
+   "year": 2019,
+   "share": 17.49099922,
+   "million2026": 42.96
+  },
+  {
+   "iso3": "PRK",
+   "year": 2004,
+   "share": 0.0,
+   "million2026": 26.63
+  },
+  {
+   "iso3": "SYR",
+   "year": 2018,
+   "share": 33.77000046,
+   "million2026": 26.47
+  },
+  {
+   "iso3": "SSD",
+   "year": 2019,
+   "share": 6.671000004,
+   "million2026": 12.44
+  },
+  {
+   "iso3": "TKM",
+   "year": 2016,
+   "share": 17.99029922,
+   "million2026": 7.74
+  },
+  {
+   "iso3": "ERI",
+   "year": 2020,
+   "share": 14.34939957,
+   "million2026": 3.68
+  },
+  {
+   "iso3": "PRI",
+   "year": 2022,
+   "share": 87.29178106,
+   "million2026": 3.22
+  },
+  {
+   "iso3": "XKX",
+   "year": 2018,
+   "share": 89.4430319734879,
+   "million2026": 1.67
+  },
+  {
+   "iso3": "TLS",
+   "year": 2021,
+   "share": 35.04199982,
+   "million2026": 1.44
+  }
+ ],
+ "noValueMillion2026": {
+  "AIA": 0.015,
+  "BES": 0.032,
+  "BLM": 0.012,
+  "COK": 0.013,
+  "ESH": 0.611,
+  "FLK": 0.003,
+  "GGY": 0.065,
+  "GLP": 0.372,
+  "GUF": 0.319,
+  "IMN": 0.084,
+  "JEY": 0.104,
+  "MAF": 0.024,
+  "MSR": 0.004,
+  "MTQ": 0.338,
+  "MYT": 0.348,
+  "NIU": 0.002,
+  "REU": 0.886,
+  "SHN": 0.005,
+  "SPM": 0.006,
+  "SXM": 0.044,
+  "TKL": 0.003,
+  "TWN": 23.011,
+  "VAT": 0.001,
+  "WLF": 0.011
+ },
+ "worldPopulationWpp": {
+  "1990": 5327.8,
+  "2000": 6171.7,
+  "2010": 7021.7,
+  "2020": 7887.0,
+  "2024": 8162.0,
+  "2025": 8231.6,
+  "2026": 8300.7
+ },
+ "calibration": {
+  "Africa 2025": {
+   "itu_share_percent": 38.4,
+   "odds_factor": 1.2649,
+   "economies": 44,
+   "without_value": 0
+  },
+  "Americas 2025": {
+   "itu_share_percent": 86.2,
+   "odds_factor": 0.9935,
+   "economies": 35,
+   "without_value": 0
+  },
+  "Arab States 2025": {
+   "itu_share_percent": 71.3,
+   "odds_factor": 1.4872,
+   "economies": 22,
+   "without_value": 0
+  },
+  "Asia-Pacific 2025": {
+   "itu_share_percent": 77.7,
+   "odds_factor": 1.1052,
+   "economies": 41,
+   "without_value": 0
+  },
+  "CIS 2025": {
+   "itu_share_percent": 91.3,
+   "odds_factor": 1.3683,
+   "economies": 9,
+   "without_value": 0
+  },
+  "Europe 2025": {
+   "itu_share_percent": 91.6,
+   "odds_factor": 1.0649,
+   "economies": 46,
+   "without_value": 1
+  },
+  "Africa 2026": {
+   "itu_share_percent": 41.6,
+   "odds_factor": 1.4803,
+   "economies": 44,
+   "without_value": 0
+  },
+  "Americas 2026": {
+   "itu_share_percent": 87.3,
+   "odds_factor": 1.1027,
+   "economies": 35,
+   "without_value": 0
+  },
+  "Arab States 2026": {
+   "itu_share_percent": 74.2,
+   "odds_factor": 1.8874,
+   "economies": 22,
+   "without_value": 0
+  },
+  "Asia-Pacific 2026": {
+   "itu_share_percent": 80.2,
+   "odds_factor": 1.3222,
+   "economies": 41,
+   "without_value": 0
+  },
+  "CIS 2026": {
+   "itu_share_percent": 92.7,
+   "odds_factor": 1.7769,
+   "economies": 9,
+   "without_value": 0
+  },
+  "Europe 2026": {
+   "itu_share_percent": 92.6,
+   "odds_factor": 1.2253,
+   "economies": 46,
+   "without_value": 1
+  }
+ },
+ "worldBankPopulation2025VsWpp": {
+  "economies": 216,
+  "largestDifferencePercent": [
+   "MDA",
+   -20.7
+  ]
+ },
+ "files": {
+  "un-sdg/IT_USE_ii99.json": {
+   "bytes": 5025787,
+   "sha256": "9671d63229730daf3014690f06fe409704df936e0a59065cdfcff3443949b60d",
+   "retrieved": "2026-12-17T05:14:26+00:00"
+  },
+  "owid-share/share.csv": {
+   "bytes": 175612,
+   "sha256": "ca27f0e15bca7e535c955e79ca63d56f14ec652d4960f905de020a7dfc293873",
+   "retrieved": "2026-12-17T05:13:03+00:00"
+  },
+  "owid-share/metadata.json": {
+   "bytes": 3550,
+   "sha256": "f9c8785073f6749cb1745293d4a916db65e3d43e7361476d64aa62d60460e73c",
+   "retrieved": "2026-12-17T05:13:10+00:00"
+  },
+  "owid-share/full-metadata.json": {
+   "bytes": 19200,
+   "sha256": "2e0c9976dcea06e9473f2f5d2fe80951fcc82bdc88e56edb9e09afe8e5001a98",
+   "retrieved": "2026-12-17T05:18:19+00:00"
+  },
+  "worldbank/online.json": {
+   "bytes": 1633997,
+   "sha256": "bb6f9f452fd9470839f3ad4968eb073351f80e7dc8dab331ae56f65f528ad9fa",
+   "retrieved": "2026-12-16T17:31:38+00:00"
+  },
+  "worldbank/countries.json": {
+   "bytes": 113954,
+   "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+   "retrieved": "2026-12-16T17:31:42+00:00"
+  },
+  "worldbank/population.json": {
+   "bytes": 160642,
+   "sha256": "ea72208c230fe6c62fee20a17d8d92bdeb6d85e3588ed3094b2c9de55fb9c1bc",
+   "retrieved": "2026-12-16T17:31:42+00:00"
+  },
+  "un-wpp/WPP2024_Demographic_Indicators_Medium.csv.gz": {
+   "bytes": 16557272,
+   "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+   "retrieved": "2026-12-17T05:14:54+00:00"
+  },
+  "un-wpp/WPP2024_Locations_notes.csv": {
+   "bytes": 6170,
+   "sha256": "afaf6c08ff4336fe7dd4fded31b197fddb8526fd14746e17d487f39fe131b6d9",
+   "retrieved": "2026-12-17T05:15:05+00:00"
+  },
+  "un-wpp/downloads.json": {
+   "bytes": 248768,
+   "sha256": "5a088f7691f39ad5f1a7e11dccd149b481f88adf77705ffc907a31cada07df1a",
+   "retrieved": "2026-12-17T05:10:50+00:00"
+  },
+  "itu-aggregates/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx": {
+   "bytes": 122332,
+   "sha256": "f9a4f91991981105f05f536873ca6b6519a19b3bf57a92ffc4061bdc1dc5e0c7",
+   "retrieved": "2026-12-17T05:21:33+00:00"
+  },
+  "natural-earth/ne_50m_admin_0_countries.geojson": {
+   "bytes": 3083490,
+   "sha256": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+   "retrieved": "2026-12-17T05:16:08+00:00"
+  },
+  "natural-earth/VERSION": {
+   "bytes": 10,
+   "sha256": "fa43123c5e3a802287a821ea65b4daeeb20ed63cfdc82a67c3dfa4aad0173280",
+   "retrieved": "2026-12-17T05:16:10+00:00"
+  }
+ }
+}

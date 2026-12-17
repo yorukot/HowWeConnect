@@ -5,7 +5,10 @@ import type { EntryGenerator, PageLoad } from './$types';
 export const entries: EntryGenerator = () =>
 	LOCALES.map((l) => (l.code === DEFAULT_LOCALE ? {} : { locale: l.code as never }));
 
+/** `/zh-Hant/` is written as `zh-Hant/index.html`, which every static host serves. */
+export const trailingSlash = 'always';
+
 export const load: PageLoad = async ({ params }) => {
-	const locale = findLocale(params.locale)!;
-	return { code: locale.code, dir: locale.dir, catalog: await locale.load() };
+	const { load, ...locale } = findLocale(params.locale)!;
+	return { ...locale, catalog: await load() };
 };

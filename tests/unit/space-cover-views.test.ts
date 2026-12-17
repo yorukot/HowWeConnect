@@ -7,32 +7,35 @@ import { capacityOf, DEMO, ONE } from '../../src/lib/space/capacity';
 import { COLUMNS, ROWS, SLOTS } from '../../src/lib/engine/shaders/coverage';
 import { BAND, FOOTPRINT, PLACE_AT, SATELLITES, STAGES, TEACHING } from '../../src/lib/space/constellation';
 import {
+	belowNumbers,
 	COVER,
 	coverAt,
 	coverClock,
 	coverView,
 	CREW,
+	deal,
 	DEMAND,
 	demandAt,
 	demandClock,
 	demandView,
+	EDGE,
 	front,
 	joined,
 	LAPSE,
 	type Link,
 	linksTo,
 	PEOPLE,
-	satelliteOf,
 	usersAt,
 	widthOf
 } from '../../src/lib/space/cover-views';
 import { bandShare } from '../../src/lib/space/coverage';
+import { builtUp, CELL } from '../../src/lib/space/delhi';
 import { positionAt, positionsAt } from '../../src/lib/space/orbit';
 import { elevationOf, inView, serving } from '../../src/lib/space/visibility';
 import { makeFrame } from '../../src/lib/tour/frame';
 import { roomBeside } from '../../src/lib/travel/camera';
-import { DEG } from '../../src/lib/world/math';
-import { cameraPosition } from '../../src/lib/world/pose';
+import { DEG, geoToUnit } from '../../src/lib/world/math';
+import { cameraPosition, FOV_DEG } from '../../src/lib/world/pose';
 
 const count = Object.fromEntries(STAGES.map((s) => [s.id, s.count])) as Record<string, number>;
 const [belt, double] = [count.band!, count.double!];
@@ -204,6 +207,31 @@ describe('the city', () => {
 		for (const p of PEOPLE) expect(p.angleTo(PEOPLE[0]!) * EARTH_RADIUS).toBeLessThan(115_000);
 		expect(PEOPLE[0]!.angleTo(PLACE_AT)).toBeLessThan(1e-7);
 	});
+	it('shows a city: built-up land that closes in the middle and thins out into towns', () => {
+		const cells = builtUp();
+		const km = (i: number) =>
+			PLACE_AT.angleTo(new Vector3(cells[i * 5]!, cells[i * 5 + 1]!, cells[i * 5 + 2]!)) *
+			(EARTH_RADIUS / 1000);
+		const count = cells.length / 5;
+		const size = (CELL * EARTH_RADIUS) / 1000;
+		/** Share of the land between two distances that is built up. */
+		const share = (from: number, to: number) => {
+			let sum = 0;
+			for (let i = 0; i < count; i++) if (km(i) >= from && km(i) < to) sum += cells[i * 5 + 3]! * size ** 2;
+			return sum / (Math.PI * (to ** 2 - from ** 2));
+		};
+		expect(share(0, 15)).toBeGreaterThan(0.95);
+		expect(share(15, 40)).toBeLessThan(0.6);
+		expect(share(40, 100)).toBeLessThan(0.15);
+		expect(share(40, 100)).toBeGreaterThan(0.02);
+		for (let i = 0; i < count; i++) {
+			expect(cells[i * 5 + 3]!).toBeGreaterThan(0);
+			expect(cells[i * 5 + 3]!).toBeLessThanOrEqual(1);
+			// Nothing of it ends at a straight edge.
+			expect(cells[i * 5 + 4]!).toBeGreaterThan(0);
+			if (km(i) > 190) expect(cells[i * 5 + 4]!).toBeLessThan(0.1);
+		}
+	});
 	it('deals out what there is, no more: the beam keeps its width and the lines grow thin', () => {
 		const line = (users: number, satellites: number) => widthOf(users, satellites);
 		for (const users of [60, 600, 6_000])
@@ -213,16 +241,76 @@ describe('the city', () => {
 		expect(usersAt(demandAt(DEMAND.crowded).active)).toBeCloseTo(6_000, 6);
 		expect(usersAt(demandAt(DEMAND.few).active)).toBeCloseTo(60, 6);
 	});
-	it('gives every person one satellite, and each satellite about as many', () => {
-		for (const added of [0, 1, 2, 3]) {
-			const served = CREW.map((_, c) => PEOPLE.reduce((n, _p, p) => n + satelliteOf(p, added, c), 0));
-			expect(served.reduce((a, b) => a + b)).toBe(PEOPLE.length);
-			const even = PEOPLE.length / (added + 1);
-			served.forEach((n, c) => (c > added ? expect(n).toBe(0) : expect(Math.abs(n - even)).toBeLessThan(3)));
+	it('gives every active mark its line, and every satellite its part of them', () => {
+		const out = new Float32Array(PEOPLE.length * CREW.length);
+		const of = (p: number, c: number) => out[p * CREW.length + c]!;
+		for (const active of [0.4, 3, 7.5, 30, 300])
+			for (const added of [0, 0.3, 1, 1.02, 1.8, 2, 2.6, 3]) {
+				deal(active, added, out);
+				let lines = 0;
+				PEOPLE.forEach((_, p) => {
+					const parts = CREW.map((_, c) => of(p, c));
+					lines += parts.filter((x) => x > 0).length;
+					expect(parts.reduce((a, b) => a + b)).toBeCloseTo(Math.min(1, Math.max(0, active - p)), 4);
+				});
+				// As many as the actor has room for.
+				expect(lines).toBeLessThanOrEqual(Math.ceil(active) + CREW.length - 1);
+				CREW.forEach((_, c) => {
+					const sum = PEOPLE.reduce((n, _, p) => n + of(p, c), 0);
+					expect(sum).toBeCloseTo((active * Math.min(1, Math.max(0, added + 1 - c))) / (1 + added), 2);
+				});
+			}
+		// Also three marks keep four satellites at work.
+		deal(3, 3, out);
+		for (const c of CREW.keys()) expect(PEOPLE.some((_, p) => of(p, c) > 0.2)).toBe(true);
+	});
+	it('has no satellite in the beam of another while more than one serves, in the tour and after it', () => {
+		const [at, foot, p] = [new Vector3(), new Vector3(), new Vector3()];
+		for (const [w, h] of WINDOWS) {
+			const frame = makeFrame(w, h);
+			const view = Object.assign(new View(), { width: w, height: h });
+			view.update(demandView(frame, DEMAND.end));
+			view.project(PLACE_AT, foot);
+			const moments = times(DEMAND.more + 1.2, DEMAND.end, 0.4).map((t) => ({
+				clock: demandClock(t),
+				crew: CREW.slice(0, 1 + Math.ceil(demandAt(t).added))
+			}));
+			// "Sharing the sky" goes on from `better` for 14 seconds of the model.
+			for (const on of [0, 5, 10, 14])
+				moments.push({ clock: demandClock(DEMAND.better) + on, crew: CREW.slice() });
+			for (const { clock, crew } of moments) {
+				const seen = crew.map((i) => {
+					view.project(positionAt(SATELLITES[i]!, clock, at), p);
+					return { x: p.x, y: p.y };
+				});
+				for (const a of seen)
+					for (const b of seen) {
+						if (a === b) continue;
+						const [dx, dy] = [foot.x - b.x, foot.y - b.y];
+						const k = Math.min(1, Math.max(0, ((a.x - b.x) * dx + (a.y - b.y) * dy) / (dx * dx + dy * dy)));
+						// Half a craft and half a beam are 0.04 of the height together.
+						const away = Math.hypot(a.x - b.x - k * dx, a.y - b.y - k * dy);
+						expect(away / Math.min(w, h), `${w}x${h} at ${clock}`).toBeGreaterThan(0.04);
+					}
+			}
 		}
-		for (const added of times(0, 3, 0.05))
-			for (let p = 0; p < 40; p++)
-				expect(CREW.reduce((n, _, c) => n + satelliteOf(p, added, c), 0)).toBeLessThanOrEqual(1);
+	});
+});
+
+describe('the edge of the belt', () => {
+	it('is the northernmost ground that ever sees a satellite', () => {
+		const at = (lat: number) => geoToUnit(lat, EDGE.at.lon).multiplyScalar(EARTH_RADIUS);
+		const seen = (lat: number) =>
+			times(0, 6_000, 4).some((t) => inView(at(lat), SATELLITES, belt, t, TEACHING.limit) > 0);
+		expect(seen(EDGE.at.lat - 0.1)).toBe(true);
+		expect(seen(EDGE.at.lat + 0.1)).toBe(false);
+		// The satellites themselves stay further south, so that the name is true there.
+		const highest = Math.max(
+			...SATELLITES.slice(0, 28).map((s) => Math.asin(positionAt(s, 0, new Vector3()).y / s.radius) / DEG)
+		);
+		expect(highest).toBeLessThanOrEqual(TEACHING.inclination + 1e-6);
+		expect(highest).toBeLessThan(EDGE.at.lat);
+		expect(EDGE.at.lat).toBeGreaterThan(BAND);
 	});
 });
 
@@ -251,29 +339,80 @@ describe('cameras', () => {
 			).toBeLessThan(1);
 		}
 	});
+	it('draws back without the Earth going to and fro in the window', () => {
+		for (const [w, h] of WINDOWS) {
+			const frame = makeFrame(w, h);
+			// Upper and left end of the disc, as shares of the window.
+			const ends = times(COVER.out, COVER.end, 0.2).map((t) => {
+				const { dist, shiftX, shiftY } = coverView(frame, t);
+				const radius = 1 / Math.sqrt((dist / EARTH_RADIUS) ** 2 - 1) / (2 * Math.tan((FOV_DEG / 2) * DEG));
+				return [0.5 - shiftY - radius, 0.5 + shiftX - radius / frame.aspect];
+			});
+			for (const k of [0, 1]) {
+				const way = Math.sign(ends.at(-1)![k]! - ends[0]![k]!);
+				for (let i = 1; i < ends.length; i++)
+					expect((ends[i]![k]! - ends[i - 1]![k]!) * way, `${w}x${h}`).toBeGreaterThan(-1e-6);
+			}
+		}
+	});
+	it('keeps the Earth beside the sentences, or below them, while one satellite passes', () => {
+		const [n, p, dir] = [new Vector3(), new Vector3(), new Vector3()];
+		for (const [w, h] of WINDOWS) {
+			const frame = makeFrame(w, h);
+			const view = Object.assign(new View(), { width: w, height: h });
+			for (const t of times(0, COVER.end, 0.5)) {
+				const pose = coverView(frame, t);
+				view.update(pose);
+				// The edge of the disc, where the line of sight touches the ground.
+				cameraPosition(pose, dir);
+				const d = dir.length() / EARTH_RADIUS;
+				dir.normalize();
+				const side = new Vector3(0, 1, 0).cross(dir).normalize();
+				const up = dir.clone().cross(side);
+				for (let i = 0; i < 360; i++) {
+					const [c, s] = [Math.cos(i * DEG), Math.sin(i * DEG)].map((x) => x * Math.sqrt(1 - 1 / (d * d)));
+					n.copy(dir)
+						.multiplyScalar(1 / d)
+						.addScaledVector(side, c!)
+						.addScaledVector(up, s!);
+					view.project(n.multiplyScalar(EARTH_RADIUS), p);
+					if (frame.portrait) expect(p.y / h, `${w}x${h} at ${t}`).toBeGreaterThan(0.34);
+					else if (p.y > 0.2 * h && p.y < 0.6 * h)
+						expect(p.x / w, `${w}x${h} at ${t}`).toBeGreaterThan(roomBeside(frame).left - 0.03);
+				}
+			}
+		}
+	});
 	it('have the place, its first satellites and all of the city inside the free part of the window', () => {
 		const p = new Vector3();
 		for (const [w, h] of WINDOWS) {
 			const frame = makeFrame(w, h);
 			const room = roomBeside(frame);
 			const view = Object.assign(new View(), { width: w, height: h });
-			const inside = (at: Vector3, slack = 0) => {
+			const inside = (at: Vector3, slack = 0, { top } = room) => {
 				view.project(at, p);
 				expect(p.x / w).toBeGreaterThan(room.left - slack);
 				expect(p.x / w).toBeLessThan(room.right + slack);
-				expect(p.y / h).toBeGreaterThan(room.top - slack);
+				expect(p.y / h).toBeGreaterThan(top - slack);
 				expect(p.y / h).toBeLessThan(room.bottom + slack);
 			};
 			const at = new Vector3();
-			for (const t of [3.2, 5, 6.8]) {
+			// From the first contact to the last one.
+			for (const t of [4, 6.4, 8.8]) {
 				view.update(coverView(frame, t));
 				inside(PLACE_AT);
-				inside(positionAt(SATELLITES[0]!, coverClock(t), at));
+				inside(positionAt(SATELLITES[0]!, coverClock(t), at), 0.06);
 			}
 			for (const t of [DEMAND.few + 0.4, 12, 18, DEMAND.end]) {
 				view.update(demandView(frame, t));
 				for (const person of PEOPLE) inside(at.copy(person).multiplyScalar(EARTH_RADIUS), 0.015);
-				for (const i of CREW) inside(positionAt(SATELLITES[i]!, demandClock(t), at), 0.03);
+				// Those that serve the city by then.
+				for (const i of CREW.slice(0, 1 + Math.ceil(demandAt(t).added)))
+					inside(
+						positionAt(SATELLITES[i]!, demandClock(t), at),
+						0.03,
+						frame.portrait ? belowNumbers(frame) : room
+					);
 			}
 		}
 	});

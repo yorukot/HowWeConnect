@@ -147,7 +147,7 @@
     "publisher": "IHO-IOC GEBCO Sub-Committee on Undersea Feature Names; hosted by the IHO Data Centre for Digital Bathymetry at NOAA NCEI",
     "url": "https://www.gebco.net/data-products/undersea-feature-names",
     "published": null,
-    "retrieved": "2026-12-16",
+    "retrieved": "2026-12-17",
     "locator": "Feature service Undersea_Features (services2.arcgis.com/C8EMgrsFcRFL6LrL), features within the boxes around the course",
     "values": [
       {
@@ -172,29 +172,11 @@
         "quantity": "Shikoku Basin",
         "value": "2832",
         "unit": "feature id",
-        "note": "the deep place lies in its polygon"
-      },
-      {
-        "quantity": "Nankai Trough",
-        "value": "2129",
-        "unit": "feature id",
-        "note": ""
-      },
-      {
-        "quantity": "Japan Trench",
-        "value": "1463",
-        "unit": "feature id",
-        "note": ""
+        "note": "beyond the deep place"
       },
       {
         "quantity": "Emperor Seamount Chain",
         "value": "903",
-        "unit": "feature id",
-        "note": ""
-      },
-      {
-        "quantity": "Suiko Guyot",
-        "value": "3007",
         "unit": "feature id",
         "note": ""
       },
@@ -207,6 +189,36 @@
       {
         "quantity": "Mendocino Fracture Zone",
         "value": "1966",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Kita-Daito Basin",
+        "value": "1600",
+        "unit": "feature id",
+        "note": "a line; the deep place lies 25 km from it"
+      },
+      {
+        "quantity": "Nansei-Shoto Ridge",
+        "value": "2131",
+        "unit": "feature id",
+        "note": "also called Ryukyu Arc"
+      },
+      {
+        "quantity": "Daito Ridge",
+        "value": "716",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Izu-Ogasawara Trench",
+        "value": "1445",
+        "unit": "feature id",
+        "note": ""
+      },
+      {
+        "quantity": "Horeki Seamount",
+        "value": "890151",
         "unit": "feature id",
         "note": ""
       }
@@ -269,7 +281,7 @@
     "license": "Not stated; figures are quoted",
     "redistributable": false,
     "limitations": [
-      "Site 1177 is 68 km from the deep place and somewhat deeper."
+      "No site lies near the deep place. Site 1177, the nearest one, is 580 km away."
     ],
     "verifiedBy": "read on page"
   },
@@ -293,7 +305,8 @@
     "license": "Not stated; quoted briefly",
     "redistributable": false,
     "limitations": [
-      "The top of the sea floor itself was not cored at this site. That it is fine mud follows from the layers below and from the calm deep setting."
+      "The top of the sea floor itself was not cored at this site. That it is fine mud follows from the layers below and from the calm deep setting.",
+      "Not used any more: the deep place is no longer in the Shikoku Basin."
     ],
     "verifiedBy": "read on page"
   },
@@ -395,7 +408,7 @@
     "license": "Free of charge under the Copernicus DEM licence, with a credit line",
     "redistributable": true,
     "limitations": [
-      "Not used: Taiwan's own model is finer and shows the ground itself."
+      "Not used for the sea floor and the section of the coast: Taiwan's own model is finer and shows the ground itself. The model of the beach at Toucheng uses it for the land behind the beach."
     ],
     "verifiedBy": "read on page"
   }

@@ -1,10 +1,7 @@
 /**
  * Where everything is. One Earth-centred space in metres; nothing is moved between scenes.
  *
- * The hard drives stand in Taipei, next to the tower they are compared with. The USB chain
- * is laid like a ruler alongside the Earth–Moon line: its zero mark is level with the
- * centre of the Earth, so its length can be compared directly with the centre-to-centre
- * distance of the Moon.
+ * The hard drives stand in Taipei, next to the tower they are compared with.
  */
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { EARTH_RADIUS, MOON_DISTANCE } from '../physics/facts';
@@ -25,33 +22,14 @@ export const globeFrame = {
 	east: new Vector3(0, 0, 1)
 };
 
-const towardRuler = geoToUnit(9, 117);
-/** Axes of the Earth–Moon line: along it, away from the ruler, and roughly north. */
-export const RULER = (() => {
-	const up = towardRuler.clone().negate();
-	const along = new Vector3().crossVectors(NORTH, towardRuler).normalize();
-	const back = new Vector3().crossVectors(along, up).normalize();
-	const back0 = along.clone().negate();
-	const offset = 5.5 * EARTH_RADIUS;
-	return {
-		along,
-		up,
-		back,
-		offset,
-		/** Distance between neighbouring chains once there are several. */
-		spacing: 13_000_000,
-		origin: towardRuler.clone().multiplyScalar(offset),
-		/** Local frame of a flash drive: x from cap to loop, against the chain, so that its
-		 * lettering reads upright; the flat face is turned a little away from the camera. */
-		quat: new Quaternion()
-			.setFromRotationMatrix(
-				new Matrix4().makeBasis(back0, towardRuler, new Vector3().crossVectors(back0, towardRuler))
-			)
-			.multiply(new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -34 * DEG))
-	};
+const aside = geoToUnit(9, 117);
+/** Axes of the line from the Earth to the Moon: along it, roughly north, and to a camera that faces it. */
+export const MOONWARD = (() => {
+	const along = new Vector3().crossVectors(NORTH, aside).normalize();
+	return { along, up: new Vector3().crossVectors(aside, along).normalize(), back: aside };
 })();
 
-export const MOON_POSITION = RULER.along.clone().multiplyScalar(MOON_DISTANCE);
+export const MOON_POSITION = MOONWARD.along.clone().multiplyScalar(MOON_DISTANCE);
 
 /** A point given in the local frame of the site: metres east, up and north. */
 export function atSite(east: number, up: number, north: number, out = new Vector3()): Vector3 {
@@ -62,17 +40,16 @@ export function atSite(east: number, up: number, north: number, out = new Vector
 		.addScaledVector(SITE.north, north);
 }
 
-/** Orientation of a camera facing the chain, turned by `theta` degrees around it: 0 has the
- * Earth behind the chain, 90 looks along the Earth's axis with the chain beside it.
- * `upright` lays the chain vertically, for tall screens. */
-export function facingChain(theta: number, upright: boolean): Quaternion {
-	const back = towardRuler
+/** Orientation of a camera that has the Earth and the Moon side by side, looking `theta` degrees down on
+ * the line between them. `upright`, from 0 to 1, turns the line from lying to standing, for tall screens. */
+export function facingMoonLine(theta: number, upright: number): Quaternion {
+	const back = MOONWARD.back
 		.clone()
 		.multiplyScalar(Math.cos(theta * DEG))
-		.addScaledVector(RULER.back, Math.sin(theta * DEG));
-	const up = new Vector3().crossVectors(back, RULER.along);
-	const quat = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(RULER.along, up, back));
-	if (upright) quat.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -90 * DEG));
+		.addScaledVector(MOONWARD.up, Math.sin(theta * DEG));
+	const up = new Vector3().crossVectors(back, MOONWARD.along);
+	const quat = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(MOONWARD.along, up, back));
+	if (upright) quat.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), -90 * upright * DEG));
 	return quat;
 }
 

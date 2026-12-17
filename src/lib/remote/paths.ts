@@ -57,7 +57,7 @@ export function cableOf(cables: Cables, id: string): Path {
 // ── Antennas ────────────────────────────────────────────────────────────────
 
 const [radomeX, radomeY, radomeZ] = aircraft.radome.at as [number, number, number];
-const belly = aircraft.antennas.find((a) => a.name === 'ground-fore')!;
+const belly = aircraft.antennas.find((a) => a.name === 'ground-aft')!;
 
 /**
  * Where the signal leaves or reaches a vehicle or a place, in its own axes. The aircraft are

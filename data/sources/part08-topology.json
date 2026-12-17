@@ -1,0 +1,684 @@
+[
+  {
+    "id": "caida-as-rel2-20261201",
+    "title": "The CAIDA UCSD AS Relationships Dataset, serial-2, 2026-12-01 (file 20261201.as-rel2.txt.bz2)",
+    "publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+    "url": "https://publicdata.caida.org/datasets/as-relationships/serial-2/20261201.as-rel2.txt.bz2",
+    "published": "2026-12-05",
+    "retrieved": "2026-12-17",
+    "locator": "Whole file; header lines '# source:topology|...' list the inputs. md5 ea0ea424e11a4dfd8578a3e61a4fc2c8, as in md5.md5 of the folder",
+    "values": [
+      {
+        "quantity": "Autonomous systems in the graph",
+        "value": 81994,
+        "unit": "ASes",
+        "note": "Our count of distinct numbers in the file"
+      },
+      {
+        "quantity": "Links (AS pairs)",
+        "value": 745427,
+        "unit": "links",
+        "note": ""
+      },
+      {
+        "quantity": "Provider-to-customer links",
+        "value": 170045,
+        "unit": "links",
+        "note": "168,146 from BGP paths, 1,899 from BGP paths and looking glasses"
+      },
+      {
+        "quantity": "Peer-to-peer links",
+        "value": 575382,
+        "unit": "links",
+        "note": "306,447 from BGP paths, 40,610 from both, 228,325 only from route-server looking glasses ('mlp')"
+      },
+      {
+        "quantity": "BGP route collectors used",
+        "value": 33,
+        "unit": "collectors",
+        "note": "15 RouteViews, 18 RIPE RIS; 2026-12-01 to 2026-12-05"
+      },
+      {
+        "quantity": "Looking glasses used for multilateral peering",
+        "value": 11,
+        "unit": "looking glasses",
+        "note": ""
+      },
+      {
+        "quantity": "AS15169 links",
+        "value": 318,
+        "unit": "links",
+        "note": "292 peers, 7 providers, 19 customers; all from BGP paths"
+      },
+      {
+        "quantity": "ASes with exactly one link",
+        "value": 30039,
+        "unit": "ASes",
+        "note": "Our count"
+      }
+    ],
+    "definition": "An AS pair is listed when it was adjacent in an AS path seen by a route collector, or when a looking glass at an exchange's route server showed both as members (multilateral peering). '-1': the first AS is the provider of the second; '0': peers. The types are inferred by CAIDA's algorithm (Luckie et al., IMC 2013), not reported by the networks. CAIDA removes the ASes of 28 exchange route servers from the paths.",
+    "licence": "CAIDA Acceptable Use Agreement for Publicly Accessible Datasets (https://www.caida.org/about/legal/aua/public_aua/, last modified 2022-08-11): 'a limited, non-exclusive, non-transferable, non-assignable, and terminable license to copy, modify, and use the data in accordance with this Public Agreement. No license is granted for any other purpose'. 'If You create a publication (including web pages, ...) using data from this dataset, You must cite the data' and 'You are required to report your publication to CAIDA'.",
+    "license": "CAIDA Public AUA",
+    "redistributable": false,
+    "period": "BGP data of 2026-12-01 to 2026-12-05; monthly release 2026-12",
+    "scope": "World; IPv4 and IPv6 paths as seen by the collectors",
+    "kind": "modelled",
+    "verified": "Downloaded, md5 checked, counted by scripts/part-08/prepare_as_topology.py; header read.",
+    "verifiedBy": "counted from the file",
+    "limitations": [
+      "Links between two networks that both keep the routes to themselves (most private peering) are invisible to collectors. Missing is not absent.",
+      "The types are inferences. Some are certainly wrong for AS15169: an IXP's Layer 3 service and a small Dutch network appear as its 'providers'.",
+      "A link is a routing adjacency, not a cable and not a traffic volume.",
+      "The web page may use derived data with citation and a report to CAIDA; the file itself is not redistributed here."
+    ]
+  },
+  {
+    "id": "caida-ppdc-20261201",
+    "title": "The CAIDA UCSD AS Relationships Dataset, serial-1, provider-peer observed customer cones, 2026-12-01 (20261201.ppdc-ases.txt.bz2)",
+    "publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+    "url": "https://publicdata.caida.org/datasets/as-relationships/serial-1/20261201.ppdc-ases.txt.bz2",
+    "published": "2026-12-05",
+    "retrieved": "2026-12-17",
+    "locator": "Line of each AS; md5 2ce2af92e308548c2c246d8ae9ac3bc2, as in md5.md5",
+    "values": [
+      {
+        "quantity": "Customer cone of AS15169",
+        "value": 20,
+        "unit": "ASes",
+        "note": "Including itself"
+      },
+      {
+        "quantity": "Largest customer cone (AS3356, Lumen)",
+        "value": 57653,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "ASes whose cone is only themselves",
+        "value": 68969,
+        "unit": "ASes",
+        "note": "Of 81,988 lines"
+      },
+      {
+        "quantity": "ASes with at least one customer in serial-2",
+        "value": 13029,
+        "unit": "ASes",
+        "note": "Our count from caida-as-rel2-20261201"
+      }
+    ],
+    "definition": "Customer cone: the AS itself and all ASes reachable from it by following provider-to-customer links observed in BGP paths seen by a provider or peer ('provider-peer observed'). Size counted here as distinct ASes on the line.",
+    "licence": "CAIDA Public AUA, as caida-as-rel2-20261201",
+    "license": "CAIDA Public AUA",
+    "redistributable": false,
+    "period": "2026-12",
+    "scope": "World",
+    "kind": "modelled",
+    "verified": "Downloaded, md5 checked; sizes counted by the script. AS15169's 20 agrees with the AS Rank API (caida-asrank-as15169).",
+    "verifiedBy": "counted from the file",
+    "limitations": [
+      "Built from serial-1 relationships (BGP only); serial-2 adds looking-glass peers, which do not change cones.",
+      "A cone counts networks, not people, addresses or traffic."
+    ]
+  },
+  {
+    "id": "caida-as2org-20261201",
+    "title": "The CAIDA UCSD AS Organizations Dataset, 2026-12-01 (20261201.as-org2info.jsonl.gz)",
+    "publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+    "url": "https://publicdata.caida.org/datasets/as-organizations/20261201.as-org2info.jsonl.gz",
+    "published": "2026-12-07",
+    "retrieved": "2026-12-17",
+    "locator": "Records type ASN and type Organization; doi:10.21986/CAIDA.DATA.AS-TO-ORG-MAPPING",
+    "values": [
+      {
+        "quantity": "Organisation of AS15169",
+        "value": "GOGL-ARIN, Google LLC, US",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "AS numbers of organisation GOGL-ARIN",
+        "value": 9,
+        "unit": "AS numbers",
+        "note": "13949, 15169, 19425, 22577, 22859, 26684, 36039, 36040, 40873"
+      },
+      {
+        "quantity": "AS numbers of organisations whose name contains 'Google'",
+        "value": 47,
+        "unit": "AS numbers",
+        "note": "In 17 organisation records; 24 of them appear in the graph"
+      },
+      {
+        "quantity": "ASes of the graph without an AS record",
+        "value": 481,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "ASes of the graph without an AS name",
+        "value": 12644,
+        "unit": "ASes",
+        "note": "12,013 of them LACNIC: its records carry no AS name; the organisation name is there"
+      }
+    ],
+    "definition": "AS number to organisation, from the WHOIS of the five RIRs and some national registries. Country: of the organisation, given or inferred from its address.",
+    "licence": "CAIDA Public AUA (README: 'Use of this data is governed by the CAIDA Acceptable Use Agreement')",
+    "license": "CAIDA Public AUA",
+    "redistributable": false,
+    "period": "Registry data collected for the 2026-12 release",
+    "scope": "All AS numbers in RIR delegation files (123,514 AS records)",
+    "kind": "measured",
+    "verified": "Downloaded and parsed by the script; AS15169, AS43515, AS139070, AS36987 checked against RDAP.",
+    "verifiedBy": "counted from the file",
+    "limitations": [
+      "A registration says who holds the number, not who operates the network or where it runs.",
+      "The country is the organisation's, not the network's; for multinationals it is one country among many.",
+      "Name matching finds 'GOOGLE CHINA INFOTECH OU' (AS151231), which no second source ties to Google."
+    ]
+  },
+  {
+    "id": "caida-asrank-as15169",
+    "title": "CAIDA AS Rank API v2, query asn(asn: \"15169\")",
+    "publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+    "url": "https://api.asrank.caida.org/v2/graphql",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Fields rank, cone, asnDegree, organization",
+    "values": [
+      {
+        "quantity": "AS Rank of AS15169",
+        "value": 1629,
+        "unit": "rank",
+        "note": "Ranked by customer cone size"
+      },
+      {
+        "quantity": "Customer cone of AS15169",
+        "value": 20,
+        "unit": "ASes",
+        "note": "5,006 prefixes, 23,746,608 addresses"
+      },
+      {
+        "quantity": "Neighbours of AS15169",
+        "value": 327,
+        "unit": "ASes",
+        "note": "8 providers, 300 peers, 19 customers; the answer also reports 1 sibling"
+      }
+    ],
+    "definition": "AS Rank orders ASes by the size of their customer cone.",
+    "licence": "CAIDA Public AUA",
+    "license": "CAIDA Public AUA",
+    "redistributable": false,
+    "period": "Dataset served on 2026-12-17; its date is not in the answer",
+    "scope": "AS15169",
+    "kind": "modelled",
+    "verified": "One request; compared with caida-as-rel2-20261201 (318 links) and caida-ppdc-20261201 (cone 20).",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Different from serial-2 in degree (327 against 318): AS Rank uses its own snapshot and counts siblings. Use one dataset per screen."
+    ]
+  },
+  {
+    "id": "caida-public-aua",
+    "title": "CAIDA Acceptable Use Agreement (AUA) for Publicly Accessible Datasets",
+    "publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+    "url": "https://www.caida.org/about/legal/aua/public_aua/",
+    "published": "2013-10-23",
+    "retrieved": "2026-12-17",
+    "locator": "Sections LICENSE; same text in https://publicdata.caida.org/datasets/as-organizations/caida-aua.pdf (2025-12-09)",
+    "values": [],
+    "definition": "'CAIDA's authorization to access the data grants You a limited, non-exclusive, non-transferable, non-assignable, and terminable license to copy, modify, and use the data in accordance with this Public Agreement. No license is granted for any other purpose and there are no implied licenses in this Agreement.' 'If You create a publication (including web pages, papers published by a third party, and publicly available presentations) using data from this dataset, You must cite the data as follows: The CAIDA UCSD [Dataset Name] - [dates used], https://catalog.caida.org/dataset/[dataset-URL]. You are required to report your publication to CAIDA with a copy of (or a link to) the publication.'",
+    "licence": "Last modified 2022-08-11",
+    "license": "The agreement itself (CAIDA Public AUA)",
+    "redistributable": false,
+    "period": "",
+    "scope": "All public CAIDA datasets",
+    "kind": "measured",
+    "verified": "Read on the page and in the PDF copy.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Web pages are named as publications that may use the data. Redistribution of the files is not granted in words. Our reading: the site may ship data derived for the visualisation, with the citation and a report to CAIDA; the repository does not copy CAIDA's files. Ask data-info@caida.org to be sure."
+    ]
+  },
+  {
+    "id": "arin-rdap-as15169",
+    "title": "ARIN RDAP, autnum 15169",
+    "publisher": "American Registry for Internet Numbers (ARIN)",
+    "url": "https://rdap.arin.net/registry/autnum/15169",
+    "published": "2012-02-24",
+    "retrieved": "2026-12-17",
+    "locator": "handle, name, status, events, entities (registrant)",
+    "values": [
+      {
+        "quantity": "Name of AS15169",
+        "value": "GOOGLE",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "Registrant",
+        "value": "Google LLC (handle GOGL), Mountain View, CA, United States",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "Registered",
+        "value": "2000-03-30",
+        "unit": "date",
+        "note": ""
+      },
+      {
+        "quantity": "Last changed",
+        "value": "2012-02-24",
+        "unit": "date",
+        "note": ""
+      },
+      {
+        "quantity": "Status",
+        "value": "active",
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "definition": "Registration record of the AS number.",
+    "licence": "ARIN Whois/RDAP Terms of Use (https://www.arin.net/resources/registry/whois/tou/, effective 2014-04-09): for 'Internet operational or technical research purposes', including 'Conducting scientific research into network operations'; no use 'as part of a commercial service or product'. Single facts are quoted with a link; no Whois data is republished in bulk.",
+    "license": "ARIN Whois Terms of Use",
+    "redistributable": false,
+    "period": "As of 2026-12-17",
+    "scope": "AS15169",
+    "kind": "measured",
+    "verified": "One request without account.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Registration, not operation: it does not say which Google services use this AS."
+    ]
+  },
+  {
+    "id": "arin-rdap-entity-gogl",
+    "title": "ARIN RDAP, entity GOGL (Google LLC)",
+    "publisher": "American Registry for Internet Numbers (ARIN)",
+    "url": "https://rdap.arin.net/registry/entity/GOGL",
+    "published": "2019-10-31",
+    "retrieved": "2026-12-17",
+    "locator": "autnums",
+    "values": [
+      {
+        "quantity": "AS numbers registered to GOGL",
+        "value": 9,
+        "unit": "AS numbers",
+        "note": "AS13949 SLIDE-INC, AS15169 GOOGLE, AS19425 WAYMO, AS22577 GOOGLE-DC, AS22859 GOOGLE, AS26684 AS-GOOGLE-EDGE-INFRA, AS36039 GOOGLE, AS36040 YOUTUBE, AS40873 AS-METAWEB-2"
+      }
+    ],
+    "definition": "",
+    "licence": "ARIN Whois/RDAP Terms of Use, as arin-rdap-as15169",
+    "license": "ARIN Whois Terms of Use",
+    "redistributable": false,
+    "period": "As of 2026-12-17",
+    "scope": "Organisation handle GOGL only; Google holds other ARIN handles (GOOGL-1, GOOGL-2, ...)",
+    "kind": "measured",
+    "verified": "One request; the same 9 numbers as caida-as2org-20261201 for GOGL-ARIN.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Waymo is an Alphabet company; its AS is registered under this Google LLC handle."
+    ]
+  },
+  {
+    "id": "rir-rdap-google-outside-arin",
+    "title": "RDAP records of AS43515 (RIPE NCC), AS139070 and AS151231 (APNIC), AS36987 (AFRINIC)",
+    "publisher": "RIPE NCC, APNIC, AFRINIC",
+    "url": "https://rdap.db.ripe.net/autnum/43515",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Also https://rdap.apnic.net/autnum/139070, https://rdap.apnic.net/autnum/151231, https://rdap.afrinic.net/rdap/autnum/36987; registrant entities and events",
+    "values": [
+      {
+        "quantity": "AS43515 registrant",
+        "value": "Google Ireland Limited (ORG-GIL4-RIPE); name YOUTUBE; registered 2007-08-15",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "AS139070 registrant",
+        "value": "Google Asia Pacific Pte. Ltd. (ORG-GAPP2-AP), Singapore; registered 2019-05-16",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "AS36987 registrant",
+        "value": "Google Kenya Limited (ORG-GKL1-AFRINIC), Nairobi; registered 2007-11-16",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "AS151231",
+        "value": "GC-INFOTECH, remark 'GOOGLE CHINA INFOTECH OU', Beijing; registered 2025-09-28",
+        "unit": "",
+        "note": "Not confirmed as Google by a second source"
+      }
+    ],
+    "definition": "",
+    "licence": "Registry terms of each RIR; single facts quoted with a link. Records contain personal names of contacts; none is copied here.",
+    "license": "RIR Whois/RDAP terms",
+    "redistributable": false,
+    "period": "As of 2026-12-17",
+    "scope": "Four AS numbers",
+    "kind": "measured",
+    "verified": "Four requests without account; organisation names agree with caida-as2org-20261201.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Registration, not operation."
+    ]
+  },
+  {
+    "id": "google-peering-options",
+    "title": "Google Edge Network: Peering",
+    "publisher": "Google",
+    "url": "https://peering.google.com/#/options/peering",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Template https://peering.google.com/static/js/site/modules/pages/subpages/options/peering.html (the page is built from it in the browser)",
+    "values": [],
+    "definition": "'Google has a selective policy, subject to certain technical, commercial and legal requirements. Google offers peering on a non-charged (\"settlement free\") basis.' 'Private peering allows a network to connect directly with Google over a dedicated physical link known as a private network interconnect (PNI).' 'Google no longer accepts new public peering requests at Internet Exchanges (IXPs). However, we continue to maintain existing BGP sessions ...' Layer 3 IXP: 'Google establishes a single BGP session over the PNIs with a dedicated Autonomous System Number (ASN) managed by the IXP.'",
+    "licence": "Not stated; facts quoted with a link",
+    "license": "Not stated; facts cited",
+    "redistributable": false,
+    "period": "As of 2026-12-17",
+    "scope": "Google's peering",
+    "kind": "published-offer",
+    "verified": "Read in the page template.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "The page names no AS number; PeeringDB, which it links, does (peeringdb-net-433)."
+    ]
+  },
+  {
+    "id": "google-peering-infrastructure",
+    "title": "Google Edge Network: Infrastructure",
+    "publisher": "Google",
+    "url": "https://peering.google.com/#/infrastructure",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Template https://peering.google.com/static/js/site/modules/pages/infrastructure.html",
+    "values": [
+      {
+        "quantity": "Interconnection facilities with Google edge PoPs",
+        "value": "over 100",
+        "unit": "facilities",
+        "note": "As written"
+      }
+    ],
+    "definition": "'Google's network infrastructure has three distinct elements: Data Centers, Edge Points of Presence (POPs), Edge Nodes (Google Global Cache, or GGC)'. 'Our edge POPs are where we connect Google's network to the rest of the internet via peering.' Edge nodes: 'network operators and internet service providers deploy Google-supplied servers inside their network.'",
+    "licence": "Not stated; facts quoted with a link",
+    "license": "Not stated; facts cited",
+    "redistributable": false,
+    "period": "As of 2026-12-17",
+    "scope": "Google",
+    "kind": "published-offer",
+    "verified": "Read in the page template; it links Google's PeeringDB record net/433.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Google Global Cache servers inside other networks do not show up as AS links of AS15169."
+    ]
+  },
+  {
+    "id": "peeringdb-net-433",
+    "title": "PeeringDB API, net 433 (Google LLC) and nets of org 574",
+    "publisher": "PeeringDB",
+    "url": "https://www.peeringdb.com/api/net/433?depth=0",
+    "published": "2026-12-01",
+    "retrieved": "2026-12-17",
+    "locator": "Fields asn, name, aka, info_type, policy_general, ix_count, fac_count, updated; https://www.peeringdb.com/api/net?org_id=574",
+    "values": [
+      {
+        "quantity": "ASN of Google's main record",
+        "value": 15169,
+        "unit": "",
+        "note": "name 'Google LLC', aka 'Google, YouTube (for Google Fiber see AS16591 record)', type Content, policy Selective"
+      },
+      {
+        "quantity": "Exchange connections listed",
+        "value": 152,
+        "unit": "",
+        "note": "ix_count"
+      },
+      {
+        "quantity": "Facilities listed",
+        "value": 135,
+        "unit": "",
+        "note": "fac_count"
+      },
+      {
+        "quantity": "Networks of Google's PeeringDB organisation",
+        "value": 8,
+        "unit": "networks",
+        "note": "AS15169, AS19527, AS36040, AS43515, AS16550, AS139070, AS139190, AS396982"
+      }
+    ],
+    "definition": "Self-reported by the network operator.",
+    "licence": "PeeringDB Acceptable Use Policy (see peeringdb-acceptable-use): 'no part of the PeeringDB data may be reproduced ... without prior permission'.",
+    "license": "PeeringDB AUP",
+    "redistributable": false,
+    "period": "Record updated 2026-12-01",
+    "scope": "Google",
+    "kind": "measured",
+    "verified": "Two requests without key. Used only to check which ASNs Google itself names; not shipped.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Verification only. Do not show these numbers on the site."
+    ]
+  },
+  {
+    "id": "routeviews-licence",
+    "title": "RouteViews: data licence and Commercial Terms of Use",
+    "publisher": "University of Oregon RouteViews",
+    "url": "https://www.routeviews.org/routeviews/licenses/",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Home page section 'RouteViews Data' and the licences page",
+    "values": [],
+    "definition": "'Use of the data created and owned by RouteViews (\"RouteViews Data\") is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0).' DOI for citations 10.7264/1y7v-2d90. Commercial terms ask, when selling derivative works, for attribution, the logo and a boilerplate text.",
+    "licence": "CC BY 4.0",
+    "license": "CC BY 4.0",
+    "redistributable": true,
+    "period": "",
+    "scope": "RouteViews collector data (15 of the 33 collectors behind caida-as-rel2-20261201)",
+    "kind": "measured",
+    "verified": "Read on page.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "Fallback: an adjacency graph derived from RouteViews RIBs alone could be shipped freely, but without relationship types, cones or names."
+    ]
+  },
+  {
+    "id": "ripestat-terms",
+    "title": "RIPEstat Service Terms and Conditions",
+    "publisher": "RIPE NCC",
+    "url": "https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/",
+    "published": null,
+    "retrieved": "2026-12-17",
+    "locator": "Article 3.3",
+    "values": [],
+    "definition": "'A User may not re-package, compile, re-distribute the RIPEstat Service and any (or all) of the RIPEstat Data.'",
+    "licence": "RIPE NCC",
+    "license": "RIPEstat terms",
+    "redistributable": false,
+    "period": "",
+    "scope": "RIPEstat",
+    "kind": "measured",
+    "verified": "Read on page. The RIS raw-data legal page (https://ris.ripe.net/docs/legal/) is built by a script and showed no text to a plain request.",
+    "verifiedBy": "read on page",
+    "limitations": [
+      "RIPEstat was not used for this graph."
+    ]
+  },
+  {
+    "id": "calc-as15169-rings",
+    "title": "Hops from AS15169 in the CAIDA graph of 2026-12-01",
+    "publisher": "This project (scripts/part-08/prepare_as_topology.py)",
+    "url": "data/processed/part-08/topology/summary.json",
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "summary.json: hops_from_as15169",
+    "values": [
+      {
+        "quantity": "ASes 1 link from AS15169",
+        "value": 318,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "ASes 2 links away",
+        "value": 33745,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "ASes 3 links away",
+        "value": 42678,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "ASes 4 links away",
+        "value": 4863,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "ASes 5 to 7 links away",
+        "value": 389,
+        "unit": "ASes",
+        "note": "356, 32, 1"
+      },
+      {
+        "quantity": "Cloudflare (AS13335): links away; number of two-link paths",
+        "value": "2; 272",
+        "unit": "",
+        "note": "Not a direct neighbour in this data"
+      },
+      {
+        "quantity": "Amazon (AS16509): links away; two-link paths",
+        "value": "2; 269",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "Microsoft (AS8075): links away; two-link paths",
+        "value": "2; 243",
+        "unit": "",
+        "note": ""
+      },
+      {
+        "quantity": "Meta (AS32934): links away; two-link paths",
+        "value": "2; 257",
+        "unit": "",
+        "note": ""
+      }
+    ],
+    "definition": "Breadth-first search over all links of caida-as-rel2-20261201, ignoring their types. A count of links in the graph, not a route that traffic takes and not a distance.",
+    "licence": "Derived from CAIDA data (CAIDA Public AUA)",
+    "license": "CAIDA Public AUA (derived)",
+    "redistributable": false,
+    "period": "2026-12",
+    "scope": "World",
+    "kind": "calculated",
+    "verified": "Rings sum to 81,994; all ASes are reached (the graph is connected).",
+    "verifiedBy": "calculated",
+    "limitations": [
+      "Paths through the graph ignore routing policy: valley-free routing would forbid some of them."
+    ]
+  },
+  {
+    "id": "routeviews-rib-route-views2-20261201",
+    "title": "RouteViews route-views2 RIB, 2026-12-01 00:00 UTC (rib.20261201.0000.bz2)",
+    "publisher": "University of Oregon RouteViews",
+    "url": "https://archive.routeviews.org/route-views2/bgpdata/2026.12/RIBS/rib.20261201.0000.bz2",
+    "published": "2026-12-01",
+    "retrieved": "2026-12-17",
+    "locator": "Whole MRT TABLE_DUMP_V2 file (80,673,401 bytes); read by routeviews_adjacency() in scripts/part-08/prepare_as_topology.py; result data/processed/part-08/topology/routeviews-check.json",
+    "values": [
+      {
+        "quantity": "Collector peers in the file",
+        "value": 28,
+        "unit": "peers",
+        "note": ""
+      },
+      {
+        "quantity": "Prefixes (IPv4 and IPv6)",
+        "value": 1174109,
+        "unit": "prefixes",
+        "note": ""
+      },
+      {
+        "quantity": "Distinct AS paths",
+        "value": 2286860,
+        "unit": "paths",
+        "note": ""
+      },
+      {
+        "quantity": "AS links in the paths",
+        "value": 173699,
+        "unit": "links",
+        "note": "Adjacent different public ASNs in AS_SEQUENCE segments"
+      },
+      {
+        "quantity": "ASes in the paths",
+        "value": 81356,
+        "unit": "ASes",
+        "note": ""
+      },
+      {
+        "quantity": "Share of CAIDA's BGP-derived links seen in this one file",
+        "value": 33.5,
+        "unit": "percent",
+        "note": "Of the 517,102 links CAIDA lists as seen in BGP paths"
+      },
+      {
+        "quantity": "Links of this file also in CAIDA's list",
+        "value": 173303,
+        "unit": "links",
+        "note": "396 are not"
+      },
+      {
+        "quantity": "AS15169 links in this file",
+        "value": 51,
+        "unit": "links",
+        "note": "All 51 are among CAIDA's 318"
+      }
+    ],
+    "definition": "A RIB snapshot of one collector: every route each of its BGP peers had at that moment.",
+    "licence": "CC BY 4.0 (see routeviews-licence); DOI 10.7264/1y7v-2d90",
+    "license": "CC BY 4.0",
+    "redistributable": true,
+    "period": "2026-12-01 00:00 UTC",
+    "scope": "One collector (route-views2, Eugene, Oregon) and its 28 peers",
+    "kind": "measured",
+    "verified": "Parsed with our minimal MRT reader; the result agrees with CAIDA's list for 99.8 percent of links. The 77 MB file was deleted after the run.",
+    "verifiedBy": "counted from the file",
+    "limitations": [
+      "One vantage point. It shows how incomplete a single view is, not the true number of links."
+    ]
+  },
+  {
+    "id": "calc-as-topology-layout",
+    "title": "Deterministic 3D layout and browser files of the AS graph",
+    "publisher": "This project (scripts/part-08/layout_as_topology.py)",
+    "url": ".work/part-08/topology/layout/stats.json",
+    "published": "2026-12-17",
+    "retrieved": "2026-12-17",
+    "locator": "stats.json; bin/sizes.json",
+    "values": [],
+    "definition": "Pivot MDS start, 300 steps of a LinLog-style force model with FFT grid repulsion, one-link ASes in small balls around their neighbour, distances from the centre shown as their square root, one rotation towards the geographic anchors.",
+    "licence": "Derived from CAIDA data (CAIDA Public AUA)",
+    "license": "CAIDA Public AUA (derived)",
+    "redistributable": false,
+    "period": "2026-12",
+    "scope": "All 81,994 ASes",
+    "kind": "illustrative",
+    "verified": "Run twice with identical output bytes; previews checked by eye.",
+    "verifiedBy": "calculated",
+    "limitations": [
+      "Positions are a drawing of the links. Distance in the layout is not geography, latency or traffic.",
+      "Square-root radius is a display choice."
+    ]
+  }
+]

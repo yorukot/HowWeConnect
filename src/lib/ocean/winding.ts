@@ -76,6 +76,12 @@ export function arrivalOf(share: number): number {
 	return (low + (step > 0 ? (share - LAID[low]!) / step : 0)) / STEPS;
 }
 
+/**
+ * One system laid on its own, to compare its length with the equator: where its first trip begins,
+ * and degrees of latitude between that trip and what goes beyond it, which lies beside its beginning.
+ */
+export const ALONE = { start: 0, pitch: 5 } as const;
+
 /** Where a running length lies, in degrees. Loops go east, the first one lies in the south. */
 export function placeOnLoops(
 	run: number,

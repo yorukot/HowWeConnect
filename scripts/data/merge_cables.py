@@ -265,7 +265,7 @@ def tidy(r):
         if landing in between:
             continue
         if frozenset(between) in pairs:
-            branches.append({"landing": landing, "between": between})
+            branches.append({**b, "landing": landing, "between": between})
         else:
             r["links"].append([between[0], landing])
     r["branches"] = branches

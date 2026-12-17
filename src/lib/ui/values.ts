@@ -1,5 +1,4 @@
 import {
-	CHAINS,
 	DRIVES_PER_SECOND,
 	BYTES_PER_SECOND,
 	HDD,
@@ -9,9 +8,8 @@ import {
 	ORBITS,
 	TRAFFIC_ZB,
 	UPDATED,
-	USB_CHAIN,
-	USB_COUNT,
-	YEAR
+	YEAR,
+	ZETTABYTES
 } from '../physics/facts';
 import cables from '../data/cable-facts.json';
 import facts from '../data/facts.json';
@@ -24,11 +22,17 @@ import usage from '../data/users.json';
 import { byOwner, largest, MIX, STREAMING, together } from '../tour/mix';
 import { users } from '../tour/users';
 import { PAIR_DESIGN } from '../ocean/capacity';
-import { TOTAL, TOTAL_LOOPS } from '../ocean/lengths';
+import { LONGEST_MORE_KM, TOTAL, TOTAL_LOOPS } from '../ocean/lengths';
 import { EXAMPLE_KM, FIBER_SPEED_KM_S, milliseconds, oneWay } from '../ocean/propagation';
-import { CAPACITY, STATES } from '../remote/sharing';
-import { RULER } from '../world/layout';
+import { STEEPER } from '../ocean/way';
+import { raceResult } from '../space/link-views';
 import type { CueKey } from '../i18n/types';
+import { journeyParams } from './journey-text';
+import { humanityCueParams, humanityInfoParams, humanityNameParams } from './humanity-text';
+import { addressCueParams, addressParams } from '../divide/address-values';
+import { speedCueParams, speedInfoParams, speedNameParams } from './speed-text';
+import { costCueParams, costInfoParams, costNameParams } from '../divide/cost-values';
+import { shapeCueParams, shapeInfoParams, shapeNameParams } from '../divide/shape-text';
 import type { Params, Translator } from '../i18n/translator';
 
 const derived = (key: keyof typeof facts.derived) => Number(facts.derived[key]);
@@ -45,11 +49,9 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 	switch (key) {
 		case 'traffic.lead':
 		case 'multiply.year':
-			return { params: { year: String(YEAR) } };
+			return { params: { year: f.year(YEAR) } };
 		case 'traffic.figure':
-			return { params: { value: annual }, count: CHAINS };
-		case 'question.figure':
-			return { params: { value: f.decimal(1, 1) }, count: 1 };
+			return { params: { value: annual }, count: ZETTABYTES };
 		case 'stack.count':
 			return { params: { count: f.number(HDD_COUNT) } };
 		case 'stack.result':
@@ -59,7 +61,7 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 		case 'second.figure':
 			return { params: { value: f.number(Math.ceil(DRIVES_PER_SECOND)) } };
 		case 'sample.imagine':
-			return { params: { amount: f.unit(100, 'gigabyte') } };
+			return { params: { amount: f.unit(100, 'gigabyte'), year: f.year(mix.period) } };
 		case 'sample.unit':
 			return { params: { share: f.percent(0.01) } };
 		case 'streaming.share':
@@ -77,6 +79,12 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 		case 'people.online':
 			return { params: { count: f.number(users().online) } };
 		case 'people.offline':
+			return {
+				params: {
+					rest: f.number(100 - users().online),
+					count: f.large(usage.figures.peopleOffline, 1)
+				}
+			};
 		case 'offline.question':
 			return { params: { count: f.large(usage.figures.peopleOffline, 1) } };
 		case 'connections.unit':
@@ -88,7 +96,7 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 			return {
 				params: {
 					share: f.percent(part('belgium-sims', 'machines'), 0),
-					year: usage.distributions['belgium-sims'].period
+					year: f.year(usage.distributions['belgium-sims'].period)
 				}
 			};
 		case 'quiet.thousand':
@@ -96,7 +104,7 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 		case 'quiet.data':
 			return { params: { count: f.number(users().lit.length) } };
 		case 'pages.bots':
-			return { params: { year: usage.distributions['page-requests'].period } };
+			return { params: { year: f.year(usage.distributions['page-requests'].period) } };
 		case 'pages.share':
 			return { params: { share: f.percent(1 - part('page-requests', 'people')) } };
 		case 'counting.files':
@@ -114,27 +122,68 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 					time: f.unit(milliseconds(oneWay(EXAMPLE_KM)), 'millisecond', 'long')
 				}
 			};
-		case 'light.pair':
+		case 'capacity.pair':
 			return { params: { rate: f.unit(PAIR_DESIGN.tbps, 'terabit', 'long') } };
 		case 'planet.length':
-			return { params: { distance: `${f.large(TOTAL.km, 2)} ${t.ui('unit.kilometers')}` } };
+			return { params: { distance: f.largeUnit(TOTAL.km, 'kilometer', 2) } };
 		case 'planet.circle':
 			return { params: { trips: f.number(TOTAL_LOOPS.whole) } };
 		case 'distance.high':
 			return { params: { height: f.unit(Math.ceil(ORBITS.geo / 1e6) * 1000, 'kilometer', 'long') } };
 		case 'both.requests': {
 			const { whole, count, year } = space.requests;
-			return { params: { whole: f.number(whole), count: f.number(count), year: String(year) } };
+			return { params: { whole: f.number(whole), count: f.number(count), year: f.year(year) } };
 		}
-		case 'sharing.imagine':
-		case 'sharing.fast':
-			return { params: { rate: t.ui('unit.megabits', { value: f.number(CAPACITY) }) } };
-		case 'sharing.until':
-			return { params: { count: f.number(STATES.at(-1)!) } };
+		case 'ending.time':
+		case 'ending.amount': {
+			// While they are on show they change (`journey-text.ts`); here as at the start of a journey.
+			const { params, count } = journeyParams(t, key, { seconds: 0, since: 'journey' });
+			return { params, count };
+		}
 		default:
-			return { params: {} };
+			return (
+				humanityCueParams(t, key) ??
+				addressCueParams(t, key) ??
+				speedCueParams(t, key) ??
+				costCueParams(t, key) ??
+				shapeCueParams(t, key) ?? { params: {} }
+			);
 	}
 }
+
+/** How long a way of the race is, to a hundred kilometers, and how long light takes for it. */
+const roughly = (t: Translator, way: 'glass' | 'space') =>
+	t.format.unit(Math.round(raceResult().length[way] / 1e5) * 100, 'kilometer');
+const lightTime = (t: Translator, way: 'glass' | 'space') =>
+	t.format.unit(Math.round(raceResult().delay[way] * 1000), 'millisecond');
+/** Values for the names in the picture that say a number. */
+export const nameParams = (t: Translator): Params => ({
+	...humanityNameParams(t),
+	...addressParams(t),
+	...speedNameParams(t),
+	...costNameParams(t),
+	...shapeNameParams(t),
+	beyond: t.format.unit(Math.round(LONGEST_MORE_KM), 'kilometer'),
+	steeper: t.format.number(Math.round(STEEPER)),
+	amplifierFrom: t.format.number(ocean.figures['amplifier-from'].value),
+	amplifierTo: t.format.number(ocean.figures['amplifier-to'].value),
+	pairRate: t.ui('unit.terabits', { value: t.format.number(PAIR_DESIGN.tbps) }),
+	pairs: t.format.number(ocean.figures['pairs-built'].value),
+	otherPairs: t.format.number(ocean.figures['pairs-built'].value - 1),
+	// Worked out when a name asks for them, and then kept: the ways of the race need a moment.
+	get raceCable() {
+		return roughly(t, 'glass');
+	},
+	get raceSpace() {
+		return roughly(t, 'space');
+	},
+	get raceCableTime() {
+		return lightTime(t, 'glass');
+	},
+	get raceSpaceTime() {
+		return lightTime(t, 'space');
+	}
+});
 
 interface Volume {
 	value: number;
@@ -181,6 +230,15 @@ interface Amount {
 }
 
 /**
+ * An amount published in thousands, millions or billions as a whole number in words, with as many
+ * digits as it was published with. Beside {usersBelgiumSimsMachinesAmount}, whose text names the
+ * unit, comes {usersBelgiumSimsMachinesCount}, which needs none: the languages that count in lakh
+ * and crore, or in 万 and 亿, write it their own way.
+ */
+const whole = (f: Translator['format'], { value, scale, digits }: Amount) =>
+	f.large(value, Math.max(1, Math.floor(Math.log10(Math.abs(value / scale))) + 1 + Math.max(0, digits)));
+
+/**
  * Shares and amounts of "Who is using it?", such as {usersBelgiumSimsMachines} and
  * {usersBelgiumSimsMachinesAmount}. Amounts are given in the thousands, millions or billions
  * they are published in; the text names the unit. Numbers that only the notes use follow the
@@ -190,7 +248,9 @@ function usersParams({ format: f }: Translator): Params {
 	const amount = (a: Amount) => f.number(a.value / a.scale, a.digits);
 	const params: Params = {
 		usersPeopleOnline: f.decimal(usage.figures.peopleOnline / 1e9, 1),
-		usersPeopleOffline: f.decimal(usage.figures.peopleOffline / 1e9, 1)
+		usersPeopleOffline: f.decimal(usage.figures.peopleOffline / 1e9, 1),
+		usersPeopleOnlineCount: f.large(usage.figures.peopleOnline, 2),
+		usersPeopleOfflineCount: f.large(usage.figures.peopleOffline, 2)
 	};
 	for (const [id, table] of Object.entries(usage.distributions)) {
 		const rows: Record<string, { amount: Amount | null }> = table.rows;
@@ -199,6 +259,7 @@ function usersParams({ format: f }: Translator): Params {
 			const published = rows[group]!.amount;
 			params[key] = f.percent(share / 100, table.digits);
 			if (published) params[`${key}Amount`] = amount(published);
+			if (published) params[`${key}Count`] = whole(f, published);
 		}
 	}
 	for (const [id, v] of Object.entries(usage.context))
@@ -208,6 +269,8 @@ function usersParams({ format: f }: Translator): Params {
 				: v.unit === 'count'
 					? amount(v)
 					: f.unit(v.value, v.unit, 'short', v.digits);
+	for (const [id, v] of Object.entries(usage.context))
+		if (v.unit === 'count' && v.scale > 1) params[`users${pascal(id)}Count`] = whole(f, v);
 	return params;
 }
 
@@ -242,6 +305,9 @@ function figureParams(prefix: string, figures: Record<string, Figure>, { format:
 				: unit === 'count' || unit === 'microsecond'
 					? f.number(shown, digits)
 					: f.unit(shown, unit, 'short', digits);
+		// The same count in words of the language, such as "7.47 million" or "74.7 लाख".
+		if (unit === 'count' && scale > 1)
+			params[`${key}Count`] = whole(f, { value: figure.value, scale, digits });
 		if (figure.part && figure.whole) {
 			params[`${key}Part`] = f.number(figure.part);
 			params[`${key}Whole`] = f.number(figure.whole);
@@ -289,26 +355,24 @@ export function infoParams(t: Translator): Params {
 		...cableParams(t),
 		...figureParams('ocean', ocean.figures, t),
 		...figureParams('remote', remote.figures, t),
-		year: String(YEAR),
+		...humanityInfoParams(t),
+		...addressParams(t),
+		...speedInfoParams(t),
+		...costInfoParams(t),
+		...shapeInfoParams(t),
+		year: f.year(YEAR),
 		annual: zb(Number(TRAFFIC_ZB)),
 		fixed: zb(facts.measurements['traffic.fixed'].value),
 		mobile: zb(facts.measurements['traffic.mobile'].value),
-		offset: km(RULER.offset),
 		hddCount: f.number(HDD_COUNT),
-		usbCount: f.number(USB_COUNT),
 		stack: km(HDD_STACK),
 		stackEarths: f.number(derived('hdd.stackEarthDiameters'), 2),
 		tower: f.number(milestone('taipei101')),
 		airliner: f.number(milestone('airliner')),
 		station: f.number(milestone('iss')),
 		orbit: f.number(milestone('orbit')),
-		chain: km(USB_CHAIN),
 		moon: km(MOON_DISTANCE),
-		chainMoons: f.number(derived('usb.chainMoon'), 2),
 		moonSurface: km(derived('moon.surfaceDistance')),
-		usbYear: f.number(derived('usb.countYear')),
-		chainYear: km(derived('usb.chainYear')),
-		chainYearMoons: f.number(derived('usb.chainYearMoon'), 1),
 		hddYear: f.number(derived('hdd.countYear')),
 		stackYear: km(derived('hdd.stackYear')),
 		seconds: f.number(derived('traffic.secondsInYear')),

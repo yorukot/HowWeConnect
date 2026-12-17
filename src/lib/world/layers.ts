@@ -5,7 +5,9 @@
  * and a function that blends two of them. A step names only the layers it uses. Another part
  * of the story is another line in `Layers` and in `KINDS`.
  */
+import { blendDivide, type Divide, DIVIDE_STILL } from '../divide/state';
 import { blendOcean, CALM, type Ocean } from '../ocean/state';
+import { blendInterconnect, type Interconnect, INTERCONNECT_STILL } from '../travel/interconnect';
 import { blendWeb, WEB_STILL, type Web } from '../travel/topology';
 import { blendRemote, REMOTE_STILL, type Remote } from '../remote/state';
 import { blendSurroundings, CALM_AIR, type Surroundings } from '../remote/surroundings';
@@ -17,6 +19,8 @@ export interface Layers {
 	travel: Travel;
 	/** The maps and networks behind the neighbourhood. */
 	web: Web;
+	/** Networks and the exchange point between them, as a diagram above the map. */
+	interconnect: Interconnect;
 	/** The sea, the cable in it, and the cables of the world. */
 	ocean: Ocean;
 	/** Aircraft, ships and houses far from any cable, their satellites and signals. */
@@ -25,6 +29,8 @@ export interface Layers {
 	air: Surroundings;
 	/** Satellites, their orbits and links, and the Earth in dark space. */
 	space: Space;
+	/** People, countries, networks and addresses of the last part, and the way home. */
+	divide: Divide;
 }
 
 type LayerId = keyof Layers;
@@ -38,10 +44,12 @@ interface Kind<T> {
 const KINDS: { readonly [K in LayerId]: Kind<Layers[K]> } = {
 	travel: { still: STILL, blend: blendTravel },
 	web: { still: WEB_STILL, blend: blendWeb },
+	interconnect: { still: INTERCONNECT_STILL, blend: blendInterconnect },
 	ocean: { still: CALM, blend: blendOcean },
 	remote: { still: REMOTE_STILL, blend: blendRemote },
 	air: { still: CALM_AIR, blend: blendSurroundings },
-	space: { still: SPACE_STILL, blend: blendSpace }
+	space: { still: SPACE_STILL, blend: blendSpace },
+	divide: { still: DIVIDE_STILL, blend: blendDivide }
 };
 
 const IDS = Object.keys(KINDS) as LayerId[];

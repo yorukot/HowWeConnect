@@ -29,7 +29,6 @@ const io = new NodeIO()
 const MODELS = {
 	hdd: [2048, 1024],
 	'hdd-unit': [null],
-	usb: [null],
 	references: [null],
 	crowd: [null],
 	home: [1024],
@@ -38,6 +37,7 @@ const MODELS = {
 	city: [null],
 	cell: [1024],
 	exchange: [1024],
+	interconnect: [null],
 	subsea: [2048, 1024],
 	coast: [1024],
 	landing: [1024],
@@ -47,10 +47,12 @@ const MODELS = {
 	aircraft: [2048, 1024],
 	antennas: [1024],
 	ship: [1024],
-	space: [1024]
+	space: [1024],
+	orbiters: [2048, 1024],
+	spacecraft: [2048, 1024]
 };
-/** Models of sixty metres whose window frames are millimetres deep. */
-const PRECISE = new Set(['aircraft']);
+/** Models of sixty metres and more whose window frames and rails are millimetres deep. */
+const PRECISE = new Set(['aircraft', 'orbiters']);
 
 await mkdir(target, { recursive: true });
 const available = new Set(await readdir(source));

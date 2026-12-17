@@ -27,7 +27,7 @@
     "limitations": [
       "State of one day.",
       "Small streets and houses are left out or simplified.",
-      "Around the invented neighbourhood the real streets are removed."
+      "The files keep the real streets around the invented neighbourhood. The page fades them out while it draws."
     ],
     "verifiedBy": "computed from the file"
   },

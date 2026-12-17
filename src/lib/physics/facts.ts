@@ -20,14 +20,6 @@ export const HDD = {
 	capacity: BYTES.TB
 } as const;
 
-export const USB = {
-	length: metres('usb.length'),
-	width: metres('usb.width'),
-	thickness: metres('usb.thickness'),
-	lengthMicrometres: 67_300n,
-	capacity: 128n * BYTES.GB
-} as const;
-
 export const EARTH_RADIUS = metres('earth.radius');
 export const MOON_RADIUS = metres('moon.radius');
 export const MOON_DISTANCE = metres('moon.distance');
@@ -55,7 +47,6 @@ export const DRIVES_PER_SECOND = BYTES_PER_SECOND / Number(BYTES.TB);
 
 export const HDD_COUNT = Number(devicesFor(BYTES.ZB, HDD.capacity));
 export const HDD_STACK = rowLength(devicesFor(BYTES.ZB, HDD.capacity), HDD.heightMicrometres);
-export const USB_COUNT = Number(devicesFor(BYTES.ZB, USB.capacity));
-export const USB_CHAIN = rowLength(devicesFor(BYTES.ZB, USB.capacity), USB.lengthMicrometres);
-/** How many one-zettabyte chains the year amounts to. */
-export const CHAINS = Number(TRAFFIC_ZB);
+/** How many zettabytes, and so how many of these stacks, the year amounts to, and its drives. */
+export const ZETTABYTES = Number(TRAFFIC_ZB);
+export const HDD_YEAR = Number(devicesFor(TRAFFIC_BYTES, HDD.capacity));

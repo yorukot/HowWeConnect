@@ -1,13 +1,13 @@
-"""The sea floor along the generalized course of the Pacific Light Cable Network.
+"""The sea floor along the computed course of the Pacific Light Cable Network.
 
 Takes the course from src/lib/data/network.json (the trunk between Toucheng and California), reads the
-depth along it from a model of the sea floor and stores it against distance. The course is generalized
+depth along it from a model of the sea floor and stores it against distance. The course is computed
 and the model is a model, so this is the sea floor below a drawn line, not a survey of the cable.
 From the beach to 60 km beyond the deep place the model is GEBCO_2026 (15 arc-seconds); from there to
 California it is ETOPO 2022 (60 arc-seconds), which is fine enough for a line averaged over 5 km.
 
 Distances are counted in kilometers along the course from the waterline off Toucheng; `shoreKm` is
-where that waterline lies on the stored course, which begins on land. Great circles join the stored
+where that waterline lies on the stored course, which begins on the beach. Great circles join the stored
 points on a sphere, as in the drawing, so the line crosses the date line without any special case:
 points are handled as directions, and longitudes are only used to find cells, modulo 360°.
 
@@ -37,26 +37,35 @@ STEP = 0.25  # km between samples; the cells of the grid are about 0.4 km wide
 # line may lie beside the average by some meters and a share of the depth. Fine on the way down.
 FINE = {"km": 1.0, "meters": 1.5, "share": 0.005}
 COARSE = {"km": 5.0, "meters": 50.0, "share": 0.0}
-# The deep place: km along the course on which a flat stretch is looked for.
-FLAT_KM = 20
-SEARCH = (4000, 5500)
+# The deep place is the middle of the first wide plain beyond the Nansei-Shoto (Ryukyu) Trench: the floor stays
+# within PLAIN_METERS over at least PLAIN_KM, and nearly all of it is measured.
+TRENCH = 6000
+PLAIN_KM = 40
+PLAIN_METERS = 250
+SEARCH = (4000, 6000)
+AROUND_KM = 20  # the floor this far around the place is described in the report
 
 # The fine model is read as far as this from the start of the course.
 NEAR_KM = 1500
 # Forms on the way, by the stretch of the course in which they lie. Names after the GEBCO Gazetteer of Undersea
 # Feature Names, other names in use in brackets.
 FEATURES = (
-    ("Okinawa Trough", 30, 700, "deepest", "back-arc basin behind the Ryukyu Arc"),
-    ("Rise over the Ryukyu Arc (Nansei-Shoto Ridge)", 700, 960, "shallowest", "between Amami and the Tokara Islands"),
-    ("Foot of the Kyushu-Palau Ridge", 1255, 1320, "deepest", "where the course passes between the northern end of the Nansei-Shoto (Ryukyu) Trench and the western end of the Nankai Trough; no deep trench at this place"),
-    ("Izu Arc", 1900, 2100, "shallowest", "among the Izu Islands"),
-    ("Japan Trench, southern end", 2230, 2420, "deepest", "deepest part of the course"),
-    ("Emperor Seamount Chain, beside Suiko Guyot", 4780, 5000, "shallowest", "a cable would go round it; the course is generalized"),
-    ("Emperor Trough", 5120, 5260, "deepest", ""),
-    ("Mendocino Fracture Zone", 9440, 9580, "shallowest", ""),
-    ("Rise beside the northern Channel Islands of California", 10700, 10960, "shallowest", "the floor falls again behind it, before the coast"),
+    ("Okinawa Trough", 30, 400, "deepest", "back-arc basin behind the Nansei-Shoto Ridge"),
+    ("Nansei-Shoto Ridge (Ryukyu Arc)", 400, 560, "shallowest", "between Miyako and Okinawa"),
+    ("Nansei-Shoto Trench (Ryukyu Trench)", 700, 860, "deepest", ""),
+    ("Daito Ridge", 870, 960, "shallowest", "its western end"),
+    ("Kita-Daito Basin", 1060, 1180, "deepest", "the plain of the deep place"),
+    ("Kyushu-Palau Ridge", 1340, 1380, "shallowest", "at the Saikaido Seamount Chain"),
+    ("Shikoku Basin", 1440, 1520, "deepest", "its western edge"),
+    ("Horeki Seamount, between the Shikoku Basin and the Izu-Ogasawara Trench", 1850, 1920, "shallowest", ""),
+    ("Izu-Ogasawara Trench", 2100, 2300, "deepest", "deepest part of the course"),
+    ("Shatsky Rise, northern end", 4350, 4450, "shallowest", ""),
+    ("Emperor Seamount Chain", 4900, 5000, "shallowest", "a cable would go round it; the course is computed"),
+    ("Emperor Trough", 5340, 5395, "deepest", ""),
+    ("Chinook Trough", 6250, 6350, "deepest", ""),
+    ("Mendocino Escarpment", 9030, 9100, "shallowest", ""),
+    ("Rise beside the northern Channel Islands of California", 10850, 11005, "shallowest", "the floor falls again behind it, before the coast"),
 )
-
 
 def unit(lat, lon):
     lat, lon = np.radians(lat), np.radians(lon)
@@ -115,18 +124,17 @@ def thin(x, y, rule, also=()):
 
 
 def deep_place(km, depth, measured):
-    """The middle of the flattest stretch of the first plain that is deep enough."""
-    n = int(FLAT_KM / STEP)
-    best = None
-    start = int(np.argmax(depth > SEARCH[0]))
-    for i in range(start, len(depth) - n):
-        part = depth[i : i + n]
-        if part.min() < SEARCH[0] or part.max() > SEARCH[1] or measured[i : i + n].mean() < 0.95:
+    """The first wide plain beyond the trench, as indices of its ends."""
+    n = int(PLAIN_KM / STEP)
+    for a in range(int(np.argmax(depth > TRENCH)), len(depth) - n):
+        b = a + n
+        low, high = depth[a:b].min(), depth[a:b].max()
+        if low < SEARCH[0] or high > SEARCH[1] or high - low > PLAIN_METERS or measured[a:b].mean() < 0.95:
             continue
-        spread = part.max() - part.min()
-        if best is None or spread < best[0]:
-            best = (spread, i + n // 2)
-    return best
+        while b < len(depth) and max(high, depth[b]) - min(low, depth[b]) <= PLAIN_METERS:
+            low, high, b = min(low, depth[b]), max(high, depth[b]), b + 1
+        return a, b - 1
+    raise SystemExit("no wide plain beyond the trench")
 
 
 def main():
@@ -142,7 +150,8 @@ def main():
     s0 = float(np.interp(0, [-height[shore - 1], -height[shore]], [s[shore - 1], s[shore]])) if shore else 0.0
     km, depth = s - s0, -height
     direct = np.isin(tid, bathymetry.MEASURED)
-    spread, deep = deep_place(km[near], depth[near], direct)
+    plain = deep_place(km[near], depth[near], direct)
+    deep = sum(plain) // 2
 
     fine = averaged(depth, FINE["km"])
     beach = km < 4  # at the shore the land would be averaged into the water
@@ -178,13 +187,17 @@ def main():
         return {"name": name, "km": round(float(km[k]), 1), "lat": round(float(lat[k]), 2), "lon": round(float(lon[k]), 2), kind: round(float(depth[k])), "note": note}
 
     off = (-coarse - depth[near])[km[near] > 60]
+    half = int(AROUND_KM / STEP / 2)
+    around = slice(deep - half, deep + half + 1)
     detail = {
-        "what": "Sea floor below the generalized course of the Pacific Light Cable Network. Kilometers from the waterline, depths in meters.",
+        "what": "Sea floor below the computed course of the Pacific Light Cable Network. Kilometers from the waterline, depths in meters.",
         "features": [stretch(*f) for f in FEATURES],
         "deepPlace": {"km": round(float(km[deep]), 1), "lat": round(float(lat[deep]), 3), "lon": round(float(lon[deep]), 3), "depth": round(float(depth[deep])),
-                      "range": [round(float(depth[deep - 40 : deep + 41].min())), round(float(depth[deep - 40 : deep + 41].max()))], "rangeOver": f"{FLAT_KM} km"},
+                      "range": [round(float(depth[around].min())), round(float(depth[around].max()))], "rangeOver": f"{AROUND_KM} km",
+                      "plain": {"km": [round(float(km[i]), 1) for i in plain], "depth": [round(float(f(depth[plain[0] : plain[1] + 1]))) for f in (np.min, np.max)],
+                                "directlyMeasured": round(float(direct[plain[0] : plain[1] + 1].mean()), 2)}},
         "directlyMeasured": {"toDeepPlace": round(float(direct[shore:deep].mean()), 2), "first60Km": round(float(direct[shore : shore + 240].mean()), 2),
-                             "from1000KmToDeepPlace": round(float(direct[(km[near] > 1000) & (km[near] <= km[deep])].mean()), 2)},
+                             "from700KmToDeepPlace": round(float(direct[(km[near] > 700) & (km[near] <= km[deep])].mean()), 2)},
         "etopoAgainstGebco": {"from": 60, "to": round(float(km[near][-1])), "meanDifference": round(float(off.mean()), 1),
                               "medianAbsolute": round(float(np.median(np.abs(off))), 1), "share95": round(float(np.percentile(np.abs(off), 95)), 1)},
         "storedLineAgainstModel": {"medianAbsolute": round(float(np.median(np.abs(np.interp(km, at, values) - depth)[shore:split])), 1),

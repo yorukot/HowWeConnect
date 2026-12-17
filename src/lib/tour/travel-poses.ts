@@ -1,6 +1,6 @@
 /**
  * The geographic half of "How data travels": from space down to the neighbourhood, from the
- * exchange up over the city and the island, along the land to the sea, and back into space.
+ * exchange up over the city, along the line to the sea, and back into space.
  *
  * Everything here is a pure function of time and of the shape of the window. A camera is
  * described by the place on the ground that it looks at, so the horizon is level wherever it
@@ -14,23 +14,33 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
 import { EARTH_RADIUS } from '../physics/facts';
 import { type Room, roomBeside, type Shot } from '../travel/camera';
+import type { Interconnect } from '../travel/interconnect';
 import { QUARTER, QUARTER_LAT, QUARTER_LON } from '../travel/place';
 import {
 	geoToLocal,
+	LOS_ANGELES,
 	METRO,
-	node,
-	NODES,
 	planeToLocal,
-	PORTS,
 	SHORE,
+	TAIPEI,
 	type Web,
 	WEB_STILL,
-	type WebAnchorId,
+	WEB_ROUTES,
 	webSignal
 } from '../travel/topology';
 import { clamp, DEG, geoToUnit, lerp, saturate, smoothstep, track } from '../world/math';
 import { FOV_DEG, type Pose, zoomPath } from '../world/pose';
 import { type Frame, globeDistance } from './frame';
+import {
+	behindTable,
+	INTERCONNECT_S,
+	INTERCONNECT_STOPS,
+	interconnectAt,
+	interconnectEnd,
+	interconnectPose,
+	interconnectSinks
+} from './interconnect';
+import type { Mark } from './step';
 
 const HALF_TAN = Math.tan((FOV_DEG / 2) * DEG);
 
@@ -245,70 +255,29 @@ export function descentPose(t: number, from: Pose, seconds = DESCENT_S): Pose {
 
 // ── What there is to see ────────────────────────────────────────────────────
 
-const place = (id: string) => node(id).place;
-const CITY_POINTS = METRO.flatMap((l) => {
-	const { at } = l.course;
-	return [planeToLocal(...at[0]!), planeToLocal(...at.at(-1)!)];
-});
-/** The four ends of the island, and every mark of the diagram. */
-const ISLAND_POINTS = [
-	geoToLocal(25.3, 121.54),
-	geoToLocal(21.9, 120.86),
-	geoToLocal(25.01, 122.0),
-	geoToLocal(23.1, 120.04),
-	...NODES.map((n) => n.place)
-];
-const taipei = NODES.filter((n) => n.city === 'Taipei').map((n) => n.place);
-/** Two networks meet over Taichung; it stands in the middle, with the country around it. */
-const PAIR_POINTS = [
-	...['a-txg-core', 'b-txg-core', 'a-tao-aggregation', 'b-hsc-aggregation'].map(place),
-	geoToLocal(23.62, 120.62)
-];
-const RING_POINTS = [...taipei, ...PORTS.map((p) => p.at), geoToLocal(24.86, 121.6)];
-const WAYS_POINTS = [
-	...['a-txg-core', 'b-txg-core', 'a-tao-aggregation', 'b-tao-access'].map(place),
-	...taipei
-];
+const CITY_POINTS = METRO.flatMap(({ course }) =>
+	[course[0]!, course.at(-1)!].map((p) => planeToLocal(...p))
+);
+
+/** Where it can be said of the whole network that it is not a real one. */
+const BELOW_THE_NETWORK = { lat: 24.925, lon: 121.47 };
 
 const CITY: Aim = { points: CITY_POINTS, az: 160, el: 52, tall: { az: 168, el: 58 } };
-const ISLAND: Aim = {
-	points: ISLAND_POINTS,
-	az: 138,
-	el: 42,
-	tall: { az: 163, el: 47 },
-	short: { az: 124, el: 46 }
-};
-const PAIR: Aim = { points: PAIR_POINTS, az: 148, el: 40, tall: { az: 158, el: 46 } };
-const RING: Aim = { points: RING_POINTS, az: 146, el: 44, far: 1.35, tall: { az: 156, el: 50, far: 1.15 } };
-const WAYS: Aim = { points: WAYS_POINTS, az: 152, el: 46, far: 1.04, tall: { az: 160, el: 50 } };
-const WHOLE: Aim = {
-	points: ISLAND_POINTS,
-	az: 130,
-	el: 38,
-	tall: { az: 158, el: 44 },
-	short: { az: 118, el: 42 }
-};
 
 const see = (aim: Aim) => (frame: Frame) => fit(frame, aim);
 
-/** High over the shore, looking north along it: hills and beach on the left, the sea on the right. */
-const SHORE_HIGH = (frame: Frame): Stand => ({
-	at: geoToUnit(SHORE.lat + 0.002, SHORE.lon + 0.001),
-	dist: 2500,
-	az: 206,
-	el: 21,
-	shiftX: frame.portrait ? 0 : 0.1,
-	shiftY: frame.portrait ? -0.12 : -0.04
-});
-/** Low over the beach, looking out to the open sea. */
-const SHORE_LOW = (frame: Frame): Stand => ({
-	at: geoToUnit(SHORE.lat + (frame.portrait ? -0.0001 : 0.0002), SHORE.lon + 0.0007),
-	dist: 400,
-	az: 267,
-	el: 8.6,
-	shiftX: frame.portrait ? 0 : 0.1,
-	shiftY: frame.portrait ? -0.2 : -0.1
-});
+/** The north of the island: the line from the city to the sea, with the open ocean beside it. */
+const TO_THE_SEA: Aim = {
+	points: [
+		...[0, 0.35, 0.7, 1].map((k) => WEB_ROUTES.coast.point(k * WEB_ROUTES.coast.length)),
+		geoToLocal(25.3, 121.54),
+		geoToLocal(24.72, 121.8),
+		geoToLocal(24.95, 122.12)
+	],
+	az: 184,
+	el: 60,
+	tall: { el: 66 }
+};
 
 /** Both coasts of the North Pacific: Taipei and Los Angeles are equally far from the middle. */
 const PACIFIC = (frame: Frame): Stand => {
@@ -332,11 +301,15 @@ const PACIFIC = (frame: Frame): Stand => {
 
 export type MapSceneId = 'city' | 'internet' | 'coast';
 
-/** A mark that has a name, and when it stands beside it. Places come from `webAnchor`. */
-export interface MapMark {
-	id: WebAnchorId;
-	from: number;
-	to: number;
+/** A place with its name, and when the name stands there. */
+export type MapMark = Mark & {
+	id: 'taiwan' | 'taipei' | 'coast' | 'los-angeles' | 'illustrative-network';
+};
+
+/** The whole of a map, inside another part of the window than the one beside the sentences. */
+export function mapPose(id: 'city' | 'coast', frame: Frame, room: Room): Pose {
+	const aim = id === 'city' ? CITY : TO_THE_SEA;
+	return standPose(fit(frame, { ...aim, room: () => room }));
 }
 
 export interface MapScene {
@@ -344,15 +317,12 @@ export interface MapScene {
 	/** Moments at which a sentence belongs to what is on screen. */
 	readonly cues: readonly (readonly [number, number])[];
 	/** Moments to show when motion is reduced. */
-	readonly stills: readonly number[];
+	readonly stops: readonly number[];
 	readonly marks: readonly MapMark[];
-	compose(t: number, frame: Frame): { pose: Pose; web: Web };
+	compose(t: number, frame: Frame): { pose: Pose; web: Web; interconnect?: Interconnect };
 }
 
 const ramp = (t: number, from: number, to: number) => smoothstep(from, to, t);
-/** Comes and goes again within `soft` seconds. */
-const during = (t: number, from: number, to: number, soft = 0.4) =>
-	smoothstep(from, from + soft, t) * (1 - smoothstep(to - soft, to, t));
 
 const CITY_S = 6;
 const cityFlight = new Flight(() => JOINT, [{ from: 0.1, to: 4.6, stand: see(CITY) }]);
@@ -362,40 +332,19 @@ const homewards = track([
 	[5, 1]
 ]);
 
-const INTERNET_S = 27;
-const internetFlight = new Flight(see(CITY), [
-	{ from: 0, to: 3.6, stand: see(ISLAND) },
-	{ from: 7.6, to: 9.8, stand: see(PAIR) },
-	{ from: 12.4, to: 14.8, stand: see(RING) },
-	{ from: 18, to: 20, stand: see(WAYS) },
-	{ from: 23.2, to: 26, stand: see(WHOLE) }
+const COAST_S = 11.4;
+/** When Los Angeles comes over the horizon. */
+const OVERSEAS = 7.5;
+const coastFlight = new Flight(interconnectEnd, [
+	{ from: 0.4, to: 4.2, stand: see(TO_THE_SEA) },
+	{ from: 4.4, to: 8.2, stand: PACIFIC }
 ]);
-const overPrivate = track([
-	[9.9, 0],
-	[10.9, 0.5],
-	[12.5, 1]
-]);
-const overExchange = track([
-	[15.6, 0],
-	[17.9, 1]
-]);
-const overChosen = track([
-	[21.2, 0],
-	[23.9, 1]
-]);
-
-const COAST_S = 19;
-const coastFlight = new Flight(see(WHOLE), [
-	{ from: 0.4, to: 7.4, stand: SHORE_HIGH },
-	{ from: 6.4, to: 10, stand: SHORE_LOW },
-	{ from: 11.4, to: 17, stand: PACIFIC }
-]);
+/** The line grows from the city to the coast, and the signal is at its head. */
 const seawards = track([
-	[0.8, 0],
-	[2.6, 0.22],
-	[5.6, 0.86],
-	[7.2, 0.985],
-	[8.4, 1]
+	[1.5, 0],
+	[2.2, 0.14],
+	[3.6, 0.86],
+	[4.1, 1]
 ]);
 
 export const MAP_SCENES: Record<MapSceneId, MapScene> = {
@@ -403,8 +352,11 @@ export const MAP_SCENES: Record<MapSceneId, MapScene> = {
 	city: {
 		duration: CITY_S,
 		cues: [],
-		stills: [CITY_S],
-		marks: [],
+		stops: [CITY_S],
+		marks: [
+			{ id: 'taipei', at: TAIPEI, flat: 'plain', from: 3.4, to: CITY_S + 9 },
+			{ id: 'illustrative-network', at: BELOW_THE_NETWORK, flat: 'plain', from: 4.2, to: CITY_S + 9 }
+		],
 		compose: (t, frame) => ({
 			pose: cityFlight.at(t, frame),
 			web: {
@@ -419,81 +371,45 @@ export const MAP_SCENES: Record<MapSceneId, MapScene> = {
 			}
 		})
 	},
+	/** The networks rise above the map as a diagram, see `interconnect.ts`. */
 	internet: {
-		duration: INTERNET_S,
-		cues: [
-			[0.4, 3.9],
-			[4.1, 7.6],
-			[8.2, 12.6],
-			[13.2, 18],
-			[24, INTERNET_S]
-		],
-		stills: [3.4, 7.2, 11, 16.8, 22.4, INTERNET_S],
-		marks: [
-			{ id: 'illustrative', from: 5, to: INTERNET_S + 9 },
-			{ id: 'peering', from: 10, to: 12.6 },
-			{ id: 'exchange', from: 14.6, to: 18 }
-		],
+		duration: INTERCONNECT_S,
+		cues: [],
+		stops: INTERCONNECT_STOPS,
+		marks: [],
 		compose: (t, frame) => ({
-			pose: internetFlight.at(t, frame),
-			web: {
-				...WEB_STILL,
-				presence: 1,
-				land: lerp(0.6, 0.25, ramp(t, 0.8, 3.4)),
-				metro: 1,
-				logical: ramp(t, 0.9, 3.9),
-				networks: ramp(t, 3.4, 7.4),
-				peering: ramp(t, 8.4, 10),
-				exchange: ramp(t, 13.4, 15.4),
-				paths: ramp(t, 18.6, 22.4),
-				whole: ramp(t, 23.4, 26),
-				signals: [
-					t < 14
-						? webSignal('peering', overPrivate(t), during(t, 9.8, 13), 0.5)
-						: t < 19.5
-							? webSignal('exchange', overExchange(t), during(t, 15.4, 18.4), 0.5)
-							: webSignal('chosen', overChosen(t), during(t, 21, 25), 0.7 * (1 - ramp(t, 23.8, 25))),
-					webSignal()
-				]
-			}
+			pose: interconnectPose(t, frame, (f) => cityFlight.at(CITY_S, f)),
+			web: { ...WEB_STILL, presence: behindTable(t), land: 0.6, metro: 1 },
+			interconnect: interconnectAt(t)
 		})
 	},
+	/** The table goes, the line runs to the sea, and the camera rises until both shores are seen. */
 	coast: {
 		duration: COAST_S,
 		cues: [
-			[0.6, 6],
-			[13.6, 16.8],
-			[17.2, COAST_S]
+			[0.3, 5],
+			[OVERSEAS + 0.1, OVERSEAS + 3.2],
+			[OVERSEAS + 3.4, COAST_S]
 		],
-		stills: [5, 10.6, COAST_S],
+		stops: [4.6, OVERSEAS + 3.1, COAST_S],
 		marks: [
-			{ id: 'los-angeles', from: 14.4, to: COAST_S + 9 },
-			{ id: 'taipei', from: 14.4, to: COAST_S + 9 }
+			{ id: 'coast', at: SHORE, from: 4, to: 5.8 },
+			{ id: 'los-angeles', at: LOS_ANGELES, from: OVERSEAS, to: COAST_S + 9 },
+			{ id: 'taipei', at: TAIPEI, from: 2.2, to: COAST_S + 9 }
 		],
 		compose: (t, frame) => {
-			const pose = coastFlight.at(t, frame);
+			const interconnect = interconnectSinks(t);
+			const along = seawards(t);
 			return {
-				pose,
+				pose: coastFlight.at(t, frame),
+				interconnect,
 				web: {
 					...WEB_STILL,
-					presence: 1,
-					land: lerp(0.25, 1, ramp(t, 0.6, 3.4)),
-					metro: 0,
-					logical: 1 - ramp(t, 0.2, 3),
-					networks: 1,
-					exchange: 1,
-					paths: 1,
-					peering: 1,
-					whole: 1,
-					backbone: ramp(t, 0.2, 2.4),
-					places: ramp(t, 13.6, 15.4),
-					shore: smoothstep(26_000, 9_000, pose.dist),
-					beat: t,
-					margin: 1 - 0.6 * during(t, 8, 13, 1.6),
-					signals: [
-						webSignal('coast', seawards(t), ramp(t, 0.6, 1.4) * (1 - ramp(t, 8, 9.6)), 0.6),
-						webSignal()
-					]
+					// Nothing is drawn under the paper before it lifts.
+					presence: interconnect.quiet < 1 ? 1 : 0,
+					backbone: along,
+					places: ramp(t, 1.4, 2.4),
+					signals: [webSignal('coast', along, ramp(t, 1.5, 1.9) * (1 - ramp(t, 4.2, 5)), 0.6), webSignal()]
 				}
 			};
 		}

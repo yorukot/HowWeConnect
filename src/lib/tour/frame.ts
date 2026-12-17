@@ -1,5 +1,13 @@
-import { ORIGIN, RULER, SITE, beside, facingChain, globeFrame, BLOCK_BEARING } from '../world/layout';
-import { EARTH_RADIUS, HDD, USB } from '../physics/facts';
+import {
+	ORIGIN,
+	MOON_POSITION,
+	SITE,
+	beside,
+	facingMoonLine,
+	globeFrame,
+	BLOCK_BEARING
+} from '../world/layout';
+import { EARTH_RADIUS, HDD, MOON_DISTANCE } from '../physics/facts';
 import { DEG, lookFrom } from '../world/math';
 import { distToFitHeight, distToFitWidth, FOV_DEG, type Pose } from '../world/pose';
 
@@ -17,6 +25,20 @@ export interface Frame {
 export function makeFrame(width: number, height: number): Frame {
 	const aspect = width / Math.max(1, height);
 	return { width, height, aspect, portrait: aspect < 0.95, short: aspect >= 0.95 && height < 520 };
+}
+
+/**
+ * Where the sentences above the subject end on a tall screen, as a share of its height. The sizes
+ * are those of Captions.svelte.
+ * @param lines of text on each row
+ * @param figure one more row holds a large number
+ */
+export function textEnd({ width, height }: Frame, lines: readonly number[], figure = false): number {
+	const within = (low: number, share: number, high: number) => Math.min(high, Math.max(low, share * width));
+	const size = within(25, 0.066, 42);
+	const rows = lines.reduce((sum, n) => sum + 1.16 * n, 0) + 0.55 * (lines.length - 1);
+	const large = figure ? 0.92 * within(84, 0.23, 168) + 0.1 * size : 0;
+	return ((width > 700 ? 92 : 82) + rows * size + large) / height;
 }
 
 const HALF_TAN = Math.tan((FOV_DEG / 2) * DEG);
@@ -70,40 +92,13 @@ export function drivePose(
 	};
 }
 
-/** The line along which the USB drives are laid; `at` and `span` are metres along it. */
-export function chainPose(
-	frame: Frame,
-	at: number,
-	dist: number,
-	theta: number,
-	aside: number,
-	shiftX: number,
-	shiftY: number
-): Pose {
-	return {
-		focus: RULER.origin.clone().addScaledVector(RULER.along, at).addScaledVector(RULER.up, aside),
-		dist,
-		quat: facingChain(theta, frame.portrait),
-		shiftX,
-		shiftY
-	};
-}
-
-/** Distance at which `span` metres of the chain fill `fraction` of the long side of the frame. */
-export const chainDistance = (frame: Frame, span: number, fraction: number) =>
-	frame.portrait ? distToFitHeight(span, fraction) : distToFitWidth(span, fraction, frame.aspect);
-
-export function usbPose(frame: Frame): Pose {
-	const dist = frame.portrait
-		? distToFitHeight(USB.length, 0.36)
-		: distToFitWidth(USB.length, 0.33, frame.aspect);
-	return chainPose(
-		frame,
-		USB.length / 2,
-		dist,
-		-1.2,
-		0,
-		frame.portrait ? 0 : 0.085,
-		frame.portrait ? -0.16 : 0
-	);
-}
+/** The Earth and the Moon at their true distance. The line between them stands upright on tall screens. */
+export const moonPose = (frame: Frame): Pose => ({
+	focus: MOON_POSITION.clone().multiplyScalar(0.5),
+	dist: frame.portrait
+		? distToFitHeight(MOON_DISTANCE, 0.68)
+		: distToFitWidth(MOON_DISTANCE, 0.68, frame.aspect),
+	quat: facingMoonLine(62, frame.portrait ? 1 : 0),
+	shiftX: 0,
+	shiftY: 0
+});

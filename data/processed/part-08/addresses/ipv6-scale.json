@@ -1,0 +1,120 @@
+{
+ "facts": {
+  "ipv4Total": "4294967296",
+  "ipv6Total": "340282366920938463463374607431768211456",
+  "ipv6TotalGrouped": "340,282,366,920,938,463,463,374,607,431,768,211,456",
+  "ipv6OverIpv4": "79228162514264337593543950336",
+  "ipv6OverIpv4Power": "2^96",
+  "slash96EqualsIpv4": true,
+  "slash64InIpv4Spaces": "4294967296",
+  "slash64Addresses": "18446744073709551616",
+  "slash48Subnets64": "65536",
+  "globalUnicastShare": "1/8 (2000::/3)",
+  "globalUnicastAddresses": "42535295865117307932921825928971026432"
+ },
+ "prefixes": [
+  {
+   "prefix": "/128",
+   "label": "one address",
+   "addresses": "1",
+   "power": "2^0",
+   "ipv4Spaces": null,
+   "ipv4SpacesPower": null,
+   "fractionOfIpv4Space": "2^-32"
+  },
+  {
+   "prefix": "/96",
+   "label": "a /96: as many addresses as all of IPv4",
+   "addresses": "4294967296",
+   "power": "2^32",
+   "ipv4Spaces": "1",
+   "ipv4SpacesPower": "2^0",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/88",
+   "label": "a /88",
+   "addresses": "1099511627776",
+   "power": "2^40",
+   "ipv4Spaces": "256",
+   "ipv4SpacesPower": "2^8",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/80",
+   "label": "a /80",
+   "addresses": "281474976710656",
+   "power": "2^48",
+   "ipv4Spaces": "65536",
+   "ipv4SpacesPower": "2^16",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/64",
+   "label": "a /64: one subnet (RFC 4291: 64-bit interface identifiers)",
+   "addresses": "18446744073709551616",
+   "power": "2^64",
+   "ipv4Spaces": "4294967296",
+   "ipv4SpacesPower": "2^32",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/56",
+   "label": "a /56: 256 subnets of /64",
+   "addresses": "4722366482869645213696",
+   "power": "2^72",
+   "ipv4Spaces": "1099511627776",
+   "ipv4SpacesPower": "2^40",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/48",
+   "label": "a /48: 65,536 subnets of /64",
+   "addresses": "1208925819614629174706176",
+   "power": "2^80",
+   "ipv4Spaces": "281474976710656",
+   "ipv4SpacesPower": "2^48",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/32",
+   "label": "a /32: the unit in which RIR totals are counted",
+   "addresses": "79228162514264337593543950336",
+   "power": "2^96",
+   "ipv4Spaces": "18446744073709551616",
+   "ipv4SpacesPower": "2^64",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/12",
+   "label": "a /12: the size of IANA's recent blocks to RIRs (e.g. 2400::/12 to APNIC)",
+   "addresses": "83076749736557242056487941267521536",
+   "power": "2^116",
+   "ipv4Spaces": "19342813113834066795298816",
+   "ipv4SpacesPower": "2^84",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/3",
+   "label": "2000::/3: where IANA assigns global unicast today",
+   "addresses": "42535295865117307932921825928971026432",
+   "power": "2^125",
+   "ipv4Spaces": "9903520314283042199192993792",
+   "ipv4SpacesPower": "2^93",
+   "fractionOfIpv4Space": null
+  },
+  {
+   "prefix": "/0",
+   "label": "the whole IPv6 space",
+   "addresses": "340282366920938463463374607431768211456",
+   "power": "2^128",
+   "ipv4Spaces": "79228162514264337593543950336",
+   "ipv4SpacesPower": "2^96",
+   "fractionOfIpv4Space": null
+  }
+ ],
+ "notes": [
+  "Numbers are exact integers written as decimal strings; parse them with BigInt.",
+  "A theoretical count. Not every address can be used: a /64 is one subnet, ISPs hand out /48 to /64 per customer, and only 2000::/3 (one eighth) is open to global unicast today."
+ ]
+}

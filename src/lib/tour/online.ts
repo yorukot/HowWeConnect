@@ -18,7 +18,7 @@ let made: Show | null = null;
 export const show = (): Show => (made ??= new Show(MIX));
 
 /** Nothing but the ground, for whatever stands on it. */
-export const PAPER: World = { ...REST, drivesOpacity: 0, sticksOpacity: 0, activity: 0.3, satellites: 0 };
+export const PAPER: World = { ...REST, drivesOpacity: 0, activity: 0.3, satellites: 0 };
 
 /** The blocks of the first part, with the hundred drives taken off the first one. */
 export const gone = (haze = 1): World => ({ ...PAPER, blocks: BLOCK_SECONDS, taken: 100, haze });
@@ -31,7 +31,7 @@ interface Outline {
 	/** Seconds until the drives have come to rest; a test compares it with the choreography. */
 	duration: number;
 	hold: number;
-	stills: readonly number[];
+	stops: readonly number[];
 	cues: readonly Cue[];
 	haze?: (time: number) => number;
 }
@@ -53,7 +53,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 4.6,
 		duration: 9.4,
 		hold: 2.5,
-		stills: [2, 9.4],
+		stops: [3.7, 9.4],
 		cues: [
 			{ id: 'sample.question', from: 0.3, to: 4.4 },
 			{ id: 'sample.imagine', from: 4.9 },
@@ -68,7 +68,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 1.6,
 		duration: 9,
 		hold: 3,
-		stills: [4.8, 9],
+		stops: [5.6, 9],
 		cues: [
 			{ id: 'streaming.most', from: 0.3 },
 			{ id: 'streaming.share', from: 1.8 },
@@ -82,7 +82,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 1.6,
 		duration: 7.4,
 		hold: 4,
-		stills: [7.4],
+		stops: [5.7, 7.4],
 		cues: [
 			{ id: 'remaining.question', from: 0.2 },
 			{ id: 'remaining.messaging', from: 5.8 }
@@ -95,7 +95,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 1.6,
 		duration: 12,
 		hold: 3.5,
-		stills: [2.9, 8.8, 12],
+		stops: [8.4, 12],
 		cues: [
 			{ id: 'apps.question', from: 0.3, to: 9.2 },
 			{ id: 'apps.largest', from: 9.6 },
@@ -109,7 +109,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 1.6,
 		duration: 13.4,
 		hold: 3.5,
-		stills: [1.7, 7.4, 13.4],
+		stops: [9.9, 13.4],
 		cues: [
 			{ id: 'companies.same', from: 0.2, to: 10.6 },
 			{ id: 'companies.largest', from: 11 },
@@ -123,7 +123,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 1.6,
 		duration: 16,
 		hold: 3,
-		stills: [9, 12, 16],
+		stops: [9.1, 13.1, 16],
 		cues: [
 			{ id: 'networks.home', from: 0.3, to: 9.2 },
 			{ id: 'networks.netflix', from: 9.6, to: 13.2 },
@@ -137,7 +137,7 @@ export const ONLINE: readonly Step[] = [
 		enter: 1.6,
 		duration: 7.2,
 		hold: 2.5,
-		stills: [7.2],
+		stops: [7.2],
 		cues: [
 			{ id: 'asking.seen', from: 0.8 },
 			{ id: 'asking.who', from: 4.2 }

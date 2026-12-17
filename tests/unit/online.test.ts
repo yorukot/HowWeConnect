@@ -58,9 +58,9 @@ describe('the steps of the part', () => {
 		expect(play(act(id), duration, makeField())).toEqual(finish(act(id)));
 	});
 	it.each(ONLINE.map((s) => s.id))('%s ends with its last still, and names everything before that', (id) => {
-		const { stills, duration, scene } = step(id);
-		expect(stills.at(-1)).toBe(duration);
-		expect([...stills].sort((a, b) => a - b)).toEqual(stills);
+		const { stops, duration, scene } = step(id);
+		expect(stops.at(-1)).toBe(duration);
+		expect([...stops].sort((a, b) => a - b)).toEqual(stops);
 		for (const { from, to, group } of scene!().labels) {
 			expect(from, group.id).toBeLessThan(duration);
 			if (to !== undefined) expect(to, group.id).toBeGreaterThan(from);

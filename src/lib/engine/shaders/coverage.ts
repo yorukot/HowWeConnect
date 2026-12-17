@@ -272,6 +272,31 @@ void main() {
 }`;
 
 /** People, and the chosen place: points of constant size on the ground. */
+/** Built-up land: one square for each cell, as large as the part of it that is built up. */
+export const TOWN_VERTEX = /* glsl */ `
+attribute vec3 aMiddle;
+attribute vec2 aTown;                   // how much is built up, how much of the tone is left
+uniform vec3 uCam, uEast, uNorth;
+uniform float uCell, uPixel, uStrength;
+varying float vAlpha;
+void main() {
+	vec3 ray = uCam - aMiddle;
+	float far = length(ray);
+	// Where squares would be finer than the picture, their tone says it.
+	float fine = 1.0 - smoothstep(1.2, 3.2, uCell / (far * uPixel));
+	float size = uCell * mix(0.9 * sqrt(aTown.x), 1.0, fine);
+	vAlpha = uStrength * aTown.y * mix(1.0, aTown.x * 0.9, fine) * smoothstep(0.0, 0.12, dot(aMiddle, ray / far));
+	vec3 p = aMiddle + (uEast * position.x + uNorth * position.y) * 0.5 * size;
+	gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`;
+export const TOWN_FRAGMENT = /* glsl */ `
+uniform vec3 uColor;
+varying float vAlpha;
+void main() {
+	gl_FragColor = vec4(uColor, vAlpha);
+	#include <colorspace_fragment>
+}`;
+
 export const PERSON_VERTEX = /* glsl */ `
 attribute vec3 aHome;
 attribute vec2 aPerson;                 // there, and using the network

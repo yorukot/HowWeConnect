@@ -1,0 +1,3719 @@
+{
+ "source": "iana-ipv4-address-space; RIR delegated-extended files",
+ "slash8": [
+  {
+   "slash8": 0,
+   "prefix": "0.0.0.0/8",
+   "designation": "IANA - Local Identification",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[2][3]",
+   "now": {
+    "this-network": 16777216
+   }
+  },
+  {
+   "slash8": 1,
+   "prefix": "1.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16633856,
+    "registered:ripencc": 96256,
+    "registered:arin": 47104
+   }
+  },
+  {
+   "slash8": 2,
+   "prefix": "2.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2009-09",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16746496,
+    "registered:lacnic": 26624,
+    "registered:apnic": 3072,
+    "registered:arin": 1024
+   }
+  },
+  {
+   "slash8": 3,
+   "prefix": "3.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 4,
+   "prefix": "4.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1992-12",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 5,
+   "prefix": "5.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2010-11",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16624384,
+    "registered:arin": 135424,
+    "registered:apnic": 10240,
+    "rir-reserved": 6144,
+    "registered:lacnic": 1024
+   }
+  },
+  {
+   "slash8": 6,
+   "prefix": "6.0.0.0/8",
+   "designation": "Army Information Systems Center",
+   "date": "1994-02",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 7,
+   "prefix": "7.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1995-04",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 8,
+   "prefix": "8.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1992-12",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11534336,
+    "registered:apnic": 5242880
+   }
+  },
+  {
+   "slash8": 9,
+   "prefix": "9.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1992-08",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11796480,
+    "registered:ripencc": 4784128,
+    "registered:apnic": 196608
+   }
+  },
+  {
+   "slash8": 10,
+   "prefix": "10.0.0.0/8",
+   "designation": "IANA - Private Use",
+   "date": "1995-06",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[4]",
+   "now": {
+    "private": 16777216
+   }
+  },
+  {
+   "slash8": 11,
+   "prefix": "11.0.0.0/8",
+   "designation": "DoD Intel Information Systems",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 12,
+   "prefix": "12.0.0.0/8",
+   "designation": "AT&T Bell Laboratories",
+   "date": "1995-06",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 13,
+   "prefix": "13.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1991-09",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 14680064,
+    "registered:ripencc": 2097152
+   }
+  },
+  {
+   "slash8": 14,
+   "prefix": "14.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": "[5]",
+   "now": {
+    "registered:apnic": 16756224,
+    "registered:ripencc": 14336,
+    "rir-available": 5120,
+    "registered:arin": 1536
+   }
+  },
+  {
+   "slash8": 15,
+   "prefix": "15.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 16,
+   "prefix": "16.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-11",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 17,
+   "prefix": "17.0.0.0/8",
+   "designation": "Apple Computer Inc.",
+   "date": "1992-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 18,
+   "prefix": "18.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-01",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 19,
+   "prefix": "19.0.0.0/8",
+   "designation": "Ford Motor Company",
+   "date": "1995-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 20,
+   "prefix": "20.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-10",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 21,
+   "prefix": "21.0.0.0/8",
+   "designation": "DDN-RVN",
+   "date": "1991-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 22,
+   "prefix": "22.0.0.0/8",
+   "designation": "Defense Information Systems Agency",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 23,
+   "prefix": "23.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2010-11",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 13118720,
+    "rir-reserved": 3370240,
+    "registered:ripencc": 223488,
+    "registered:apnic": 64768
+   }
+  },
+  {
+   "slash8": 24,
+   "prefix": "24.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2001-05",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16355584,
+    "registered:ripencc": 296704,
+    "registered:lacnic": 98304,
+    "registered:apnic": 26624
+   }
+  },
+  {
+   "slash8": 25,
+   "prefix": "25.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1995-01",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16777216
+   }
+  },
+  {
+   "slash8": 26,
+   "prefix": "26.0.0.0/8",
+   "designation": "Defense Information Systems Agency",
+   "date": "1995-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 27,
+   "prefix": "27.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16757248,
+    "registered:ripencc": 7168,
+    "rir-available": 6144,
+    "registered:arin": 3584,
+    "rir-reserved": 2048,
+    "registered:lacnic": 1024
+   }
+  },
+  {
+   "slash8": 28,
+   "prefix": "28.0.0.0/8",
+   "designation": "DSI-North",
+   "date": "1992-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 29,
+   "prefix": "29.0.0.0/8",
+   "designation": "Defense Information Systems Agency",
+   "date": "1991-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 30,
+   "prefix": "30.0.0.0/8",
+   "designation": "Defense Information Systems Agency",
+   "date": "1991-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 31,
+   "prefix": "31.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2010-05",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16361728,
+    "registered:arin": 371968,
+    "registered:apnic": 43008,
+    "rir-reserved": 512
+   }
+  },
+  {
+   "slash8": 32,
+   "prefix": "32.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-06",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 33,
+   "prefix": "33.0.0.0/8",
+   "designation": "DLA Systems Automation Center",
+   "date": "1991-01",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 34,
+   "prefix": "34.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-03",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 35,
+   "prefix": "35.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-04",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 36,
+   "prefix": "36.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-10",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16748288,
+    "registered:arin": 20480,
+    "registered:ripencc": 5632,
+    "rir-available": 2048,
+    "rir-reserved": 768
+   }
+  },
+  {
+   "slash8": 37,
+   "prefix": "37.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2010-11",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16564480,
+    "registered:arin": 144384,
+    "registered:apnic": 65792,
+    "rir-reserved": 2048,
+    "registered:lacnic": 512
+   }
+  },
+  {
+   "slash8": 38,
+   "prefix": "38.0.0.0/8",
+   "designation": "PSINet, Inc.",
+   "date": "1994-09",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 39,
+   "prefix": "39.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2011-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 40,
+   "prefix": "40.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-06",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 15876096,
+    "registered:ripencc": 655360,
+    "registered:apnic": 245760
+   }
+  },
+  {
+   "slash8": 41,
+   "prefix": "41.0.0.0/8",
+   "designation": "AFRINIC",
+   "date": "2005-04",
+   "status": "ALLOCATED",
+   "whois": "whois.afrinic.net",
+   "note": null,
+   "now": {
+    "registered:afrinic": 16211200,
+    "rir-reserved": 566016
+   }
+  },
+  {
+   "slash8": 42,
+   "prefix": "42.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-10",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16776192,
+    "rir-available": 1024
+   }
+  },
+  {
+   "slash8": 43,
+   "prefix": "43.0.0.0/8",
+   "designation": "Administered by APNIC",
+   "date": "1991-01",
+   "status": "LEGACY",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16715520,
+    "registered:ripencc": 27904,
+    "rir-available": 19200,
+    "registered:arin": 12288,
+    "rir-reserved": 2304
+   }
+  },
+  {
+   "slash8": 44,
+   "prefix": "44.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1992-07",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 45,
+   "prefix": "45.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1995-01",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 3949056,
+    "registered:arin": 3838976,
+    "registered:lacnic": 3599616,
+    "registered:afrinic": 3581440,
+    "registered:apnic": 1654016,
+    "rir-reserved": 132608,
+    "rir-available": 21504
+   }
+  },
+  {
+   "slash8": 46,
+   "prefix": "46.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2009-09",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16388096,
+    "registered:arin": 276736,
+    "rir-reserved": 100096,
+    "registered:apnic": 12288
+   }
+  },
+  {
+   "slash8": 47,
+   "prefix": "47.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1991-01",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12779520,
+    "registered:apnic": 2949120,
+    "registered:ripencc": 1048576
+   }
+  },
+  {
+   "slash8": 48,
+   "prefix": "48.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1995-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 10354688,
+    "registered:ripencc": 6422528
+   }
+  },
+  {
+   "slash8": 49,
+   "prefix": "49.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-08",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16614400,
+    "registered:ripencc": 149504,
+    "registered:arin": 8192,
+    "rir-available": 5120
+   }
+  },
+  {
+   "slash8": 50,
+   "prefix": "50.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2010-02",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16452608,
+    "registered:ripencc": 320512,
+    "registered:apnic": 4096
+   }
+  },
+  {
+   "slash8": 51,
+   "prefix": "51.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1994-08",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16482304,
+    "registered:arin": 262144,
+    "registered:apnic": 32768
+   }
+  },
+  {
+   "slash8": 52,
+   "prefix": "52.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1991-12",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16359168,
+    "registered:apnic": 409600,
+    "registered:ripencc": 8192,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 53,
+   "prefix": "53.0.0.0/8",
+   "designation": "Daimler AG",
+   "date": "1993-10",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16777216
+   }
+  },
+  {
+   "slash8": 54,
+   "prefix": "54.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1992-03",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 15794176,
+    "registered:ripencc": 851968,
+    "registered:apnic": 131072
+   }
+  },
+  {
+   "slash8": 55,
+   "prefix": "55.0.0.0/8",
+   "designation": "DoD Network Information Center",
+   "date": "1995-04",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 56,
+   "prefix": "56.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1994-06",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 57,
+   "prefix": "57.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1995-05",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 14876160,
+    "registered:arin": 1769472,
+    "registered:apnic": 131072,
+    "rir-reserved": 512
+   }
+  },
+  {
+   "slash8": 58,
+   "prefix": "58.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2004-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16636928,
+    "registered:ripencc": 106496,
+    "rir-reserved": 32768,
+    "registered:lacnic": 512,
+    "registered:arin": 512
+   }
+  },
+  {
+   "slash8": 59,
+   "prefix": "59.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2004-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16768512,
+    "registered:ripencc": 4096,
+    "rir-reserved": 3584,
+    "registered:lacnic": 1024
+   }
+  },
+  {
+   "slash8": 60,
+   "prefix": "60.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2003-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 61,
+   "prefix": "61.0.0.0/8",
+   "designation": "APNIC",
+   "date": "1997-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16763648,
+    "registered:ripencc": 9472,
+    "registered:arin": 4096
+   }
+  },
+  {
+   "slash8": 62,
+   "prefix": "62.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "1997-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16301824,
+    "registered:afrinic": 335872,
+    "registered:apnic": 73728,
+    "registered:arin": 65792
+   }
+  },
+  {
+   "slash8": 63,
+   "prefix": "63.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1997-04",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16146944,
+    "registered:apnic": 528384,
+    "registered:ripencc": 101888
+   }
+  },
+  {
+   "slash8": 64,
+   "prefix": "64.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1999-07",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16178432,
+    "registered:ripencc": 427008,
+    "registered:apnic": 132352,
+    "registered:lacnic": 20480,
+    "rir-reserved": 14848,
+    "registered:afrinic": 4096
+   }
+  },
+  {
+   "slash8": 65,
+   "prefix": "65.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2000-07",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16366080,
+    "registered:ripencc": 310016,
+    "registered:apnic": 96000,
+    "rir-reserved": 4864,
+    "registered:lacnic": 256
+   }
+  },
+  {
+   "slash8": 66,
+   "prefix": "66.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2000-07",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16332544,
+    "registered:ripencc": 218368,
+    "registered:apnic": 108544,
+    "registered:afrinic": 57344,
+    "registered:lacnic": 49152,
+    "rir-reserved": 11264
+   }
+  },
+  {
+   "slash8": 67,
+   "prefix": "67.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2001-05",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16652544,
+    "registered:apnic": 76032,
+    "registered:ripencc": 40192,
+    "registered:lacnic": 8192,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 68,
+   "prefix": "68.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2001-06",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16219648,
+    "registered:ripencc": 538112,
+    "registered:apnic": 19456
+   }
+  },
+  {
+   "slash8": 69,
+   "prefix": "69.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2002-08",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16243456,
+    "registered:ripencc": 395776,
+    "registered:apnic": 119040,
+    "rir-reserved": 9984,
+    "registered:afrinic": 8192,
+    "registered:lacnic": 768
+   }
+  },
+  {
+   "slash8": 70,
+   "prefix": "70.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2004-01",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16763392,
+    "registered:ripencc": 12800,
+    "registered:apnic": 1024
+   }
+  },
+  {
+   "slash8": 71,
+   "prefix": "71.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2004-08",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16711680,
+    "registered:apnic": 65536
+   }
+  },
+  {
+   "slash8": 72,
+   "prefix": "72.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2004-08",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16267776,
+    "registered:ripencc": 441856,
+    "registered:apnic": 62976,
+    "registered:lacnic": 4096,
+    "rir-reserved": 512
+   }
+  },
+  {
+   "slash8": 73,
+   "prefix": "73.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2005-03",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 74,
+   "prefix": "74.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2005-06",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 15476736,
+    "registered:ripencc": 1134080,
+    "registered:apnic": 145920,
+    "rir-reserved": 17408,
+    "registered:lacnic": 3072
+   }
+  },
+  {
+   "slash8": 75,
+   "prefix": "75.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2005-06",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16769024,
+    "registered:ripencc": 8192
+   }
+  },
+  {
+   "slash8": 76,
+   "prefix": "76.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2005-06",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16671744,
+    "registered:ripencc": 68608,
+    "registered:apnic": 36864
+   }
+  },
+  {
+   "slash8": 77,
+   "prefix": "77.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2006-08",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16365568,
+    "registered:arin": 401408,
+    "registered:afrinic": 8192,
+    "rir-reserved": 2048
+   }
+  },
+  {
+   "slash8": 78,
+   "prefix": "78.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2006-08",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16050944,
+    "registered:arin": 723712,
+    "registered:apnic": 2560
+   }
+  },
+  {
+   "slash8": 79,
+   "prefix": "79.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2006-08",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16184832,
+    "registered:arin": 524288,
+    "registered:apnic": 68096
+   }
+  },
+  {
+   "slash8": 80,
+   "prefix": "80.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2001-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16357888,
+    "registered:arin": 288256,
+    "registered:apnic": 65536,
+    "registered:afrinic": 57088,
+    "rir-reserved": 8448
+   }
+  },
+  {
+   "slash8": 81,
+   "prefix": "81.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2001-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16291072,
+    "registered:apnic": 331776,
+    "registered:afrinic": 120832,
+    "rir-reserved": 18432,
+    "registered:arin": 15104
+   }
+  },
+  {
+   "slash8": 82,
+   "prefix": "82.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2002-11",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16378880,
+    "registered:apnic": 143360,
+    "registered:arin": 132096,
+    "registered:afrinic": 90112,
+    "rir-reserved": 32768
+   }
+  },
+  {
+   "slash8": 83,
+   "prefix": "83.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2003-11",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16364032,
+    "registered:arin": 336640,
+    "registered:apnic": 71680,
+    "registered:lacnic": 2560,
+    "registered:afrinic": 2048,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 84,
+   "prefix": "84.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2003-11",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16667904,
+    "registered:afrinic": 106496,
+    "rir-reserved": 2304,
+    "registered:arin": 512
+   }
+  },
+  {
+   "slash8": 85,
+   "prefix": "85.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2004-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16663552,
+    "registered:arin": 79360,
+    "registered:apnic": 29696,
+    "rir-available": 3072,
+    "registered:lacnic": 1280,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 86,
+   "prefix": "86.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2004-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16625664,
+    "registered:arin": 141568,
+    "registered:apnic": 5888,
+    "rir-reserved": 3584,
+    "registered:lacnic": 512
+   }
+  },
+  {
+   "slash8": 87,
+   "prefix": "87.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2004-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16629504,
+    "registered:arin": 79872,
+    "registered:apnic": 59648,
+    "registered:afrinic": 8192
+   }
+  },
+  {
+   "slash8": 88,
+   "prefix": "88.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2004-04",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16250624,
+    "registered:arin": 526592
+   }
+  },
+  {
+   "slash8": 89,
+   "prefix": "89.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2005-06",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 15629824,
+    "registered:arin": 1086720,
+    "registered:apnic": 53248,
+    "rir-reserved": 7424
+   }
+  },
+  {
+   "slash8": 90,
+   "prefix": "90.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2005-06",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16711680,
+    "registered:apnic": 65536
+   }
+  },
+  {
+   "slash8": 91,
+   "prefix": "91.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2005-06",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16667072,
+    "registered:apnic": 78336,
+    "registered:arin": 16896,
+    "rir-reserved": 13632,
+    "registered:lacnic": 1280
+   }
+  },
+  {
+   "slash8": 92,
+   "prefix": "92.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2007-03",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16180224,
+    "registered:arin": 459776,
+    "registered:apnic": 131328,
+    "rir-reserved": 5632,
+    "registered:lacnic": 256
+   }
+  },
+  {
+   "slash8": 93,
+   "prefix": "93.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2007-03",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16249600,
+    "registered:arin": 523776,
+    "rir-reserved": 3840
+   }
+  },
+  {
+   "slash8": 94,
+   "prefix": "94.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2007-07",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16417792,
+    "registered:arin": 276224,
+    "registered:apnic": 81920,
+    "rir-reserved": 1280
+   }
+  },
+  {
+   "slash8": 95,
+   "prefix": "95.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2007-07",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16590336,
+    "registered:arin": 184832,
+    "registered:apnic": 2048
+   }
+  },
+  {
+   "slash8": 96,
+   "prefix": "96.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2006-10",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16666112,
+    "registered:ripencc": 78336,
+    "registered:apnic": 32768
+   }
+  },
+  {
+   "slash8": 97,
+   "prefix": "97.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2006-10",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 98,
+   "prefix": "98.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2006-10",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16701184,
+    "registered:ripencc": 71936,
+    "rir-reserved": 4096
+   }
+  },
+  {
+   "slash8": 99,
+   "prefix": "99.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2006-10",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16773120,
+    "registered:lacnic": 4096
+   }
+  },
+  {
+   "slash8": 100,
+   "prefix": "100.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2010-11",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": "[6]",
+   "now": {
+    "registered:arin": 12570624,
+    "shared": 4194304,
+    "registered:ripencc": 12288
+   }
+  },
+  {
+   "slash8": 101,
+   "prefix": "101.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-08",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16186880,
+    "registered:ripencc": 524288,
+    "registered:arin": 66048
+   }
+  },
+  {
+   "slash8": 102,
+   "prefix": "102.0.0.0/8",
+   "designation": "AFRINIC",
+   "date": "2011-02",
+   "status": "ALLOCATED",
+   "whois": "whois.afrinic.net",
+   "note": null,
+   "now": {
+    "registered:afrinic": 14938624,
+    "rir-reserved": 1281792,
+    "rir-available": 556800
+   }
+  },
+  {
+   "slash8": 103,
+   "prefix": "103.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2011-02",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 15686656,
+    "rir-available": 516608,
+    "registered:ripencc": 318976,
+    "rir-reserved": 173312,
+    "registered:arin": 73472,
+    "registered:lacnic": 8192
+   }
+  },
+  {
+   "slash8": 104,
+   "prefix": "104.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2011-02",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16460032,
+    "registered:ripencc": 251648,
+    "registered:apnic": 60416,
+    "rir-reserved": 5120
+   }
+  },
+  {
+   "slash8": 105,
+   "prefix": "105.0.0.0/8",
+   "designation": "AFRINIC",
+   "date": "2010-11",
+   "status": "ALLOCATED",
+   "whois": "whois.afrinic.net",
+   "note": null,
+   "now": {
+    "registered:afrinic": 16687104,
+    "rir-reserved": 90112
+   }
+  },
+  {
+   "slash8": 106,
+   "prefix": "106.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2011-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16776704,
+    "registered:arin": 512
+   }
+  },
+  {
+   "slash8": 107,
+   "prefix": "107.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2010-02",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 14385152,
+    "registered:ripencc": 2193920,
+    "rir-reserved": 132352,
+    "registered:apnic": 65792
+   }
+  },
+  {
+   "slash8": 108,
+   "prefix": "108.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2008-12",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16686848,
+    "rir-reserved": 65536,
+    "registered:ripencc": 24832
+   }
+  },
+  {
+   "slash8": 109,
+   "prefix": "109.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2009-01",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16677632,
+    "registered:apnic": 71680,
+    "registered:arin": 26624,
+    "registered:lacnic": 1024,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 110,
+   "prefix": "110.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2008-11",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16658432,
+    "registered:ripencc": 60416,
+    "registered:arin": 55296,
+    "rir-available": 2048,
+    "rir-reserved": 1024
+   }
+  },
+  {
+   "slash8": 111,
+   "prefix": "111.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2008-11",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16717568,
+    "registered:ripencc": 37888,
+    "registered:arin": 16640,
+    "rir-available": 5120
+   }
+  },
+  {
+   "slash8": 112,
+   "prefix": "112.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2008-05",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16646144,
+    "rir-reserved": 131072
+   }
+  },
+  {
+   "slash8": 113,
+   "prefix": "113.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2008-05",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16703488,
+    "registered:ripencc": 59392,
+    "registered:arin": 8192,
+    "rir-available": 4096,
+    "rir-reserved": 2048
+   }
+  },
+  {
+   "slash8": 114,
+   "prefix": "114.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-10",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16434432,
+    "registered:arin": 262400,
+    "rir-reserved": 67584,
+    "registered:ripencc": 12800
+   }
+  },
+  {
+   "slash8": 115,
+   "prefix": "115.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-10",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16663808,
+    "registered:arin": 107008,
+    "registered:ripencc": 4352,
+    "rir-available": 2048
+   }
+  },
+  {
+   "slash8": 116,
+   "prefix": "116.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16590336,
+    "registered:ripencc": 178688,
+    "registered:arin": 7168,
+    "rir-available": 1024
+   }
+  },
+  {
+   "slash8": 117,
+   "prefix": "117.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16704000,
+    "rir-reserved": 67584,
+    "registered:ripencc": 4352,
+    "registered:arin": 1280
+   }
+  },
+  {
+   "slash8": 118,
+   "prefix": "118.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16759808,
+    "registered:ripencc": 13312,
+    "rir-available": 4096
+   }
+  },
+  {
+   "slash8": 119,
+   "prefix": "119.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16672768,
+    "registered:ripencc": 55552,
+    "registered:arin": 36096,
+    "rir-available": 12800
+   }
+  },
+  {
+   "slash8": 120,
+   "prefix": "120.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2007-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 121,
+   "prefix": "121.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2006-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16608000,
+    "registered:arin": 153344,
+    "registered:ripencc": 15360,
+    "rir-reserved": 512
+   }
+  },
+  {
+   "slash8": 122,
+   "prefix": "122.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2006-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16664320,
+    "registered:ripencc": 82944,
+    "registered:arin": 21760,
+    "rir-reserved": 6144,
+    "rir-available": 2048
+   }
+  },
+  {
+   "slash8": 123,
+   "prefix": "123.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2006-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16624896,
+    "registered:ripencc": 133632,
+    "registered:arin": 8448,
+    "rir-available": 4096,
+    "registered:lacnic": 4096,
+    "rir-reserved": 2048
+   }
+  },
+  {
+   "slash8": 124,
+   "prefix": "124.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2005-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16570368,
+    "registered:ripencc": 92160,
+    "registered:arin": 81920,
+    "rir-reserved": 32768
+   }
+  },
+  {
+   "slash8": 125,
+   "prefix": "125.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2005-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16701952,
+    "registered:arin": 65024,
+    "registered:ripencc": 9216,
+    "rir-reserved": 1024
+   }
+  },
+  {
+   "slash8": 126,
+   "prefix": "126.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2005-01",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 127,
+   "prefix": "127.0.0.0/8",
+   "designation": "IANA - Loopback",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[7]",
+   "now": {
+    "loopback": 16777216
+   }
+  },
+  {
+   "slash8": 128,
+   "prefix": "128.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12710912,
+    "registered:ripencc": 3276800,
+    "registered:apnic": 724992,
+    "registered:lacnic": 64512
+   }
+  },
+  {
+   "slash8": 129,
+   "prefix": "129.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12107776,
+    "registered:ripencc": 3031040,
+    "registered:apnic": 983040,
+    "registered:afrinic": 520192,
+    "rir-reserved": 69632,
+    "registered:lacnic": 65536
+   }
+  },
+  {
+   "slash8": 130,
+   "prefix": "130.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9677824,
+    "registered:ripencc": 5831936,
+    "registered:apnic": 1266176,
+    "registered:lacnic": 1024,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 131,
+   "prefix": "131.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12241664,
+    "registered:ripencc": 2814976,
+    "registered:apnic": 1131520,
+    "registered:lacnic": 588800,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 132,
+   "prefix": "132.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12951552,
+    "registered:ripencc": 2809856,
+    "registered:lacnic": 524288,
+    "registered:apnic": 491520
+   }
+  },
+  {
+   "slash8": 133,
+   "prefix": "133.0.0.0/8",
+   "designation": "Administered by APNIC",
+   "date": "1997-03",
+   "status": "LEGACY",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 134,
+   "prefix": "134.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9980416,
+    "registered:ripencc": 5686784,
+    "registered:apnic": 1109760,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 135,
+   "prefix": "135.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12560384,
+    "registered:ripencc": 4145152,
+    "registered:apnic": 71680
+   }
+  },
+  {
+   "slash8": 136,
+   "prefix": "136.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 14809600,
+    "registered:ripencc": 1320448,
+    "registered:apnic": 647168
+   }
+  },
+  {
+   "slash8": 137,
+   "prefix": "137.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11685632,
+    "registered:ripencc": 3223552,
+    "registered:apnic": 1079808,
+    "registered:afrinic": 524288,
+    "rir-reserved": 197120,
+    "rir-available": 66816
+   }
+  },
+  {
+   "slash8": 138,
+   "prefix": "138.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 10008576,
+    "registered:ripencc": 4220928,
+    "registered:apnic": 1360640,
+    "registered:lacnic": 983040,
+    "rir-available": 198400,
+    "rir-reserved": 5632
+   }
+  },
+  {
+   "slash8": 139,
+   "prefix": "139.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 6592512,
+    "registered:ripencc": 5645312,
+    "registered:apnic": 4274432,
+    "registered:afrinic": 131072,
+    "rir-available": 68352,
+    "registered:lacnic": 65536
+   }
+  },
+  {
+   "slash8": 140,
+   "prefix": "140.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11664128,
+    "registered:apnic": 3741184,
+    "registered:ripencc": 1240064,
+    "registered:lacnic": 131328,
+    "rir-reserved": 512
+   }
+  },
+  {
+   "slash8": 141,
+   "prefix": "141.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 9639936,
+    "registered:arin": 6556416,
+    "registered:apnic": 502784,
+    "rir-available": 77824,
+    "registered:lacnic": 256
+   }
+  },
+  {
+   "slash8": 142,
+   "prefix": "142.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16346112,
+    "registered:ripencc": 277248,
+    "registered:apnic": 151552,
+    "rir-reserved": 1280,
+    "registered:lacnic": 1024
+   }
+  },
+  {
+   "slash8": 143,
+   "prefix": "143.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11958528,
+    "registered:ripencc": 2900736,
+    "registered:apnic": 1067008,
+    "registered:lacnic": 588800,
+    "registered:afrinic": 131072,
+    "rir-available": 131072
+   }
+  },
+  {
+   "slash8": 144,
+   "prefix": "144.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11383552,
+    "registered:ripencc": 3042560,
+    "registered:apnic": 2218240,
+    "registered:lacnic": 131072,
+    "rir-available": 1792
+   }
+  },
+  {
+   "slash8": 145,
+   "prefix": "145.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16752640,
+    "registered:apnic": 16384,
+    "registered:arin": 8192
+   }
+  },
+  {
+   "slash8": 146,
+   "prefix": "146.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9992704,
+    "registered:ripencc": 5031936,
+    "registered:apnic": 870400,
+    "registered:afrinic": 425984,
+    "registered:lacnic": 262144,
+    "rir-reserved": 194048
+   }
+  },
+  {
+   "slash8": 147,
+   "prefix": "147.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9043456,
+    "registered:ripencc": 6079744,
+    "registered:apnic": 1522944,
+    "registered:lacnic": 65536,
+    "registered:afrinic": 65536
+   }
+  },
+  {
+   "slash8": 148,
+   "prefix": "148.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9534976,
+    "registered:lacnic": 3550464,
+    "registered:ripencc": 2984704,
+    "registered:apnic": 641536,
+    "rir-reserved": 65536
+   }
+  },
+  {
+   "slash8": 149,
+   "prefix": "149.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9790720,
+    "registered:ripencc": 6454272,
+    "registered:apnic": 487424,
+    "rir-reserved": 39168,
+    "registered:lacnic": 5632
+   }
+  },
+  {
+   "slash8": 150,
+   "prefix": "150.0.0.0/8",
+   "designation": "Administered by APNIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 8433664,
+    "registered:arin": 6170880,
+    "registered:ripencc": 1516032,
+    "registered:lacnic": 655360,
+    "rir-available": 1280
+   }
+  },
+  {
+   "slash8": 151,
+   "prefix": "151.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 10452480,
+    "registered:arin": 5415424,
+    "rir-reserved": 458752,
+    "registered:apnic": 385024,
+    "rir-available": 65536
+   }
+  },
+  {
+   "slash8": 152,
+   "prefix": "152.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 10095616,
+    "registered:lacnic": 2777088,
+    "registered:ripencc": 1930240,
+    "registered:apnic": 1515520,
+    "registered:afrinic": 458752
+   }
+  },
+  {
+   "slash8": 153,
+   "prefix": "153.0.0.0/8",
+   "designation": "Administered by APNIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 9928704,
+    "registered:arin": 4938752,
+    "registered:ripencc": 1909760
+   }
+  },
+  {
+   "slash8": 154,
+   "prefix": "154.0.0.0/8",
+   "designation": "Administered by AFRINIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.afrinic.net",
+   "note": null,
+   "now": {
+    "registered:afrinic": 12538880,
+    "registered:arin": 3735552,
+    "registered:apnic": 249856,
+    "registered:ripencc": 143360,
+    "rir-reserved": 109568
+   }
+  },
+  {
+   "slash8": 155,
+   "prefix": "155.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 12299776,
+    "registered:ripencc": 2393088,
+    "registered:afrinic": 1040384,
+    "registered:apnic": 837120,
+    "rir-reserved": 141056,
+    "registered:lacnic": 65536,
+    "rir-available": 256
+   }
+  },
+  {
+   "slash8": 156,
+   "prefix": "156.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 7454976,
+    "registered:afrinic": 6803200,
+    "registered:ripencc": 1777408,
+    "registered:apnic": 655360,
+    "registered:lacnic": 65536,
+    "rir-reserved": 20480,
+    "rir-available": 256
+   }
+  },
+  {
+   "slash8": 157,
+   "prefix": "157.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 6568448,
+    "registered:apnic": 6187264,
+    "registered:ripencc": 3753472,
+    "registered:lacnic": 262144,
+    "rir-available": 4096,
+    "rir-reserved": 1792
+   }
+  },
+  {
+   "slash8": 158,
+   "prefix": "158.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 8998144,
+    "registered:ripencc": 5339648,
+    "registered:apnic": 2177024,
+    "registered:lacnic": 196608,
+    "rir-available": 65536,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 159,
+   "prefix": "159.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 10472704,
+    "registered:ripencc": 5131008,
+    "registered:apnic": 976384,
+    "registered:lacnic": 131584,
+    "rir-reserved": 65536
+   }
+  },
+  {
+   "slash8": 160,
+   "prefix": "160.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 5399040,
+    "registered:apnic": 4143616,
+    "registered:ripencc": 3720448,
+    "registered:afrinic": 3203840,
+    "rir-reserved": 235264,
+    "registered:lacnic": 67328,
+    "rir-available": 7168,
+    "iana-available": 512
+   }
+  },
+  {
+   "slash8": 161,
+   "prefix": "161.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 9505792,
+    "registered:ripencc": 3910656,
+    "registered:apnic": 1985280,
+    "registered:lacnic": 1243648,
+    "rir-reserved": 66048,
+    "registered:afrinic": 65536,
+    "rir-available": 256
+   }
+  },
+  {
+   "slash8": 162,
+   "prefix": "162.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 15104512,
+    "registered:ripencc": 882176,
+    "registered:apnic": 714496,
+    "registered:lacnic": 66560,
+    "rir-reserved": 9216,
+    "rir-available": 256
+   }
+  },
+  {
+   "slash8": 163,
+   "prefix": "163.0.0.0/8",
+   "designation": "Administered by APNIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 6404544,
+    "registered:ripencc": 5278208,
+    "registered:arin": 4096768,
+    "registered:afrinic": 655360,
+    "registered:lacnic": 262144,
+    "rir-available": 74304,
+    "rir-reserved": 5888
+   }
+  },
+  {
+   "slash8": 164,
+   "prefix": "164.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 10054656,
+    "registered:ripencc": 4370176,
+    "registered:apnic": 1304064,
+    "registered:afrinic": 567296,
+    "registered:lacnic": 457728,
+    "rir-reserved": 23296
+   }
+  },
+  {
+   "slash8": 165,
+   "prefix": "165.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 10524672,
+    "registered:apnic": 2529280,
+    "registered:afrinic": 2469888,
+    "registered:ripencc": 638976,
+    "rir-reserved": 284160,
+    "registered:lacnic": 196608,
+    "rir-available": 133632
+   }
+  },
+  {
+   "slash8": 166,
+   "prefix": "166.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 14729216,
+    "registered:apnic": 933888,
+    "registered:ripencc": 655360,
+    "registered:lacnic": 262144,
+    "rir-available": 131072,
+    "registered:afrinic": 65536
+   }
+  },
+  {
+   "slash8": 167,
+   "prefix": "167.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 13785856,
+    "registered:lacnic": 1114112,
+    "registered:ripencc": 1065472,
+    "registered:apnic": 745216,
+    "rir-available": 65536,
+    "rir-reserved": 1024
+   }
+  },
+  {
+   "slash8": 168,
+   "prefix": "168.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 11989248,
+    "registered:apnic": 1608704,
+    "registered:lacnic": 1488896,
+    "registered:afrinic": 917504,
+    "registered:ripencc": 640000,
+    "rir-reserved": 67328,
+    "rir-available": 65536
+   }
+  },
+  {
+   "slash8": 169,
+   "prefix": "169.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": "[8]",
+   "now": {
+    "registered:arin": 12643072,
+    "registered:ripencc": 2189312,
+    "registered:apnic": 1354496,
+    "registered:afrinic": 440320,
+    "registered:lacnic": 66048,
+    "link-local": 65536,
+    "rir-reserved": 18432
+   }
+  },
+  {
+   "slash8": 170,
+   "prefix": "170.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 14005504,
+    "registered:lacnic": 1695488,
+    "registered:ripencc": 589824,
+    "registered:apnic": 418816,
+    "rir-available": 65536,
+    "rir-reserved": 2048
+   }
+  },
+  {
+   "slash8": 171,
+   "prefix": "171.0.0.0/8",
+   "designation": "Administered by APNIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 9633792,
+    "registered:arin": 5899264,
+    "registered:ripencc": 1243904,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 172,
+   "prefix": "172.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": "[9]",
+   "now": {
+    "registered:arin": 9557760,
+    "registered:ripencc": 5968896,
+    "private": 1048576,
+    "registered:apnic": 192512,
+    "rir-reserved": 9472
+   }
+  },
+  {
+   "slash8": 173,
+   "prefix": "173.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2008-02",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16606976,
+    "registered:ripencc": 150784,
+    "registered:apnic": 15360,
+    "rir-reserved": 4096
+   }
+  },
+  {
+   "slash8": 174,
+   "prefix": "174.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2008-02",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16689920,
+    "registered:ripencc": 81920,
+    "registered:apnic": 5120,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 175,
+   "prefix": "175.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2009-08",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16721920,
+    "registered:ripencc": 53248,
+    "rir-available": 2048
+   }
+  },
+  {
+   "slash8": 176,
+   "prefix": "176.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2010-05",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16734208,
+    "registered:arin": 32256,
+    "registered:apnic": 8448,
+    "rir-reserved": 2304
+   }
+  },
+  {
+   "slash8": 177,
+   "prefix": "177.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2010-06",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 15585792,
+    "registered:ripencc": 483840,
+    "registered:arin": 481280,
+    "registered:apnic": 225280,
+    "rir-reserved": 1024
+   }
+  },
+  {
+   "slash8": 178,
+   "prefix": "178.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2009-01",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16195584,
+    "registered:apnic": 577536,
+    "registered:arin": 4096
+   }
+  },
+  {
+   "slash8": 179,
+   "prefix": "179.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2011-02",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 15447808,
+    "registered:arin": 499712,
+    "registered:apnic": 442368,
+    "registered:ripencc": 387072,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 180,
+   "prefix": "180.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2009-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16633600,
+    "registered:ripencc": 95232,
+    "registered:arin": 43008,
+    "rir-reserved": 5120,
+    "rir-available": 256
+   }
+  },
+  {
+   "slash8": 181,
+   "prefix": "181.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2010-06",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 16339456,
+    "registered:ripencc": 281088,
+    "registered:arin": 140288,
+    "registered:apnic": 16384
+   }
+  },
+  {
+   "slash8": 182,
+   "prefix": "182.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2009-08",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16308736,
+    "registered:arin": 459264,
+    "rir-available": 7168,
+    "rir-reserved": 1024,
+    "registered:ripencc": 1024
+   }
+  },
+  {
+   "slash8": 183,
+   "prefix": "183.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2009-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 184,
+   "prefix": "184.0.0.0/8",
+   "designation": "ARIN",
+   "date": "2008-12",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16646144,
+    "registered:apnic": 131072
+   }
+  },
+  {
+   "slash8": 185,
+   "prefix": "185.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2011-02",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16559936,
+    "rir-reserved": 91072,
+    "registered:arin": 81408,
+    "registered:apnic": 32768,
+    "registered:lacnic": 12032
+   }
+  },
+  {
+   "slash8": 186,
+   "prefix": "186.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2007-09",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 16310016,
+    "registered:ripencc": 196608,
+    "registered:arin": 188416,
+    "registered:apnic": 81920,
+    "rir-reserved": 256
+   }
+  },
+  {
+   "slash8": 187,
+   "prefix": "187.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2007-09",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 15585280,
+    "registered:ripencc": 724992,
+    "registered:arin": 299008,
+    "registered:apnic": 167936
+   }
+  },
+  {
+   "slash8": 188,
+   "prefix": "188.0.0.0/8",
+   "designation": "Administered by RIPE NCC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16629504,
+    "registered:apnic": 75008,
+    "registered:arin": 70656,
+    "rir-reserved": 2048
+   }
+  },
+  {
+   "slash8": 189,
+   "prefix": "189.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "1995-06",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 15483904,
+    "registered:arin": 731136,
+    "registered:ripencc": 421888,
+    "registered:apnic": 139264,
+    "rir-reserved": 1024
+   }
+  },
+  {
+   "slash8": 190,
+   "prefix": "190.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "1995-06",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 16708352,
+    "registered:ripencc": 29440,
+    "registered:arin": 20992,
+    "registered:apnic": 16384,
+    "rir-reserved": 2048
+   }
+  },
+  {
+   "slash8": 191,
+   "prefix": "191.0.0.0/8",
+   "designation": "Administered by LACNIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 14814208,
+    "registered:arin": 906240,
+    "registered:ripencc": 540672,
+    "registered:apnic": 516096
+   }
+  },
+  {
+   "slash8": 192,
+   "prefix": "192.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": "[10][11]",
+   "now": {
+    "registered:arin": 11794688,
+    "registered:ripencc": 3418624,
+    "registered:apnic": 930560,
+    "registered:afrinic": 207104,
+    "registered:lacnic": 188672,
+    "rir-reserved": 127744,
+    "private": 65536,
+    "rir-available": 42496,
+    "special-service": 1024,
+    "ietf-protocol": 256,
+    "documentation": 256,
+    "iana-available": 256
+   }
+  },
+  {
+   "slash8": 193,
+   "prefix": "193.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "1993-05",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16153144,
+    "registered:apnic": 363776,
+    "registered:arin": 144384,
+    "registered:afrinic": 95488,
+    "rir-reserved": 19144,
+    "registered:lacnic": 1280
+   }
+  },
+  {
+   "slash8": 194,
+   "prefix": "194.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "1993-05",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16251976,
+    "registered:arin": 265984,
+    "registered:apnic": 207104,
+    "rir-reserved": 26552,
+    "registered:afrinic": 25600
+   }
+  },
+  {
+   "slash8": 195,
+   "prefix": "195.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "1993-05",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16567648,
+    "registered:arin": 141568,
+    "registered:afrinic": 46080,
+    "registered:apnic": 14336,
+    "rir-reserved": 7584
+   }
+  },
+  {
+   "slash8": 196,
+   "prefix": "196.0.0.0/8",
+   "designation": "Administered by AFRINIC",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.afrinic.net",
+   "note": null,
+   "now": {
+    "registered:afrinic": 15125760,
+    "rir-reserved": 1449984,
+    "registered:arin": 108800,
+    "registered:lacnic": 62464,
+    "registered:apnic": 14592,
+    "registered:ripencc": 13568,
+    "rir-available": 2048
+   }
+  },
+  {
+   "slash8": 197,
+   "prefix": "197.0.0.0/8",
+   "designation": "AFRINIC",
+   "date": "2008-10",
+   "status": "ALLOCATED",
+   "whois": "whois.afrinic.net",
+   "note": null,
+   "now": {
+    "registered:afrinic": 16705536,
+    "rir-reserved": 71680
+   }
+  },
+  {
+   "slash8": 198,
+   "prefix": "198.0.0.0/8",
+   "designation": "Administered by ARIN",
+   "date": "1993-05",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": "[12]",
+   "now": {
+    "registered:arin": 16087808,
+    "registered:ripencc": 235264,
+    "rir-reserved": 140288,
+    "benchmarking": 131072,
+    "registered:apnic": 100352,
+    "registered:afrinic": 40704,
+    "registered:lacnic": 24320,
+    "rir-available": 17152,
+    "documentation": 256
+   }
+  },
+  {
+   "slash8": 199,
+   "prefix": "199.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1993-05",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16267008,
+    "registered:ripencc": 339200,
+    "rir-reserved": 149504,
+    "registered:apnic": 19968,
+    "registered:lacnic": 1536
+   }
+  },
+  {
+   "slash8": 200,
+   "prefix": "200.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2002-11",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 15993856,
+    "registered:arin": 373248,
+    "registered:ripencc": 317952,
+    "registered:apnic": 81920,
+    "rir-reserved": 6656,
+    "registered:afrinic": 2048,
+    "rir-available": 1536
+   }
+  },
+  {
+   "slash8": 201,
+   "prefix": "201.0.0.0/8",
+   "designation": "LACNIC",
+   "date": "2003-04",
+   "status": "ALLOCATED",
+   "whois": "whois.lacnic.net",
+   "note": null,
+   "now": {
+    "registered:lacnic": 15683840,
+    "registered:arin": 729344,
+    "registered:ripencc": 281088,
+    "registered:apnic": 81920,
+    "rir-reserved": 1024
+   }
+  },
+  {
+   "slash8": 202,
+   "prefix": "202.0.0.0/8",
+   "designation": "APNIC",
+   "date": "1993-05",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16320256,
+    "rir-available": 274432,
+    "registered:ripencc": 94464,
+    "registered:arin": 53760,
+    "rir-reserved": 21504,
+    "registered:afrinic": 8192,
+    "registered:lacnic": 4608
+   }
+  },
+  {
+   "slash8": 203,
+   "prefix": "203.0.0.0/8",
+   "designation": "APNIC",
+   "date": "1993-05",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": "[13]",
+   "now": {
+    "registered:apnic": 15948544,
+    "rir-available": 657920,
+    "registered:ripencc": 81152,
+    "registered:arin": 44544,
+    "rir-reserved": 44032,
+    "registered:lacnic": 768,
+    "documentation": 256
+   }
+  },
+  {
+   "slash8": 204,
+   "prefix": "204.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1994-03",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16502272,
+    "registered:ripencc": 138752,
+    "rir-reserved": 86528,
+    "registered:apnic": 32256,
+    "registered:afrinic": 8960,
+    "registered:lacnic": 8448
+   }
+  },
+  {
+   "slash8": 205,
+   "prefix": "205.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1994-03",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16395008,
+    "registered:apnic": 207104,
+    "registered:ripencc": 121344,
+    "rir-reserved": 52736,
+    "registered:lacnic": 768,
+    "registered:afrinic": 256
+   }
+  },
+  {
+   "slash8": 206,
+   "prefix": "206.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1995-04",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16439808,
+    "registered:ripencc": 195328,
+    "registered:apnic": 97280,
+    "rir-reserved": 29952,
+    "registered:lacnic": 14592,
+    "registered:afrinic": 256
+   }
+  },
+  {
+   "slash8": 207,
+   "prefix": "207.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1995-11",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16117504,
+    "registered:ripencc": 305664,
+    "registered:apnic": 202240,
+    "registered:lacnic": 135168,
+    "rir-reserved": 16640
+   }
+  },
+  {
+   "slash8": 208,
+   "prefix": "208.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1996-04",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16649984,
+    "registered:ripencc": 83456,
+    "rir-reserved": 26624,
+    "registered:apnic": 15360,
+    "registered:afrinic": 1024,
+    "registered:lacnic": 768
+   }
+  },
+  {
+   "slash8": 209,
+   "prefix": "209.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1996-06",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16047360,
+    "registered:ripencc": 355328,
+    "registered:apnic": 197376,
+    "registered:lacnic": 129280,
+    "registered:afrinic": 24576,
+    "rir-reserved": 23296
+   }
+  },
+  {
+   "slash8": 210,
+   "prefix": "210.0.0.0/8",
+   "designation": "APNIC",
+   "date": "1996-06",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16757248,
+    "registered:arin": 11008,
+    "rir-available": 5376,
+    "registered:lacnic": 2048,
+    "rir-reserved": 1536
+   }
+  },
+  {
+   "slash8": 211,
+   "prefix": "211.0.0.0/8",
+   "designation": "APNIC",
+   "date": "1996-06",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 212,
+   "prefix": "212.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "1997-10",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16519168,
+    "registered:afrinic": 114688,
+    "registered:apnic": 87808,
+    "registered:arin": 29952,
+    "rir-reserved": 25600
+   }
+  },
+  {
+   "slash8": 213,
+   "prefix": "213.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "1993-10",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16533760,
+    "registered:afrinic": 139264,
+    "registered:apnic": 53248,
+    "rir-reserved": 26368,
+    "registered:arin": 20480,
+    "registered:lacnic": 4096
+   }
+  },
+  {
+   "slash8": 214,
+   "prefix": "214.0.0.0/8",
+   "designation": "US-DOD",
+   "date": "1998-03",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 215,
+   "prefix": "215.0.0.0/8",
+   "designation": "US-DOD",
+   "date": "1998-03",
+   "status": "LEGACY",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16777216
+   }
+  },
+  {
+   "slash8": 216,
+   "prefix": "216.0.0.0/8",
+   "designation": "ARIN",
+   "date": "1998-04",
+   "status": "ALLOCATED",
+   "whois": "whois.arin.net",
+   "note": null,
+   "now": {
+    "registered:arin": 16285184,
+    "registered:ripencc": 246272,
+    "registered:apnic": 140032,
+    "registered:lacnic": 65792,
+    "rir-reserved": 39936
+   }
+  },
+  {
+   "slash8": 217,
+   "prefix": "217.0.0.0/8",
+   "designation": "RIPE NCC",
+   "date": "2000-06",
+   "status": "ALLOCATED",
+   "whois": "whois.ripe.net",
+   "note": null,
+   "now": {
+    "registered:ripencc": 16168704,
+    "registered:afrinic": 368640,
+    "registered:arin": 156928,
+    "registered:apnic": 70144,
+    "rir-reserved": 12800
+   }
+  },
+  {
+   "slash8": 218,
+   "prefix": "218.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2000-12",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16643840,
+    "registered:arin": 65536,
+    "registered:ripencc": 65536,
+    "rir-reserved": 2304
+   }
+  },
+  {
+   "slash8": 219,
+   "prefix": "219.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2001-09",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 220,
+   "prefix": "220.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2001-12",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16629760,
+    "registered:ripencc": 132096,
+    "registered:arin": 11264,
+    "rir-available": 4096
+   }
+  },
+  {
+   "slash8": 221,
+   "prefix": "221.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2002-07",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16777216
+   }
+  },
+  {
+   "slash8": 222,
+   "prefix": "222.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2003-02",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16687104,
+    "rir-reserved": 65536,
+    "registered:ripencc": 24576
+   }
+  },
+  {
+   "slash8": 223,
+   "prefix": "223.0.0.0/8",
+   "designation": "APNIC",
+   "date": "2010-04",
+   "status": "ALLOCATED",
+   "whois": "whois.apnic.net",
+   "note": null,
+   "now": {
+    "registered:apnic": 16757760,
+    "rir-reserved": 8192,
+    "registered:arin": 8192,
+    "registered:ripencc": 2816,
+    "registered:lacnic": 256
+   }
+  },
+  {
+   "slash8": 224,
+   "prefix": "224.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 225,
+   "prefix": "225.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 226,
+   "prefix": "226.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 227,
+   "prefix": "227.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 228,
+   "prefix": "228.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 229,
+   "prefix": "229.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 230,
+   "prefix": "230.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 231,
+   "prefix": "231.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 232,
+   "prefix": "232.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 233,
+   "prefix": "233.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 234,
+   "prefix": "234.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14][15]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 235,
+   "prefix": "235.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 236,
+   "prefix": "236.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 237,
+   "prefix": "237.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 238,
+   "prefix": "238.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 239,
+   "prefix": "239.0.0.0/8",
+   "designation": "Multicast",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[14][16]",
+   "now": {
+    "multicast": 16777216
+   }
+  },
+  {
+   "slash8": 240,
+   "prefix": "240.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 241,
+   "prefix": "241.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 242,
+   "prefix": "242.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 243,
+   "prefix": "243.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 244,
+   "prefix": "244.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 245,
+   "prefix": "245.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 246,
+   "prefix": "246.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 247,
+   "prefix": "247.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 248,
+   "prefix": "248.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 249,
+   "prefix": "249.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 250,
+   "prefix": "250.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 251,
+   "prefix": "251.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 252,
+   "prefix": "252.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 253,
+   "prefix": "253.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 254,
+   "prefix": "254.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17]",
+   "now": {
+    "future-use": 16777216
+   }
+  },
+  {
+   "slash8": 255,
+   "prefix": "255.0.0.0/8",
+   "designation": "Future use",
+   "date": "1981-09",
+   "status": "RESERVED",
+   "whois": null,
+   "note": "[17][18]",
+   "now": {
+    "future-use": 16777215,
+    "broadcast": 1
+   }
+  }
+ ]
+}

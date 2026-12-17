@@ -103,6 +103,23 @@ export class View {
 
 	#oc = new Vector3();
 
+	/** Some of the Earth is within the edges of the window. */
+	get earthInSight(): boolean {
+		const r = this.#oc.copy(this.position).negate();
+		const depth = -r.dot(this.back);
+		if (depth < -EARTH_RADIUS) return false;
+		const f = (this.height / 2 / HALF_TAN) * this.lens;
+		const within = (along: number, size: number, shift: number) =>
+			[-size * (0.5 + shift), size * (0.5 - shift)].every((edge, side) => {
+				const slope = edge / f;
+				const inside = (along - slope * depth) / Math.hypot(1, slope);
+				return (side ? -inside : inside) > -EARTH_RADIUS;
+			});
+		return (
+			within(r.dot(this.right), this.width, this.shiftX) && within(r.dot(this.up), this.height, this.shiftY)
+		);
+	}
+
 	/** True when the solid Earth stands between the camera and a point. */
 	behindEarth(world: Vector3): boolean {
 		const v = this.#oc.copy(world).sub(this.position);

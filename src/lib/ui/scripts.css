@@ -1,0 +1,43 @@
+/*
+ * What Chinese and Japanese need beyond the letters of their fonts (static/fonts/<code>/).
+ * The components are set for Latin type; the rules here change only what these scripts need.
+ */
+
+/* A line may break between any two characters, but never before a closing mark or a small kana. */
+:is(:lang(zh), :lang(ja)) {
+	line-break: strict;
+	word-break: normal;
+	/* A thin space between Chinese or Japanese and Latin letters or figures, where the browser can. */
+	text-autospace: normal;
+}
+/* Letters of a square script are not drawn closer together, and nothing is set in italics. */
+:is(:lang(zh), :lang(ja)) :is(.captions .line, h1, h2) {
+	letter-spacing: 0;
+}
+:is(:lang(zh), :lang(ja)) :is(em, i) {
+	font-style: normal;
+}
+
+/* Square letters need more room between lines than Latin ones. */
+:is(:lang(zh), :lang(ja)) body {
+	line-height: 1.7;
+}
+:is(:lang(zh), :lang(ja)) .captions .line {
+	line-height: 1.3;
+}
+:is(:lang(zh), :lang(ja)) :is(.sheet h2, section > h2) {
+	line-height: 1.35;
+}
+
+/*
+ * A large figure stays on one line. Where its words are long, the sentence above keeps the width of
+ * the column instead of following the figure across the picture.
+ */
+:is(:lang(zh), :lang(ja)) .captions .step {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* Large Japanese lines break between phrases, not inside a word such as インターネット, where the browser can. */
+:lang(ja) :is(.captions .line, h1, h2) {
+	word-break: auto-phrase;
+}

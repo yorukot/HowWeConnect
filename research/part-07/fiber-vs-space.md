@@ -73,8 +73,8 @@ Four lengths that must not be confused: shortest line over the ground (Taipei to
 | at 1,200 km | 45.0 | 45.8 | 46.8 |
 | Used from 10° / only from 40° above the horizon (no way at 6 percent) | 40.1 / 41.7 | 40.4 / 43.8 | 41.3 / 59.5 |
 | All 72 phasings, 23 moments each | 40.3 | 41.0 to 44.5 | 46.4 |
-| 56 planes of 120 at 480 km, the upper limit of the license of 2026 (`fcc-da-26-36`) | 40.4 | 40.5 | 40.6 |
-| The constellation of this part that explains coverage (21 planes of 28, 480 km) | 40.7 | 42.4 | 46.3 |
+| 56 planes of 120 at 480 km, the upper limit of the license of 2026 (`fcc-26-36`) | 40.4 | 40.5 | 40.6 |
+| The constellation of this part that explains coverage (22 planes of 28, 480 km) | 40.7 | 43.3 | 46.1 |
 | Cities on the ellipsoid instead of the sphere | 41.2 | 42.0 | 46.7 |
 
 Lower satellites do not make the way much quicker on average; with few satellites they make it less even. Only at the two extremes (340 km, or 40°) do the worst moments come near the time of the cable.
@@ -159,7 +159,7 @@ const { length, delay, difference, first } = resultOf(paths);
 - `SLOWED` = 200 for both: 11.8 s in all, the second signal arrives 3.4 s after the first. Part 05 used 100 for one pulse.
 - `Signal.position` is on the sphere (cable) or on the straight line between satellites, in metres. `segment` and `share` light the part already covered. `Segment.point(share)` draws any piece.
 - Work the route out once, before the race: about 2 ms. During the race let the satellites stand or move at 1/200 of life; keep the route.
-- If 24 satellites crowd the picture, use `networkOf(TEACHING)` at its t = 620: 9 satellites, even links of 1,345 to 1,534 km, 12,723 km, 42.4 ms. The rounded times stay 59, 42 and 17; the length becomes "about 12,700 km". Its indices are those of `SATELLITES`. The label must then not name the license.
+- If 24 satellites crowd the picture, use `networkOf(TEACHING)` at its t = 4620: 8 satellites, even links of 1,589 to 1,635 km, 12,994 km, 43.3 ms, close to the middle moment of that constellation. The numbers on the screen then change: "about 13,000 km · 43 ms" and "16 ms" between the two. Its indices are those of `SATELLITES`. The label must then not name the license.
 - Laboratory: `PLACES` (50 cities), `fiberBetween` (the cable of the story between Taipei and Los Angeles, otherwise an `ideal` fiber that must be drawn differently from cables and called "idealized fiber"), `idealFiber(a, b, 'shortest')` as the limit no fiber can beat, `overTime` for the range (200 moments take about 0.4 s), any height through `{ ...LICENSED, altitude }`, sensibly 340 to 1,200 km.
 
 ## Weak points and open questions

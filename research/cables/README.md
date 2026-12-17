@@ -13,12 +13,12 @@ This table is written by `scripts/data/build_cables.py`.
 | africa-south-asia | 35 | 149 | 11 | 247,707 km | 1.0% |
 | americas | 102 | 389 | 231 | 369,873 km | 8.1% |
 | charted | 4 | 11 | 11 | 176 km | 98.2% |
-| east-asia-pacific | 129 | 325 | 139 | 489,707 km | 6.0% |
+| east-asia-pacific | 129 | 325 | 139 | 490,032 km | 5.9% |
 | europe | 244 | 524 | 315 | 49,245 km | 16.2% |
 | europe-east | 24 | 61 | 1 | 15,669 km | 0.0% |
 | gaps | 22 | 77 | 0 | 12,015 km | 0.0% |
 | indonesia-philippines | 18 | 138 | 102 | 23,734 km | 0.0% |
-| **together** | 593 | 1,620 | 822 | 1,287,282 km | 5.4% |
+| **together** | 593 | 1,620 | 822 | 1,287,608 km | 5.4% |
 
 Landing points that cables of several files share are counted once in the last line.
 For 141 cables no source gives the year in which service began.
@@ -105,10 +105,17 @@ Open question: EMODnet publishes the SIGCables layer under CC BY 4.0, but the SI
   [research/submarine-cable-records](../submarine-cable-records/README.md).
 - **PEACE** is drawn without Mogadishu and Bosaso: no evidence of a landing was found. Its branches to Kenya, the
   Seychelles, the Maldives and Singapore begin where they are shortest, which may not be where they really begin.
-- **Pacific Light Cable Network**: its landing at Toucheng is a point on the shore beside the town, on purpose. It is in
-  service since 2020; 2022 is the year of the US license. Its 11,806 km are the main trunk without the branches.
-  The license puts the branching units about 690 km of cable from each of the two Asian landings. Their positions are not
-  published, so the drawn branch to Baler begins nearer to Taiwan than the real one.
+- **Pacific Light Cable Network**: its course is computed, not published. Its landing at Toucheng is a point on the shore
+  beside the town, on purpose. It is in service since 2020; 2022 is the year of the US license.
+  - The license gives three lengths of cable: 11,806 km from California to the branching unit for the Philippines, 693 km
+    from Toucheng to the branching unit for Taiwan, and 678 km from Baler to the one for the Philippines. No position is given.
+  - The drawn line runs on the Pacific side of the Ryukyu Islands. A way past the Tokara Islands would be about as short, but
+    there the branching unit for Taiwan, 693 km from Toucheng, would lie in the East China Sea, on a trunk that goes on towards
+    Luzon. So we keep to the Pacific side.
+  - The branch to Baler leaves the trunk 679 km from Toucheng as the line runs. The shortest branch would have left it 40 km from
+    Toucheng, which the license excludes. The real branch leaves the trunk at a second unit farther on; we do not know where.
+  - The line from Toucheng to California is 11,142 km long. It cannot be compared with the 11,806 km directly, because these end
+    at the second branching unit.
 - **SEA-ME-WE 5** has no landing in Yemen, only a branching unit. The landing of **AAE-1** at Aden exists but is not in use.
 - **India Asia Xpress** is drawn without Morib, Satun and Hulhumalé. The press names stations there, but reports service
   only in Sri Lanka.
@@ -155,6 +162,10 @@ After any file in `data/raw/cables/` has changed:
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/data/build_cables.py
 python3 scripts/validation/validate.py network
 ```
+
+If the line of the Pacific Light Cable Network changed, run the steps at the end of
+[research/ocean-bathymetry](../ocean-bathymetry/README.md) too. `python3 scripts/part-05/loops.py --write` stores the new total length, and
+`.venv/bin/python scripts/data/fetch_bc_strips.py` makes the lines of British Columbia again.
 
 Only new and changed sections are calculated. Everything from the start takes about ten minutes on twelve cores.
 The maps in `data/raw/cache` are needed, see [docs/assets.md](../../docs/assets.md). Add `--out <folder>` for a trial

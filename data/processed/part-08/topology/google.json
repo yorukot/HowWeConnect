@@ -1,0 +1,3869 @@
+{
+ "snapshot": "20261201",
+ "as15169": {
+  "asn": 15169,
+  "as_name": "GOOGLE",
+  "country": "US",
+  "org_id": "GOGL-ARIN",
+  "org_name": "Google LLC",
+  "degree": 318,
+  "cone": 20,
+  "providers": 7,
+  "customers": 19,
+  "peers": 292,
+  "peers_mlp_only": 0
+ },
+ "neighbour_counts": {
+  "provider": 7,
+  "peer": 292,
+  "customer": 19
+ },
+ "neighbours": [
+  {
+   "asn": 3356,
+   "as_name": "LEVEL3",
+   "country": "US",
+   "org_id": "LPL-141-ARIN",
+   "org_name": "Level 3 Parent, LLC",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 57653,
+   "degree": 6616
+  },
+  {
+   "asn": 3257,
+   "as_name": "GTT-BACKBONE",
+   "country": "US",
+   "org_id": "ORG-GCI2-RIPE",
+   "org_name": "GTT Communications Inc.",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 46558,
+   "degree": 1869
+  },
+  {
+   "asn": 1299,
+   "as_name": "TWELVE99",
+   "country": "SE",
+   "org_id": "ORG-TCA32-RIPE",
+   "org_name": "Arelion Sweden AB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 42613,
+   "degree": 2680
+  },
+  {
+   "asn": 6453,
+   "as_name": "AS6453",
+   "country": "US",
+   "org_id": "TCA-51-ARIN",
+   "org_name": "TATA COMMUNICATIONS (AMERICA) INC",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 24605,
+   "degree": 658
+  },
+  {
+   "asn": 2914,
+   "as_name": "NTT-DATA-2914",
+   "country": "US",
+   "org_id": "NTTAM-1-ARIN",
+   "org_name": "NTT America, Inc.",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 23050,
+   "degree": 1525
+  },
+  {
+   "asn": 6939,
+   "as_name": "HURRICANE",
+   "country": "US",
+   "org_id": "HURC-ARIN",
+   "org_name": "Hurricane Electric LLC",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 22111,
+   "degree": 10472
+  },
+  {
+   "asn": 6461,
+   "as_name": "ZAYO-6461",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 21390,
+   "degree": 2864
+  },
+  {
+   "asn": 6762,
+   "as_name": "SEABONE-NET",
+   "country": "IT",
+   "org_id": "ORG-TIIO1-RIPE",
+   "org_name": "TELECOM ITALIA SPARKLE S.p.A.",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 20270,
+   "degree": 704
+  },
+  {
+   "asn": 3491,
+   "as_name": "PCCWG-APAC-HK",
+   "country": "HK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17480,
+   "degree": 703
+  },
+  {
+   "asn": 9002,
+   "as_name": "RETN-AS",
+   "country": "GB",
+   "org_id": "ORG-RL19-RIPE",
+   "org_name": "RETN Limited",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 13226,
+   "degree": 1959
+  },
+  {
+   "asn": 1273,
+   "as_name": "CW",
+   "country": "EU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 8379,
+   "degree": 230
+  },
+  {
+   "asn": 5511,
+   "as_name": "Opentransit",
+   "country": "FR",
+   "org_id": "ORG-FT2-RIPE",
+   "org_name": "Orange S.A.",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 8249,
+   "degree": 388
+  },
+  {
+   "asn": 12956,
+   "as_name": "TELXIUS",
+   "country": "ES",
+   "org_id": "ORG-TDC1-RIPE",
+   "org_name": "TELEFONICA GLOBAL SOLUTIONS SL",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 7992,
+   "degree": 324
+  },
+  {
+   "asn": 4637,
+   "as_name": "ASN-TELSTRA-GLOBAL",
+   "country": "HK",
+   "org_id": "ORG-TIL3-AP-APNIC",
+   "org_name": "Telstra International Limited",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 7160,
+   "degree": 622
+  },
+  {
+   "asn": 13786,
+   "as_name": "SEABORN",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4564,
+   "degree": 625
+  },
+  {
+   "asn": 7195,
+   "as_name": null,
+   "country": "CO",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4286,
+   "degree": 2385
+  },
+  {
+   "asn": 3320,
+   "as_name": "DTAG",
+   "country": "DE",
+   "org_id": "ORG-DTA2-RIPE",
+   "org_name": "Deutsche Telekom AG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4269,
+   "degree": 724
+  },
+  {
+   "asn": 37468,
+   "as_name": "ANGOLA-CABLES",
+   "country": "AO",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4134,
+   "degree": 2580
+  },
+  {
+   "asn": 701,
+   "as_name": "UUNET",
+   "country": "US",
+   "org_id": "MCICS-ARIN",
+   "org_name": "Verizon Business",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3942,
+   "degree": 1196
+  },
+  {
+   "asn": 58453,
+   "as_name": "CMI-INT-HK",
+   "country": "HK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3853,
+   "degree": 1099
+  },
+  {
+   "asn": 52320,
+   "as_name": null,
+   "country": "CO",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3847,
+   "degree": 710
+  },
+  {
+   "asn": 3216,
+   "as_name": "SOVAM-AS",
+   "country": "RU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3483,
+   "degree": 2227
+  },
+  {
+   "asn": 20485,
+   "as_name": "TRANSTELECOM",
+   "country": "RU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2857,
+   "degree": 1924
+  },
+  {
+   "asn": 6830,
+   "as_name": "LibertyGlobal",
+   "country": "NL",
+   "org_id": "ORG-UNB2-RIPE",
+   "org_name": "Liberty Global Europe Holding B.V.",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2811,
+   "degree": 239
+  },
+  {
+   "asn": 33891,
+   "as_name": "CORE-BACKBONE",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2678,
+   "degree": 2560
+  },
+  {
+   "asn": 7018,
+   "as_name": "ATT-INTERNET4",
+   "country": "US",
+   "org_id": "AEL-360-ARIN",
+   "org_name": "AT&T Enterprises, LLC",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2677,
+   "degree": 2339
+  },
+  {
+   "asn": 20764,
+   "as_name": "RASCOM-AS",
+   "country": "RU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2611,
+   "degree": 1918
+  },
+  {
+   "asn": 52468,
+   "as_name": null,
+   "country": "PA",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 2439,
+   "degree": 1000
+  },
+  {
+   "asn": 5405,
+   "as_name": "INTERDOTLINK",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2281,
+   "degree": 2686
+  },
+  {
+   "asn": 4826,
+   "as_name": "VOCUS-BACKBONE-AS",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2263,
+   "degree": 1239
+  },
+  {
+   "asn": 7922,
+   "as_name": "COMCAST-7922",
+   "country": "US",
+   "org_id": "CCCS-ARIN",
+   "org_name": "Comcast Cable Communications, LLC",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2183,
+   "degree": 190
+  },
+  {
+   "asn": 10429,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2122,
+   "degree": 323
+  },
+  {
+   "asn": 15412,
+   "as_name": "FLAG-AS",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2109,
+   "degree": 398
+  },
+  {
+   "asn": 7473,
+   "as_name": "SINGTEL-AS-AP",
+   "country": "SG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2019,
+   "degree": 237
+  },
+  {
+   "asn": 137409,
+   "as_name": "GSLNETWORKS-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1875,
+   "degree": 6364
+  },
+  {
+   "asn": 35598,
+   "as_name": "INETCOM",
+   "country": "RU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1492,
+   "degree": 1858
+  },
+  {
+   "asn": 8220,
+   "as_name": "COLT",
+   "country": "GB",
+   "org_id": "ORG-CI9-RIPE",
+   "org_name": "COLT Technology Services Group Limited",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1454,
+   "degree": 2108
+  },
+  {
+   "asn": 4230,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1408,
+   "degree": 1574
+  },
+  {
+   "asn": 8359,
+   "as_name": "MTS",
+   "country": "RU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1358,
+   "degree": 1233
+  },
+  {
+   "asn": 28917,
+   "as_name": "Fiord-AS",
+   "country": "LT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1322,
+   "degree": 1869
+  },
+  {
+   "asn": 7738,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1222,
+   "degree": 119
+  },
+  {
+   "asn": 11164,
+   "as_name": "INTERNET2-I2PX",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1016,
+   "degree": 179
+  },
+  {
+   "asn": 6204,
+   "as_name": "ZET-NET",
+   "country": "RO",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 959,
+   "degree": 2405
+  },
+  {
+   "asn": 61568,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 802,
+   "degree": 2707
+  },
+  {
+   "asn": 3303,
+   "as_name": "SWISSCOM",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 744,
+   "degree": 1415
+  },
+  {
+   "asn": 2497,
+   "as_name": "IIJ",
+   "country": "JP",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 707,
+   "degree": 339
+  },
+  {
+   "asn": 37662,
+   "as_name": "WIOCC-AS",
+   "country": "MU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 683,
+   "degree": 1357
+  },
+  {
+   "asn": 37100,
+   "as_name": "SEACOM-AS",
+   "country": "MU",
+   "org_id": "ORG-SL75-AFRINIC",
+   "org_name": "SEACOM Limited",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 653,
+   "degree": 2022
+  },
+  {
+   "asn": 6797,
+   "as_name": "GLOBALCONNECT-NET",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 592,
+   "degree": 1249
+  },
+  {
+   "asn": 8529,
+   "as_name": "OMANTEL-AS",
+   "country": "AE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 541,
+   "degree": 1606
+  },
+  {
+   "asn": 20562,
+   "as_name": "OPEN-PEERING-AS",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 512,
+   "degree": 1458
+  },
+  {
+   "asn": 12552,
+   "as_name": "GlobalConnect-AS12552",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 507,
+   "degree": 1022
+  },
+  {
+   "asn": 30844,
+   "as_name": "LIQUID-AS",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 501,
+   "degree": 1716
+  },
+  {
+   "asn": 60068,
+   "as_name": "CDN77",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 465,
+   "degree": 923
+  },
+  {
+   "asn": 577,
+   "as_name": "BACOM",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 445,
+   "degree": 321
+  },
+  {
+   "asn": 17676,
+   "as_name": "ULTINA",
+   "country": "JP",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 435,
+   "degree": 306
+  },
+  {
+   "asn": 3741,
+   "as_name": "NTT-DATA-Inc",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 433,
+   "degree": 960
+  },
+  {
+   "asn": 2516,
+   "as_name": "KDDI",
+   "country": "JP",
+   "org_id": "@aut-2516-JPNIC",
+   "org_name": "KDDI CORPORATION",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 368,
+   "degree": 293
+  },
+  {
+   "asn": 1764,
+   "as_name": "NEXTLAYER-AS",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 365,
+   "degree": 1605
+  },
+  {
+   "asn": 50629,
+   "as_name": "LWLCOM",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 325,
+   "degree": 1550
+  },
+  {
+   "asn": 37271,
+   "as_name": "Workonline",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 322,
+   "degree": 375
+  },
+  {
+   "asn": 21320,
+   "as_name": "GEANT_IAS_VRF",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 318,
+   "degree": 156
+  },
+  {
+   "asn": 39392,
+   "as_name": "SuperNetwork",
+   "country": "CZ",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 316,
+   "degree": 126
+  },
+  {
+   "asn": 6730,
+   "as_name": "SUNRISE",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 315,
+   "degree": 244
+  },
+  {
+   "asn": 35280,
+   "as_name": "F5",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 311,
+   "degree": 6393
+  },
+  {
+   "asn": 7575,
+   "as_name": "AARNET-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 294,
+   "degree": 1354
+  },
+  {
+   "asn": 1828,
+   "as_name": "UNITAS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 290,
+   "degree": 2598
+  },
+  {
+   "asn": 13237,
+   "as_name": "LAMBDANET-AS",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 283,
+   "degree": 2461
+  },
+  {
+   "asn": 8218,
+   "as_name": "NEO-ASN",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 271,
+   "degree": 2591
+  },
+  {
+   "asn": 1257,
+   "as_name": "SWIPNET",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 258,
+   "degree": 355
+  },
+  {
+   "asn": 34927,
+   "as_name": "iFog-GmbH",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 258,
+   "degree": 2619
+  },
+  {
+   "asn": 4657,
+   "as_name": "STARHUB-INTERNET",
+   "country": "SG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 255,
+   "degree": 901
+  },
+  {
+   "asn": 60503,
+   "as_name": "FNXTEC",
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 255,
+   "degree": 2008
+  },
+  {
+   "asn": 13030,
+   "as_name": "INIT7",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 252,
+   "degree": 971
+  },
+  {
+   "asn": 852,
+   "as_name": "ASN852",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 245,
+   "degree": 408
+  },
+  {
+   "asn": 28329,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 231,
+   "degree": 107
+  },
+  {
+   "asn": 52873,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 231,
+   "degree": 2094
+  },
+  {
+   "asn": 8455,
+   "as_name": "ATOM86-AS",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 219,
+   "degree": 689
+  },
+  {
+   "asn": 24482,
+   "as_name": "SGGS-AS-AP",
+   "country": "SG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 216,
+   "degree": 10389
+  },
+  {
+   "asn": 2500,
+   "as_name": "WIDE-BB",
+   "country": "JP",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 212,
+   "degree": 332
+  },
+  {
+   "asn": 20055,
+   "as_name": "AS-WHOLESAIL",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 193,
+   "degree": 379
+  },
+  {
+   "asn": 24961,
+   "as_name": "MYLOC-AS",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 193,
+   "degree": 2208
+  },
+  {
+   "asn": 41327,
+   "as_name": "FIBERTELECOM-AS",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 184,
+   "degree": 3077
+  },
+  {
+   "asn": 4764,
+   "as_name": "AUSSIEFIBRE-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 182,
+   "degree": 836
+  },
+  {
+   "asn": 30781,
+   "as_name": "JAGUAR-AS",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 181,
+   "degree": 298
+  },
+  {
+   "asn": 29075,
+   "as_name": "IELO",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 180,
+   "degree": 2481
+  },
+  {
+   "asn": 1680,
+   "as_name": "NV-ASN",
+   "country": "IL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 179,
+   "degree": 423
+  },
+  {
+   "asn": 61049,
+   "as_name": "EXASCALE",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 175,
+   "degree": 1405
+  },
+  {
+   "asn": 25091,
+   "as_name": "IP-Max",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 170,
+   "degree": 3581
+  },
+  {
+   "asn": 208972,
+   "as_name": "gibirnet-tr",
+   "country": "TR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 170,
+   "degree": 793
+  },
+  {
+   "asn": 8551,
+   "as_name": "BEZEQ-INTERNATIONAL-AS",
+   "country": "IL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 165,
+   "degree": 1102
+  },
+  {
+   "asn": 2152,
+   "as_name": "CENIC-2152",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 159,
+   "degree": 151
+  },
+  {
+   "asn": 4455,
+   "as_name": "BSO",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 152,
+   "degree": 2329
+  },
+  {
+   "asn": 999,
+   "as_name": "CORIX-999",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 151,
+   "degree": 3643
+  },
+  {
+   "asn": 57866,
+   "as_name": "FUSIX-AS",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 151,
+   "degree": 159
+  },
+  {
+   "asn": 199524,
+   "as_name": "GCORE",
+   "country": "LU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 149,
+   "degree": 4601
+  },
+  {
+   "asn": 6667,
+   "as_name": "EUNET-FINLAND",
+   "country": "FI",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 148,
+   "degree": 442
+  },
+  {
+   "asn": 6079,
+   "as_name": "RCN-AS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 146,
+   "degree": 238
+  },
+  {
+   "asn": 50673,
+   "as_name": "Serverius-as",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 145,
+   "degree": 1249
+  },
+  {
+   "asn": 262355,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 141,
+   "degree": 959
+  },
+  {
+   "asn": 41095,
+   "as_name": "IPTP",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 134,
+   "degree": 408
+  },
+  {
+   "asn": 3399,
+   "as_name": "OBE-NET",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 132,
+   "degree": 579
+  },
+  {
+   "asn": 5713,
+   "as_name": "SAIX-NET",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 131,
+   "degree": 1657
+  },
+  {
+   "asn": 4713,
+   "as_name": "OCN",
+   "country": "JP",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 128,
+   "degree": 121
+  },
+  {
+   "asn": 39801,
+   "as_name": "FRANCE-IX-L3P",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 115,
+   "degree": 183
+  },
+  {
+   "asn": 63927,
+   "as_name": "RISE-HK",
+   "country": "HK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 111,
+   "degree": 2209
+  },
+  {
+   "asn": 1267,
+   "as_name": "ASN-WINDTRE",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 107,
+   "degree": 1336
+  },
+  {
+   "asn": 22652,
+   "as_name": "FIBRENOIRE-INTERNET",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 104,
+   "degree": 494
+  },
+  {
+   "asn": 136557,
+   "as_name": "HOST-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 99,
+   "degree": 644
+  },
+  {
+   "asn": 3170,
+   "as_name": "VELOXSERV",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 95,
+   "degree": 1367
+  },
+  {
+   "asn": 6696,
+   "as_name": "VERIXI",
+   "country": "BE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 91,
+   "degree": 748
+  },
+  {
+   "asn": 2381,
+   "as_name": "WISCNET1-AS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 89,
+   "degree": 221
+  },
+  {
+   "asn": 6057,
+   "as_name": null,
+   "country": "UY",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 87,
+   "degree": 5091
+  },
+  {
+   "asn": 17639,
+   "as_name": "CONVERGE-AS",
+   "country": "PH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 87,
+   "degree": 2017
+  },
+  {
+   "asn": 30600,
+   "as_name": "AS-CMN",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 84,
+   "degree": 120
+  },
+  {
+   "asn": 47147,
+   "as_name": "AS-ANX",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 84,
+   "degree": 1475
+  },
+  {
+   "asn": 37497,
+   "as_name": "Network-Platforms",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 83,
+   "degree": 1541
+  },
+  {
+   "asn": 35625,
+   "as_name": "EUROFIBER-FRANCE",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 82,
+   "degree": 882
+  },
+  {
+   "asn": 42708,
+   "as_name": "GLESYS",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 81,
+   "degree": 399
+  },
+  {
+   "asn": 49434,
+   "as_name": "FBWNETWORKS",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 81,
+   "degree": 1948
+  },
+  {
+   "asn": 24940,
+   "as_name": "HETZNER-AS",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 77,
+   "degree": 4098
+  },
+  {
+   "asn": 12779,
+   "as_name": "ITGATE",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 73,
+   "degree": 2151
+  },
+  {
+   "asn": 36994,
+   "as_name": "Vodacom-VB",
+   "country": "ZA",
+   "org_id": "ORG-VA67-AFRINIC",
+   "org_name": "Vodacom",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 70,
+   "degree": 1201
+  },
+  {
+   "asn": 48070,
+   "as_name": "DSM",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 69,
+   "degree": 828
+  },
+  {
+   "asn": 47734,
+   "as_name": "TELECOM-IT-SOLUTIONS-AS",
+   "country": "RO",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 64,
+   "degree": 62
+  },
+  {
+   "asn": 917,
+   "as_name": "MISAKA",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 56,
+   "degree": 1125
+  },
+  {
+   "asn": 8758,
+   "as_name": "IWAY",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 53,
+   "degree": 1166
+  },
+  {
+   "asn": 24516,
+   "as_name": "VIRTUTEL-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 53,
+   "degree": 735
+  },
+  {
+   "asn": 19151,
+   "as_name": "BBO-1",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 52,
+   "degree": 484
+  },
+  {
+   "asn": 6509,
+   "as_name": "CANARIE-NTN",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 51,
+   "degree": 26
+  },
+  {
+   "asn": 39351,
+   "as_name": "ESAB-AS",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 51,
+   "degree": 2607
+  },
+  {
+   "asn": 45352,
+   "as_name": "IPSERVERONE-AS-AP",
+   "country": "MY",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 51,
+   "degree": 1887
+  },
+  {
+   "asn": 23352,
+   "as_name": "SERVERCENTRAL",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 50,
+   "degree": 53
+  },
+  {
+   "asn": 34549,
+   "as_name": "MEER-AS",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 47,
+   "degree": 1512
+  },
+  {
+   "asn": 4181,
+   "as_name": "TDS-AS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 45,
+   "degree": 844
+  },
+  {
+   "asn": 20080,
+   "as_name": "AMPATH",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 45,
+   "degree": 231
+  },
+  {
+   "asn": 1000,
+   "as_name": "LINK-AMERICAN",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 43,
+   "degree": 1800
+  },
+  {
+   "asn": 8434,
+   "as_name": "TELENOR-SE",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 43,
+   "degree": 145
+  },
+  {
+   "asn": 34019,
+   "as_name": "HIVANE",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 43,
+   "degree": 2359
+  },
+  {
+   "asn": 394256,
+   "as_name": "CLOUDSINGULARITY",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 43,
+   "degree": 481
+  },
+  {
+   "asn": 7594,
+   "as_name": "ONQ-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 42,
+   "degree": 434
+  },
+  {
+   "asn": 204457,
+   "as_name": "ATLANTIS-CENTRAL",
+   "country": "TR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 42,
+   "degree": 2167
+  },
+  {
+   "asn": 293,
+   "as_name": "ESNET",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 41,
+   "degree": 772
+  },
+  {
+   "asn": 49544,
+   "as_name": "i3Dnet",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 41,
+   "degree": 6225
+  },
+  {
+   "asn": 12586,
+   "as_name": "ASGHOSTNET",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 39,
+   "degree": 45
+  },
+  {
+   "asn": 21700,
+   "as_name": "NEPTUNE-NETWORKS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 39,
+   "degree": 171
+  },
+  {
+   "asn": 680,
+   "as_name": "DFN",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 38,
+   "degree": 914
+  },
+  {
+   "asn": 1136,
+   "as_name": "KPN",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 37,
+   "degree": 95
+  },
+  {
+   "asn": 37721,
+   "as_name": "Virtual-Technologies-Solutions-SA",
+   "country": "BF",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 36,
+   "degree": 4749
+  },
+  {
+   "asn": 50304,
+   "as_name": "BLIX",
+   "country": "NO",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 35,
+   "degree": 968
+  },
+  {
+   "asn": 207841,
+   "as_name": "INFERNO",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 35,
+   "degree": 742
+  },
+  {
+   "asn": 42473,
+   "as_name": "AS-ANEXIA",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 34,
+   "degree": 1167
+  },
+  {
+   "asn": 8426,
+   "as_name": "CLARANET-AS",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 33,
+   "degree": 947
+  },
+  {
+   "asn": 12859,
+   "as_name": "NL-BIT",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 32,
+   "degree": 1352
+  },
+  {
+   "asn": 47692,
+   "as_name": "NESSUS",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 32,
+   "degree": 1727
+  },
+  {
+   "asn": 1103,
+   "as_name": "SURFNET-NL",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 31,
+   "degree": 1114
+  },
+  {
+   "asn": 51088,
+   "as_name": "A2B",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 31,
+   "degree": 126
+  },
+  {
+   "asn": 22548,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 30,
+   "degree": 2112
+  },
+  {
+   "asn": 39122,
+   "as_name": "BLACKNIGHT-AS",
+   "country": "IE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 30,
+   "degree": 1474
+  },
+  {
+   "asn": 37697,
+   "as_name": "webmasters",
+   "country": "MZ",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 29,
+   "degree": 516
+  },
+  {
+   "asn": 327727,
+   "as_name": "C-SQUARED",
+   "country": "UG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 29,
+   "degree": 35
+  },
+  {
+   "asn": 553,
+   "as_name": "BELWUE",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 28,
+   "degree": 1020
+  },
+  {
+   "asn": 3701,
+   "as_name": "LINK-OREGON",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 27,
+   "degree": 360
+  },
+  {
+   "asn": 56665,
+   "as_name": "TANGO-PROXIMUS_NXT",
+   "country": "LU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 27,
+   "degree": 2466
+  },
+  {
+   "asn": 57695,
+   "as_name": "MISAKA",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 27,
+   "degree": 265
+  },
+  {
+   "asn": 59105,
+   "as_name": "HOMENOC",
+   "country": "JP",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 27,
+   "degree": 568
+  },
+  {
+   "asn": 29691,
+   "as_name": "NINE",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 26,
+   "degree": 685
+  },
+  {
+   "asn": 1836,
+   "as_name": "GREEN",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 25,
+   "degree": 774
+  },
+  {
+   "asn": 2734,
+   "as_name": "CORESITE",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 25,
+   "degree": 609
+  },
+  {
+   "asn": 16347,
+   "as_name": "INHERENT",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 25,
+   "degree": 1135
+  },
+  {
+   "asn": 9044,
+   "as_name": "SOLNET",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 24,
+   "degree": 1302
+  },
+  {
+   "asn": 15623,
+   "as_name": "CYBERLINK",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 23,
+   "degree": 239
+  },
+  {
+   "asn": 34177,
+   "as_name": "CELESTE-AS",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 22,
+   "degree": 1950
+  },
+  {
+   "asn": 5413,
+   "as_name": "Wavenet-AS5413",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 21,
+   "degree": 172
+  },
+  {
+   "asn": 12637,
+   "as_name": "SEEWEB",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 21,
+   "degree": 1116
+  },
+  {
+   "asn": 12969,
+   "as_name": "Vodafone_Iceland",
+   "country": "IS",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 21,
+   "degree": 1210
+  },
+  {
+   "asn": 39120,
+   "as_name": "CONVERGENZE-AS",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 21,
+   "degree": 5633
+  },
+  {
+   "asn": 11845,
+   "as_name": "Vox-Telecom",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 20,
+   "degree": 594
+  },
+  {
+   "asn": 20912,
+   "as_name": "ASN-PANSERVICE",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 20,
+   "degree": 378
+  },
+  {
+   "asn": 53828,
+   "as_name": "NITEL",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 20,
+   "degree": 811
+  },
+  {
+   "asn": 2027,
+   "as_name": "MilkyWan",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 19,
+   "degree": 623
+  },
+  {
+   "asn": 8280,
+   "as_name": "SYNAPSECOM-AS",
+   "country": "GR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 19,
+   "degree": 149
+  },
+  {
+   "asn": 37239,
+   "as_name": "ICTGLOBE",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 18,
+   "degree": 596
+  },
+  {
+   "asn": 20766,
+   "as_name": "GITOYEN-MAIN-AS",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17,
+   "degree": 295
+  },
+  {
+   "asn": 28624,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17,
+   "degree": 2276
+  },
+  {
+   "asn": 38001,
+   "as_name": "NEWMEDIAEXPRESS-AS-AP",
+   "country": "SG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17,
+   "degree": 652
+  },
+  {
+   "asn": 48362,
+   "as_name": "TKSWF-AS",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17,
+   "degree": 1750
+  },
+  {
+   "asn": 55720,
+   "as_name": "GIGABIT-MY",
+   "country": "MY",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17,
+   "degree": 393
+  },
+  {
+   "asn": 132847,
+   "as_name": "NETSG-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 17,
+   "degree": 508
+  },
+  {
+   "asn": 8888,
+   "as_name": "XTOM",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 421
+  },
+  {
+   "asn": 14315,
+   "as_name": "1GSERVERS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 49
+  },
+  {
+   "asn": 35266,
+   "as_name": "EXN-AS",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 824
+  },
+  {
+   "asn": 58057,
+   "as_name": "SECUREBIT",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 1262
+  },
+  {
+   "asn": 64073,
+   "as_name": "VETTA",
+   "country": "NZ",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 449
+  },
+  {
+   "asn": 148968,
+   "as_name": "FALCORE-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 452
+  },
+  {
+   "asn": 214292,
+   "as_name": "DECIX-L3-SERVICES",
+   "country": "DE",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 16,
+   "degree": 40
+  },
+  {
+   "asn": 14537,
+   "as_name": "CL-1379-14537",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 15,
+   "degree": 4622
+  },
+  {
+   "asn": 25160,
+   "as_name": "VORBOSS",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 14,
+   "degree": 1617
+  },
+  {
+   "asn": 56987,
+   "as_name": "AS-ABACLOUDA",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 14,
+   "degree": 1939
+  },
+  {
+   "asn": 198385,
+   "as_name": "AlpineDC",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 14,
+   "degree": 1084
+  },
+  {
+   "asn": 8943,
+   "as_name": "JUMP",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 13,
+   "degree": 16
+  },
+  {
+   "asn": 20811,
+   "as_name": "BRENNERCOM-AS",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 13,
+   "degree": 245
+  },
+  {
+   "asn": 48185,
+   "as_name": "team_blue",
+   "country": "BE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 13,
+   "degree": 1397
+  },
+  {
+   "asn": 328977,
+   "as_name": "WAVEX",
+   "country": "KE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 13,
+   "degree": 143
+  },
+  {
+   "asn": 8298,
+   "as_name": "IPNG",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 2046
+  },
+  {
+   "asn": 29222,
+   "as_name": "Infomaniak-AS",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 214
+  },
+  {
+   "asn": 40994,
+   "as_name": "Alwyzon",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 524
+  },
+  {
+   "asn": 49028,
+   "as_name": "D-LAKE",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 85
+  },
+  {
+   "asn": 49673,
+   "as_name": "TRUENETWORK",
+   "country": "RU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 953
+  },
+  {
+   "asn": 140627,
+   "as_name": "ONEQODEASSETS-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 1060
+  },
+  {
+   "asn": 262427,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 12,
+   "degree": 2394
+  },
+  {
+   "asn": 5394,
+   "as_name": "Unidata",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 11,
+   "degree": 424
+  },
+  {
+   "asn": 20932,
+   "as_name": "SIG-ST",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 11,
+   "degree": 1528
+  },
+  {
+   "asn": 37680,
+   "as_name": "COOL-IDEAS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 11,
+   "degree": 1071
+  },
+  {
+   "asn": 4608,
+   "as_name": "APNIC-SERVICES",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 10,
+   "degree": 226
+  },
+  {
+   "asn": 15547,
+   "as_name": "NETPLUS",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 10,
+   "degree": 1488
+  },
+  {
+   "asn": 19653,
+   "as_name": "CTSTELECOM",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 10,
+   "degree": 209
+  },
+  {
+   "asn": 42541,
+   "as_name": "FIBERBY",
+   "country": "DK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 10,
+   "degree": 1486
+  },
+  {
+   "asn": 50628,
+   "as_name": "Leonix-Telecom",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 10,
+   "degree": 549
+  },
+  {
+   "asn": 205112,
+   "as_name": "PHILUNET",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 10,
+   "degree": 1817
+  },
+  {
+   "asn": 23367,
+   "as_name": "AS-ADN",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 9,
+   "degree": 373
+  },
+  {
+   "asn": 38880,
+   "as_name": "M21-AS-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 9,
+   "degree": 2126
+  },
+  {
+   "asn": 50877,
+   "as_name": "AIRBEAM-AS",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 9,
+   "degree": 590
+  },
+  {
+   "asn": 263152,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 9,
+   "degree": 2083
+  },
+  {
+   "asn": 15605,
+   "as_name": "CONNESI",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 8,
+   "degree": 1146
+  },
+  {
+   "asn": 32653,
+   "as_name": "ENETWORKS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 8,
+   "degree": 411
+  },
+  {
+   "asn": 513,
+   "as_name": "CERN",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 7,
+   "degree": 52
+  },
+  {
+   "asn": 6894,
+   "as_name": "KDDI-EUROPE",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 7,
+   "degree": 402
+  },
+  {
+   "asn": 264479,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 7,
+   "degree": 3126
+  },
+  {
+   "asn": 559,
+   "as_name": "Switch",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 6,
+   "degree": 1360
+  },
+  {
+   "asn": 199938,
+   "as_name": "NETZWERGE",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 6,
+   "degree": 1268
+  },
+  {
+   "asn": 327983,
+   "as_name": "Interworks-Wireless-Solutions",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 6,
+   "degree": 479
+  },
+  {
+   "asn": 1403,
+   "as_name": "EBOX",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 5,
+   "degree": 246
+  },
+  {
+   "asn": 49605,
+   "as_name": "DTS-AS",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 5,
+   "degree": 1024
+  },
+  {
+   "asn": 51519,
+   "as_name": "Karabro",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 5,
+   "degree": 174
+  },
+  {
+   "asn": 10084,
+   "as_name": "WAIA-TRANSIT-AP",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 19
+  },
+  {
+   "asn": 16552,
+   "as_name": "DIGICERT",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 1505
+  },
+  {
+   "asn": 25220,
+   "as_name": "GLOBALNOC-AS",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 1345
+  },
+  {
+   "asn": 28634,
+   "as_name": null,
+   "country": "BR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 2074
+  },
+  {
+   "asn": 35008,
+   "as_name": "KERFUFFLE",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 161
+  },
+  {
+   "asn": 37105,
+   "as_name": "RAIN-GROUP-HOLDINGS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 518
+  },
+  {
+   "asn": 135895,
+   "as_name": "CT-AS",
+   "country": "AU",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 323
+  },
+  {
+   "asn": 215596,
+   "as_name": "Kissgroup",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 4,
+   "degree": 342
+  },
+  {
+   "asn": 21412,
+   "as_name": "CGATES-AS",
+   "country": "LT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 901
+  },
+  {
+   "asn": 29680,
+   "as_name": "VOZTELECOM",
+   "country": "ES",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 274
+  },
+  {
+   "asn": 31510,
+   "as_name": "IKB-AS",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 1017
+  },
+  {
+   "asn": 40271,
+   "as_name": "SFMIX-TRANSIT",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 101
+  },
+  {
+   "asn": 48919,
+   "as_name": "UA-CITY-AS",
+   "country": "UA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 1674
+  },
+  {
+   "asn": 51184,
+   "as_name": "FONIRA",
+   "country": "AT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 1529
+  },
+  {
+   "asn": 64475,
+   "as_name": "FREIFUNK-FRANKFURT",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 1211
+  },
+  {
+   "asn": 203291,
+   "as_name": "FRYSLAN",
+   "country": "NL",
+   "relationship_of_neighbour": "provider",
+   "inferred_from": "bgp",
+   "cone": 3,
+   "degree": 14
+  },
+  {
+   "asn": 15692,
+   "as_name": "RAZORBLUE",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 41
+  },
+  {
+   "asn": 19527,
+   "as_name": "GOOGLE-2",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 20
+  },
+  {
+   "asn": 20205,
+   "as_name": "AMPLEX",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 121
+  },
+  {
+   "asn": 31742,
+   "as_name": "SOTACONNECT",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 819
+  },
+  {
+   "asn": 32381,
+   "as_name": "GOOGLE CLOUD NETWORKING",
+   "country": "US",
+   "org_id": "GAL-53-ARIN",
+   "org_name": "Google Access LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 2
+  },
+  {
+   "asn": 37199,
+   "as_name": "VANILLA",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 434
+  },
+  {
+   "asn": 38229,
+   "as_name": "LEARN-LK",
+   "country": "LK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 17
+  },
+  {
+   "asn": 43515,
+   "as_name": "YOUTUBE",
+   "country": "IE",
+   "org_id": "ORG-GIL4-RIPE",
+   "org_name": "Google Ireland Limited",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 11
+  },
+  {
+   "asn": 49709,
+   "as_name": "VIDEOBYTE",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 458
+  },
+  {
+   "asn": 50763,
+   "as_name": "MCKAYCOM",
+   "country": "IM",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 791
+  },
+  {
+   "asn": 52075,
+   "as_name": "WIFIRST",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 1352
+  },
+  {
+   "asn": 57111,
+   "as_name": "ALTITUD",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 535
+  },
+  {
+   "asn": 59891,
+   "as_name": "FSIT",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 196
+  },
+  {
+   "asn": 59919,
+   "as_name": "BRAINBOX",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 478
+  },
+  {
+   "asn": 139190,
+   "as_name": "GOOGLE-AS-AP",
+   "country": "SG",
+   "org_id": "ORG-GAPP2-AP-APNIC",
+   "org_name": "Google Asia Pacific Pte. Ltd.",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 3
+  },
+  {
+   "asn": 202297,
+   "as_name": "SKYLON",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 37
+  },
+  {
+   "asn": 327804,
+   "as_name": "TRUSC",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 508
+  },
+  {
+   "asn": 328137,
+   "as_name": "Web-Squad-Connect-AS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 533
+  },
+  {
+   "asn": 328512,
+   "as_name": "Backspace-Technologies",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 529
+  },
+  {
+   "asn": 328562,
+   "as_name": "Swift-Connect",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 410
+  },
+  {
+   "asn": 397131,
+   "as_name": "EVERYTHINK-397131",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 2,
+   "degree": 153
+  },
+  {
+   "asn": 286,
+   "as_name": "KPN",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1505
+  },
+  {
+   "asn": 1140,
+   "as_name": "SIDN",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 949
+  },
+  {
+   "asn": 5392,
+   "as_name": "TELNET-ITALY",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 342
+  },
+  {
+   "asn": 9266,
+   "as_name": "FIVEWAYS-HK",
+   "country": "HK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 172
+  },
+  {
+   "asn": 11039,
+   "as_name": "GWU",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 241
+  },
+  {
+   "asn": 12833,
+   "as_name": "GigaPix",
+   "country": "PT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 8
+  },
+  {
+   "asn": 14086,
+   "as_name": "CANIX-MONTREAL-SERVICES",
+   "country": "CA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 8
+  },
+  {
+   "asn": 14630,
+   "as_name": "INVESCO",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1582
+  },
+  {
+   "asn": 14907,
+   "as_name": "WIKIMEDIA",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1209
+  },
+  {
+   "asn": 16766,
+   "as_name": "ISLAND-TECHNOLOGY-INC",
+   "country": "US",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 4
+  },
+  {
+   "asn": 17350,
+   "as_name": "MOODYS",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 20
+  },
+  {
+   "asn": 21232,
+   "as_name": "GGAMAUR",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 214
+  },
+  {
+   "asn": 28792,
+   "as_name": "PUBLIC-INTERNET",
+   "country": "GB",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 816
+  },
+  {
+   "asn": 32590,
+   "as_name": "VALVE-CORPORATION",
+   "country": "US",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 5314
+  },
+  {
+   "asn": 33715,
+   "as_name": "GOOGLE-THREAT-INTELLIGENCE",
+   "country": "US",
+   "org_id": "GL-946-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 35710,
+   "as_name": "WEBERCLOUD",
+   "country": "DE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 944
+  },
+  {
+   "asn": 36040,
+   "as_name": "YOUTUBE",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 60
+  },
+  {
+   "asn": 36383,
+   "as_name": "GEN-AS1",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 36384,
+   "as_name": "GOOGLE-IT",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 36411,
+   "as_name": "GEN-AS2",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 36492,
+   "as_name": "GOOGLEWIFI",
+   "country": "US",
+   "org_id": "GOOGL-ARIN",
+   "org_name": "Google, LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 37053,
+   "as_name": "RSAWEB-AS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 137
+  },
+  {
+   "asn": 39870,
+   "as_name": "NETNOD-SERVICES",
+   "country": "SE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 3
+  },
+  {
+   "asn": 41264,
+   "as_name": "GOOGLE-IT-RO-ISP",
+   "country": "CH",
+   "org_id": "ORG-GSG10-RIPE",
+   "org_name": "Google Switzerland GmbH",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 6
+  },
+  {
+   "asn": 44912,
+   "as_name": "ERANIUM",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 2
+  },
+  {
+   "asn": 45566,
+   "as_name": "GSPL-AS-AP",
+   "country": "SG",
+   "org_id": "ORG-GSPL5-AP-APNIC",
+   "org_name": "Google Singapore Pte. Ltd.",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 51185,
+   "as_name": "MAINSTREAMING-AS",
+   "country": "IT",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 3497
+  },
+  {
+   "asn": 51873,
+   "as_name": "AS-ARCADE",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 829
+  },
+  {
+   "asn": 58308,
+   "as_name": "CUSAE-AS",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 350
+  },
+  {
+   "asn": 62167,
+   "as_name": "Tismi",
+   "country": "NL",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1324
+  },
+  {
+   "asn": 64269,
+   "as_name": "NSOFNETWORKSINC",
+   "country": "US",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 3
+  },
+  {
+   "asn": 132696,
+   "as_name": "SGIX-SG-AS",
+   "country": "SG",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 217
+  },
+  {
+   "asn": 139070,
+   "as_name": "GOOGLE-AS-AP",
+   "country": "SG",
+   "org_id": "ORG-GAPP2-AP-APNIC",
+   "org_name": "Google Asia Pacific Pte. Ltd.",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 3
+  },
+  {
+   "asn": 202032,
+   "as_name": "GOLINE",
+   "country": "CH",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 466
+  },
+  {
+   "asn": 202365,
+   "as_name": "Chronos",
+   "country": "TR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 275
+  },
+  {
+   "asn": 205206,
+   "as_name": "Netsite",
+   "country": "DK",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 321
+  },
+  {
+   "asn": 209823,
+   "as_name": "ENKI-AS",
+   "country": "FR",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 2347
+  },
+  {
+   "asn": 213241,
+   "as_name": "TECHIT",
+   "country": "BE",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1572
+  },
+  {
+   "asn": 327960,
+   "as_name": "PC-MANIACS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 457
+  },
+  {
+   "asn": 328266,
+   "as_name": "Atomic-AS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 429
+  },
+  {
+   "asn": 328320,
+   "as_name": "Kurlec-AS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 395
+  },
+  {
+   "asn": 328964,
+   "as_name": "INSIGHTZA-AS",
+   "country": "ZA",
+   "relationship_of_neighbour": "peer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 571
+  },
+  {
+   "asn": 394089,
+   "as_name": "GCP-ENTERPRISE-USER-TRAFFIC",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 395973,
+   "as_name": "GOOGLE-2",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 3
+  },
+  {
+   "asn": 396178,
+   "as_name": "G-CLOUD-AGENT-TRAFFIC",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 1
+  },
+  {
+   "asn": 396982,
+   "as_name": "GOOGLE-CLOUD-PLATFORM",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "relationship_of_neighbour": "customer",
+   "inferred_from": "bgp",
+   "cone": 1,
+   "degree": 2
+  }
+ ],
+ "organisations_named_google": [
+  {
+   "asn": 151231,
+   "as_name": "GC-INFOTECH",
+   "country": "CN",
+   "org_id": "@aut-151231-APNIC",
+   "org_name": "GOOGLE CHINA INFOTECH OU",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 4
+  },
+  {
+   "asn": 32381,
+   "as_name": "GOOGLE CLOUD NETWORKING",
+   "country": "US",
+   "org_id": "GAL-53-ARIN",
+   "org_name": "Google Access LLC",
+   "in_graph": true,
+   "degree": 2,
+   "cone": 2,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 6432,
+   "as_name": "GOOGLE-FIBER",
+   "country": "US",
+   "org_id": "GF-ARIN",
+   "org_name": "Google Fiber Inc.",
+   "in_graph": false
+  },
+  {
+   "asn": 16591,
+   "as_name": "GOOGLE-FIBER",
+   "country": "US",
+   "org_id": "GF-ARIN",
+   "org_name": "Google Fiber Inc.",
+   "in_graph": true,
+   "degree": 25,
+   "cone": 2,
+   "hops_from_as15169": 2
+  },
+  {
+   "asn": 19448,
+   "as_name": "GOOGLE-FIBER",
+   "country": "US",
+   "org_id": "GF-ARIN",
+   "org_name": "Google Fiber Inc.",
+   "in_graph": false
+  },
+  {
+   "asn": 33715,
+   "as_name": "GOOGLE-THREAT-INTELLIGENCE",
+   "country": "US",
+   "org_id": "GL-946-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 33410,
+   "as_name": "MANDIANT-US2",
+   "country": "US",
+   "org_id": "GL-964-ARIN",
+   "org_name": "Google Cloud Mandiant",
+   "in_graph": false
+  },
+  {
+   "asn": 54125,
+   "as_name": "MANDIANT",
+   "country": "US",
+   "org_id": "GL-964-ARIN",
+   "org_name": "Google Cloud Mandiant",
+   "in_graph": false
+  },
+  {
+   "asn": 13949,
+   "as_name": "SLIDE-INC",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 15169,
+   "as_name": "GOOGLE",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 318,
+   "cone": 20,
+   "hops_from_as15169": 0
+  },
+  {
+   "asn": 19425,
+   "as_name": "WAYMO",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 22577,
+   "as_name": "GOOGLE-DC",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 22859,
+   "as_name": "GOOGLE",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 26684,
+   "as_name": "AS-GOOGLE-EDGE-INFRA",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 36039,
+   "as_name": "GOOGLE",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 36040,
+   "as_name": "YOUTUBE",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 60,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 40873,
+   "as_name": "AS-METAWEB-2",
+   "country": "US",
+   "org_id": "GOGL-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 36383,
+   "as_name": "GEN-AS1",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 36384,
+   "as_name": "GOOGLE-IT",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 36385,
+   "as_name": "GOOGLE-IT",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 2,
+   "cone": 2,
+   "hops_from_as15169": 2
+  },
+  {
+   "asn": 36411,
+   "as_name": "GEN-AS2",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 36520,
+   "as_name": "GEN-AS3",
+   "country": "US",
+   "org_id": "GOOGL-1-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 16550,
+   "as_name": "GOOGLE-PRIVATE-CLOUD",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 4,
+   "cone": 1,
+   "hops_from_as15169": 2
+  },
+  {
+   "asn": 19527,
+   "as_name": "GOOGLE-2",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 20,
+   "cone": 2,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 26910,
+   "as_name": "GOOGLE-CLOUD-2",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 36561,
+   "as_name": "YOUTUBE",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 55023,
+   "as_name": "GOOGLE-CLOUD",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 394089,
+   "as_name": "GCP-ENTERPRISE-USER-TRAFFIC",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 395973,
+   "as_name": "GOOGLE-2",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 3,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 396178,
+   "as_name": "G-CLOUD-AGENT-TRAFFIC",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 396982,
+   "as_name": "GOOGLE-CLOUD-PLATFORM",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": true,
+   "degree": 2,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 402726,
+   "as_name": "G-CLOUD-SITEA",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 402727,
+   "as_name": "G-CLOUD-SITEB",
+   "country": "US",
+   "org_id": "GOOGL-2-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 394639,
+   "as_name": "GOOGLE",
+   "country": "US",
+   "org_id": "GOOGL-5-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 394507,
+   "as_name": "GOOGLE",
+   "country": "US",
+   "org_id": "GOOGL-9-ARIN",
+   "org_name": "Google LLC",
+   "in_graph": false
+  },
+  {
+   "asn": 36492,
+   "as_name": "GOOGLEWIFI",
+   "country": "US",
+   "org_id": "GOOGL-ARIN",
+   "org_name": "Google, LLC",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 139070,
+   "as_name": "GOOGLE-AS-AP",
+   "country": "SG",
+   "org_id": "ORG-GAPP2-AP-APNIC",
+   "org_name": "Google Asia Pacific Pte. Ltd.",
+   "in_graph": true,
+   "degree": 3,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 139190,
+   "as_name": "GOOGLE-AS-AP",
+   "country": "SG",
+   "org_id": "ORG-GAPP2-AP-APNIC",
+   "org_name": "Google Asia Pacific Pte. Ltd.",
+   "in_graph": true,
+   "degree": 3,
+   "cone": 2,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 209504,
+   "as_name": "redtec-tc-3",
+   "country": "IE",
+   "org_id": "ORG-GCEL1-RIPE",
+   "org_name": "Google Cloud EMEA Ltd",
+   "in_graph": false
+  },
+  {
+   "asn": 209519,
+   "as_name": "redtec-tc-2",
+   "country": "IE",
+   "org_id": "ORG-GCEL1-RIPE",
+   "org_name": "Google Cloud EMEA Ltd",
+   "in_graph": false
+  },
+  {
+   "asn": 209539,
+   "as_name": "redtec-tc-1",
+   "country": "IE",
+   "org_id": "ORG-GCEL1-RIPE",
+   "org_name": "Google Cloud EMEA Ltd",
+   "in_graph": false
+  },
+  {
+   "asn": 214609,
+   "as_name": "redtec-2",
+   "country": "IE",
+   "org_id": "ORG-GCEL1-RIPE",
+   "org_name": "Google Cloud EMEA Ltd",
+   "in_graph": true,
+   "degree": 2,
+   "cone": 1,
+   "hops_from_as15169": 2
+  },
+  {
+   "asn": 214611,
+   "as_name": "Gcloud",
+   "country": "IE",
+   "org_id": "ORG-GCEL1-RIPE",
+   "org_name": "Google Cloud EMEA Ltd",
+   "in_graph": true,
+   "degree": 2,
+   "cone": 1,
+   "hops_from_as15169": 2
+  },
+  {
+   "asn": 43515,
+   "as_name": "YOUTUBE",
+   "country": "IE",
+   "org_id": "ORG-GIL4-RIPE",
+   "org_name": "Google Ireland Limited",
+   "in_graph": true,
+   "degree": 11,
+   "cone": 2,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 36987,
+   "as_name": "google-as",
+   "country": "KE",
+   "org_id": "ORG-GKL1-AFRINIC",
+   "org_name": "Google Kenya Limited",
+   "in_graph": false
+  },
+  {
+   "asn": 41264,
+   "as_name": "GOOGLE-IT-RO-ISP",
+   "country": "CH",
+   "org_id": "ORG-GSG10-RIPE",
+   "org_name": "Google Switzerland GmbH",
+   "in_graph": true,
+   "degree": 6,
+   "cone": 1,
+   "hops_from_as15169": 1
+  },
+  {
+   "asn": 45566,
+   "as_name": "GSPL-AS-AP",
+   "country": "SG",
+   "org_id": "ORG-GSPL5-AP-APNIC",
+   "org_name": "Google Singapore Pte. Ltd.",
+   "in_graph": true,
+   "degree": 1,
+   "cone": 1,
+   "hops_from_as15169": 1
+  }
+ ],
+ "recognisable_networks": [
+  {
+   "label": "Cloudflare",
+   "asn": 13335,
+   "as_name": "CLOUDFLARENET",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 272,
+   "example_path": [
+    15169,
+    3356,
+    13335
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Amazon",
+   "asn": 16509,
+   "as_name": "AMAZON-02",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 269,
+   "example_path": [
+    15169,
+    3356,
+    16509
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Amazon",
+   "asn": 14618,
+   "as_name": "AMAZON-AES",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 2,
+   "example_path": [
+    15169,
+    16766,
+    14618
+   ],
+   "example_via_name": "ISLAND-TECHNOLOGY-INC"
+  },
+  {
+   "label": "Microsoft",
+   "asn": 8075,
+   "as_name": "MICROSOFT-CORP-MSN-AS-BLOCK",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 243,
+   "example_path": [
+    15169,
+    3356,
+    8075
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Meta",
+   "asn": 32934,
+   "as_name": "FACEBOOK",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 257,
+   "example_path": [
+    15169,
+    3356,
+    32934
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Netflix",
+   "asn": 2906,
+   "as_name": "AS-SSI",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 260,
+   "example_path": [
+    15169,
+    3356,
+    2906
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Akamai",
+   "asn": 20940,
+   "as_name": "AKAMAI-ASN1",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 276,
+   "example_path": [
+    15169,
+    3356,
+    20940
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Akamai",
+   "asn": 16625,
+   "as_name": "AKAMAI-AS",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 1,
+   "example_path": [
+    15169,
+    9002,
+    16625
+   ],
+   "example_via_name": "RETN-AS"
+  },
+  {
+   "label": "Fastly",
+   "asn": 54113,
+   "as_name": "FASTLY",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 259,
+   "example_path": [
+    15169,
+    3356,
+    54113
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Apple",
+   "asn": 714,
+   "as_name": "APPLE-ENGINEERING",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 231,
+   "example_path": [
+    15169,
+    3356,
+    714
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Apple",
+   "asn": 6185,
+   "as_name": "APPLE-AUSTIN",
+   "hops_from_as15169": 3
+  },
+  {
+   "label": "X (Twitter)",
+   "asn": 13414,
+   "as_name": "TWITTER",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 18,
+   "example_path": [
+    15169,
+    37468,
+    13414
+   ],
+   "example_via_name": "ANGOLA-CABLES"
+  },
+  {
+   "label": "Lumen",
+   "asn": 3356,
+   "as_name": "LEVEL3",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "provider"
+  },
+  {
+   "label": "Arelion",
+   "asn": 1299,
+   "as_name": "TWELVE99",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Cogent",
+   "asn": 174,
+   "as_name": "COGENT-174",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 140,
+   "example_path": [
+    15169,
+    3356,
+    174
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "NTT",
+   "asn": 2914,
+   "as_name": "NTT-DATA-2914",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Hurricane Electric",
+   "asn": 6939,
+   "as_name": "HURRICANE",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "GTT",
+   "asn": 3257,
+   "as_name": "GTT-BACKBONE",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Telecom Italia Sparkle",
+   "asn": 6762,
+   "as_name": "SEABONE-NET",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "provider"
+  },
+  {
+   "label": "Tata Communications",
+   "asn": 6453,
+   "as_name": "AS6453",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "provider"
+  },
+  {
+   "label": "AT&T",
+   "asn": 7018,
+   "as_name": "ATT-INTERNET4",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Verizon",
+   "asn": 701,
+   "as_name": "UUNET",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Deutsche Telekom",
+   "asn": 3320,
+   "as_name": "DTAG",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Orange",
+   "asn": 5511,
+   "as_name": "Opentransit",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Telefonica",
+   "asn": 12956,
+   "as_name": "TELXIUS",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "provider"
+  },
+  {
+   "label": "Telstra",
+   "asn": 4637,
+   "as_name": "ASN-TELSTRA-GLOBAL",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "China Telecom",
+   "asn": 4134,
+   "as_name": "CHINANET-BACKBONE",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 82,
+   "example_path": [
+    15169,
+    3356,
+    4134
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "China Unicom",
+   "asn": 4837,
+   "as_name": "CHINA169-Backbone",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 57,
+   "example_path": [
+    15169,
+    3356,
+    4837
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "China Mobile",
+   "asn": 9808,
+   "as_name": "CHINAMOBILE-CN",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 1,
+   "example_path": [
+    15169,
+    58453,
+    9808
+   ],
+   "example_via_name": "CMI-INT-HK"
+  },
+  {
+   "label": "Chunghwa Telecom (HiNet)",
+   "asn": 3462,
+   "as_name": "HINET",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 125,
+   "example_path": [
+    15169,
+    3356,
+    3462
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "KDDI",
+   "asn": 2516,
+   "as_name": "KDDI",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Korea Telecom",
+   "asn": 4766,
+   "as_name": "KIXS-AS-KR",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 54,
+   "example_path": [
+    15169,
+    3356,
+    4766
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Bharti Airtel",
+   "asn": 9498,
+   "as_name": "BBIL-AP",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 202,
+   "example_path": [
+    15169,
+    3356,
+    9498
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Reliance Jio",
+   "asn": 55836,
+   "as_name": "RELIANCEJIO-IN",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 2,
+   "example_path": [
+    15169,
+    19527,
+    55836
+   ],
+   "example_via_name": "GOOGLE-2"
+  },
+  {
+   "label": "Comcast",
+   "asn": 7922,
+   "as_name": "COMCAST-7922",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Charter",
+   "asn": 20115,
+   "as_name": "CHARTER-20115",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 40,
+   "example_path": [
+    15169,
+    3356,
+    20115
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Liberty Global",
+   "asn": 6830,
+   "as_name": "LibertyGlobal",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Telstra",
+   "asn": 1221,
+   "as_name": "ASN-TELSTRA",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 14,
+   "example_path": [
+    15169,
+    3356,
+    1221
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Colt",
+   "asn": 8220,
+   "as_name": "COLT",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "RETN",
+   "asn": 9002,
+   "as_name": "RETN-AS",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "SEACOM",
+   "asn": 37100,
+   "as_name": "SEACOM-AS",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "Vodacom",
+   "asn": 36994,
+   "as_name": "Vodacom-VB",
+   "hops_from_as15169": 1,
+   "relationship_of_neighbour": "peer"
+  },
+  {
+   "label": "MTN",
+   "asn": 16637,
+   "as_name": "MTNNS-AS",
+   "hops_from_as15169": 2,
+   "two_hop_paths": 136,
+   "example_path": [
+    15169,
+    3356,
+    16637
+   ],
+   "example_via_name": "LEVEL3"
+  },
+  {
+   "label": "Claro Brasil",
+   "asn": 28573,
+   "as_name": null,
+   "hops_from_as15169": 2,
+   "two_hop_paths": 18,
+   "example_path": [
+    15169,
+    7195,
+    28573
+   ],
+   "example_via_name": null
+  },
+  {
+   "label": "Telmex (Uninet)",
+   "asn": 8151,
+   "as_name": null,
+   "hops_from_as15169": 2,
+   "two_hop_paths": 14,
+   "example_path": [
+    15169,
+    3356,
+    8151
+   ],
+   "example_via_name": "LEVEL3"
+  }
+ ]
+}

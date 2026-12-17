@@ -24,7 +24,7 @@
 		"title": "Handbook for the collection of administrative data on telecommunications/ICT, 2026 edition",
 		"publisher": "International Telecommunication Union (ITU)",
 		"url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-HCADTI-2026-PDF-E.pdf",
-		"published": "2026-12-16",
+		"published": "2026",
 		"retrieved": "2026-12-16"
 	},
 	"seagate-barracuda-datasheet-ds2131-2": {
@@ -46,27 +46,6 @@
 		"publisher": "Serial ATA International Organization",
 		"url": "https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf",
 		"published": "2009-06-02",
-		"retrieved": "2026-12-16"
-	},
-	"kingston-dtx-datasheet": {
-		"title": "DataTraveler Exodia USB Flash Drive data sheet (DTX), MKD-07282025",
-		"publisher": "Kingston Technology",
-		"url": "https://www.kingston.com/datasheets/DTX_en.pdf",
-		"published": "2026-02-11",
-		"retrieved": "2026-12-16"
-	},
-	"kingston-flash-memory-guide": {
-		"title": "Flash Memory Guide, MKF-283.3US",
-		"publisher": "Kingston Technology",
-		"url": "https://media.kingston.com/pdfs/MKF-283.3-Flash-Memory-Guide_US.pdf",
-		"published": "2024-08-21",
-		"retrieved": "2026-12-16"
-	},
-	"usb-3-1-legacy-cable-connector-rev-1-0": {
-		"title": "USB 3.1 Legacy Cable and Connector Specification, Revision 1.0, with ECN for Figure 5-4",
-		"publisher": "USB 3.0 Promoter Group / USB-IF",
-		"url": "https://www.usb.org/document-library/usb-31-legacy-cable-and-connector-revision-10",
-		"published": "2017-09-22",
 		"retrieved": "2026-12-16"
 	},
 	"cdc-nchs-body-measurements": {
@@ -129,7 +108,7 @@
 		"title": "Moon Fact Sheet",
 		"publisher": "NASA NSSDCA",
 		"url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
-		"published": null,
+		"published": "2024-01-11",
 		"retrieved": "2026-12-16"
 	},
 	"nasa-space-place-moon-distance": {
@@ -143,7 +122,7 @@
 		"title": "Types of orbits",
 		"publisher": "European Space Agency",
 		"url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
-		"published": null,
+		"published": "2020-03-30",
 		"retrieved": "2026-12-16"
 	},
 	"space-com-starlink-lowering": {
@@ -944,6 +923,13 @@
 		"published": "2009",
 		"retrieved": "2026-12-16"
 	},
+	"icpc-unep-2009-fig25": {
+		"title": "Submarine Cables and the Oceans: Connecting the World, figure 2.5, Representative repeaters from different manufacturers",
+		"publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
+		"url": "https://www.iscpc.org/documents/?id=132",
+		"published": "2009",
+		"retrieved": "2026-12-16"
+	},
 	"icpc-unep-2009-text": {
 		"title": "Submarine Cables and the Oceans: Connecting the World",
 		"publisher": "International Cable Protection Committee (ICPC), UNEP and UNEP-WCMC",
@@ -999,6 +985,13 @@
 		"url": "https://en.wikipedia.org/wiki/Submarine_communications_cable",
 		"published": "2026-12-16",
 		"retrieved": "2026-12-16"
+	},
+	"wikipedia-wdm": {
+		"title": "Wavelength-division multiplexing",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Wavelength-division_multiplexing",
+		"published": "2026-11-28",
+		"retrieved": "2026-12-17"
 	},
 	"tricoflex-tricogreen": {
 		"title": "TRICOGREEN watering hose, data sheet",
@@ -1552,5 +1545,971 @@
 		"url": "https://docs.fcc.gov/public/attachments/DA-21-1128A1.pdf",
 		"published": "2021-09-10",
 		"retrieved": "2026-12-16"
+	},
+	"celestrak-gp-active-2026-12-16": {
+		"title": "NORAD GP Element Sets, Current Data: Active Satellites (CSV)",
+		"publisher": "CelesTrak (T.S. Kelso), from data of the US Space Force",
+		"url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv",
+		"published": "2026-12-16, 14:13 UTC",
+		"retrieved": "2026-12-16"
+	},
+	"celestrak-satcat-status": {
+		"title": "SATCAT Operational Status",
+		"publisher": "CelesTrak (T.S. Kelso)",
+		"url": "https://celestrak.org/satcat/status.php",
+		"published": "2026-10-12",
+		"retrieved": "2026-12-16"
+	},
+	"space-track-redistribution": {
+		"title": "Space-Track.org documentation: Redistribution of Basic SSA Information; User Agreement",
+		"publisher": "US Space Command / US Space Force",
+		"url": "https://www.space-track.org/documentation",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"gcat-2026-12-15": {
+		"title": "General Catalog of Artificial Space Objects, release 1.8.9: active, currentcat, psatcat, psatcat100k, orgs",
+		"publisher": "Jonathan C. McDowell",
+		"url": "https://planet4589.org/space/gcat/",
+		"published": "2026-12-15",
+		"retrieved": "2026-12-16"
+	},
+	"vallado-2006": {
+		"title": "Revisiting Spacetrack Report #3 (AIAA 2006-6753, Rev 3)",
+		"publisher": "Vallado, Crawford, Hujsak, Kelso; AIAA/AAS",
+		"url": "https://celestrak.org/publications/AIAA/2006-6753/",
+		"published": "2006",
+		"retrieved": "2026-12-16"
+	},
+	"python-sgp4": {
+		"title": "sgp4 2.27",
+		"publisher": "Brandon Rhodes; David Vallado's C++ code",
+		"url": "https://pypi.org/project/sgp4/",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"esa-environment-statistics-2026-11": {
+		"title": "Space Environment Statistics",
+		"publisher": "European Space Agency, Space Debris Office",
+		"url": "https://sdup.esoc.esa.int/discosweb/statistics/",
+		"published": "2026-11-17",
+		"retrieved": "2026-12-16"
+	},
+	"wikipedia-satellite-internet-constellation": {
+		"title": "Satellite internet constellation",
+		"publisher": "Wikipedia",
+		"url": "https://en.wikipedia.org/wiki/Satellite_internet_constellation",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"fcc-21-48": {
+		"title": "Order and Authorization FCC 21-48 (third modification)",
+		"publisher": "US Federal Communications Commission",
+		"url": "https://docs.fcc.gov/public/attachments/FCC-21-48A1.pdf",
+		"published": "2021-04-27",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-26-36": {
+		"title": "Order DA 26-36",
+		"publisher": "US Federal Communications Commission, Space Bureau",
+		"url": "https://docs.fcc.gov/public/attachments/DA-26-36A1.pdf",
+		"published": "2026-01-09",
+		"retrieved": "2026-12-16"
+	},
+	"cfr-47-2-1": {
+		"title": "47 CFR 2.1, Terms and definitions (with the definitions of the ITU Radio Regulations)",
+		"publisher": "US Federal Communications Commission; text at the Legal Information Institute, Cornell",
+		"url": "https://www.law.cornell.edu/cfr/text/47/2.1",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"gps-gov-space-segment": {
+		"title": "Space Segment",
+		"publisher": "GPS.gov, US government",
+		"url": "https://www.gps.gov/space-segment",
+		"published": null,
+		"retrieved": "2026-12-16"
+	},
+	"nasa-iss-reference": {
+		"title": "International Space Station",
+		"publisher": "NASA",
+		"url": "https://www.nasa.gov/reference/international-space-station/",
+		"published": "2025-11-27",
+		"retrieved": "2026-12-16"
+	},
+	"hyg-database": {
+		"title": "HYG (Hipparcos, Yale, Gliese) stellar database, version 4.4",
+		"publisher": "David Nash (astronexus)",
+		"url": "https://codeberg.org/astronexus/hyg",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"jpl-horizons": {
+		"title": "Horizons System, manual, version 4.98e",
+		"publisher": "Jet Propulsion Laboratory, Solar System Dynamics Group (J. D. Giorgini)",
+		"url": "https://ssd.jpl.nasa.gov/horizons/manual.html",
+		"published": "2026-08-25",
+		"retrieved": "2026-12-17"
+	},
+	"celestrak-copy-2026-12-16": {
+		"title": "Active satellites, the groups oneweb, kuiper, qianfan and hulianwang, and the satellite catalogue (SATCAT)",
+		"publisher": "CelesTrak (T. S. Kelso)",
+		"url": "https://celestrak.org/NORAD/elements/",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"mcdowell-starlink-2026-12-14": {
+		"title": "Starlink: statistics of the constellation",
+		"publisher": "Jonathan McDowell, Jonathan's Space Pages",
+		"url": "https://planet4589.org/space/con/star/stats.html",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"mcdowell-oneweb-2026-12-14": {
+		"title": "OneWeb: statistics of the constellation",
+		"publisher": "Jonathan McDowell, Jonathan's Space Pages",
+		"url": "https://planet4589.org/space/con/ow/stats.html",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"mcdowell-leo-2026-12-14": {
+		"title": "Amazon Leo: statistics of the constellation",
+		"publisher": "Jonathan McDowell, Jonathan's Space Pages",
+		"url": "https://planet4589.org/space/con/kp/stats.html",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"mcdowell-qianfan-2026-12-14": {
+		"title": "Qianfan: statistics of the constellation",
+		"publisher": "Jonathan McDowell, Jonathan's Space Pages",
+		"url": "https://planet4589.org/space/con/qf/stats.html",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"mcdowell-guowang-2026-12-14": {
+		"title": "Xingwang (Guowang): statistics of the constellation",
+		"publisher": "Jonathan McDowell, Jonathan's Space Pages",
+		"url": "https://planet4589.org/space/con/xw/stats.html",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"spacex-10q-2026q3": {
+		"title": "Form 10-Q for the quarter ended 30 September 2026",
+		"publisher": "Space Exploration Technologies Corp., filed with the SEC",
+		"url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+		"published": "2026-10-22",
+		"retrieved": "2026-12-16"
+	},
+	"eutelsat-renewal-2026-12-07": {
+		"title": "Eutelsat successfully launches 32 new satellites, opening a new chapter for its global connectivity network",
+		"publisher": "Eutelsat",
+		"url": "https://www.eutelsat.com/media-press/media-centre/news/eutelsat-successfully-launches-32-new-satellites-opening-a-new",
+		"published": "2026-12-07",
+		"retrieved": "2026-12-16"
+	},
+	"oneweb-bmw-2020": {
+		"title": "Low Earth Orbit Satellites Provide Continuous Enterprise Data Connectivity",
+		"publisher": "Authors from OneWeb and BMW, arXiv 2007.12748",
+		"url": "https://arxiv.org/abs/2007.12748",
+		"published": "2020-07-24",
+		"retrieved": "2026-12-17"
+	},
+	"amazon-oisl-2023-12-14": {
+		"title": "Amazon's Project Kuiper completes successful test of space lasers",
+		"publisher": "Amazon",
+		"url": "https://www.aboutamazon.com/news/innovation-at-amazon/amazon-project-kuiper-oisl-space-laser-december-2023-update",
+		"published": "2023-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"amazon-leo-uzbekistan-2026-09-22": {
+		"title": "Amazon Leo and Uztelecom to power satellite internet in Uzbekistan",
+		"publisher": "Amazon",
+		"url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-uzbekistan",
+		"published": "2026-09-22",
+		"retrieved": "2026-12-16"
+	},
+	"amazon-leo-blue-origin-2026-12-03": {
+		"title": "Amazon and Blue Origin sign 120-launch contract to deploy more than 5,000 next-generation Leo satellites",
+		"publisher": "Amazon",
+		"url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal",
+		"published": "2026-12-03",
+		"retrieved": "2026-12-16"
+	},
+	"ars-fcc-waiver-2026-06-08": {
+		"title": "FCC lifts looming deadline for Amazon Leo satellite broadband constellation",
+		"publisher": "Ars Technica",
+		"url": "https://arstechnica.com/space/2026/06/fcc-lifts-looming-deadline-for-amazon-leo-satellite-broadband-constellation/",
+		"published": "2026-06-08",
+		"retrieved": "2026-12-16"
+	},
+	"cnbc-leo-4500-2026-02-10": {
+		"title": "Amazon gets FCC approval to launch 4,500 Leo internet satellites",
+		"publisher": "CNBC",
+		"url": "https://www.cnbc.com/2026/02/10/amazon-gets-fcc-approval-to-launch-4500-leo-internet-satellites.html",
+		"published": "2026-02-10",
+		"retrieved": "2026-12-16"
+	},
+	"spacenews-qianfan-2024-08-06": {
+		"title": "China launches first satellites for Thousand Sails megaconstellation",
+		"publisher": "SpaceNews",
+		"url": "https://spacenews.com/china-launches-first-satellites-for-thousand-sails-megaconstellation/",
+		"published": "2024-08-06",
+		"retrieved": "2026-12-17"
+	},
+	"xinhua-telebras-2024-11-21": {
+		"title": "中企将为巴西提供低轨卫星服务 (a Chinese company will offer satellite service in Brazil)",
+		"publisher": "Global Times, on the site of Xinhua",
+		"url": "http://www.news.cn/milpro/20241121/9354c069438844569e7845bd0b946f72/c.html",
+		"published": "2024-11-21",
+		"retrieved": "2026-12-17"
+	},
+	"spacenews-guowang-2021": {
+		"title": "China is developing plans for a 13,000-satellite communications megaconstellation",
+		"publisher": "SpaceNews",
+		"url": "https://spacenews.com/china-is-developing-plans-for-a-13000-satellite-communications-megaconstellation/",
+		"published": "2021-04-21",
+		"retrieved": "2026-12-17"
+	},
+	"ars-guowang-2025-08-20": {
+		"title": "China's Guowang megaconstellation is more than another version of Starlink",
+		"publisher": "Ars Technica",
+		"url": "https://arstechnica.com/space/2025/08/china-may-have-taken-an-early-lead-in-the-race-for-a-military-megaconstellation/",
+		"published": "2025-08-20",
+		"retrieved": "2026-12-16"
+	},
+	"cht-oneweb-2023-11-22": {
+		"title": "Chunghwa Telecom selects Eutelsat OneWeb for low Earth orbit satellite services",
+		"publisher": "Announcement of both companies, printed by Cyprus Shipping News",
+		"url": "https://cyprusshippingnews.com/2023/11/22/chunghwa-telecom-selects-eutelsat-oneweb-for-low-earth-orbit-leo-satellite-services/",
+		"published": "2023-11-22",
+		"retrieved": "2026-12-17"
+	},
+	"tvbs-oneweb-licence-2025-06": {
+		"title": "Taiwan firm gains approval for low-Earth-orbit satellite ops",
+		"publisher": "TVBS World Taiwan",
+		"url": "https://t.media/2891162",
+		"published": "2025-06-04",
+		"retrieved": "2026-12-17"
+	},
+	"cht-annual-report-2025-satellite": {
+		"title": "Annual report 2025 (English)",
+		"publisher": "Chunghwa Telecom",
+		"url": "https://www.cht.com.tw/home/cht/-/media/web/pdf/investors/annual-report/2025/2025_annual-report_en_v2.pdf?sc_lang=zh-tw",
+		"published": "2026",
+		"retrieved": "2026-12-17"
+	},
+	"starlink-map-2026-12-17": {
+		"title": "Starlink availability map",
+		"publisher": "SpaceX",
+		"url": "https://starlink.com/map",
+		"published": "2026-12-17",
+		"retrieved": "2026-12-17"
+	},
+	"meinrath-2025": {
+		"title": "Starlink Capacity Analysis, working paper v0.2",
+		"publisher": "X-Lab, Penn State (S. Meinrath, K. Grindal, G. Fishbine, N. DeGidio); listed by the Benton Institute",
+		"url": "https://thexlab.org/wp-content/uploads/2025/07/Starlink_Analysis_Working_Paper_v0.2.pdf",
+		"published": "2025-07-21",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-26-26": {
+		"title": "Report and Order FCC 26-26: Modernizing Spectrum Sharing for Satellite Broadband",
+		"publisher": "US Federal Communications Commission",
+		"url": "https://docs.fcc.gov/public/attachments/FCC-26-26A1.txt",
+		"published": "2026-05-01",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-24-27": {
+		"title": "2024 Section 706 Report, FCC 24-27",
+		"publisher": "US Federal Communications Commission",
+		"url": "https://docs.fcc.gov/public/attachments/FCC-24-27A1.txt",
+		"published": "2024-03-18",
+		"retrieved": "2026-12-16"
+	},
+	"spacex-fcc-2022-10": {
+		"title": "Letter to the FCC with the sizes of the second-generation satellites (files SAT-LOA-20200526-00055 and SAT-AMD-20210818-00105), Exhibit B",
+		"publisher": "SpaceX; copy hosted by Jonathan McDowell",
+		"url": "https://planet4589.org/sci/starsim/papers/StarGen2.pdf",
+		"published": "2022-10-04",
+		"retrieved": "2026-12-16"
+	},
+	"starlink-technology": {
+		"title": "Technology",
+		"publisher": "Starlink (SpaceX)",
+		"url": "https://starlink.com/technology",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"heo-v2mini-2023": {
+		"title": "New image is our first look at SpaceX's \"Mini\" Starlink in orbit (picture by HEO Robotics)",
+		"publisher": "Gizmodo; picture HEO Robotics",
+		"url": "https://gizmodo.com/new-image-first-look-spacex-mini-starlink-orbit-1850209123",
+		"published": "2023-03-09",
+		"retrieved": "2026-12-17"
+	},
+	"ieee-spectrum-2025": {
+		"title": "China Pioneers High-Speed Laser Links in Orbit",
+		"publisher": "IEEE Spectrum",
+		"url": "https://spectrum.ieee.org/satellite-internet-china-crosslink",
+		"published": "2025-05-12",
+		"retrieved": "2026-12-17"
+	},
+	"nasa-mascot-2021": {
+		"title": "Demonstration of a modular, scalable, laser communication terminal for manned spaceflight missions",
+		"publisher": "S. R. Gillmer and others, MIT Lincoln Laboratory; NASA NTRS 20210017961",
+		"url": "https://ntrs.nasa.gov/citations/20210017961",
+		"published": "2021",
+		"retrieved": "2026-12-17"
+	},
+	"carrasco-casado-2020": {
+		"title": "Free-space optical links for space communication networks",
+		"publisher": "A. Carrasco-Casado and R. Mata-Calvo, arXiv:2012.13166",
+		"url": "https://arxiv.org/abs/2012.13166",
+		"published": "2020-12",
+		"retrieved": "2026-12-17"
+	},
+	"eoportal-iridium-next": {
+		"title": "Iridium NEXT",
+		"publisher": "eoPortal (ESA)",
+		"url": "https://www.eoportal.org/satellite-missions/iridium-next",
+		"published": "2026-09-14",
+		"retrieved": "2026-12-16"
+	},
+	"esa-edrs": {
+		"title": "European Data Relay System: overview",
+		"publisher": "European Space Agency",
+		"url": "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/EDRS/Overview",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"handley-2018": {
+		"title": "Delay is Not an Option: Low Latency Routing in Space",
+		"publisher": "ACM HotNets 2018; Mark Handley, University College London",
+		"url": "https://discovery.ucl.ac.uk/id/eprint/10062262/",
+		"published": "2018-11-15",
+		"retrieved": "2026-12-16"
+	},
+	"mohan-2024-reunion": {
+		"title": "A Multifaceted Look at Starlink Performance",
+		"publisher": "ACM Web Conference 2024; Nitinder Mohan and others",
+		"url": "https://arxiv.org/abs/2310.09242",
+		"published": "2024-02-22",
+		"retrieved": "2026-12-16"
+	},
+	"wondernetwork-taipei-los-angeles": {
+		"title": "Global Ping Statistics: Taipei and Los Angeles",
+		"publisher": "WonderNetwork",
+		"url": "https://wondernetwork.com/pings/Taipei/Los%20Angeles",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"cf-yir2026-ipv4-networks": {
+		"title": "Year in Review 2026, file ipv4-large-asn.json: the networks that together carry 50% of all 2026 IPv4 HTTP requests to Cloudflare",
+		"publisher": "Cloudflare Radar",
+		"url": "https://radar.cloudflare.com/year-in-review/2026/data/ipv4-large-asn.json",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-16"
+	},
+	"apnic-aspop-2026-12-14": {
+		"title": "Customer Populations (Est.) per Network",
+		"publisher": "APNIC Labs",
+		"url": "https://stats.labs.apnic.net/aspop/",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-16"
+	},
+	"apnic-method-2024": {
+		"title": "How we measure: ISP user counts",
+		"publisher": "APNIC",
+		"url": "https://blog.apnic.net/2024/11/11/how-we-measure-isp-user-counts/",
+		"published": "2024-11-11",
+		"retrieved": "2026-12-17"
+	},
+	"itu-aggregates-nov-2026-regions": {
+		"title": "Key ICT indicators for the world and special regions (workbook, version November 2026): Internet use by region, fixed-broadband subscriptions",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+		"published": "2026-11",
+		"retrieved": "2026-12-16"
+	},
+	"fcc-csr-2003": {
+		"title": "Section 43.82 Circuit Status Data, December 31, 2003 (DOC-255737A1), and news release (DOC-255739A1)",
+		"publisher": "Federal Communications Commission",
+		"url": "https://docs.fcc.gov/public/attachments/DOC-255737A1.pdf",
+		"published": "2004-12-23",
+		"retrieved": "2026-12-17"
+	},
+	"fcc-csr-2013": {
+		"title": "2013 Section 43.82 Circuit Status Data (DOC-334397A2)",
+		"publisher": "Federal Communications Commission",
+		"url": "https://docs.fcc.gov/public/attachments/DOC-334397A2.pdf",
+		"published": "2015-07-16",
+		"retrieved": "2026-12-17"
+	},
+	"fcc-capacity-2015": {
+		"title": "2015 U.S. International Circuit Capacity Report (DOC-346376A2)",
+		"publisher": "Federal Communications Commission",
+		"url": "https://docs.fcc.gov/public/attachments/DOC-346376A2.pdf",
+		"published": "2017-08-28",
+		"retrieved": "2026-12-17"
+	},
+	"geonames-cities500": {
+		"title": "GeoNames Gazetteer extract, cities500.zip: settlements with more than 500 people or seats of administration",
+		"publisher": "GeoNames",
+		"url": "https://download.geonames.org/export/dump/",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"worldbank-population": {
+		"title": "Population, total, indicator SP.POP.TOTL, World Development Indicators",
+		"publisher": "World Bank",
+		"url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=2000&date=2023:2026",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"worldbank-internet-users": {
+		"title": "Individuals using the Internet (% of population), indicator IT.NET.USER.ZS, World Development Indicators",
+		"publisher": "World Bank; original data: International Telecommunication Union (ITU)",
+		"url": "https://api.worldbank.org/v2/country/all/indicator/IT.NET.USER.ZS?format=json&per_page=20000&date=2000:2026",
+		"published": "2026-11-11",
+		"retrieved": "2026-12-17"
+	},
+	"hackaday-laser-2024": {
+		"title": "Starlink's Inter-Satellite Laser Links Are Setting New Record With 42 Million GB Per Day",
+		"publisher": "Hackaday, on a talk by Travis Brashears (SpaceX) at SPIE Photonics West, reported by PCMag",
+		"url": "https://hackaday.com/2024/02/05/starlinks-inter-satellite-laser-links-are-setting-new-record-with-42-million-gb-per-day/",
+		"published": "2024-02-05",
+		"retrieved": "2026-12-17"
+	},
+	"sandvine-gipr-2024-iot": {
+		"title": "The Global Internet Phenomena Report, March 2024: the rows IoT and Machine to Machine",
+		"publisher": "Sandvine (now AppLogic Networks)",
+		"url": "https://www.sandvine.com/hubfs/Sandvine_Redesign_2019/Downloads/2024/GIPR/GIPR%202024.pdf",
+		"published": "2024-03",
+		"retrieved": "2026-12-16"
+	},
+	"afrinic-delegated-extended-2026-12-16": {
+		"title": "delegated-afrinic-extended-latest (RIR statistics exchange format, extended)",
+		"publisher": "African Network Information Centre (AFRINIC)",
+		"url": "https://ftp.afrinic.net/pub/stats/afrinic/delegated-afrinic-extended-latest",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"afrinic-ipv4-exhaustion-page": {
+		"title": "AFRINIC IPv4 Exhaustion",
+		"publisher": "AFRINIC",
+		"url": "https://afrinic.net/exhaustion",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"apnic-2011-final-8": {
+		"title": "APNIC IPv4 Address Pool Reaches Final /8",
+		"publisher": "APNIC",
+		"url": "https://conference.apnic.net/news-archives/2011/final-8/",
+		"published": "2011-04-15",
+		"retrieved": "2026-12-17"
+	},
+	"apnic-delegated-extended-2026-12-16": {
+		"title": "delegated-apnic-extended-latest (RIR statistics exchange format, extended)",
+		"publisher": "Asia Pacific Network Information Centre (APNIC)",
+		"url": "https://ftp.apnic.net/stats/apnic/delegated-apnic-extended-latest",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"apnic-ipv6-method-2025": {
+		"title": "How we measure: IPv6",
+		"publisher": "APNIC Blog (Geoff Huston)",
+		"url": "https://blog.apnic.net/2025/11/14/how-we-measure-ipv6/",
+		"published": "2025-11-14",
+		"retrieved": "2026-12-17"
+	},
+	"apnic-labs-ipv6-2026-11-15": {
+		"title": "IPv6 Measurement Maps, IPv6 capable rate by economy, 30-day window to 15 November 2026",
+		"publisher": "APNIC Labs",
+		"url": "https://stats.labs.apnic.net/ipv6/?s=IPv6+Capable&d=15%2F11%2F2026&w=30&t=Auto",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"arin-2015-free-pool-zero": {
+		"title": "ARIN IPv4 Free Pool Reaches Zero",
+		"publisher": "ARIN",
+		"url": "https://www.arin.net/vault/announcements/20150924/",
+		"published": "2015-09-24",
+		"retrieved": "2026-12-17"
+	},
+	"arin-delegated-extended-2026-12-16": {
+		"title": "delegated-arin-extended-latest (RIR statistics exchange format, extended)",
+		"publisher": "American Registry for Internet Numbers (ARIN)",
+		"url": "https://ftp.arin.net/pub/stats/arin/delegated-arin-extended-latest",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"huston-ip-addresses-2025": {
+		"title": "IP addresses through 2025",
+		"publisher": "APNIC Blog (Geoff Huston)",
+		"url": "https://blog.apnic.net/2026/01/20/ip-addresses-through-2025/",
+		"published": "2026-01-20",
+		"retrieved": "2026-12-17"
+	},
+	"iana-ipv4-address-space": {
+		"title": "IANA IPv4 Address Space Registry",
+		"publisher": "Internet Assigned Numbers Authority (IANA)",
+		"url": "https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv",
+		"published": "2025-10-10",
+		"retrieved": "2026-12-17"
+	},
+	"iana-ipv4-special-registry": {
+		"title": "IANA IPv4 Special-Purpose Address Registry",
+		"publisher": "IANA",
+		"url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry-1.csv",
+		"published": "2026-12-08",
+		"retrieved": "2026-12-17"
+	},
+	"iana-ipv6-address-space": {
+		"title": "IANA Internet Protocol Version 6 Address Space; IPv6 Global Unicast Address Assignments; IPv6 Special-Purpose Address Registry",
+		"publisher": "IANA",
+		"url": "https://www.iana.org/assignments/ipv6-address-space/ipv6-address-space-1.csv",
+		"published": "2025-10-23",
+		"retrieved": "2026-12-17"
+	},
+	"lacnic-2014-last-10": {
+		"title": "LACNIC Enters IPv4 Exhaustion Phase",
+		"publisher": "NRO (announcement of LACNIC)",
+		"url": "https://www.nro.net/lacnic-enters-ipv4-exhaustion-phase",
+		"published": "2014-06-11",
+		"retrieved": "2026-12-17"
+	},
+	"lacnic-2020-last-block": {
+		"title": "IPv4 Exhaustion: LACNIC Has Assigned the Last Remaining Address Block",
+		"publisher": "LACNIC",
+		"url": "https://blog.lacnic.net/en/wp-json/wp/v2/posts/13745",
+		"published": "2020-08-28",
+		"retrieved": "2026-12-17"
+	},
+	"lacnic-delegated-extended-2026-12-16": {
+		"title": "delegated-lacnic-extended-latest (RIR statistics exchange format, extended)",
+		"publisher": "Latin American and Caribbean Internet Addresses Registry (LACNIC)",
+		"url": "https://ftp.lacnic.net/pub/stats/lacnic/delegated-lacnic-extended-latest",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"nro-2011-ipv4-free-pool-depleted": {
+		"title": "Free Pool of IPv4 Address Space Depleted",
+		"publisher": "NRO",
+		"url": "https://www.nro.net/ipv4-free-pool-depleted/",
+		"published": "2011-02-03",
+		"retrieved": "2026-12-17"
+	},
+	"ripencc-2012-last-8": {
+		"title": "RIPE NCC Begins to Allocate IPv4 Address Space From the Last /8",
+		"publisher": "RIPE NCC",
+		"url": "https://www.ripe.net/ripe/mail/archives/ncc-announce/2012-September/000615.html",
+		"published": "2012-09-14",
+		"retrieved": "2026-12-17"
+	},
+	"ripencc-2019-run-out": {
+		"title": "The RIPE NCC has run out of IPv4 Addresses",
+		"publisher": "RIPE NCC",
+		"url": "https://www.ripe.net/ripe/mail/archives/ncc-announce/2019-November/001380.html",
+		"published": "2019-11-25",
+		"retrieved": "2026-12-17"
+	},
+	"ripencc-delegated-extended-2026-12-16": {
+		"title": "delegated-ripencc-extended-latest (RIR statistics exchange format, extended)",
+		"publisher": "RIPE NCC",
+		"url": "https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-extended-latest",
+		"published": "2026-12-16",
+		"retrieved": "2026-12-17"
+	},
+	"rir-rdap-2026-12-17": {
+		"title": "RDAP lookups of IPv4 networks at ARIN, RIPE NCC, APNIC and LACNIC (no account)",
+		"publisher": "ARIN; RIPE NCC; APNIC; LACNIC",
+		"url": "https://rdap.arin.net/registry/ip/17.0.0.0/8",
+		"published": "2026-12-17",
+		"retrieved": "2026-12-17"
+	},
+	"rir-transfer-logs-2026-12-17": {
+		"title": "IPv4 transfer logs of ARIN and the RIPE NCC (transfers_latest.json); APNIC transfer-apnic-latest",
+		"publisher": "ARIN; RIPE NCC; APNIC",
+		"url": "https://ftp.arin.net/pub/stats/arin/transfers/transfers_latest.json",
+		"published": "2026-12-17",
+		"retrieved": "2026-12-17"
+	},
+	"un-wpp-2024-countries": {
+		"title": "World Population Prospects 2024, demographic indicators, medium variant: total population of every country or area",
+		"publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+		"url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+		"published": "2024-07",
+		"retrieved": "2026-12-17"
+	},
+	"apnic-labs-ipv6-2026-12-15": {
+		"title": "IPv6 Measurement Maps, 30-day window to 15 December 2026 (default page)",
+		"publisher": "APNIC Labs",
+		"url": "https://stats.labs.apnic.net/ipv6",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"natural-earth-admin0-50m": {
+		"title": "Natural Earth 1:50m Cultural Vectors, Admin 0 – Countries (GeoJSON)",
+		"publisher": "Natural Earth (repository nvkelso/natural-earth-vector)",
+		"url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"owid-internet-share": {
+		"title": "Share of the population using the Internet (grapher CSV and metadata)",
+		"publisher": "Our World in Data; original data ITU via World Bank WDI",
+		"url": "https://ourworldindata.org/grapher/share-of-individuals-using-the-internet.csv?v=1&csvType=full&useColumnShortNames=true",
+		"published": "2026-07-27",
+		"retrieved": "2026-12-17"
+	},
+	"moda-digital-access-2025": {
+		"title": "114年數位近用調查報告及摘要 (Digital access survey 2025: report and summary)",
+		"publisher": "Ministry of Digital Affairs (MODA), Taiwan",
+		"url": "https://moda.gov.tw/digital-affairs/digital-service/dv-survey/18672",
+		"published": "2026-01-13",
+		"retrieved": "2026-12-17"
+	},
+	"wb-ddh-itu-datahub": {
+		"title": "ITU Data Hub (World Bank Data Catalog dataset 0067055), resource ITU_DH.csv",
+		"publisher": "World Bank Data Catalog; data of the International Telecommunication Union",
+		"url": "https://datacatalogfiles.worldbank.org/ddh-published/0067055/DR0095956/ITU_DH.csv",
+		"published": "2026-03-14",
+		"retrieved": "2026-12-17"
+	},
+	"ookla-open-data-2026q3-fixed": {
+		"title": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps: fixed tiles, 2026 Q3 (shapefile)",
+		"publisher": "Ookla, LLC, on the Registry of Open Data on AWS",
+		"url": "https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.zip",
+		"published": "2026-10-09",
+		"retrieved": "2026-12-17"
+	},
+	"itu-ipb-2025-baskets": {
+		"title": "ITU ICT Price Baskets 2025: basket prices and additional information (ITU_ICTPriceBaskets_Allowance_2025.xlsx, v1.0)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/ICT_Prices/ITU_ICTPriceBaskets_Allowance_2025.xlsx",
+		"published": "2025-11-26",
+		"retrieved": "2026-12-17"
+	},
+	"itu-ipb-manual-2025": {
+		"title": "ICT Price Basket Manual 2025: Methodology for the compilation of internationally comparable ICT service price statistics based on retail price data",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/ICT_Prices/ITU_IPBQManual_2025.pdf",
+		"published": "2025-01",
+		"retrieved": "2026-12-17"
+	},
+	"twn-cht-prepaid-recharge-2026-12-17": {
+		"title": "如意卡 儲值/加購上網方案 (prepaid recharge and data packs)",
+		"publisher": "Chunghwa Telecom",
+		"url": "https://www.cht.com.tw/home/campaign/prepaidcard/recharge",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"jpn-ahamo-plan-2026-12-17": {
+		"title": "ahamo 料金・データ量",
+		"publisher": "NTT Docomo",
+		"url": "https://ahamo.com/plan/",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"sgp-singtel-hi-2026-12-17": {
+		"title": "hi! by Singtel prepaid plans",
+		"publisher": "Singtel",
+		"url": "https://www.singtel.com/personal/products-services/mobile/hi",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"ind-jio-prepaid-list-2026-12-17": {
+		"title": "Jio prepaid plans list",
+		"publisher": "Reliance Jio",
+		"url": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"tha-true-package-2026-12-17": {
+		"title": "True package catalogue, prepaid list (แพ็กเกจเติมเงิน)",
+		"publisher": "True Corporation",
+		"url": "https://package.true.th/th",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"zaf-vodacom-prepaid-data-2026-12-17": {
+		"title": "Vodacom prepaid data bundles",
+		"publisher": "Vodacom",
+		"url": "https://www.vodacom.co.za/vodacom/shopping/data/prepaid-data",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"deu-o2-prepaid-pricelist-2026-07": {
+		"title": "Preisliste Mobilfunk Prepaid, Aktuelles Portfolio (Stand: Juli 2026)",
+		"publisher": "Telefónica Germany (O2)",
+		"url": "https://www.o2online.de/content/dam/o2/documents/preislisten/o2-prepaid-preisliste-mobilfunk.pdf",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"mex-movistar-recarga-2026-12-17": {
+		"title": "Recarga Movistar",
+		"publisher": "Movistar México (Telefónica)",
+		"url": "https://www.movistar.com.mx/recarga-movistar",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"bra-claro-prezao-2026-12-17": {
+		"title": "Claro Pré Prezão",
+		"publisher": "Claro Brasil",
+		"url": "https://www.claro.com.br/celular/planos-pre/prezao",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"usa-verizon-prepaid-plans-2026-12-17": {
+		"title": "Verizon Prepaid phone plans",
+		"publisher": "Verizon",
+		"url": "https://www.verizon.com/prepaid/plans/phone-plans/",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"fed-h10-2026-12-14": {
+		"title": "Foreign Exchange Rates - H.10 Weekly, release of December 14, 2026",
+		"publisher": "Board of Governors of the Federal Reserve System",
+		"url": "https://www.federalreserve.gov/releases/h10/current/",
+		"published": "2026-12-14",
+		"retrieved": "2026-12-17"
+	},
+	"itu-ipb-2008-2025": {
+		"title": "ITU ICT Price Baskets, historical data series, Dec 2025 release (ITU_ICTPriceBaskets_2008-2025.xlsx)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/ICT_Prices/ITU_ICTPriceBaskets_2008-2025.xlsx",
+		"published": "2025-12-02",
+		"retrieved": "2026-12-17"
+	},
+	"itu-ff2026-affordability": {
+		"title": "Measuring digital development: Facts and Figures 2026 (PDF): Affordability of ICT services",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+		"published": "2026-11-03",
+		"retrieved": "2026-12-17"
+	},
+	"broadband-commission-target-2": {
+		"title": "Broadband Commission advocacy targets: Make broadband affordable (Target 2)",
+		"publisher": "Broadband Commission for Sustainable Development (ITU, UNESCO)",
+		"url": "https://www.broadbandcommission.org/advocacy-targets/",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"ilostat-ear-ehrm-2026-12": {
+		"title": "Median hourly earnings of employees by sex (local currency), EAR_EHRM_SEX_NB_A",
+		"publisher": "International Labour Organization (ILO), ILOSTAT",
+		"url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EHRM_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+		"published": "2026-11-29",
+		"retrieved": "2026-12-17"
+	},
+	"worldbank-income-fy2027": {
+		"title": "World Bank country list with income level (API v2, /country)",
+		"publisher": "World Bank",
+		"url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"worldbank-gni-atlas-2025": {
+		"title": "GNI per capita, Atlas method (current US$), NY.GNP.PCAP.CD, World Development Indicators (API)",
+		"publisher": "World Bank",
+		"url": "https://api.worldbank.org/v2/country/all/indicator/NY.GNP.PCAP.CD?format=json&per_page=20000&date=2022:2025",
+		"published": "2026-11-11",
+		"retrieved": "2026-12-17"
+	},
+	"ilostat-emp-ste-2026-12": {
+		"title": "Employment by sex and status in employment (thousands), EMP_TEMP_SEX_STE_NB_A",
+		"publisher": "International Labour Organization (ILO), ILOSTAT",
+		"url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_STE_NB_A&format=.csv&timefrom=2018&sex=SEX_T&type=code",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"ilostat-ear-ehra-2026-12": {
+		"title": "Average hourly earnings of employees by sex (local currency), EAR_EHRA_SEX_NB_A",
+		"publisher": "International Labour Organization (ILO), ILOSTAT",
+		"url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EHRA_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+		"published": "2026-11-29",
+		"retrieved": "2026-12-17"
+	},
+	"ilostat-how-xees-2026-12": {
+		"title": "Average weekly hours actually worked per employee by sex, HOW_XEES_SEX_NB_A",
+		"publisher": "International Labour Organization (ILO), ILOSTAT",
+		"url": "https://rplumber.ilo.org/data/indicator/?id=HOW_XEES_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+		"published": "2026-11-29",
+		"retrieved": "2026-12-17"
+	},
+	"ilostat-ear-emtm-2026-12": {
+		"title": "Median monthly earnings of employees by sex (local currency), EAR_EMTM_SEX_NB_A",
+		"publisher": "International Labour Organization (ILO), ILOSTAT",
+		"url": "https://rplumber.ilo.org/data/indicator/?id=EAR_EMTM_SEX_NB_A&format=.csv&timefrom=2018&type=code",
+		"published": "2026-11-29",
+		"retrieved": "2026-12-17"
+	},
+	"itu-aggregates-nov-2026-coverage": {
+		"title": "Key ICT indicators for the world and special regions (workbook, version November 2026): mobile network coverage, Internet use and phone ownership, total and by urban/rural area",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/en/ITU-D/Statistics/Documents/facts/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2026.xlsx",
+		"published": "2026-11",
+		"retrieved": "2026-12-16"
+	},
+	"itu-ff2026-coverage": {
+		"title": "Measuring digital development: Facts and Figures 2026 (PDF): Mobile network coverage; coverage in urban and rural areas; methodology",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/dms_pub/itu-d/opb/ind/D-IND-ICT_MDD-2026-2-PDF-E.pdf",
+		"published": "2026-11-03",
+		"retrieved": "2026-12-16"
+	},
+	"gsma-somic-2026": {
+		"title": "The State of Mobile Internet Connectivity 2026 (report landing page)",
+		"publisher": "GSMA Intelligence",
+		"url": "https://www.gsmaintelligence.com/research/the-state-of-mobile-internet-connectivity-2026",
+		"published": "2026-09",
+		"retrieved": "2026-12-17"
+	},
+	"gsma-somic-2026-developingtelecoms": {
+		"title": "GSMA warns rising smartphone costs could widen global AI divide",
+		"publisher": "Developing Telecoms (reporting GSMA's State of Mobile Internet Connectivity 2026)",
+		"url": "https://developingtelecoms.com/telecom-technology/60-consumer-ecosystems/20831-gsma-warns-rising-smartphone-costs-could-widen-global-ai-divide.html",
+		"published": "2026-09-15",
+		"retrieved": "2026-12-17"
+	},
+	"gsma-somic-2026-techtrends": {
+		"title": "GSMA warns of AI divide as 3.4 billion remain offline",
+		"publisher": "TechTrends Kenya (reporting GSMA's State of Mobile Internet Connectivity 2026)",
+		"url": "https://techtrendske.co.ke/2026/09/17/gsma-warns-of-ai-divide-as-3-4-billion-remain-offline/",
+		"published": "2026-09-17",
+		"retrieved": "2026-12-17"
+	},
+	"tracking-sdg7-2026-seforall": {
+		"title": "Tracking SDG7: The road to 2030 runs through 22 countries",
+		"publisher": "Sustainable Energy for All (on Tracking SDG7: The Energy Progress Report 2026 of IEA, IRENA, UNSD, World Bank and WHO)",
+		"url": "https://www.seforall.org/news/tracking-sdg7-the-road-to-2030-runs-through-22-countries",
+		"published": "2026-07-08",
+		"retrieved": "2026-12-17"
+	},
+	"worldbank-pr-sdg7-2026": {
+		"title": "Press release on Tracking SDG 7: The Energy Progress Report 2026 ('accelerating universal energy access')",
+		"publisher": "World Bank",
+		"url": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access",
+		"published": "2026-06-16",
+		"retrieved": "2026-12-17"
+	},
+	"itu-gcr-2025-ch2": {
+		"title": "Global Connectivity Report 2025, Chapter 2: Assessing progress toward universal and meaningful connectivity (online chapter)",
+		"publisher": "International Telecommunication Union (ITU)",
+		"url": "https://www.itu.int/itu-d/reports/statistics/2025/11/17/gcr-2025-chapter-2",
+		"published": "2025-11-17",
+		"retrieved": "2026-12-17"
+	},
+	"unesco-literacy-2024": {
+		"title": "International Literacy Day (UNESCO page)",
+		"publisher": "UNESCO",
+		"url": "https://www.unesco.org/en/days/literacy",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"who-disability-2026": {
+		"title": "Disability (fact sheet)",
+		"publisher": "World Health Organization",
+		"url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+		"published": "2026-12-01",
+		"retrieved": "2026-12-17"
+	},
+	"arin-rdap-as15169": {
+		"title": "ARIN RDAP, autnum 15169",
+		"publisher": "American Registry for Internet Numbers (ARIN)",
+		"url": "https://rdap.arin.net/registry/autnum/15169",
+		"published": "2012-02-24",
+		"retrieved": "2026-12-17"
+	},
+	"google-peering-infrastructure": {
+		"title": "Google Edge Network: Infrastructure",
+		"publisher": "Google",
+		"url": "https://peering.google.com/#/infrastructure",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"peeringdb-net-433": {
+		"title": "PeeringDB API, net 433 (Google LLC) and nets of org 574",
+		"publisher": "PeeringDB",
+		"url": "https://www.peeringdb.com/api/net/433?depth=0",
+		"published": "2026-12-01",
+		"retrieved": "2026-12-17"
+	},
+	"google-peering-options": {
+		"title": "Google Edge Network: Peering",
+		"publisher": "Google",
+		"url": "https://peering.google.com/#/options/peering",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"routeviews-rib-route-views2-20261201": {
+		"title": "RouteViews route-views2 RIB, 2026-12-01 00:00 UTC (rib.20261201.0000.bz2)",
+		"publisher": "University of Oregon RouteViews",
+		"url": "https://archive.routeviews.org/route-views2/bgpdata/2026.12/RIBS/rib.20261201.0000.bz2",
+		"published": "2026-12-01",
+		"retrieved": "2026-12-17"
+	},
+	"natural-earth-countries": {
+		"title": "Natural Earth 1:10m, admin 0 countries",
+		"publisher": "Natural Earth",
+		"url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+		"published": null,
+		"retrieved": "2026-12-17"
+	},
+	"caida-public-aua": {
+		"title": "CAIDA Acceptable Use Agreement (AUA) for Publicly Accessible Datasets",
+		"publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+		"url": "https://www.caida.org/about/legal/aua/public_aua/",
+		"published": "2013-10-23",
+		"retrieved": "2026-12-17"
+	},
+	"caida-as-rel2-20261201": {
+		"title": "The CAIDA UCSD AS Relationships Dataset, serial-2, 2026-12-01 (file 20261201.as-rel2.txt.bz2)",
+		"publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+		"url": "https://publicdata.caida.org/datasets/as-relationships/serial-2/20261201.as-rel2.txt.bz2",
+		"published": "2026-12-05",
+		"retrieved": "2026-12-17"
+	},
+	"caida-ppdc-20261201": {
+		"title": "The CAIDA UCSD AS Relationships Dataset, serial-1, provider-peer observed customer cones, 2026-12-01 (20261201.ppdc-ases.txt.bz2)",
+		"publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+		"url": "https://publicdata.caida.org/datasets/as-relationships/serial-1/20261201.ppdc-ases.txt.bz2",
+		"published": "2026-12-05",
+		"retrieved": "2026-12-17"
+	},
+	"caida-as2org-20261201": {
+		"title": "The CAIDA UCSD AS Organizations Dataset, 2026-12-01 (20261201.as-org2info.jsonl.gz)",
+		"publisher": "Center for Applied Internet Data Analysis (CAIDA), UC San Diego",
+		"url": "https://publicdata.caida.org/datasets/as-organizations/20261201.as-org2info.jsonl.gz",
+		"published": "2026-12-07",
+		"retrieved": "2026-12-17"
+	},
+	"ookla-open-data-readme": {
+		"title": "Ookla Open Data, README of the repository teamookla/ookla-open-data (commit 71a1575a5b)",
+		"publisher": "Ookla, LLC",
+		"url": "https://github.com/teamookla/ookla-open-data",
+		"published": "2026-04-16",
+		"retrieved": "2026-12-17"
+	},
+	"ookla-open-data-2026q3-mobile": {
+		"title": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps: mobile tiles, 2026 Q3 (shapefile)",
+		"publisher": "Ookla, LLC, on the Registry of Open Data on AWS",
+		"url": "https://ookla-open-data.s3.amazonaws.com/shapefiles/performance/type=mobile/year=2026/quarter=3/2026-07-01_performance_mobile_tiles.zip",
+		"published": "2026-10-09",
+		"retrieved": "2026-12-17"
+	},
+	"mlab-monthly-stats-2026q3": {
+		"title": "M-Lab Monthly Stats: NDT downloads and uploads by country, July, August and September 2026",
+		"publisher": "Measurement Lab (M-Lab)",
+		"url": "https://measurementlab.net/data/stats",
+		"published": "2026-10-21",
+		"retrieved": "2026-12-17"
+	},
+	"macmillan-2023-ookla-ndt7": {
+		"title": "A Comparative Analysis of Ookla Speedtest and Measurement Labs Network Diagnostic Test (NDT7)",
+		"publisher": "Kyle MacMillan, Tarun Mangla, James Saxon, Nicole P. Marwell, Nick Feamster; Proceedings of the ACM on Measurement and Analysis of Computing Systems (doi 10.1145/3579448); arXiv:2205.12376",
+		"url": "https://arxiv.org/abs/2205.12376",
+		"published": "2023-01-25",
+		"retrieved": "2026-12-17"
 	}
 }

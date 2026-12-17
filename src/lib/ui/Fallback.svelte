@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { HDD, HDD_COUNT, USB, USB_COUNT } from '../physics/facts';
+	import { onMount } from 'svelte';
+	import { HDD, HDD_COUNT, HDD_YEAR } from '../physics/facts';
 	import type { CueKey } from '../i18n/types';
 	import { SEQUENCE } from '../tour/sequence';
 	import { useTranslator } from './context';
@@ -10,6 +11,8 @@
 	/** The whole sequence as a plain article, for devices without WebGL or without scripts. */
 	const { notice = true }: { notice?: boolean } = $props();
 	const t = useTranslator();
+	// The browser looked for the place in the address before this page was there.
+	onMount(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
 	const f = t.format;
 	const steps = SEQUENCE.filter((s) => s.cues.length).map((step) => ({
 		id: step.id,
@@ -26,9 +29,9 @@
 			[t.ui('readout.drives'), f.number(HDD_COUNT)],
 			[t.ui('readout.height'), f.length(HDD_COUNT * HDD.height)]
 		],
-		chain: [
-			[t.ui('readout.sticks'), f.number(USB_COUNT)],
-			[t.ui('readout.length'), f.length(USB_COUNT * USB.length)]
+		multiply: [
+			[t.ui('readout.drives'), f.number(HDD_YEAR)],
+			[t.ui('readout.height'), f.length(HDD_YEAR * HDD.height)]
 		]
 	};
 </script>

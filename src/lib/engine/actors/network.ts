@@ -18,15 +18,15 @@ import {
 } from 'three';
 import network from '../../data/network.json';
 import { type Atlas, pack, type Pieces, type Strand, systemOf } from '../../ocean/atlas';
-import { TOTAL_LOOPS, timesEquator } from '../../ocean/lengths';
+import { TOTAL_LOOPS } from '../../ocean/lengths';
 import { CALM, type Globe } from '../../ocean/state';
-import { FLIGHT, pitchFor, RISE } from '../../ocean/winding';
-import { systemCalled, worldAtlas } from '../../ocean/world';
+import { ALONE, FLIGHT, pitchFor, placeOnLoops, RISE } from '../../ocean/winding';
+import { type Shown, systemCalled, worldAtlas } from '../../ocean/world';
 import { EARTH_RADIUS } from '../../physics/facts';
 import { ORIGIN } from '../../world/layout';
 import { DEG, geoToUnit, smoothstep } from '../../world/math';
 import { FOV_DEG } from '../../world/pose';
-import { type Cable, CABLES, type Segments, segments } from '../cables';
+import { type Cable, CABLES, FINE, type Segments, segments, shores } from '../cables';
 import { color } from '../palette';
 import { BEHIND_GLOBE, COURSE_FRAGMENT, COURSE_VERTEX, RIBBON } from '../shaders/line';
 import type { View } from '../view';
@@ -43,11 +43,6 @@ const INK = color('ink').lerp(color('coast'), 0.22);
 const BLUE = color('data');
 /** Below this altitude every bend of a route is drawn, above it only what could be seen. */
 const CLOSE = 5e6;
-
-/** Where the near ends of all cables are: one point per end of a leg. */
-const LANDINGS = new Float32Array(
-	CABLES.flatMap((c) => c.legs.flatMap((l) => [...l.subarray(0, 3), ...l.subarray(l.length - 3)]))
-);
 
 function quad(): InstancedBufferGeometry {
 	const geometry = new InstancedBufferGeometry();
@@ -149,6 +144,12 @@ const EQUATOR: Strand = {
 	laid: null,
 	stretch: 0
 };
+/** A short line across it where a system that is laid along it begins, and where its first trip ends. */
+const START: Strand = {
+	...EQUATOR,
+	leg: new Float32Array([-1, 0, 1].flatMap((k) => geoToUnit(k * ALONE.pitch, ALONE.start).toArray())),
+	arrival: (along) => 0.9 + along / (20 * ALONE.pitch * DEG)
+};
 
 type CourseMesh = Mesh<InstancedBufferGeometry, ShaderMaterial>;
 
@@ -189,10 +190,12 @@ export class Network {
 	#one: CourseMesh | null = null;
 	#equator: CourseMesh | null = null;
 	#system: {
-		id: string;
+		shown: Shown;
 		mesh: CourseMesh;
 		marks: Points<BufferGeometry, ShaderMaterial>;
 	} | null = null;
+	/** The state of that system, for the names that stand on it. */
+	#globe: Globe = CALM.globe;
 
 	constructor(scene: Scene, triangles: number) {
 		const small = triangles < 200_000;
@@ -200,7 +203,7 @@ export class Network {
 		this.#small = small;
 		const overview = quad();
 		fill(overview, segments(CABLES, (small ? 14 : 6) * KM, 3.5 * DEG));
-		this.#window = new Window(segments(CABLES, 0, 1 * DEG), small ? 14_000 : 45_000);
+		this.#window = new Window(FINE, small ? 14_000 : 45_000);
 		const line = this.#lineMaterial();
 		this.#overview = new Mesh(overview, line);
 		this.#closeup = new Mesh(this.#window.geometry, line);
@@ -212,7 +215,7 @@ export class Network {
 		this.#hovered = emphasis();
 		this.#selected = emphasis();
 		this.#hubs = this.#dots(new Float32Array(HUBS.flatMap((h) => h.dir.toArray())), 'ink');
-		this.#landings = this.#dots(LANDINGS, 'data');
+		this.#landings = this.#dots(shores(CABLES), 'data');
 		this.#ends = this.#dots(new Float32Array(3), 'data');
 		[
 			this.#overview,
@@ -306,7 +309,7 @@ export class Network {
 		this.#all = this.#course(pack(atlas.strands, rough, 3.5 * DEG), true, 1.98);
 		const first = atlas.one.map((s) => ({ ...s, group: 0 }));
 		this.#one = this.#course(pack(first, 0, 1 * DEG), false, 2.12);
-		this.#equator = this.#course(pack([EQUATOR], 0, 3 * DEG), false, 2.11);
+		this.#equator = this.#course(pack([EQUATOR, START], 0, 3 * DEG), false, 2.11);
 		for (const mesh of [this.#all, this.#one])
 			mesh.material.uniforms.uStart!.value = (((atlas.start % 360) + 360) % 360) * DEG;
 	}
@@ -342,6 +345,7 @@ export class Network {
 				uFull: { value: 0 },
 				uYield: { value: 0.45 },
 				uOpen: { value: 1 },
+				uBeyond: { value: 0 },
 				uPulse: { value: 0 },
 				uGlow: { value: 0 },
 				uTail: { value: 0.1 },
@@ -382,18 +386,21 @@ export class Network {
 
 	/** Prepares the drawing of one system over the others. */
 	#choose(id: string): void {
-		if (id === (this.#system?.id ?? '')) return;
+		const shown = systemCalled(id);
+		// Once its details are known, it is another one, with another length.
+		if (shown === (this.#system?.shown ?? null)) return;
 		this.#drop(this.#system?.mesh ?? null);
 		this.#drop(this.#system?.marks ?? null);
 		this.#system = null;
-		const found = systemCalled(id);
-		if (!found) return;
-		const { course, planned, told, marks: countries } = found;
-		const drawn = course.lengths.reduce((a, b) => a + b, 0) * 6371;
-		const trips = timesEquator(told?.lengthKm ?? told?.km ?? drawn);
+		if (!shown) return;
+		const { course, planned, trips, marks: countries } = shown;
 		const mesh = this.#course(pack(systemOf(course, trips, planned), 0, 1 * DEG, trips), false, 2.2);
-		mesh.material.uniforms.uMiddle!.value = trips / 2;
-		mesh.material.uniforms.uOpen!.value = 0;
+		const { uMiddle, uOpen, uYield, uBeyond, uStart } = mesh.material.uniforms;
+		uMiddle!.value = trips / 2;
+		uOpen!.value = 0;
+		uYield!.value = 0;
+		uBeyond!.value = 1;
+		uStart!.value = ALONE.start * DEG;
 		const positions = new Float32Array(countries.flatMap((m) => m.dir.toArray()));
 		const marks = this.#dots(positions, 'data', true);
 		marks.geometry.setAttribute(
@@ -404,12 +411,33 @@ export class Network {
 		marks.renderOrder = 2.25;
 		marks.visible = false;
 		this.#scene.add(marks);
-		this.#system = { id, mesh, marks };
+		this.#system = { shown, mesh, marks };
+	}
+
+	/**
+	 * Where a name on the system belongs, in metres: a country that has been reached, or the middle
+	 * of what is left when the system has gone round the equator once. False while it is not there.
+	 */
+	anchor(part: string, out: Vector3): boolean {
+		const { unrolled, countries, strength } = this.#globe;
+		if (!this.#system || strength < 0.5) return false;
+		const { trips, marks } = this.#system.shown;
+		if (part === 'beyond') {
+			if (trips <= 1 || unrolled < 0.97) return false;
+			const { lat, lon } = placeOnLoops((1 + trips) / 2, ALONE.start, ALONE.pitch, trips);
+			geoToUnit(lat, lon, out).multiplyScalar(EARTH_RADIUS);
+			return true;
+		}
+		const mark = marks.find((m) => m.name === part);
+		if (!mark || unrolled > 0.02 || countries <= mark.at) return false;
+		out.copy(mark.dir).multiplyScalar(EARTH_RADIUS);
+		return true;
 	}
 
 	/** How far the atlas has taken the place of the ordinary drawing of the network. */
 	#drawOcean(view: View, g: Globe, low: number): void {
 		const there = g.atlas > 0.002;
+		this.#globe = there ? g : CALM.globe;
 		if (there) this.prepare();
 		if (there) this.#choose(g.system);
 		for (const mesh of [this.#all, this.#one, this.#equator, this.#system?.mesh, this.#system?.marks])
@@ -492,11 +520,11 @@ export class Network {
 			uTones: [1, 1],
 			uWidths: [2 * dpr * near, 2 * dpr * near],
 			uCasing: 1.3 * dpr,
-			uFull: 3.4 * dpr * near,
+			uFull: 5 * dpr * near,
 			uShown: g.grown,
 			uDash: dash,
 			uWound: g.unrolled,
-			uPitch: 2.4 * DEG
+			uPitch: ALONE.pitch * DEG
 		});
 		system.mesh.material.uniforms.uColor!.value = BLUE;
 		show(system.marks, strength > 0.004 && g.countries > 0);
@@ -583,10 +611,9 @@ export class Network {
 	}
 
 	#setEnds(cable: Cable): void {
-		const at = cable.legs.flatMap((l) => [...l.subarray(0, 3), ...l.subarray(l.length - 3)]);
 		this.#ends.geometry.dispose();
 		const geometry = new BufferGeometry();
-		geometry.setAttribute('position', new BufferAttribute(new Float32Array(at), 3));
+		geometry.setAttribute('position', new BufferAttribute(shores([cable]), 3));
 		this.#ends.geometry = geometry;
 	}
 

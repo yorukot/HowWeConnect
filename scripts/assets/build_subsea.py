@@ -773,12 +773,11 @@ def coin(level, mat, fine):
 
 
 def magnified(level, mat, fine, steps):
-    """One fiber, a hundred times its size, with the coating stripped from its end."""
+    """The coating of one fiber, a hundred times its size, stripped from its end. The viewer makes the glass and the light."""
     F = LAYOUT["fiber"]
     k = F["model"]
-    coat, glass, core = (F[x] / 2 * k for x in ("coating", "cladding", "core"))
+    coat, glass = (F[x] / 2 * k for x in ("coating", "cladding"))
     n = lambda q, least=6: max(least, int(round(q * fine / 2)) * 2)  # noqa: E731
-    rng = np.random.default_rng(125)
     length = F["length"] * 1e-6 * k
     strip = F["bare"] * 1e-6 * k
     parts = []
@@ -798,20 +797,6 @@ def magnified(level, mat, fine, steps):
     inner = np.array([0.82, 0.83, 0.8])  # the soft layer inside is clear, only the outside is dyed
     s.grid(p, nn, face_uv("plain", np.zeros(p.shape[:2]), np.zeros(p.shape[:2])), (tint * (1 - mix**2) + inner * 0.7 * mix**2) * np.ones((1, n(96, 24) + 1, 1)))
     parts.append(s.build("magnified-coating" + level, mat))
-    for name, r, sides in (("magnified-cladding", glass, n(80, 24)), ("magnified-core", core, n(32, 10))):
-        s = Shape()
-        a = angles(sides)
-        xs = np.concatenate([np.linspace(-length, -strip, 6), np.linspace(-strip * 0.9, -0.00012, 8)])
-        p = out(a)[None] * r + xs[:, None, None] * X
-        uv = face_uv("glass", np.zeros(p.shape[:2]), np.zeros(p.shape[:2]))
-        s.grid(p, np.broadcast_to(out(a), p.shape), uv, (1, 1, 1))
-        rings = np.array([r, r - 0.00008, r * 0.5, 0]) if name.endswith("cladding") else np.array([r, r * 0.9, 0])
-        depth = np.array([-0.00012, 0, 0, 0]) if name.endswith("cladding") else np.array([-0.00012, 0.00002, 0.00002])
-        p = out(a)[None] * rings[:, None, None] + depth[:, None, None] * X
-        nn = np.broadcast_to(X, p.shape).copy()
-        nn[0] += out(a)
-        s.grid(p, nn, face_uv("glass", p[..., 2], p[..., 1]), (1, 1, 1))
-        parts.append(s.build(name + level, mat))
     return parts
 
 

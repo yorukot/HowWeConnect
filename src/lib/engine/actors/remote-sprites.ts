@@ -18,7 +18,18 @@ import {
 import { color } from '../palette';
 import type { View } from '../view';
 
-export const SIGN = { dot: 0, place: 1, station: 2, tower: 3, satellite: 4, glow: 5, unit: 6 } as const;
+export const SIGN = {
+	dot: 0,
+	place: 1,
+	station: 2,
+	tower: 3,
+	satellite: 4,
+	glow: 5,
+	unit: 6,
+	aircraft: 7,
+	server: 8,
+	node: 9
+} as const;
 export type Sign = keyof typeof SIGN;
 
 export class Sprites {
@@ -113,6 +124,15 @@ export class Sprites {
 					vec2 q = abs(p) - half_;
 					return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
 				}
+				/** From above, flying towards +x, with the span as the unit: like the mark of FarAircraft. */
+				float aircraft(vec2 p) {
+					p.y = abs(p.y);
+					float body = box(p + vec2(0.01, 0.0), vec2(0.46, 0.015)) - 0.04;
+					// Between a front edge and a back edge that are both swept back.
+					float wing = max(max(0.92 * (p.x - 0.17 + 0.53 * p.y), -0.97 * (p.x + 0.06 + 0.2 * p.y)), p.y - 0.5);
+					float tail = max(max(0.86 * (p.x + 0.32 + 0.7 * p.y), -0.98 * (p.x + 0.47 + 0.18 * p.y)), p.y - 0.19);
+					return min(body, min(wing, tail));
+				}
 				void main() {
 					float r = vLook.x;
 					vec3 c = mix(uBlue, uInk, vLook.z);
@@ -136,10 +156,22 @@ export class Sprites {
 					} else if (vSign < 5.5) {
 						float d = length(vP) / r;
 						a = exp(-3.5 * d * d) * (1.0 - smoothstep(0.8, 1.0, d));
+					} else if (vSign < 6.5) {
+						a = edge(length(vP) - r);
+					} else if (vSign < 7.5) {
+						a = edge(aircraft(vP / (2.0 * r)) * 2.0 * r);
+					} else if (vSign < 8.5) {
+						// A cabinet with three drawers: the data centre.
+						float d = box(vP, vec2(r * 0.72, r));
+						float y = abs(vP.y) < r * 0.36 ? vP.y : abs(vP.y) - r * 0.66;
+						float slit = box(vec2(vP.x, y), vec2(r * 0.42, max(0.5, r * 0.09)));
+						a = edge(d) * (1.0 - edge(slit));
+						casing = edge(d - 1.4);
 					} else {
+						// Where fibres meet: a ring on the line, as in the networks of Part 04.
 						float d = length(vP);
-						a = edge(d - r);
-						c = mix(c, vec3(0.82, 0.88, 1.0), 0.55 * (1.0 - smoothstep(0.0, r * 0.7, d)));
+						a = edge(abs(d - r + 0.8) - 0.8);
+						casing = edge(d - r);
 					}
 					float all = max(a, casing);
 					if (all * vLook.y < 0.004) discard;

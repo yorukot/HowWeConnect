@@ -47,6 +47,8 @@ export interface Surroundings {
 	land: number;
 	/** The land: 0 dry hills, 1 snow. */
 	snow: number;
+	/** Height of the camera in metres up to which nothing of the map is seen. */
+	natureTo: number;
 	/** Significant height of the waves in metres, length of the strongest, bearing towards which they run. */
 	waves: number;
 	wavesLength: number;
@@ -69,6 +71,7 @@ export const CALM_AIR: Surroundings = {
 	cirrus: 0.25,
 	land: 0,
 	snow: 0,
+	natureTo: 40_000,
 	waves: 2,
 	wavesLength: 76,
 	wavesToward: 80,
@@ -95,6 +98,7 @@ const EVEN = [
 	'cirrus',
 	'land',
 	'snow',
+	'natureTo',
 	'waves'
 ] as const satisfies readonly (keyof Surroundings)[];
 /** Numbers that say which pattern it is. They change at once, in the middle of the way. */
@@ -143,25 +147,31 @@ export function blendSurroundings(
 		: { x, z, course, length, beam, speed };
 	const bearing = blendBearing(a.sunBearing, b.sunBearing, t);
 	for (const key of PATTERN) out[key] = nearer[key];
-	for (const key of EVEN) out[key] = lerp(a[key], b[key], t);
-	out.sunBearing = bearing;
+	// Between two places there is the map for a moment: the ground of the one never carries the sky of the other.
+	const there = same ? 1 : smoothstep(0.15, 0.85, Math.abs(1 - 2 * t));
+	for (const key of EVEN) out[key] = same ? lerp(a[key], b[key], t) : nearer[key];
+	out.natural *= there;
+	out.sunBearing = same ? bearing : nearer.sunBearing;
 	out.wake = wake;
 	Object.assign(out.ship, ship);
 	return out;
 }
 
-/** Heights in metres between which the map gives way to what is there. */
+/** Height in metres from which on there is only the map. */
 export const MAP_FROM = 600_000;
-export const NATURE_BELOW = 40_000;
 
 /** Share of natural surroundings in the picture from a height above the surface: 0 map, 1 nature. */
-export function naturalAt(height: number): number {
-	const way = Math.log(MAP_FROM / clamp(height, 1, 1e12)) / Math.log(MAP_FROM / NATURE_BELOW);
+export function naturalAt(height: number, natureTo = CALM_AIR.natureTo): number {
+	const way = Math.log(MAP_FROM / clamp(height, 1, 1e12)) / Math.log(MAP_FROM / natureTo);
 	return smoothstep(0, 1, way);
 }
 
 /** The same with the wish of the state. */
-export const naturalOf = (s: Surroundings, height: number): number => s.natural * naturalAt(height);
+export const naturalOf = (s: Surroundings, height: number): number =>
+	s.natural * naturalAt(height, s.natureTo);
+
+/** Whether the land is that of the high mountains in the north, and not the ice in the south. */
+export const mountainous = (s: Pick<Surroundings, 'lat' | 'snow'>): number => (s.lat > 0 ? s.snow : 0);
 
 /** Whether the map below is hidden altogether, so that it need not be drawn. */
 export const hidesMap = (s: Surroundings, height: number): boolean => naturalOf(s, height) > 0.998;

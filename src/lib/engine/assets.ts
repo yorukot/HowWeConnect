@@ -18,4 +18,9 @@ export class AssetCache {
 		}
 		return entry;
 	}
+
+	/** Forgets what was loaded under keys that start so; the next request loads it again. */
+	forget(prefix: string): void {
+		for (const key of [...this.#entries.keys()]) if (key.startsWith(prefix)) this.#entries.delete(key);
+	}
 }

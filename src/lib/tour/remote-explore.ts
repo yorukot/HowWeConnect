@@ -7,6 +7,7 @@ import ship from '../remote/layout/ship.json';
 import space from '../remote/layout/space.json';
 import { LOW_ORBIT, SCENE } from '../remote/orbits';
 import { HIGH } from '../remote/places';
+import type { RemoteAnchorId } from '../engine/actors/remote-anchors';
 import { SEAM } from '../remote/seam';
 import { CAPACITY, shareOf, STATES } from '../remote/sharing';
 import { type Remote, REMOTE_STILL, remoteSignal } from '../remote/state';
@@ -15,13 +16,16 @@ import { type Aim, around, frameShot } from '../travel/camera';
 import type { UiKey } from '../i18n/types';
 import type { Pose } from '../world/pose';
 import { REST, type World } from '../world/state';
-import type { Choice, Choices, Door, View } from './explore';
+import type { Choice, Choices, Door, Name, View } from './explore';
 import type { Figure } from './figures';
 import type { Frame } from './frame';
-import { CALM_PLACE, PEAKS, POLAR, type RemotePack, WEST, withShip } from './remote';
+import { CALM_PLACE, FACING, PEAKS, POLAR, type RemotePack, WEST, withShip } from './remote';
 import {
+	allPlaces,
+	BEATS,
 	CABIN,
 	FLAT,
+	FLOWN,
 	from,
 	globeStand,
 	HOUSE,
@@ -60,6 +64,16 @@ const PASSENGERS: Choice = { id: 'passengers', values: STATES, initial: 50 };
 const INFRASTRUCTURE: Choice = { id: 'cables', values: [1, 0], initial: 1 };
 
 const door = (to: string, at: string): Door => ({ to, at: `remote:${at}` });
+const name = (id: string, at: RemoteAnchorId, side?: Name['side']): Name => ({
+	id,
+	at: `remote:${at}`,
+	...(side && { side })
+});
+/** Names of parts, as long as these are apart. */
+const parts =
+	(...names: Name[]): View['names'] =>
+	({ apart }) =>
+		apart ? names : [];
 
 interface Near {
 	id: string;
@@ -67,9 +81,12 @@ interface Near {
 	thing: Thing;
 	aim: Aim;
 	doors?: readonly Door[];
+	names?: View['names'];
 	choices?: readonly Choice[];
 	air?: Surroundings;
 	measures?: RemoteView['measures'];
+	/** It stands on the ground or the sea: one turns around the vertical and stays above them. */
+	grounded?: true;
 	state(choices: Choices, time: number): Partial<Remote>;
 }
 
@@ -79,17 +96,19 @@ const near = ({
 	models,
 	thing,
 	aim,
-	lens = 1,
 	doors,
+	names,
 	choices,
 	air = CALM_PLACE,
 	measures,
+	grounded,
 	state
 }: Near): RemoteView => ({
 	id,
 	models,
-	subject: 'chain',
+	subject: grounded ? 'place' : 'craft',
 	...(doors && { doors }),
+	...(names && { names }),
 	...(choices && { choices }),
 	...(measures && { measures }),
 	compose(frame, time, made) {
@@ -107,18 +126,20 @@ interface Far {
 	stand(frame: Frame): Stand;
 	choices?: readonly Choice[];
 	doors?: readonly Door[];
+	names?: View['names'];
 	measures?: RemoteView['measures'];
 	state(choices: Choices, time: number): Partial<Remote>;
 }
 
 /** Something to see from space. */
-const far = ({ id, models, stand, choices, doors, measures, state }: Far): RemoteView => ({
+const far = ({ id, models, stand, choices, doors, names, measures, state }: Far): RemoteView => ({
 	id,
 	models,
 	cables: true,
 	subject: 'earth',
 	...(choices && { choices }),
 	...(doors && { doors }),
+	...(names && { names }),
 	...(measures && { measures }),
 	compose(frame, time, made) {
 		const remote: Remote = { ...REMOTE_STILL, margin: 0, ...state(made, time) };
@@ -176,7 +197,7 @@ export const REMOTE_TOPIC: {
 					models: ['aircraft', 'aircabin', 'antennas'],
 					thing: 'first',
 					aim: { points: WHOLE, az: 214, el: 14 },
-					doors: [door('onboard-network', 'cabin:access-point'), door('steered-antenna', 'cabin:antenna')],
+					doors: [door('onboard-network', 'cabin:device'), door('steered-antenna', 'cabin:antenna')],
 					state: () => ({ first: 1 })
 				}),
 				near({
@@ -188,7 +209,8 @@ export const REMOTE_TOPIC: {
 							[-15.5, 2.6, 2.2],
 							[-5, 3.3, 0.5],
 							[-6, -1.5, 2],
-							[-14.5, -0.3, 2.8]
+							[-14.5, -0.3, 2.8],
+							[-3.4, 4.2, 0]
 						],
 						...from([-4.6, 6.9, 10.2], [-10.4, 0.25, 0.3])
 					},
@@ -233,16 +255,42 @@ export const REMOTE_TOPIC: {
 					models: ['aircraft', 'antennas'],
 					thing: 'first',
 					aim: LAYERS,
+					names: parts(
+						name('radome', 'steered:radome', 'left'),
+						name('panel', 'steered:panel', 'right'),
+						name('turning-frame', 'steered:turning-frame', 'left'),
+						name('bearing', 'steered:azimuth-bearing', 'right'),
+						name('adapter-plate', 'steered:adapter-plate', 'right'),
+						name('coaxial-cables', 'steered:coaxial-cables', 'left')
+					),
 					choices: [APART],
-					state: ({ apart }) => ({ first: 1, radome: apart!, quiet: 0.55 * apart! })
+					state: ({ apart }, time) => ({
+						first: 1,
+						radome: apart!,
+						beams: apart!,
+						sweep: FACING + time,
+						quiet: 0.55 * apart!
+					})
 				}),
 				near({
 					id: 'flat-antenna',
 					models: ['aircraft', 'antennas'],
 					thing: 'second',
 					aim: FLAT,
+					names: parts(
+						name('flat-radome', 'flat:flat-radome', 'left'),
+						name('elements', 'flat:radiating-elements', 'right'),
+						name('flat-board', 'flat:board', 'left'),
+						name('cooling-plate', 'flat:cooling-plate', 'right')
+					),
 					choices: [APART],
-					state: ({ apart }) => ({ second: 1, flat: apart!, quiet: 0.55 * apart! })
+					state: ({ apart }, time) => ({
+						second: 1,
+						flat: apart!,
+						beams: apart!,
+						sweep: FACING + time,
+						quiet: 0.55 * apart!
+					})
 				})
 			]
 		},
@@ -266,15 +314,16 @@ export const REMOTE_TOPIC: {
 				far({
 					id: 'two-orbits',
 					models: ['space'],
-					stand: wholeWay,
+					stand: (frame) => wholeWay(frame, roomBesideLists(frame)),
 					measures: () => ({ figures: HEIGHTS }),
-					state: () => ({ first: 1, second: 1, high: 1, low: 1, orbits: 1, orbit: SCENE.race })
+					state: () => ({ first: 1, second: 1, high: 1, low: 1, orbits: 2, orbit: SCENE.race })
 				}),
 				near({
 					id: 'ground-station',
 					models: ['space'],
 					thing: 'gateway',
-					aim: { points: SITE, az: 208, el: 20 },
+					grounded: true,
+					aim: { points: [...SITE, ...around([-1, 6.2, 1.2], 4.6, 4.4, 4.6)], az: 208, el: 20 },
 					air: WEST,
 					state: () => ({ gateway: 1 })
 				})
@@ -287,6 +336,7 @@ export const REMOTE_TOPIC: {
 					id: 'container-ship',
 					models: ['ship'],
 					thing: 'ship',
+					grounded: true,
 					aim: { points: HULL, az: 150, el: 14 },
 					air: withShip(0, 1),
 					doors: [door('ship-antenna', 'ship:terminal')],
@@ -296,8 +346,10 @@ export const REMOTE_TOPIC: {
 					id: 'ship-antenna',
 					models: ['ship'],
 					thing: 'ship',
+					grounded: true,
 					aim: { points: box(ship.antennas.dish.at, 3.6, 2, 3), az: 205, el: 14 },
 					air: withShip(0, 1),
+					names: [name('ship-terminal', 'ship:terminal', 'right')],
 					choices: [APART],
 					state: ({ apart }) => ({ ship: 1, radome: apart!, signals: steady('ship') })
 				}),
@@ -305,10 +357,13 @@ export const REMOTE_TOPIC: {
 					id: 'mountain-cabin',
 					models: ['mountain'],
 					thing: 'home',
+					grounded: true,
 					aim: {
 						points: HOUSE,
 						...from(triple(mountain.views.cabin.eye), triple(mountain.views.cabin.target)),
-						far: 1.2
+						far: 1.45,
+						// From further away a tree stands before the house.
+						tall: { far: 1.2 }
 					},
 					air: PEAKS,
 					doors: [door('home-antenna', 'home:terminal'), door('cabin-network', 'home:window')],
@@ -318,7 +373,9 @@ export const REMOTE_TOPIC: {
 					id: 'home-antenna',
 					models: ['mountain'],
 					thing: 'home',
-					aim: { points: box(mountain.terminal.at, 0.8, 0.5, 0.5), az: 208, el: 24 },
+					grounded: true,
+					// From below, as in the tour: behind it are only the mountains and the sky that it looks at.
+					aim: { points: box(mountain.terminal.at, 0.9, 0.85, 0.5), az: 194, el: -10 },
 					air: PEAKS,
 					state: () => ({ home: 1, signals: steady('home') })
 				}),
@@ -326,6 +383,7 @@ export const REMOTE_TOPIC: {
 					id: 'cabin-network',
 					models: ['mountain'],
 					thing: 'home',
+					grounded: true,
 					aim: INDOORS,
 					air: PEAKS,
 					state: () => ({
@@ -338,6 +396,7 @@ export const REMOTE_TOPIC: {
 					id: 'polar-station',
 					models: ['ice'],
 					thing: 'station',
+					grounded: true,
 					aim: { points: LINE, az: 290, el: 9, far: 1.2 },
 					air: POLAR,
 					doors: [door('polar-antenna', 'station:flat')],
@@ -347,6 +406,7 @@ export const REMOTE_TOPIC: {
 					id: 'polar-antenna',
 					models: ['ice'],
 					thing: 'station',
+					grounded: true,
 					aim: { points: box(ice.antennas.flat.at, 2.2, 1.3, 2.6), az: 222, el: 17 },
 					air: POLAR,
 					state: () => ({ station: 1, signals: steady('station') })
@@ -359,11 +419,16 @@ export const REMOTE_TOPIC: {
 				far({
 					id: 'all-connections',
 					models: ['space'],
-					stand: (frame) => globeStand(frame, { lat: -5, lon: -143 }, 0.74, roomBesideLists(frame)),
+					stand: (frame) => allPlaces(frame, roomBesideLists(frame)),
+					names: [
+						name('station', 'station'),
+						name('home', 'home'),
+						name('aircraft', 'first'),
+						name('ship', 'ship')
+					],
 					choices: [INFRASTRUCTURE],
 					state: ({ cables }) => ({
 						first: 1,
-						second: 1,
 						ship: 1,
 						home: 1,
 						station: 1,
@@ -373,6 +438,7 @@ export const REMOTE_TOPIC: {
 						gateways: 1,
 						fibre: 1,
 						cables: cables!,
+						flown: FLOWN.together(BEATS.together.end),
 						orbit: SCENE.from
 					})
 				}),
@@ -381,7 +447,6 @@ export const REMOTE_TOPIC: {
 					models: ['space'],
 					stand: (frame) => globeStand(frame, { lat: 24, lon: -128 }, 0.82, roomBesideLists(frame)),
 					state: (_, time) => ({
-						satellites: 1,
 						swarm: 1,
 						lapse: SCENE.lapse,
 						orbit: SCENE.from + SCENE.lapse * time

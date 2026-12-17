@@ -35,8 +35,8 @@ interface Edge {
 /** Houses within this many metres from the middle of the model have a line. */
 const REACH = 400;
 const MIDDLE: Spot = [-90, 0];
-/** Depth of the lines under the street, and where they leave a house. */
-const DEEP = -0.9;
+/** The lines under the street lie in the upper ducts, as deep as the main cable; a house is left higher up. */
+const DEEP = street.ducts.top - street.ducts.outer / 2;
 const DOOR = -0.45;
 /** Where the line of the home turns off the street and into the exchange. */
 const GATE: Spot = [-190, street.ducts.z];

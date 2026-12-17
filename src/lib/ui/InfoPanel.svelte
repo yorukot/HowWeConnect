@@ -11,6 +11,13 @@
 	let dialog: HTMLDialogElement | undefined = $state();
 	let scroller: HTMLElement | undefined = $state();
 	let current = $state('about');
+	let contents: HTMLElement | undefined = $state();
+	$effect(() => {
+		// On narrow screens the contents are one line, which keeps up with the text.
+		const at = contents?.querySelector<HTMLElement>(`[href="#${CSS.escape(current)}"]:not(.scene)`);
+		if (contents && at && contents.scrollWidth > contents.clientWidth)
+			contents.scrollTo({ left: at.offsetLeft - (contents.clientWidth - at.offsetWidth) / 2 });
+	});
 
 	$effect(() => {
 		const el = dialog;
@@ -35,7 +42,7 @@
 		for (const h of scroller.querySelectorAll('h2'))
 			if (h.getBoundingClientRect().top <= line) current = h.id;
 		// At the very end the last section may be too short to reach the line.
-		if (scroller.scrollTop + scroller.clientHeight > scroller.scrollHeight - 4) current = 'display';
+		if (scroller.scrollTop + scroller.clientHeight > scroller.scrollHeight - 4) current = t.info.at(-1)!.id;
 	}
 	const qualities: QualitySetting[] = ['auto', 'low', 'medium', 'high'];
 	const motions: [MotionSetting, 'display.motionSystem' | 'display.motionReduced' | 'display.motionFull'][] =
@@ -57,12 +64,12 @@
 			<h1 id="info-title">{t.ui('info.title')}</h1>
 			<button class="close" onclick={onclose} aria-label={t.ui('info.close')}><Icon name="close" /></button>
 		</header>
-		<nav aria-label={t.ui('info.contents')}>
+		<nav bind:this={contents} aria-label={t.ui('info.contents')}>
 			{#if topic}<a class="scene" href="#{topic}">{t.ui('info.current')}</a>{/if}
+			<a href="#display" aria-current={current === 'display' ? 'true' : undefined}>{t.ui('display.title')}</a>
 			{#each t.info as section (section.id)}
 				<a href="#{section.id}" aria-current={current === section.id ? 'true' : undefined}>{section.title}</a>
 			{/each}
-			<a href="#display" aria-current={current === 'display' ? 'true' : undefined}>{t.ui('display.title')}</a>
 		</nav>
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 		<div
@@ -73,7 +80,6 @@
 			role="region"
 			aria-labelledby="info-title"
 		>
-			<InfoContent sections={t.info} {topic} />
 			<section class="display" aria-labelledby="display">
 				<h2 id="display" tabindex="-1">{t.ui('display.title')}</h2>
 				<fieldset>
@@ -89,6 +95,7 @@
 					{/each}
 				</fieldset>
 			</section>
+			<InfoContent sections={t.info} {topic} />
 		</div>
 	</div>
 </dialog>

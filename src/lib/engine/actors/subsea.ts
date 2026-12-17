@@ -34,6 +34,7 @@ import { clamp, DEG, easeInOut, lerp, saturate, smoothstep } from '../../world/m
 import type { Model, Part } from '../models';
 import { Contact } from '../studio';
 import type { View } from '../view';
+import { Amplifier } from './amplifier';
 import { DISSOLVE } from './cutaway';
 
 const { layers: LAYERS, wires: WIRES, armored: ARMORED, ground: GROUND, exhibit: EXHIBIT } = LAYOUT;
@@ -57,8 +58,30 @@ const ARMOR_IDS = [
 ] as const;
 type ArmorId = (typeof ARMOR_IDS)[number];
 
+/** The layers on the cut face itself: height above its middle and place to the left of the cable, in metres. Their
+ * names stand to the right of the face, so the heights are as far apart as names need. */
+const FACE = {
+	sheath: [0.0056, -0.0032],
+	conductor: [0.00358, -0.001],
+	wires: [0.0019, -0.0021],
+	fibers: [0.00051, -0.0003],
+	tube: [-0.00106, -0.0001]
+} as const;
+export type FaceId = keyof typeof FACE;
+
 /** What can be named in the picture. `wires` are both layers of steel wires. `near` and `far` are the two sides of the cable, for its diameter. */
-export type AnchorId = LayerId | ArmorId | 'wires' | 'cut' | 'near' | 'far' | 'pencil' | 'coin' | 'armored';
+export type AnchorId =
+	| LayerId
+	| ArmorId
+	| `face-${FaceId}`
+	| 'wires'
+	| 'cut'
+	| 'near'
+	| 'far'
+	| 'pencil'
+	| 'coin'
+	| 'armored'
+	| 'amplifier';
 
 /** Where the deep place is: a point of its ground, and a turn that takes x, y up, z into space. */
 export interface Place {
@@ -146,6 +169,8 @@ interface Finish {
 	uChild: { value: Vector2 };
 	/** Light that goes on inside polyethylene. */
 	uSoft: { value: number };
+	/** How bright the side and the cut face of a metal are. */
+	uTone: { value: Vector2 };
 	/** How far the fibers spread, and where they leave the gel. */
 	uSplay: { value: Vector2 };
 	/** As `without`. */
@@ -162,10 +187,21 @@ const finish = (): Finish => ({
 	uMouth: { value: new Vector2(-10, 1) },
 	uChild: { value: new Vector2(0, 0) },
 	uSoft: { value: 0 },
+	uTone: { value: new Vector2(1, 1) },
 	uSplay: { value: new Vector2(0, 0) },
 	uWithout: { value: 0 },
 	uThin: { value: 0 }
 });
+
+/** Out of the gel the fibers bend apart, each in its own direction. */
+const SPLAY = /* glsl */ `
+attribute vec4 aBend;
+uniform vec2 uSplay;
+vec3 splayed(vec3 p) {
+	float free = max(0.0, p.x - uSplay.y);
+	return p + vec3(-aBend.z * uSplay.x, aBend.xy * uSplay.x * free * free);
+}
+`;
 
 /** The material of the model with what is particular here. All variants are one program. */
 function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fibers' | 'rope') {
@@ -182,11 +218,10 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 				'#include <common>',
 				/* glsl */ `#include <common>
 				varying vec3 vOwn, vOut;
-				varying float vSlim, vLong;
+				varying float vSlim, vLong, vFine;
 				uniform float uThin;
 				#ifdef FIBERS
-					attribute vec4 aBend;
-					uniform vec2 uSplay;
+					${SPLAY}
 					flat varying float vWhich;
 				#endif`
 			)
@@ -196,12 +231,10 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 				vOwn = position;
 				vOut = normal;
 				vSlim = 1.0;
+				vFine = 0.0;
 				vLong = uv.x * ${BAND.length};
 				#ifdef FIBERS
-					// Out of the gel they bend apart, each in its own direction.
-					float free = max(0.0, position.x - uSplay.y);
-					transformed.yz += aBend.xy * uSplay.x * free * free;
-					transformed.x -= aBend.z * uSplay.x;
+					transformed = splayed(transformed);
 					vWhich = aBend.w;
 				#endif
 				#ifdef ROPE
@@ -210,6 +243,7 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 					float least = uThin * away;
 					float radius = ${(LAYOUT.diameter / 2).toFixed(5)} * length(modelMatrix[0].xyz);
 					float more = max(0.0, least - radius);
+					vFine = least / radius;
 					transformed += normal * more / length(modelMatrix[0].xyz);
 					vSlim = radius / max(radius, least);
 				#endif`
@@ -219,10 +253,10 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 				'#include <common>',
 				/* glsl */ `#include <common>
 				varying vec3 vOwn, vOut;
-				varying float vSlim, vLong;
+				varying float vSlim, vLong, vFine;
 				uniform float uSolid, uQuiet, uDust, uSoft, uWithout;
 				uniform vec3 uUp;
-				uniform vec2 uMouth, uChild;
+				uniform vec2 uMouth, uChild, uTone;
 				#ifdef FIBERS
 					flat varying float vWhich;
 				#endif
@@ -240,7 +274,7 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 				'#include <clipping_planes_fragment>',
 				/* glsl */ `#include <clipping_planes_fragment>
 				#ifdef FIBERS
-					if (dissolved(uSolid * (1.0 - (vWhich < 0.5 ? step(0.5, uWithout) : clamp(uWithout - 1.0, 0.0, 1.0))))) discard;
+					if (dissolved(uSolid * (1.0 - step(vWhich, 0.5) * uWithout))) discard;
 				#else
 					if (dissolved(uSolid)) discard;
 				#endif`
@@ -248,6 +282,10 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 			.replace(
 				'#include <metalnessmap_fragment>',
 				/* glsl */ `#include <metalnessmap_fragment>
+				// The drawn side of a wire mirrors dark things only. It gets some of the dull light of the cut.
+				float cut = smoothstep(0.8, 0.97, normalize(vOut).x);
+				diffuseColor.rgb *= mix(uTone.x, uTone.y, cut);
+				metalnessFactor *= 1.0 - 0.45 * (1.0 - cut) * step(1.01, uTone.x);
 				float lying = 0.0;
 				if (uDust > 0.001) {
 					// What has rained down lies on the upper side, thicker in some places than in others.
@@ -280,6 +318,10 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 					outgoingLight += diffuseColor.rgb * directionalLights[0].color * vec3(0.075, 0.062, 0.05)
 						* (through + 0.25) * uSoft * (1.0 - lying);
 				#endif
+				#ifdef ROPE
+					// On the sea floor it has a little light of its own, more where it is fine on the screen: one pale line that the eye can follow.
+					outgoingLight += vec3(0.44, 0.48, 0.47) * uDust * mix(0.08, 1.9, smoothstep(0.08, 0.42, vFine));
+				#endif
 				float light = dot(outgoingLight, vec3(0.3, 0.55, 0.15));
 				outgoingLight = mix(outgoingLight, mix(vec3(light), vec3(0.86, 0.85, 0.82), 0.62), uQuiet);
 				#include <opaque_fragment>
@@ -291,10 +333,14 @@ function material(source: MeshStandardMaterial, own: Finish, kind: 'plain' | 'fi
 }
 
 /** What dissolves throws a shadow with as many holes. */
-function shadowOf({ uSolid }: Finish): MeshDepthMaterial {
+function shadowOf({ uSolid, uSplay }: Finish, fibers = false): MeshDepthMaterial {
 	const m = new MeshDepthMaterial({ depthPacking: RGBADepthPacking });
 	m.onBeforeCompile = (shader) => {
-		shader.uniforms.uSolid = uSolid;
+		Object.assign(shader.uniforms, { uSolid, uSplay });
+		if (fibers)
+			shader.vertexShader = shader.vertexShader
+				.replace('#include <common>', `#include <common>\n${SPLAY}`)
+				.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = splayed(transformed);');
 		shader.fragmentShader = shader.fragmentShader
 			.replace('#include <common>', `#include <common>\nuniform float uSolid;\n${DISSOLVE}`)
 			.replace(
@@ -302,7 +348,7 @@ function shadowOf({ uSolid }: Finish): MeshDepthMaterial {
 				'#include <clipping_planes_fragment>\nif (dissolved(uSolid)) discard;'
 			);
 	};
-	m.customProgramCacheKey = () => 'subsea-shadow';
+	m.customProgramCacheKey = () => `subsea-shadow${fibers ? '-fibers' : ''}`;
 	return m;
 }
 
@@ -316,7 +362,7 @@ interface Piece {
 export class Subsea {
 	/** Where `fiber-01` ends: the place at which the magnified fiber takes over. */
 	readonly tip: Place = { origin: new Vector3(), quat: new Quaternion() };
-	/** Fibers that somebody else draws: 1 the first, on the way to 2 the others go too. */
+	/** 1 if somebody else draws the first fiber. */
 	without = 0;
 	readonly #scene: Scene;
 	readonly #options: SubseaOptions;
@@ -326,6 +372,7 @@ export class Subsea {
 	readonly #contacts: Record<'cable' | 'pencil' | 'coin' | 'armored', Contact>;
 	readonly #owned: BufferGeometry[] = [];
 	readonly #course: Course;
+	readonly #amplifier: Amplifier;
 	/** Frame of the cut face, in the metres of the place. */
 	readonly #at = new Vector3();
 	readonly #turn = new Quaternion();
@@ -351,10 +398,18 @@ export class Subsea {
 			source,
 			'fibers'
 		);
+		// The lamp of the studio is bright. Worn copper and nickel stays gray in it.
+		this.#pieces.get('coin')!.mesh.material.color.multiply(new Color('#a3a6a8'));
+		// Steel is one metal on its side and where it is cut, and the cut copper is not a flat orange.
+		const tones: Record<string, [side: number, face: number]> = {
+			'wires-outer': [2.1, 0.84],
+			'wires-inner': [2.1, 0.84],
+			conductor: [1, 0.8]
+		};
+		for (const [name, tone] of Object.entries(tones)) this.#pieces.get(name)?.own.uTone.value.set(...tone);
 		const soft: Record<string, number> = { sheath: 1, 'armored-core': 0.8 };
 		for (const [name, amount] of Object.entries(soft)) this.#pieces.get(name)!.own.uSoft.value = amount;
 		const fibers = this.#pieces.get('fibers')!.mesh;
-		fibers.castShadow = false;
 		fibers.frustumCulled = false;
 		this.#pieces.get('gel')!.mesh.castShadow = false;
 		this.#pieces.get('gel')!.mesh.renderOrder = 2;
@@ -376,6 +431,12 @@ export class Subsea {
 			armored: new Contact(scene)
 		};
 		for (const c of Object.values(this.#contacts)) c.mesh.visible = false;
+		this.#amplifier = new Amplifier(scene, {
+			triangles: options.triangles,
+			along: (s, out) => this.#course.point(s, out),
+			ground: options.ground ?? (() => 0),
+			...(options.dress && { dress: options.dress })
+		});
 		HALF_TURN.setFromAxisAngle(new Vector3(0, 1, 0), Math.PI);
 	}
 
@@ -385,7 +446,7 @@ export class Subsea {
 		this.#options.dress?.(m);
 		const mesh = new Mesh(levels[0]!, m);
 		mesh.castShadow = mesh.receiveShadow = true;
-		mesh.customDepthMaterial = shadowOf(own);
+		mesh.customDepthMaterial = shadowOf(own, kind === 'fibers');
 		mesh.visible = false;
 		this.#scene.add(mesh);
 		const piece = { mesh, levels, own, triangles: levels.map((g) => (g.getIndex()?.count ?? 0) / 3) };
@@ -466,7 +527,7 @@ export class Subsea {
 
 	/** Triangles on show, for the budget. */
 	get triangles(): number {
-		let sum = 0;
+		let sum = this.#amplifier.triangles;
 		for (const { mesh } of this.#pieces.values())
 			if (mesh.visible) sum += (mesh.geometry.getIndex()?.count ?? 0) / 3;
 		for (const rope of this.#ropes) if (rope.mesh.visible) sum += rope.mesh.geometry.drawRange.count / 3;
@@ -487,6 +548,7 @@ export class Subsea {
 		for (const c of Object.values(this.#contacts)) c.mesh.visible = false;
 		for (const rope of this.#ropes) rope.mesh.visible = false;
 		this.#frame(state);
+		this.#amplifier.update(view, place, on ? this.#shown * state.amplifier : 0, state.dust);
 		if (!on) return;
 
 		const px = LAYOUT.diameter / view.metresPerPixel();
@@ -545,6 +607,8 @@ export class Subsea {
 		}
 		const fibers = this.#pieces.get('fibers')!.own;
 		const gel = this.#front.get('gel')! - this.#front.get('fibers')!;
+		// Seen as close as one of them, they would throw the shadow of a whole cable.
+		this.#pieces.get('fibers')!.mesh.castShadow = view.dist > 0.05;
 		fibers.uSplay.value.set(5 * smoothstep(0.12, 0.75, open), gel);
 		// The gel is clear: it gets dark where they go into the tube.
 		fibers.uMouth.value.set(this.#front.get('tube')! - this.#front.get('fibers')! - 0.0003, 0.0004);
@@ -711,13 +775,14 @@ export class Subsea {
 	/** A point to attach a name to, in metres of the planet, as of the last update. */
 	anchor(id: AnchorId, out: Vector3): Vector3 {
 		const R = LAYOUT.diameter / 2;
+		if (id === 'amplifier') return this.#world(this.#amplifier.anchor(out), out);
 		if (id === 'pencil') {
 			const { place, across } = LAYOUT.pencil;
 			return this.#world(out.set(place.x - 0.06, across, place.z), out);
 		}
 		if (id === 'coin') {
 			const { place, thickness, diameter } = LAYOUT.coin;
-			return this.#world(out.set(place.x + diameter * 0.3, thickness, place.z), out);
+			return this.#world(out.set(place.x + diameter / 2, thickness, place.z), out);
 		}
 		if (id.startsWith('armored')) {
 			const { place, diameter, layers } = ARMORED;
@@ -729,9 +794,12 @@ export class Subsea {
 			}
 			return this.#world(out, out);
 		}
-		if (id === 'wires') return this.anchor('wires-outer', out);
+		if (id === 'wires') return this.anchor('wires-inner', out);
 		if (id === 'cut') out.set(0, 0, 0);
-		else if (id === 'near') out.set(-0.02, 0, R);
+		else if (id.startsWith('face-')) {
+			const [y, z] = FACE[id.slice(5) as FaceId];
+			out.set(0.0001, y, z);
+		} else if (id === 'near') out.set(-0.02, 0, R);
 		else if (id === 'far') out.set(-0.02, 0, -R);
 		else {
 			const layer = LAYERS[id as LayerId];
@@ -750,6 +818,7 @@ export class Subsea {
 			mesh.customDepthMaterial?.dispose();
 		}
 		for (const g of this.#cap.levels) g.dispose();
+		this.#amplifier.dispose();
 		for (const g of this.#owned) g.dispose();
 		for (const rope of this.#ropes) rope.dispose();
 		for (const c of Object.values(this.#contacts)) c.dispose();

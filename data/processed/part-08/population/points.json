@@ -1,0 +1,249 @@
+{
+ "built": "2026-12-17",
+ "sources": [
+  "geonames-cities500",
+  "un-wpp-2024-countries",
+  "natural-earth-countries"
+ ],
+ "settlements": {
+  "listed": 196233,
+  "partsOfOthers": 3420,
+  "farFromLand": 23,
+  "inEconomyNotInWpp": {
+   "GS": 2,
+   "IO": 4000,
+   "PN": 46,
+   "TF": 45
+  }
+ },
+ "places": {
+  "count": 3443681,
+  "peoplePerPlaceAtMost": 2500
+ },
+ "economies": 237,
+ "peopleMostSumMillion": 8368.7,
+ "timings": {
+  "landSeconds": 17.0,
+  "placesSeconds": 48.6,
+  "settlementsAndWeighSeconds": 25.7,
+  "totalSeconds": 252.0
+ },
+ "files": {
+  "people-10k": {
+   "points": 836867,
+   "each": 10000,
+   "alive2026": 830066,
+   "alive1990": 532777,
+   "economiesWithoutPoint": {
+    "FLK": 3521,
+    "NIU": 2483,
+    "TKL": 2691,
+    "VAT": 726
+   },
+   "peoplePerPointRange": [
+    6436,
+    14843
+   ],
+   "economiesWithinFourPercentOfEach": 208,
+   "file": {
+    "name": "people-10k.bin",
+    "sha256": "714b6164244954f8c843fb1698993567af9ee9b5fab2309599aa67894e85f5e7",
+    "headerBytes": 62904,
+    "bytes": 5084114,
+    "gzip9": 2848655,
+    "zstd19": 2530958
+   },
+   "layouts": {
+    "explicit 10 B: lon, lat, economy, rank_online, rank_alive as uint16, interleaved by field, plain": {
+     "bytes": 8368670,
+     "gzip9": 5744539,
+     "zstd19": 5041052
+    },
+    "explicit 10 B, byte planes": {
+     "bytes": 8368670,
+     "gzip9": 3001194,
+     "zstd19": 2611652
+    },
+    "chosen 6 B: lon, lat, rank_online in byte planes; economy and rank_alive from the order": {
+     "bytes": 5021202,
+     "gzip9": 2827572,
+     "zstd19": 2514458
+    }
+   },
+   "secondsToCutAndWrite": 76.4,
+   "checks": {
+    "aliveCountError": {
+     "mean": 0.238,
+     "max": [
+      0.5,
+      "GUM 2022"
+     ]
+    },
+    "onlineCountError": {
+     "economyYears": 7290,
+     "mean": 0.697,
+     "p99": 3.43,
+     "max": [
+      7.67,
+      "IND 2012: 14201 points online of 127868, share 0.1110"
+     ]
+    },
+    "longestRunWithoutDrawnPointRelativeToMeanSpacing": {
+     "BRA": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 2.1,
+      "alive 0.6, online 0.1": 3.48
+     },
+     "CHN": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.48
+     },
+     "COD": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.47
+     },
+     "IND": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.48
+     },
+     "NGA": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.47
+     },
+     "USA": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.48
+     }
+    },
+    "squaresOfTenDegreesMisplacedPercent": 0.014,
+    "pointsInTheSea": 0,
+    "pointsOnTheSameStoredSpot": 7737,
+    "millionPeopleWithin50km": {
+     "Tokyo": 31.64,
+     "Delhi": 26.2,
+     "Shanghai": 31.95,
+     "Lagos": 18.07,
+     "Kinshasa": 20.98,
+     "Sao Paulo": 16.04,
+     "Cairo": 23.1,
+     "Mumbai": 21.29
+    }
+   }
+  },
+  "people-100k": {
+   "points": 83680,
+   "each": 100000,
+   "alive2026": 83003,
+   "alive1990": 53279,
+   "economiesWithoutPoint": {
+    "AIA": 14843,
+    "BES": 31913,
+    "BLM": 11550,
+    "COK": 17855,
+    "FLK": 3521,
+    "GIB": 40867,
+    "KNA": 47089,
+    "LIE": 40368,
+    "MAF": 37450,
+    "MCO": 38956,
+    "MSR": 10677,
+    "NIU": 2483,
+    "NRU": 12101,
+    "PLW": 19820,
+    "SHN": 6617,
+    "SMR": 34769,
+    "SPM": 6436,
+    "SXM": 44447,
+    "TCA": 47148,
+    "TKL": 2691,
+    "TUV": 11001,
+    "VAT": 726,
+    "VGB": 39936,
+    "WLF": 15053
+   },
+   "peoplePerPointRange": [
+    52044,
+    138445
+   ],
+   "economiesWithinFourPercentOfEach": 170,
+   "file": {
+    "name": "people-100k.bin",
+    "sha256": "90fb2f1800a12ac738af5807865b74a9f5629d057f99f4894a5d33f906f0fe72",
+    "headerBytes": 55280,
+    "bytes": 557368,
+    "gzip9": 364182,
+    "zstd19": 334894
+   },
+   "layouts": null,
+   "secondsToCutAndWrite": 61.3,
+   "checks": {
+    "aliveCountError": {
+     "mean": 0.226,
+     "max": [
+      0.5,
+      "BDI 2006"
+     ]
+    },
+    "onlineCountError": {
+     "economyYears": 6986,
+     "mean": 0.473,
+     "p99": 2.59,
+     "max": [
+      4.53,
+      "TZA 2017: 76 points online of 557, share 0.1446"
+     ]
+    },
+    "longestRunWithoutDrawnPointRelativeToMeanSpacing": {
+     "BRA": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.53
+     },
+     "CHN": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.47
+     },
+     "COD": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.44
+     },
+     "IND": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.48
+     },
+     "NGA": {
+      "alive 0.5, online 0.3": 1.8,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.45
+     },
+     "USA": {
+      "alive 0.5, online 0.3": 1.81,
+      "alive 1.0, online 0.7": 1.4,
+      "alive 0.6, online 0.1": 3.47
+     }
+    },
+    "squaresOfTenDegreesMisplacedPercent": 0.118,
+    "pointsInTheSea": 0,
+    "pointsOnTheSameStoredSpot": 179,
+    "millionPeopleWithin50km": {
+     "Tokyo": 31.7,
+     "Delhi": 25.9,
+     "Shanghai": 32.1,
+     "Lagos": 18.0,
+     "Kinshasa": 21.01,
+     "Sao Paulo": 16.1,
+     "Cairo": 23.0,
+     "Mumbai": 21.3
+    }
+   }
+  }
+ }
+}

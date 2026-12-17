@@ -1,5 +1,5 @@
 {
-	"about": "Decisions on the cable records that no rule can take, each with its reason. Read by scripts/data/merge_cables.py. 'same' and 'different' say whether two records are one cable; 'samePoint' and 'apart' whether two places are one; 'correct' changes a record, also with 'joins' (it ends at another cable at sea) and 'until' (month of its expected retirement), which the panel shows; 'drop' leaves a record out; 'countries' gives one name to a country that the files call differently.",
+	"about": "Decisions on the cable records that no rule can take, each with its reason. Read by scripts/data/merge_cables.py. 'same' and 'different' say whether two records are one cable; 'samePoint' and 'apart' whether two places are one; 'correct' changes a record, also with 'joins' (it ends at another cable at sea) and 'until' (month of its expected retirement), which the panel shows; 'drop' leaves a record out; 'countries' gives one name to a country that the files call differently. A branch with 'at' begins at that place of the trunk and not where it would be shortest.",
 	"same": [],
 	"different": [
 		{
@@ -163,6 +163,25 @@
 				"Kitsilano, Vancouver, British Columbia, Canada"
 			],
 			"why": "The sea cable starts at Canal Beach in Port Alberni and runs through Alberni Inlet and Trevor Channel: https://subtelforum.com/topaz-submarine-fibre-optic-cable-update/ (15 July 2021). The record led it around Vancouver Island to Vancouver."
+		},
+		{
+			"name": "Pacific Light Cable Network (PLCN)",
+			"set": {
+				"branches": [
+					{
+						"landing": 2,
+						"between": [
+							0,
+							1
+						],
+						"at": [
+							26.12,
+							128.37
+						]
+					}
+				]
+			},
+			"why": "The license (FCC, DA 22-141) puts the first branching unit 693 km of cable from Toucheng. This place is about as far from Toucheng along the line that we computed; the position itself is not published. The shortest branch would have left the trunk 40 km from Toucheng. The license also has a second branching unit farther on, 678 km of cable from Baler, whose place is not known. The branch is drawn as the shortest way by sea."
 		}
 	],
 	"drop": [],

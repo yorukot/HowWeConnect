@@ -6,15 +6,7 @@
 import { type Object3D, Quaternion, Vector3 } from 'three';
 import aircabin from '../../remote/layout/aircabin.json';
 import { type Cables, cableOf } from '../../remote/paths';
-import {
-	DEMONSTRATION,
-	Flow,
-	glowOf,
-	orderOf,
-	type Schedule,
-	UNIT_SPEED,
-	UNITS_PER_SECOND
-} from '../../remote/sharing';
+import { Flow, glowOf, orderOf, UNIT_SPEED, UNITS_PER_SECOND } from '../../remote/sharing';
 import type { Remote } from '../../remote/state';
 import { Path } from '../../travel/path';
 import { smoothstep } from '../../world/math';
@@ -92,15 +84,10 @@ const _quat = new Quaternion();
 
 export class RemoteFlow {
 	readonly #signs: Sprites;
-	#flow = new Flow(DEMONSTRATION, FLOW_REACH);
+	#flow = new Flow(1, FLOW_REACH);
 
 	constructor(parent: Object3D) {
 		this.#signs = new Sprites(parent, 900, 0.3);
-	}
-
-	/** How many are active when. The tour keeps the demonstration; visitors may choose a number. */
-	set schedule(schedule: Schedule) {
-		if (schedule !== this.#flow.schedule) this.#flow = new Flow(schedule, FLOW_REACH);
 	}
 
 	update(view: View, r: Remote): void {
@@ -109,18 +96,20 @@ export class RemoteFlow {
 		const there = r.sharing * r.first;
 		if (there > 0.004 && view.dist < 400) {
 			poseVehicle('first', r.flown, _origin, _quat);
+			const active = Math.max(1, Math.round(r.passengers));
+			if (active !== this.#flow.active) this.#flow = new Flow(active, FLOW_REACH);
 			const flow = this.#flow;
 			const pixel = view.metresPerPixel();
 			// Dots stay dots: from close by as large as a coin, from afar large enough to be counted.
 			const size = Math.max(1.9, Math.min(5, 0.035 / pixel));
-			PLACES.forEach((p, rank) => {
+			for (let rank = 0; rank < PLACES.length; rank++) {
 				const on = glowOf(rank, r.passengers);
-				if (on < 0.004) return;
-				this.#lift(_at.copy(p.device));
+				if (on < 0.004) continue;
+				this.#lift(_at.copy(PLACES[rank]!.device));
 				const beat = r.flow >= 0 ? flow.pulse(rank, r.flow) : 0;
 				signs.add('glow', _at, size * (2.6 + 2.6 * beat), there * on * (0.3 + 0.45 * beat), 0);
 				signs.add('unit', _at, size * 0.85, there * on * 0.9, 0);
-			});
+			}
 			for (let unit = flow.entered(r.flow) - 1; unit >= 0; unit--) {
 				const at = (r.flow - unit / UNITS_PER_SECOND) * UNIT_SPEED;
 				if (at >= LONGEST) break;

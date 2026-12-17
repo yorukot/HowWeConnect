@@ -20,6 +20,8 @@ Calculation: 0.525 / 100 × 1,000 = 5.25. Write "about 5". Do not write "0.5 per
 
 **The picture.** 1,000 points of light, 5 of them start from satellites. Then all 1,000, also the 5, run through the ground. This shows the size and the link between both networks in one move. The other 995 must not be labelled "cable": many start on mobile networks.
 
+**Where they begin is invented.** Each of the 995 begins at a point where people are online ([people.md](people.md)) and runs to the nearest city that it reaches with at most 150 km over water, or to another one at most 1.4 times as far, and never farther than 3,500 km; the 6 percent of the points in view without such a way, most of them on islands, are left out. The size of the disc at a city therefore follows from this rule (`scripts/part-07/place_requests.py`) and says nothing about its traffic, so the name "Illustrative places" stands in the picture with it.
+
 **Why this number is the best one**
 
 - It was counted by somebody who is not a satellite operator.

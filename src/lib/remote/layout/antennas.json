@@ -61,7 +61,7 @@
 				"direction": [0, 1, 0],
 				"distance": 0.5,
 				"key": "adapter-plate",
-				"touch": [0.86, 0.055, 0.2]
+				"touch": [0.84, 0.055, 0.197]
 			},
 			{
 				"part": "antenna-cables",
@@ -69,7 +69,7 @@
 				"direction": [0, 1, 0],
 				"distance": 0.5,
 				"key": "coaxial-cables",
-				"touch": [-0.17, 0.0617, 0.15],
+				"touch": [-0.1635, 0.0642, 0.1559],
 				"note": "lies on adapter-plate and moves with it"
 			},
 			{
@@ -94,23 +94,18 @@
 				"direction": [0, 1, 0],
 				"distance": 0,
 				"key": "frames",
-				"touch": [1.46, -0.0774, 0.392]
+				"touch": [1.46, -0.0588, 0.3812]
 			}
 		],
 		"azimuth": {
-			"parts": [
-				"turning-frame",
-				"antenna-panel"
-			],
+			"parts": ["turning-frame", "antenna-panel"],
 			"pivot": [0.15, 0.055, 0.0],
 			"axis": [0, 1, 0],
 			"range": null,
 			"rule": "Heading a in degrees, 0 forward, positive to starboard: turn both parts about the vertical line through `pivot` by −a about +y. Turns without end."
 		},
 		"elevation": {
-			"parts": [
-				"antenna-panel"
-			],
+			"parts": ["antenna-panel"],
 			"pivot": [0.15, 0.184, 0.0],
 			"axis": [0, 0, 1],
 			"range": [-10, 90],
@@ -128,10 +123,7 @@
 		"width": 1.12,
 		"height": 0.391,
 		"shell": 0.01,
-		"parts": [
-			"radome",
-			"radome-section"
-		],
+		"parts": ["radome", "radome-section"],
 		"section": {
 			"part": "radome-section",
 			"direction": [0.451, 0.35, 0.821],
@@ -139,11 +131,7 @@
 			"rule": "A piece of the shell that fits exactly into `radome`. Closed it moves with the radome. Taken out, it shows the honeycomb core at the cut and the inside."
 		},
 		"outline": {
-			"columns": [
-				"x",
-				"top",
-				"half width"
-			],
+			"columns": ["x", "top", "half width"],
 			"rule": "Height of the centre line above the crown and half width at the edge on the skin, for other models of the same radome.",
 			"stations": [
 				[-1.22, -0.0, 0.0],
@@ -257,7 +245,7 @@
 				"direction": [0, 1, 0],
 				"distance": 0,
 				"key": "frames",
-				"touch": [1.46, -0.0774, 0.392]
+				"touch": [1.46, -0.0588, 0.3812]
 			}
 		],
 		"units": [
@@ -298,7 +286,7 @@
 			}
 		],
 		"key": "ground-antenna",
-		"touch": [0.02, -0.12, 0.012],
+		"touch": [0.02, -0.12, 0.022],
 		"rule": "Modelled at the origin with its foot on y = 0, hanging down. Put it at `at` in the frame of the aircraft, no turn."
 	},
 	"passages": {

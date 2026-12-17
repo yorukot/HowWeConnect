@@ -12,7 +12,7 @@ import home from './layout/home.json';
 import { cable, type CableId, Path, rounded, type Triple } from './path';
 
 export type RouteId = 'home' | 'mobile';
-export type LinkId = 'wifi' | 'phone' | 'window' | 'cellular';
+export type LinkId = 'wifi' | 'phone' | 'cellular';
 
 /** A piece of a route: a cable, or the way through a device between two plugs. */
 export interface Leg {
@@ -114,14 +114,14 @@ export const LINKS: Record<LinkId, { readonly from: Vector3; readonly to: Vector
 	// The antennas of a laptop are in its lid, those of a router in its case.
 	wifi: { from: at(home.devices.laptop.at, 0.14), to: at(home.devices.router.at, 0.12) },
 	phone: { from: at(home.devices.phone.at, 0.01), to: at(home.devices.router.at, 0.12) },
-	// The first metres of the way to the antenna, as far as the west window.
-	window: (() => {
-		const from = at(home.devices.phone.at, 0.01);
-		const to = at(cell.antenna);
-		return { from, to: from.clone().lerp(to, (from.x - home.room.x[0]!) / (from.x - to.x)) };
-	})(),
 	cellular: { from: at(home.devices.phone.at, 0.01), to: at(cell.antenna) }
 };
 
 export const linkLength = (id: LinkId) => LINKS[id].from.distanceTo(LINKS[id].to);
 export const isLink = (id: string): id is LinkId => id in LINKS;
+
+/** Metres along the way of the mobile network at which its line comes to the ground. */
+export const FOOT = (() => {
+	const { points, at } = route('mobile').path;
+	return at[points.findIndex((p) => p.y < 0.5)]!;
+})();

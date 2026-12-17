@@ -154,8 +154,23 @@
 		"thickness": 0.0019,
 		"place": { "x": -0.018, "z": 0.052, "turn": 14 }
 	},
+	"amplifier": {
+		"about": "A simplified amplifier in metres, of our own shape and not one maker's product: a housing in the middle, a flexible joint at each end of it, and a tapered sleeve that keeps the cable from bending sharply. x is its middle in the frame of the cable, sinks is how deep it lies in the mud.",
+		"source": {
+			"design": "Representative repeaters from different manufacturers, figure 2.5 of Carter et al., Submarine Cables and the Oceans: Connecting the World, UNEP-WCMC Biodiversity Series 31, ICPC/UNEP/UNEP-WCMC, 2009, page 20",
+			"record": "icpc-unep-2009-fig25",
+			"stated": "One type approx. 3 m long and 314 mm across, with the parts bend limiter, flexible coupling, amplifier section, flexible coupling, bend limiter; another up to 4.4 m long and 270 mm across, with an amplifier section of 0.7 to 1.47 m",
+			"ours": "Lengths of the joints and sleeves, all edges and the color"
+		},
+		"x": -9,
+		"length": 3,
+		"housing": { "length": 1.1, "diameter": 0.314 },
+		"joint": { "length": 0.14, "diameter": 0.2 },
+		"sleeve": { "from": 0.17, "to": 0.04 },
+		"sinks": 0.03
+	},
 	"fiber": {
-		"about": "One fiber, true diameters in metres. The model is 100 times larger. Lengths along it in micrometers: glass without coating at its end, and the whole piece. `factor` is how much it is enlarged when it stands under the magnifier (state `magnified` = 1). `pace` micrometers are covered in one beat; `slot` is the drawn length of one rise or fall. Both are our choice: one real symbol is about 8 millimeters long, ten times as long as the picture is wide, and crosses it in a few picoseconds.",
+		"about": "One fiber, true diameters in metres. The model is 100 times larger. Lengths along it in micrometers: glass without coating at its end, and the whole piece. `pace` micrometers are covered in one beat; `slot` is the shortest pulse and the shortest gap. `bend` is drawn far tighter than any in a cable. All of these are our choice: one real symbol is about 8 millimeters long, ten times as long as the picture is wide, and crosses it in a few picoseconds. `piece` is the stretch in which several signals are shown, with the length of the ways into it and out of it.",
 		"coating": 0.00025,
 		"cladding": 0.000125,
 		"light": 0.0000123,
@@ -163,9 +178,10 @@
 		"model": 100,
 		"bare": 850,
 		"length": 15000,
-		"factor": 400,
 		"pace": 260,
-		"slot": 130
+		"slot": 40,
+		"bend": { "from": -690, "to": -110, "turn": 26 },
+		"piece": { "length": 560, "way": 190, "spread": 34, "partner": 205 }
 	},
 	"ground": {
 		"about": "The deep place: x, y up, z in metres; y = 0 is the ground at the origin. The cable lies on it and sinks in a little. Course of its axis seen from above as [x, z].",

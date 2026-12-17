@@ -684,7 +684,7 @@
    }
   ],
   "definition": "Surface model of a hull for 14,000 containers that is published for tests of computer programs. We read it with our own small reader for IGES surfaces.",
-  "license": "No licence stated with the download. The file is not kept in the repository. Our table is a changed hull: other length, beam, depth, bulb and bow",
+  "license": "No licence stated with the download. The file is not kept in the repository. It was only looked at: the ship on the site has a hull of our own and uses nothing from this file",
   "redistributable": false,
   "limitations": [
    "The paper that describes the hull was not found (404). Draught and displacement of the test case are therefore not stated here."

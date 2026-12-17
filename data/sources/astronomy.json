@@ -40,7 +40,7 @@
     "title": "Moon Fact Sheet",
     "publisher": "NASA NSSDCA",
     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
-    "published": null,
+    "published": "2024-01-11",
     "retrieved": "2026-12-16",
     "locator": "Bulk parameters and Orbital parameters",
     "values": [
@@ -251,7 +251,7 @@
     "title": "International Space Station",
     "publisher": "NASA",
     "url": "https://www.nasa.gov/reference/international-space-station/",
-    "published": null,
+    "published": "2025-11-27",
     "retrieved": "2026-12-16",
     "locator": "ISS characteristics; page undated",
     "values": [
@@ -472,7 +472,7 @@
     "title": "Types of orbits",
     "publisher": "European Space Agency",
     "url": "https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits",
-    "published": null,
+    "published": "2020-03-30",
     "retrieved": "2026-12-16",
     "locator": "GEO and LEO sections",
     "values": [

@@ -86,44 +86,50 @@
 		]
 	},
 	"low": {
-		"frame": "x forward, y up (away from the Earth), z right; origin in the middle of the body",
+		"frame": "x along the wings, y up (away from the Earth), z towards the edge with the thruster; origin in the middle of the body",
+		"flight": {
+			"comment": "The thruster pushes along -z, so flying along -z with the wings across the track is a reasonable choice. How this kind flies is not documented. `fore` and `aft` are only names: the wings on +x and -x.",
+			"direction": [0, 0, -1]
+		},
 		"objects": {
 			"low-body": {
 				"holds": "flat body with everything on it"
 			},
 			"low-wing-fore": {
-				"pivot": [2.05, 0, 0],
+				"pivot": [1.41, 0.5, 0],
 				"axis": [1, 0, 0],
 				"cellsFace": [0, 1, 0]
 			},
 			"low-wing-aft": {
-				"pivot": [-2.05, 0, 0],
+				"pivot": [-1.41, 0.5, 0],
 				"axis": [1, 0, 0],
 				"cellsFace": [0, 1, 0]
 			}
 		},
 		"tiny": "low-satellite-tiny",
 		"wingTurn": "rotation.x = a makes the cells face (0, cos a, sin a).",
-		"body": [4.1, 0.25, 2.7],
-		"size": [30.2, 0.9, 4.1],
-		"radius": 15.3,
+		"body": [2.7, 0.1, 4.1],
+		"size": [35.0, 0.8, 5.3],
+		"radius": 17.7,
 		"earthSide": [0, -1, 0],
 		"userPanels": [
-			[-0.72, -0.16, -0.56],
-			[-0.72, -0.16, 0.56],
-			[0.72, -0.16, -0.56],
-			[0.72, -0.16, 0.56]
+			[-0.66, -0.06, 1.36],
+			[0.66, -0.06, 1.36],
+			[-0.66, -0.06, 0.065],
+			[0.66, -0.06, 0.065],
+			[-0.66, -0.06, -1.305]
 		],
 		"gatewayDishes": [
-			[1.62, -0.36, -1.05],
-			[-1.62, -0.36, 1.05]
+			[2.51, 0.11, 1.8],
+			[-2.67, 0.11, 1.62],
+			[-2.51, 0.11, -1.94]
 		],
 		"views": [
 			{
 				"name": "from below and beside",
 				"target": [0, 0, 0],
 				"direction": [0.35, -0.5, 0.79],
-				"distance": 30
+				"distance": 35
 			}
 		]
 	},

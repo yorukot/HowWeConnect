@@ -5,6 +5,9 @@ import travel from '#lib/data/travel.json';
 import { en } from '#lib/i18n/locales/en/index.ts';
 import { interpolate, Translator } from '#lib/i18n/translator.ts';
 import type { InfoBlock } from '#lib/i18n/types.ts';
+import { choicesFor, namesOf } from '#lib/tour/explore.ts';
+import { TRAVEL } from '#lib/tour/travel.ts';
+import { TRAVEL_TOPIC } from '#lib/tour/travel-explore.ts';
 import { infoParams } from '#lib/ui/values.ts';
 
 interface Figure {
@@ -171,10 +174,11 @@ describe('claims without evidence', () => {
 });
 
 describe('names in the neighbourhood', () => {
-	it('exist for every annotation of the tour', () => {
-		const tour = readFileSync('src/lib/tour/travel.ts', 'utf8');
-		const ids = [.../type MarkId =([^;]+);/.exec(tour)![1]!.matchAll(/'([^']+)'/g)].map((m) => m[1]!);
-		expect(ids.length).toBeGreaterThan(5);
+	it('exist for every annotation of the tour, and for every part named in a view', () => {
+		const views = TRAVEL_TOPIC.groups.flatMap((group) => group.views);
+		const named = views.flatMap((view) => namesOf(view, choicesFor(view, {})));
+		const ids = [...TRAVEL.flatMap((step) => step.marks), ...named].map((mark) => mark.id);
+		expect(new Set(ids).size).toBeGreaterThan(15);
 		for (const id of ids) expect(en.ui).toHaveProperty([`travel.${id}`]);
 		expect(en.ui).toHaveProperty(['chapter.travel']);
 		expect(en.ui).toHaveProperty(['explore.travel']);

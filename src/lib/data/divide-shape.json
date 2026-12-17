@@ -1,0 +1,947 @@
+{
+	"snapshot": "2026-12-01",
+	"citation": "The CAIDA UCSD AS Relationships Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_2; The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_1; The CAIDA UCSD AS Organizations Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_organizations",
+	"citations": [
+		"The CAIDA UCSD AS Relationships Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_2",
+		"The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_1",
+		"The CAIDA UCSD AS Organizations Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_organizations"
+	],
+	"sources": {
+		"relationships": "caida-as-rel2-20261201",
+		"cones": "caida-ppdc-20261201",
+		"organisations": "caida-as2org-20261201",
+		"rings": "calc-as15169-rings",
+		"layout": "calc-as-topology-layout",
+		"routeviews": "routeviews-rib-route-views2-20261201"
+	},
+	"figures": {
+		"networks": {
+			"value": 81994,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"links": {
+			"value": 745427,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"linksCustomer": {
+			"value": 170045,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"linksPeer": {
+			"value": 347057,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"linksExchange": {
+			"value": 228325,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"collectors": {
+			"value": 33,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"collectorsRouteviews": {
+			"value": 15,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"collectorsRis": {
+			"value": 18,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"days": {
+			"value": 5,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"lookingGlasses": {
+			"value": 11,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"exchangesRemoved": {
+			"value": 28,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"clique": {
+			"value": 18,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"withCustomers": {
+			"value": 13029,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"leaves": {
+			"value": 30039,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"largestCone": {
+			"value": 57653,
+			"unit": "count",
+			"sources": [
+				"caida-ppdc-20261201"
+			]
+		},
+		"mostLinks": {
+			"value": 10472,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"hostsgLinks": {
+			"value": 10389,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"hostsgPeers": {
+			"value": 10322,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"hostsgCone": {
+			"value": 216,
+			"unit": "count",
+			"sources": [
+				"caida-ppdc-20261201"
+			]
+		},
+		"googleLinks": {
+			"value": 318,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"googlePeers": {
+			"value": 292,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"googleCustomers": {
+			"value": 19,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"googleOwnCustomers": {
+			"value": 17,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"caida-as2org-20261201"
+			]
+		},
+		"googleProviders": {
+			"value": 7,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201"
+			]
+		},
+		"googleCone": {
+			"value": 20,
+			"unit": "count",
+			"sources": [
+				"caida-ppdc-20261201"
+			]
+		},
+		"googlePeerCountries": {
+			"value": 48,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"caida-as2org-20261201"
+			]
+		},
+		"googleOwn": {
+			"value": 8,
+			"unit": "count",
+			"sources": [
+				"peeringdb-net-433"
+			]
+		},
+		"googleNamedAsns": {
+			"value": 47,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201"
+			]
+		},
+		"googleNamedOrgs": {
+			"value": 17,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201"
+			]
+		},
+		"googleNamedInGraph": {
+			"value": 24,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201",
+				"caida-as-rel2-20261201"
+			]
+		},
+		"googleFacilities": {
+			"value": 100,
+			"unit": "count",
+			"sources": [
+				"google-peering-infrastructure"
+			]
+		},
+		"ring1": {
+			"value": 318,
+			"unit": "count",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"ring2": {
+			"value": 33745,
+			"unit": "count",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"ring3": {
+			"value": 42678,
+			"unit": "count",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"ringFar": {
+			"value": 5252,
+			"unit": "count",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"farthest": {
+			"value": 7,
+			"unit": "count",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"withinTwo": {
+			"value": 34064,
+			"unit": "count",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"withinTwoShare": {
+			"value": 0.4154,
+			"unit": "share",
+			"sources": [
+				"calc-as15169-rings"
+			]
+		},
+		"routeviewsNetworks": {
+			"value": 81356,
+			"unit": "count",
+			"sources": [
+				"routeviews-rib-route-views2-20261201"
+			]
+		},
+		"routeviewsLinks": {
+			"value": 173699,
+			"unit": "count",
+			"sources": [
+				"routeviews-rib-route-views2-20261201"
+			]
+		},
+		"routeviewsShare": {
+			"value": 0.3351,
+			"unit": "share",
+			"sources": [
+				"routeviews-rib-route-views2-20261201"
+			]
+		},
+		"routeviewsGoogle": {
+			"value": 51,
+			"unit": "count",
+			"sources": [
+				"routeviews-rib-route-views2-20261201"
+			]
+		},
+		"noAnchor": {
+			"value": 525,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201",
+				"natural-earth-countries"
+			]
+		},
+		"noOrganisation": {
+			"value": 481,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201"
+			]
+		},
+		"anchorCountries": {
+			"value": 232,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201",
+				"natural-earth-countries"
+			]
+		},
+		"usNetworks": {
+			"value": 19013,
+			"unit": "count",
+			"sources": [
+				"caida-as2org-20261201"
+			]
+		},
+		"core": {
+			"value": 51955,
+			"unit": "count",
+			"sources": [
+				"calc-as-topology-layout"
+			]
+		},
+		"layoutSteps": {
+			"value": 300,
+			"unit": "count",
+			"sources": [
+				"calc-as-topology-layout"
+			]
+		},
+		"pivots": {
+			"value": 48,
+			"unit": "count",
+			"sources": [
+				"calc-as-topology-layout"
+			]
+		},
+		"closerThanGoogle": {
+			"value": 19346,
+			"unit": "count",
+			"sources": [
+				"calc-as-topology-layout"
+			]
+		},
+		"drawnTier0": {
+			"value": 81552,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"calc-as-topology-layout"
+			]
+		},
+		"drawnTier1": {
+			"value": 88493,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"calc-as-topology-layout"
+			]
+		},
+		"drawnTier2": {
+			"value": 80182,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"calc-as-topology-layout"
+			]
+		},
+		"drawnPeerCone": {
+			"value": 10,
+			"unit": "count",
+			"sources": [
+				"calc-as-topology-layout"
+			]
+		},
+		"drawnLinks": {
+			"value": 250227,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"calc-as-topology-layout"
+			]
+		},
+		"drawnNone": {
+			"value": 296,
+			"unit": "count",
+			"sources": [
+				"caida-as-rel2-20261201",
+				"calc-as-topology-layout"
+			]
+		}
+	},
+	"reveal": [
+		1,
+		10,
+		50,
+		318
+	],
+	"rings": [
+		1,
+		318,
+		33745,
+		42678,
+		4863,
+		356,
+		32,
+		1
+	],
+	"googleOwn": [
+		15169,
+		19527,
+		36040,
+		43515,
+		16550,
+		139070,
+		139190,
+		396982
+	],
+	"named": [
+		{
+			"id": "google",
+			"asn": 15169,
+			"row": 0,
+			"hops": 0,
+			"lat": 39.411,
+			"lon": -98.24,
+			"layout": [
+				0.04075,
+				0.02609,
+				-0.0041
+			],
+			"organisation": "Google LLC"
+		},
+		{
+			"id": "lumen",
+			"asn": 3356,
+			"row": 1,
+			"hops": 1,
+			"lat": 39.538,
+			"lon": -97.483,
+			"layout": [
+				-0.33177,
+				0.20282,
+				0.52846
+			],
+			"organisation": "Level 3 Parent, LLC"
+		},
+		{
+			"id": "gtt",
+			"asn": 3257,
+			"row": 2,
+			"hops": 1,
+			"lat": 39.562,
+			"lon": -97.516,
+			"layout": [
+				-0.06289,
+				0.08135,
+				0.12641
+			],
+			"organisation": "GTT Communications Inc."
+		},
+		{
+			"id": "arelion",
+			"asn": 1299,
+			"row": 3,
+			"hops": 1,
+			"lat": 65.859,
+			"lon": 19.017,
+			"layout": [
+				-0.0524,
+				-0.02237,
+				-0.01214
+			],
+			"organisation": "Arelion Sweden AB"
+		},
+		{
+			"id": "tata",
+			"asn": 6453,
+			"row": 4,
+			"hops": 1,
+			"lat": 39.587,
+			"lon": -97.435,
+			"layout": [
+				-0.02019,
+				-0.03593,
+				-0.0262
+			],
+			"organisation": "TATA COMMUNICATIONS (AMERICA) INC"
+		},
+		{
+			"id": "ntt",
+			"asn": 2914,
+			"row": 5,
+			"hops": 1,
+			"lat": 39.526,
+			"lon": -97.572,
+			"layout": [
+				-0.04223,
+				-0.02603,
+				-0.02421
+			],
+			"organisation": "NTT America, Inc."
+		},
+		{
+			"id": "hurricane",
+			"asn": 6939,
+			"row": 6,
+			"hops": 1,
+			"lat": 39.496,
+			"lon": -97.397,
+			"layout": [
+				-0.08244,
+				-0.03784,
+				-0.03497
+			],
+			"organisation": "Hurricane Electric LLC"
+		},
+		{
+			"id": "sparkle",
+			"asn": 6762,
+			"row": 8,
+			"hops": 1,
+			"lat": 44.732,
+			"lon": 11.077,
+			"layout": [
+				-0.01713,
+				-0.03766,
+				-0.03602
+			],
+			"organisation": "TELECOM ITALIA SPARKLE S.p.A."
+		},
+		{
+			"id": "pccw",
+			"asn": 3491,
+			"row": 9,
+			"hops": 1,
+			"lat": 22.449,
+			"lon": 114.098,
+			"layout": [
+				-0.02033,
+				-0.04465,
+				-0.02171
+			],
+			"organisation": "PCCW Global (HK) Limited"
+		},
+		{
+			"id": "angola",
+			"asn": 37468,
+			"row": 18,
+			"hops": 1,
+			"lat": -12.183,
+			"lon": 17.984,
+			"layout": [
+				-0.02606,
+				-0.06438,
+				-0.0741
+			],
+			"organisation": "Angola Cables"
+		},
+		{
+			"id": "seacom",
+			"asn": 37100,
+			"row": 48,
+			"hops": 1,
+			"lat": -20.276,
+			"lon": 57.538,
+			"layout": [
+				-0.02159,
+				-0.08313,
+				-0.04012
+			],
+			"organisation": "SEACOM Limited"
+		},
+		{
+			"id": "cloudflare",
+			"asn": 13335,
+			"row": 336,
+			"hops": 2,
+			"lat": 39.629,
+			"lon": -97.344,
+			"layout": [
+				0.02293,
+				0.03201,
+				-0.03277
+			],
+			"organisation": "Cloudflare, Inc."
+		},
+		{
+			"id": "amazon",
+			"asn": 16509,
+			"row": 487,
+			"hops": 2,
+			"lat": 39.382,
+			"lon": -97.794,
+			"layout": [
+				0.03595,
+				0.01898,
+				-0.00494
+			],
+			"organisation": "Amazon.com, Inc."
+		},
+		{
+			"id": "microsoft",
+			"asn": 8075,
+			"row": 1067,
+			"hops": 2,
+			"lat": 40.063,
+			"lon": -98.266,
+			"layout": [
+				0.03881,
+				0.0276,
+				-0.00716
+			],
+			"organisation": "Microsoft Corporation"
+		},
+		{
+			"id": "meta",
+			"asn": 32934,
+			"row": 1384,
+			"hops": 2,
+			"lat": 38.662,
+			"lon": -96.695,
+			"layout": [
+				0.04024,
+				0.03049,
+				-0.00499
+			],
+			"organisation": "Meta Platforms, Inc."
+		}
+	],
+	"paths": [
+		{
+			"id": "cloudflare",
+			"asns": [
+				15169,
+				3356,
+				13335
+			],
+			"rows": [
+				0,
+				1,
+				336
+			],
+			"twoLinkPaths": 272
+		},
+		{
+			"id": "amazon",
+			"asns": [
+				15169,
+				3356,
+				16509
+			],
+			"rows": [
+				0,
+				1,
+				487
+			],
+			"twoLinkPaths": 269
+		},
+		{
+			"id": "microsoft",
+			"asns": [
+				15169,
+				3356,
+				8075
+			],
+			"rows": [
+				0,
+				1,
+				1067
+			],
+			"twoLinkPaths": 243
+		},
+		{
+			"id": "meta",
+			"asns": [
+				15169,
+				3356,
+				32934
+			],
+			"rows": [
+				0,
+				1,
+				1384
+			],
+			"twoLinkPaths": 257
+		}
+	],
+	"layout": {
+		"limit": 1.504449,
+		"note": "positions in the files are in layout units, from -limit to limit",
+		"hull": [
+			[
+				-0.8931,
+				0.2157,
+				1.3124
+			],
+			[
+				-0.8629,
+				0.17,
+				-0.478
+			],
+			[
+				-0.8424,
+				-0.2415,
+				-0.4042
+			],
+			[
+				0.0734,
+				0.1655,
+				0.7893
+			],
+			[
+				-0.8595,
+				0.1623,
+				-0.4849
+			],
+			[
+				1.5043,
+				0.8868,
+				-0.4352
+			],
+			[
+				-0.0334,
+				-0.7074,
+				-0.2046
+			],
+			[
+				-0.5096,
+				0.4523,
+				-0.4763
+			],
+			[
+				1.3986,
+				0.4807,
+				-0.5393
+			],
+			[
+				0.1097,
+				-0.6708,
+				0.0813
+			],
+			[
+				1.3909,
+				0.5045,
+				-0.5519
+			],
+			[
+				1.5043,
+				0.8869,
+				-0.4353
+			],
+			[
+				-0.77,
+				-0.4311,
+				-0.4102
+			],
+			[
+				-0.5528,
+				-0.4858,
+				-0.7605
+			],
+			[
+				-0.2813,
+				-0.6757,
+				-0.644
+			],
+			[
+				-0.2505,
+				-0.4608,
+				-0.7488
+			],
+			[
+				-0.6981,
+				-0.2847,
+				-0.6915
+			],
+			[
+				-0.862,
+				0.1697,
+				-0.4791
+			],
+			[
+				-0.8597,
+				0.1622,
+				-0.4848
+			],
+			[
+				-0.2825,
+				-0.6755,
+				-0.6432
+			],
+			[
+				-0.7481,
+				-0.4019,
+				-0.5858
+			],
+			[
+				-0.8916,
+				0.2027,
+				-0.4112
+			],
+			[
+				-0.5661,
+				-0.4695,
+				-0.7637
+			],
+			[
+				-0.5952,
+				-0.5341,
+				-0.6553
+			],
+			[
+				-0.5672,
+				-0.4693,
+				-0.7629
+			],
+			[
+				-0.3095,
+				0.5622,
+				-0.47
+			],
+			[
+				0.1794,
+				0.4208,
+				0.6276
+			],
+			[
+				-0.8818,
+				0.4037,
+				-0.3248
+			],
+			[
+				-0.8811,
+				0.4035,
+				-0.3259
+			],
+			[
+				-0.8811,
+				0.4036,
+				-0.3259
+			],
+			[
+				0.0959,
+				-0.6519,
+				-0.3024
+			],
+			[
+				-0.0483,
+				-0.6611,
+				0.5861
+			],
+			[
+				-0.256,
+				0.709,
+				0.322
+			],
+			[
+				-0.17,
+				-0.7294,
+				0.4905
+			],
+			[
+				-0.0496,
+				-0.6606,
+				0.587
+			],
+			[
+				-0.1702,
+				-0.7293,
+				0.4907
+			],
+			[
+				0.0245,
+				0.0256,
+				0.8046
+			],
+			[
+				-0.0484,
+				-0.6612,
+				0.5861
+			],
+			[
+				-0.0688,
+				0.6938,
+				-0.3823
+			],
+			[
+				-0.417,
+				0.682,
+				0.1409
+			],
+			[
+				-0.4892,
+				0.6237,
+				0.3292
+			]
+		],
+		"hullNote": "the outermost networks in 256 directions, in layout units: a camera that holds these holds all"
+	},
+	"files": {
+		"as-open.bin": {
+			"bytes": 66150,
+			"gzip": 13586
+		},
+		"as-nodes.bin": {
+			"bytes": 2216763,
+			"gzip": 910067
+		},
+		"as-links.bin": {
+			"bytes": 1414111,
+			"gzip": 303227
+		},
+		"as-names.bin": {
+			"bytes": 870070,
+			"gzip": 417322
+		}
+	}
+}

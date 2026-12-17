@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "itu-ictprices-page-2026-12-17",
+  "title": "ICT prices (ITU-D Statistics web page)",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/en/ITU-D/Statistics/Pages/ICTprices/default.aspx",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Section 'ICT price statistics' ('New 2025 ICT price statistics available', download links, DataHub links) and 'Methodology'",
+  "values": [
+   {
+    "quantity": "Latest country-level release offered on 2026-12-17",
+    "value": "2025",
+    "unit": "year",
+    "note": "'Download country-level data for 2008-2025 and group medians'"
+   },
+   {
+    "quantity": "Current baskets",
+    "value": "Fixed broadband (5GB); data-only mobile broadband (5GB); mobile data and voice low (70 min, 50 SMS, 1GB); high (140 min, 20 SMS, 5GB)",
+    "unit": "",
+    "note": "DataHub link names"
+   }
+  ],
+  "licence": "ITU Website Terms of Use (see itu-terms-of-use)",
+  "redistributable": false,
+  "period": "Page state on 2026-12-17",
+  "scope": "World",
+  "kind": "published-offer",
+  "verified": "Read on page (cached HTML).",
+  "license": "ITU website terms of use; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "itu-ipb-manual-2025",
+  "title": "ICT Price Basket Manual 2025: Methodology for the compilation of internationally comparable ICT service price statistics based on retail price data",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/en/ITU-D/Statistics/Documents/ICT_Prices/ITU_IPBQManual_2025.pdf",
+  "published": "2025-01",
+  "retrieved": "2026-12-17",
+  "locator": "Section 3.2: data-only mobile broadband basket (5GB) p. 13; fixed-broadband basket p. 20-21",
+  "values": [
+   {
+    "quantity": "Data-only mobile basket minimum allowance",
+    "value": 5,
+    "unit": "GB per 30 days or four weeks",
+    "note": "Raised from 2 GB"
+   },
+   {
+    "quantity": "Minimum advertised download speed (both baskets)",
+    "value": 256,
+    "unit": "kbit/s",
+    "note": "Data at lower speeds is not counted"
+   },
+   {
+    "quantity": "Fixed basket minimum allowance",
+    "value": 5,
+    "unit": "GB per month",
+    "note": "Unlimited plans entered as 5 GB with a note"
+   }
+  ],
+  "definition": "Mobile: 'the cheapest available mobile data connection from the largest operator in a country, using 3G or more advanced technology, that allows at least 5 GB monthly Internet data usage'. Fixed: 'the monthly price of the cheapest available fixed-broadband Internet subscription plan offering at least 5 GB of data usage per month at a minimum advertised download speed of 256 kbit/s'. Prices include all taxes; promotions, special user groups, night data and zero-rated services excluded; installation fees recorded but not included.",
+  "licence": "ITU Website Terms of Use (see itu-terms-of-use); no licence stated in the extracted text",
+  "redistributable": false,
+  "period": "Rules for data of 2025 onwards",
+  "scope": "World",
+  "kind": "published-offer",
+  "verified": "Text extracted from the PDF with scripts/part-08/pricing_pdftext.py (no PDF tools installed) and read; page numbers from the table of contents.",
+  "license": "ITU website terms of use; facts cited",
+  "verifiedBy": "read in the PDF text"
+ },
+ {
+  "id": "itu-ff2026-affordability-page",
+  "title": "Facts and Figures 2026: Affordability of ICT services (online chapter)",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-affordability-of-ict-services/",
+  "published": "2026-11-03",
+  "retrieved": "2026-12-17",
+  "locator": "Affordability chapter, paragraphs 1-6",
+  "values": [
+   {
+    "quantity": "World median, data-only mobile broadband basket, 2026",
+    "value": 1.2,
+    "unit": "percent of GNI per capita",
+    "note": "'fallen from 1.3 to 1.2 per cent'"
+   },
+   {
+    "quantity": "World median, fixed broadband basket, 2026",
+    "value": 2.3,
+    "unit": "percent of GNI per capita",
+    "note": "'decreased from 2.5 to 2.3 per cent'"
+   },
+   {
+    "quantity": "Economies meeting the 2% target, mobile, 2026",
+    "value": 138,
+    "unit": "of 202 economies",
+    "note": "eight more than in 2025"
+   },
+   {
+    "quantity": "Economies meeting the 2% target, fixed, 2026",
+    "value": 91,
+    "unit": "of 192 economies",
+    "note": "five more than in 2025"
+   },
+   {
+    "quantity": "Country-level 2026 release",
+    "value": "by December 2026",
+    "unit": "",
+    "note": "'Country-level and aggregate statistics for all ICT price baskets for 2026 will be released by December 2026.'"
+   }
+  ],
+  "licence": "Page footer: '©ITU 2026 All right reserved.' The PDF edition of Facts and Figures 2026 is CC BY-NC-SA 3.0 IGO (see itu-ff2026-pdf).",
+  "redistributable": false,
+  "period": "2026",
+  "scope": "World; income groups; LDC, LLDC, SIDS",
+  "kind": "calculated",
+  "verified": "Read on page (cached HTML). Agent D owns the income-group values of 2026; only the statements above are recorded here.",
+  "limitations": [
+   "The 2026 country values were not published on the ITU price page on 2026-12-17; the DataHub refused our program."
+  ],
+  "license": "© ITU (web page); report PDF CC BY-NC-SA 3.0 IGO; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "itu-terms-of-use",
+  "title": "ITU Website Terms of Use",
+  "publisher": "International Telecommunication Union (ITU)",
+  "url": "https://www.itu.int/en/about/Pages/terms-of-use.aspx",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Section on intellectual property",
+  "values": [
+   {
+    "quantity": "Permission",
+    "value": "download, copy and use for personal, educational, or non-commercial purposes with acknowledgement",
+    "unit": "",
+    "note": "Commercial use, redistribution and derivative works need prior written permission"
+   }
+  ],
+  "licence": "n/a",
+  "redistributable": false,
+  "period": "Terms in force on 2026-12-17",
+  "scope": "itu.int content",
+  "kind": "published-offer",
+  "verified": "Read on page (cached HTML).",
+  "license": "Terms page (no licence of its own)",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "fed-h10-2026-12-14",
+  "title": "Foreign Exchange Rates - H.10 Weekly, release of December 14, 2026",
+  "publisher": "Board of Governors of the Federal Reserve System",
+  "url": "https://www.federalreserve.gov/releases/h10/current/",
+  "published": "2026-12-14",
+  "retrieved": "2026-12-17",
+  "locator": "Table 'Rates in currency units per U.S. dollar except as noted by an asterisk', column Dec. 11",
+  "values": [
+   {
+    "quantity": "TWD per USD, 2026-12-11",
+    "value": 33.06,
+    "unit": "TWD/USD",
+    "note": "noon buying rate in New York"
+   },
+   {
+    "quantity": "JPY per USD, 2026-12-11",
+    "value": 161.33,
+    "unit": "JPY/USD",
+    "note": ""
+   },
+   {
+    "quantity": "INR per USD, 2026-12-11",
+    "value": 92.33,
+    "unit": "INR/USD",
+    "note": ""
+   },
+   {
+    "quantity": "SGD per USD, 2026-12-11",
+    "value": 1.2969,
+    "unit": "SGD/USD",
+    "note": ""
+   },
+   {
+    "quantity": "USD per EUR, 2026-12-11",
+    "value": 1.079,
+    "unit": "USD/EUR",
+    "note": "Quoted as US dollars per euro (asterisk)"
+   },
+   {
+    "quantity": "MXN per USD, 2026-12-11",
+    "value": 19.839,
+    "unit": "MXN/USD",
+    "note": ""
+   },
+   {
+    "quantity": "BRL per USD, 2026-12-11",
+    "value": 5.7299,
+    "unit": "BRL/USD",
+    "note": ""
+   },
+   {
+    "quantity": "ZAR per USD, 2026-12-11",
+    "value": 17.4525,
+    "unit": "ZAR/USD",
+    "note": ""
+   },
+   {
+    "quantity": "THB per USD, 2026-12-11",
+    "value": 33.96,
+    "unit": "THB/USD",
+    "note": ""
+   }
+  ],
+  "definition": "Noon buying rates in New York for cable transfers payable in foreign currencies.",
+  "licence": "Federal Reserve Board website policies (https://www.federalreserve.gov/disclaimer.htm, read 2026-12-17): 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.'",
+  "redistributable": true,
+  "period": "2026-12-11",
+  "scope": "23 currencies against the US dollar",
+  "kind": "measured",
+  "verified": "Parsed from the cached HTML by scripts/part-08/prepare_pricing.py; the script asserts that the last column is Dec. 11.",
+  "limitations": [
+   "Chosen as the one official source with one date that covers every currency used. It has no Nigerian naira, Kenyan shilling, Indonesian rupiah or Philippine peso, so those countries are not in the USD 10 comparison.",
+   "The US Treasury reporting rates cover all currencies but were set on 2026-09-30 and differed by 1-9 percent from the H.10 rates of 2026-12-11 (e.g. MXN 18.134 against 19.839); used only for this comparison (us-treasury-rates-2026-09-30)."
+  ],
+  "license": "Public domain (Federal Reserve Board website policy)",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "twn-cht-prepaid-recharge-2026-12-17",
+  "title": "如意卡 儲值/加購上網方案 (prepaid recharge and data packs)",
+  "publisher": "Chunghwa Telecom",
+  "url": "https://www.cht.com.tw/home/campaign/prepaidcard/recharge",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/twn-cht-prepaid-recharge/. Plain HTML; also read: applynew, prepaidplanlist (rate table: NT$0.001/KB), upgrade (5G, fair-use clause)",
+  "values": [
+   {
+    "quantity": "5G 計量6GB (5G metered 6 GB data pack): price",
+    "value": 300,
+    "unit": "TWD",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "5G 計量6GB (5G metered 6 GB data pack): general data and validity",
+    "value": 6.0,
+    "unit": "GB for 60 days",
+    "note": "6 GB, valid 60 days. Buying again before expiry adds the data and restarts the validity."
+   },
+   {
+    "quantity": "4G 計量1GB (4G metered 1 GB data pack): price",
+    "value": 180,
+    "unit": "TWD",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "4G 計量1GB (4G metered 1 GB data pack): general data and validity",
+    "value": 1.0,
+    "unit": "GB for 60 days",
+    "note": "1 GB, valid 60 days. Smallest whole-gigabyte pack."
+   },
+   {
+    "quantity": "4G 計時1小時 (4G one-hour unlimited pass): price",
+    "value": 35,
+    "unit": "TWD",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "4G 計時1小時 (4G one-hour unlimited pass): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 0.0417 days",
+    "note": "Unlimited volume for one hour."
+   },
+   {
+    "quantity": "4G 計時72小時 (4G 72-hour unlimited pass): price",
+    "value": 300,
+    "unit": "TWD",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "4G 計時72小時 (4G 72-hour unlimited pass): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 3 days",
+    "note": "Unlimited volume for 72 hours."
+   },
+   {
+    "quantity": "4G 計日30日 (4G 30-day unlimited): price",
+    "value": 899,
+    "unit": "TWD",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "4G 計日30日 (4G 30-day unlimited): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 30 days",
+    "note": "Unlimited volume for 30 days."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Taiwan, Chunghwa Telecom (中華電信), prepaid 如意卡",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "jpn-ahamo-plan-2026-12-17",
+  "title": "ahamo 料金・データ量",
+  "publisher": "NTT Docomo",
+  "url": "https://ahamo.com/plan/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/jpn-ahamo-plan-r/. Rendered in a headless browser (the plain fetch failed with a TLS error, not a refusal)",
+  "values": [
+   {
+    "quantity": "ahamo, STEP1 (up to 40 GB): price",
+    "value": 3135,
+    "unit": "JPY",
+    "note": "tax included"
+   },
+   {
+    "quantity": "ahamo, STEP1 (up to 40 GB): general data and validity",
+    "value": 40.0,
+    "unit": "GB for 30 days",
+    "note": "Stepped plan: up to 40 GB ¥3,135, up to 60 GB ¥4,125, up to 120 GB ¥5,115 a month, switching automatically unless a cap is set."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Japan, NTT Docomo (including ahamo)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "jpn-docomo-mini2-2026-12-17",
+  "title": "ドコモ mini2",
+  "publisher": "NTT Docomo",
+  "url": "https://www.docomo.ne.jp/charge/docomo_mini2/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/jpn-docomo-mini2/. Comparison table 'ドコモ miniから変更した場合'; closure of ドコモ mini on https://www.docomo.ne.jp/charge/docomo_mini/ (cache jpn-docomo-mini)",
+  "values": [
+   {
+    "quantity": "ドコモ mini2 ステップ1 (docomo mini2, up to 6 GB): price",
+    "value": 3278,
+    "unit": "JPY",
+    "note": "tax included"
+   },
+   {
+    "quantity": "ドコモ mini2 ステップ1 (docomo mini2, up to 6 GB): general data and validity",
+    "value": 6.0,
+    "unit": "GB for 30 days",
+    "note": "Up to 6 GB ¥3,278, up to 12 GB ¥4,598 a month."
+   },
+   {
+    "quantity": "ドコモ mini 4GB (docomo mini, 4 GB) — closed to new applications: price",
+    "value": 2750,
+    "unit": "JPY",
+    "note": "tax included"
+   },
+   {
+    "quantity": "ドコモ mini 4GB (docomo mini, 4 GB) — closed to new applications: general data and validity",
+    "value": 4.0,
+    "unit": "GB for 30 days",
+    "note": "4 GB a month."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Japan, NTT Docomo (including ahamo)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "jpn-docomo-plan-renewal-2026-12-17",
+  "title": "料金プラン改定 2026 (1GB追加オプション)",
+  "publisher": "NTT Docomo",
+  "url": "https://www.docomo.ne.jp/charge/plan_renewal2026/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/jpn-docomo-plan-renewal2026/. Prices changed on 2026-12-01",
+  "values": [
+   {
+    "quantity": "1GB追加オプション (1 GB extra data add-on): price",
+    "value": 550,
+    "unit": "JPY",
+    "note": "tax included"
+   },
+   {
+    "quantity": "1GB追加オプション (1 GB extra data add-on): general data and validity",
+    "value": 1.0,
+    "unit": "GB for 30 days",
+    "note": "1 GB extra at normal speed for ¥550 per GB used."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Japan, NTT Docomo (including ahamo)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "sgp-singtel-hi-2026-12-17",
+  "title": "hi! by Singtel prepaid plans",
+  "publisher": "Singtel",
+  "url": "https://www.singtel.com/personal/products-services/mobile/hi",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/sgp-singtel-hi-prepaid-new/. Requested as /personal/mobile/plans/prepaid-new and redirected; GST note from the prepaid rates PDF (cache sgp-singtel-prepaid-rates-pdf)",
+  "values": [
+   {
+    "quantity": "hi! $15 plan, 5G+ (30 days): price",
+    "value": 15,
+    "unit": "SGD",
+    "note": "tax included"
+   },
+   {
+    "quantity": "hi! $15 plan, 5G+ (30 days): general data and validity",
+    "value": 500.0,
+    "unit": "GB for 30 days",
+    "note": "500 GB for 30 days, usable in Singapore, Malaysia, Indonesia, Thailand and Hong Kong; plus roaming data. Unused data rolls over up to 6 months when topped up before expiry."
+   },
+   {
+    "quantity": "hi! Senior Plan $7, 5G+ (30 days): price",
+    "value": 7,
+    "unit": "SGD",
+    "note": "tax included"
+   },
+   {
+    "quantity": "hi! Senior Plan $7, 5G+ (30 days): general data and validity",
+    "value": 500.0,
+    "unit": "GB for 30 days",
+    "note": "500 GB for 30 days."
+   },
+   {
+    "quantity": "hi! $15 plan at $10/month for 12 months (port-in promotion): price",
+    "value": 10,
+    "unit": "SGD",
+    "note": "tax included"
+   },
+   {
+    "quantity": "hi! $15 plan at $10/month for 12 months (port-in promotion): general data and validity",
+    "value": 500.0,
+    "unit": "GB for 30 days",
+    "note": "The $15 plan (500 GB) at $10 a month for 12 months, then $15."
+   },
+   {
+    "quantity": "hi! $35 plan, 5G+ Enhanced 'Unlimited' (30 days): price",
+    "value": 35,
+    "unit": "SGD",
+    "note": "tax included"
+   },
+   {
+    "quantity": "hi! $35 plan, 5G+ Enhanced 'Unlimited' (30 days): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 30 days",
+    "note": "'Unlimited' local and roaming data for 30 days."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Singapore, Singtel, prepaid brand hi! by Singtel",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "ind-jio-prepaid-list-2026-12-17",
+  "title": "Jio prepaid plans list",
+  "publisher": "Reliance Jio",
+  "url": "https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/ind-jio-prepaid-list-r/. Rendered (prices drawn by JavaScript); 203 plans in the schema.org ItemList",
+  "values": [
+   {
+    "quantity": "Jio Prepaid Plan ₹189 (Value): price",
+    "value": 189,
+    "unit": "INR",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹189 (Value): general data and validity",
+    "value": 2.0,
+    "unit": "GB for 28 days",
+    "note": "2 GB in total for 28 days (not per day)."
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹899 (card label: FREE JIOHOTSTAR + CANVA PRO LITE): price",
+    "value": 899,
+    "unit": "INR",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹899 (card label: FREE JIOHOTSTAR + CANVA PRO LITE): general data and validity",
+    "value": 200.0,
+    "unit": "GB for 90 days",
+    "note": "2 GB per day for 90 days plus 20 GB once = 200 GB. Daily data does not carry over (usual daily-quota rule; not stated)."
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹349 (card label: 5G + AI + JIOHOTSTAR): price",
+    "value": 349,
+    "unit": "INR",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹349 (card label: 5G + AI + JIOHOTSTAR): general data and validity",
+    "value": 56.0,
+    "unit": "GB for 28 days",
+    "note": "2 GB per day for 28 days = 56 GB."
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹399 (card label: UNLIMITED DATA 4G+5G AND OTTS): price",
+    "value": 399,
+    "unit": "INR",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹399 (card label: UNLIMITED DATA 4G+5G AND OTTS): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 28 days",
+    "note": "'Unlimited 4G and 5G data' for 28 days."
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹359 (data pack: 50 GB, 30 days): price",
+    "value": 359,
+    "unit": "INR",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Jio Prepaid Plan ₹359 (data pack: 50 GB, 30 days): general data and validity",
+    "value": 50.0,
+    "unit": "GB for 30 days",
+    "note": "50 GB for 30 days, then unlimited at 64 kbit/s."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "India, Reliance Jio",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "tha-true-package-2026-12-17",
+  "title": "True package catalogue, prepaid list (แพ็กเกจเติมเงิน)",
+  "publisher": "True Corporation",
+  "url": "https://package.true.th/th",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/tha-true-package-home/. Server-rendered list of 11 prepaid packages with priceIncludeVat; general terms at https://www.true.th/promotion/prepaid/packages-general-terms (cache tha-true-packages-general-terms). The list may not show every prepaid pack.",
+  "values": [
+   {
+    "quantity": "เน็ตไม่อั้น 4Mbps 1วัน (Net unlimited, max speed 4 Mbps, 24 hours): price",
+    "value": 34.24,
+    "unit": "THB",
+    "note": "tax included"
+   },
+   {
+    "quantity": "เน็ตไม่อั้น 4Mbps 1วัน (Net unlimited, max speed 4 Mbps, 24 hours): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 1 days",
+    "note": "Unlimited volume at up to 4 Mbit/s for 24 hours."
+   },
+   {
+    "quantity": "Up2U เน็ต 10GB 30วัน ฟรีคูปองแมคโดนัลด์ 200บาท (10 GB for 30 days, with a McDonald's discount code): price",
+    "value": 214.0,
+    "unit": "THB",
+    "note": "tax included"
+   },
+   {
+    "quantity": "Up2U เน็ต 10GB 30วัน ฟรีคูปองแมคโดนัลด์ 200บาท (10 GB for 30 days, with a McDonald's discount code): general data and validity",
+    "value": 10.0,
+    "unit": "GB for 30 days",
+    "note": "10 GB for 30 days; auto-renews."
+   },
+   {
+    "quantity": "เน็ต 8Mbps 50GB/FUP1Mbps 20วัน (50 GB at up to 8 Mbps, then 1 Mbps, 20 days): price",
+    "value": 308.16,
+    "unit": "THB",
+    "note": "tax included"
+   },
+   {
+    "quantity": "เน็ต 8Mbps 50GB/FUP1Mbps 20วัน (50 GB at up to 8 Mbps, then 1 Mbps, 20 days): general data and validity",
+    "value": 50.0,
+    "unit": "GB for 20 days",
+    "note": "50 GB at up to 8 Mbit/s for 20 days, then 1 Mbit/s until expiry."
+   },
+   {
+    "quantity": "เน็ต 20Mbps 50GB (FUP384Kbps) 30วัน (50 GB at up to 20 Mbps, then 384 kbps, 30 days): price",
+    "value": 352.03,
+    "unit": "THB",
+    "note": "tax included"
+   },
+   {
+    "quantity": "เน็ต 20Mbps 50GB (FUP384Kbps) 30วัน (50 GB at up to 20 Mbps, then 384 kbps, 30 days): general data and validity",
+    "value": 50.0,
+    "unit": "GB for 30 days",
+    "note": "50 GB at up to 20 Mbit/s for 30 days, then 384 kbit/s."
+   },
+   {
+    "quantity": "เน็ตไม่อั้นไม่ลดสปีด 20Mbps 30 วัน (unlimited at 20 Mbps, 30 days): price",
+    "value": 533.93,
+    "unit": "THB",
+    "note": "tax included"
+   },
+   {
+    "quantity": "เน็ตไม่อั้นไม่ลดสปีด 20Mbps 30 วัน (unlimited at 20 Mbps, 30 days): general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 30 days",
+    "note": "Unlimited volume at up to 20 Mbit/s for 30 days, 'no speed reduction'."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Thailand, True Corporation (TrueMove H)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "zaf-vodacom-prepaid-data-2026-12-17",
+  "title": "Vodacom prepaid data bundles",
+  "publisher": "Vodacom",
+  "url": "https://www.vodacom.co.za/vodacom/shopping/data/prepaid-data",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/zaf-vodacom-prepaid-data/. VAT from https://www.vodacom.co.za/vodacom/shopping/plans/prepaid-plans ('Price (incl. VAT)'); repeat purchase from the data bundle terms (cache zaf-vodacom-data-terms)",
+  "values": [
+   {
+    "quantity": "Data once-off – Daily valid until midnight: 200MB for R5: price",
+    "value": 5,
+    "unit": "ZAR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "Data once-off – Daily valid until midnight: 200MB for R5: general data and validity",
+    "value": 0.2,
+    "unit": "GB for 1 days",
+    "note": "200 MB (0.2 GB), valid until midnight."
+   },
+   {
+    "quantity": "Data once-off (Monthly): 10GB + 10GB Night owl for R149: price",
+    "value": 149,
+    "unit": "ZAR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "Data once-off (Monthly): 10GB + 10GB Night owl for R149: general data and validity",
+    "value": 10.0,
+    "unit": "GB for 30 days",
+    "note": "10 GB anytime data for 30 days, plus a separate 10 GB 'Night Owl' allowance (night use only; hours not stated) that is not counted."
+   },
+   {
+    "quantity": "Data once-off (Monthly): 15GB + 15GB Night owl for R169 (VodaPay Exclusive): price",
+    "value": 169,
+    "unit": "ZAR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "Data once-off (Monthly): 15GB + 15GB Night owl for R169 (VodaPay Exclusive): general data and validity",
+    "value": 15.0,
+    "unit": "GB for 30 days",
+    "note": "15 GB anytime for 30 days, plus 15 GB Night Owl (not counted)."
+   },
+   {
+    "quantity": "Data once-off – Weekly: 5GB + 5GB Night owl for R49: price",
+    "value": 49,
+    "unit": "ZAR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "Data once-off – Weekly: 5GB + 5GB Night owl for R49: general data and validity",
+    "value": 5.0,
+    "unit": "GB for 7 days",
+    "note": "5 GB anytime for 7 days, plus 5 GB Night Owl (not counted)."
+   },
+   {
+    "quantity": "Data once-off – Daily valid until midnight: 3GB for R32: price",
+    "value": 32,
+    "unit": "ZAR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "Data once-off – Daily valid until midnight: 3GB for R32: general data and validity",
+    "value": 3.0,
+    "unit": "GB for 1 days",
+    "note": "3 GB valid until midnight."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "South Africa, Vodacom",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "deu-o2-prepaid-pricelist-2026-07",
+  "title": "Preisliste Mobilfunk Prepaid, Aktuelles Portfolio (Stand: Juli 2026)",
+  "publisher": "Telefónica Germany (O2)",
+  "url": "https://www.o2online.de/content/dam/o2/documents/preislisten/o2-prepaid-preisliste-mobilfunk.pdf",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/deu-o2-prepaid-preisliste/. PDF linked from the live prepaid page on 2026-12-17; text read with scripts/part-08/pricing_pdftext.py; plan sizes checked against the rendered web page (cache deu-o2-prepaid-r)",
+  "values": [
+   {
+    "quantity": "O2 Prepaid S (Smartphone Pack): price",
+    "value": 9.99,
+    "unit": "EUR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "O2 Prepaid S (Smartphone Pack): general data and validity",
+    "value": 20.0,
+    "unit": "GB for 28 days",
+    "note": "20 GB per 4 weeks, calls and SMS included, EU roaming."
+   },
+   {
+    "quantity": "O2 Data Pack S (Internet-Zusatzoption): price",
+    "value": 3.99,
+    "unit": "EUR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "O2 Data Pack S (Internet-Zusatzoption): general data and validity",
+    "value": 1.0,
+    "unit": "GB for 28 days",
+    "note": "1 GB for 28 days on the basic O2 Prepaid tariff, which has no monthly fee."
+   },
+   {
+    "quantity": "O2 Prepaid Day Pack L: price",
+    "value": 5.99,
+    "unit": "EUR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "O2 Prepaid Day Pack L: general data and validity",
+    "value": 25.0,
+    "unit": "GB for 1 days",
+    "note": "25 GB for 24 hours; the rest expires."
+   },
+   {
+    "quantity": "O2 Prepaid basic tariff, data day rate (Tagesflatrate): price",
+    "value": 1.49,
+    "unit": "EUR",
+    "note": "tax included"
+   },
+   {
+    "quantity": "O2 Prepaid basic tariff, data day rate (Tagesflatrate): general data and validity",
+    "value": 0.15,
+    "unit": "GB for 1 days",
+    "note": "€1.49 on each day with data use; 150 MB a day at full speed."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Germany, O2 (Telefónica Germany), O2 Prepaid",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "mex-movistar-recarga-2026-12-17",
+  "title": "Recarga Movistar",
+  "publisher": "Movistar México (Telefónica)",
+  "url": "https://www.movistar.com.mx/recarga-movistar",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/mex-movistar-recarga-movistar/. Plain HTML; fair-use policy is an image and was not read",
+  "values": [
+   {
+    "quantity": "Recarga Movistar $150: price",
+    "value": 150,
+    "unit": "MXN",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Recarga Movistar $150: general data and validity",
+    "value": 3.0,
+    "unit": "GB for 25 days",
+    "note": "3 GB general data for 25 days, plus 1.15 GB YouTube-only and 1.15 GB TikTok-only."
+   },
+   {
+    "quantity": "Recarga Movistar $200: price",
+    "value": 200,
+    "unit": "MXN",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Recarga Movistar $200: general data and validity",
+    "value": 4.0,
+    "unit": "GB for 30 days",
+    "note": "4 GB general data for 30 days, plus 1.5 GB YouTube-only and 1.5 GB TikTok-only."
+   },
+   {
+    "quantity": "Recarga Movistar $80 (bought twice): price",
+    "value": 80,
+    "unit": "MXN",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Recarga Movistar $80 (bought twice): general data and validity",
+    "value": 1.5,
+    "unit": "GB for 12 days",
+    "note": "1.5 GB general data for 12 days, plus app-only data."
+   },
+   {
+    "quantity": "Recarga Movistar $10: price",
+    "value": 10,
+    "unit": "MXN",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Recarga Movistar $10: general data and validity",
+    "value": 0.1,
+    "unit": "GB for 1 days",
+    "note": "100 MB general data for 1 day."
+   },
+   {
+    "quantity": "Recarga $100 with Recarga Movistar Portabilidad Plus (promotion): price",
+    "value": 100,
+    "unit": "MXN",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Recarga $100 with Recarga Movistar Portabilidad Plus (promotion): general data and validity",
+    "value": 10.0,
+    "unit": "GB for 30 days",
+    "note": "10 GB for 30 days."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Mexico, Movistar México (Recarga Movistar)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "bra-claro-prezao-2026-12-17",
+  "title": "Claro Pré Prezão",
+  "publisher": "Claro Brasil",
+  "url": "https://www.claro.com.br/celular/planos-pre/prezao",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/bra-claro-prezao/. Offer cards and FAQ disagree on the R$30 offer (17 GB + 3 GB YouTube vs 17 GB including 3 GB YouTube); card used",
+  "values": [
+   {
+    "quantity": "Prezão R$30 / 30 dias: price",
+    "value": 30.0,
+    "unit": "BRL",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Prezão R$30 / 30 dias: general data and validity",
+    "value": 17.0,
+    "unit": "GB for 30 days",
+    "note": "17 GB for general use plus 3 GB for YouTube only, 30 days. The page's FAQ says '17GB sendo 3GB de YouTube' (14 GB general); the offer card and renewal text say 17 + 3."
+   },
+   {
+    "quantity": "Prezão R$25 / 25 dias (partial renewal): price",
+    "value": 25.0,
+    "unit": "BRL",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Prezão R$25 / 25 dias (partial renewal): general data and validity",
+    "value": 10.0,
+    "unit": "GB for 25 days",
+    "note": "10 GB general plus 2 GB YouTube only, 25 days."
+   },
+   {
+    "quantity": "Prezão R$20 / 20 dias (partial renewal): price",
+    "value": 20.0,
+    "unit": "BRL",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Prezão R$20 / 20 dias (partial renewal): general data and validity",
+    "value": 8.0,
+    "unit": "GB for 20 days",
+    "note": "8 GB general plus 2 GB YouTube only, 20 days."
+   },
+   {
+    "quantity": "Claro Pré pay-per-day (R$2,19 por dia): price",
+    "value": 2.19,
+    "unit": "BRL",
+    "note": "tax not stated"
+   },
+   {
+    "quantity": "Claro Pré pay-per-day (R$2,19 por dia): general data and validity",
+    "value": 0.25,
+    "unit": "GB for 1 days",
+    "note": "250 MB per day of use for R$2.19."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "Brazil, Claro (Claro Pré, Prezão)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "usa-verizon-prepaid-plans-2026-12-17",
+  "title": "Verizon Prepaid phone plans",
+  "publisher": "Verizon",
+  "url": "https://www.verizon.com/prepaid/plans/phone-plans/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/usa-verizon-prepaid-plans-r/. Rendered (prices drawn by JavaScript)",
+  "values": [
+   {
+    "quantity": "Verizon Prepaid 2 GB: price",
+    "value": 35.0,
+    "unit": "USD",
+    "note": "taxes extra"
+   },
+   {
+    "quantity": "Verizon Prepaid 2 GB: general data and validity",
+    "value": 2.0,
+    "unit": "GB for 30 days",
+    "note": "2 GB a month, then 2G speeds for the rest of the month."
+   },
+   {
+    "quantity": "Verizon Prepaid 15 GB: price",
+    "value": 40.0,
+    "unit": "USD",
+    "note": "taxes extra"
+   },
+   {
+    "quantity": "Verizon Prepaid 15 GB: general data and validity",
+    "value": 15.0,
+    "unit": "GB for 30 days",
+    "note": "15 GB a month, then 2G speeds."
+   },
+   {
+    "quantity": "Verizon Prepaid Unlimited Value: price",
+    "value": 50.0,
+    "unit": "USD",
+    "note": "taxes extra"
+   },
+   {
+    "quantity": "Verizon Prepaid Unlimited Value: general data and validity",
+    "value": "unlimited",
+    "unit": "GB for 30 days",
+    "note": "'Unlimited' data; 50 GB a month of premium access."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "United States, Verizon (Verizon Prepaid)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "usa-verizon-data-only-2026-12-17",
+  "title": "Verizon Prepaid hotspot and router (data-only) plans",
+  "publisher": "Verizon",
+  "url": "https://www.verizon.com/prepaid/plans/data-only-plans/",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Cache .work/part-08/pricing/cache/usa-verizon-prepaid-data-only-r/. Rendered",
+  "values": [
+   {
+    "quantity": "Verizon Prepaid hotspot & router plan 5 GB (data-only line), standalone: price",
+    "value": 40.0,
+    "unit": "USD",
+    "note": "taxes extra"
+   },
+   {
+    "quantity": "Verizon Prepaid hotspot & router plan 5 GB (data-only line), standalone: general data and validity",
+    "value": 5.0,
+    "unit": "GB for 30 days",
+    "note": "5 GB a month for a hotspot, router or tablet."
+   },
+   {
+    "quantity": "Verizon Prepaid hotspot & router plan 5 GB as an additional line (Multiline discount): price",
+    "value": 10.0,
+    "unit": "USD",
+    "note": "taxes extra"
+   },
+   {
+    "quantity": "Verizon Prepaid hotspot & router plan 5 GB as an additional line (Multiline discount): general data and validity",
+    "value": 5.0,
+    "unit": "GB for 30 days",
+    "note": "5 GB a month on a second line."
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Offers on sale on 2026-12-17",
+  "scope": "United States, Verizon (Verizon Prepaid)",
+  "kind": "published-offer",
+  "verified": "Each value quoted verbatim in data/raw/part-08/pricing/mobile-offers.json (field quote); key values re-checked by the parent agent by string search in the cached page.",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "quoted from the page"
+ },
+ {
+  "id": "jpn-mic-whitepaper-2026",
+  "title": "令和8年版 情報通信白書: 移動系通信の契約数における事業者別シェア",
+  "publisher": "Ministry of Internal Affairs and Communications (MIC), Japan",
+  "url": "https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd212270.html",
+  "published": "2026",
+  "retrieved": "2026-12-17",
+  "locator": "Section 第2節 (7) 通信サービスの加入契約数の状況, text before 図表Ⅱ-1-2-10",
+  "values": [
+   {
+    "quantity": "NTT Docomo share of mobile contracts, end of 2025",
+    "value": 33.0,
+    "unit": "percent",
+    "note": "39.4 including MVNOs on its network; KDDI 26.3, SoftBank 19.0, Rakuten 3.5, MVNO 18.0"
+   }
+  ],
+  "licence": "Not checked; cited as a fact with the source named.",
+  "redistributable": false,
+  "period": "End of 2025 (December)",
+  "scope": "Japan, mobile contracts",
+  "kind": "measured",
+  "verified": "Read on page (Shift_JIS HTML) by the sub-agent; numbers visible in the cached file.",
+  "license": "Not checked; facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "ind-trai-pr166-2026",
+  "title": "Highlights of Telecom Subscription Data as on 31st October 2026 (Press Release No. 166/2026)",
+  "publisher": "Telecom Regulatory Authority of India (TRAI)",
+  "url": "https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+  "published": "2026-12-01",
+  "retrieved": "2026-12-17",
+  "locator": "Table 'Top five Wireless (Fixed wireless & mobile) Access Broadband Service providers at the end of October 2026'",
+  "values": [
+   {
+    "quantity": "Reliance Jio wireless broadband subscribers, end of October 2026",
+    "value": 529.13,
+    "unit": "million",
+    "note": "Bharti Airtel 379.63, Vodafone Idea 131.82, BSNL 23.94"
+   }
+  ],
+  "licence": "Government of India press release; no licence stated in the extracted text. Cited as a fact.",
+  "redistributable": false,
+  "period": "October 2026",
+  "scope": "India",
+  "kind": "measured",
+  "verified": "Text extracted with scripts/part-08/pricing_pdftext.py --shift 29 (font codes offset by 29) and read.",
+  "license": "No licence stated; facts cited",
+  "verifiedBy": "read in the PDF text"
+ },
+ {
+  "id": "tha-true-q2-2026-results",
+  "title": "True Corporation Q2 2026 results",
+  "publisher": "True Corporation",
+  "url": "https://www.true.th/blog/en/q22569/",
+  "published": "2026",
+  "retrieved": "2026-12-17",
+  "locator": "Paragraph on mobile subscribers",
+  "values": [
+   {
+    "quantity": "True mobile subscribers, end of Q2 2026",
+    "value": 48.6,
+    "unit": "million",
+    "note": "'taking total mobile subscribers to 48.6 million'"
+   }
+  ],
+  "licence": "Operator web page, no licence: all rights reserved by the operator. The page is not redistributed (kept in .work/part-08/pricing/cache/). Prices, allowances and validity are facts and may be shown with the operator's name and a link; quotes are short excerpts.",
+  "redistributable": false,
+  "period": "Q2 2026",
+  "scope": "Thailand",
+  "kind": "measured",
+  "verified": "Read on page (cached HTML).",
+  "license": "All rights reserved (operator page); facts cited",
+  "verifiedBy": "read on page"
+ },
+ {
+  "id": "us-treasury-rates-2026-09-30",
+  "title": "Treasury Reporting Rates of Exchange (Fiscal Data API, rates_of_exchange)",
+  "publisher": "US Department of the Treasury, Bureau of the Fiscal Service",
+  "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange",
+  "published": "2026-09-30",
+  "retrieved": "2026-12-17",
+  "locator": "record_date 2026-09-30 and amendments",
+  "values": [
+   {
+    "quantity": "MXN per USD",
+    "value": 18.134,
+    "unit": "MXN/USD",
+    "note": "H.10 on 2026-12-11: 19.839"
+   },
+   {
+    "quantity": "TWD per USD",
+    "value": 31.864,
+    "unit": "TWD/USD",
+    "note": "H.10: 33.06"
+   },
+   {
+    "quantity": "EUR per USD",
+    "value": 0.881,
+    "unit": "EUR/USD",
+    "note": "H.10: 0.9268"
+   },
+   {
+    "quantity": "NGN per USD",
+    "value": 1326.78,
+    "unit": "NGN/USD",
+    "note": "Not in H.10"
+   },
+   {
+    "quantity": "KES per USD",
+    "value": 129.53,
+    "unit": "KES/USD",
+    "note": "Not in H.10"
+   }
+  ],
+  "licence": "US government work (public domain).",
+  "redistributable": true,
+  "period": "Quarter ending 2026-09-30",
+  "scope": "About 170 currencies",
+  "kind": "measured",
+  "verified": "JSON read; used only to compare with H.10, not in any result.",
+  "license": "Public domain (US government work)",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "ecb-eurofxref-2026-12-17",
+  "title": "Euro foreign exchange reference rates (daily XML)",
+  "publisher": "European Central Bank",
+  "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "List of currencies",
+  "values": [
+   {
+    "quantity": "Currencies quoted",
+    "value": 29,
+    "unit": "currencies",
+    "note": "Includes INR, JPY, SGD, MXN, BRL, ZAR, THB, IDR, PHP; no TWD, NGN or KES"
+   }
+  ],
+  "licence": "Not needed: only the list of currencies was used.",
+  "redistributable": false,
+  "period": "2026-12-17",
+  "scope": "Euro reference rates",
+  "kind": "measured",
+  "verified": "XML read; used only to check coverage.",
+  "license": "Not needed (currency list only)",
+  "verifiedBy": "downloaded and parsed"
+ },
+ {
+  "id": "imf-rms-2026-11-30",
+  "title": "Representative Exchange Rates for Selected Currencies, November 2026",
+  "publisher": "International Monetary Fund",
+  "url": "https://www.imf.org/external/np/fin/data/rms_mth.aspx?SelectDate=2026-11-30&reportType=REP",
+  "published": null,
+  "retrieved": "2026-12-17",
+  "locator": "Currency list of the monthly table",
+  "values": [
+   {
+    "quantity": "Taiwan dollar, naira or Kenyan shilling present",
+    "value": "no",
+    "unit": "",
+    "note": "Indian rupee, yen, baht, real, Mexican peso, Singapore dollar present"
+   }
+  ],
+  "licence": "Not needed: only the list of currencies was used.",
+  "redistributable": false,
+  "period": "November 2026",
+  "scope": "Representative rates",
+  "kind": "measured",
+  "verified": "HTML read; used only to check coverage.",
+  "license": "Not needed (currency list only)",
+  "verifiedBy": "read on page"
+ }
+]

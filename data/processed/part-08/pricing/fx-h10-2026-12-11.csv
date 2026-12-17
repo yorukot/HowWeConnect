@@ -1,0 +1,25 @@
+currency,rate,unit,usd10_in_local,date,source_id
+AUD,1.53186,currency units per USD (inverted from USD per unit),15.319,2026-12-11,fed-h10-2026-12-14
+BRL,5.7299,currency units per USD,57.299,2026-12-11,fed-h10-2026-12-14
+CAD,1.4365,currency units per USD,14.365,2026-12-11,fed-h10-2026-12-14
+CHF,0.8616,currency units per USD,8.616,2026-12-11,fed-h10-2026-12-14
+CNY,6.6808,currency units per USD,66.808,2026-12-11,fed-h10-2026-12-14
+DKK,6.9275,currency units per USD,69.275,2026-12-11,fed-h10-2026-12-14
+EUR,0.926784,currency units per USD (inverted from USD per unit),9.268,2026-12-11,fed-h10-2026-12-14
+GBP,0.774114,currency units per USD (inverted from USD per unit),7.741,2026-12-11,fed-h10-2026-12-14
+HKD,7.8301,currency units per USD,78.301,2026-12-11,fed-h10-2026-12-14
+INR,92.33,currency units per USD,923.300,2026-12-11,fed-h10-2026-12-14
+JPY,161.33,currency units per USD,1613.300,2026-12-11,fed-h10-2026-12-14
+KRW,1325.28,currency units per USD,13252.800,2026-12-11,fed-h10-2026-12-14
+LKR,332.65,currency units per USD,3326.500,2026-12-11,fed-h10-2026-12-14
+MXN,19.839,currency units per USD,198.390,2026-12-11,fed-h10-2026-12-14
+MYR,4.171,currency units per USD,41.710,2026-12-11,fed-h10-2026-12-14
+NOK,9.9651,currency units per USD,99.651,2026-12-11,fed-h10-2026-12-14
+NZD,1.85701,currency units per USD (inverted from USD per unit),18.570,2026-12-11,fed-h10-2026-12-14
+SEK,10.455,currency units per USD,104.550,2026-12-11,fed-h10-2026-12-14
+SGD,1.2969,currency units per USD,12.969,2026-12-11,fed-h10-2026-12-14
+THB,33.96,currency units per USD,339.600,2026-12-11,fed-h10-2026-12-14
+TWD,33.06,currency units per USD,330.600,2026-12-11,fed-h10-2026-12-14
+USD,1,currency units per USD,10.000,2026-12-11,fed-h10-2026-12-14
+VES,936.975,currency units per USD,9369.750,2026-12-11,fed-h10-2026-12-14
+ZAR,17.4525,currency units per USD,174.525,2026-12-11,fed-h10-2026-12-14

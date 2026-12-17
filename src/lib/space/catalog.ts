@@ -9,7 +9,10 @@
  * It is a snapshot. Positions are calculated from the elements of one day; `Sky.epoch` says of when.
  * How populations and classes are defined: research/part-07/satellite-catalog.md.
  */
+import { EARTH_RADIUS } from '../physics/facts';
+import { DEG } from '../world/math';
 import { expand, STRIDE } from './interpolate';
+import { GEO_RADIUS } from './orbit';
 import { groundTrack, momentOf, type Moment, orbitRing, type Orbit, prepare } from './sgp4';
 
 /** Below `static/`. Give the address to `loadSky` and `loadDetails` through `asset` of `$app/paths`. */
@@ -225,6 +228,37 @@ export function countOf(sky: Sky, id: BitId): number {
 
 // ── Single satellites ───────────────────────────────────────────────────────
 
+/** Models that may stand for a satellite: `low` the flat one, 35 m across; `high` the one with reflectors, 40 m. */
+export type ModelKind = 'low' | 'high';
+
+/** O3b is left out: its satellites fly at 8,000 km, and their form is another one. */
+const FLAT: readonly NetworkId[] = ['starlink', 'oneweb', 'leo', 'qianfan', 'guowang', 'rassvet'];
+const LOW_ORBIT = EARTH_RADIUS + 2e6;
+const COMMUNICATIONS = 1 << BITS.indexOf('communications');
+/** How far an orbit may be from the geostationary one: metres, eccentricity, and the tilt that old ones drift to. */
+const STATIONARY = { within: 4e5, eccentricity: 0.02, tilt: 16 * DEG } as const;
+
+/**
+ * The model that may stand for a satellite from close by, or null if it stays a point.
+ *
+ * No catalogue says what a satellite looks like, so a model stands for a kind and never for the one: the
+ * flat one of "A satellite from close by" for networks for Internet access in low orbit, the invented one
+ * of "Beyond the reach of cables" for communication satellites in the geostationary orbit. The column of
+ * the satellite says that it is a general model. Stations, cameras and all others have none.
+ */
+export function modelFor(sky: Pick<Sky, 'elements' | 'groups' | 'network'>, index: number): ModelKind | null {
+	const k = index * STRIDE;
+	const [axis, eccentricity, tilt] = [sky.elements[k]!, sky.elements[k + 1]!, sky.elements[k + 2]!];
+	const network = NETWORKS[sky.network[index]!];
+	if (network && FLAT.includes(network) && axis < LOW_ORBIT) return 'low';
+	return sky.groups[index]! & COMMUNICATIONS &&
+		Math.abs(axis - GEO_RADIUS) < STATIONARY.within &&
+		eccentricity < STATIONARY.eccentricity &&
+		tilt < STATIONARY.tilt
+		? 'high'
+		: null;
+}
+
 /** What the catalogues say about one satellite. `null` is "not given" and must be shown as that or not at all. */
 export interface Facts {
 	readonly index: number;
@@ -248,6 +282,8 @@ export interface Facts {
 	/** Degrees against the equator. */
 	readonly inclination: number;
 	readonly eccentricity: number;
+	/** The general model that stands for it from close by; null if it stays a point. */
+	readonly model: ModelKind | null;
 }
 
 export interface Details {
@@ -341,7 +377,8 @@ export function readDetails(buffer: ArrayBuffer, sky: Sky): Details {
 				epoch: epochs[i]!,
 				period: o.period,
 				inclination: inclinations[i]!,
-				eccentricity: eccentricities[i]!
+				eccentricity: eccentricities[i]!,
+				model: modelFor(sky, i)
 			};
 		},
 		at: (i, t) => momentOf(orbit(i), sky.epoch + t * 1000),

@@ -49,7 +49,8 @@ export class Heavens {
 		this.#stars = new Points(
 			starGeometry(),
 			new ShaderMaterial({
-				transparent: true,
+				// Not called transparent, so that three.js draws it with the solid things: before the Earth.
+				transparent: false,
 				depthTest: false,
 				depthWrite: false,
 				blending: AdditiveBlending,
@@ -61,9 +62,10 @@ export class Heavens {
 					varying float vRadius, vLight;
 					void main() {
 						// Light is the area of the disc times its brightness: true between any two stars.
-						float light = aFlux * uDpr * uDpr;
+						// Weaker stars are smaller, not grey: a large grey disc is no star.
+						float light = aFlux * uDpr * uDpr * uStrength;
 						vRadius = max(sqrt(light / 3.14159), 0.55 * uDpr);
-						vLight = min(light / (3.14159 * vRadius * vRadius), 1.0) * uStrength;
+						vLight = min(light / (3.14159 * vRadius * vRadius), 1.0);
 						gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * (uTurn * position), 1.0);
 						gl_Position.z = 0.0;
 						gl_PointSize = 2.0 * vRadius + 2.0;

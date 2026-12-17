@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { lookOf } from '#lib/engine/director.ts';
 import { Exhibit } from '#lib/engine/exhibit.ts';
 import { finish, play } from '#lib/stats/choreography.ts';
 import { copyField, DYE, type Field, makeField } from '#lib/stats/field.ts';
@@ -137,7 +138,7 @@ describe('the drives in the tour', () => {
 	it('end a step in the same picture, reached forwards or backwards', () => {
 		for (const [i, s] of ONLINE.slice(0, -1).entries()) {
 			const e = at(ONLINE[i + 1]!, ONLINE[i + 1]!.duration);
-			expect(e.follow(s, true, false, false), s.id).toBe(0);
+			expect(e.follow(s, true, false, false, s.duration), s.id).toBe(0);
 			expect(
 				run(e, 3, () => s.duration),
 				s.id
@@ -169,7 +170,7 @@ describe('the drives in the tour', () => {
 		const e = at(step('companies'), 3);
 		const names = () => e.tags.map((g) => g.id);
 		expect(names()).toEqual(['facebook', 'instagram', 'whatsapp']);
-		e.follow(step('companies'), true, false, false);
+		e.follow(step('companies'), true, false, false, step('companies').duration);
 		e.advance(FRAME, step('companies').duration);
 		expect(e.moving).toBe(true);
 		expect(names()).toEqual([]);
@@ -180,7 +181,7 @@ describe('the drives in the tour', () => {
 	it('are there at once, without a journey, when motion is reduced', () => {
 		const e = new Exhibit();
 		for (const s of [...ONLINE, ...[...ONLINE].reverse()])
-			for (const still of s.stills) {
+			for (const still of s.stops) {
 				expect(e.follow(s, false, true, false)).toBe(0);
 				e.advance(FRAME, still);
 				expect(e.moving, s.id).toBe(false);
@@ -238,6 +239,24 @@ describe('leaving the drives and coming back', () => {
 		e.arrange({ by: 'apps', network: 'mobile' }, false);
 		run(e, 6);
 		expect(e.opacity).toBe(1);
+	});
+});
+
+describe('leaving the tour while the drives are only beginning to appear', () => {
+	const told = SEQUENCE.filter((s) => s.scene);
+	it.each(told.map((s) => s.id))('%s: they are all there in the end', (id) => {
+		const s = step(id);
+		// They appear over 1.8 seconds, and for the first 0.45 of them nothing can be seen.
+		for (const after of [0.1, 0.3, 0.6]) {
+			const e = new Exhibit();
+			e.follow(s, false, false, false);
+			run(e, after, (t) => t);
+			const look = lookOf(id, after);
+			e.adopt(look);
+			run(e, 4);
+			expect(e.moving, `${id} after ${after} s`).toBe(false);
+			expect(e.opacity, `${id} after ${after} s`).toBe(1);
+		}
 	});
 });
 

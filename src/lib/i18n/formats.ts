@@ -1,3 +1,6 @@
+/** Languages that put a word between "millions" and what is counted. */
+const PARTITIVE: Record<string, string> = { es: 'de' };
+
 /** Numbers, lengths and dates as the locale writes them. */
 export class Formats {
 	readonly #cache = new Map<string, Intl.NumberFormat>();
@@ -57,6 +60,17 @@ export class Formats {
 
 	#clean = (x: number) => Number(x.toPrecision(3));
 
+	/**
+	 * A year, or a span of years such as "2024–2025", in the digits of the locale and without the
+	 * separator of thousands.
+	 */
+	year(value: number | string): string {
+		const plain = this.#number({ useGrouping: false, maximumFractionDigits: 0 });
+		return typeof value === 'number'
+			? plain.format(value)
+			: value.replace(/\d+/g, (n) => plain.format(Number(n)));
+	}
+
 	/** A share of one, such as "57%". */
 	percent(share: number, digits = 0): string {
 		return this.#number({
@@ -75,6 +89,38 @@ export class Formats {
 		}).format(value);
 	}
 
+	/**
+	 * A large quantity with its unit in words, such as "1.6 million kilometers" or "160萬 公里".
+	 * Spanish joins the two with "de", which the browser's formats leave out.
+	 */
+	largeUnit(value: number, unit: string, significant: number): string {
+		const parts = this.#number({
+			notation: 'compact',
+			compactDisplay: 'long',
+			style: 'unit',
+			unit,
+			unitDisplay: 'long',
+			maximumSignificantDigits: significant
+		}).formatToParts(value);
+		const of = PARTITIVE[this.locale.split('-')[0]!];
+		const at = parts.findIndex((p) => p.type === 'unit');
+		if (!of || at < 0 || !parts.some((p) => p.type === 'compact')) return parts.map((p) => p.value).join('');
+		return [...parts.slice(0, at), { value: `${of} ${parts[at]!.value}` }, ...parts.slice(at + 1)]
+			.map((p) => p.value)
+			.join('');
+	}
+
+	/** The text with a capital at its beginning, where the writing has capitals. */
+	opening(text: string): string {
+		const [first = ''] = text;
+		return first.toLocaleUpperCase(this.locale) + text.slice(first.length);
+	}
+
+	/** Name of a country or territory by its ISO 3166-1 code. */
+	region(code: string): string {
+		return new Intl.DisplayNames(this.locale, { type: 'region' }).of(code) ?? code;
+	}
+
 	/** Several things after one another, such as "Facebook, Instagram, and WhatsApp". */
 	list(items: readonly string[]): string {
 		return new Intl.ListFormat(this.locale, { style: 'long', type: 'conjunction' }).format(items);
@@ -85,6 +131,20 @@ export class Formats {
 		return new Intl.DateTimeFormat(this.locale, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(
 			Date.UTC(year, month - 1, 15)
 		);
+	}
+
+	/** A day and a time of day in Universal Time, such as "Dec 16, 2026, 16:05 UTC". */
+	moment(ms: number): string {
+		return new Intl.DateTimeFormat(this.locale, {
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit',
+			hourCycle: 'h23',
+			timeZone: 'UTC',
+			timeZoneName: 'short'
+		}).format(ms);
 	}
 
 	date(iso: string): string {
