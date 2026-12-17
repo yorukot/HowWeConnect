@@ -1,5 +1,7 @@
 # How We Connect
 
+[Explore How We Connect](https://yorukot.github.io/HowWeConnect/)
+
 How We Connect is an interactive 3D story about the Internet: how much data crosses it, what that data
 is, and how it gets from one place to another. A guided tour leads through the scenes, everything can
 also be explored freely, and one notes panel gives the source and the calculation behind every number.
@@ -70,6 +72,10 @@ pnpm preview
 <http://localhost:5318>.
 
 ## Static deployment
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds the site and publishes `build/` on
+every push to `main`. To redeploy the same version, run the workflow manually on `main` from the
+Actions tab.
 
 Copy the content of `build/` to any static host. There is no server code, and the page makes no
 request to any other host at run time.
