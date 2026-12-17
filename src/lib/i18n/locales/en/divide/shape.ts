@@ -59,11 +59,10 @@ export const ui = {
 } as const;
 
 export const cues = {
-	'shape.website': 'You probably know Google as a website.',
-	'shape.network': 'Google also runs networks of its own. The main one is {as}.',
-	'shape.as': 'A network that sets its own rules for routing is called an autonomous system.',
-	'shape.many':
-		'The Internet is made of about {count} of them, run independently. They exchange routes and traffic.',
+	'shape.website': 'Open google.com. Your request starts on your provider’s network.',
+	'shape.network': 'Google runs several networks. Its main one is {as}.',
+	'shape.as': 'Each network that chooses its own routes is an autonomous system.',
+	'shape.many': 'About {count} of them exchange routes to connect the Internet.',
 	'shape.link': 'One link: the two networks exchange routes directly.',
 	'shape.anchor': 'Each network stands in the country where it is registered, not where its equipment is.',
 	'shape.neighbors': {
@@ -74,8 +73,10 @@ export const cues = {
 		'A link says that two networks exchange routes. It is not a cable, and it does not say how much traffic flows.',
 	'shape.two':
 		'Cloudflare, Amazon, Microsoft and Meta are not among them. Each is two links away, here through Lumen.',
-	'shape.unseen': 'Links that no public collector sees are missing. Not observed does not mean not connected.',
-	'shape.ring': 'Each of these networks links to others. Within two links lie {count} networks, {share} of all.',
+	'shape.unseen':
+		'Links that no public collector sees are missing. Not observed does not mean not connected.',
+	'shape.ring':
+		'Each of these networks links to others. Within two links lie {count} networks, {share} of all.',
 	'shape.all': 'In all, {count} networks were seen in public routing data in {month}.',
 	'shape.registered': {
 		one: 'Each patch holds the networks registered in one country. {count} network has no country here.',
@@ -98,7 +99,8 @@ export const scenes = {
 		'The camera goes back to the middle of the United States. Orange lines lead from Google to Lumen and on to four points labelled Cloudflare, Amazon, Microsoft and Meta, each two links from Google. Then the camera rises again, and tens of thousands of grey points appear in patches, one patch for each country, until every network of the data is on the globe. A number counts them.',
 	'shape-topology':
 		'The Earth fades into blank paper. The points leave their countries and move inward and outward until they form a three-dimensional cloud: a dense middle with branches and loose clusters around it, joined by fine grey lines. Google’s orange point with its ring lies in the dense middle, among many others.',
-	'shape-return': 'The cloud of networks folds back onto the globe, fades, and the Earth with its people returns.'
+	'shape-return':
+		'The cloud of networks folds back onto the globe, fades, and the Earth with its people returns.'
 } as const;
 
 export const info: readonly InfoSection[] = [

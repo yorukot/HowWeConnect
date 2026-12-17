@@ -25,8 +25,8 @@ export const narrative: {
 		'stack.just': 'Y eso es solo un zettabyte.',
 		'multiply.by': 'Ahora multiplícalo por {value}.',
 		'multiply.year': 'Es la cantidad estimada de datos transferidos por internet en {year}.',
-		'second.figure': 'Casi [[{value}]] terabytes',
-		'second.every': 'se transfieren cada segundo.',
+		'second.every': 'Cada segundo se transfieren por internet',
+		'second.figure': 'casi [[{value}]] terabytes.',
 		'sample.question': 'Pero ¿para qué usamos en realidad todos estos datos?',
 		'sample.imagine': 'Imagina {amount} de descargas móviles en {year}.',
 		'sample.unit': 'Cada disco representa ahora el {share} de esos datos.',
@@ -94,7 +94,8 @@ export const narrative: {
 		'crossing.chamber': 'Desde esta cámara, el cable pasa bajo la playa hasta el mar.',
 		'descent.deep': 'A miles de metros bajo la superficie, los cables llevan datos entre continentes.',
 		'descent.expect': 'Cabría esperar que un cable que lleva tantos datos fuera enorme.',
-		'descent.thin': 'Algunos cables de aguas profundas tienen apenas el grosor de una manguera de jardín.',
+		'descent.thin':
+			'Algunos cables de aguas profundas solo tienen, más o menos, el grosor de una manguera de jardín.',
 		'descent.layers': 'Cada capa tiene su función. Solo las fibras de vidrio del centro llevan datos.',
 		'light.inside': 'Dentro de estas fibras, la información viaja como luz.',
 		'light.speed': 'La luz recorre la fibra óptica a unos {speed} por segundo.',
@@ -112,39 +113,28 @@ export const narrative: {
 			'Uno de estos sistemas de cable está diseñado para ser más largo que la circunferencia de la Tierra.',
 		'records.countries': 'Un solo sistema de cable puede conectar decenas de países.',
 		'above.question': 'Pero ¿y si estás a 35.000 pies sobre el océano?',
-		'aloft.crossing': 'Estás cruzando el Pacífico.',
-		'aloft.height': 'A más de diez kilómetros sobre el océano.',
-		'aloft.online': 'Y, de algún modo, sigues conectado.',
-		'onboard.starts': 'Empieza igual que en casa.',
-		'onboard.wifi': 'Con wifi.',
-		'radome.antenna': 'Sobre la cabina, una antena conecta este avión con el mundo exterior.',
+
+		'aloft.online': '¿Cómo sale un mensaje de un avión en pleno Pacífico?',
+		'onboard.wifi': 'Tu teléfono lo envía por wifi a la red del avión.',
+		'radome.antenna': 'El cable llega a una antena en el techo del avión.',
 		'towers.some': 'Algunos aviones se conectan directamente con torres en tierra.',
 		'towers.phone': 'Como un teléfono. Pero estas antenas apuntan hacia arriba.',
 		'towers.ocean': 'Pero en mar abierto no hay torres.',
-		'relay.up': 'Así que miramos hacia arriba.',
-		'relay.relays': 'El satélite retransmite tus datos a una estación terrestre.',
-		'gateway.same': 'Desde aquí, tus datos viajan por la misma internet que exploramos antes.',
-		'distance.stream': 'En un vuelo, puedes ver una película en streaming.',
-		'distance.message': 'En otro, hasta un mensaje puede tardar segundos.',
-		'distance.why': '¿Por qué?',
+		'relay.relays': 'Un satélite retransmite el mensaje a una estación terrestre.',
+		'gateway.same': 'La fibra lleva el mensaje de la estación terrestre a un servidor.',
+		'distance.why': '¿Por qué en algunos vuelos tarda más en llegar la respuesta?',
 		'distance.low': 'Algunos satélites orbitan a cientos de kilómetros de la Tierra.',
 		'distance.high': 'Otros orbitan a casi {height} de ella.',
 		'distance.matters': 'Incluso a la velocidad de la luz, la distancia importa.',
 		'distance.latency': 'La latencia es el tiempo que pasas esperando una respuesta.',
-		'adrift.plane': 'Pero ¿y si no estás en un avión?',
-		'adrift.nowhere': '¿Y si estás en medio de la nada?',
-		'adrift.coast': 'A dos mil kilómetros de la costa más cercana.',
-		'adrift.connected': 'Sigues conectado.',
-		'mountains.fiber': 'Sin fibra.',
-		'mountains.towers': 'Sin antenas de telefonía móvil.',
-		'mountains.sky': 'Pero con una vista despejada del cielo.',
-		'ice.even': 'Incluso en la Antártida.',
-		'together.oceans': 'A través de los océanos.',
-		'together.clouds': 'Por encima de las nubes.',
-		'together.reach': 'Más allá del alcance de los cables.',
-		'lookup.aircraft': 'Tu avión se mueve.',
-		'lookup.satellite': 'El satélite también.',
-		'lookup.many': 'Pero ¿cuántos satélites hacen falta para conectar el mundo?',
+		'adrift.coast':
+			'A dos mil kilómetros de la costa, este barco también usa una antena parabólica para conectarse a un satélite.',
+		'mountains.sky': 'En esta cabaña de montaña, la antena plana necesita una vista despejada del cielo.',
+		'ice.even': 'En la Antártida, la estación de investigación tiene una en el tejado.',
+		'together.reach': 'Las estaciones terrestres conectan los cuatro lugares a la red de fibra.',
+		'lookup.aircraft': 'Un satélite de órbita baja pronto queda fuera de alcance.',
+		'lookup.satellite': 'Otro satélite toma el relevo.',
+		'lookup.many': '¿Cuántos hacen falta para mantener la conexión?',
 		'dots.closer': 'Mira más de cerca.',
 		'dots.every': 'Cada punto representa un satélite.',
 		'dots.navigate': 'Algunos nos ayudan a orientarnos.',
@@ -152,16 +142,14 @@ export const narrative: {
 		'dots.connect': 'Otros nos conectan.',
 		'heights.far': '¿A qué distancia está un satélite?',
 		'heights.closer': 'La mayoría de los satélites que nos conectan están mucho más cerca de lo que crees.',
-		'orbits.speed': 'Cuanto más alto vuela un satélite, más tarda en dar una vuelta a la Tierra.',
-		'orbits.moving': 'Este satélite se mueve.',
-		'orbits.still': 'Pero desde el suelo parece quieto.',
-		'cover.small': 'Un solo satélite solo alcanza una pequeña parte de la Tierra.',
-		'cover.leaves': 'Y no se queda allí.',
-		'cover.gaps': 'Una órbita aún deja huecos.',
-		'cover.together': 'Juntos forman una constelación.',
-		'demand.why': 'Entonces, ¿por qué seguir lanzando más satélites?',
-		'demand.reaching': 'Llegar a todos es solo la mitad del problema.',
-		'demand.serving': 'Dar servicio a todos es la otra mitad.',
+		'orbits.coverage': '¿Desde qué parte de la Tierra se ve un satélite?',
+		'orbits.height': 'Cuanto más alto vuela, mayor es la zona.',
+		'cover.small': 'La zona azul avanza con el satélite. La ciudad pronto lo pierde de vista.',
+		'cover.gaps': 'Una sola órbita apenas cubre una franja estrecha.',
+		'cover.together': 'Más órbitas cubren el ecuador, pero los polos quedan fuera.',
+		'demand.why': '¿Qué pasa si toda una ciudad comparte un satélite?',
+		'demand.reaching': 'Cuantas más personas se conectan, menos ancho de banda recibe cada una.',
+		'demand.serving': 'Más satélites pueden repartirse el tráfico.',
 		'owners.thousands': 'Miles de satélites.',
 		'owners.who': 'Pero ¿quién los opera?',
 		'spacecraft.always': 'Los satélites no siempre necesitan enviar los datos de vuelta a la Tierra.',
@@ -183,10 +171,8 @@ export const narrative: {
 		'both.requests':
 			'De cada {whole} solicitudes web que llegaron a Cloudflare en {year}, unas {count} vinieron de Starlink.',
 		'message.both': 'Un solo mensaje puede viajar por ambos.',
-		'offline.continents': 'Hemos conectado continentes.',
-		'offline.oceans': 'Hemos conectado océanos.',
-		'offline.sky': 'Incluso hemos conectado el cielo.',
-		'offline.question': 'Entonces, ¿por qué {count} de personas siguen sin conexión?',
+		'offline.routes': 'Hemos seguido un mensaje por el mundo.',
+		'offline.question': '¿Quién puede enviar uno?',
 		...DIVIDE_CUES
 	},
 	scenes: {
@@ -197,7 +183,7 @@ export const narrative: {
 		multiply:
 			'La pila de discos duros sigue creciendo, hasta más de nueve veces su altura, mientras la Tierra se encoge debajo hasta ser un pequeño disco. Termina en 9200 millones de discos, a 183.908 kilómetros de la superficie.',
 		second:
-			'La silueta de una persona está junto a bloques de discos duros. Cada bloque contiene 292 discos, y aparece uno nuevo cada segundo, hasta que hay doce.',
+			'Cada segundo aparece un bloque de 292 discos duros junto a la silueta de una persona. A los seis segundos hay seis bloques en fila.',
 		sample:
 			'La cámara se acerca a los bloques de discos duros. Cien discos salen del primer bloque y se alinean en un cuadrado de diez por diez. Los bloques se desvanecen.',
 		streaming:
@@ -238,7 +224,7 @@ export const narrative: {
 		crossing:
 			'Una sola línea azul crece a través del Pacífico, de Taiwán a California. La vista vuelve a una playa de Toucheng, donde la línea sale de un pequeño edificio, pasa bajo la arena y entra en el agua.',
 		descent:
-			'La vista se hunde a lo largo de la pendiente del fondo marino. La luz del día se apaga y, tras varios kilómetros, solo una lámpara ilumina el fondo. Sobre él hay un cable delgado, del grosor de un dedo. Su extremo se eleva y se corta. De fuera hacia dentro hay plástico, cobre, alambres de acero, un tubo de acero y fibras de vidrio. Luego se separan deslizándose.',
+			'La vista se hunde a lo largo de la pendiente del fondo marino. La luz del día se apaga y, tras varios kilómetros, solo una lámpara ilumina el fondo. Sobre él hay un cable delgado, más o menos del grosor de un dedo. Su extremo se eleva y se corta. De fuera hacia dentro hay plástico, cobre, alambres de acero, un tubo de acero y fibras de vidrio. Luego se separan deslizándose.',
 		light:
 			'Una fibra de vidrio llena la vista. Pulsos de luz recorren su núcleo y lo siguen por una curva suave. La vista se eleva a lo largo del cable hasta que se ve todo el Pacífico. Un pulso cruza el océano en un instante, y luego otra vez cien veces más lento.',
 		capacity:
@@ -264,10 +250,10 @@ export const narrative: {
 		distance:
 			'Dos aviones y dos satélites, uno en órbita baja y otro muy por encima, a sus distancias reales. Dos señales parten en el mismo instante. Una vuelve casi enseguida, la otra medio segundo después.',
 		adrift:
-			'La vista desciende entre las nubes hasta un océano vacío. Aparece un portacontenedores, pequeño entre las olas. Sobre su puente, una antena satelital está bajo una cúpula blanca.',
+			'La cámara baja del avión a un portacontenedores. Una cúpula blanca se levanta y deja ver una antena sobre el puente.',
 		mountains:
-			'Desde el barco, la vista sube al espacio y vuelve a unas montañas nevadas. Una cabaña de madera solitaria tiene una antena plana en un mástil. Un cable va de ella a un router y a un portátil en el interior.',
-		ice: 'La vista sube de nuevo y baja a la llanura blanca de la Antártida. Una estación de investigación se alza sobre patas en la nieve, con una antena bajo una cúpula a su lado.',
+			'La cámara se acerca a una cabaña entre montañas nevadas. A su lado hay una antena plana en un poste.',
+		ice: 'En el hielo antártico, la cámara recorre los edificios de la estación hasta una antena plana en el tejado.',
 		together:
 			'La Tierra, con marcas en el avión, el barco, la cabaña y la estación. Aparecen uno tras otro sus enlaces con los satélites, las estaciones terrestres, la fibra en tierra y los cables submarinos.',
 		lookup:
@@ -276,9 +262,9 @@ export const narrative: {
 		heights:
 			'La vista empieza junto a un avión comercial a once kilómetros del suelo y sube en línea recta. Pasa uno tras otro la Estación Espacial Internacional, los satélites en órbita baja, los satélites de navegación y el anillo geoestacionario, hasta que aparece la Luna. Vistos desde allí, los satélites más bajos están casi sobre la superficie de la Tierra.',
 		orbits:
-			'Satélites en órbitas baja, media y geoestacionaria giran alrededor de la Tierra en rotación, a sus velocidades relativas reales. Luego la vista empieza a girar con la Tierra. El suelo queda quieto, y también el satélite geoestacionario sobre él, mientras todos los demás siguen moviéndose.',
+			'Las etiquetas indican desde qué porcentaje de la Tierra se ve un satélite a cada altura. A mayor altura, mayor superficie. Cuando la vista gira con la Tierra, el geoestacionario permanece sobre el mismo punto.',
 		cover:
-			'Un satélite se mueve sobre la Tierra y, con él, la zona del suelo que puede verlo. Pasa sobre un lugar y vuelve a dejarlo. Más satélites lo siguen en la misma órbita y se relevan unos a otros. Luego se añaden más órbitas, hasta que las zonas se cierran en una sola alrededor de la Tierra.',
+			'Una zona azul pasa sobre una ciudad. La superficie visible media sube del 0,4 % con un satélite al 11 % con 28 y al 87 % con 616. Los polos quedan fuera.',
 		demand:
 			'La vista se desplaza a una gran ciudad. Unas pocas personas comparten una conexión, luego muchas más, y cada una recibe menos. La zona cubierta no cambia. Más satélites vuelven a dar un poco más a cada una.',
 		owners:
@@ -294,7 +280,7 @@ export const narrative: {
 		message:
 			'Un mensaje sale de un barco. En naranja sube a un satélite, pasa a un segundo y baja a una estación terrestre. En azul sigue la fibra por tierra, cruza un océano por un cable y llega a un servidor.',
 		offline:
-			'Los cables, las estaciones terrestres y los satélites se desvanecen, y solo queda la Tierra. Aparecen puntos de personas donde vive gente. Destacan quienes no están conectados.',
+			'Los satélites y los cables se atenúan. Aparecen puntos que representan a las personas y se destacan las que no usan internet.',
 		...DIVIDE_SCENES
 	}
 };

@@ -34,7 +34,7 @@ TWAREN shows what a national backbone looks like: main nodes in Taipei, Hsinchu,
 
 "Between cities, data travels through fibre-optic cables with many fibres. Each fibre can carry several wavelengths of light at once. Such cables often follow roads, railways or power lines. The line shown here is illustrative and is not the route of a real cable."
 
-"Several wavelengths": Chunghwa Telecom counts 1,284 wavelengths at 100 Gbit/s in its transport network [cht-20f-2025]. The panel should not go deeper: fibre physics is out of scope.
+"Several wavelengths": Chunghwa Telecom counts 1,284 wavelengths at 100 Gbit/s in its transport network [cht-20f-2025]. That is PDF page 32 of the 20-F, at the end of 2025, beside 389 wavelengths at 200 Gbit/s and 15 at 400 Gbit/s. The source record in `data/sources/connectivity-networks.json` lists only the 15 at 400 Gbit/s, and no data file holds the 1,284. The panel should not go deeper: fibre physics is out of scope.
 
 ## The last scene
 

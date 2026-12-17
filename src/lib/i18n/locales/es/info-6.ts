@@ -67,7 +67,7 @@ export const info6: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Los grupos se solapan: 119 satélites tienen dos finalidades. La navegación es más que el GPS, y la observación de la Tierra incluye satélites que toman imágenes para el ejército. El último grupo es nuestro. Reunimos las redes construidas para el acceso a internet. [Lista](source:wikipedia-satellite-internet-constellation). Sus pocos satélites en órbitas altas son una selección.'
+				p: 'Los grupos se solapan: 119 satélites tienen dos finalidades. La navegación es más que el GPS, y la observación de la Tierra incluye satélites que toman imágenes con fines militares. El último grupo es nuestro. Reunimos las redes construidas para el acceso a internet. [Lista](source:wikipedia-satellite-internet-constellation). Sus pocos satélites en órbitas altas son una selección.'
 			},
 			{
 				p: 'Una red, Starlink, tiene 11.149 de los 16.963. Es el 65,7 %, unos dos de cada tres, según nuestro cálculo. La proporción depende de lo que se cuente. Es el 31 % de todos los objetos rastreados, con los desechos, y el 69 % de los satélites activos en órbitas bajas. Es una proporción de satélites, no de usuarios ni de datos.'
@@ -91,6 +91,9 @@ export const info6: readonly InfoSection[] = [
 				p: 'Muchos textos siguen dando 550 km para Starlink. Era la altura de su licencia de 2021. [FCC, 2021](source:fcc-21-48). En enero de 2026, el operador anunció que bajaría estos satélites. [Space.com](source:space-com-starlink-lowering). Una nueva licencia da 480 km. [FCC, 2026](source:fcc-26-36). Según nuestro recuento, 9106 de los 11.149 satélites volaban entre 460 y 486 km por encima del radio del ecuador el 16 de diciembre de 2026.'
 			},
 			{ h: 'Tres tipos de órbita', id: 'space-orbits' },
+			{
+				p: 'Para cada altura, dividimos la superficie desde la que se ve un satélite al menos 25° sobre el horizonte entre toda la superficie terrestre. El servicio disponible depende también de la red.'
+			},
 			{
 				p: 'En una órbita circular, solo la altura decide cuánto dura una vuelta a la Tierra. Un satélite más alto tiene un camino más largo, y además vuela más despacio, porque allí la atracción de la Tierra es más débil. Calculamos:'
 			},
@@ -231,7 +234,7 @@ export const info6: readonly InfoSection[] = [
 				p: 'El interior del terminal láser es un modelo didáctico. SpaceX no publica el suyo. El nuestro sigue un terminal de la NASA [NASA, 2021](source:nasa-mascot-2021) y un libro de texto. [Carrasco-Casado y Mata-Calvo, 2020](source:carrasco-casado-2020).'
 			},
 			{
-				p: 'Quién está enlazado con quién también es ejemplo nuestro, porque los operadores no lo publican. En la imagen, cada satélite tiene tres enlaces: adelante, atrás y hacia una órbita vecina. Los satélites son los del modelo didáctico. Que los datos viajan realmente de satélite en satélite se ha medido de forma indirecta, por el tiempo que tardan. [Estudio, 2024](source:mohan-2024), [estudio, 2025](source:asad-ullah-2025).'
+				p: 'Quién está enlazado con quién también es ejemplo nuestro, porque los operadores no lo publican. En la imagen, cada satélite tiene tres enlaces: adelante, atrás y hacia una órbita vecina. Los satélites son los del modelo didáctico. Que los datos viajen realmente de satélite en satélite se ha medido de forma indirecta, por el tiempo que tardan. [Estudio, 2024](source:mohan-2024), [estudio, 2025](source:asad-ullah-2025).'
 			},
 			{ h: 'Dos caminos a través del Pacífico', id: 'space-paths' },
 			{

@@ -67,7 +67,7 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: '深海電纜的內部', id: 'ocean-cable' },
 			{
-				p: '被剖開的海纜採用典型的深海設計。我們依照國際電纜保護委員會 2009 年發表的一張實物大小的圖繪製（[ICPC](source:icpc-unep-2009-fig24)）。圖上沒有標示製造商。我們找到的文件中，沒有 Pacific Light Cable Network 的內部構造。由外而內：'
+				p: '被剖開的海纜採用典型的深海設計。我們依照國際電纜保護委員會 2009 年發表的一張實物大小的圖製作（[ICPC](source:icpc-unep-2009-fig24)）。圖上沒有標示製造商。我們找到的文件中，沒有 Pacific Light Cable Network 的內部構造。由外而內：'
 			},
 			{
 				table: [
@@ -172,7 +172,7 @@ export const info4: readonly InfoSection[] = [
 				p: '截至 2026 年 12 月 16 日，2Africa 已在 {oceanCountries} 個國家登陸，這是我們的統計。擁有者 2025 年 11 月的地圖標出其中 {oceanCountriesOnMap} 個（[2Africa](source:2africa-site)），漏了 Vodafone 宣布已登陸的希臘（[Vodafone](source:land-gr)）。另有 {oceanCountriesPlanned} 國在規劃中：加彭、蘇丹與伊拉克。擁有者說的 {oceanCountriesStated} 國，指的是整個計畫（[Meta, 2025](source:meta-2025)）。'
 			},
 			{
-				p: '無論有幾個登陸點，一個國家只算一次。只要有登陸的紀錄就算，即使該登陸點尚未使用。屬地另外列出。我們依照 ISO 3166-1 的清單。這是計數的規則，不是對主權的表態。'
+				p: '無論有幾個登陸點，一個國家只算一次。只要有登陸的紀錄就算，即使該登陸點沒有在使用中。屬地另外列出。我們依照 ISO 3166-1 的清單。這是計數的規則，不是對主權的表態。'
 			},
 			{
 				p: '這不是世界紀錄。依同樣的規則，SEA-ME-WE 3 也連接了 {oceanCountriesRetired} 個國家（[營運者](source:smw3-operator)）。2Africa 只是在我們記錄的營運中系統裡最多而已。'

@@ -13,6 +13,7 @@ import space from '../data/space.json';
 import { REGIONS } from '../ocean/regions';
 import { CALM, type Globe, type Ocean } from '../ocean/state';
 import { type Remote, REMOTE_STILL } from '../remote/state';
+import { STAGES, type Stage } from '../space/constellation';
 import { shareOf } from '../space/capacity';
 import {
 	COVER,
@@ -24,7 +25,6 @@ import {
 	demandClock,
 	demandView,
 	CITY,
-	EDGE,
 	steady,
 	usersAt
 } from '../space/cover-views';
@@ -44,7 +44,6 @@ import {
 	JOURNEY,
 	momentAfter,
 	ORBIT_MARKS,
-	ORBITS_LAPSE,
 	orbitsAt,
 	orbitsTime,
 	orbitsView,
@@ -77,6 +76,7 @@ import {
 	raceView,
 	WHOLE
 } from '../space/link-views';
+import { LIMIT } from '../space/visibility';
 import { type Catalogue, type GroupId, type Heights, type Space, SPACE_STILL } from '../space/state';
 import type { UiKey } from '../i18n/types';
 import { lerp, saturate } from '../world/math';
@@ -315,26 +315,23 @@ const orbits = step({
 	id: 'orbits',
 	enter: 0.4,
 	duration: THREE.end,
-	hold: 3,
+	hold: 1,
 	cues: [
-		{ id: 'orbits.speed', from: THREE.whole, to: THREE.marked - 0.6 },
-		{ id: 'orbits.moving', from: THREE.marked },
-		{ id: 'orbits.still', from: THREE.still }
+		{ id: 'orbits.coverage', from: 1 },
+		{ id: 'orbits.height', from: THREE.still }
 	],
-	stops: [THREE.marked - 0.7, THREE.still - 0.1, THREE.end],
+	stops: [THREE.end],
 	subject: EARTH,
 	marks: ORBIT_MARKS.map((mark) => ({
 		...mark,
-		id: `orbit-${mark.id}`,
-		to: Math.min(mark.to, THREE.end + 600)
+		id: `visible-${mark.id}`
 	})),
 	measures: (t) =>
-		t > THREE.whole && t < THREE.slow
+		t >= THREE.whole
 			? figures({
-					label: key('figure.orbit-time'),
-					value: ORBITS_LAPSE / 60,
-					unit: 'minute' as 'count',
-					note: key('figure.orbit-time.note')
+					label: key('figure.visibility'),
+					value: LIMIT,
+					unit: 'degree'
 				})
 			: {},
 	compose: (t, frame) => ({
@@ -365,23 +362,33 @@ const fading = (h: Heights, k: number): Heights => ({
 });
 const model = (count: number): Figure => counted('figure.model', count, 'figure.model.note');
 
+/** Only completed configurations have time-averaged coverage data. */
+export const covered = (stage: Stage): Figure => ({
+	label: key('figure.covered'),
+	value: stage.globe * 100,
+	unit: 'percent',
+	digits: stage.globe < 0.01 ? 1 : 0
+});
+
 const cover = step({
 	id: 'cover',
 	enter: 0.4,
 	duration: ONTO_PAPER + COVER.end,
 	hold: 2.4,
 	cues: [
-		{ id: 'cover.small', from: ONTO_PAPER + 1.2, to: ONTO_PAPER + COVER.fill + 0.6 },
-		{ id: 'cover.leaves', from: ONTO_PAPER + 6.6, to: ONTO_PAPER + COVER.fill + 0.6 },
+		{ id: 'cover.small', from: ONTO_PAPER, to: ONTO_PAPER + COVER.fill + 0.6 },
 		{ id: 'cover.gaps', from: ONTO_PAPER + COVER.fill + 3, to: ONTO_PAPER + COVER.grow + 2.4 },
 		{ id: 'cover.together', from: ONTO_PAPER + COVER.closed - 2.4 }
 	],
-	stops: [11.9, 14.7, 24.4, ONTO_PAPER + COVER.end],
+	stops: [COVER.fill - 0.3, COVER.grow - 0.3, COVER.end].map((at) => ONTO_PAPER + at),
 	subject: EARTH,
-	// Why the north stays pale, as soon as nothing grows any more.
-	marks: [{ ...EDGE, from: ONTO_PAPER + COVER.closed + 0.4, to: ONTO_PAPER + COVER.end + 600 }],
-	measures: (t) =>
-		t > ONTO_PAPER + 1 ? figures(model(Math.floor(coverAt(t - ONTO_PAPER).count + 1e-6))) : {},
+	marks: [],
+	measures(t) {
+		if (t < ONTO_PAPER) return {};
+		const { count } = coverAt(t - ONTO_PAPER);
+		const stage = STAGES.find((s) => s.count === count);
+		return figures(counted('figure.model', Math.floor(count)), !!stage && covered(stage));
+	},
 	compose(t, frame) {
 		const at = t - ONTO_PAPER;
 		const turned = t >= PAPER_AT;
@@ -415,12 +422,9 @@ const demand = step({
 		{ id: 'demand.reaching', from: DEMAND.many },
 		{ id: 'demand.serving', from: DEMAND.crowded }
 	],
-	stops: [DEMAND.many - 0.9, 11.6, 18.4, DEMAND.end],
+	stops: [DEMAND.many - 0.9, 18.4, DEMAND.end],
 	subject: EARTH,
-	marks: [
-		{ ...EDGE, from: 0, to: 0.9 },
-		{ ...CITY, from: DEMAND.few - 0.4, to: DEMAND.end + 600 }
-	],
+	marks: [{ ...CITY, from: DEMAND.few - 0.4, to: DEMAND.end + 600 }],
 	measures(t) {
 		const { active, added, count } = demandAt(t);
 		if (t < DEMAND.few) return t < 1.6 ? figures(model(Math.round(count))) : {};
@@ -878,27 +882,19 @@ const message = step({
 	})
 });
 
+// Follow the message back to the people, keeping the last frame for the next chapter.
 const LAST = {
-	continents: 1.2,
-	oceans: 5.6,
-	sky: 10,
-	/** Cables, places and satellites step back while the Earth turns to where most of the two billion are. */
-	back: [15.4, 19],
-	/** First all people are there, then those who are offline stand out. */
-	people: [17.4, 20.6],
-	divided: [22, 24.6],
-	question: 24.2,
-	end: 31
+	back: [5, 8.6],
+	people: [7, 10.2],
+	divided: [10.6, 13.2],
+	question: 12.8,
+	end: 16.6
 } as const;
 const offlineEarth = around(
 	[
 		{ t: 0.2, ...WHOLE },
-		{ t: 4.6, lat: 6, lon: 192, size: 0.94 },
-		{ t: 8.4, lat: 3, lon: 230, size: 2.2, top: [0.2, 0.38] },
-		{ t: 10, lat: 3, lon: 231, size: 2.2, top: [0.2, 0.38] },
-		{ t: 13, lat: 8, lon: 236, size: 0.76 },
-		{ t: 15, lat: 8, lon: 239, size: 0.76 },
-		{ t: 21.4, lat: 13, lon: 415, size: 0.96 },
+		{ t: 4.6, lat: 8, lon: 218, size: 0.8 },
+		{ t: 10.8, lat: 13, lon: 415, size: 0.96 },
 		{ t: LAST.end, lat: 13, lon: 421, size: 0.97 }
 	],
 	(frame) => messageView(frame, MESSAGE.end)
@@ -907,14 +903,12 @@ const offline = step({
 	id: 'offline',
 	enter: 0.4,
 	duration: LAST.end,
-	hold: 6,
+	hold: 1.8,
 	cues: [
-		{ id: 'offline.continents', from: LAST.continents + 0.8, to: LAST.back[0] + 0.6 },
-		{ id: 'offline.oceans', from: LAST.oceans + 1.6, to: LAST.back[0] + 0.6 },
-		{ id: 'offline.sky', from: LAST.sky + 1.2, to: LAST.back[0] + 0.6 },
+		{ id: 'offline.routes', from: 0.6, to: 7 },
 		{ id: 'offline.question', from: LAST.question }
 	],
-	stops: [4.6, 9.9, 14.7, LAST.end],
+	stops: [4.6, LAST.end],
 	subject: EARTH,
 	measures(t) {
 		const [from] = LAST.people;
@@ -923,21 +917,17 @@ const offline = step({
 		return figures(counted('figure.people', 1e6, t > told + 0.8 ? 'figure.people.note' : undefined));
 	},
 	compose(t, frame) {
-		const { continents, oceans, sky, back } = LAST;
+		const { back } = LAST;
 		const told = messageAt(MESSAGE.end);
 		const stay = down(t, back[0], back[1] - 1);
 		return {
 			pose: offlineEarth(frame, t),
 			world: SPACE_WORLD,
-			remote: places(
-				up(t, oceans, oceans + 2) * down(t, back[0], back[0] + 1.6),
-				ramp(t, oceans, back[0] + 1.6)
-			),
-			ocean: cables(up(t, continents - 0.4, continents + 2) * lerp(0.2, 1, stay)),
+			ocean: cables(up(t, 0.8, 3) * lerp(0.2, 1, stay)),
 			space: {
 				...NOTHING,
 				clock: bothClock(REQUESTS + BOTH.end + t),
-				sky: satellites({ presence: up(t, sky, sky + 2) * stay, margin: 1 }),
+				sky: satellites({ presence: up(t, 2, 4) * stay, margin: 1 }),
 				links: { ...told, message: told.message * down(t, 0.2, 1.6) },
 				people: { presence: up(t, ...LAST.people), divided: up(t, ...LAST.divided) }
 			}
@@ -978,5 +968,5 @@ export const ABOUT_SPACE: Record<
 	race: { topic: 'space-race' },
 	both: { topic: 'space-both', remote: true, cables: true },
 	message: { topic: 'space-message', cables: true },
-	offline: { topic: 'space-offline', remote: true, cables: true }
+	offline: { topic: 'space-offline', cables: true }
 };

@@ -82,7 +82,7 @@ Suggested credit: "ITU, Measuring digital development: Facts and Figures 2026, C
 
 ## Sources
 
-Selected sources, locators and every raw value are in `data/sources/internet-traffic.json`. Short quotes are in `extracts/`. No raw files are stored; these SHA-256 hashes identify the copies read:
+Selected sources, locators and the raw values are in `data/sources/internet-traffic.json`, with one exception: the 2026 edition's values for 2024 (5,956.1 and 1,301.4 EB, in the table under [Uncertainty](#uncertainty)) are in no file of the repository and were not rechecked against the workbook. The site does not use them. Short quotes are in `extracts/`. No raw files are stored; these SHA-256 hashes identify the copies read:
 
 - Report PDF: `e3f548de662a22abc5a1d18c36be4d7391c9830a4d97ed87e5c24e5b473c4e88`
 - Handbook 2026 PDF: `f03371fd73d535444d9ee563bf3d7e05fabf59e2a492eb05f5759d88e8100ec1`

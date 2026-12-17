@@ -44,7 +44,7 @@ export const cues: Catalog['narrative']['cues'] = {
 	'speed.mobile': '換成行動數據，又會如何？',
 	'speed.faster':
 		'在 {of} 個國家中，有 {count} 個國家經由行動網路的測試，平均比經由 Wi-Fi 或乙太網路的更快。',
-	'speed.upload': '傳送比接收慢：在位居中間的國家，平均上傳速度是下載的 {share}。',
+	'speed.upload': '傳送比接收慢：以中位數國家而言，平均上傳速度是下載的 {share}。',
 	'speed.latency': '而快不等於近。延遲，也就是等待測速伺服器回應的時間，有它自己的地圖。',
 	'speed.game': '下載一個 {size} 的遊戲要多久？',
 	'speed.same': '五個國家下載同一個檔案，各以該國測試的平均速度進行。時鐘同時開始計時。',
@@ -62,7 +62,7 @@ export const scenes: Catalog['narrative']['scenes'] = {
 	'speed-upload':
 		'顏色換成上傳速度，大多比下載的淺。德國標出兩者。接著地球轉向東亞，顏色換成延遲，以橘色表示，等待越久顏色越深：日本速度快，但等待的時間比台灣長。',
 	'speed-race':
-		'五塊各放一百顆硬碟的平板，每顆硬碟 1 GB，從美國、巴西、奈及利亞、印度與台灣升起，立在地球上方，各以一條細線連到自己的國家。它們從同一刻開始，以各國的平均速度一顆接一顆地填滿藍色，同時一個時鐘計算分鐘數。美國最先完成；其他的只填滿一部分，並標出各自的比例。接著時鐘加快，直到奈及利亞也取得整個檔案，並標出五國的時間。平板離開，帶著人們的地球重新出現。'
+		'五塊各放一百顆硬碟的底板，每顆硬碟 1 GB，從美國、巴西、奈及利亞、印度與台灣升起，立在地球上方，各以一條細線連到自己的國家。它們從同一刻開始，以各國的平均速度一顆接一顆地填滿藍色，同時一個時鐘計算分鐘數。美國最先完成；其他的只填滿一部分，並標出各自的比例。接著時鐘加快，直到奈及利亞也取得整個檔案，並標出五國的時間。底板離開，帶著人們的地球重新出現。'
 };
 
 export const info: readonly InfoSection[] = [
@@ -75,7 +75,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '測量了什麼', id: 'divide-speed-statistic' },
 			{
-				p: '人們在開啟定位的手機或平板上執行 Speedtest 應用程式：這一季經由 Wi-Fi 或乙太網路的測試有 {speedTestsFixed}次，經由行動網路的有 {speedTestsMobile}次。Ookla 把它們公布為約 {speedTile} 見方的圖磚，每塊附有其中測試的平均值與次數。我們把圖磚對應到國家，並取一國所有測試的平均值（[Ookla，圖磚說明](source:ookla-open-data-readme)）。'
+				p: '人們在開啟定位的手機或平板上執行 Speedtest 應用程式：這一季經由 Wi-Fi 或乙太網路的測試有 {speedTestsFixed}次，經由行動網路的有 {speedTestsMobile}次。Ookla 把它們公布為邊長約 {speedTile} 的圖磚，每塊附有其中測試的平均值與次數。我們把圖磚對應到國家，並取一國所有測試的平均值（[Ookla，圖磚說明](source:ookla-open-data-readme)）。'
 			},
 			{
 				p: '這裡的「固定」是指手機或平板經由 Wi-Fi 或乙太網路進行的測試。連上 4G 或 5G 路由器 Wi-Fi 的手機也算固定。它不是通到每個家庭的纜線速度：Wi-Fi、裝置與伺服器都可能拖慢測試，而人們付費購買的速度又是另一個數字。'
@@ -95,14 +95,14 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '上傳與延遲', id: 'divide-speed-upload' },
 			{
-				p: '在位居中間的國家，經由 Wi-Fi 或乙太網路的測試上傳速度是下載速度的 {speedUploadShareFixed}，經由行動網路的則是 {speedUploadShareMobile}。在德國，測試平均下載 {speedFixedDEU}，上傳 {speedUploadDEU}。'
+				p: '在中位數國家，經由 Wi-Fi 或乙太網路的測試上傳速度是下載速度的 {speedUploadShareFixed}，經由行動網路的則是 {speedUploadShareMobile}。在德國，測試平均下載 {speedFixedDEU}，上傳 {speedUploadDEU}。'
 			},
 			{
 				p: '延遲是在沒有傳送其他資料時，到測速伺服器的往返時間，依 Ookla 的測量方式計算；它不是連到任何網站所需的時間。延遲方面，我們取圖磚平均值依測試次數加權的中位數，因為少數非常慢的測試會拉高平均值。它的地圖有自己的顏色，等待越久越深，分界在 {speedLatencyStops} 毫秒，每級加倍。日本的測試平均為 {speedFixedJPN}，延遲 {speedLatencyJPN}；台灣的測試平均為 {speedFixedTWN}，延遲 {speedLatencyTWN}。'
 			},
 			{ h: '一個檔案，五個國家', id: 'divide-speed-download' },
 			{
-				p: '五個國家在同一刻下載同一個 {speedFile} 的檔案，各以該國經由 Wi-Fi 或乙太網路測試的平均下載速度進行。台灣是本專案的起點，另外四國是世界上其他四個區域中人口最多的國家，因此沒有任何國家是因為速度而入選：美國、巴西、奈及利亞與印度。平板上的每顆硬碟是 1 GB。'
+				p: '五個國家在同一刻下載同一個 {speedFile} 的檔案，各以該國經由 Wi-Fi 或乙太網路測試的平均下載速度進行。台灣是本專案的起點，另外四國是世界上其他四個區域中人口最多的國家，因此沒有任何國家是因為速度而入選：美國、巴西、奈及利亞與印度。底板上的每顆硬碟是 1 GB。'
 			},
 			{
 				p: '時間是以位元計的檔案大小，除以每秒位元數計的速度。以 {speedRefMbps1000} 計，檔案需要 {speedRef1000}；以 {speedRefMbps1} 計，需要 {speedRef1}。五個國家如下：'
@@ -121,7 +121,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '與 M-Lab 比較', id: 'divide-speed-mlab' },
 			{
-				p: '為了驗證，我們把平均值與 M-Lab（NDT）的測試比較，其資料不受權利限制。在兩者都至少有 {speedMinimum} 次測試的 {speedMlabCountries} 個國家中，兩者對各國的排序大致相同：下載的 Spearman 相關係數為 {speedMlabSpearman}，上傳為 {speedMlabUploadSpearman}（涵蓋 {speedMlabUploadCountries} 個國家）。但在位居中間的國家，Ookla 的數值是 M-Lab 的 {speedMlabRatio} 倍。M-Lab 給出的是單一連線測試的中位數，連到其他伺服器，由其他人執行；一項配對研究發現，兩種工具在設計與使用的伺服器上都不同。兩者無法並列，所以 M-Lab 的數字沒有出現在地球上（[M-Lab, Monthly Stats](source:mlab-monthly-stats-2026q3)、[MacMillan 等人，2023](source:macmillan-2023-ookla-ndt7)）。'
+				p: '為了驗證，我們把平均值與 M-Lab（NDT）的測試比較，其資料不受權利限制。在兩者都至少有 {speedMinimum} 次測試的 {speedMlabCountries} 個國家中，兩者對各國的排序大致相同：下載的 Spearman 相關係數為 {speedMlabSpearman}，上傳為 {speedMlabUploadSpearman}（涵蓋 {speedMlabUploadCountries} 個國家）。但在中位數國家，Ookla 的數值是 M-Lab 的 {speedMlabRatio} 倍。M-Lab 給出的是單一連線測試的中位數，連到其他伺服器，由其他人執行；一項配對研究發現，兩種工具在設計與使用的伺服器上都不同。兩者無法並列，所以 M-Lab 的數字沒有出現在地球上（[M-Lab, Monthly Stats](source:mlab-monthly-stats-2026q3)、[MacMillan 等人，2023](source:macmillan-2023-ookla-ndt7)）。'
 			},
 			{ h: '沒有顏色的國家', id: 'divide-speed-coverage' },
 			{

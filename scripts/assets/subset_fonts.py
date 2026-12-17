@@ -3,7 +3,7 @@
 Each locale gets a serif for captions and headings, a static instance of weight 400, and a sans for
 the interface, variable in weight from 400 to 700. Both keep only the characters that the page in
 that locale can show (scripts/assets/locale_text.mjs) and leave out U+0000–024F, which Inter and
-Instrument Serif cover, so Latin letters fall through to them. Japanese also keeps all of kana, CJK
+Frank Ruhl Libre cover, so Latin letters fall through to them. Japanese also keeps all of kana, CJK
 punctuation and the full-width forms. All OpenType layout features stay, and names go but
 copyright, licence and family.
 
@@ -101,7 +101,7 @@ LANGUAGE_NAMES = [
     ("languages-jp.woff2", "Noto Sans JP", "日本語 言語"),
 ]
 
-LATIN = 0x024F  # U+0000–024F stay with Inter and Instrument Serif
+LATIN = 0x024F  # U+0000–024F stay with Inter and Frank Ruhl Libre
 REGULAR = {"wght": 400}
 VARIABLE = {"wght": (400, 400, 700)}
 NAMES = [0, 1, 2, 13, 14]  # copyright, family, subfamily, licence, licence URL
@@ -251,7 +251,7 @@ def css(code, faces, roles):
     serif, sans = roles["serif"], roles["sans"]
     lines += [
         f":root:lang({code}) {{",
-        f"\t--serif: '{serif}', 'Instrument Serif', 'Times New Roman', serif;",
+        f"\t--serif: '{serif}', 'Frank Ruhl Libre', 'Times New Roman', serif;",
         f"\t--sans: '{sans}', 'Inter', system-ui, sans-serif;",
         f"\t--mono: 'IBM Plex Mono', '{sans}', ui-monospace, monospace;",
         "}",

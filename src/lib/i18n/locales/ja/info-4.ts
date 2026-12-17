@@ -162,14 +162,14 @@ export const info4: readonly InfoSection[] = [
 				p: 'この比較のため、ツアーではプロジェクト全体を、公表された長さのまま赤道に沿って並べている。地図上の私たちの線はそれより短い。簡略化しているためである。地図では、未完成の部分は途切れて描かれている。'
 			},
 			{
-				p: 'このケーブルは完成していない。所有者たちは2025年11月に中核部分の完成を発表した（[Meta、2025年](source:meta-2025)）。しかし紅海南部の区間は、船舶への攻撃と許可の不足のため、まだ敷設されていない（[TeleGeography、2024年](source:tg-redsea-2024)、[2026](source:tg-hormuz-2026)）。Pearlsの工事は、戦争のため2026年3月に止まった（[Capacity](source:capacity-pearls-2026)）。現在何キロメートルが使われているかは、誰も公表していない。'
+				p: 'このケーブルは完成していない。所有者たちは2025年11月に中核部分の完成を発表した（[Meta、2025年](source:meta-2025)）。しかし紅海南部の区間は、船舶への攻撃と許可の不足のため、まだ敷設されていない（[TeleGeography、2024年](source:tg-redsea-2024)、[2026年](source:tg-hormuz-2026)）。Pearlsの工事は、戦争のため2026年3月に止まった（[Capacity](source:capacity-pearls-2026)）。現在何キロメートルが使われているかは、誰も公表していない。'
 			},
 			{
 				p: '完成して運用されていたことがわかっている最長のシステムは、{oceanRetiredLength}のSEA-ME-WE 3であった（[運営者](source:smw3-operator)）。赤道よりわずかに短い。2024年12月に運用を終えた（[DCD](source:dcd-smw3-2024)）。さらに長いプロジェクトも発表されているが、複数のケーブルからなり、まだ計画段階にすぎない（[Meta](source:meta-waterworth-2025)）。'
 			},
 			{ h: '何か国を結ぶか', id: 'ocean-countries' },
 			{
-				p: '2026年12月16日までに、2Africaは{oceanCountries}か国に陸揚げされた。これは私たちの集計である。2025年11月の所有者による地図には、そのうち{oceanCountriesOnMap}か国が示されている（[2Africa](source:2africa-site)）。Vodafoneが陸揚げを報告したギリシャが、そこには載っていない（[Vodafone](source:land-gr)）。さらに{oceanCountriesPlanned}か国、ガボン、スーダン、イラクが計画されている。所有者たちは{oceanCountriesStated}か国としているが、これはプロジェクト全体の数である（[Meta、2025年](source:meta-2025)）。'
+				p: '2026年12月16日までに、2Africaは{oceanCountries}か国に陸揚げされた。これは私たちの集計である。2025年11月の所有者による地図には、そのうち{oceanCountriesOnMap}か国が示されている（[2Africa](source:2africa-site)）。Vodafoneが陸揚げを報告したギリシャが、そこには載っていない（[Vodafone](source:land-gr)）。さらにガボン、スーダン、イラクの{oceanCountriesPlanned}か国が計画されている。所有者たちは{oceanCountriesStated}か国としているが、これはプロジェクト全体の数である（[Meta、2025年](source:meta-2025)）。'
 			},
 			{
 				p: '1つの国は、陸揚げ地点がいくつあっても1回と数える。陸揚げが記録されていれば、使われていなくても数に入れる。海外領土などの地域は別に扱う。ISO 3166-1の一覧に従う。これは数え方の基準であり、主権についての見解ではない。'

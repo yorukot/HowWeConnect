@@ -18,7 +18,7 @@ export const ui: Catalog['ui'] = {
 	'addresses.figure.apple': 'Apple Inc.、すべての記録',
 	'addresses.figure.vn': 'ベトナム、すべての保有者',
 	'addresses.figure.four': '4か国、すべての保有者',
-	'addresses.figure.amazon': 'Amazon、2つの保有者記録',
+	'addresses.figure.amazon': 'Amazon、少なくとも（2つの保有者記録）',
 	'addresses.figure.gb': '英国、すべての保有者',
 	'addresses.figure.free': 'レジストリにまだ残る空きアドレス',
 	'addresses.figure.private': 'プライベートアドレス、どこでも再利用',
@@ -80,7 +80,7 @@ export const cues: Catalog['narrative']['cues'] = {
 	'addresses.history':
 		'{addrHistoryFirst}から{addrHistoryLast}まで、IANAはこの空間を{addrBlock}個ずつのブロックで配りました。配った先は、はじめは個々の組織、その後は5つの地域レジストリでした。',
 	'addresses.registries':
-		'今は各レジストリが、地域のネットワークに登録しています。登録は使用を意味しません。',
+		'今は各レジストリが地域ごとにこれを持ち、そこのネットワークに登録しています。登録は使用を意味しません。',
 	'addresses.uneven': 'これらのアドレスは、均等には配られませんでした。',
 	'addresses.us':
 		'米国の保有者は、登録されたアドレスの{addrUsShare}\u2060を持っています。米国では1人あたり{addrUsPerPerson}個、世界では1人あたり{addrWorldPerPerson}個です。',
@@ -90,11 +90,11 @@ export const cues: Catalog['narrative']['cues'] = {
 	'addresses.apple':
 		'Appleのブロック1つ、{addrAppleBlock}だけで、人口{addrVnPeople}人のベトナムの全保有者より少し多いアドレスがあります。',
 	'addresses.four':
-		'パキスタン、ナイジェリア、バングラデシュ、エチオピアの登録の合計を超え、4か国の人口は{addrFourPeople}人です。',
+		'パキスタン、ナイジェリア、バングラデシュ、エチオピアの登録の合計も上回ります。4か国の人口は{addrFourPeople}人です。',
 	'addresses.amazon': 'Amazonは少なくとも{addrAmazonLarge}個を持ち、英国の全組織の合計を上回ります。',
 	'addresses.out': '使えるアドレスが尽きると、どうなるのでしょうか。',
 	'addresses.pools':
-		'IANAは{addrOutIana}に最後のブロックを配りました。各レジストリは{addrOutFirst}から配分を制限し、最後のレジストリの最後のブロックは{addrOutLast}に配られました。',
+		'IANAは{addrOutIana}に最後のブロックを配りました。各レジストリは{addrOutFirst}から配分を制限し、最後のレジストリは{addrOutLast}に最後のブロックを予約しました。',
 	'addresses.sharing': 'アドレスを共有して、ネットワークは動き続けています。',
 	'addresses.nat':
 		'家の機器は、どの家でも使い回すこうしたプライベートアドレスを使い、ルーターが1つのグローバルアドレスでインターネットにつなぎます。',
@@ -124,7 +124,7 @@ export const scenes: Catalog['narrative']['scenes'] = {
 	holders:
 		'Appleの1つのブロックが、1つの正方形として浮かび上がる。ベトナムの多数の小さなブロックが正方形のあちこちで光り、Appleのブロックの横に、同じ数のアドレスの1つの正方形としてまとめられる。大きさはほぼ同じである。次に、パキスタン、ナイジェリア、バングラデシュ、エチオピアを合わせたものについても同じことが起こり、より小さな正方形になる。続いて、Amazonのブロックが英国のブロックの横に並ぶ。',
 	exhaustion:
-		'IANAが最後に配った5つのブロックが、レジストリごとに1つずつ縁取られ、それぞれが配分の制限を始めた日、または在庫が尽きた日が添えられる。まだ空いている少数のアドレスが光る。次にプライベートアドレスの範囲が光り、カメラはその1つに寄って、ある家庭のネットワークの個々のアドレスまで近づく。ルーターと3台の機器である。',
+		'IANAが最後に配った5つのブロックが、レジストリごとに1つずつ縁取られ、それぞれが配分の制限を始めた年、または最後のアドレスを配った年が添えられる。まだ空いている少数のアドレスが光る。次にプライベートアドレスの範囲が光り、カメラはその1つに寄って、ある家庭のネットワークの個々のアドレスまで近づく。ルーターと3台の機器である。',
 	ipv6: 'IPv4アドレスすべてを表す正方形が縮んで、より大きな正方形、つまりIPv6の1つのブロックの隅に収まり、さらに次々と大きな正方形の隅に収まっていく。やがてIPv6全体に達すると、IPv4の空間1つは小さすぎて見えなくなる。',
 	'ipv6-adoption':
 		'カメラは地球に戻る。国々は、インターネット利用者のうちIPv6を使える人の割合で色分けされる。フランスとインドでは高く、アフリカの多くでは低い。その後色は薄れ、世界の人々がふたたび現れる。'

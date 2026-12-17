@@ -81,7 +81,7 @@ export const info7: readonly InfoSection[] = [
 			{ h: '信号の旅' },
 			{
 				list: [
-					'家庭には集合住宅の一室まで光ファイバーが引かれ、光回線終端装置とルーターは別々の2台の機器で、パソコンはケーブルでつながっている。ほかの家庭では構成が異なる。',
+					'家庭には集合住宅の一室まで光ファイバーが引かれ、光回線終端装置とルーターは別々の2台の機器で、コンピューターはケーブルでつながっている。ほかの家庭では構成が異なる。',
 					'回線とインターネット接続サービスは、1つの会社が提供している。',
 					'基地局は光ファイバーで接続されている。',
 					'インターネットエクスチェンジ（IX）にある6つのネットワークは、すべて互いにトラフィックを交換することに合意している。',
@@ -99,7 +99,7 @@ export const info7: readonly InfoSection[] = [
 			{ h: 'ケーブルの届かない場所' },
 			{
 				list: [
-					'低軌道の衛星は高度{remoteLowAltitude}を飛ぶ。衛星が地平線から25°以上の高さにあるとき、接続できる。',
+					'低軌道の衛星は高度{remoteLowAltitude}を飛ぶ。衛星が地平線から25度以上の高さにあるとき、接続できる。',
 					'{remotePassengers}人の乗客全員が{remoteCapacity} Mbpsを均等に分け合う。予約される分も、失われる分もない。',
 					'電波は空気中でも、真空中の光速で進む。'
 				]
@@ -110,7 +110,7 @@ export const info7: readonly InfoSection[] = [
 					'ある衛星があるネットワークに属するとみなすのは、一方のカタログの名前と、もう一方のカタログのプログラムがそう示している場合である。',
 					'説明用のコンステレーションの衛星は等間隔に並び、故障するものはない。',
 					'アクティブな利用者すべてが同時に100メガビット毎秒を求め、全員が等しい割合を受け取る。',
-					'競争では、アンテナは2つの都市そのものに置いている。信号は、地平線から25°以上の高さにあるどの衛星を使ってもよい。'
+					'競走では、アンテナは2つの都市そのものに置いている。信号は、地平線から25度以上の高さにあるどの衛星を使ってもよい。'
 				]
 			}
 		]
@@ -170,7 +170,7 @@ export const info7: readonly InfoSection[] = [
 				list: [
 					'近くでは、機器とケーブルは実際の大きさである。遠くから見るとき、ケーブルと信号は実際よりはるかに太く描いている。そうしないと見えないからである。',
 					'Wi-Fiとモバイルネットワークの電波は記号である。実際の電波は目に見えず、その数、間隔、速さも異なる。',
-					'台湾のプロバイダーの機器室を説明した資料はない。その配置は私たちが考えたものである。',
+					'台湾のプロバイダーの装置室を説明した資料はない。その配置は私たちが考えたものである。',
 					'ネットワークとインターネットエクスチェンジ（IX）の数は日々変わる。ここでの数は2026年12月16日時点のものである。',
 					'建物、ケーブル、機器は、場所、会社、年によって異なる。'
 				]
@@ -181,7 +181,7 @@ export const info7: readonly InfoSection[] = [
 					'ケーブルのデータベースは、所有者が何を公表するかに左右される。それぞれの数値は互いに近いが、同じシステムを数えているわけではない。',
 					'2Africaの陸揚げとは、ケーブルが陸に上がったことを意味する。その地の人々がすでに使っているという意味ではない。',
 					'測定地点の間の海の深さは推定値である。台湾の沿岸付近では深さの大部分が推定で、最初の60 kmでは、測定されたセルは約10個に1個にすぎない。',
-					'断面を見せているケーブルは、2009年時点のある1つのケーブル製品系列を示している。新しいものは、さらに多くのファイバーを収容できる。',
+					'切り開いたケーブルは、2009年時点のある1つのケーブル製品系列を示している。新しいものは、さらに多くのファイバーを収容できる。',
 					'海水、泥、日光の見え方は、場所と時刻ごとに異なる。ここでの表現は典型的なものであり、観測したものではない。'
 				]
 			},
@@ -202,7 +202,7 @@ export const info7: readonly InfoSection[] = [
 					'衛星が運用中かどうかは判断による。403機の衛星は1つ目のカタログでのみ、895機は2つ目のカタログでのみ運用中とされている。2つ目のカタログの作成者は、自身の状態判定はしばしば推測だと述べている。',
 					'CelesTrakは、その状態コードを再配布してよいかどうかを明示していない。そのため私たちは件数だけを公開しており、このページのファイルだけから私たちの分類を再現することはできない。',
 					'1機の衛星や1本の衛星間レーザーリンクがどれだけ運べるかについて、独立した測定は見つからなかった。これらの数値は、事業者の発表か仮定による。',
-					'カバー範囲、需要、競争は、切りのよい数値を使ったモデルである。どのネットワークのどの場所でのサービスも予測するものではない。'
+					'カバー範囲、需要、競走は、切りのよい数値を使ったモデルである。どのネットワークのどの場所でのサービスも予測するものではない。'
 				]
 			}
 		]
@@ -230,7 +230,7 @@ export const info7: readonly InfoSection[] = [
 				p: '海底ケーブル：数値はSubTel Forum、TeleGeography、FCC、ITU、各ケーブルの所有者によるもので、それぞれ使用箇所に示した。衛星と航空機：高度は[Jonathan McDowell](https://planet4589.org)（CC BY）、速度テストはOoklaによる。船の航路の一部は、Open Government Licence v3.0（United Kingdom）の下で提供される公共部門情報を含む報告書による。これらの発行者はいずれも、このページを承認していない。'
 			},
 			{
-				p: 'デジタルデバイド：各数値の出典は、それぞれのシーンの注記に記載している。インターネットを使う人：ITU（World BankとOur World in Data経由）、CC BY 4.0、およびITU Facts and Figures 2026、CC BY-NC-SA 3.0 IGO。台湾：デジタル発展部（Ministry of Digital Affairs）、CC0 1.0。人口：国際連合、World Population Prospects 2024、CC BY 3.0 IGO。スピードテスト：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps、CC BY-NC-SA 4.0。Ookla trademarks used under license and reprinted with permission. Measurement Lab、CC0 1.0。料金：ITU ICT Price Baskets（値を引用）。所得：世界銀行、CC BY 4.0。アドレス：IANA、CC0 1.0、および地域インターネットレジストリのAFRINIC、APNIC、ARIN、LACNIC、RIPE NCC。IPv6：APNIC Labs、© APNIC。ネットワーク：The CAIDA UCSD AS Relationships DatasetとThe CAIDA UCSD AS Organizations Dataset、2026-12-01、RouteViewsとRIPE RISの経路データを含む。CAIDA’s Acceptable Use Agreementの下で使用。これらの発行者はいずれも、このページを承認していない。'
+				p: 'デジタルデバイド：各数値の出典は、それぞれのシーンの注記に記載している。インターネットを使う人：ITU（世界銀行とOur World in Data経由）、CC BY 4.0、およびITU Facts and Figures 2026、CC BY-NC-SA 3.0 IGO。台湾：デジタル発展部（Ministry of Digital Affairs）、CC0 1.0。人口：国際連合、World Population Prospects 2024、CC BY 3.0 IGO。スピードテスト：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps、CC BY-NC-SA 4.0。Ookla trademarks used under license and reprinted with permission. Measurement Lab、CC0 1.0。料金：ITU ICT Price Baskets（値を引用）。所得：世界銀行、CC BY 4.0。アドレス：IANA、CC0 1.0、および地域インターネットレジストリのAFRINIC、APNIC、ARIN、LACNIC、RIPE NCC。IPv6：APNIC Labs、© APNIC。ネットワーク：The CAIDA UCSD AS Relationships DatasetとThe CAIDA UCSD AS Organizations Dataset、2026-12-01、RouteViewsとRIPE RISの経路データを含む。CAIDA’s Acceptable Use Agreementの下で使用。これらの発行者はいずれも、このページを承認していない。'
 			},
 			{ h: '地図と地形', id: 'map-credits' },
 			{
@@ -281,7 +281,7 @@ export const info7: readonly InfoSection[] = [
 				p: '3Dモデルはすべてこのページのために作成したもので、その多くは公表された寸法にもとづく。メーカーのマークは付けていない。ほぼすべてが、一般的なものか架空のものを表している。宇宙ステーションと測位衛星は実物に、浜辺と山々は実際の地形にもとづく。製品名は、測定値の出典を示すためにのみ用いている。'
 			},
 			{
-				p: '書体：Instrument Serif、Inter、IBM Plex Mono、SIL Open Font License。ソフトウェア：three.js、d3-geo、Svelte、Blender。全文：[ソフトウェアとフォントのライセンス](asset:licenses.txt)。'
+				p: '書体：Frank Ruhl Libre、Inter、IBM Plex Mono、SIL Open Font License。ソフトウェア：three.js、d3-geo、Svelte、Blender。全文：[ソフトウェアとフォントのライセンス](asset:licenses.txt)。'
 			},
 			{
 				p: '中国語と日本語の書体：Noto Sans TC、Noto Serif TC、Noto Sans JP、Noto Serif JP、SIL Open Font License 1.1。GitHub上のGoogle Fontsリポジトリから取得し、各言語がここで使う文字だけに絞り込んだ。'

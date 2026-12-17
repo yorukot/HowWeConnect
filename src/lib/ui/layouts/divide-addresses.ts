@@ -4,7 +4,7 @@ import type { Layout } from './layout';
 /** Rows of the cues of the scene `addresses` of Part 08: one entry for each of its cues. */
 export const ADDRESSES_LAYOUT = {
 	'addresses.need': { row: 1 },
-	'addresses.count': { row: 2, figure: 'title' },
+	'addresses.count': { row: 2, figure: 'title', wide: true },
 	'addresses.exist': { row: 3 },
 	'addresses.curve': { row: 1 },
 	'addresses.public': { row: 1 },

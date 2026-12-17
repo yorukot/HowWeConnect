@@ -17,7 +17,6 @@ export const ui = {
 } as const;
 
 export const cues = {
-	'who.question': 'How many people are online?',
 	'who.online': '{share} of humanity use the Internet: about {count} people.',
 	'who.offline': 'About {count} have not used it in the last three months.',
 	'who.past': 'It wasn’t always this way.',
@@ -44,7 +43,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'What a point says', id: 'divide-who-points' },
 			{
-				p: 'Here a point stands for about {whoEachNow} people of one country. On high quality it is one for about {whoEachFine} people, {whoCountFine} points in all; on low and medium quality one for about {whoEachCoarse}, {whoCountCoarse} points. The exact number differs a little between countries, because every country has a whole number of points. Countries with fewer than half a point of people have none.'
+				p: 'Here each point stands for a group of people of one country: about {whoEachNow}. On high quality it is one for about {whoEachFine} people, {whoCountFine} points in all; on low and medium quality one for about {whoEachCoarse}, {whoCountCoarse} points. The exact number differs a little between countries, because every country has a whole number of points. Countries with fewer than half a point of people have none.'
 			},
 			{
 				p: 'Population: UN, [World Population Prospects 2024](source:un-wpp-2024-countries), CC BY 3.0 IGO, for every year from {whoFirst} to {whoNow}. Within a country the points stand at the settlements of [GeoNames](source:geonames-cities500), as in the part about space. Only about half of all people are in that list, so the countryside looks emptier than it is.'
@@ -66,7 +65,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Within a country every person has the same chance to be drawn online. In truth more people are online in cities and towns ({whoUrban}) than in rural areas ({whoRural}). [ITU, Facts and Figures 2026](source:itu-ff2026-internet-use). The picture does not show this.'
 			},
 			{
-				p: 'Pale points belong to places without a value: no data is never drawn as offline. Western Sahara and some small territories are among them. American Samoa, the Northern Mariana Islands and the Turks and Caicos Islands have no value since a zero of {whoFirst}; we draw them as without data, too.'
+				p: 'Pale points belong to places without a value: no data is never drawn as offline. Western Sahara and some small territories are among them. American Samoa, the Northern Mariana Islands and the Turks and Caicos Islands have only one value, a zero for {whoFirst}, and none after it; we draw them as without data, too.'
 			},
 			{
 				p: 'Taiwan has no value of ITU or the World Bank that we may pass on. Its points follow the survey of digital access of its [Ministry of Digital Affairs](source:moda-digital-access-2025) (MODA), CC0 1.0: in {whoTaiwanYear}, {whoTaiwan} of nationals aged 12 and older used the Internet in the last three months. That is a national survey, not an ITU value: it asks other people, in another way. Taiwan’s points use it for the years of the survey ({whoTaiwanYears}; its latest stands for the present), and have no data in the other years. It is in no number of the world or of a region here.'

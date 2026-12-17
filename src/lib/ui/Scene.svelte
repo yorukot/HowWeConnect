@@ -44,6 +44,7 @@
 	import NetworkFinder from './NetworkFinder.svelte';
 	import Tags from './Tags.svelte';
 	import TourBar from './TourBar.svelte';
+	import Welcome from './Welcome.svelte';
 
 	const t = useTranslator();
 	const feed = new LiveFeed();
@@ -124,6 +125,13 @@
 	$effect(() => {
 		// The journey begins with the first part of the tour, and goes on through all the others.
 		if (status?.mode === 'tour' && SEQUENCE[status.index]?.chapter === 'scale') journey?.begin();
+	});
+	/** The welcome of a first visit chose the tour, which begins as Take a Tour does, once it can. */
+	let touring = $state(false);
+	$effect(() => {
+		if (!touring || !tour || !status?.ready) return;
+		touring = false;
+		tour.start();
 	});
 
 	onMount(() => {
@@ -685,6 +693,12 @@
 	{#if panel}
 		<InfoPanel {anchor} {topic} onclose={closePanel} />
 	{/if}
+	<!-- Looking around freely, the keyboard begins at the picture. -->
+	<Welcome
+		help={opener}
+		{reduced}
+		onclose={(how) => (how === 'tour' ? (touring = true) : canvas?.focus({ preventScroll: true }))}
+	/>
 {:else}
 	<Fallback />
 {/if}

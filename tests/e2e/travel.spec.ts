@@ -43,7 +43,8 @@ import {
 	whole
 } from './helpers';
 
-const PLACE = 'How data travels';
+/** The way into the topic in the menu, in any language. */
+const PLACE = { place: 'travel' };
 
 const CHAPTER = 'travel';
 
@@ -73,7 +74,7 @@ test('tells the fourth part forwards and backwards', async ({ page }) => {
 	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 	await open(page);
 	await page.getByTestId('start').click();
-	await part(page, PLACE).click();
+	await part(page, 'How data travels').click();
 	await thereAndBack(page, await telling(page, CHAPTER));
 	expect(errors).toEqual([]);
 });
@@ -623,7 +624,7 @@ test.describe('in a language that needs more room', () => {
 		await pseudo(page);
 		expect(await uncatalogued(page, await telling(page, CHAPTER))).toEqual({});
 		await page.keyboard.press('Escape');
-		await go(page, accent(PLACE));
+		await go(page, PLACE);
 		for (const name of ['Apartment', 'Ethernet', 'Independent networks']) {
 			await item(page, accent(name)).click();
 			await rest(page);
@@ -638,7 +639,7 @@ test.describe('in a language that needs more room', () => {
 	test('nothing covers anything else in the views', async ({ page }) => {
 		test.slow();
 		await pseudo(page);
-		await go(page, accent(PLACE));
+		await go(page, PLACE);
 		const found: Record<string, string[]> = {};
 		for (const name of ['Neighborhood', 'Apartment', 'Ethernet', 'Independent networks']) {
 			await item(page, accent(name)).click();

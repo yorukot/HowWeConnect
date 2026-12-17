@@ -20,7 +20,7 @@ const SHIPPED = [
 	'meshoptimizer',
 	'@fontsource-variable/inter',
 	'@fontsource/ibm-plex-mono',
-	'@fontsource/instrument-serif'
+	'@fontsource/frank-ruhl-libre'
 ];
 
 async function folderOf(chain) {

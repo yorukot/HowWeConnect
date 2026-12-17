@@ -159,7 +159,7 @@ export const info3: readonly InfoSection[] = [
 			},
 			{ h: 'Cómo se encuentra un camino', id: 'travel-bgp' },
 			{
-				p: 'Las redes se comunican entre sí a qué destinos pueden llegar. Lo hacen con el Border Gateway Protocol, o BGP. [RFC 4271](source:rfc4271).'
+				p: 'Las redes se indican unas a otras a qué destinos pueden llegar. Lo hacen con el Border Gateway Protocol, o BGP. [RFC 4271](source:rfc4271).'
 			},
 			{
 				p: 'Luego cada red elige entre los caminos que se le ofrecen, según sus propias reglas. El costo y los contratos son ejemplos. BGP no compara distancias ni retardos entre redes, así que el camino elegido no siempre es el más corto ni el más rápido. [RFC 7311](source:rfc7311).'

@@ -433,6 +433,15 @@ const sentence = (id: string) =>
 	);
 
 describe('what is read', () => {
+	it('uses one sentence per location after leaving the aircraft', () => {
+		for (const id of ['adrift', 'mountains', 'ice', 'together'] as const) {
+			expect(REMOTE.find((step) => step.id === id)!.cues).toHaveLength(1);
+			expect(REMOTE.find((step) => step.id === id)!.stops.length).toBeLessThanOrEqual(
+				id === 'adrift' ? 2 : 1
+			);
+		}
+	});
+
 	it.each(REMOTE.map((s) => [s.id, s] as const))('%s leaves time for every sentence', (_, step) => {
 		expect(step.cues.length).toBeGreaterThan(0);
 		for (const { id, from, to = step.duration + step.hold } of step.cues) {

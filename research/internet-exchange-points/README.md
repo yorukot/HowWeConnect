@@ -43,6 +43,8 @@ For the model: one or two racks with switches, an optical distribution frame, an
 
 The last two sentences follow the explanatory notes of [ixf-ixp-definition]: an exchange "does not provide network access or act as a transit provider/carrier".
 
+Update, December 17, 2026: the site words it differently. The guided sequence says "That is why many meet in one shared place: an Internet exchange point." (`internet.shared` in `src/lib/i18n/locales/en/narrative.ts`). The panel in `src/lib/i18n/locales/en/info.ts` has the first two sentences above, but not "Networks also connect privately or buy transit." The panel on peering and transit says instead: "Many networks use transit, direct connections and exchange points side by side." The panel on exchanges adds "It can be spread over several buildings" and "A member does not automatically exchange traffic with every other member."
+
 ## What must not be said
 
 - That the Internet runs through exchanges, or that they control it.

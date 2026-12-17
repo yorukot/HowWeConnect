@@ -25,6 +25,8 @@ import { PAIR_DESIGN } from '../ocean/capacity';
 import { LONGEST_MORE_KM, TOTAL, TOTAL_LOOPS } from '../ocean/lengths';
 import { EXAMPLE_KM, FIBER_SPEED_KM_S, milliseconds, oneWay } from '../ocean/propagation';
 import { STEEPER } from '../ocean/way';
+import { STOPS } from '../space/height-views';
+import { footprintShare } from '../space/visibility';
 import { raceResult } from '../space/link-views';
 import type { CueKey } from '../i18n/types';
 import { journeyParams } from './journey-text';
@@ -85,8 +87,6 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 					count: f.large(usage.figures.peopleOffline, 1)
 				}
 			};
-		case 'offline.question':
-			return { params: { count: f.large(usage.figures.peopleOffline, 1) } };
 		case 'connections.unit':
 		case 'pages.unit':
 			return { params: { share: f.percent(0.01) } };
@@ -163,6 +163,9 @@ export const nameParams = (t: Translator): Params => ({
 	...speedNameParams(t),
 	...costNameParams(t),
 	...shapeNameParams(t),
+	lowShare: t.format.percent(footprintShare(STOPS.broadband), 1),
+	mediumShare: t.format.percent(footprintShare(STOPS.navigation)),
+	geoShare: t.format.percent(footprintShare(STOPS.geostationary)),
 	beyond: t.format.unit(Math.round(LONGEST_MORE_KM), 'kilometer'),
 	steeper: t.format.number(Math.round(STEEPER)),
 	amplifierFrom: t.format.number(ocean.figures['amplifier-from'].value),

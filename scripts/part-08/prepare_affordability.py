@@ -357,6 +357,10 @@ def working_time():
             if not 0.2 <= ratio_check <= 3.0:
                 status, why = "out", why + [f"median monthly earnings are {ratio_check:.2f} x monthly GNI per capita; units doubtful"]
         hours = price / median_hourly if price and median_hourly else None
+        # The same survey one year earlier, to show how much the result moves from year to year.
+        before = ehrm.get(iso, {}).get(y - 1) if med else None
+        if before and (before["source"] != med["source"] or not before["obs_value"]):
+            before = None
         share = ees.get(iso, {}).get(y) if y else None
         if share and med and share[1] != med["source"]:
             share = None
@@ -389,6 +393,8 @@ def working_time():
             "working_time_hours": r(hours, 2),
             "working_time_minutes": round(hours * 60) if hours else None,
             "working_time_hours_at_mean_wage": r(price / float(mean["obs_value"]), 2) if price and mean else None,
+            "median_hourly_earnings_year_before_lcu": float(before["obs_value"]) if before else None,
+            "working_time_hours_at_pay_of_year_before": r(price / float(before["obs_value"]), 2) if price and before else None,
             "share_of_working_week_pct": r(100 * hours / float(hrs["obs_value"]), 1) if hours and hrs else None,
             "share_of_median_monthly_earnings_pct": r(100 * price / float(mmon["obs_value"]), 2) if price and mmon else None,
             "fixed_price_lcu": r(fprice, 2), "fixed_speed_mbps": f.get("speed_mbps"), "fixed_cap_gb": f.get("cap_gb"),

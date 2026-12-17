@@ -2,24 +2,8 @@
 import type { InfoSection } from '../../../types';
 
 export const ui = {
-	// Pieces of the names below. {gb} is an amount such as "10 GB", {days} such as "30 days".
-	'cost.amount': '{gb} · {days}',
-	// An allowance by the day, such as "2 GB a day · 90 days", and what comes once on top of it.
-	'cost.daily': '{gb} a day · {days}',
-	'cost.once': '+ {gb} once',
-	// {budget} is "USD 10": the money buys no plan of four weeks.
-	'cost.nothing': '{budget}: nothing',
-	// The cheapest plan above the budget: its price, and what it gives.
-	'cost.next': '{price}: {gb}',
-	// A home connection: its price, such as "USD 5.43", and its advertised speed.
-	'cost.monthly': '{price} a month · {speed}',
-	// The speeds of a group of plans: "10 to 99 Mbps", and "100 Mbps or more".
 	'cost.tier': '{from} to {to}',
 	'cost.tier-up': '{from} or more',
-	// A share of a month of income, such as "0.4%", and the blocks it takes.
-	'cost.share': '{share} · {blocks}',
-	'cost.blocks': { one: '{count} block', other: '{count} blocks' },
-	// A country named in a sentence that needs an article in English, such as "the United Kingdom".
 	'cost.the': 'the {place}',
 	// A time such as "1 hr 10 min".
 	'cost.hours-minutes': '{hours} {minutes}',
@@ -29,31 +13,18 @@ export const ui = {
 	'cost.offer-next': 'Next: {offer}',
 	// A row of the table for a country where the budget buys nothing; {offer} is a whole sentence as above.
 	'cost.offer-none': '{budget}: nothing. Next: {offer}',
+	// Two sentences in one cell of the table, one after the other: in English with a space between them.
+	'cost.cell': '{first} {second}',
 	'cost.fixed-free': '{price} a month, {speed}, no installation charge.',
 	'cost.fixed-install': '{price} a month, {speed}; installation {install} of the monthly price.',
 	'cost.work-row': '{price} for {gb}, pay {wage} an hour ({year}): {time}.',
 
 	// The names in the pictures. The first line names a place; the lines below are filled in.
-	'divide.cost-ten-twn': 'Taiwan · Chunghwa\n{costTenTWN}',
-	'divide.cost-ten-jpn': 'Japan · Docomo\n{costTenJPN}',
-	'divide.cost-ten-sgp': 'Singapore · Singtel\n{costTenSGP}',
-	'divide.cost-ten-ind': 'India · Jio\n{costTenIND}',
-	'divide.cost-ten-tha': 'Thailand · True\n{costTenTHA}',
-	'divide.cost-ten-zaf': 'South Africa · Vodacom\n{costTenZAF}',
-	'divide.cost-ten-deu': 'Germany · O2\n{costTenDEU}',
-	'divide.cost-ten-mex': 'Mexico · Movistar\n{costTenMEX}',
-	'divide.cost-ten-bra': 'Brazil · Claro\n{costTenBRA}',
-	'divide.cost-ten-usa': 'United States · Verizon\n{costTenUSA}',
-	'divide.cost-home-ind': 'India\n{costHomeIND}',
-	'divide.cost-home-zaf': 'South Africa\n{costHomeZAF}',
-	'divide.cost-home-mex': 'Mexico\n{costHomeMEX}',
-	'divide.cost-home-twn': 'Taiwan\n{costHomeTWN}',
-	'divide.cost-home-deu': 'Germany\n{costHomeDEU}',
 	'divide.cost-group-high': 'High income\n{costGroupHigh}',
 	'divide.cost-group-upperMiddle': 'Upper-middle income\n{costGroupUpperMiddle}',
 	'divide.cost-group-lowerMiddle': 'Lower-middle income\n{costGroupLowerMiddle}',
 	'divide.cost-group-low': 'Low income\n{costGroupLow}',
-	'divide.cost-target': 'Target: {costTarget} of income',
+	'divide.cost-target': 'Target < {costTarget}',
 	'divide.cost-work-gbr': 'United Kingdom\n{costWorkGBR}',
 	'divide.cost-work-idn': 'Indonesia\n{costWorkIDN}',
 	'divide.cost-work-usa': 'United States\n{costWorkUSA}',
@@ -65,39 +36,18 @@ export const ui = {
 } as const;
 
 export const cues = {
-	'cost.question': 'How much mobile data can you buy with about',
-	// {budget} is "USD 10", shown large.
-	'cost.budget': '[[{budget}?]]',
-	// {days} is "28 days".
-	'cost.cube': 'Each cube is one gigabyte that the money buys for at least {days}.',
-	'cost.empty': 'An empty square: no such plan costs that little.',
-	'cost.cents': 'Sometimes a few cents decide whether you can buy a month of data at all.',
-	'cost.same': 'The same money buys a very different amount of Internet.',
-	'cost.home': 'A connection at home is paid for every month.',
-	// {tier} is "10 to 99 Mbps"; the two places are the cheapest and the dearest of that group.
-	'cost.home-range': 'For plans of {tier}: from {low} in {lowPlace} to {high} in {highPlace}.',
-	'cost.worth': 'But {budget} is not worth the same everywhere.',
-	'cost.income': 'Take one month of average income.',
-	'cost.units': '[[{units}]] equal blocks',
-	// {gb} is "5 GB".
-	'cost.basket': 'The cheapest mobile plan with at least {gb} a month takes this many of them:',
-	// {ratio} is "20".
-	'cost.twenty':
-		'The same basic plan takes about {ratio} times the share of income in low-income economies as in high-income ones.',
-	'cost.work': 'How long would you have to work for one month of mobile data?',
-	'cost.employee': 'A typical employee in {shortPlace}: {short}. In {longPlace}: {long}.',
+	'cost.basket': 'How much of a month’s income buys a basic mobile plan of at least {gb}?',
+	'cost.twenty': 'The low-income group’s median is about {ratio} times the high-income group’s.',
+	'cost.work': 'At the local median wage, how much work pays for a month of mobile data?',
+	'cost.employee': 'About {short} in {shortPlace} and {long} in {longPlace}.',
 	'cost.close': 'A network can reach a place and still be out of reach for the people there.'
 } as const;
 
 export const scenes = {
-	'cost-ten':
-		'The Earth turns from Asia over the Pacific to the Americas and back over Europe and Africa. In ten countries, blue cubes of one gigabyte rise where about ten US dollars buy at least four weeks of mobile data from one operator: in India a wide field of small stacks, one for each day of a plan of three months, with a pile beside it for the data that comes once; small piles in Brazil, Thailand, South Africa and Taiwan; a single cube in Germany. In Japan, Singapore, Mexico and the United States the place stays an empty square. The name of each place says what the money buys there, and what the cheapest plan above it costs.',
-	'cost-home':
-		'The cubes sink. Names on the Earth give the monthly price of a home connection of similar speed in India, South Africa, Taiwan and Germany; the dearest costs several times the cheapest.',
 	'cost-income':
-		'The view goes down to a floor where a month of average income lies as a thousand equal metal blocks, twenty in each row. Orange blocks rise for the price of a basic mobile plan in four groups of countries, from a few in high-income economies to four rows in low-income economies. A line after the first row marks the target share of income.',
+		'Four orange bars start at the same point. The share of monthly income needed for mobile data rises from 0.4% in the high-income group through 1.2% and 2.8% to 8% in the low-income group. A vertical line marks the 2% target.',
 	'cost-work':
-		'The blocks sink, and eight coils of minute marks wind up beside each other, one turn for every hour of work that pays for one month of mobile data: less than one turn in the United Kingdom, many turns in Mali and Burkina Faso. Then the view rises back to the Earth.'
+		'Eight clocks replace the bars. Each full turn represents an hour of work, from less than one turn in the United Kingdom to many in Mali and Burkina Faso. The camera returns to Earth.'
 } as const;
 
 export const info: readonly InfoSection[] = [
@@ -106,7 +56,7 @@ export const info: readonly InfoSection[] = [
 		title: 'How much does the Internet cost?',
 		blocks: [
 			{
-				p: 'The scene asks three different questions about price. What does about {costBudget} buy from one operator in ten countries? What share of average income does a basic mobile plan take in four groups of countries? And how long does a typical employee work for it in eight economies? None of them is the price of "the Internet".'
+				p: 'The chart compares the price of mobile data as a share of income. The clocks show how much work pays for a month of data. The tables below also list offers around {costBudget} from individual operators and prices for home connections. These examples vary in duration and data limits.'
 			},
 			{ h: 'What the same money buys', id: 'divide-cost-ten' },
 			{
@@ -130,15 +80,15 @@ export const info: readonly InfoSection[] = [
 				p: 'The offers as published: [Chunghwa Telecom](source:twn-cht-prepaid-recharge-2026-12-17), [ahamo](source:jpn-ahamo-plan-2026-12-17), [hi! by Singtel](source:sgp-singtel-hi-2026-12-17), [Jio](source:ind-jio-prepaid-list-2026-12-17), [True](source:tha-true-package-2026-12-17), [Vodacom](source:zaf-vodacom-prepaid-data-2026-12-17), [O2](source:deu-o2-prepaid-pricelist-2026-07), [Movistar](source:mex-movistar-recarga-2026-12-17), [Claro](source:bra-claro-prezao-2026-12-17), [Verizon](source:usa-verizon-prepaid-plans-2026-12-17).'
 			},
 			{
-				p: 'Prices in other currencies are converted at the noon buying rates in New York of {costRateDate}. [Federal Reserve, H.10](source:fed-h10-2026-12-14). Some offers lie within a few percent of the budget, so a small move of the dollar changes the result: Mexico’s plan of four weeks is only a few cents above it. That is why the scene says "about".'
+				p: 'Prices in other currencies are converted at the noon buying rates in New York of {costRateDate}. [Federal Reserve, H.10](source:fed-h10-2026-12-14). Some offers lie within a few percent of the budget, so a small move of the dollar changes the result: Mexico’s plan of four weeks is only a few cents above it.'
 			},
 			{
 				list: [
 					'One operator per country, on one day. Other operators and their other brands may sell more for less. We chose the operator with the most subscriptions where we could. In Mexico and Brazil the largest operators did not let our program read their pages, so the offers are those of Movistar and Claro, which are not the largest. They do not stand for their countries.',
-					'United States: the price of Verizon Prepaid excludes taxes and fees, so the real price is higher. Verizon’s cheaper brands were not checked, so the scene says nothing about all American operators.',
+					'United States: the price of Verizon Prepaid excludes taxes and fees, so the real price is higher. Verizon’s cheaper brands were not checked, so this example cannot represent all US operators.',
 					'Japan: Docomo sells no prepaid data plan to consumers that we could find; the next step is its online plan ahamo, a monthly contract.',
 					'Mexico: {costShortMEX} This lasts {costShortDaysMEX}, less than four weeks, so it does not count.',
-					'India: the plan gives so much a day over {costDaysIND}, and some data once. It is drawn as a stack of cubes for each day and a pile beside them, never as one block: data not used on one day is gone the next, and no four weeks of it hold the whole amount.',
+					'In India the plan has a daily allowance for {costDaysIND} and a separate one-time allowance. Unused daily data expires each day.',
 					'Brazil: a question and answer on the same page counts the YouTube data inside the amount, which would leave less for general use. We follow the offer itself.',
 					'Thailand: the cheap pack comes with a discount code of a restaurant chain. Many Thai packs limit the speed to a few megabits per second.',
 					'Validity differs: the plan of India lasts {costDaysIND}, that of Taiwan {costDaysTWN}, the others about four weeks. A gigabyte says nothing about speed either.',
@@ -147,11 +97,11 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Each cube is one gigabyte, and a pile has as many cubes as gigabytes, so its volume is proportional to the data, never its edge. The cubes are drawn far larger than real places: a pile stands on its capital and may cover neighbors. In {costWorldMedianYear} the median price of ITU’s basic mobile plan was {costWorldMedian}, over the {costPriced} economies with a price in US dollars: {costBelow} below it, {costAtMedian} exactly at it and {costAbove} above. [ITU](source:itu-ipb-2008-2025), [ITU](source:itu-ipb-2025-baskets).'
+				p: 'In {costWorldMedianYear} the median price of ITU’s basic mobile plan was {costWorldMedian}, over the {costPriced} economies with a price in US dollars: {costBelow} below it, {costAtMedian} exactly at it and {costAbove} above. [ITU](source:itu-ipb-2008-2025), [ITU](source:itu-ipb-2025-baskets).'
 			},
 			{ h: 'A connection at home', id: 'divide-cost-home' },
 			{
-				p: 'The prices of home connections are those of the fixed-broadband basket of ITU for 2025: the cheapest plan of the largest operator with at least 5 GB a month, taxes included, in US dollars. [ITU](source:itu-ipb-2025-baskets). The cheapest plan of one country may have a thousand times the speed of another’s, so the scene compares plans only within one group of advertised speed. Advertised speed is not measured speed.'
+				p: 'The prices of home connections are those of the fixed-broadband basket of ITU for 2025: the cheapest plan of the largest operator with at least 5 GB a month, taxes included, in US dollars. [ITU](source:itu-ipb-2025-baskets). The cheapest plan of one country may have a thousand times the speed of another’s, so the tables group plans by advertised speed. Advertised speed is not measured speed.'
 			},
 			{ p: 'Plans of {costTierLow}, without a cap:' },
 			{
@@ -177,7 +127,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'A month of income', id: 'divide-cost-income' },
 			{
-				p: 'The {costUnits} blocks are one month of average income: gross national income per person, divided by twelve. It is the income of a whole country divided by everyone, children included. It is not a wage, and not a household budget. Each block is {costUnit} of it.'
+				p: 'Each bar shows the median price as a share of monthly income in one group of economies. For each economy, monthly income is annual gross national income per person divided by twelve. It includes children in the population count.'
 			},
 			{
 				p: 'The price is the data-only mobile basket of ITU: the cheapest published plan with at least {costBasketGb} a month from the largest operator of each economy, in {costIncomeYear}. ITU gives the median for each World Bank income group, over {costEconomies} economies. A median of a group is the middle of its countries, not an average and not any one country. [ITU, Facts and Figures {costIncomeYear}](source:itu-ff2026-affordability).'
@@ -195,7 +145,7 @@ export const info: readonly InfoSection[] = [
 				p: 'ITU rounds the medians to one decimal. The low-income median is {costRatio} times the high-income one, but before rounding it could be anything from {costRatioMin} to {costRatioMax} times, so the scene says "about". The plans in the basket differ in data, speed and coverage: the same basic plan is not the same Internet.'
 			},
 			{
-				p: 'The line is a target, not a measurement: entry-level broadband for less than {costTarget} of monthly income, {costTargetUnits}. [Broadband Commission](source:broadband-commission-target-2). In {costIncomeYear}, {costMeets} of {costOf} economies meet it for mobile data, and {costMeetsFixed} of {costOfFixed} for a home connection, where the medians are higher still:'
+				p: 'The line is a target, not a measurement: entry-level broadband for less than {costTarget} of monthly income. [Broadband Commission](source:broadband-commission-target-2). In {costIncomeYear}, {costMeets} of {costOf} economies meet it for mobile data, and {costMeetsFixed} of {costOfFixed} for a home connection, where the medians are higher still:'
 			},
 			{
 				table: [
@@ -225,11 +175,11 @@ export const info: readonly InfoSection[] = [
 				p: 'The economies are the two most populous of each World Bank income group among those whose data pass our checks: recent earnings for the whole country, in the same currency as the price. [World Bank](source:worldbank-income-fy2027), [World Bank](source:worldbank-gni-atlas-2025), [World Bank](source:worldbank-population). There are no comparable earnings for Taiwan, so it is not among them.'
 			},
 			{
-				p: 'A typical employee is the median employee, half earn less and half more. Employees are only part of those who work: {costEmployeesMLI} in Mali and {costEmployeesBFA} in Burkina Faso, against {costEmployeesGBR} in the United Kingdom. [ILOSTAT](source:ilostat-emp-ste-2026-12). Farmers, traders and family workers are not in the median. Earnings are survey estimates: in Mali and Burkina Faso one year of pay more or less moves the time by hours. At the mean wage, which high earners pull up, the times would be shorter. [ILOSTAT](source:ilostat-ear-ehra-2026-12). Hours are those reported by employees in each country. [ILOSTAT](source:ilostat-how-xees-2026-12), [ILOSTAT](source:ilostat-ear-emtm-2026-12).'
+				p: 'A typical employee is the median employee, half earn less and half more. Employees are only part of those who work: {costEmployeesMLI} in Mali and {costEmployeesBFA} in Burkina Faso, against {costEmployeesGBR} in the United Kingdom. [ILOSTAT](source:ilostat-emp-ste-2026-12). Farmers, traders and family workers are not in the median. Earnings are survey estimates and change from year to year: with the median pay of one year earlier, a month of data would take {costTimeYearBeforeBFA} instead of {costTimeBFA} in Burkina Faso, and {costTimeYearBeforeMLI} instead of {costTimeMLI} in Mali. At the mean wage, which high earners pull up, the times would be shorter. [ILOSTAT](source:ilostat-ear-ehra-2026-12). Hours are those reported by employees in each country. [ILOSTAT](source:ilostat-how-xees-2026-12), [ILOSTAT](source:ilostat-ear-emtm-2026-12).'
 			},
 			{ h: 'Sources and rights' },
 			{
-				p: 'Values of ITU come from the ICT Price Baskets, December 2025 release, and from Facts and Figures 2026, which ITU publishes under the CC BY-NC-SA 3.0 IGO license; we show them with credit on this noncommercial site and do not pass on the files. Offers are facts read from the operators’ pages, named with a link. ILOSTAT and the World Bank publish under CC BY 4.0. The exchange rates of the Federal Reserve are in the public domain.'
+				p: 'Values of ITU come from two publications. The ICT Price Baskets, December 2025 release, state no license, and ITU’s website reserves all rights: we cite their values as facts, with credit, and do not pass on the files. Facts and Figures 2026 is published under the CC BY-NC-SA 3.0 IGO license: we show its values with credit on this noncommercial site. Offers are facts read from the operators’ pages, named with a link. ILOSTAT and the World Bank publish under CC BY 4.0. The exchange rates of the Federal Reserve are in the public domain.'
 			},
 			{
 				sources: [

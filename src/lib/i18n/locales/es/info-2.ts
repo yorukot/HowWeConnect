@@ -66,7 +66,7 @@ export const info2: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'El streaming es la suma del bajo demanda y el en vivo: {figureStreamingVolume} de {mobileTotal}, o el {figureStreaming}. No son solo películas y series. El informe dice que el streaming bajo demanda supera a las apps de video por sí solas sobre todo por las redes sociales.'
+				p: 'El streaming es la suma de sus dos tipos, bajo demanda y en vivo: {figureStreamingVolume} de {mobileTotal}, o el {figureStreaming}. No son solo películas y series. El informe dice que el streaming bajo demanda supera a las apps de video por sí solas sobre todo por las redes sociales.'
 			},
 			{
 				p: '“Todo lo demás” es lo que queda al restar del total las filas anteriores. Casi todo es un grupo del mismo nombre en el informe, que no lo explica. También contiene dos grupos muy por debajo del 0,01 %: máquinas que hablan con máquinas (68 KB) y realidad aumentada y virtual (1 KB).'
@@ -199,7 +199,7 @@ export const info2: readonly InfoSection[] = [
 				p: 'Las dos listas no contienen las mismas apps. Una que falta en una lista está fuera de las diez mayores, no en cero. Los servicios de TV son un grupo de muchos operadores y no tienen un único propietario. {nameAmazonPrime} se refiere al servicio de video, no a la suscripción.'
 			},
 			{
-				p: 'Una tabla más reciente de la misma empresa, publicada en julio de 2026, da a {nameYoutube} el 13 % y a {nameNetflix} el 10 % en redes fijas, como aquí. No dice si incluye las subidas, así que solo la usamos para comprobar la nuestra. [Via Satellite](source:applogic-gipr-via-satellite-2026).'
+				p: 'Una tabla más reciente de la misma empresa, publicada en julio de 2026, da a {nameYoutube} el 13 % y a {nameNetflix} el 10 % en redes fijas, como aquí. No dice si incluye las subidas, así que solo la usamos para comprobar las nuestras. [Via Satellite](source:applogic-gipr-via-satellite-2026).'
 			},
 			{ h: 'Un video, varias etiquetas' },
 			{ p: 'Toma un solo Reel de {nameInstagram}. Puede contarse como:' },
@@ -297,7 +297,7 @@ export const info2: readonly InfoSection[] = [
 				p: 'Las suscripciones no son personas. Muchas personas tienen dos, algunas comparten una y otras ya no se usan. Se incluyen tabletas y routers móviles.'
 			},
 			{
-				p: 'Ericsson no dice si las máquinas ya forman parte de las suscripciones. Su propia tabla muestra que no puede ser. Sin teléfonos inteligentes, tabletas, computadoras y routers, solo quedan {usersOtherSubscriptionsCount} de suscripciones.'
+				p: 'Ericsson no dice si las máquinas ya forman parte de las suscripciones. Su propia tabla muestra que no pueden formar parte. Sin teléfonos inteligentes, tabletas, computadoras y routers, solo quedan {usersOtherSubscriptionsCount} de suscripciones.'
 			},
 			{
 				p: 'La proporción varía entre países. A partir de recuentos oficiales calculamos el {usersMachinesGermany} para Alemania a finales de 2025 y el {usersMachinesChina} para China en octubre de 2026. Solo China tiene más de la mitad de estas máquinas, así que la proporción en el resto del mundo es menor que el {usersMobileConnectionsMachines}. [Bundesnetzagentur](source:bnetza-annual-report-2025), [MIIT](source:miit-monthly-2026-10).'
@@ -328,7 +328,7 @@ export const info2: readonly InfoSection[] = [
 						'{usersBelgiumDataPersonalAmount} millones de GB, {usersBelgiumDataPersonal}'
 					],
 					['Una máquina, al mes', 'unos {usersDataPerMachine}'],
-					['Otra tarjeta, al mes', 'unos {usersDataPerOtherCard}']
+					['Una de las demás tarjetas, al mes', 'unos {usersDataPerOtherCard}']
 				]
 			},
 			{
@@ -370,7 +370,7 @@ export const info2: readonly InfoSection[] = [
 				p: 'Para mostrar una página, un navegador pide la página y luego sus imágenes, sus fuentes y sus programas. Cada una de estas es una solicitud propia. Los bots suelen pedir solo la página. Contando páginas, las máquinas hacen el {usersMachinesPages} de las solicitudes, o 57 de cada 100. Contando todas las solicitudes, hacen alrededor del {usersAllRequestsMachines}. [Cloudflare, julio de 2025](source:cloudflare-who-is-crawling-2025).'
 			},
 			{
-				p: 'La segunda cifra es menos exacta. Cloudflare escribe “alrededor del 30 %” y no da ningún periodo. El {usersAllRequestsPeople} de las personas es lo que queda.'
+				p: 'La segunda cifra es menos exacta. Cloudflare escribe “alrededor del 30 %” y no da ningún periodo. El {usersAllRequestsPeople} que corresponde a las personas es lo que queda.'
 			},
 			{
 				p: 'Ninguna de las dos cifras es una proporción de visitantes ni de datos. Ninguna vale para toda la web, porque Cloudflare solo ve los sitios web de sus clientes. Otras empresas ven otros sitios y publican otras proporciones, y la mayoría no dice exactamente qué cuenta.'
@@ -390,7 +390,7 @@ export const info2: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'En el último grupo, una persona hace una pregunta a un asistente y el asistente busca una página para responderla. Es una máquina que actúa por una persona en ese momento.'
+				p: 'En el último grupo, una persona hace una pregunta a un asistente y el asistente busca una página para responderla. Es una máquina que actúa en nombre de una persona en ese momento.'
 			},
 			{
 				list: [

@@ -93,6 +93,8 @@ ETOPO citation: NOAA National Centers for Environmental Information. 2022: ETOPO
 
 ## Cable systems file
 
+Update, December 17, 2026: this section describes the first cable file, as it was when this note was written. It has been replaced. The records are now in the region files of `data/raw/cables/` (598 records; `ids.json` lists 593 systems). `scripts/data/build_cables.py` takes a route from an openly licensed chart where there is one, and elsewhere computes the cheapest way through water between two landings; the records hold no waypoints. No file uses `overlandToNext` any more. `src/lib/data/cable-facts.json` counts 593 systems and 1,620 landings. The method and its limits are in [research/cables](../cables/README.md). The rest of this section is kept as a record of the first file.
+
 38 systems and 149 landing places, with 420 added ocean waypoints.
 
 - **Landings and dates** come from each system's Wikipedia article. They were not

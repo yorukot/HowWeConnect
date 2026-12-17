@@ -88,7 +88,7 @@ PART08_KINDS = {"measured", "estimated", "modelled", "published-offer", "calcula
 
 
 def check_part08_sources(facts):
-    """Part 08 keeps its records in data/sources/part08-*.json, outside the manifest. Each record has the
+    """Part 08 keeps its records in data/sources/part08-*.json, which build_facts.py adds to the manifest. Each record has the
     repository's fields, and every source named in data/processed/part-08 has a record."""
     today = datetime.date.fromisoformat(facts["updated"])
     others = {}

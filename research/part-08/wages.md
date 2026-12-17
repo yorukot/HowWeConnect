@@ -64,7 +64,7 @@ Income groups and GNI per capita (Atlas, 2025, USD) [worldbank-income-fy2027], [
 ## Limits
 
 - **Employees only.** In Mali employees are 13 percent of all employed people, in Burkina Faso 16 percent, in India 25 percent, in the United Kingdom 87 percent [ilostat-emp-ste-2026-12]. Farmers, traders and family workers are not in the median. Write "a typical employee", not "a typical worker" or "a typical person".
-- **Survey estimates.** Values move from year to year. Burkina Faso's median fell from XOF 288.8 (2024) to 247.3 (2025); with 2024 pay the result would be 14.5 hours instead of 17.0. With 2023 pay Mali would be 14.4 hours instead of 12.6.
+- **Survey estimates.** Values move from year to year. Burkina Faso's median fell from XOF 288.8 (2024) to 247.3 (2025); with 2024 pay the result would be 14.5 hours instead of 17.0. With 2023 pay Mali would be 14.4 hours instead of 12.6. The table keeps the median of the same survey one year earlier and the time at it (columns `median_hourly_earnings_year_before_lcu`, `working_time_hours_at_pay_of_year_before`); the notes of the scene give both for Mali and Burkina Faso.
 - **One year apart.** Where pay is from 2024 (Indonesia, Mali) and wages rose, the working time is slightly too long. Mali's median rose 14 percent from 2023 to 2024.
 - **Hours as reported.** Indian employees report 56 hours a week. Long hours make the hourly pay lower and the working time longer. As a share of a month's median pay the plan costs India 1.2 percent, the United Kingdom 0.4, Burkina Faso 8.4 (column `share_of_median_monthly_earnings_pct`).
 - **United States 2025.** ILO marks a break in series and an 11-month average (no data for October 2025, federal government shutdown). With 2024 pay: 1 h 41 min instead of 1 h 37 min.

@@ -16,8 +16,8 @@ export const narrative = {
 		'stack.just': 'And that’s just one zettabyte.',
 		'multiply.by': 'Now multiply that by {value}.',
 		'multiply.year': 'That’s the estimated amount of data transferred over the Internet in {year}.',
-		'second.figure': 'Nearly [[{value}]] terabytes',
-		'second.every': 'are transferred every second.',
+		'second.every': 'Every second, the Internet carries',
+		'second.figure': 'nearly [[{value}]] terabytes.',
 		'sample.question': 'But what do we actually use all this data for?',
 		'sample.imagine': 'Imagine {amount} of mobile downloads in {year}.',
 		'sample.unit': 'Each drive now represents {share} of that data.',
@@ -100,39 +100,27 @@ export const narrative = {
 		'records.longest': 'One of these cable systems is designed to be longer than the circumference of Earth.',
 		'records.countries': 'A single cable system can connect dozens of countries.',
 		'above.question': 'But what if you’re 35,000 feet above the ocean?',
-		'aloft.crossing': 'You’re crossing the Pacific.',
-		'aloft.height': 'More than ten kilometers above the ocean.',
-		'aloft.online': 'And somehow, you’re still online.',
-		'onboard.starts': 'It starts just like it does at home.',
-		'onboard.wifi': 'With Wi-Fi.',
-		'radome.antenna': 'Above the cabin, an antenna connects this aircraft to the outside world.',
+
+		'aloft.online': 'How does a message get off a plane over the Pacific?',
+		'onboard.wifi': 'Your phone sends it over Wi-Fi to the plane’s network.',
+		'radome.antenna': 'The cable leads to an antenna on the roof.',
 		'towers.some': 'Some aircraft connect directly to towers on the ground.',
 		'towers.phone': 'Much like a phone. But these antennas point up.',
 		'towers.ocean': 'But there are no towers on the open ocean.',
-		'relay.up': 'So we look up.',
-		'relay.relays': 'The satellite relays your data to a ground station.',
-		'gateway.same': 'From here, your data travels through the same Internet we explored earlier.',
-		'distance.stream': 'On one flight, you can stream a movie.',
-		'distance.message': 'On another, even a message can take seconds.',
-		'distance.why': 'Why?',
+		'relay.relays': 'A satellite relays the message to a ground station.',
+		'gateway.same': 'A fiber line carries the message from the ground station to a server.',
+		'distance.why': 'Why does a reply take longer on some flights?',
 		'distance.low': 'Some satellites orbit hundreds of kilometers above Earth.',
 		'distance.high': 'Others orbit nearly {height} above it.',
 		'distance.matters': 'Even at the speed of light, distance matters.',
 		'distance.latency': 'Latency is the time you spend waiting for a response.',
-		'adrift.plane': 'But what if you’re not on a plane?',
-		'adrift.nowhere': 'What if you’re in the middle of nowhere?',
-		'adrift.coast': 'Two thousand kilometers from the nearest coast.',
-		'adrift.connected': 'Still connected.',
-		'mountains.fiber': 'No fiber.',
-		'mountains.towers': 'No cell towers.',
-		'mountains.sky': 'But a clear view of the sky.',
-		'ice.even': 'Even in Antarctica.',
-		'together.oceans': 'Across oceans.',
-		'together.clouds': 'Above the clouds.',
-		'together.reach': 'Beyond the reach of cables.',
-		'lookup.aircraft': 'Your aircraft is moving.',
-		'lookup.satellite': 'The satellite is moving, too.',
-		'lookup.many': 'But how many satellites does it take to connect the world?',
+		'adrift.coast': 'Two thousand kilometers offshore, this ship also uses a dish to reach a satellite.',
+		'mountains.sky': 'At this mountain cabin, a flat antenna needs a clear view of the sky.',
+		'ice.even': 'In Antarctica, the research station has one on its roof.',
+		'together.reach': 'The ground stations connect all four places to the fiber network.',
+		'lookup.aircraft': 'A low satellite soon flies out of range.',
+		'lookup.satellite': 'Watch the next one take over the link.',
+		'lookup.many': 'How many do we need to keep a connection?',
 		'dots.closer': 'Look closer.',
 		'dots.every': 'Every dot represents a satellite.',
 		'dots.navigate': 'Some help us navigate.',
@@ -140,16 +128,14 @@ export const narrative = {
 		'dots.connect': 'Others connect us.',
 		'heights.far': 'How far away is a satellite?',
 		'heights.closer': 'Most of the satellites connecting us are much closer than you might think.',
-		'orbits.speed': 'The higher a satellite flies, the longer one trip around Earth takes.',
-		'orbits.moving': 'This satellite is moving.',
-		'orbits.still': 'But from the ground, it appears to stand still.',
-		'cover.small': 'A single satellite can only reach a small part of Earth.',
-		'cover.leaves': 'And it doesn’t stay there.',
-		'cover.gaps': 'One orbit still leaves gaps.',
-		'cover.together': 'Together, they form a constellation.',
-		'demand.why': 'So why keep launching more satellites?',
-		'demand.reaching': 'Reaching everyone is only half the problem.',
-		'demand.serving': 'Serving everyone is another.',
+		'orbits.coverage': 'How much of Earth can see one satellite?',
+		'orbits.height': 'The higher it flies, the larger the area.',
+		'cover.small': 'The blue area moves with the satellite. Soon the city loses sight of it.',
+		'cover.gaps': 'One orbit covers just a narrow strip at a time.',
+		'cover.together': 'More orbits fill the gaps around the equator, leaving the poles out of reach.',
+		'demand.why': 'What happens when a whole city shares one satellite?',
+		'demand.reaching': 'As more people connect, each gets less bandwidth.',
+		'demand.serving': 'More satellites can share the load.',
 		'owners.thousands': 'Thousands of satellites.',
 		'owners.who': 'But who operates them?',
 		'spacecraft.always': 'Satellites don’t always need to send data back to Earth.',
@@ -171,10 +157,8 @@ export const narrative = {
 		'both.requests':
 			'Of every {whole} web requests that reached Cloudflare in {year}, about {count} came from Starlink.',
 		'message.both': 'A single message can travel through both.',
-		'offline.continents': 'We’ve connected continents.',
-		'offline.oceans': 'We’ve connected oceans.',
-		'offline.sky': 'We’ve even connected the sky.',
-		'offline.question': 'So why are {count} people still offline?',
+		'offline.routes': 'We’ve followed one message across the world.',
+		'offline.question': 'Who gets to send one?',
 		// Part 08, one file for each scene.
 		...DIVIDE_CUES
 	},
@@ -186,7 +170,7 @@ export const narrative = {
 		multiply:
 			'The stack of hard drives grows on, to more than nine times its height, while the Earth below it shrinks to a small disc. It ends at 9.2 billion drives, 183,908 kilometers from the surface.',
 		second:
-			'The outline of a person stands next to blocks of hard drives. Each block holds 292 drives, and a new one appears every second, until there are twelve.',
+			'A block of 292 hard drives appears beside a person every second. After six seconds, six blocks stand in a row.',
 		sample:
 			'The camera moves to the blocks of hard drives. A hundred drives leave the first block and line up as a square of ten by ten. The blocks fade away.',
 		streaming:
@@ -253,10 +237,10 @@ export const narrative = {
 		distance:
 			'Two aircraft and two satellites, one in a low orbit and one far above it, at their true distances. Two signals start at the same moment. One returns almost at once, the other half a second later.',
 		adrift:
-			'The view sinks through the clouds to an empty ocean. A container ship appears, small between the waves. Above its bridge a satellite antenna stands under a white dome.',
+			'A container ship comes into view below the plane. A white dome opens to reveal a dish above the bridge.',
 		mountains:
-			'From the ship the view rises into space and returns to snowy mountains. A lone wooden cabin has a flat antenna on a mast. A cable leads from it to a router and a laptop inside.',
-		ice: 'The view rises again and sinks to the white plain of Antarctica. A research station stands on legs in the snow, with an antenna under a dome beside it.',
+			'The view moves inland to a cabin among snowy mountains. A flat antenna stands on a pole beside it.',
+		ice: 'On the Antarctic ice, the camera follows the row of station buildings to a flat antenna on the roof.',
 		together:
 			'Earth, with marks at the aircraft, the ship, the cabin and the station. Their links to satellites, the ground stations, the fiber on land and the submarine cables appear one after another.',
 		lookup:
@@ -265,9 +249,9 @@ export const narrative = {
 		heights:
 			'The view begins beside an airliner eleven kilometers above the ground and rises straight up. One after another it passes the International Space Station, satellites in low orbit, navigation satellites and the geostationary ring, until the Moon appears. Seen from there, the lowest satellites lie almost on the surface of the Earth.',
 		orbits:
-			'Satellites in low, medium and geostationary orbits circle the turning Earth at their true relative speeds. Then the view begins to turn with the Earth. The ground stands still, and so does the geostationary satellite above it, while all the others go on moving.',
+			'Each label shows how much of Earth can see one satellite at that height. The area grows with altitude. As the camera turns with Earth, the geostationary satellite stays above one point.',
 		cover:
-			'One satellite moves above the Earth, and with it the area on the ground that can see it. It passes a place and leaves it again. More satellites follow in the same orbit and take over from one another. Then more orbits are added, until the areas close into one around the Earth.',
+			'A blue patch moves past a city. As more satellites join, the average area in view grows from 0.4% of Earth with one satellite to 11% with 28 and 87% with 616. Both poles remain outside.',
 		demand:
 			'The view moves to one large city. A few people share one connection, then many more, and each gets less. The covered area does not change. More satellites bring each of them a little more again.',
 		owners:
@@ -282,8 +266,7 @@ export const narrative = {
 		both: 'All submarine cables and the satellites appear together around the Earth. The view visits a ship far from any coast, returns to the cables between the continents, and then shows both at once.',
 		message:
 			'One message leaves a ship. In orange it goes up to a satellite, on to a second one and down to a ground station. In blue it follows fiber across the land, crosses an ocean in a cable and reaches a server.',
-		offline:
-			'The cables, ground stations and satellites fade, and only the Earth is left. Points for people appear where people live. Those who are not online stand out.',
+		offline: 'Satellites and cables fade as dots for people appear. Those offline stand out.',
 		...DIVIDE_SCENES
 	}
 } as const;

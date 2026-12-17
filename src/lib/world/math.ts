@@ -104,7 +104,11 @@ export function lookFrom(
 		.addScaledVector(frame.north, Math.cos(az) * Math.cos(el))
 		.addScaledVector(frame.east, Math.sin(az) * Math.cos(el))
 		.addScaledVector(frame.up, Math.sin(el));
-	const right = new Vector3().crossVectors(frame.up, back).normalize();
+	// Directly overhead, up and back are parallel. Use the bearing to keep the rows horizontal.
+	const right =
+		Math.abs(Math.cos(el)) < 1e-10
+			? new Vector3().addScaledVector(frame.north, Math.sin(az)).addScaledVector(frame.east, -Math.cos(az))
+			: new Vector3().crossVectors(frame.up, back).normalize();
 	const up = new Vector3().crossVectors(back, right);
 	const quat = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(right, up, back));
 	if (rollDeg) quat.multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), rollDeg * DEG));

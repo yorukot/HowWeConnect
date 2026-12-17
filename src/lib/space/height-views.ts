@@ -104,13 +104,13 @@ export const JOURNEY = {
 export const THREE = {
 	out: 0,
 	whole: 3.4,
-	marked: 10.5,
-	change: 14,
-	still: 18.5,
-	down: 19,
+	marked: 4.2,
+	change: 5.4,
+	still: 8.2,
+	down: 8.4,
 	/** The clock begins to come to rest: nothing may say that time runs when the picture stands still. */
-	slow: 26,
-	end: 28
+	slow: 15,
+	end: 17.2
 } as const;
 
 /** Seconds of simulated time in one second of `orbits`: a quarter of an hour. In `heights` time stands still. */
@@ -598,8 +598,8 @@ export const HEIGHT_MARKS: readonly Mark[] = [
  * at a satellite of each other kind. The name of the one in front of the Earth hangs outside its ring.
  */
 export const ORBIT_MARKS: readonly Mark[] = [
-	{ id: 'low', at: 'heights:low', from: THREE.whole - 0.6, to: THREE.marked },
-	{ id: 'medium', at: 'heights:medium', from: THREE.whole - 0.2, to: THREE.marked },
+	{ id: 'low', at: 'heights:low', from: THREE.whole - 0.6, to: THREE.end + 0.8 },
+	{ id: 'medium', at: 'heights:medium', from: THREE.whole - 0.2, to: THREE.end + 0.8 },
 	{
 		id: 'geostationary',
 		at: 'heights:fixed',

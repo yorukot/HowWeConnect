@@ -1,12 +1,10 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { DEFAULT_LOCALE, LOCALES } from '../i18n/registry';
+	import { LOCALES } from '../i18n/registry';
 	import type { LocaleDefinition } from '../i18n/types';
 	import { useTranslator } from './context';
 	import Icon from './Icon.svelte';
-	import { prefs } from './prefs.svelte';
+	import { chooseLocale, localeHref } from './locale-link';
 
 	/**
 	 * The languages of the site, always at hand beside its name. Another one is put in place on the
@@ -18,21 +16,14 @@
 	let button: HTMLButtonElement | undefined = $state();
 	let list: HTMLUListElement | undefined = $state();
 
-	/** The address of the page in another language; what follows the path is kept. */
-	const href = ({ code }: LocaleDefinition) => {
-		const path = resolve('/[[locale=locale]]', code === DEFAULT_LOCALE ? {} : { locale: code });
-		return `${path.replace(/\/?$/, '/')}${page.url.search}${page.url.hash}`;
-	};
+	/** The address of the page in another language (locale-link.ts, shared with the welcome). */
+	const href = ({ code }: LocaleDefinition) => localeHref(code, page.url);
 
 	function choose(e: MouseEvent, locale: LocaleDefinition) {
 		// A new tab or window is the browser's business.
-		if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-		e.preventDefault();
-		prefs.locale = locale.code;
-		prefs.save();
+		if (!chooseLocale(e, locale.code, t.locale, page.url)) return;
 		open = false;
 		button?.focus({ preventScroll: true });
-		if (locale.code !== t.locale) void goto(href(locale), { reset: false });
 	}
 
 	function toggle() {

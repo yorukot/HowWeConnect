@@ -1,26 +1,48 @@
 # Adding a language
 
-English is the only language that ships. There is no language selector. The code is ready for
-more languages: every text has a key, every number is formatted for the locale, and each locale
-becomes a page of its own in the build.
+Four languages ship: English (`en`), Traditional Chinese (`zh-Hant`), Spanish (`es`) and Japanese
+(`ja`). Every text has a key, every number is formatted for the locale, and each locale becomes a page
+of its own in the build. A language button beside the name of the site switches between them.
 
 ## How it works
 
 | File in `src/lib/i18n`    | Content                                                                                |
 | ------------------------- | -------------------------------------------------------------------------------------- |
-| `registry.ts`             | `LOCALES`, the published languages, and `DEFAULT_LOCALE`.                              |
+| `registry.ts`             | `LOCALES`, the published languages, `DEFAULT_LOCALE` and `findLocale`.                 |
 | `types.ts`                | `Catalog`: what a language provides. The keys are taken from the English files.        |
 | `translator.ts`           | Looks up a text, chooses the plural form and fills placeholders.                       |
 | `formats.ts`              | Numbers, units, percentages, lists, months and dates, all through `Intl`.              |
 | `locales/en/ui.ts`        | Buttons, labels, tables, names of chapters and of groups.                              |
 | `locales/en/narrative.ts` | `cues`: the sentences of the tour. `scenes`: descriptions of the pictures.             |
 | `locales/en/info.ts`      | The notes panel: sections, sources, methods and credits.                               |
+| `locales/en/divide/`      | Parts 08 and 09 and the ending: one file for each scene, with its `ui`, `cues`, `scenes` and `info`, and `atlas.ts` for the Internet Atlas. `index.ts` joins them, and the three files above take them in. |
 
-The route is `src/routes/[[locale=locale]]`. English is at the root of the site. Every other
-language has its code as the address. `src/hooks.server.ts` writes `lang` and `dir` into the page.
+The route is `src/routes/[[locale=locale]]`. English is at the root of the site. Every other language
+has its code as the address, with a slash at the end: `/zh-Hant/`, `/es/`, `/ja/`. `+page.ts` lists
+the pages in `entries` and sets `trailingSlash = 'always'`, so the build writes
+`build/<code>/index.html`, which every static host serves, also under a sub-path.
+`src/hooks.server.ts` writes `lang` and `dir` into the page.
 
 Only the language of the page is loaded in the browser. English is always loaded too, because it
-stands behind every missing text.
+stands behind every missing text. Another language is loaded when the visitor chooses it.
+
+### The language button
+
+`src/lib/ui/Language.svelte` lists `LOCALES` by `name`, with `lang` and `hreflang` on each link. A link
+keeps the search and hash parts of the address, so that a link to a step or a note stays there. A click
+puts the other language in place on the same page: the tour, the view and the camera stay where they
+are. The choice is stored in `localStorage` (`src/lib/ui/prefs.svelte.ts`). The root address then
+opens in that language before anything is drawn (`src/routes/[[locale=locale]]/+page.svelte`). The
+language of the browser is not asked.
+
+### Fonts
+
+Inter and Frank Ruhl Libre have no Chinese or Japanese letters. A locale with `fonts: true` in the
+registry loads `static/fonts/<code>/fonts.css`, with subsets of Noto made by
+`scripts/assets/subset_fonts.py`. That file also sets `--serif`, `--sans` and `--mono` for the
+language. The names of the languages in the menu use two small subsets in `src/lib/ui/fonts/`, so
+that every page can show them. Run the script again after a change to the texts of such a language,
+see [assets.md](assets.md#fonts).
 
 ## Steps
 
@@ -63,75 +85,51 @@ export const narrative: Catalog['narrative'] = {
 Copy the keys from the English files and translate the values. A key that English does not have is
 a type error.
 
-`info` is optional. It is replaced as a whole: without it the panel is English, and with it every
-section must be there. Its type is taken from the literal English file, so a translated `info` does
-not fit the type yet. Change `info?: typeof info` in `types.ts` to `info?: readonly InfoSection[]`
-first. Keep all `id`s, because the tour and the tests refer to them.
+`info` is optional, a list of `InfoSection`. Sections are matched by `id`: a section that the language
+leaves out is shown in English, and all sections stand in the order of the English ones. The lists of
+sources are always those of the English text. Keep every `id`, because the tour and the tests refer to
+them. The published languages keep their notes in several files, `info-1.ts` to `info-7.ts` and
+`divide/`, joined in `info.ts`.
 
 ### 2. Register it
 
 In `src/lib/i18n/registry.ts`:
 
 ```ts
-{ code: 'de', name: 'Deutsch', dir: 'ltr', load: async () => (await import('./locales/de')).default }
+{
+	code: 'de',
+	name: 'Deutsch',
+	word: 'Sprache',
+	dir: 'ltr',
+	fonts: false,
+	load: async () => (await import('./locales/de')).default
+}
 ```
 
-`code` is a BCP 47 tag, such as `de` or `zh-Hant`. `Intl` uses it for all formats.
+- `code` is a BCP 47 tag, such as `de` or `zh-Hant`. `Intl` uses it for all formats.
+- `name` is the name of the language in itself, as the menu lists it.
+- `word` is the word for "language" in it, which names the menu for those who hear it.
+- `fonts` says whether `static/fonts/<code>/fonts.css` exists, see [Fonts](#fonts).
 
-### 3. Change the test that allows only English
+### 3. Change the test that names the languages
 
-`tests/unit/i18n.test.ts` states that the published languages are `['en']`, so that nothing is
-published by accident. Add the new code there.
+`tests/unit/i18n-locales.test.ts` states which languages are published, and in which order, so that
+nothing is published by accident. Add the new code there.
 
-### 4. Add a test for completeness
+The same file checks every published language against English: placeholders, `[[…]]`, links,
+sections and plural forms. For a language with fonts it also checks that each of its letters has a
+glyph. A text that is not translated yet is listed as a warning, not as a failure, because new English
+text arrives before its translations do.
 
-Missing texts do not fail anything by themselves. The page shows English instead. Add this file
-with the first language, for example as `tests/unit/locales.test.ts`:
-
-```ts
-import { describe, expect, it } from 'vitest';
-import { en } from '#lib/i18n/locales/en/index.ts';
-import { DEFAULT_LOCALE, LOCALES } from '#lib/i18n/registry.ts';
-
-const placeholders = (text: unknown) => new Set(JSON.stringify(text).match(/\{\w+\}/g));
-
-describe.each(LOCALES.filter((l) => l.code !== DEFAULT_LOCALE))('$code', (locale) => {
-	it('has every text, with the same placeholders', async () => {
-		const { ui, narrative } = await locale.load();
-		const parts: [Record<string, unknown>, Record<string, unknown>][] = [
-			[en.ui, ui],
-			[en.narrative.cues, narrative.cues],
-			[en.narrative.scenes, narrative.scenes]
-		];
-		for (const [ours, theirs] of parts) {
-			expect(Object.keys(ours).filter((key) => !(key in theirs))).toEqual([]);
-			for (const key of Object.keys(ours))
-				expect(placeholders(theirs[key]), key).toEqual(placeholders(ours[key]));
-		}
-	});
-});
-```
-
-### 5. Give the page an address that every host serves
-
-Add this line to `src/routes/+layout.ts` with the first language:
-
-```ts
-export const trailingSlash = 'always';
-```
-
-The build then writes `build/de/index.html`, and the address is `/de/`. This works on any static host
-and under a sub-path. Without the line the build writes `build/de.html`, whose address is `/de`. Many
-hosts do not serve that. Do not link to `/de.html`: the page loads, but switches to English as soon as
-its scripts run.
-
-### 6. Build and look
+### 4. Build and look
 
 ```sh
 pnpm check && pnpm test && pnpm build && pnpm preview
 ```
 
-Open `http://localhost:5318/de/`.
+Open `http://localhost:5318/de/`. `tests/e2e/locales.spec.ts` opens every language at its own address,
+checks `lang` and `dir`, the name on the language button, and that the page asks no other host, and
+tests the button with the mouse and the keyboard.
 
 ## Rules for texts
 
@@ -157,23 +155,24 @@ count. In the English files these are the texts that have plural forms there.
 
 ### Numbers, units and dates
 
-`src/lib/i18n/formats.ts` writes all of them with `Intl`: `number`, `decimal`, `unit`, `length`,
-`round` (the scale bar), `percent`, `list`, `month` and `date`. A new language needs no work here.
-One exception: `Intl` has no zettabyte, so `ZB` is fixed text in `infoParams` in
+`src/lib/i18n/formats.ts` writes all of them with `Intl`: among others `number`, `decimal`, `unit`,
+`length`, `round` (the scale bar), `percent`, `list`, `month` and `date`. A new language needs no work
+here. One exception: `Intl` has no zettabyte, so `ZB` is fixed text in `infoParams` in
 `src/lib/ui/values.ts`.
 
 ## Layout
 
-- The text column is 372 px wide on large windows (`COLUMN` in `src/lib/tour/plates.ts`). The camera
+- The text column is 372 px wide on large windows (`COLUMN` in `src/lib/engine/framing.ts`). The camera
   keeps the subject clear of it. Longer text grows downwards.
 - Controls must stay at least 44 px high and inside the page at all sizes.
-- `src/lib/ui/fonts.css` contains Latin and Latin Extended for Inter and Instrument Serif, and Latin
-  only for IBM Plex Mono. Other scripts need further font files there, with their `unicode-range`.
-  The installed packages have Cyrillic, Greek and Vietnamese for Inter, and Cyrillic and Vietnamese
-  for IBM Plex Mono. Instrument Serif has only Latin, so another typeface is needed for headings.
-  Record new fonts in [assets.md](assets.md#fonts).
+- `src/lib/ui/fonts.css` contains Latin and Latin Extended for Inter and Frank Ruhl Libre, Latin only
+  for IBM Plex Mono, and the subsets for the names of the languages. Other scripts need font files of
+  their own, as Chinese and Japanese have, see [Fonts](#fonts). The installed packages have Cyrillic,
+  Greek and Vietnamese for Inter, Cyrillic and Vietnamese for IBM Plex Mono, and Hebrew for
+  Frank Ruhl Libre. Record new fonts in
+  [assets.md](assets.md#fonts).
 - For a language written from right to left, set `dir: 'rtl'`. Most styles use logical properties
-  and the arrows are mirrored, but no such language has been tested. Some styles in `Notes.svelte`,
+  and the arrows are mirrored, but no such language is published. Some styles in `Notes.svelte`,
   `Tags.svelte` and `TourBar.svelte` still use `left` and `right`, and the camera assumes that the
   text is on the left.
 
@@ -195,24 +194,16 @@ Do not register it in `registry.ts`.
 | --------------------------------------------- | ------------------------------------------------------- |
 | A key that does not exist, or a misspelt one  | `pnpm check`                                            |
 | Plural forms without `other`                  | `pnpm check`                                            |
-| A new language that was not meant to ship     | `tests/unit/i18n.test.ts`                               |
-| A missing text                                | Only the test from step 4. The page falls back to English. |
-| A lost or misspelt placeholder                | Only the test from step 4. The page shows `{name}`.     |
+| A new language that was not meant to ship     | `tests/unit/i18n-locales.test.ts`                       |
+| A lost or misspelt placeholder, `[[…]]` or link | `tests/unit/i18n-locales.test.ts`                     |
+| A letter that the fonts of its language lack  | `tests/unit/i18n-locales.test.ts`                       |
+| A missing text                                | A warning of `tests/unit/i18n-locales.test.ts`. The page falls back to English. |
 | Text in a component instead of a catalog      | Nothing. Look at the page in the new language.          |
 
-## Adding a language selector
+## Not done yet
 
-None of this exists yet:
-
-1. A component in `src/lib/ui` that lists `LOCALES` by `name`, with `lang` on each entry, and links
-   to the address of each. Keep the search and hash parts, so that a link to a step or a note stays
-   there. Links must be relative, so that the site still works under a sub-path. The rule about base
-   paths in `eslint.config.js` is written for one page per locale and needs another look.
-2. Its label in `ui.ts`.
-3. `<link rel="alternate" hreflang="…">` for every language, and `x-default`, in the head of
-   `src/routes/[[locale=locale]]/+page.svelte`. These need the full public address of the site, which
-   the project does not know yet.
-4. End-to-end tests: the selector can be used with the keyboard, is 44 px high, keeps the step, and
-   loads no text of another language.
+`<link rel="alternate" hreflang="…">` for every language, and `x-default`, in the head of
+`src/routes/[[locale=locale]]/+page.svelte`. These need the full public address of the site, which
+the project does not know yet.
 
 Do not choose a language from the browser settings without showing the visitor how to change it.

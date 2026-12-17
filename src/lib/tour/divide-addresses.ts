@@ -115,11 +115,12 @@ function square(more: Partial<Addresses>): Addresses {
 function box(frame: Frame): { size: number; x: number; y: number } {
 	const { width, height } = frame;
 	if (frame.portrait) {
-		// Below the sentences and the numbers, and above the buttons of the tour. A wider window, such
-		// as a tablet's, has shorter paragraphs and its numbers side by side: the square may grow.
+		// Below the sentences and the numbers, and above the buttons of the tour, with room under it for a
+		// name that hangs from its bottom row. A wider window, such as a tablet's, has shorter paragraphs and
+		// its numbers side by side: the square may grow.
 		const wide = Math.min(Math.max((width / height - 0.46) / 0.29, 0), 1);
-		const size = Math.min(0.86 * width, (0.33 + 0.1 * wide) * height) / height;
-		return { size, x: 0.5, y: 1 - 86 / height - size / 2 };
+		const size = Math.min(0.86 * width, (0.32 + 0.09 * wide) * height) / height;
+		return { size, x: 0.5, y: 1 - (110 + 4 * wide) / height - size / 2 };
 	}
 	// A phone on its side: between the line at the top and the strip of progress above the buttons.
 	if (frame.short) {
@@ -249,7 +250,7 @@ const endOfOne = (t = 1) => square({ presence: 1, fill: 1, curve: 0.45 * t, orde
 /** Names of what the addresses are for, each in the middle of its block. */
 const kindNames: Mark[] = (
 	[
-		['addresses-public', '32.0.0.0/4'],
+		['addresses-public', '128.0.0.0/4'],
 		['addresses-multicast', '224.0.0.0/4'],
 		['addresses-future', '240.0.0.0/4'],
 		['addresses-private', '10.0.0.0/8'],
@@ -533,14 +534,22 @@ const exhaustion: Step = {
 		{ id: 'addresses.nat', from: OUT.home[0] }
 	],
 	marks: [
-		...REGISTRIES.map((id) => ({
-			id: `addresses-out-${id}`,
-			at: named(...middleOf8(data.lastSlash8[id])),
-			// The blocks of AFRINIC and APNIC lie one above the other: one name stands, the other is beside.
-			...(id === 'afrinic' ? { side: 'right' as const } : {}),
-			from: OUT.free[1],
-			to: OUT.private[0]
-		})),
+		...REGISTRIES.flatMap((id): Mark[] => {
+			const mark: Mark = {
+				id: `addresses-out-${id}`,
+				at: named(...middleOf8(data.lastSlash8[id])),
+				from: OUT.free[1],
+				to: OUT.private[0]
+			};
+			// The blocks of AFRINIC and APNIC lie one above the other, so one name stands and the other does
+			// not: in a tall window it hangs below the square, in a wide one it is beside its block.
+			return id === 'afrinic'
+				? [
+						{ ...mark, on: 'tall', side: 'below' },
+						{ ...mark, on: 'wide', side: 'right' }
+					]
+				: [mark];
+		}),
 		{
 			id: 'illustrative-addresses-home',
 			at: named(...aboveHome()),

@@ -443,7 +443,7 @@ export function ran(t: number, from: number, to: number, soft = 1.6): number {
 
 /** When things happen, in seconds of each step. */
 export const BEATS = {
-	aloft: { fly: [0.9, 9], beside: 16.6, window: 24, end: 24.6 },
+	aloft: { fly: [0.6, 6.4], beside: 9, window: 13.4, end: 14 },
 	onboard: {
 		inside: 4.4,
 		/** The phone is close, and the message goes off. */
@@ -452,16 +452,16 @@ export const BEATS = {
 		leave: 9.4,
 		wide: 12.6,
 		/** The signal at the access point, the server, the modem, the crown. */
-		access: [12.6, 14.2],
-		server: [16, 17.2],
-		modem: [18.2, 19.4],
-		climb: 21.1,
-		crown: 23.2,
+		access: [12.6, 13.6],
+		server: [14.8, 15.6],
+		modem: [16.1, 16.9],
+		climb: 18.2,
+		crown: 19.9,
 		/** The fuselage is whole again before the next step begins. */
-		close: [21.6, 23.9],
-		end: 24.4
+		close: [18.5, 20.3],
+		end: 20.8
 	},
-	radome: { open: [1.6, 7.2], climb: [12, 17.2], end: 20.6 },
+	radome: { open: [0.8, 4], climb: [6.6, 9.8], end: 12.2 },
 	towers: {
 		close: [0.1, 1.9],
 		/** Only skin fills the window, and the aircraft becomes the one over land. */
@@ -479,11 +479,11 @@ export const BEATS = {
 		fly: [0.4, 4.9],
 		/** There is nothing but the sky behind the aircraft, and it is the one over the Pacific again. */
 		cut: 5.2,
-		rise: [7.2, 9.4],
-		signal: 9.8,
-		follow: [11.8, 19.6],
-		through: [19.4, 21],
-		end: 25
+		rise: [5.7, 7.6],
+		signal: 8,
+		follow: [9.2, 15.2],
+		through: [15, 16.6],
+		end: 20
 	},
 	gateway: {
 		fly: [0.5, 7.6],
@@ -494,9 +494,7 @@ export const BEATS = {
 		device: [15.2, 20.8],
 		delivered: 21.8,
 		out: [22.8, 27.6],
-		/** One light goes the whole way once more, from name to name. */
-		again: [27.4, 30],
-		end: 30.4
+		end: 27.8
 	},
 	distance: {
 		near: [0.4, 4.8],
@@ -510,34 +508,30 @@ export const BEATS = {
 		/** From the phone back out of the cabin, and the fuselage closes behind. */
 		out: [0.4, 4.2],
 		close: [1.5, 3.8],
-		sink: [4.4, 12],
-		ship: [13.8, 21],
-		terminal: 24.6,
-		lift: [25, 27],
-		signal: 27,
-		end: 29.6
+		sink: [4.3, 9.2],
+		ship: 12.4,
+		terminal: 15.6,
+		lift: [15.8, 17.3],
+		signal: 17.3,
+		end: 19.2
 	},
 	mountains: {
-		rise: [0.4, 6.2],
-		down: [6.6, 12.2],
-		plateau: 13.8,
-		cabin: 16,
-		terminal: 20.8,
-		house: [21, 22.8],
-		inside: 24.4,
-		end: 26
+		fly: [0.4, 8.4],
+		plateau: 9.6,
+		cabin: 11.6,
+		end: 13
 	},
-	ice: { fly: [0.4, 9.4], plain: 9.8, station: 13.8, antenna: 17.8, end: 20.6 },
+	ice: { fly: [0.4, 8.4], plain: 8.6, station: 10.6, antenna: 13.5, end: 15.2 },
 	together: {
 		fly: [0.5, 7.6],
-		links: 6.8,
-		satellites: 8.2,
-		cables: 9.6,
-		fibre: 12.4,
-		gateways: 12.4,
-		end: 18.6
+		links: 6.6,
+		satellites: 6.8,
+		cables: 7.4,
+		fibre: 8,
+		gateways: 8,
+		end: 11
 	},
-	lookup: { fly: [0.5, 5.6], scene: [3.2, 5.2], follow: [14.8, 22.8], swarm: [15.6, 22.6], end: 26.6 }
+	lookup: { fly: [0.5, 5.6], scene: [3.2, 5.2], follow: [14.8, 19.8], swarm: [15.6, 19.6], end: 21 }
 } as const;
 
 /** How fast the last step shows the satellites. */
@@ -689,9 +683,9 @@ const aloft = (() => {
 	const beyond = take(end, [
 		{ t: HOLD, show: { points: WHOLE, az: 236, el: 24, far: 12 } },
 		{ t: way[1] - 1.2, show: { points: WHOLE, az: 234, el: 22, far: 6 } },
-		{ t: way[1] + 3.4, show: { points: WHOLE, az: 218, el: 11, far: 1.25 } },
+		{ t: way[1] + 1.6, show: { points: WHOLE, az: 218, el: 11, far: 1.25 } },
 		{ t: beside, show: { points: WHOLE, az: 196, el: 4.5, far: 1.08 } },
-		{ t: beside + 2, show: { points: WHOLE, az: 190, el: 4, far: 1.02 } },
+		{ t: beside + 1, show: { points: WHOLE, az: 190, el: 4, far: 1.02 } },
 		{ t: window, show: WINDOW },
 		{ t: end, show: WINDOW }
 	]);
@@ -1076,8 +1070,6 @@ export const FLAT: Aim = { points: crown(1.3, -0.15, 2.0, 0.62), az: 132, el: 20
 // ── 10: down to the sea ─────────────────────────────────────────────────────
 
 const ROOF = triple(ship.antennas.dish.at);
-/** Degrees by which the camera over the sea first looks past the ship. */
-const AWAY = 46;
 export const HULL: readonly Triple[] = [
 	[-167, 12, 0],
 	[167, 15, 0],
@@ -1097,31 +1089,12 @@ const adrift = (() => {
 		])
 	);
 	const distant: Aim = { points: HULL, az: 250, el: 2.4, far: 8 };
-	/** From the same place, turned away from the ship: there is nothing but the sea. */
-	const empty = (frame: Frame): Shot => {
-		const shot = frameShot(frame, distant);
-		const { focus, dist } = shot;
-		const [az, el] = [(shot.az + AWAY) * DEG, shot.el * DEG];
-		const was = shot.az * DEG;
-		const out = dist * Math.cos(el);
-		return {
-			...shot,
-			focus: [
-				focus[0] + out * (Math.sin(was) - Math.sin(az)),
-				focus[1],
-				focus[2] - out * (Math.cos(was) - Math.cos(az))
-			],
-			az: shot.az + AWAY
-		};
-	};
 	const aboard = onThing(
 		'ship',
 		take(b.end, [
-			// Nothing but the sea at first, and then that something is there.
-			{ t: HOLD, show: empty },
-			{ t: b.sink[1] + 0.9, show: empty, walk: true },
-			{ t: b.ship[0] + 1.4, show: distant, walk: true },
-			{ t: b.ship[1], show: { points: HULL, az: 206, el: 11, far: 1.02 } },
+			{ t: HOLD, show: distant },
+			{ t: b.sink[1], show: distant },
+			{ t: b.ship, show: { points: HULL, az: 206, el: 11, far: 1.02 } },
 			{
 				t: b.terminal - 1.6,
 				show: {
@@ -1146,7 +1119,14 @@ const adrift = (() => {
 		]),
 		FLOWN.adrift
 	);
-	return fly(leaving, aboard, { from: b.sink[0], to: b.sink[1], way: 'arc', rho: 1.1, turn: [0.2, 1] });
+	return fly(leaving, aboard, {
+		from: b.sink[0],
+		to: b.sink[1],
+		way: 'arc',
+		rho: 1.1,
+		lift: 28,
+		turn: [0.2, 1]
+	});
 })();
 
 // ── 11 and 12: a cabin, and a station ───────────────────────────────────────
@@ -1154,8 +1134,6 @@ const adrift = (() => {
 const scene = ({ eye, target }: { eye: number[]; target: number[] }) => from(triple(eye), triple(target));
 const ROUTER = triple(mountain.room.router.middle);
 const LAPTOP = triple(mountain.room.laptop.at);
-const TERMINAL = triple(mountain.terminal.at);
-const ON_ITS_POLE = around([TERMINAL[0], TERMINAL[1] + 0.25, TERMINAL[2]], 0.9, 0.85, 0.5);
 export const HOUSE: readonly Triple[] = [
 	[-5.5, 0, 3.4],
 	[5, 0, 3.4],
@@ -1168,47 +1146,31 @@ export const INDOORS: Aim = {
 	...from([1.5, 2.45, 5.2], [3.35, 1.75, 0.9])
 };
 
-const [mountains, mountainsUp] = (() => {
+const mountains = (() => {
 	const b = BEATS.mountains;
 	const { views } = mountain;
-	const sailing: Rig = (_, frame) => adrift(BEATS.adrift.end, frame);
-	const sky = onThing(
-		'high',
-		take(b.end, [
-			{ t: HOLD, show: { points: ALL_SATELLITE, az: 200, el: 66, far: 1.5 } },
-			{ t: b.rise[1], show: { points: ALL_SATELLITE, az: 200, el: 70, far: 1.35 } },
-			{ t: b.down[0], show: { points: ALL_SATELLITE, az: 194, el: 74, far: 1.4 } },
-			{ t: b.end, show: { points: ALL_SATELLITE, az: 190, el: 76, far: 1.5 } }
-		])
-	);
 	const land = onThing(
 		'home',
 		take(b.end, [
 			{ t: HOLD, show: stationed([-9000, 15000, 22000], [1500, 0, -3000]) },
-			{ t: b.down[1] - 1, show: stationed([-8000, 9000, 18000], [1200, 100, -2400]) },
-			{ t: b.down[1] + 0.4, show: stationed([-2400, 1500, 4100], [400, 160, -900]) },
-			{ t: b.down[1] + 1, show: stationed([-760, 430, 1480], [180, 60, -400]) },
-			// Past the slope without a stop, with the peaks behind it in the picture.
+			{ t: b.fly[1] - 1, show: stationed([-8000, 9000, 18000], [1200, 100, -2400]) },
+			{ t: b.fly[1], show: stationed([-2400, 1500, 4100], [400, 160, -900]) },
+			{ t: b.fly[1] + 0.6, show: stationed([-760, 430, 1480], [180, 60, -400]) },
 			{
 				t: b.plateau,
 				show: { points: [...HOUSE, [-30, 0, 20], [30, 25, -40]], ...scene(views.plateau), el: 8, far: 1.5 }
 			},
 			{ t: b.cabin, show: { points: HOUSE, ...scene(views.cabin), far: 1.25 } },
-			{ t: b.terminal - 2.6, show: { points: HOUSE, ...scene(views.cabin), far: 1.18 } },
-			// From below, so that there is nothing behind it but the mountains and the sky.
-			{ t: b.terminal - 1.4, show: { points: ON_ITS_POLE, az: 198, el: -9 } },
-			{ t: b.terminal, show: { points: ON_ITS_POLE, az: 190, el: -11 } },
-			// Down past the gable to the window, and in where the corner opens.
-			{ t: b.house[1] - 0.3, show: stationed([2.6, 3.5, 9.6], [2.9, 2.0, 1]), walk: true },
-			{ t: b.inside, show: INDOORS, walk: true },
-			{ t: b.end, show: INDOORS }
+			{ t: b.end, show: { points: HOUSE, ...scene(views.cabin), far: 1.18 } }
 		])
 	);
-	const up = fly(sailing, sky, { from: b.rise[0], to: b.rise[1], way: 'beam', lift: 14, turn: [0, 0.6] });
-	return [
-		fly(up, land, { from: b.down[0], to: b.down[1], way: 'beam', lift: 0, turn: [0.45, 1] }),
-		up
-	] as const;
+	return fly((_, frame) => adrift(BEATS.adrift.end, frame), land, {
+		from: b.fly[0],
+		to: b.fly[1],
+		way: 'arc',
+		lift: 38,
+		turn: [0.12, 0.94]
+	});
 })();
 
 const FLAT_TERMINAL = triple(ice.antennas.flat.at);
@@ -1229,7 +1191,7 @@ const iceRig = (() => {
 		take(b.end, [
 			{ t: HOLD, show: { points: LINE, az: 222, el: 32, far: 13 } },
 			{ t: b.plain - 1.6, show: { points: LINE, az: 228, el: 27, far: 8 } },
-			{ t: b.plain + 2.4, show: { points: LINE, az: 268, el: 10, far: 2.6 } },
+			{ t: b.plain + 1.2, show: { points: LINE, az: 268, el: 10, far: 2.6 } },
 			{ t: b.station, show: { points: LINE, az: 290, el: 8, far: 1.35 } },
 			// Along the line of the station to the roof of its last module, with the great dome behind it.
 			{ t: b.antenna, show: { points: around(FLAT_TERMINAL, 2, 1.2, 2.3), ...ON_ROOF } },
@@ -1339,7 +1301,5 @@ export const FOLLOWED = {
 	/** From the first aircraft up to its satellite. */
 	relay: relay.share,
 	/** From there down to the ground station. */
-	gateway: gatewayFlights.down.share,
-	/** From the ship up to the same satellite. */
-	mountains: mountainsUp.share
+	gateway: gatewayFlights.down.share
 } as const;

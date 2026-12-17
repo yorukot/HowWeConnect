@@ -7,7 +7,7 @@ import { Translator } from '#lib/i18n/translator.ts';
 import type { CueKey } from '#lib/i18n/types.ts';
 import { DRIVES_PER_SECOND, EARTH_RADIUS, HDD, HDD_STACK, PERSON } from '#lib/physics/facts.ts';
 import { makeFrame } from '#lib/tour/frame.ts';
-import { SEQUENCE } from '#lib/tour/sequence.ts';
+import { COUNTER_AT, SEQUENCE } from '#lib/tour/sequence.ts';
 import { beside, BLOCK_BEARING, ORIGIN } from '#lib/world/layout.ts';
 import { cueParams } from '#lib/ui/values.ts';
 
@@ -82,6 +82,17 @@ describe('the stack of a whole year', () => {
 });
 
 describe('what the blocks say', () => {
+	it('adds one group per second and pauses only on the completed row', () => {
+		const { compose, duration, hold, stops } = step('second');
+		const frame = makeFrame(1440, 900);
+		expect(stops).toEqual([duration]);
+		expect(duration + hold).toBeLessThanOrEqual(10);
+		const blocks = (time: number) => compose(time, frame).world.blocks;
+		expect(blocks(duration)).toBe(6);
+		const first = blocks(COUNTER_AT);
+		expect(first).toBeGreaterThanOrEqual(1);
+		for (let i = 1; i <= 4; i++) expect(blocks(COUNTER_AT + i)).toBeCloseTo(first + i);
+	});
 	it('names the drives of a second as the sentence beside them does', () => {
 		const drives = Math.ceil(DRIVES_PER_SECOND);
 		expect(en.ui['scale.second']).toBe(`1 second, ${drives} drives`);

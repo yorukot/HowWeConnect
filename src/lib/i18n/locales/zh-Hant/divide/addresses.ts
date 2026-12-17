@@ -18,7 +18,7 @@ export const ui: Catalog['ui'] = {
 	'addresses.figure.apple': 'Apple Inc.，其全部紀錄',
 	'addresses.figure.vn': '越南，所有持有者',
 	'addresses.figure.four': '巴基斯坦、奈及利亞、孟加拉與衣索比亞，所有持有者',
-	'addresses.figure.amazon': 'Amazon，兩筆持有者紀錄',
+	'addresses.figure.amazon': 'Amazon，至少（兩筆持有者紀錄）',
 	'addresses.figure.gb': '英國，所有持有者',
 	'addresses.figure.free': '註冊機構仍未分配的位址',
 	'addresses.figure.private': '私有位址，在每個網路中重複使用',
@@ -47,11 +47,11 @@ export const ui: Catalog['ui'] = {
 	'networks.addresses-four': '巴基斯坦、奈及利亞、孟加拉、衣索比亞，並排',
 	'networks.addresses-amazon': 'Amazon',
 	'networks.addresses-gb': '英國',
-	'networks.addresses-out-arin': 'ARIN：位址池用盡，{addrOutArinYear}',
-	'networks.addresses-out-ripencc': 'RIPE NCC：最後一次配置，{addrOutRipenccOutYear}',
-	'networks.addresses-out-apnic': 'APNIC：自 {addrOutApnicYear} 起限量分配',
-	'networks.addresses-out-lacnic': 'LACNIC：最後一個區塊，{addrOutLacnicOutYear}',
-	'networks.addresses-out-afrinic': 'AFRINIC：自 {addrOutAfrinic1Year} 起限量分配',
+	'networks.addresses-out-arin': 'ARIN：位址池用盡，{addrOutArinYear} 年',
+	'networks.addresses-out-ripencc': 'RIPE NCC：最後一次配置，{addrOutRipenccOutYear} 年',
+	'networks.addresses-out-apnic': 'APNIC：自 {addrOutApnicYear} 年起限量分配',
+	'networks.addresses-out-lacnic': 'LACNIC：最後一個區塊，{addrOutLacnicOutYear} 年',
+	'networks.addresses-out-afrinic': 'AFRINIC：自 {addrOutAfrinic1Year} 年起限量分配',
 	'networks.illustrative-addresses-home': '一個家用網路，\n為畫面虛構',
 	'networks.addresses-device-0': '路由器，192.168.1.1',
 	'networks.addresses-device-1': '筆電',
@@ -63,7 +63,7 @@ export const ui: Catalog['ui'] = {
 	'networks.addresses-v6-tw': '台灣 {addrV6Tw}',
 	'networks.addresses-v6-ng': '奈及利亞 {addrV6Ng}',
 	'networks.addresses-v6-et': '衣索比亞 {addrV6Et}',
-	'networks.addresses-v6-ru': '俄羅斯：樣本太少'
+	'networks.addresses-v6-ru': '俄羅斯：樣本很少'
 };
 
 export const cues: Catalog['narrative']['cues'] = {
@@ -79,7 +79,7 @@ export const cues: Catalog['narrative']['cues'] = {
 	'addresses.registries': '今天，各註冊機構為所在區域持有這些位址，並註冊給當地的網路。已註冊不代表已使用。',
 	'addresses.uneven': '這些位址的分配並不平均。',
 	'addresses.us':
-		'美國的持有者擁有所有已註冊位址的 {addrUsShare}：當地每人 {addrUsPerPerson} 個，而全世界每人只有 {addrWorldPerPerson} 個。',
+		'美國的持有者擁有所有已註冊位址的 {addrUsShare}：當地每人 {addrUsPerPerson} 個，而全世界每人 {addrWorldPerPerson} 個。',
 	'addresses.dod': '光是美國國防部，在多筆註冊紀錄中就持有 {addrDod} 個。只有美國與中國比它多。',
 	'addresses.question': '一家公司持有的 IPv4 位址，能比整個國家還多嗎？',
 	'addresses.apple':
@@ -89,7 +89,7 @@ export const cues: Catalog['narrative']['cues'] = {
 	'addresses.amazon': 'Amazon 至少持有 {addrAmazonLarge}個：比英國所有組織加起來還多。',
 	'addresses.out': '可用的位址用完時，會發生什麼事？',
 	'addresses.pools':
-		'IANA 在 {addrOutIana} 分配出最後的區塊。之後各註冊機構自 {addrOutFirst} 起限量分配；最後一個註冊機構的最後一個區塊在 {addrOutLast} 分出。',
+		'IANA 在 {addrOutIana} 分配出最後的區塊。之後各註冊機構自 {addrOutFirst} 起限量分配；最後一個註冊機構在 {addrOutLast} 保留了它的最後一個區塊。',
 	'addresses.sharing': '網路之所以還能運作，是因為位址被共用。',
 	'addresses.nat':
 		'在家中，裝置使用像這樣的私有位址，每個家庭都重複使用它們。路由器讓它們全都透過一個公開位址連上網際網路。',
@@ -118,7 +118,7 @@ export const scenes: Catalog['narrative']['scenes'] = {
 	holders:
 		'Apple 的單一區塊以一個正方形凸顯出來。越南許多小區塊亮起，散布在方格各處，並在 Apple 的區塊旁聚集成一個位址數相同的正方形，幾乎一樣大。接著巴基斯坦、奈及利亞、孟加拉與衣索比亞合在一起也是如此：一個較小的正方形。然後是 Amazon 的區塊，旁邊是英國的區塊。',
 	exhaustion:
-		'IANA 分配出的最後五個區塊被框起來，每個註冊機構一個，並標出各自開始限量分配或用盡的日期。仍未分配的少數位址亮起。接著私有範圍亮起，鏡頭放大到其中之一，一直到一個家用網路的單一位址：一台路由器與三個裝置。',
+		'IANA 分配出的最後五個區塊被框起來，每個註冊機構一個，並標出各自開始限量分配、或分配出最後位址的年份。仍未分配的少數位址亮起。接著私有範圍亮起，鏡頭放大到其中之一，一直到一個家用網路的單一位址：一台路由器與三個裝置。',
 	ipv6: '所有 IPv4 位址的方格縮小到一個更大方格的角落，那是 IPv6 的一個區塊，接著又縮進越來越大的方格，直到抵達整個 IPv6，一個 IPv4 空間已經小到完全看不見。',
 	'ipv6-adoption':
 		'鏡頭回到地球，各國依能使用 IPv6 的網際網路使用者比例上色：法國與印度很高，非洲大部分地區很低。接著顏色淡去，世界上的人們再次出現。'
@@ -242,7 +242,7 @@ export const info: readonly InfoSection[] = [
 				p: '越南的區塊，以及之後四個經濟體的區塊，散布在方格各處；畫面也把它們聚集成一個位址數相同的正方形，放在 Apple 的區塊旁。它的大小是真實的；它的位置沒有意義。'
 			},
 			{
-				p: 'Apple 領先越南的差距很小，只有 {addrAppleMore} 個位址，而且只對 {addrDate} 的檔案成立。Amazon 的數值是下限：Amazon 的其他紀錄，包括在其他註冊機構的紀錄，都沒有計入。Amazon 的位址服務許多國家的客戶。'
+				p: 'Apple 領先越南的差距很小，只有 {addrAppleMore} 個位址，而且是就 {addrDate} 的檔案而言。Amazon 的數值是下限：Amazon 的其他紀錄，包括在其他註冊機構的紀錄，都沒有計入。Amazon 的位址服務許多國家的客戶。'
 			},
 			{
 				p: '一些著名的早期區塊已經易手。General Electric 的 3.0.0.0/8 區塊如今屬於 Amazon，MIT、DuPont、Merck 與美國郵政署的區塊也有一大部分屬於 Amazon。我們只列出註冊機構今天所列的持有者（[轉移紀錄](source:rir-transfer-logs-2026-12-17)）。'
@@ -347,7 +347,7 @@ export const info: readonly InfoSection[] = [
 					'註冊的國家是持有者的國家，而不是位址或其使用者所在的地方。',
 					'持有者紀錄把一個註冊機構註冊給一個持有者的內容歸在一起。一家公司可能在幾個註冊機構有好幾筆紀錄。',
 					'遠看時，每個 {addrCell} 個位址的區塊，只顯示占其中最多位址的那一個類別、註冊機構或國家。區塊內的比例依曲線順序畫出；它們在區塊內的真實位置並未呈現。',
-					'仍未分配的位址極少，所以遠看時，每個含有任何未分配位址的 {addrCell} 區塊都會整塊標示。',
+					'仍未分配的位址極少，所以遠看時，每個 {addrCell} 個位址的區塊只要含有任何未分配位址，就會整塊標示。',
 					'IANA 區塊表中的日期用於呈現歷史。它不一定是區塊首次使用的日期。'
 				]
 			},

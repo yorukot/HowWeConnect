@@ -124,11 +124,13 @@ const yearGrowth = (t: number) =>
 
 // ── Every second ────────────────────────────────────────────────────────────
 
-const BLOCKS_AT = 5.4;
-export const BLOCK_SECONDS = 12;
+const BLOCKS_AT = 3.8;
+/** One row of drives, with a new group every second. */
+export const BLOCK_SECONDS = 6;
+const BLOCKS_END = BLOCKS_AT + BLOCK_SECONDS + 0.2;
 
 function blocksPose(frame: Frame, t: number): Pose {
-	const k = smoothstep(BLOCKS_AT + 2, BLOCKS_AT + BLOCK_SECONDS, t);
+	const k = smoothstep(BLOCKS_AT, BLOCKS_AT + BLOCK_SECONDS, t);
 	const width = frame.portrait ? 5.9 : 5.6;
 	return {
 		focus: beside(BLOCK_BEARING, frame.portrait ? 2.95 : 2.75, 0.8, 0.78),
@@ -271,14 +273,14 @@ export const SCALE: readonly Step[] = [
 		id: 'second',
 		chapter: 'scale',
 		topic: 'second',
-		enter: 5.2,
-		duration: BLOCKS_AT + BLOCK_SECONDS + 1,
+		enter: BLOCKS_AT - 0.2,
+		duration: BLOCKS_END,
 		hold: 0,
 		packs: ['site'],
-		stops: [BLOCKS_AT - 0.1, BLOCKS_AT + BLOCK_SECONDS + 1],
+		stops: [BLOCKS_END],
 		cues: [
-			{ id: 'second.figure', from: 0.6 },
-			{ id: 'second.every', from: 1.4 }
+			{ id: 'second.every', from: 0.5 },
+			{ id: 'second.figure', from: 1.1 }
 		],
 		marks: [{ id: 'second', at: 'blocks:first', from: BLOCKS_AT + 0.9, to: 99 }],
 		subject: () => 'blocks',
@@ -295,4 +297,4 @@ export const SCALE: readonly Step[] = [
 ];
 
 /** Seconds after entering the step at which the session counter is introduced. */
-export const COUNTER_AT = BLOCKS_AT + 4;
+export const COUNTER_AT = BLOCKS_AT + 1.6;

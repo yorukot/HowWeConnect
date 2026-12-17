@@ -138,7 +138,7 @@ export const info7: readonly InfoSection[] = [
 					'它們描述的是 2023 年，不是 {year} 年。',
 					'它們不包括上傳。上傳占報告中流量的 7% 至 8%，組成也不同。',
 					'報告說明軟體分類了多少流量，但沒有說明分類錯誤的頻率。',
-					'報告中的某些數量不可能全部正確。在行動網路上，{nameFacebook} 與 {nameTiktok} 以每位使用者計的資料量，比以每位用戶計的還少。占比比數量可靠。',
+					'報告中的某些數量不可能全部正確。在行動網路上，{nameFacebook} 與 {nameTiktok} 以每位應用程式使用者計的資料量，比以每位用戶計的還少。占比比數量可靠。',
 					'小差距意義不大。{nameYoutube} 在行動與固定網路上的差距只有一到兩個百分點，所以我們不特別指出。'
 				]
 			},
@@ -210,25 +210,25 @@ export const info7: readonly InfoSection[] = [
 		title: '致謝與授權',
 		blocks: [
 			{
-				p: '流量資料：ITU, Measuring digital development: Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。總量與速率由 How We Connect 計算。ITU 並不背書本頁面。'
+				p: '流量資料：ITU, Measuring digital development: Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。總量與速率由 How We Connect 計算。ITU 並不為本頁面背書。'
 			},
 			{
-				p: '下載量的占比：Sandvine, The Global Internet Phenomena Report, March 2024, © 2024 Sandvine Corporation。所有下載量的占比與各公司的合計，由 How We Connect 依公布的數量計算。Sandvine 與 AppLogic Networks 並不背書本頁面。'
+				p: '下載量的占比：Sandvine, The Global Internet Phenomena Report, March 2024, © 2024 Sandvine Corporation。所有下載量的占比與各公司的合計，由 How We Connect 依公布的數量計算。Sandvine 與 AppLogic Networks 並不為本頁面背書。'
 			},
 			{
-				p: '上網人數：ITU, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。連線：Ericsson Mobility Report, November 2026, © Ericsson 2026。比利時：BIPT。德國：Bundesnetzagentur, CC BY 4.0。請求：Cloudflare 與 Fastly。維基百科：Wikimedia Foundation, CC0。標示為我們計算的占比，由 How We Connect 計算。這些發布者都不背書本頁面。'
+				p: '上網人數：ITU, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。連線：Ericsson Mobility Report, November 2026, © Ericsson 2026。比利時：BIPT。德國：Bundesnetzagentur, CC BY 4.0。請求：Cloudflare 與 Fastly。維基百科：Wikimedia Foundation, CC0。標示為我們計算的占比，由 How We Connect 計算。這些發布者都不為本頁面背書。'
 			},
 			{
 				p: '產品與公司名稱為其所有者的商標，在此僅用於識別。本頁面與它們均無關聯，也未獲它們背書。'
 			},
 			{
-				p: '訊號的旅程：每個數字的來源都列在「資料來源」中。開放資料：國家通訊傳播委員會（台灣），依政府資料開放授權條款第 1 版。交換中心：Packet Clearing House。模型都是通用的。附註中提到的發布者與製造商，都不背書本頁面。'
+				p: '訊號的旅程：每個數字的來源都列在「資料來源」中。開放資料：國家通訊傳播委員會（台灣），依政府資料開放授權條款第 1 版。交換中心：Packet Clearing House。模型都是通用的。附註中提到的發布者與製造商，都不為本頁面背書。'
 			},
 			{
-				p: '海底電纜：數字來自 SubTel Forum、TeleGeography、FCC、ITU 與各海纜的擁有者，各自在使用處註明。衛星與飛機：高度來自 [Jonathan McDowell](https://planet4589.org)，CC BY；速度測試來自 Ookla。船的部分航線取自一份報告，其中包含依 Open Government Licence v3.0（英國）授權的公部門資訊。這些發布者都不背書本頁面。'
+				p: '海底電纜：數字來自 SubTel Forum、TeleGeography、FCC、ITU 與各海纜的擁有者，各自在使用處註明。衛星與飛機：高度來自 [Jonathan McDowell](https://planet4589.org)，CC BY；速度測試來自 Ookla。船的部分航線取自一份報告，其中包含依 Open Government Licence v3.0（英國）授權的公部門資訊。這些發布者都不為本頁面背書。'
 			},
 			{
-				p: '數位落差：每個數字的來源都在其場景的附註中註明。上網人口：ITU，經由世界銀行與 Our World in Data，CC BY 4.0，以及 ITU Facts and Figures 2026，CC BY-NC-SA 3.0 IGO。台灣：數位發展部，CC0 1.0。人口：聯合國，World Population Prospects 2024，CC BY 3.0 IGO。測速：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps，CC BY-NC-SA 4.0；Ookla trademarks used under license and reprinted with permission. Measurement Lab，CC0 1.0。價格：ITU ICT Price Baskets，引用其數值。所得：世界銀行，CC BY 4.0。位址：IANA，CC0 1.0，以及區域註冊機構 AFRINIC、APNIC、ARIN、LACNIC 與 RIPE NCC。IPv6：APNIC Labs，© APNIC。網路：The CAIDA UCSD AS Relationships Dataset 與 The CAIDA UCSD AS Organizations Dataset，2026-12-01，路由資料來自 RouteViews 與 RIPE RIS，依 CAIDA’s Acceptable Use Agreement 使用。這些發布者都不背書本頁面。'
+				p: '數位落差：每個數字的來源都在其場景的附註中註明。上網人口：ITU，經由世界銀行與 Our World in Data，CC BY 4.0，以及 ITU Facts and Figures 2026，CC BY-NC-SA 3.0 IGO。台灣：數位發展部，CC0 1.0。人口：聯合國，World Population Prospects 2024，CC BY 3.0 IGO。測速：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps，CC BY-NC-SA 4.0；Ookla trademarks used under license and reprinted with permission. Measurement Lab，CC0 1.0。價格：ITU ICT Price Baskets，引用其數值。所得：世界銀行，CC BY 4.0。位址：IANA，CC0 1.0，以及區域註冊機構 AFRINIC、APNIC、ARIN、LACNIC 與 RIPE NCC。IPv6：APNIC Labs，© APNIC。網路：The CAIDA UCSD AS Relationships Dataset 與 The CAIDA UCSD AS Organizations Dataset，2026-12-01，路由資料來自 RouteViews 與 RIPE RIS，依 CAIDA’s Acceptable Use Agreement 使用。這些發布者都不為本頁面背書。'
 			},
 			{ h: '地圖與地形', id: 'map-credits' },
 			{
@@ -246,7 +246,7 @@ export const info7: readonly InfoSection[] = [
 			},
 			{ h: '海纜的線段與登陸點', id: 'cable-credits' },
 			{
-				p: '大多數線段由我們計算，其他則依照開放海圖。我們合併、篩選並簡化了這些海圖，所以我們的線並非官方資料，也不可用於航行。這些發布者都不背書本頁面。OpenStreetMap 已列於上方，其他的是：'
+				p: '大多數線段由我們計算，其他則依照開放海圖。我們合併、篩選並簡化了這些海圖，所以我們的線並非官方資料，也不可用於航行。這些發布者都不為本頁面背書。OpenStreetMap 已列於上方，其他的是：'
 			},
 			{
 				list: [
@@ -264,7 +264,7 @@ export const info7: readonly InfoSection[] = [
 				list: [
 					'軌道資料：US Space Command，[Space-Track.org](source:space-track-redistribution)，經由 [CelesTrak](https://celestrak.org/)，截至 2026 年 12 月 16 日。由我們轉換為較簡短的格式。',
 					'用途、計畫與營運者，以及各網路的數量：資料來自 [GCAT](https://planet4589.org/space/gcat/)（J. McDowell, planet4589.org/space/gcat），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。由我們分類與統計。',
-					'恆星：David Nash 的 [HYG database](source:hyg-database) 4.4，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。我們取最亮的恆星，並把數值取整。我們的清單依相同授權提供。',
+					'恆星：David Nash 的 [HYG database](source:hyg-database) 4.4，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。我們取最亮的恆星，並將數值四捨五入。我們的清單依相同授權提供。',
 					'太陽的位置：我們的公式已與 NASA 噴射推進實驗室的 [Horizons 系統](source:jpl-horizons)比對，使用 2026 年 12 月 17 日的資料。',
 					'軌道程式碼：移植自 Brandon Rhodes 的 Python 函式庫 [sgp4](source:python-sgp4)，MIT License。全文見[軟體與字型的授權](asset:licenses.txt)。',
 					'代表人的點：聚落取自 [GeoNames](source:geonames-cities500)，人口與上網比例取自[世界銀行](source:worldbank-population)，兩者皆為 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。由我們合併、調整到符合 ITU 的總數，並轉換為點。德里周圍的建成區由同樣的聚落計算。',
@@ -272,14 +272,14 @@ export const info7: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: '這些發布者以及任何衛星營運者，都不背書本頁面。'
+				p: '這些發布者以及任何衛星營運者，都不為本頁面背書。'
 			},
 			{ h: '模型、字型與軟體' },
 			{
 				p: '每個 3D 模型都是為本頁面製作的，大多依據公布的尺寸。它們沒有任何製造商的標誌，幾乎全部呈現通用或虛構的物件。太空站與導航衛星依照真實的樣貌，海灘與山脈依照真實的地形。產品名稱只用於引用測量數據。'
 			},
 			{
-				p: '字型：Instrument Serif、Inter 與 IBM Plex Mono，SIL Open Font License。軟體：three.js、d3-geo、Svelte 與 Blender。全文：[軟體與字型的授權](asset:licenses.txt)。'
+				p: '字型：Frank Ruhl Libre、Inter 與 IBM Plex Mono，SIL Open Font License。軟體：three.js、d3-geo、Svelte 與 Blender。全文：[軟體與字型的授權](asset:licenses.txt)。'
 			},
 			{
 				p: '中文與日文字型：Noto Sans TC、Noto Serif TC、Noto Sans JP 與 Noto Serif JP，SIL Open Font License 1.1。它們取自 GitHub 上的 Google Fonts 儲存庫，並縮減為各語言在此使用的字元。'

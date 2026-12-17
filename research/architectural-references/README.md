@@ -160,6 +160,8 @@ Read only. Nothing was changed in them. The sizes of chambers are read in the or
 
 Older ducts can be shallower than today's rule. The picture may keep its depth for clarity, but then no text may state a depth.
 
+Update, December 17, 2026: `src/lib/travel/layout/street.json` has since been fixed. The top of the bundle (`ducts.top`) is at -1.35 m under a carriageway 10 m wide, deeper than the 1.2 m rule. The chamber (`chamber.inner`) is 2.1 x 1.8 x 1.0 m (length, depth, width) with a cover of 0.7 m, the least size of a manhole in 16.2.3. The handhole (`handhole.inner`) is 1.2 x 1.4 x 0.6 m, the large handhole of type B in table 16-4. `home.json` still has the values in the table above.
+
 ## Photographs
 
 35 of the 39 photographs are in `images/`, at most 1,200 px wide. The others are marked "link only": they show readable number plates, a recognisable face or a private room. On 16 December 2026 every kept file was looked through for faces and plates, with doubtful areas enlarged. Plates and heads were cropped away or covered with averaged colour, which cannot be undone. These changes are named in the credit lines. Each edited file stays under the licence of its original. Some shop signs and telephone numbers of shops are still visible.

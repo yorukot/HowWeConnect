@@ -9,6 +9,7 @@ export const ui: Catalog['ui'] = {
 	'networks.shape-domain': 'google.com',
 	'networks.shape-google': 'Google · {shapeAsGoogle}',
 	'networks.shape-google-graph': 'Google · {shapeAsGoogle}',
+	'networks.shape-google-below': 'Google · {shapeAsGoogle}',
 	'networks.shape-lumen': 'Lumen · {shapeAsLumen}',
 	'networks.shape-arelion': 'Arelion · {shapeAsArelion}',
 	'networks.shape-sparkle': 'Sparkle · {shapeAsSparkle}',
@@ -21,17 +22,16 @@ export const ui: Catalog['ui'] = {
 
 // \u2060 (word joiner, invisible) keeps 約 with its number in one piece, where Chrome would break the line.
 export const cues: Catalog['narrative']['cues'] = {
-	'shape.website': 'Googleといえば、まずウェブサイトを思い浮かべるでしょう。',
-	'shape.network': 'Googleは、自前のネットワークも運営しています。主要なものは{as}です。',
-	'shape.as': 'ルーティングの規則を自ら決めるネットワークを、自律システム（AS）と呼びます。',
-	'shape.many':
-		'インターネットは、約\u2060{count}のASからなります。それぞれ独立して運営され、互いに経路とトラフィックを交換しています。',
+	'shape.website': 'google.comを開くと、まずプロバイダーのネットワークにリクエストが届きます。',
+	'shape.network': 'Googleにも複数のネットワークがあり、主なものは{as}です。',
+	'shape.as': '経路を自分で決めるネットワークを自律システムと呼びます。',
+	'shape.many': '約{count}の自律システムが経路情報を交換し、インターネットをつないでいます。',
 	'shape.link': '1本のリンク：2つのネットワークが、経路を直接交換します。',
 	'shape.anchor': '各ネットワークは、設備のある場所ではなく、登録された国に置かれています。',
 	'shape.neighbors': {
 		other: '公開の経路データでは、{count}のネットワークがここと直接つながっています。'
 	},
-	'shape.not-cable': 'リンクは経路の交換で、ケーブルではなく、トラフィックの量もわかりません。',
+	'shape.not-cable': 'リンクは経路の交換を示すもので、ケーブルではなく、トラフィックの量も示しません。',
 	'shape.two':
 		'Cloudflare、Amazon、MicrosoftとMetaは、その中にありません。どれもリンク2本先にあり、ここではLumenを経由します。',
 	'shape.unseen':
@@ -45,9 +45,9 @@ export const cues: Catalog['narrative']['cues'] = {
 	'shape.question': '地理がなかったら、インターネットはどんな形に見えるでしょうか。',
 	'shape.answer': 'インターネットは、ネットワークのネットワークです。',
 	'shape.layout':
-		'いまはリンクだけが位置を決め、つながったネットワークほど近くに描かれます。距離はkmでも遅延でもありません。',
+		'いまはリンクだけが位置を決め、つながったネットワーク同士が近くに描かれます。距離はkmでも遅延でもありません。',
 	'shape.google':
-		'Googleが中心にあるのは、多くがつながるためで、トラフィックが通るためではありません。ほかに{count}が、同じかもっと中心寄りです。'
+		'Googleが密集した中心部にあるのは、多くがつながるためで、トラフィックが通るためではありません。ほかに{count}が、同じかもっと中心寄りです。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -94,7 +94,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'このデータで{shapeAsGoogle}のリンクは{shapeGoogleLinks}本ある。ピアへのリンクが{shapeGooglePeers}本、推定された顧客へのリンクが{shapeGoogleCustomers}本（うち{shapeGoogleOwnCustomers}本はGoogleのほかのネットワークへのもの）、アルゴリズムがそのプロバイダーと推定したネットワークへのリンクが{shapeGoogleProviders}本である。この最後のラベルは疑わしい。一部のIXでは、GoogleはそのIX自身のネットワークと、そこからトランジットを買っているかのように接続する（[Google](source:google-peering-options)）。また、プロバイダーとされたネットワークの1つは、ごく小さなネットワークである。ピアは{shapeGooglePeerCountries}か国に登録されている。'
+				p: 'このデータで{shapeAsGoogle}のリンクは{shapeGoogleLinks}本ある。ピアへのリンクが{shapeGooglePeers}本、推定された顧客へのリンクが{shapeGoogleCustomers}本（うち{shapeGoogleOwnCustomers}本はGoogleのほかのネットワークへのもの）、アルゴリズムがそのプロバイダーと推定したネットワークへのリンクが{shapeGoogleProviders}本である。この最後のラベルは疑わしい。一部のIXでは、GoogleはそのIX自身のネットワークと、そこからトランジットを買っているかのように接続する（[Google](source:google-peering-options)）。また、推定されたプロバイダー{shapeGoogleProviders}つのうち1つは、オランダに登録されたごく小さなネットワークである。ピアは{shapeGooglePeerCountries}か国に登録されている。'
 			},
 			{
 				p: '隣接ネットワークは、カスタマーコーンの大きい順に現れる。カスタマーコーンとは、あるネットワークの顧客を通じて到達できるネットワークの数で、そのネットワーク自身も含む。Google自身のコーンは{shapeGoogleCone}、このデータで最大のものは{shapeLargestCone}である。'
@@ -130,7 +130,7 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'リンクが1本しかない{shapeLeaves}のネットワークはいったん除き、残りの{shapeCore}を先に配置する。',
-					'最初の配置は、各ネットワークと{shapePivots}の基準ネットワークとの間を隔てるリンクの数から求める。',
+					'最初の配置は、各ネットワークが{shapePivots}の基準ネットワークからどれだけ離れているかで決める。離れ具合は、その間の最短経路に沿ったリンクの数（ASホップ数）で数える。',
 					'次に、力学モデルを{shapeLayoutSteps}ステップ計算する。つながったネットワーク同士は引き合い、すべてのネットワークは互いに反発する。このモデルは、密につながったグループを寄せ集める。',
 					'リンクが1本しかないネットワークは、それぞれ唯一の隣接ネットワークの近くに置く。',
 					'中心からの距離はすべてその平方根に置き換え、密集した中心が開いて見えるようにする。これは表示上の選択であり、データではない。',

@@ -291,9 +291,9 @@ test('plays by itself, pauses and goes on', async ({ page }) => {
 
 test('counts by the clock, not by frames', async ({ page }) => {
 	await open(page, '/?inspect&step=second');
-	// The counter comes with the second picture of the step.
+	// The counter is already visible when the row is complete.
 	await page.waitForFunction(() => window.hwc.state.settled);
-	await page.getByTestId('next').click();
+	await expect(page.getByTestId('counter')).toBeVisible();
 	const read = async () =>
 		Number((await page.getByTestId('counter').innerText()).match(/([\d,]+)\s*TB/)![1]!.replaceAll(',', ''));
 	await expect(page.getByTestId('counter')).toContainText('TB');

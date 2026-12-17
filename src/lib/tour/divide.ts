@@ -1,6 +1,6 @@
 /**
  * The last three parts of the tour, scene by scene, each scene a file of its own (see
- * `.work/part-08/ARCHITECTURE.md` and `docs/adding-a-sequence.md`):
+ * `docs/adding-a-sequence.md`):
  *
  * - Part 08, "The digital divide": who is online, how fast, at what price, and who is still offline.
  * - Part 09, "The shape of the Internet": the networks that make it up, and their addresses.

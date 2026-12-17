@@ -170,4 +170,4 @@ If the line of the Pacific Light Cable Network changed, run the steps at the end
 Only new and changed sections are calculated. Everything from the start takes about ten minutes on twelve cores.
 The maps in `data/raw/cache` are needed, see [docs/assets.md](../../docs/assets.md). Add `--out <folder>` for a trial
 that changes nothing on the site. Then look at `data/processed/cable-merge.json` (what was merged) and
-`cable-report.json` (what looks wrong).
+`cable-report.json` in that folder (what looks wrong).

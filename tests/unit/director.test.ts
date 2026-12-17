@@ -201,11 +201,13 @@ describe('the second part, step by step', () => {
 	});
 	it('takes the hundred drives off the blocks of the first part, without a break', () => {
 		const d = atRest('second');
+		const blocks = d.world.blocks;
+		expect(blocks).toBe(6);
 		d.machine.next();
 		d.advance(1 / 60);
 		expect(d.exhibit.opacity).toBe(1);
 		expect(apart(d.exhibit.field, show().act('matrix').from)).toBeLessThan(0.01);
-		expect(d.world.blocks).toBeGreaterThan(10);
+		expect(d.world.blocks).toBe(blocks);
 		expect(d.world.haze).toBeLessThan(0.01);
 	});
 	it('plays by itself from its first step to whatever comes after it', () => {

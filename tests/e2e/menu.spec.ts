@@ -1,9 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { en } from '#lib/i18n/locales/en/index.ts';
-import { ready } from '#lib/ui/menu.ts';
 import { go, open, openMenu, place, rest, state, untidy } from './helpers';
 
-/** The menu of free exploration (ui/Menu.svelte): the data to explore first, the places of the tour after them. */
+/** The menu of free exploration (ui/Menu.svelte): the data to explore first, then the tour part by part. */
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 const ui: Record<string, unknown> = en.ui;
@@ -12,8 +11,25 @@ const word = (key: string): string => {
 	if (typeof text !== 'string') throw new Error(`the catalog has no text "${key}"`);
 	return text;
 };
+/** The data to explore that can be chosen now, in their order (src/lib/ui/menu.ts). */
+const DATA = ['earth', 'countries', 'networks', 'users', 'plates'];
+/** The parts of the tour as the page has them: id, number and first step. */
+const partsOf = (page: Page) =>
+	page.evaluate(() =>
+		(window.hwc.director.machine.steps as unknown as readonly { chapter: string }[]).reduce<
+			{ id: string; n: number; start: number }[]
+		>(
+			(list, { chapter }, i) =>
+				list.at(-1)?.id === chapter ? list : [...list, { id: chapter, n: list.length + 1, start: i }],
+			[]
+		)
+	);
+const attributes = (list: Locator, name: string) =>
+	list.locator(`[${name}]`).evaluateAll((all, name) => all.map((e) => e.getAttribute(name)), name);
 
-test('the data come first, and the hard drive is among the places of the tour', async ({ page }) => {
+test('the data come first, then the tour part by part, with the hard drive in its first part', async ({
+	page
+}) => {
 	await open(page);
 	const button = page.getByTestId('menu');
 	const panel = page.getByTestId('menu-panel');
@@ -26,28 +42,31 @@ test('the data come first, and the hard drive is among the places of the tour', 
 	await expect(panel).toHaveRole('dialog');
 	await expect(panel).toHaveAccessibleName(word('menu.title'));
 
-	// Everything that can be chosen, in its order: the data, then the tour.
-	const order = await panel
-		.locator('[data-place]')
-		.evaluateAll((all) => all.map((e) => e.getAttribute('data-place')));
-	expect(order).toEqual(ready().map((entry) => entry.id));
-	const data = panel.getByRole('list', { name: word('menu.data') });
-	const tour = panel.getByRole('list', { name: word('menu.tour') });
-	const ids = (list: typeof data) =>
-		list.locator('[data-place]').evaluateAll((all) => all.map((e) => e.getAttribute('data-place')));
-	expect(await ids(data)).toEqual(
-		ready()
-			.filter((e) => e.group === 'data')
-			.map((e) => e.id)
-	);
-	expect(await ids(tour)).toEqual(['travel', 'ocean', 'remote', 'space', 'system', 'drive']);
-	expect(order.indexOf('earth')).toBe(0);
-	await expect(tour.getByRole('button', { name: word('explore.drive'), exact: true })).toBeVisible();
+	const data = panel.getByRole('list', { name: word('menu.data'), exact: true });
+	const tour = panel.getByRole('list', { name: word('menu.tour'), exact: true });
+	expect(await attributes(data, 'data-place')).toEqual(DATA);
+	expect((await attributes(data, 'data-place'))[0]).toBe('earth');
+	// Every part, in its order, says that it plays the tour from there.
+	const parts = await partsOf(page);
+	expect(parts.length).toBeGreaterThanOrEqual(10);
+	expect(await attributes(tour, 'data-part')).toEqual(parts.map((part) => part.id));
+	for (const { id, n } of parts)
+		await expect(tour.locator(`[data-part="${id}"]`)).toHaveAccessibleName(
+			word('tour.part')
+				.replace('{n}', String(n))
+				.replace('{title}', word(`chapter.${id}`))
+		);
+	// The hard drive and the Moon belong to the first part, not to the data.
+	const first = tour.getByRole('list', { name: word('chapter.scale'), exact: true });
+	await expect(first.getByRole('button', { name: word('explore.drive'), exact: true })).toBeVisible();
+	await expect(first.getByRole('button', { name: word('explore.system'), exact: true })).toBeVisible();
 	await expect(data.getByRole('button', { name: word('explore.drive'), exact: true })).toHaveCount(0);
-	await expect(tour.getByRole('button', { name: word('explore.system'), exact: true })).toBeVisible();
-	// The data first, above the tour.
-	const [first, second] = [(await data.boundingBox())!, (await tour.boundingBox())!];
-	expect(first.y + first.height).toBeLessThanOrEqual(second.y);
+	// The views of a topic stand under its part.
+	const ocean = tour.getByRole('list', { name: word('chapter.ocean'), exact: true });
+	await expect(ocean.getByRole('button', { name: word('view.longest'), exact: true })).toBeAttached();
+	// The data above the tour.
+	const [above, below] = [(await data.boundingBox())!, (await tour.boundingBox())!];
+	expect(above.y + above.height).toBeLessThanOrEqual(below.y);
 
 	// Each place of the data says what can be done there; the one the visitor is at is marked, and has the keyboard.
 	const earth = place(page, word('explore.earth'));
@@ -68,14 +87,14 @@ test('a choice goes there and closes the menu; Escape, the close button and a cl
 	await expect.poll(async () => (await state(page)).subject).toBe('system');
 	await expect(button).toBeFocused();
 	await expect(button).toHaveAttribute('aria-expanded', 'false');
-	await expect(place(page, word('explore.system'))).toHaveAttribute('aria-current', 'location');
+	await expect(place(page, { place: 'system' })).toHaveAttribute('aria-current', 'location');
 	await rest(page);
 	await go(page, word('explore.earth'));
 	await expect.poll(async () => (await state(page)).subject).toBe('earth');
 	await expect(place(page, word('explore.earth'))).toHaveAttribute('aria-current', 'location');
 	await rest(page);
 
-	// With the keyboard alone: open, move down, and Escape back to the button.
+	// With the keyboard alone: open, move down, to the end, and Escape back to the button.
 	await button.focus();
 	await page.keyboard.press('Enter');
 	await expect(panel).toBeVisible();
@@ -83,7 +102,7 @@ test('a choice goes there and closes the menu; Escape, the close button and a cl
 	await page.keyboard.press('ArrowDown');
 	await expect(panel.locator('[data-place]').nth(1)).toBeFocused();
 	await page.keyboard.press('End');
-	await expect(place(page, word('explore.drive'))).toBeFocused();
+	await expect(panel.locator(`[data-part="${(await partsOf(page)).at(-1)!.id}"]`)).toBeFocused();
 	await page.keyboard.press('Escape');
 	await expect(panel).toBeHidden();
 	await expect(button).toBeFocused();
@@ -97,9 +116,29 @@ test('a choice goes there and closes the menu; Escape, the close button and a cl
 	// A click beside it closes it, and reaches nothing behind it.
 	await openMenu(page);
 	const { width, height } = page.viewportSize()!;
-	await page.mouse.click(width * 0.4, height * 0.5);
+	await page.mouse.click(width * 0.3, height * 0.5);
 	await expect(panel).toBeHidden();
 	expect(await state(page)).toMatchObject({ subject: 'earth', cable: -1, mode: 'explore' });
+});
+
+test('a view of a part opens in Explore, and a part plays the tour from its beginning', async ({ page }) => {
+	await open(page);
+	await openMenu(page);
+	const view = page.getByTestId('menu-panel').locator('[data-view="longest"]');
+	await view.scrollIntoViewIfNeeded();
+	await view.click();
+	await expect.poll(async () => (await state(page)).view).toBe('longest');
+	expect(await state(page)).toMatchObject({ mode: 'explore', topic: 'ocean' });
+	await expect(view).toHaveAttribute('aria-current', 'location');
+	await rest(page);
+
+	await openMenu(page);
+	const part = page.getByTestId('menu-panel').locator('[data-part="remote"]');
+	await part.scrollIntoViewIfNeeded();
+	await part.click();
+	await expect.poll(async () => (await state(page)).mode).toBe('tour');
+	expect((await state(page)).index).toBe((await partsOf(page)).find((p) => p.id === 'remote')!.start);
+	await expect(page.getByTestId('menu')).toHaveCount(0);
 });
 
 test('the tour leaves the menu to Explore, where it stands beside the way back into the tour', async ({
@@ -132,7 +171,9 @@ for (const [width, height] of [
 			await rest(page);
 			expect(await untidy(page)).toEqual([]);
 			const button = (await page.getByTestId('menu').boundingBox())!;
-			const zoom = await page.getByRole('button', { name: word('explore.zoomIn') }).boundingBox();
+			// A phone has no zoom buttons: two fingers zoom there.
+			const zoomIn = page.getByRole('button', { name: word('explore.zoomIn') });
+			const zoom = (await zoomIn.count()) ? await zoomIn.boundingBox() : null;
 			await openMenu(page, width < 1000 ? 'tap' : 'click');
 			const panel = (await page.getByTestId('menu-panel').boundingBox())!;
 			expect(panel.x).toBeGreaterThanOrEqual(0);
@@ -150,11 +191,12 @@ for (const [width, height] of [
 				expect(panel.width).toBeGreaterThanOrEqual(width - 1);
 				expect(height - (panel.y + panel.height)).toBeLessThan(1);
 			}
-			// The last place can be reached, and a finger finds every one.
-			const last = place(page, word('explore.drive'));
+			// The last part can be reached, and a finger finds the data and the parts.
+			const end = (await partsOf(page)).at(-1)!.id;
+			const last = page.getByTestId('menu-panel').locator(`[data-part="${end}"]`);
 			await last.scrollIntoViewIfNeeded();
 			await expect(last).toBeInViewport({ ratio: 0.99 });
-			for (const entry of await page.getByTestId('menu-panel').locator('[data-place]').all())
+			for (const entry of await page.getByTestId('menu-panel').locator('.data button, [data-part]').all())
 				expect((await entry.boundingBox())!.height).toBeGreaterThanOrEqual(width <= 700 ? 44 : 34);
 		});
 	});

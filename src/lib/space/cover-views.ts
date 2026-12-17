@@ -132,7 +132,16 @@ export function linksTo(at: ArrayLike<number>, count: number, out: [Link, Link])
 export const LAPSE = { cover: 50, demand: 2 } as const;
 
 /** Seconds of the step `cover` at which each part begins; `end` is its length. */
-export const COVER = { pass: 0, fill: 9.4, out: 12.9, gaps: 17.2, grow: 19, closed: 29, end: 31.5 } as const;
+export const COVER = {
+	pass: 0,
+	fill: 9.4,
+	out: 12.9,
+	gaps: 17.2,
+	grow: 19,
+	seven: 24,
+	closed: 29,
+	end: 31.5
+} as const;
 /** Seconds of the step `demand`. */
 export const DEMAND = {
 	down: 0,
@@ -255,7 +264,9 @@ const spread = track([
 	[COVER.grow, counts.plane],
 	[COVER.grow + 1.7, counts.plane * 2],
 	[COVER.grow + 3, counts.plane * 3],
-	[COVER.grow + 4.6, counts.plane * 5],
+	// Pause on seven complete planes, where the model has a measured surface share.
+	[COVER.seven, counts.seven],
+	[COVER.seven + 1.8, counts.seven],
 	[COVER.closed - 0.4, counts.band]
 ]);
 

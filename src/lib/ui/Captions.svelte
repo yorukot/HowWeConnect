@@ -28,8 +28,8 @@
 		'stack.just': { row: 2 },
 		'multiply.by': { row: 1 },
 		'multiply.year': { row: 2 },
-		'second.figure': { row: 1, figure: 'large' },
-		'second.every': { row: 2 },
+		'second.every': { row: 1 },
+		'second.figure': { row: 2, figure: 'large', wide: true },
 		'sample.question': { row: 1 },
 		'sample.imagine': { row: 1 },
 		'sample.unit': { row: 2 },
@@ -109,36 +109,23 @@
 		'records.longest': { row: 1 },
 		'records.countries': { row: 1 },
 		'above.question': { row: 1 },
-		'aloft.crossing': { row: 1 },
-		'aloft.height': { row: 2 },
 		'aloft.online': { row: 1 },
-		'onboard.starts': { row: 1 },
-		'onboard.wifi': { row: 2 },
+		'onboard.wifi': { row: 1 },
 		'radome.antenna': { row: 1 },
 		'towers.some': { row: 1 },
 		'towers.phone': { row: 1 },
 		'towers.ocean': { row: 1 },
-		'relay.up': { row: 1 },
 		'relay.relays': { row: 1 },
 		'gateway.same': { row: 1 },
-		'distance.stream': { row: 1 },
-		'distance.message': { row: 2 },
-		'distance.why': { row: 3 },
+		'distance.why': { row: 1 },
 		'distance.low': { row: 1 },
 		'distance.high': { row: 2 },
 		'distance.matters': { row: 1 },
-		'distance.latency': { row: 1 },
-		'adrift.plane': { row: 1 },
-		'adrift.nowhere': { row: 2 },
+		'distance.latency': { row: 2 },
 		'adrift.coast': { row: 1 },
-		'adrift.connected': { row: 2 },
-		'mountains.fiber': { row: 1 },
-		'mountains.towers': { row: 2 },
-		'mountains.sky': { row: 3 },
+		'mountains.sky': { row: 1 },
 		'ice.even': { row: 1 },
-		'together.oceans': { row: 1 },
-		'together.clouds': { row: 2 },
-		'together.reach': { row: 3 },
+		'together.reach': { row: 1 },
 		'lookup.aircraft': { row: 1 },
 		'lookup.satellite': { row: 2 },
 		'lookup.many': { row: 1 },
@@ -149,11 +136,9 @@
 		'dots.connect': { row: 3 },
 		'heights.far': { row: 1 },
 		'heights.closer': { row: 1 },
-		'orbits.speed': { row: 1 },
-		'orbits.moving': { row: 1 },
-		'orbits.still': { row: 2 },
+		'orbits.coverage': { row: 1 },
+		'orbits.height': { row: 2 },
 		'cover.small': { row: 1 },
-		'cover.leaves': { row: 2 },
 		'cover.gaps': { row: 1 },
 		'cover.together': { row: 1 },
 		'demand.why': { row: 1 },
@@ -179,9 +164,7 @@
 		'both.count': { row: 1 },
 		'both.requests': { row: 1 },
 		'message.both': { row: 1 },
-		'offline.continents': { row: 1 },
-		'offline.oceans': { row: 2 },
-		'offline.sky': { row: 3 },
+		'offline.routes': { row: 1 },
 		'offline.question': { row: 1 },
 		// Part 08, one file for each scene in `layouts/`.
 		...DIVIDE_LAYOUT
@@ -255,7 +238,7 @@
 			{#each step.cues as cue (cue.key)}
 				{@const now = (cue.live && running[cue.key]) || cue}
 				<p
-					class={['line', cue.figure, cue.wrap && 'wrap']}
+					class={['line', cue.figure, cue.wrap && 'wrap', cue.wide && 'wide']}
 					class:on={step.index === status.index && shown.has(cue.key)}
 					data-caption
 					style:grid-row={cue.span ? `${cue.row} / span ${cue.span}` : cue.row}
@@ -356,6 +339,21 @@
 		text-wrap: balance;
 	}
 
+	/* In the narrow column beside the picture, scale longer figures and their units together. */
+	@media (aspect-ratio > 95/100) and (height > 480px) {
+		.wide {
+			font-size: clamp(21px, 2vw, 38px);
+		}
+		.wide.large .value {
+			font-size: 3.85em;
+		}
+		.wide.medium .value {
+			font-size: 1.75em;
+		}
+		.wide.title .value {
+			font-size: 2.3em;
+		}
+	}
 	@media (max-aspect-ratio: 95/100) {
 		.captions {
 			top: calc(var(--edge-t) + 66px);
@@ -364,16 +362,16 @@
 			max-width: 620px;
 		}
 		.line {
-			font-size: clamp(25px, 6.6vw, 42px);
+			font-size: clamp(21px, 6.6vw, 42px);
 		}
 		.large .value {
-			font-size: clamp(84px, 23vw, 168px);
+			font-size: clamp(72px, 23vw, 168px);
 		}
 		.medium .value {
-			font-size: clamp(42px, 11vw, 76px);
+			font-size: clamp(34px, 11vw, 76px);
 		}
 		.title .value {
-			font-size: clamp(50px, 13.5vw, 96px);
+			font-size: clamp(42px, 13.5vw, 96px);
 		}
 	}
 	@media (max-height: 480px) and (min-aspect-ratio: 95/100) {

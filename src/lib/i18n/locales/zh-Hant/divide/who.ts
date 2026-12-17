@@ -17,7 +17,6 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'who.question': '有多少人在上網？',
 	'who.online': '全人類有 {share} 使用網際網路，約 {count}人。',
 	'who.offline': '約 {count}人在過去三個月內沒有使用過。',
 	'who.past': '過去並非如此。',
@@ -27,7 +26,7 @@ export const cues: Catalog['narrative']['cues'] = {
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
-	who: '海纜從地球上淡去。前一部分的大點換成細得多的一層：每幾千人一個點，沿著河流與海岸密集，在沙漠中稀疏。接著大多數的點變成深色，代表使用網際網路的人，其餘的點變成較淺的灰色。非洲與南亞的部分地區仍是淺色。',
+	who: '海纜從地球上淡去。前一部分的大點換成細得多的一層，每個點是同一個國家的一群人，沿著河流與海岸密集，在沙漠中稀疏。接著大多數的點變成深色，代表使用網際網路的人，其餘的點變成較淺的灰色。非洲與南亞的部分地區仍是淺色。',
 	'who-history':
 		'角落的小年份往回走，回到幾乎沒有人上網的時代，同時地球向西轉動。點變少了，而且幾乎沒有深色的點：只有北美與歐洲零星幾個。接著年份向前推進到現在。深色的點從北美與歐洲擴散到東亞與拉丁美洲，之後又擴散到南亞與非洲。',
 	'who-today':
@@ -63,10 +62,10 @@ export const info: readonly InfoSection[] = [
 				p: '每個國家都從它最新公布的比例開始（[世界銀行](source:worldbank-internet-users)）。接著在 ITU 的六個地區內，各國比例一起調整，直到該地區符合 ITU 對 {whoNow} 年的估計，與太空那一部分相同。這些是我們的計算。它們只決定一個國家有多少點上網；我們從不把它們當作某個國家的數值。在地球上，不計台灣，有 {whoPointsOnline}人上網；ITU 的數字是 {whoOnlineCount}。'
 			},
 			{
-				p: '在一個國家內，每個人被抽為上網的機會都相同。實際上，城鎮上網的人（{whoUrban}）比鄉村地區（{whoRural}）多（[ITU, Facts and Figures 2026](source:itu-ff2026-internet-use)）。畫面沒有呈現這一點。'
+				p: '在一個國家內，每個人被抽為上網的機會都相同。實際上，城鎮上網的人比例（{whoUrban}）比鄉村地區（{whoRural}）高（[ITU, Facts and Figures 2026](source:itu-ff2026-internet-use)）。畫面沒有呈現這一點。'
 			},
 			{
-				p: '淺色的點屬於沒有數值的地方：沒有資料從不畫成沒有上網。西撒哈拉與一些小屬地都在其中。美屬薩摩亞、北馬利安納群島與土克斯及開科斯群島，自 {whoFirst} 年的一個零值之後就沒有數值；我們也把它們畫成沒有資料。'
+				p: '淺色的點屬於沒有數值的地方：沒有資料從不畫成沒有上網。西撒哈拉與一些小屬地都在其中。美屬薩摩亞、北馬利安納群島與土克斯及開科斯群島，只有一個數值，即 {whoFirst} 年的零，之後就沒有數值；我們也把它們畫成沒有資料。'
 			},
 			{
 				p: '台灣沒有可供我們轉載的 ITU 或世界銀行數值。它的點依照[數位發展部](source:moda-digital-access-2025)（MODA）的數位近用調查，CC0 1.0：{whoTaiwanYear} 年，12 歲以上的國民有 {whoTaiwan} 在過去三個月內使用過網際網路。這是全國調查，不是 ITU 的數值：它詢問的對象與方式都不同。台灣的點在調查年份（{whoTaiwanYears}；最新一次代表現在）使用它，其他年份則沒有資料。這裡任何世界或地區的數字都不包含台灣。'

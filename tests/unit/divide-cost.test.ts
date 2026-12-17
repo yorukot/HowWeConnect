@@ -5,7 +5,7 @@ import { costCueParams, costInfoParams, costNameParams, duration } from '#lib/di
 import { COST_LAYOUT } from '#lib/ui/layouts/divide-cost.ts';
 import { cueParams, infoParams, nameParams } from '#lib/ui/values.ts';
 import { MONEY_STILL } from '#lib/divide/money.ts';
-import { ACROSS, HOME, TEN, WORK } from '#lib/divide/money-layout.ts';
+import { BAR, barLength, barZ, targetX, WORK } from '#lib/divide/money-layout.ts';
 import { en } from '#lib/i18n/locales/en/index.ts';
 import { interpolate, Translator } from '#lib/i18n/translator.ts';
 import type { InfoBlock } from '#lib/i18n/types.ts';
@@ -13,8 +13,7 @@ import { COST, COST_TIMES } from '#lib/tour/divide-cost.ts';
 import { hub } from '#lib/tour/divide-common.ts';
 import { makeFrame } from '#lib/tour/frame.ts';
 import { SEQUENCE } from '#lib/tour/sequence.ts';
-import { EARTH_RADIUS } from '#lib/physics/facts.ts';
-import { geoToUnit } from '#lib/world/math.ts';
+import { fromFloor } from '#lib/stats/floor.ts';
 import { cameraPosition, type Pose } from '#lib/world/pose.ts';
 import { Vector3 } from 'three';
 
@@ -33,15 +32,22 @@ function csv(path: string): Record<string, string>[] {
 	for (let i = 0; i < text.length; i++) {
 		const c = text[i]!;
 		if (quoted) {
-			if (c === '"' && text[i + 1] === '"') ((field += '"'), i++);
-			else if (c === '"') quoted = false;
+			if (c === '"' && text[i + 1] === '"') {
+				field += '"';
+				i++;
+			} else if (c === '"') quoted = false;
 			else field += c;
 		} else if (c === '"') quoted = true;
-		else if (c === ',') (row.push(field), (field = ''));
-		else if (c === '\n') (row.push(field), rows.push(row), (row = []), (field = ''));
-		else if (c !== '\r') field += c;
+		else if (c === ',' || c === '\n') {
+			row.push(field);
+			field = '';
+			if (c === '\n') {
+				rows.push(row);
+				row = [];
+			}
+		} else if (c !== '\r') field += c;
 	}
-	if (field || row.length) (row.push(field), rows.push(row));
+	if (field || row.length) rows.push([...row, field]);
 	const [head, ...body] = rows;
 	return body.map((r) => Object.fromEntries(head!.map((h, k) => [h, r[k] ?? ''])));
 }
@@ -92,10 +98,12 @@ describe('the numbers of "How much does the Internet cost?"', () => {
 		expect(Number(fx.find((r) => r.currency === 'USD')!.usd10_in_local)).toBe(data.budget.usd);
 		expect(data.budget.rateDate).toBe(fx[0]!.date);
 	});
-	it('compare home connections only within one group of ITU', () => {
-		expect(new Set(HOME.map((h) => h.group)).size).toBe(1);
-		expect(HOME.every((h) => h.cap === null && h.tier)).toBe(true);
-		expect(HOME.length).toBeGreaterThanOrEqual(4);
+	it('keep fixed-line comparisons grouped by speed in the notes', () => {
+		const plans = data.home.filter((h) => h.cap === null);
+		expect(new Set(plans.map((h) => h.group)).size).toBe(2);
+		expect(plans.every((h) => h.tier)).toBe(true);
+		const notes = costInfoParams(t);
+		for (const h of data.home) expect(notes[`costHomeTable${h.iso3}`]).toBeTruthy();
 	});
 	it.skipIf(!existsSync(`${ITU}/itu-baskets.csv`))('take the home connections of ITU as they are', () => {
 		const table = csv(`${ITU}/itu-baskets.csv`).filter((r) => r.basket === 'fixed-broadband-5gb');
@@ -108,7 +116,7 @@ describe('the numbers of "How much does the Internet cost?"', () => {
 		const prices = csv(`${ITU}/itu-baskets.csv`).filter((r) => r.basket === 'mobile-data-5gb' && r.price_usd);
 		expect(prices.length).toBe(data.worldMedian.economies);
 	});
-	it('take the medians of ITU for the thousand blocks', () => {
+	it('take the medians of ITU for the monthly income comparison', () => {
 		const table = csv(`${AFFORD}/income-groups.csv`);
 		const names = ['High-income', 'Upper-middle-income', 'Lower-middle-income', 'Low-income'];
 		data.income.groups.forEach((g, i) => {
@@ -120,7 +128,7 @@ describe('the numbers of "How much does the Internet cost?"', () => {
 		});
 		expect(data.income.groups.map((g) => g.units)).toEqual([4, 12, 28, 80]);
 		for (const g of data.income.groups) expect(g.units).toBe(Math.round(g.pct * 10));
-		expect(data.income.target.units).toBe(ACROSS);
+		expect(data.income.target.pct).toBe(2);
 		expect(data.income.ratio.value).toBe(20);
 		expect(data.income.ratio.min).toBeLessThan(20);
 		expect(data.income.ratio.max).toBeGreaterThan(20);
@@ -209,10 +217,9 @@ describe('the steps of "How much does the Internet cost?"', () => {
 				expect(interpolate(en.ui[key] as string, names), mark.id).not.toMatch(/\{\w+\}|undefined|NaN/);
 				expect(mark.from).toBeLessThan(mark.to);
 			}
-		expect(names.costTenIND).toBe('2 GB a day · 90 days\n+ 20 GB once');
-		expect(names.costTenSGP).toBe('USD\u00a010: nothing\nUSD\u00a011.57: 500 GB');
-		expect(names.costGroupLow).toBe('8% · 80 blocks');
-		expect(names.costGroupHigh).toBe('0.4% · 4 blocks');
+		expect(names.costGroupLow).toBe('8%');
+		expect(names.costGroupHigh).toBe('0.4%');
+		expect(names.costTarget).toBe('2%');
 	});
 	it('fill every placeholder of the notes', () => {
 		const params = costInfoParams(t);
@@ -235,12 +242,13 @@ describe('the steps of "How much does the Internet cost?"', () => {
 			expect([section.id, ...anchors]).toContain(step.topic);
 		}
 	});
-	it('take the blocks of each group in turn, and keep the thousand', () => {
-		const { INCOME_AT, takenAt } = COST_TIMES;
-		data.income.groups.forEach((g, i) => expect(takenAt(INCOME_AT.groups[i]![1])).toBeCloseTo(g.units, 9));
-		const step = COST.find((s) => s.id === 'cost-income')!;
+	it('compares four independent percentages without a budget or fixed line detour', () => {
+		expect(ids).toEqual(['cost-income', 'cost-work']);
+		const step = COST[0]!;
+		expect(step.stops).toEqual([step.duration]);
 		const end = step.compose(step.duration, frames[0]!).divide!.money;
-		expect(end).toMatchObject({ field: 1, taken: 80, target: 1 });
+		expect(end).toMatchObject({ bars: 1, target: 1 });
+		expect(targetX).toBeCloseTo(BAR.left + barLength(data.income.target.pct));
 	});
 	it('wind every clock to its own time before the picture stops', () => {
 		const { WORK_AT, woundAt, windsTo } = COST_TIMES;
@@ -248,30 +256,6 @@ describe('the steps of "How much does the Internet cost?"', () => {
 		for (const w of WORK) expect(windsTo(w.minutes)).toBeLessThan(WORK_AT.stop);
 		// Minutes become hours slowly enough to be seen: the shortest takes more than a second.
 		expect(windsTo(WORK[0]!.minutes) - WORK_AT.from).toBeGreaterThan(1);
-	});
-	it('build each pile of as many cubes as gigabytes, a daily allowance by the day', () => {
-		for (const place of TEN) {
-			const { pile, gb } = place;
-			expect(pile.count, place.iso3).toBe(gb);
-			const spots = Array.from({ length: gb }, (_, i) => pile.at(i));
-			expect(new Set(spots.map((s) => s.join())).size).toBe(gb);
-			for (const [e, u, n] of spots) {
-				expect(Math.abs(e) + 0.5).toBeLessThanOrEqual(pile.half[0] + 1e-9);
-				expect(Math.abs(n) + 0.5).toBeLessThanOrEqual(pile.half[1] + 1e-9);
-				expect(u + 0.5).toBeLessThanOrEqual(pile.height + 1e-9);
-			}
-		}
-		// India's plan is 2 GB a day for 90 days and 20 GB once: 90 stacks of two, and a pile of 20 apart.
-		const india = TEN.find((p) => p.iso3 === 'IND')!;
-		const rule = data.ten.find((c) => c.iso3 === 'IND')!.headline!.daily!;
-		expect(rule).toEqual({ gb: 2, days: 90, once: 20 });
-		const stacks = new Set(
-			Array.from({ length: rule.gb * rule.days }, (_, i) => india.pile.at(i))
-				.filter(([, u]) => u < rule.gb)
-				.map(([e, , n]) => `${e},${n}`)
-		);
-		expect(stacks.size).toBe(rule.days);
-		expect(india.pile.height).toBe(Math.max(rule.gb, Math.ceil(rule.once / 9)));
 	});
 	it('count the economies of the world median as ITU\u2019s country sheet does', () => {
 		const m = data.worldMedian;
@@ -320,36 +304,25 @@ describe('the camera and layers of "How much does the Internet cost?"', () => {
 		}
 	);
 	it.each(frames.map((f) => [`${f.width}×${f.height}`, f] as const))(
-		'keep every name on the Earth on the side the camera sees while it stands, %s',
+		'project all four bars on a single linear scale, %s',
 		(_, frame) => {
-			const tall = frame.height > frame.width;
-			const [camera, point] = [new Vector3(), new Vector3()];
-			for (const step of COST)
-				for (const mark of step.marks ?? []) {
-					// Names for the other shape of window are not shown in this one.
-					if (mark.on && (mark.on === 'tall') !== tall) continue;
-					const { at } = mark;
-					if (typeof at === 'string' || !('lat' in at)) continue;
-					geoToUnit(at.lat, at.lon, point).multiplyScalar(EARTH_RADIUS + (at.up ?? 0));
-					// After the end of a step its last picture stays while the name does.
-					const until = Math.min(mark.to, step.duration);
-					for (let k = 0; k <= 40; k++) {
-						const time = mark.from + ((until - mark.from) * k) / 40;
-						cameraPosition(step.compose(time, frame).pose, camera);
-						expect(behindEarth(camera, point), `${step.id} ${mark.id} at ${time.toFixed(2)}`).toBe(false);
-					}
-				}
+			const income = COST[0]!;
+			const { pose } = income.compose(income.duration, frame);
+			const eye = cameraPosition(pose, new Vector3());
+			const inverse = pose.quat.clone().invert();
+			const project = (i: number, pct: number) => {
+				const p = fromFloor(BAR.left + barLength(pct), BAR.height, barZ(i, frame.portrait));
+				p.sub(eye).applyQuaternion(inverse);
+				return { x: p.x / -p.z, y: p.y / -p.z };
+			};
+			const origin = project(0, 0).x;
+			const scale = project(0, 1).x - origin;
+			expect(scale).toBeGreaterThan(0);
+			for (const [i, group] of data.income.groups.entries()) {
+				expect(project(i, 0).x).toBeCloseTo(origin, 7);
+				expect(project(i, group.pct).x - origin).toBeCloseTo(group.pct * scale, 7);
+				if (i) expect(project(i, 0).y).toBeLessThan(project(i - 1, 0).y);
+			}
 		}
 	);
 });
-
-/** True when the solid Earth stands between the camera and a point: the test of the view. */
-function behindEarth(camera: Vector3, point: Vector3): boolean {
-	const v = point.clone().sub(camera);
-	const a = v.lengthSq();
-	const b = camera.dot(v);
-	const c = camera.lengthSq() - EARTH_RADIUS * EARTH_RADIUS;
-	const disc = b * b - a * c;
-	if (disc <= 0 || b >= 0) return false;
-	return (-b - Math.sqrt(disc)) / a < 0.9999;
-}

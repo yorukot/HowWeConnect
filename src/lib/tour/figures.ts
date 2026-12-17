@@ -11,7 +11,16 @@ import type { UiKey } from '../i18n/types';
  * year, which is written without the separator of thousands.
  */
 export type FigureUnit =
-	'count' | 'percent' | 'kilometer' | 'millisecond' | 'second' | 'minute' | 'terabits' | 'megabits' | 'year';
+	| 'count'
+	| 'degree'
+	| 'percent'
+	| 'kilometer'
+	| 'millisecond'
+	| 'second'
+	| 'minute'
+	| 'terabits'
+	| 'megabits'
+	| 'year';
 
 export interface Figure {
 	label: UiKey;

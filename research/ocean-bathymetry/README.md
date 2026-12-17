@@ -1,6 +1,6 @@
 # Depths and terrain along the way of the cable
 
-Retrieved 2026-12-16. Source records: `data/sources/ocean-bathymetry.json`. Published depths used as a check:
+Retrieved 2026-12-16; the GEBCO Gazetteer on 2026-12-17. Source records: `data/sources/ocean-bathymetry.json`. Published depths used as a check:
 `data/raw/ocean-bathymetry/depths.json`.
 
 ## Result
@@ -61,7 +61,7 @@ published depth. ETOPO 2022 differs from them by 7 m in the middle case and 41 m
 which we compared GEBCO_2026, the difference is 6 m in the middle case and 31 m at most. No drill site is near the new
 deep place. The nearest one that we compared, Site 1177, lies 580 km away.
 
-**Between the two models**, from km 60 to km 1,500: 7 m in the middle case, below 55 m in 95 of 100 places.
+**Between the two models**, from km 60 to km 1,500: 7 m in the middle case, within 55.3 m in 95 of 100 places.
 
 **Where the depth is not measured.** GEBCO records the origin of each cell. From km 700 to the deep place 97
 percent of the course rests on direct measurements, but in the first 60 km off Taiwan only 9 percent. There the
@@ -99,8 +99,8 @@ California, where a real cable would be laid around.
 ## How the numbers are kept apart
 
 1. **True depth**: `depthAt(km)`, `firstAt(depth)`, `DEEP` in `src/lib/ocean/profile.ts`. Grid averaged over 1 km
-   (5 km beyond the deep place), stored as a line with 1,298 points. That line lies 4 m from the model in the middle
-   case, 15 m beyond the deep place.
+   up to 60 km beyond the deep place (km 1,180, where GEBCO_2026 ends) and over 5 km from there, stored as a line
+   with 1,298 points. That line lies 4 m from the model in the middle case, 15 m beyond km 1,180.
 2. **The way down**: `descent(t)`. The floor sinks to 2,113 m in the Okinawa Trough, rises over the Ryukyu Arc, and
    sinks into the trench, deeper than the deep place behind it. A camera that followed it would rise in between. The way
    therefore consists only of the stretches where the floor is deeper than anywhere before. Each depth it gives is the true one at the distance it gives.
@@ -110,7 +110,8 @@ California, where a real cable would be laid around.
    of the true one, held between 6° and 31°, so gentle slopes gain more than steep ones. Over the stretches that are
    shown this shortens the way 14 times on average; with those left out, 86 times.
 4. **The cut at the coast**: `src/lib/ocean/layout/section.json`, `cut`. One scale for everything, with a proposed
-   enlargement of heights of 6. The true proportion of width to height is 32 to 1.
+   enlargement of heights of 6. The true proportion of width to height is 33 to 1 (`trueProportion` 33.2: 54 km
+   across, 1,628 m from the highest to the lowest point).
 
 The beach of the drawing (slope 4.5 percent, land 5 m high) is chosen, not measured.
 

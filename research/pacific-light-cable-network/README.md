@@ -142,6 +142,8 @@ Text for the panel: "The exact length of the fiber between Toucheng and Californ
 
 These files were not changed.
 
+Update, December 17, 2026: the cable files have since been corrected. In `data/raw/cables/east-asia-pacific.json` and `data/processed/cables-merged.json`, the record has `lengthKm` 13177, `readyForService` "2020" and Toucheng with the precision "town". Its note gives the sum (11,806 km of main trunk, 693 km to Taiwan, 678 km to the Philippines), says that service to Taiwan began in 2020 and that 2022 is the year of the US license, and no longer says "licensed and lit". `.work/part-05/ARCHITECTURE.md` still names the course `pacific-light-cable-network-plcn`; the id in `src/lib/data/network.json` is still `pacific-light-cable-network`.
+
 ## Rejected
 
 - Wikipedia, English ("6 fiber pairs … 144Tbps for the entire cable system", "approximately 13000 kilometers") and Chinese ("planned"): state of the first project.

@@ -111,6 +111,8 @@ Do not use "Submarine cable cross-section.svg" as a model. It is an old general 
 
 **Coin: take the NT$10.** The story starts in Taipei. Put the size into the label, "coin, 26 mm (NT$10)". Draw a plain disc with a raised rim: no portrait, number or lettering. US law restricts objects that resemble coins of any country [usc-18-489]. We found no rule for pictures of coins in Taiwan.
 
+Update, December 17, 2026: the label on the site is "Coin, 26 mm" (`ocean.coin` in `src/lib/i18n/locales/en/ui.ts`), without "NT$10". The information panel names the coin instead: "The coin in the picture is as large as a Taiwanese 10-dollar coin", and adds "What is stamped on it is our own ornament." (`src/lib/i18n/locales/en/info.ts`).
+
 **"About as thick as a garden hose" is right** for this cable. The committee uses the same comparison for 17 to 21 mm [icpc-unep-2009-text].
 
 ## Sentences of the specification
@@ -120,6 +122,8 @@ Do not use "Submarine cable cross-section.svg" as a model. It is an old general 
 | 8.2.3 | "You might expect a cable carrying this much data to be enormous." | Keep |
 | 8.2.4 | "Some deep-sea cables are only about as thick as a garden hose." | Keep, with "some" |
 | 8.2.6 | "Outer protection", "Strength members", "Copper conductor", "Optical fibers" | Keep. On the way inward the order is protection, copper, strength members, fibers. The panel names the steel tube |
+
+Update, December 17, 2026: the sentences of 8.2.3 and 8.2.4 are on the site word for word (`descent.expect` and `descent.thin` in `src/lib/i18n/locales/en/narrative.ts`). The labels of 8.2.6 are not. The cut-open cable is labelled "Plastic / Keeps the water out", "Copper / Power for the amplifiers", "Steel wires / Strength", "Steel tube / Holds the fibers" and "Glass fibers / Carry the data" (`ocean.sheath`, `ocean.conductor`, `ocean.wires`, `ocean.tube`, `ocean.fibers` in `src/lib/i18n/locales/en/ui.ts`). The information panel lists polyethylene, copper tube, steel wires, steel tube with jelly, and optical fibers, from the outside inward.
 
 Steps 8.3.1 to 8.3.5 are in [Optical fiber](../optical-fiber/README.md#sentences-of-the-specification).
 

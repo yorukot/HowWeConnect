@@ -186,7 +186,7 @@ export const list = (page: Page) => views(page).locator('.lists button').allInne
 
 export async function visit(page: Page, chapter: string): Promise<void> {
 	await open(page);
-	await go(page, String(ui[`explore.${chapter}`]));
+	await go(page, { place: chapter });
 	await expect(views(page)).toBeVisible();
 	await rest(page);
 }
@@ -291,7 +291,8 @@ async function tappable(page: Page): Promise<void> {
 
 /** Defines the tests of one part. */
 export function tellsAndExplores({ chapter, doors: leads }: Part): void {
-	const PLACE = String(ui[`explore.${chapter}`]);
+	// The way into the topic in the menu, in any language.
+	const PLACE = { place: chapter };
 	// The tests may take long, but a button that is not there should not be waited for until their end.
 	test.use({ actionTimeout: 90_000 });
 
@@ -641,7 +642,7 @@ export function tellsAndExplores({ chapter, doors: leads }: Part): void {
 			test('the views find their texts in the catalogs and their place on the page', async ({ page }) => {
 				test.setTimeout(LONG);
 				await pseudo(page);
-				await go(page, accent(PLACE));
+				await go(page, PLACE);
 				await rest(page);
 				const found: Record<string, string[]> = {};
 				for (const name of await list(page)) {

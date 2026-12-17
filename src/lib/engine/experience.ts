@@ -693,6 +693,7 @@ export class Experience {
 		const drawn =
 			Math.max(presence, quiet) > 0.3 ||
 			layers.space.links.lanes > 0.05 ||
+			layers.divide.money.presence > 0.3 ||
 			layers.divide.addresses.presence > 0.3 ||
 			layers.divide.graph.presence > 0.3;
 		if (drawn || water.presence * water.cut > 0.05) live.metresPerPixel = 0;

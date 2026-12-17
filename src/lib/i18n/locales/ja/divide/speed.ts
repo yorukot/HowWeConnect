@@ -45,7 +45,7 @@ export const cues: Catalog['narrative']['cues'] = {
 	'speed.half': '平均が{median}を超える国は、テストが十分にある{count}か国の半数です。',
 	'speed.mobile': 'では、モバイルデータに切り替えるとどうなるでしょうか。',
 	'speed.faster':
-		'{of}か国中{count}か国で、モバイル回線でのテストのほうが、固定回線より平均で速くなりました。',
+		'{of}か国中{count}か国で、モバイル回線でのテストのほうが、Wi-⁠Fiか有線LANより平均で速くなりました。',
 	'speed.upload':
 		'送信は受信より遅くなります。中央値にあたる国では、アップロードの平均はダウンロードの{share}です。',
 	'speed.latency':

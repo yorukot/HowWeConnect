@@ -372,15 +372,11 @@ const aloft = step({
 	id: 'aloft',
 	enter: 1,
 	duration: BEATS.aloft.end,
-	hold: 1.2,
-	cues: [
-		{ id: 'aloft.crossing', from: 3.4, to: 7.6 },
-		{ id: 'aloft.height', from: 11, to: 15.4 },
-		{ id: 'aloft.online', from: 17.4 }
-	],
-	stops: [7.5, 15.3, BEATS.aloft.end],
+	hold: 0.8,
+	cues: [{ id: 'aloft.online', from: 2 }],
+	stops: [BEATS.aloft.beside, BEATS.aloft.end],
 	// It is a small cross for a long while, and the sentence speaks of it.
-	marks: [name('your-aircraft', 'first', 3.2, 8.4)],
+	marks: [name('your-aircraft', 'first', 2.1, 5.8)],
 	remote: (t) => ({ first: up(t, 1.4, 3) }),
 	air: (t) => ({ ...CALM_PLACE, natural: up(t, 0.4, 2) }),
 	ocean(t, { flown }) {
@@ -403,12 +399,9 @@ const onboard = step({
 	id: 'onboard',
 	enter: 0.8,
 	duration: BEATS.onboard.end,
-	hold: 1,
-	cues: [
-		{ id: 'onboard.starts', from: 2.2, to: 8.8 },
-		{ id: 'onboard.wifi', from: 5.4, to: 8.8 }
-	],
-	stops: [6.9, 13.7, 17.7, 19.2, BEATS.onboard.end],
+	hold: 0.8,
+	cues: [{ id: 'onboard.wifi', from: 3 }],
+	stops: [6.9, 16.6, BEATS.onboard.end],
 	marks: [
 		name('access-point', 'cabin:access-point', BEATS.onboard.access[0] - 0.4, BEATS.onboard.access[1] + 0.4),
 		name('server', 'cabin:network-server', BEATS.onboard.server[0] - 0.4, BEATS.onboard.server[1] + 0.7),
@@ -460,11 +453,11 @@ const radome = step({
 	id: 'radome',
 	enter: 0.8,
 	duration: BEATS.radome.end,
-	hold: 2,
-	cues: [{ id: 'radome.antenna', from: 0.6, to: 7.4 }],
-	stops: [7.3, 11.3, 17.2, BEATS.radome.end],
+	hold: 0.8,
+	cues: [{ id: 'radome.antenna', from: 0.5 }],
+	stops: [6.4, BEATS.radome.end],
 	marks: PARTS.map(([id, at, side], i) =>
-		name(id, at, 7.4 + 0.4 * i, i === 1 ? BEATS.radome.end : BEATS.radome.climb[0] + 0.4, { side })
+		name(id, at, 3.8 + 0.3 * i, i === 1 ? BEATS.radome.end : BEATS.radome.climb[0] + 0.4, { side })
 	),
 	remote(t) {
 		const { open, climb: rise } = BEATS.radome;
@@ -497,7 +490,7 @@ const towers = step({
 		{ id: 'towers.phone', from: 8.8, to: 13.4 },
 		{ id: 'towers.ocean', from: LOST + 2.2, to: undefined }
 	],
-	stops: [5.1, 12.3, 17, BEATS.towers.end],
+	stops: [5.1, 12.3, BEATS.towers.end],
 	marks: [
 		name('belly-antenna', 'cabin:antenna-ground', 4.2, 6.2),
 		name('air-mast', 'mast:0', 8.9, 12.5, { side: 'left' }),
@@ -561,16 +554,13 @@ const relay = step({
 	id: 'relay',
 	enter: 0.8,
 	duration: BEATS.relay.end,
-	hold: 1.2,
-	cues: [
-		{ id: 'relay.up', from: 5.8, to: 10.4 },
-		{ id: 'relay.relays', from: 21.4 }
-	],
-	stops: [10.3, 20, BEATS.relay.end],
+	hold: 0.8,
+	cues: [{ id: 'relay.relays', from: 5.8 }],
+	stops: [8.5, BEATS.relay.end],
 	marks: [
 		name('aircraft', 'overland', -1, 2.4),
 		name('last-tower', 'tower:2', -1, 0.8),
-		name('satellite', 'satellite:high', 21.6, 25, { side: 'right' }),
+		name('satellite', 'satellite:high', 17, BEATS.relay.end, { side: 'right' }),
 		// The sentence speaks of it, and far below it is in the picture.
 		name('ground-station', 'gateway:dish', BEATS.relay.end - 1.8, STAYS)
 	],
@@ -619,24 +609,18 @@ const overLand = along('land', [
 	[BEATS.gateway.land[1], 'fibre', 1]
 ]);
 
-/** The stations of the whole connection, and where a light that goes along it comes to each of them. */
+/** The stations of the whole connection as the camera pulls back. */
 const CHAIN = [
-	['your-aircraft', 'first', 0],
-	['satellite', 'satellite:high', 0.4],
-	['ground-station', 'gateway:dish', 0.8],
-	['server', 'server', 0.96]
+	['your-aircraft', 'first'],
+	['satellite', 'satellite:high'],
+	['ground-station', 'gateway:dish'],
+	['server', 'server']
 ] as const;
 /** On a tall screen the aircraft stands so close to the others that its name needs the room at its side. */
 const inChain = (id: (typeof CHAIN)[number][0], at: (typeof CHAIN)[number][1], from: number, to: number) =>
 	id === 'your-aircraft'
 		? [name(id, at, from, to, { on: 'wide' }), name(id, at, from, to, { on: 'tall', side: 'left' })]
 		: [name(id, at, from, to)];
-const alongChain = (k: number): RemoteSignal => {
-	const onLand = k > 0.8;
-	const [from, to] = onLand ? [0.8, 1] : [0, 0.8];
-	const glow = Math.min(1, 12 * (k - from), 12 * (to - k));
-	return { on: onLand ? 'land' : 'first', at: (k - from) / (to - from), glow, trail: 0 };
-};
 
 const gateway = step({
 	id: 'gateway',
@@ -644,15 +628,15 @@ const gateway = step({
 	duration: BEATS.gateway.end,
 	hold: 2,
 	cues: [{ id: 'gateway.same', from: 9.2, to: 16.4 }],
-	stops: [10, 15.1, 22.8, BEATS.gateway.end],
+	stops: [15.1, BEATS.gateway.end],
 	marks: [
 		name('ground-station', 'gateway:dish', -1, 2.6),
 		name('ground-station', 'gateway:dish', 8.4, 11.2, { side: 'right' }),
 		name('server', 'server', 13.4, 15.5),
-		...CHAIN.flatMap(([id, at, share]) => inChain(id, at, lerp(...BEATS.gateway.again, share) - 0.2, STAYS))
+		...CHAIN.flatMap(([id, at]) => inChain(id, at, BEATS.gateway.out[1] - 0.4, STAYS))
 	],
 	remote(t, frame, clocks) {
-		const { fly: way, land, answer, device, delivered, out, again: run } = BEATS.gateway;
+		const { fly: way, land, answer, device, delivered, out } = BEATS.gateway;
 		const k = Math.max(LEFT_SATELLITE / DOWN_LEG, FOLLOWED.gateway(t, frame));
 		// The answer takes the same way back, over land, over the satellite, and through the aircraft.
 		const overSky = answer[0] + 1.4;
@@ -660,30 +644,28 @@ const gateway = step({
 		// At the end the whole connection is there once more.
 		const again = up(t, out[0] + 1.6, out[1] - 0.8);
 		const back: RemoteSignal =
-			t < answer[0]
+			t < answer[0] || t > out[1] - 0.6
 				? NONE
-				: t > out[1] - 0.6
-					? alongChain(ramp(t, ...run))
-					: t < overSky
+				: t < overSky
+					? {
+							on: 'land',
+							at: 1 - easeInOut(ramp(t, answer[0], overSky)),
+							glow: Math.min(up(t, answer[0], answer[0] + 0.3), down(t, overSky - 0.3, overSky)),
+							trail: 0
+						}
+					: t < onBoard
 						? {
-								on: 'land',
-								at: 1 - easeInOut(ramp(t, answer[0], overSky)),
-								glow: Math.min(up(t, answer[0], answer[0] + 0.3), down(t, overSky - 0.3, overSky)),
+								on: 'first',
+								at: 1 - ramp(t, overSky, onBoard),
+								glow: Math.min(up(t, overSky, overSky + 0.3), down(t, onBoard - 0.3, onBoard)),
 								trail: 0
 							}
-						: t < onBoard
-							? {
-									on: 'first',
-									at: 1 - ramp(t, overSky, onBoard),
-									glow: Math.min(up(t, overSky, overSky + 0.3), down(t, onBoard - 0.3, onBoard)),
-									trail: 0
-								}
-							: {
-									on: 'cabin',
-									at: homeward(t),
-									glow: Math.min(up(t, onBoard, onBoard + 0.3), down(t, out[0] + 1, out[0] + 2)),
-									trail: 0
-								};
+						: {
+								on: 'cabin',
+								at: homeward(t),
+								glow: Math.min(up(t, onBoard, onBoard + 0.3), down(t, out[0] + 1, out[0] + 2)),
+								trail: 0
+							};
 		return {
 			first: 1,
 			high: 1,
@@ -729,21 +711,19 @@ const distance = step({
 	duration: BEATS.distance.end,
 	hold: 1.6,
 	cues: [
-		{ id: 'distance.stream', from: 0.8, to: 7.8 },
-		{ id: 'distance.message', from: 3, to: 7.8 },
-		{ id: 'distance.why', from: 6, to: 7.8 },
+		{ id: 'distance.why', from: 0.8, to: 7.8 },
 		{ id: 'distance.low', from: 8.4, to: 18.2 },
 		{ id: 'distance.high', from: 13.4, to: 18.2 },
-		{ id: 'distance.matters', from: 19.4, to: 24.6 },
-		{ id: 'distance.latency', from: 25.6 }
+		{ id: 'distance.matters', from: 19.4, to: BEATS.distance.dive[0] + 1 },
+		{ id: 'distance.latency', from: 24.6 }
 	],
 	// The race as it ends: both orbits, and the first answer over the high one.
 	// The race is over and its last answer is in, and nothing fades any more.
-	stops: [7.7, 12.4, 18.1, 24.5, RACE_OVER + 1.05, BEATS.distance.end],
+	stops: [7.7, 18.1, RACE_OVER + 1.05, BEATS.distance.end],
 	marks: [
 		...CHAIN.flatMap(([id, at]) => inChain(id, at, -1, 0.6)),
-		name('movie', 'second', 4.2, 12.8),
-		name('message', 'first', 4.6, BEATS.distance.dive[0]),
+		name('via-low', 'second', 4.2, 12.8),
+		name('via-high', 'first', 4.6, BEATS.distance.dive[0]),
 		name('height-low', 'height:low', BEATS.distance.orbits + 0.4, 12.6, { side: 'right' }),
 		name('height-high', 'height:high', 16.4, 21)
 	],
@@ -807,20 +787,15 @@ function clockOf(t: number, from: number, to: number): number {
 	return left < soft ? begun - (soft - left) ** 2 / (2 * soft) : begun;
 }
 
-/** Metres from the antenna of the ship to its satellite are the same within a few kilometres. */
+/** The bridge and the satellite terminal of a ship far from shore. */
 const adrift = step({
 	id: 'adrift',
 	enter: 0.8,
 	duration: BEATS.adrift.end,
-	hold: 1.4,
-	cues: [
-		{ id: 'adrift.plane', from: 1.6, to: 7.4 },
-		{ id: 'adrift.nowhere', from: 8.2, to: 14.2 },
-		{ id: 'adrift.coast', from: 17.8, to: 23.6 },
-		{ id: 'adrift.connected', from: 26.4 }
-	],
-	stops: [4.4, 12.9, 20.8, BEATS.adrift.end],
-	marks: [name('ship-terminal', 'ship:terminal', 23.8, 26.4)],
+	hold: 0.8,
+	cues: [{ id: 'adrift.coast', from: 6.6 }],
+	stops: [BEATS.adrift.ship, BEATS.adrift.end],
+	marks: [name('ship-terminal', 'ship:terminal', 15, BEATS.adrift.end + 1)],
 	remote(t, _, clocks) {
 		const { out, close, sink, signal, terminal, lift, end } = BEATS.adrift;
 		const gone = down(t, 0, 1);
@@ -863,72 +838,29 @@ const shipWay = along('ship', [
 	[BEATS.adrift.signal, 'terminal', 1]
 ]);
 
-/** The surroundings change while the satellite is behind the camera and the mountains still a map. */
-const MOUNTAIN_AIR = 9.4;
+/** Go straight from the ship to the cabin. Change the surroundings high above the map. */
+const MOUNTAIN_AIR = 4.6;
 
 const mountains = step({
 	id: 'mountains',
 	enter: 0.8,
 	duration: BEATS.mountains.end,
-	hold: 1.6,
-	cues: [
-		{ id: 'mountains.fiber', from: 14.4, to: 21 },
-		{ id: 'mountains.towers', from: 16.4, to: 21 },
-		{ id: 'mountains.sky', from: 18.4, to: 23 }
-	],
-	stops: [6.3, 17.8, 20.8, BEATS.mountains.end],
-	marks: [
-		name('satellite', 'satellite:high', 4.4, 7),
-		name('home', 'home', 9.6, 13),
-		name('home-terminal', 'home:terminal', 19.8, 21.6),
-		name('router', 'home:router', 24.6, STAYS)
-	],
-	remote(t, frame, clocks) {
-		const { rise, down: fall, terminal, house, inside, end } = BEATS.mountains;
-		const left = onCourse('ship', 'up', Math.max(90 / UP_LEG, FOLLOWED.mountains(t, frame)), clocks);
-		// The signal of the ship goes on from the satellite down to its own ground station.
-		const ahead =
-			t < rise[1] ? left : onCourse('ship', 'down', easeInOut(ramp(t, rise[1], fall[0] + 2.4)), clocks);
-		// That of the cabin comes down from a satellite of its own, with the camera.
-		const fallen = easeInOut(ramp(t, fall[0] + 1.6, fall[1] - 0.6));
-		const high = onCourse('home', 'up', 1, clocks);
-		const lit = up(t, terminal - 2.2, terminal - 1.4);
-		const beats = pulses(t, terminal - 2, 1.6);
-		const last = down(t, end - 0.9, end - 0.2);
+	hold: 1.2,
+	cues: [{ id: 'mountains.sky', from: 6 }],
+	stops: [BEATS.mountains.end],
+	marks: [name('home', 'home', 6.4, 9.2), name('home-terminal', 'home:terminal', 11.5, STAYS)],
+	remote(t, _, clocks) {
+		const gone = down(t, 0.6, 2);
+		const lit = up(t, 10.6, 11.8);
 		return {
-			ship: down(t, 3, 4.4),
-			high: Math.min(up(t, rise[0] + 1, rise[0] + 2), down(t, fall[0] + 2.4, fall[0] + 3.4)),
-			// How near one has to be to see more than the pictures of the land, the model knows itself.
-			home: up(t, fall[1] - 2, fall[1] - 1.5),
-			house: easeInOut(ramp(t, ...house)),
-			satellites: Math.min(up(t, fall[0] + 1.2, fall[0] + 2.2), down(t, fall[1], fall[1] + 1)),
-			marks: Math.min(up(t, fall[0] + 2.6, fall[0] + 3.4), down(t, fall[1] - 0.8, fall[1])),
-			// What was opened on the ship stays open until the ship is out of sight.
-			radome: down(t, 4.4, 5),
+			ship: down(t, 3, 4),
+			radome: down(t, 2.4, 3.4),
+			marks: Math.min(up(t, 6, 6.5), down(t, 8.4, 9.2)),
+			home: up(t, 7, 7.6),
 			signals: [
-				t < fall[1] - 1
-					? {
-							on: 'ship',
-							at: ahead,
-							glow: down(t, fall[0] + 1.6, fall[0] + 2.6),
-							trail: 0.7 * down(t, fall[0] + 1.8, fall[0] + 3)
-						}
-					: whole('home', lit),
-				t < terminal - 2.4
-					? {
-							on: 'home',
-							at: high * (1 - fallen),
-							from: high,
-							glow: Math.min(up(t, fall[0] + 1.4, fall[0] + 2.2), down(t, fall[1], fall[1] + 1)),
-							trail: 0.7 * Math.min(up(t, fall[0] + 1.4, fall[0] + 2.2), down(t, fall[1], fall[1] + 1))
-						}
-					: { on: 'home', at: skyward(beats.at), glow: beats.glow * last, trail: 0 },
-				{
-					on: 'house',
-					at: ramp(t, house[0] + 0.6, inside),
-					glow: up(t, house[0] + 0.4, house[0] + 0.9),
-					trail: 0.7 * up(t, house[0] + 0.4, house[0] + 0.9)
-				}
+				whole('home', lit),
+				NONE,
+				{ on: 'ship', at: onCourse('ship', 'up', 90 / UP_LEG, clocks), glow: gone, trail: 0.7 * gone }
 			]
 		};
 	},
@@ -942,11 +874,11 @@ const iceStep = step({
 	id: 'ice',
 	enter: 0.8,
 	duration: BEATS.ice.end,
-	hold: 2.4,
-	cues: [{ id: 'ice.even', from: 10.4 }],
-	stops: [11, BEATS.ice.end],
+	hold: 1.2,
+	cues: [{ id: 'ice.even', from: 5.6 }],
+	stops: [BEATS.ice.end],
 	marks: [
-		name('station', 'station', 6.2, 9.6),
+		name('station', 'station', 6.2, 8.5),
 		name('station-terminal', 'station:flat', BEATS.ice.antenna, STAYS)
 	],
 	remote(t) {
@@ -962,10 +894,10 @@ const iceStep = step({
 			station: up(t, 5.6, 6.2),
 			// The mark shows where it is until the model is large enough.
 			marks: Math.min(up(t, 5.4, 6.2), down(t, 8.8, 9.3)),
-			house: down(t, 1, 3),
+
 			signals:
 				t < ICE_AIR
-					? [whole('home', gone), NONE, { on: 'house', at: 1, glow: gone, trail: 0.7 * gone }]
+					? [whole('home', gone)]
 					: [
 							whole('station', lit),
 							{ on: 'station', at: skyward(beats.at), glow: beats.glow * last, trail: 0 }
@@ -979,13 +911,9 @@ const together = step({
 	id: 'together',
 	enter: 0.8,
 	duration: BEATS.together.end,
-	hold: 4,
-	cues: [
-		{ id: 'together.oceans', from: BEATS.together.cables },
-		{ id: 'together.clouds', from: 12 },
-		{ id: 'together.reach', from: 15 }
-	],
-	stops: [11.9, 14.9, BEATS.together.end],
+	hold: 1.2,
+	cues: [{ id: 'together.reach', from: 5.2 }],
+	stops: [BEATS.together.end],
 	marks: [
 		name('station', 'station', 3.8, STAYS),
 		name('home', 'home', 6, STAYS),
@@ -1022,11 +950,11 @@ const lookup = step({
 	id: 'lookup',
 	enter: 0.8,
 	duration: BEATS.lookup.end,
-	hold: 5,
+	hold: 1.6,
 	cues: [
 		{ id: 'lookup.aircraft', from: 4.8, to: 15.2 },
 		{ id: 'lookup.satellite', from: 8.4, to: 15.2 },
-		{ id: 'lookup.many', from: 23 }
+		{ id: 'lookup.many', from: 16.2 }
 	],
 	// Before and after the aircraft goes over to another satellite.
 	// Before and after another satellite takes over, both with the sentence about it.
@@ -1101,7 +1029,7 @@ export const ABOUT_REMOTE: Record<
 	gateway: { topic: 'remote-gateway', models: ['aircraft', 'aircabin', 'space'] },
 	distance: { topic: 'remote-delay', models: ['aircraft', 'aircabin', 'space'] },
 	adrift: { topic: 'remote-adrift', models: ['aircraft', 'aircabin', 'ship'] },
-	mountains: { topic: 'remote-mountains', models: ['ship', 'space', 'mountain'] },
+	mountains: { topic: 'remote-mountains', models: ['ship', 'mountain'] },
 	ice: { topic: 'remote-ice', models: ['mountain', 'ice'] },
 	together: { topic: 'remote-together', models: ['ice', 'space'], cables: true },
 	lookup: { topic: 'remote-lookup', models: ['aircraft', 'space'], cables: true }

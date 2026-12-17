@@ -7,8 +7,9 @@ which states how high geostationary satellites are. The example is not part of t
 ## How the tour is built
 
 - The tour is one list of steps, `SEQUENCE` in `src/lib/tour/sequence.ts`.
-- A chapter is a run of neighbouring steps with the same `chapter` id. `CHAPTERS` is derived
-  from `SEQUENCE`, and the bar at the bottom of the page is drawn from it.
+- A chapter is a run of neighboring steps with the same `chapter` id. `CHAPTERS` is derived
+  from `SEQUENCE`, and the bar at the bottom of the page is drawn from it. So is the list of parts in
+  the menu of Explore (`TOUR_PARTS` in `src/lib/ui/menu.ts`), with the views of a topic of the same id.
 - A step is a set of pure functions of its own local time. `compose(time, frame)` returns the
   camera (`pose`) and the state of the world (`world`) for any moment. It must return the same
   result for the same arguments, because the tour also runs backwards, pauses and jumps.
@@ -30,10 +31,18 @@ The type is `Step` in `src/lib/tour/step.ts`.
 | `packs`          | Asset packs it needs, names from `PACKS` in `stage.ts`. They load on first use, and the next step's packs in advance. |
 | `cues`           | Texts, each with the local time from which, and optionally to which, it is shown.                                    |
 | `stops`          | Local times at which a picture is finished; the last is `duration`. Next and Previous go from one to the next.       |
+| `flows`          | Optional. The step plays on through its stops and into the next step without waiting for Next.                      |
 | `subject(time)`  | What the visitor turns around after taking the camera, a `SubjectId`.                                                |
 | `readout`        | Optional live figures beside the scene.                                                                              |
 | `scene()`        | Optional choreography of the hundred drives, see [below](#scenes-with-the-hundred-drives).                           |
-| `compose(t, f)`  | Camera and world at local time `t` in a window of shape `f`.                                                         |
+| `marks`          | Optional names of things in the picture, and when they stand there. Their text is `<chapter>.<id>` in `ui.ts`.        |
+| `view(time)`     | Optional. The view of free exploration that is open when the tour is left at that moment.                            |
+| `compose(t, f)`  | Camera and world at local time `t` in a window of shape `f`, and the layers of `Layers` that the step uses.          |
+
+`id`, `enter`, `duration`, `hold`, `stops` and `flows` are the timing that `TourMachine` in
+`src/lib/tour/machine.ts` plays (`StepTiming`). Transitions are never stops. Autoplay is on for every
+visitor (`wantsAutoplay`, set in `src/lib/engine/experience.ts`): it plays through the stops and waits
+`hold` at the end of each step.
 
 ## Worked example
 
@@ -82,7 +91,7 @@ export const SKY: readonly Step[] = [
 			const fraction = 0.76 + (0.9 * ring - 0.76) * smoothstep(0.5, 4, time);
 			return {
 				pose: globePose(frame, 24, 108, fraction, frame.portrait ? 0 : 0.14, frame.portrait ? -0.12 : 0),
-				world: { ...REST, drivesOpacity: 0, sticksOpacity: 0, activity: 0.3, satellites: 1 }
+				world: { ...REST, drivesOpacity: 0, activity: 0.3, satellites: 1 }
 			};
 		}
 	}
@@ -108,8 +117,8 @@ Rules for `compose`:
 In `src/lib/tour/sequence.ts`, import `SKY` and add `...SKY` to `SEQUENCE` where the chapter belongs.
 
 Keep the steps of one chapter together. A chapter that starts twice appears twice in `CHAPTERS`, and
-the page then fails at run time with the Svelte error `each_key_duplicate`. Neither the type check nor
-the unit tests see it.
+the page then fails at run time with the Svelte error `each_key_duplicate`. `tests/unit/sequence.test.ts`
+catches it.
 
 ### 4. Write the texts
 
@@ -207,19 +216,21 @@ pnpm check && pnpm test && pnpm build && pnpm test:e2e
 | A placeholder that nobody fills                             | `tests/unit/i18n.test.ts`                                           |
 | A citation without a record                                 | `tests/unit/i18n.test.ts`, `pnpm data:validate`                     |
 | A camera that jumps, turns too fast or goes below ground    | `tests/unit/tour.test.ts`, in four window shapes                    |
+| A step id or a cue id used twice, a mark without a name     | `tests/unit/sequence.test.ts`                                       |
+| A chapter that starts twice in `SEQUENCE`                   | `tests/unit/sequence.test.ts`                                       |
 | Text that leaves the page, or a control below 44 px         | `tests/e2e/layout.spec.ts`                                          |
 | **A missing scene description**                             | Nothing. Check `scenes` in `narrative.ts` yourself.                 |
-| **A chapter that starts twice in `SEQUENCE`**               | Nothing. Open the page.                                             |
 
 ## Facts and sources
 
 The example uses a number that already exists. For a new one:
 
 1. Add the source to the matching file in `data/sources/`, with at least `id`, `title`,
-   `publisher`, `url`, `retrieved`, `license`, `redistributable` and `verifiedBy`. Record the
-   licence as the publisher states it.
-2. A new file there must be added to `SECTIONS` in `scripts/data/build_facts.py` and to the list
-   of names in `check_sources` in `scripts/validation/validate.py`.
+   `publisher`, `url`, `published`, `retrieved`, `license`, `redistributable` and `verifiedBy`.
+   Record the license as the publisher states it.
+2. A new file there must be added to `SECTIONS` in `scripts/data/build_facts.py`. Files named
+   `part08-*.json` are taken in without that. `scripts/validation/validate.py` reads every file in
+   the folder.
 3. Add the measurement to `MEASUREMENTS` in `scripts/data/build_facts.py`:
    `"orbit.geo": ("35786000", "m", "esa-types-of-orbits", "")`.
    Values that follow from others belong in `compute()`, with their formula in
@@ -283,6 +294,50 @@ Free exploration offers the tables of both chapters in one panel.
   for each row. `Tables.svelte` only lays this out.
 - The texts are in `ui.ts`: `table.*` for the panel, `mix.*` and `users.*` for the names of groups. Names
   of products and companies come from the data file.
+
+## Parts 08 and 09 and the ending
+
+The last three chapters are `divide` (Part 08, "The digital divide"), `networks` (Part 09, "The shape
+of the Internet") and `ending` ("The Internet is us"). `src/lib/tour/divide.ts` joins their scenes
+into `DIVIDE`, `NETWORKS` and `FINALE`:
+
+| Chapter    | Scenes, in order                     |
+| ---------- | ------------------------------------ |
+| `divide`   | `who`, `speed`, `cost`, `lastmile`   |
+| `networks` | `shape`, `addresses`                 |
+| `ending`   | `ending`                             |
+
+Each scene is written in files of its own, named after it, so that scenes can be changed side by side:
+
+| Part of the work                                    | Where                                                                  |
+| --------------------------------------------------- | ---------------------------------------------------------------------- |
+| Steps                                               | `src/lib/tour/divide-<scene>.ts`                                       |
+| English text: `ui`, `cues`, `scenes` and `info`     | `src/lib/i18n/locales/en/divide/<scene>.ts`, joined in `index.ts` there |
+| Rows of its cues in the text column                 | `src/lib/ui/layouts/divide-<scene>.ts`, joined in `index.ts` there     |
+| Unit tests                                          | `tests/unit/divide-<scene>.test.ts`                                    |
+
+What the scenes draw is split by drawing, not by scene. The layer `divide` of `Layers`
+(`src/lib/world/layers.ts`) has one part for each drawing: `humanity`, `atlas`, `downloads`, `money`,
+`graph`, `addresses` and `ending`. Each part keeps its state in `src/lib/divide/<part>.ts`, joined in
+`src/lib/divide/state.ts`. Each is drawn by `src/lib/engine/actors/divide-<part>.ts`, which
+`actors/divide.ts` loads the first time a step needs the pack `divide-<part>`. Nothing of them loads
+for the first view. The numbers that the texts say, each with the ids of its sources, are in
+`src/lib/data/divide-*.json`. Where those come from is in the
+[README](../README.md#the-data-of-parts-08-and-09).
+
+**How the scenes join.** `hub` in `src/lib/tour/divide-common.ts` is the picture between scenes: the
+Earth where Part 07 leaves it, without cables, and on it the people of the present as points, those
+online told apart from those offline. Each scene starts from it and comes back to it at its end, unless
+the scenes on both sides of a boundary agree on another picture there. Because every step starts from
+`hub` or passes it, `divide.ts` adds the pack `divide-humanity` to every step (`withPeople`).
+`tests/unit/divide-chain.test.ts` checks that the three chapters come in this order, and that each step
+begins exactly where the one before it ends, from the last picture of Part 07 on, in four window shapes.
+A new scene must do the same.
+
+**Sources.** `build_facts.py` puts every source that `src/lib/i18n/locales/en/divide/*.ts` or
+`src/lib/data/divide-*.json` names into `src/lib/data/sources.json` by itself. `scripts/data/cited.json`
+is not needed for them. Their records are in `data/sources/part08-*.json`, and `validate.py part08`
+checks them.
 
 ## New objects
 

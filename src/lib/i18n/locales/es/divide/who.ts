@@ -3,7 +3,7 @@ import type { InfoSection, Plural } from '../../../types';
 import type { cues as enCues, scenes as enScenes, ui as enUi } from '../../en/divide/who';
 
 export const ui = {
-	'who.figure.point.plain': 'Todas de un mismo país; aproximado, porque cada país difiere un poco.',
+	'who.figure.point.plain': 'Todas de un mismo país; aproximado, porque los países difieren un poco.',
 	'who.figure.point.note':
 		'Oscuro: usó internet en los últimos tres meses. Gris: no la usó. Claro: sin datos. Qué puntos de un país son oscuros se decide por sorteo.',
 	'who.figure.year': 'Año',
@@ -18,7 +18,6 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'who.question': '¿Cuántas personas usan internet?',
 	'who.online': 'El {share} de la humanidad usa internet: unos {count} de personas.',
 	'who.offline': 'Unos {count} no la han usado en los últimos tres meses.',
 	'who.past': 'No siempre fue así.',
@@ -28,7 +27,7 @@ export const cues = {
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
-	who: 'Los cables desaparecen del globo. Los puntos grandes de la parte anterior dejan paso a una capa mucho más fina: un punto por cada pocos miles de personas, densos a lo largo de ríos y costas, escasos en los desiertos. Luego la mayoría de los puntos se oscurecen, por las personas que usan internet, y los demás pasan a un gris más claro. Partes de África y de Asia meridional siguen claras.',
+	who: 'Los cables desaparecen del globo. Los puntos grandes de la parte anterior dejan paso a una capa mucho más fina, en la que cada punto es un grupo de personas de un mismo país: densa a lo largo de ríos y costas, escasa en los desiertos. Luego la mayoría de los puntos se oscurecen, por las personas que usan internet, y los demás pasan a un gris más claro. Partes de África y de Asia meridional siguen claras.',
 	'who-history':
 		'Un pequeño año en la esquina retrocede hasta la época en que casi nadie usaba internet, mientras el globo gira hacia el oeste. Hay menos puntos, y casi ninguno es oscuro: unos pocos en América del Norte y Europa. Luego los años avanzan hasta el presente. Los puntos oscuros se extienden desde América del Norte y Europa por Asia oriental y América Latina, y más tarde por Asia meridional y África.',
 	'who-today':
@@ -98,7 +97,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Algunas series se rompen. Los valores recientes de China cuentan a personas que usan aplicaciones como WeChat sin llamarlo internet; el último valor de la India procede de una encuesta a personas de 15 años o más. Las encuestas preguntan a personas de edades distintas en países distintos.'
+				p: 'Algunas series tienen rupturas. Los valores recientes de China cuentan a personas que usan aplicaciones como WeChat sin llamarlo internet; el último valor de la India procede de una encuesta a personas de 15 años o más. Las encuestas preguntan a personas de edades distintas en países distintos.'
 			},
 			{ h: 'Hoy', id: 'divide-who-today' },
 			{

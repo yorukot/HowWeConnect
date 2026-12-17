@@ -3,7 +3,7 @@ import { DIVIDE_UI } from './divide';
 
 /**
  * Interface text in Japanese. Sentences are in です・ます調, labels are noun phrases. Text of Part 08
- * is not here yet and falls back to English.
+ * is in `./divide`; keys not translated yet fall back to English.
  */
 export const ui: Catalog['ui'] = {
 	'site.title': 'How We Connect',
@@ -252,7 +252,7 @@ export const ui: Catalog['ui'] = {
 	'table.about.files': '{year}年7月、Cloudflareのネットワークでのあらゆる種類のファイルへのリクエスト',
 	'table.about.both': '{year}年、Cloudflareのネットワークでのリクエスト',
 	'table.about.crawlers':
-		'Cloudflareのネットワークでの AIクローラーによるリクエスト、{year}年7月までの12か月間',
+		'CloudflareのネットワークでのAIクローラーによるリクエスト、{year}年7月までの12か月間',
 	'table.amount.people': '{amount}人',
 	'table.amount.connections': '接続{amount}件',
 	'table.amount.sims': 'SIMカード{amount}枚',
@@ -355,7 +355,7 @@ export const ui: Catalog['ui'] = {
 	'ocean.pencil': '鉛筆',
 	'ocean.thickness': '深海ケーブル、17 mm',
 	'ocean.coin': '硬貨、26 mm',
-	'ocean.amplifier': '増幅器\n{amplifierFrom}～{amplifierTo} kmごとに1台',
+	'ocean.amplifier': '増幅器\n{amplifierFrom}〜{amplifierTo} kmごとに1台',
 	'ocean.sheath': 'プラスチック\n水を防ぐ',
 	'ocean.conductor': '銅\n増幅器への電力',
 	'ocean.wires': '鋼線\n強度',
@@ -498,9 +498,12 @@ export const ui: Catalog['ui'] = {
 	'figure.satellites': '軌道が公開されている運用中の衛星',
 	'figure.in-catalog': '{date}のカタログ',
 	'figure.height': '地上からの高さ',
-	'figure.orbit-time': 'ここでの1秒は',
-	'figure.orbit-time.note': '3つの軌道はすべて同じ時計で動いています。',
-	'figure.model': 'このモデルの衛星',
+	'space.visible-low': '低軌道 · {lowShare}',
+	'space.visible-medium': '中軌道 · {mediumShare}',
+	'space.visible-geostationary': '静止軌道 · {geoShare}',
+	'figure.visibility': '最低仰角',
+
+	'figure.model': 'モデルの衛星数',
 	'figure.model.note': '私たちの例、地上480 km',
 	'figure.users': 'アクティブな利用者',
 	'figure.each': '1人あたり',
@@ -526,7 +529,7 @@ export const ui: Catalog['ui'] = {
 	'network.leo.note': '{date}のカタログ。衛星は北緯・南緯52度で折り返します。極の上を通るものはありません。',
 	'network.qianfan.note': '{date}のカタログ。どの衛星もほぼ正確に極の上を通ります。',
 	'network.guowang.note':
-		'{date}のカタログ。2つのグループがあり、大きいほうは赤道から50度以内にとどまり、もう一方は極の近くで交差します。',
+		'{date}のカタログ。軌道は2つのグループに分かれます。大きいほうのグループの衛星は赤道から50度以内にとどまり、もう一方の衛星は極の近くを通ります。',
 	'figure.lasers': 'この衛星のレーザー',
 	'figure.lasers.note': 'SpaceXによれば、それぞれ最大で毎秒200ギガビット',
 	'figure.links': 'この例のリンク',
@@ -539,8 +542,8 @@ export const ui: Catalog['ui'] = {
 	'figure.by-starlink': 'この1,000件のうち',
 	'figure.by-starlink.note':
 		'IPv4でのリクエスト数で、バイト数ではありません。小さいものも大きいものもあります。',
-	'figure.covered': '衛星が見える地球表面の割合',
-	'figure.covered.note': '時間平均、地平線から25°以上の高さ',
+	'figure.covered': '地表の平均可視率',
+	'figure.covered.note': '仰角25°以上',
 	'figure.orbit.low': '低軌道',
 	'figure.orbit.high': '静止軌道',
 	'figure.race': '経過時間',
@@ -570,8 +573,8 @@ export const ui: Catalog['ui'] = {
 	'remote.last-tower': '最後の基地局',
 	'remote.aircraft': '航空機',
 	'remote.your-aircraft': 'あなたの飛行機',
-	'remote.movie': '映画を再生中',
-	'remote.message': 'メッセージを送信待ち',
+	'remote.via-low': '低軌道衛星経由',
+	'remote.via-high': '静止衛星経由',
 	'remote.satellite': '衛星',
 	'remote.ground-station': '地上局',
 	'remote.height-low': '480 km',

@@ -15,7 +15,7 @@ export const info7: readonly InfoSection[] = [
 			},
 			{ h: 'Las líneas' },
 			{
-				p: 'Solo una pequeña parte de las líneas sigue cartas publicadas, porque hay cartas abiertas para pocas aguas. Todo lo demás está calculado. Un programa busca un camino corto que evite la tierra y prefiera aguas profundas. Cada línea recibe además un pequeño cambio aleatorio, para que se puedan distinguir los cables de un mismo paso.'
+				p: 'Solo una pequeña parte de las líneas sigue cartas náuticas publicadas, porque hay cartas abiertas para pocas aguas. Todo lo demás está calculado. Un programa busca un camino corto que evite la tierra y prefiera aguas profundas. Cada línea recibe además un pequeño cambio aleatorio, para que se puedan distinguir los cables de un mismo paso.'
 			},
 			{
 				table: [
@@ -248,7 +248,7 @@ export const info7: readonly InfoSection[] = [
 			},
 			{ h: 'Líneas y amarres de los cables', id: 'cable-credits' },
 			{
-				p: 'La mayoría de las líneas las calculamos nosotros. Otras siguen cartas abiertas. Unimos, filtramos y simplificamos estas cartas, así que nuestras líneas no son oficiales ni aptas para la navegación. Ninguno de los editores respalda esta página. OpenStreetMap se nombra arriba. Los demás son:'
+				p: 'La mayoría de las líneas las calculamos nosotros. Otras siguen cartas náuticas abiertas. Unimos, filtramos y simplificamos estas cartas, así que nuestras líneas no son oficiales ni aptas para la navegación. Ninguno de los editores respalda esta página. OpenStreetMap se nombra arriba. Los demás son:'
 			},
 			{
 				list: [
@@ -281,7 +281,7 @@ export const info7: readonly InfoSection[] = [
 				p: 'Cada modelo 3D se hizo para esta página, la mayoría a partir de dimensiones publicadas. No llevan marcas de fabricantes. Casi todos muestran cosas genéricas o inventadas. La estación espacial y el satélite de navegación siguen modelos reales, y la playa y las montañas siguen un relieve real. Los nombres de productos solo se usan para citar medidas.'
 			},
 			{
-				p: 'Tipografías: Instrument Serif, Inter e IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte y Blender. Textos completos: [Licencias de software y tipografías](asset:licenses.txt).'
+				p: 'Tipografías: Frank Ruhl Libre, Inter e IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte y Blender. Textos completos: [Licencias de software y tipografías](asset:licenses.txt).'
 			},
 			{
 				p: 'Tipografías para el chino y el japonés: Noto Sans TC, Noto Serif TC, Noto Sans JP y Noto Serif JP, SIL Open Font License 1.1. Proceden del repositorio de Google Fonts en GitHub y se redujeron a las letras que usa aquí cada idioma.'

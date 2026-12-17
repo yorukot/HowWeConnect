@@ -22,7 +22,7 @@ export const ui = {
 	'addresses.figure.apple': 'Apple Inc., todos sus registros',
 	'addresses.figure.vn': 'Vietnam, todos los titulares',
 	'addresses.figure.four': 'Pakistán, Nigeria, Bangladés y Etiopía, todos los titulares',
-	'addresses.figure.amazon': 'Amazon, dos registros de titular',
+	'addresses.figure.amazon': 'Amazon, al menos (dos registros de titular)',
 	'addresses.figure.gb': 'Reino Unido, todos los titulares',
 	'addresses.figure.free': 'Aún libres en los registros',
 	'addresses.figure.private': 'Direcciones privadas, reutilizadas en todas las redes',
@@ -54,7 +54,7 @@ export const ui = {
 	'networks.addresses-out-arin': 'ARIN: reserva agotada, {addrOutArinYear}',
 	'networks.addresses-out-ripencc': 'RIPE NCC: última asignación, {addrOutRipenccOutYear}',
 	'networks.addresses-out-apnic': 'APNIC: racionamiento desde {addrOutApnicYear}',
-	'networks.addresses-out-lacnic': 'LACNIC: último bloque, {addrOutLacnicOutYear}',
+	'networks.addresses-out-lacnic': 'LACNIC: último bloque reservado, {addrOutLacnicOutYear}',
 	'networks.addresses-out-afrinic': 'AFRINIC: racionamiento desde {addrOutAfrinic1Year}',
 	'networks.illustrative-addresses-home': 'Una red doméstica,\ninventada para la imagen',
 	'networks.addresses-device-0': 'Router, 192.168.1.1',
@@ -84,7 +84,7 @@ export const cues = {
 		'De {addrHistoryFirst} a {addrHistoryLast}, la IANA repartió el espacio en bloques de {addrBlock}: primero a organizaciones individuales, luego a cinco registros regionales.',
 	'addresses.registries':
 		'Hoy los registros lo administran para sus regiones y lo registran a redes de allí. Registrado no significa usado.',
-	'addresses.uneven': 'Estas direcciones no se repartieron de forma equitativa.',
+	'addresses.uneven': 'Estas direcciones no se repartieron por igual.',
 	'addresses.us':
 		'Los titulares de Estados Unidos tienen el {addrUsShare} de todas las direcciones registradas: {addrUsPerPerson} por cada persona de allí, frente a {addrWorldPerPerson} por persona en el mundo.',
 	'addresses.dod':
@@ -98,7 +98,7 @@ export const cues = {
 		'Amazon tiene al menos {addrAmazonLarge}: más que todas las organizaciones del Reino Unido juntas.',
 	'addresses.out': '¿Qué pasa cuando se agotan las direcciones disponibles?',
 	'addresses.pools':
-		'La IANA entregó sus últimos bloques el {addrOutIana}. Luego los registros racionaron los suyos, desde el {addrOutFirst}; el último bloque del último salió el {addrOutLast}.',
+		'La IANA entregó sus últimos bloques el {addrOutIana}. Luego los registros racionaron los suyos, desde el {addrOutFirst}; el último registro reservó su último bloque el {addrOutLast}.',
 	'addresses.sharing': 'La red sigue funcionando porque las direcciones se comparten.',
 	'addresses.nat':
 		'Dentro de un hogar, los dispositivos toman direcciones privadas como estas, que cada hogar reutiliza. El router les permite a todos llegar a internet a través de una sola dirección pública.',
@@ -109,7 +109,7 @@ export const cues = {
 	'addresses.v6-64':
 		'Un {addrP64}, el bloque habitual para una sola red, contiene {addrV64Power} direcciones: {addrV64Spaces} veces todo IPv4.',
 	'addresses.v6-all': 'Todo IPv6: {addrV6Power}, o {addrV6Total} direcciones.',
-	'addresses.v6-handed': 'Hasta ahora, los registros han entregado el {addrV6Handed}.',
+	'addresses.v6-handed': 'Hasta ahora, los registros han entregado el {addrV6Handed} de ellas.',
 	'addresses.v6-imagine': 'La diferencia es difícil de imaginar.',
 	'addresses.transition': 'La transición sigue en curso.',
 	'addresses.capable':
@@ -128,7 +128,7 @@ export const scenes = {
 	holders:
 		'El único bloque de Apple destaca como un cuadrado. Los muchos bloques pequeños de Vietnam se iluminan, dispersos por el cuadrado, y junto al bloque de Apple se reúnen en un solo cuadrado del mismo número de direcciones, casi igual de grande. Luego lo mismo para Pakistán, Nigeria, Bangladés y Etiopía juntos: un cuadrado más pequeño. Luego los bloques de Amazon junto a los del Reino Unido.',
 	exhaustion:
-		'Se perfilan los cinco últimos bloques que entregó la IANA, uno para cada registro, con la fecha en que cada uno empezó a racionar o se agotó. Se iluminan las pocas direcciones que siguen libres. Luego se iluminan los rangos privados y la cámara se acerca a uno de ellos, hasta las direcciones individuales de una red doméstica: un router y tres dispositivos.',
+		'Se perfilan los cinco últimos bloques que entregó la IANA, uno para cada registro, con el año en que cada uno empezó a racionar o entregó sus últimas direcciones. Se iluminan las pocas direcciones que siguen libres. Luego se iluminan los rangos privados y la cámara se acerca a uno de ellos, hasta las direcciones individuales de una red doméstica: un router y tres dispositivos.',
 	ipv6: 'El cuadrado de todas las direcciones IPv4 se encoge en la esquina de un cuadrado mayor, un bloque de IPv6, y luego en otros cada vez mayores, hasta llegar a todo IPv6, donde un espacio IPv4 es demasiado pequeño para verse.',
 	'ipv6-adoption':
 		'La cámara vuelve a la Tierra, donde los países se colorean según la proporción de sus usuarios de internet que pueden usar IPv6: alta en Francia y la India, baja en gran parte de África. Luego los colores se desvanecen y vuelven a estar las personas del mundo.'

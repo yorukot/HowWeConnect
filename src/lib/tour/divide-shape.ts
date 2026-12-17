@@ -15,9 +15,8 @@
  * Begins and ends at `hub`. Numbers come from `data/divide-shape.json` (scripts/part-08/build_shape.py),
  * the drawing is `actors/divide-graph.ts`, the state `divide/graph.ts`.
  */
-import { Vector3 } from 'three';
 import shape from '../data/divide-shape.json';
-import { ANCHOR_LIFT, type Graph, GRAPH_SCALE, GRAPH_STILL } from '../divide/graph';
+import { ANCHOR_LIFT, type Graph, GRAPH_STILL } from '../divide/graph';
 import { GOOGLE_GRAPH_MARK, graphPose } from '../divide/graph-explore';
 import { NETWORK_MAP } from './network-explore';
 import { DIVIDE_STILL } from '../divide/state';
@@ -25,12 +24,11 @@ import type { UiKey } from '../i18n/types';
 import { over } from '../ocean/globe-views';
 import { EARTH_RADIUS } from '../physics/facts';
 import { roomBeside } from '../travel/camera';
-import { globeFrame } from '../world/layout';
-import { DEG, lerp, lookFrom } from '../world/math';
+import { DEG, lerp } from '../world/math';
 import { FOV_DEG, type Pose } from '../world/pose';
 import { hub } from './divide-common';
 import type { Figure, Measures } from './figures';
-import { type Frame, globeDistance } from './frame';
+import type { Frame } from './frame';
 import { down, ramp, travel, up } from './space-poses';
 import type { Mark, Step, Where } from './step';
 
@@ -45,7 +43,10 @@ const WITHIN_TWO = shape.figures.withinTwo.value;
 const [ONE, TEN, FIFTY] = shape.reveal.map((n) => n + 1) as [number, number, number, number];
 const NEIGHBOURS = RING + 1;
 
-const named = Object.fromEntries(shape.named.map((n) => [n.id, n])) as Record<string, (typeof shape.named)[number]>;
+const named = Object.fromEntries(shape.named.map((n) => [n.id, n])) as Record<
+	string,
+	(typeof shape.named)[number]
+>;
 
 // ── Places ──────────────────────────────────────────────────────────────────
 
@@ -125,7 +126,7 @@ const figures = (...list: readonly Figure[]): Measures => ({ figures: list });
 
 // ── 1: Google ───────────────────────────────────────────────────────────────
 
-const G = { arrive: 4.6, node: [2.2, 3.2], domain: 4.8, ring: [5.4, 6.4], asked: 8, inside: [8.6, 10], end: 12.5 } as const;
+const G = { arrive: 4.6, node: [2.2, 3.2], ring: [5.4, 6.4], asked: 9, inside: [9.6, 11], end: 15 } as const;
 
 // ── 2: Its neighbours ───────────────────────────────────────────────────────
 
@@ -168,11 +169,27 @@ function widerReveal(t: number): number {
 
 // ── 4: Without geography ────────────────────────────────────────────────────
 
-const T = { veil: [1, 4], morph: [1.8, 9.4], camera: [1.2, 10.4], web: [5, 10], answer: 8.8, settled: 12, google: [13, 14.4], end: 18 } as const;
+const T = {
+	veil: [1, 4],
+	morph: [1.8, 9.4],
+	camera: [1.2, 10.4],
+	web: [5, 10],
+	answer: 8.8,
+	settled: 12,
+	google: [13, 14.4],
+	end: 18
+} as const;
 
 // ── 5: Back ─────────────────────────────────────────────────────────────────
 
-const R = { web: [0, 2.2], morph: [0.6, 5.2], veil: [2.6, 6], away: [5.2, 7.2], people: [5.6, 7.6], end: 8 } as const;
+const R = {
+	web: [0, 2.2],
+	morph: [0.6, 5.2],
+	veil: [2.6, 6],
+	away: [5.2, 7.2],
+	people: [5.6, 7.6],
+	end: 8
+} as const;
 
 // ── Marks ───────────────────────────────────────────────────────────────────
 
@@ -236,7 +253,7 @@ export const SHAPE: readonly Step[] = [
 		duration: G.end,
 		hold: 2,
 		packs: PACKS,
-		stops: [G.domain, G.asked, G.end],
+		stops: [G.arrive, G.asked, G.end],
 		cues: [
 			{ id: 'shape.website', from: 0.3, to: G.asked + 0.5 },
 			{ id: 'shape.network', from: G.ring[0], to: G.asked + 0.5 },
@@ -282,7 +299,9 @@ export const SHAPE: readonly Step[] = [
 		subject: EARTH_SUBJECT,
 		measures(t) {
 			if (t < N.ten[0] - 0.3) return {};
-			return figures(counted('shape.figure.neighbors', neighboursReveal(t) - 1, 'shape.figure.neighbors.note'));
+			return figures(
+				counted('shape.figure.neighbors', neighboursReveal(t) - 1, 'shape.figure.neighbors.note')
+			);
 		},
 		compose(t, frame) {
 			const pose = travel(nearView(frame), earthView(frame), ramp(t, ...N.camera), [0.1, 0.8]);

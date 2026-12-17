@@ -64,7 +64,7 @@ export const info5: readonly InfoSection[] = [
 				p: '画面の基地局は架空である。1つの基地局が届く範囲は、ネットワークによって異なる。欧州の計画のための研究は{remoteCellFrom}〜{remoteCellTo} kmを想定している（[CEPT](source:ecc-report-233)）。画面の円はその典型値の{remoteTowerReach}を示し、接続はそこで終わることにした。地球の丸みだけを考えれば、この高度からは約{remoteTowerHorizon}まで届く（私たちの計算）。'
 			},
 			{
-				p: '外洋にはこのような基地局はない。島には基地局を置けるが、島どうしは遠く離れている。'
+				p: '外洋にはこのような基地局はない。島には基地局を置けるが、それらは互いに遠く離れている。'
 			},
 			{ h: '止まって見える衛星', id: 'remote-relay' },
 			{
@@ -202,7 +202,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'これらの距離は、2026年6月のカナダ政府のデータから計算した（[カナダ政府](source:ised-national-broadband-data)）。データが扱うのは人が住む地域だけで、この地点に電波がないことを証明するものではない。'
 			},
 			{
-				p: '空がよく見えるだけでは足りない。アンテナには、その場所をカバーするサービス、送信の許可、電力、そして契約も必要である（[カナダでの許可](source:ised-satellite-licences)）。あるアンテナのメーカーは、消費電力を{remotePowerFrom}〜{remotePowerTo}ワットとしている（[データシート](source:starlink-standard-spec)）。山小屋の太陽光パネルはそれを表している。冬には、2枚ではとても足りないだろう。'
+				p: '空がよく見えるだけでは足りない。アンテナには、その場所をカバーするサービス、送信の許可、電力、そして契約も必要である（[カナダでの許可](source:ised-satellite-licences)）。あるアンテナのメーカーは、消費電力を{remotePowerFrom}〜{remotePowerTo}ワットとしている（[データシート](source:starlink-standard-spec)）。山小屋の太陽光パネルはそれを表している。冬には、2枚ではおそらく足りない。'
 			},
 			{ h: '氷上の観測基地', id: 'remote-ice' },
 			{

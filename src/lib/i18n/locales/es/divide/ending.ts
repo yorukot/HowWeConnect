@@ -78,7 +78,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Es el promedio anual multiplicado por tu tiempo. No es una medición del tráfico mientras estabas aquí: el tráfico real cambia con la hora y el día. Las unidades son decimales, como en la primera parte: 1 TB son 10¹² bytes, 1 PB son 10¹⁵, 1 EB son 10¹⁸ y 1 ZB son 10²¹. La cantidad se redondea hacia abajo a tres cifras.'
+				p: 'Es el promedio anual multiplicado por tu tiempo. No es una medición del tráfico mientras estabas aquí: el tráfico real cambia con la hora y el día. Las unidades son decimales, como en la primera parte: 1 TB son 10¹² bytes, 1 PB son 10¹⁵, 1 EB son 10¹⁸ y 1 ZB son 10²¹. La cantidad se redondea hacia abajo, a tres cifras significativas como máximo.'
 			},
 			{ h: 'Los discos', id: 'divide-ending-drives' },
 			{

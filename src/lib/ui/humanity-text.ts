@@ -29,7 +29,6 @@ export function humanityCueParams(t: Translator, key: CueKey): { params: Params;
 		case 'who.online':
 			return { params: { share: f.percent(fig.online.share), count: large(t, fig.online.value, 2) } };
 		case 'who.offline':
-		case 'lastmile.question':
 			return { params: { count: large(t, fig.offline.value, 1) } };
 		case 'who.start':
 			return { params: { year: f.year(timeline.years[0]!) } };
@@ -43,19 +42,8 @@ export function humanityCueParams(t: Translator, key: CueKey): { params: Params;
 			};
 		case 'lastmile.within-count':
 			return { params: { count: large(t, fig.withinReach.value, 2) } };
-		case 'lastmile.price':
-			return {
-				params: {
-					amount: f.unit(fig.priceLowIncome.gigabytes, 'gigabyte'),
-					share: f.percent(fig.priceLowIncome.value)
-				}
-			};
 		case 'lastmile.phone':
 			return { params: { share: f.percent(fig.handsetPoorest.value) } };
-		case 'lastmile.power':
-			return { params: { count: large(t, fig.electricity.value, 3) } };
-		case 'lastmile.access':
-			return { params: { count: large(t, fig.disability.value, 2) } };
 		default:
 			return key.startsWith('who.') || key.startsWith('lastmile.') ? { params: {} } : null;
 	}

@@ -153,6 +153,8 @@ So the ring around Africa is not closed by sea. Do not draw it as one unbroken l
 
 The lists of codes are in `records.json`. The comparison covers the 587 records in `data/raw/cables` on the day of retrieval. That collection is still growing, so leave the number out of the text or count again.
 
+Update, December 17, 2026: `records.json` (`comparison.population`) still says 587, the count of 2026-12-16. The region files in `data/raw/cables` now hold 598 records: 596 systems in service and two sections of 2Africa with records of their own (the Red Sea section, planned, and Pearls, under construction). `data/raw/cables/ids.json` lists 593 systems. A recount over the 598 records, by the country named in each landing place and without planned landings, gives the same order: the 2Africa core 24 countries, ACE 18, AAE-1 18 with Hong Kong (17 by our rule).
+
 ## Rejected
 
 | Claim | Why |
@@ -179,12 +181,15 @@ The lists of codes are in `records.json`. The comparison covers the 587 records 
 - State after May 2026. We found no newer report on the Red Sea or on Pearls.
 - Comoros, Oman, Qatar and Kuwait: the landing is known only from the map of the consortium.
 - Republic of the Congo: the president "activated" the connection in February 2024 [land-cg], but a note in `data/raw/cables/africa-south-asia.json` says the country was not yet connected in January 2026.
+  Update, December 17, 2026: that note is no longer in the file. The note of the record "2Africa (core system)" now says only "Sources disagree on whether Pointe-Noire is in use", and Pointe-Noire is listed as a landing without a planned state.
 
 **For the cable data.** The record "2Africa (core system)" in `data/raw/cables/africa-south-asia.json` (not changed here):
 
 - `lengthKm` is 45,000, the length of the whole project, although the record holds the core only.
 - Libreville, Duba, Jeddah and Yanbu are listed as landings. The map of the consortium marks them as planned.
 - Comoros is left out. The same map marks it as completed.
+
+Update, December 17, 2026: the record has since been changed. `lengthKm` is null, and the 45,000 km are in `projectLengthKm`, with a note that they are the complete project with Pearls. Libreville stays on the core record with `"state": "planned"`. Duba, Jeddah and Yanbu, with Port Sudan, are now on a record of their own, "2Africa, Red Sea section" (`partOf` the core, status planned, from Djibouti City to Ras Ghareb, with these four landings marked planned). Comoros is now a landing, "Comoros (town not named), Comoros", drawn at the capital. Pearls also has its own record, "2Africa Pearls" (status under construction, Al Faw planned).
 
 ## Searches and limits
 

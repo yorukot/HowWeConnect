@@ -47,7 +47,7 @@ import type { World } from '../world/state';
 import type { Choice, Choices, Door, View } from './explore';
 import type { Figure, Measures } from './figures';
 import type { Frame } from './frame';
-import { MOMENT, NOTHING, OWNER_LIST, satellites, SPACE_WORLD } from './space';
+import { covered, MOMENT, NOTHING, OWNER_LIST, satellites, SPACE_WORLD } from './space';
 import { globeBeside } from './space-poses';
 import type { Room } from '../travel/camera';
 import { roomBesideLists } from './travel-explore';
@@ -268,17 +268,7 @@ const coverage: SpaceView = {
 	names: (choices) => (choices[COUNT.id] === BUILT.at(-1)!.count ? [EDGE] : []),
 	measures(_, choices): Measures {
 		const stage = BUILT.find(({ count }) => count === choices['lab-satellites']) ?? BUILT[1]!;
-		return {
-			figures: [
-				{
-					label: key('figure.covered'),
-					value: stage.globe * 100,
-					unit: 'percent' as 'count',
-					digits: stage.globe < 0.01 ? 1 : 0,
-					note: key('figure.covered.note')
-				}
-			]
-		};
+		return { figures: [{ ...covered(stage), note: key('figure.covered.note') }] };
 	},
 	compose: (frame, time, choices) => ({
 		pose: globeBeside(frame, { lat: 24, lon: EDGE.at.lon, size: 0.88, numbers: true }),

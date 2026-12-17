@@ -48,8 +48,8 @@ describe('Scene 01, who is online', () => {
 	});
 	it('takes the points of Part 07 away before its own are divided', () => {
 		const who = step('who');
-		const [first] = who.stops;
-		const at = who.compose(first!, frames[0]!);
+		expect(who.stops).toEqual([who.duration]);
+		const at = who.compose(WHO_TIMES.divideAt, frames[0]!);
 		expect(at.space!.people.presence).toBe(0);
 		expect(at.divide!.humanity.presence).toBe(1);
 		expect(at.divide!.humanity.divided).toBe(0);

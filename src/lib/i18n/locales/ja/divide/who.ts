@@ -18,7 +18,6 @@ export const ui: Catalog['ui'] = {
 
 // \u2060 (word joiner, invisible) keeps 約 with its number in one piece, where Chrome would break the line.
 export const cues: Catalog['narrative']['cues'] = {
-	'who.question': 'インターネットを使っている人は、何人いるのでしょうか。',
 	'who.online': '人類の{share}がインターネットを使っています。約\u2060{count}人です。',
 	'who.offline': '過去3か月に使っていない人は、約\u2060{count}人です。',
 	'who.past': '昔からこうだったわけではありません。',
@@ -28,7 +27,7 @@ export const cues: Catalog['narrative']['cues'] = {
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
-	who: '地球からケーブルが消えていく。前のパートの大きな点は、はるかに細かい層に置き換わる。数千人ごとに1つの点で、川沿いや海岸沿いには密に、砂漠にはまばらに並ぶ。やがて大半の点が、インターネットを使う人を表す濃い色に変わり、残りは明るい灰色になる。アフリカと南アジアの一部は明るいままである。',
+	who: '地球からケーブルが消えていく。前のパートの大きな点は、はるかに細かい層に置き換わる。点の1つ1つは1つの国の人々のまとまりで、川沿いや海岸沿いには密に、砂漠にはまばらに並ぶ。やがて大半の点が、インターネットを使う人を表す濃い色に変わり、残りは明るい灰色になる。アフリカと南アジアの一部は明るいままである。',
 	'who-history':
 		'隅の小さな年の表示が、ほとんど誰もインターネットを使っていなかった時代までさかのぼり、その間に地球は西へ回る。点は少なく、濃い点はほとんどない。北米とヨーロッパにわずかにあるだけである。それから年は現在へと進む。濃い点は北米とヨーロッパから東アジアとラテンアメリカへ、やがて南アジアとアフリカへ広がる。',
 	'who-today':
@@ -67,14 +66,14 @@ export const info: readonly InfoSection[] = [
 				p: '国の中では、誰もが同じ確率でオンラインに選ばれる。実際には、都市や町（{whoUrban}）では農村部（{whoRural}）より多くの人がオンラインである（[ITU, Facts and Figures 2026](source:itu-ff2026-internet-use)）。画面はこれを示していない。'
 			},
 			{
-				p: '淡い点は、値のない場所のものである。データがないことを、オフラインとして描くことはない。西サハラやいくつかの小さな地域がこれにあたる。米領サモア、北マリアナ諸島、タークス・カイコス諸島には、{whoFirst}年のゼロのあと値がない。これらもデータなしとして描く。'
+				p: '淡い点は、値のない場所のものである。データがないことを、オフラインとして描くことはない。西サハラやいくつかの小さな地域がこれにあたる。米領サモア、北マリアナ諸島、タークス・カイコス諸島には値が1つしかない。{whoFirst}年のゼロで、その後の値はない。これらもデータなしとして描く。'
 			},
 			{
 				p: '台湾には、私たちが転載できるITUや世界銀行の値がない。台湾の点は、[デジタル発展部](source:moda-digital-access-2025)（MODA）のデジタルアクセス調査（CC0 1.0）に従う。{whoTaiwanYear}年には、12歳以上の国民の{whoTaiwan}が過去3か月にインターネットを使った。これは国内調査であり、ITUの値ではない。別の人々に、別の方法で尋ねている。台湾の点は調査の年（{whoTaiwanYears}年。最新の調査が現在を表す）にこの値を使い、ほかの年はデータなしとなる。ここでは、台湾は世界や地域のどの数値にも含まれていない。'
 			},
 			{ h: '年を追って', id: 'divide-who-history' },
 			{
-				p: '{whoFirst}年から{whoLast}年までは、公表されている場合、各国にその年のオンラインの人の割合を使う。{whoWdiFrom}年以降は世界銀行のWorld Development Indicators（[世界銀行](source:worldbank-internet-users)）、それより前の年は同じ指標を[Our World in Data](source:owid-internet-share)から使う。いずれもCC BY 4.0である。元のデータはITUのものである。そのあと、時間軸は{whoNow}年へ直接進む。'
+				p: '{whoFirst}年から{whoLast}年までは、公表されている場合、各国にその年のオンラインの人の割合を使う。{whoWdiFrom}年以降は世界銀行のWorld Development Indicators（[世界銀行](source:worldbank-internet-users)）、それより前の年は同じ指標を[Our World in Data](source:owid-internet-share)（CC BY 4.0）から使う。元のデータはITUのものである。そのあと、時間軸は{whoNow}年へ直接進む。'
 			},
 			{
 				p: 'ある国の2つの公表値の間は、直線で補間する。利用はほぼすべての国で増えたが、一様にではないので、これらの値はなめらかな推測である。値のある人のうち100人に1人以上が補間された値を持つ年には、年の横に「{whoInterpolatedLabel}」と表示する。{whoInterpolatedYear}年には、その割合は{whoInterpolatedShare}である。ある国の最初の公表値より前と最後の公表値より後については、何も作り出さない。その国の点はデータなしとして描く。'
@@ -98,7 +97,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: '系列が途切れているものもある。中国の最近の値には、WeChatのようなアプリを使っていても、それをインターネットとは呼ばない人が含まれる。インドの最新の値は、15歳以上を対象とした調査による。調査の対象年齢は国によって異なる。'
+				p: '途中で不連続になる系列もある。中国の最近の値には、WeChatのようなアプリを使っていても、それをインターネットとは呼ばない人が含まれる。インドの最新の値は、15歳以上を対象とした調査による。調査の対象年齢は国によって異なる。'
 			},
 			{ h: '現在', id: 'divide-who-today' },
 			{
@@ -106,7 +105,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				table: [
-					['欧州', '{whoRegionEurope}'],
+					['ヨーロッパ', '{whoRegionEurope}'],
 					['独立国家共同体（CIS）', '{whoRegionCis}'],
 					['南北アメリカ', '{whoRegionAmericas}'],
 					['アジア太平洋', '{whoRegionAsiaPacific}'],

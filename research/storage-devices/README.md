@@ -78,11 +78,15 @@ Thread 6-32 UNC-2B. Maximum fastener penetration is 3.56 mm.
 
 | Hole | X | Y | Z |
 | --- | --- | --- | --- |
-| Side, rear | 28.50 ± 0.50 | 0 and 101.6 | 6.35 ± 0.25 |
+| Side, rear | 28.50 ± 0.51 | 0 and 101.6 | 6.35 ± 0.25 |
 | Side, middle | 70.11 | 0 and 101.6 | 6.35 |
 | Side, front | 130.10 | 0 and 101.6 | 6.35 |
-| Bottom, rear pair | 41.28 ± 0.50 | 3.18 and 98.43 | 0 |
+| Bottom, rear pair | 41.28 ± 0.51 | 3.18 and 98.43 | 0 |
 | Bottom, front pair | 85.73 | 3.18 and 98.43 | 0 |
+
+The two X tolerances are the Seagate manual's: 41.28 ± 0.51 mm, and
+1.122 ± 0.020 in (± 0.51 mm) for the side hole. SFF-8301 Rev. 1.9 gives
+± 0.50 mm for both (`data/sources/storage-devices.json`).
 
 That is six side holes and four bottom holes. Scaled: bore 2.7 mm, countersink
 4.1 mm (side) and 4.3 mm (bottom). Each bottom hole sits in a round boss that

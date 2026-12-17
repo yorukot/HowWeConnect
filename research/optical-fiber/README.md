@@ -1,6 +1,6 @@
 # Optical fiber: size, speed and light
 
-Checked on 2026-12-16. Values for scripts are in `data/raw/ocean/cable.json` under `fiber` and `light`, source records in `data/sources/ocean-cable.json`.
+Checked on 2026-12-16. Values for scripts are in `data/raw/ocean/cable.json` under `fiber` and `light`, source records in `data/sources/ocean-cable.json`, except `nist-speed-of-light` (`data/sources/connectivity-panel.json`) and `fcc-da-22-141` (`data/sources/ocean-pacific-light.json`).
 
 ## Result
 
@@ -16,11 +16,11 @@ A signal moves with the *group* index of the fiber, not with the refractive inde
 | | Index | Speed | 12,000 km | Source |
 |---|---|---|---|---|
 | Vacuum | 1 | 299,792 km/s | 40.0 ms | [nist-speed-of-light] |
-| Submarine fiber, data sheet, 1550 nm | group index 1.465 | **204,637 km/s** | **58.6 ms** | [lightera-scuba-125] |
-| Pure silica glass, 1550 nm | group index 1.4626 | 204,973 km/s | 58.5 ms | [malitson-1965], our calculation |
+| Submarine fiber, data sheet, 1550 nm | group index 1.465 | **204,636 km/s** | **58.6 ms** | [lightera-scuba-125] |
+| Pure silica glass, 1550 nm | group index 1.4626 | 204,972 km/s | 58.5 ms | [malitson-1965], our calculation |
 | Figure on screen | 1.499 | 200,000 km/s | 60 ms | our rounding |
 
-Calculation: 299,792.458 km/s divided by 1.465. The rounded figure is 2.3 percent too low. There and back: 117 ms, or 120 ms with the rounded speed.
+Calculation: 299,792.458 km/s divided by 1.465 is 204,636.49 km/s, so 204,636 (as `speed` in `data/raw/ocean/cable.json`); divided by 1.4626 it is 204,972.28 km/s. The rounded figure is 2.3 percent too low. There and back: 117 ms, or 120 ms with the rounded speed.
 
 The refractive index of silica at 1550 nm is 1.444. Using it for the speed would give 207,600 km/s, which is wrong for a signal.
 

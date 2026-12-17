@@ -10,6 +10,7 @@ export const ui = {
 	'networks.shape-domain': 'google.com',
 	'networks.shape-google': 'Google · {shapeAsGoogle}',
 	'networks.shape-google-graph': 'Google · {shapeAsGoogle}',
+	'networks.shape-google-below': 'Google · {shapeAsGoogle}',
 	'networks.shape-lumen': 'Lumen · {shapeAsLumen}',
 	'networks.shape-arelion': 'Arelion · {shapeAsArelion}',
 	'networks.shape-sparkle': 'Sparkle · {shapeAsSparkle}',
@@ -21,11 +22,10 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'shape.website': 'Seguramente conoces Google como un sitio web.',
-	'shape.network': 'Google también opera redes propias. La principal es {as}.',
-	'shape.as': 'Una red que fija sus propias reglas de enrutamiento se llama sistema autónomo.',
-	'shape.many':
-		'Internet está formada por unos {count} de ellos, operados de forma independiente. Intercambian rutas y tráfico.',
+	'shape.website': 'Abres google.com. Tu petición sale por la red de tu proveedor.',
+	'shape.network': 'Google también gestiona redes. La principal es {as}.',
+	'shape.as': 'Una red que elige sus propias rutas se llama sistema autónomo.',
+	'shape.many': 'Unos {count} de estos sistemas intercambian rutas para conectar internet.',
 	'shape.link': 'Un enlace: las dos redes intercambian rutas directamente.',
 	'shape.anchor': 'Cada red está en el país donde está registrada, no donde están sus equipos.',
 	'shape.neighbors': {
@@ -50,7 +50,7 @@ export const cues = {
 	'shape.question': '¿Cómo sería internet sin geografía?',
 	'shape.answer': 'Internet es una red de redes.',
 	'shape.layout':
-		'Ahora solo los enlaces deciden dónde está una red: las redes enlazadas se dibujan juntas. La distancia no son kilómetros ni retardo.',
+		'Ahora solo los enlaces deciden dónde está una red: las redes enlazadas se dibujan cerca unas de otras. La distancia no son kilómetros ni retardo.',
 	'shape.google':
 		'La red de Google está en el centro denso porque muchas redes de allí se enlazan con ella, no porque el tráfico pase por ella. Otras {count} están igual de cerca del centro o más.'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
@@ -99,7 +99,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: '{shapeAsGoogle} tiene {shapeGoogleLinks} enlaces en estos datos: {shapeGooglePeers} con pares, {shapeGoogleCustomers} con clientes deducidos, de los cuales {shapeGoogleOwnCustomers} son otras redes de Google, y {shapeGoogleProviders} con redes que el algoritmo deduce que son sus proveedores. Esta última etiqueta es dudosa: en algunos puntos de intercambio, Google se encuentra con la red propia del punto de intercambio como si le comprara tránsito [Google](source:google-peering-options), y una de ellas es una red muy pequeña. Sus pares están registrados en {shapeGooglePeerCountries} países.'
+				p: '{shapeAsGoogle} tiene {shapeGoogleLinks} enlaces en estos datos: {shapeGooglePeers} con pares, {shapeGoogleCustomers} con clientes deducidos, de los cuales {shapeGoogleOwnCustomers} son otras redes de Google, y {shapeGoogleProviders} con redes que el algoritmo deduce que son sus proveedores. Esta última etiqueta es dudosa: en algunos puntos de intercambio, Google se encuentra con la red propia del punto de intercambio como si le comprara tránsito [Google](source:google-peering-options), y uno de los {shapeGoogleProviders} proveedores deducidos es una red muy pequeña registrada en los Países Bajos. Sus pares están registrados en {shapeGooglePeerCountries} países.'
 			},
 			{
 				p: 'Los vecinos aparecen por orden de su cono de clientes, el mayor primero: el número de redes a las que se puede llegar a través de los clientes de una red, incluida ella misma. El cono propio de Google es {shapeGoogleCone}; el mayor de los datos es {shapeLargestCone}.'
@@ -135,7 +135,7 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'Las {shapeLeaves} redes con un solo enlace se apartan; las otras {shapeCore} se colocan primero.',
-					'Una primera colocación sale del número de enlaces entre cada red y {shapePivots} redes de referencia.',
+					'Una primera colocación sale de la distancia de cada red a {shapePivots} redes de referencia, contada en enlaces a lo largo del camino más corto entre ellas (saltos de AS).',
 					'Después, {shapeLayoutSteps} pasos de un modelo de fuerzas: las redes enlazadas se atraen, todas las redes se repelen. Este modelo reúne los grupos densamente enlazados.',
 					'Cada red con un solo enlace se coloca cerca de su único vecino.',
 					'Cada distancia al centro se sustituye por su raíz cuadrada, para que el centro denso se abra. Es una decisión de presentación, no un dato.',
@@ -155,7 +155,7 @@ export const info: readonly InfoSection[] = [
 					'Los datos muestran lo que los colectores públicos vieron en {shapeDays} días. Faltan los enlaces privados, los enlaces dentro de una misma empresa y la mayoría de los enlaces entre pares del borde.',
 					'Los tipos de relación son deducciones, y algunos son erróneos.',
 					'Los anclajes en el globo son ilustrativos. El registro no es la ubicación.',
-					'La disposición es una de muchas posibles. Su forma depende del método, aunque en todas las redes enlazadas acaban cerca unas de otras.',
+					'La disposición es una de muchas posibles. Su forma depende del método, aunque en todas ellas las redes enlazadas acaban cerca unas de otras.',
 					'El registro dice quién es titular de un número, no quién opera la red ni qué pasa por ella.'
 				]
 			},

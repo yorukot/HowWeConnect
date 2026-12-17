@@ -33,6 +33,10 @@ export function footprintAngle(altitude: number, limit = LIMIT): number {
 	return Math.acos((EARTH_RADIUS / (EARTH_RADIUS + altitude)) * Math.cos(e)) - e;
 }
 
+/** Fraction of Earth's surface in the spherical cap visible to one satellite. */
+export const footprintShare = (altitude: number, limit = LIMIT): number =>
+	(1 - Math.cos(footprintAngle(altitude, limit))) / 2;
+
 /** Elevation in degrees of a satellite that stands above a point this far away (angle at the middle). */
 export function elevationAt(altitude: number, angle: number): number {
 	const ratio = EARTH_RADIUS / (EARTH_RADIUS + altitude);

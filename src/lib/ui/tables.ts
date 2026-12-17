@@ -173,7 +173,7 @@ const SOURCE = {
 	crawlers: 'crawler-purpose'
 } as const satisfies Record<UsersTable, keyof typeof usage.distributions>;
 
-const FAMILIES: readonly { readonly id: string; readonly members: readonly UsersLook['by'][] }[] = [
+export const FAMILIES: readonly { readonly id: string; readonly members: readonly UsersLook['by'][] }[] = [
 	{ id: 'people', members: ['people'] },
 	{ id: 'connections', members: ['connections', 'sims', 'data'] },
 	{ id: 'requests', members: ['pages', 'files', 'both'] },

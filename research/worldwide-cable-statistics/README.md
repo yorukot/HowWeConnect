@@ -37,6 +37,8 @@ About our own lines:
 
 > The map shows 571 cable systems that we collected from open sources. Our lines add up to about four fifths of the length reported for all cables in service. Some cables are missing, and our lines are shorter than the real cables. The loops around the Earth show the published total, not the lines on the map.
 
+Update, December 17, 2026: the 571 is from the trial build below. The site's text (`src/lib/i18n/locales/en/info.ts`) fills in the numbers from `src/lib/data/cable-facts.json` through `scripts/data/build_ocean.py` (`map-systems`, `map-length`, `map-share` in `src/lib/data/ocean.json`): 593 systems, 1,287,608 km of line, 81.7 percent of SubTel Forum's length.
+
 ## All counts
 
 Read the column "Counts". Numbers with different scopes must not be added or compared.
@@ -130,6 +132,8 @@ State: trial build of 2026-12-16, 23:23, from `data/raw/cables/`. The collection
 - **Our lines are shorter than the cables.** 347 of our systems have a published length, together 1,180,613 km. We draw 1,040,112 km for them, 88 percent. Computed courses have no slack and fewer bends, and some published lengths include sections that we do not draw. For 2Africa, for example, 45,000 km are published and 31,243 km drawn, partly because its Pearls section is not in service.
 - With published lengths where they exist, our systems have about 1,424,681 km, 90 percent of SubTel Forum's total. So the gap is partly missing cables and partly shorter lines. This is an estimate, not a number for the site.
 - **The loops.** Our lines alone give 32 trips, the published total more than 37. The animation must use the published total, and the panel must say so.
+
+Update, December 17, 2026: the numbers above are from the trial build. Recomputed from `src/lib/data/cables.json` as `coverage()` in `scripts/part-05/loops.py` does it: 593 systems, all in service, 1,287,613.6 km drawn, 32.1 trips, 81.7 percent of SubTel Forum's 1,575,319 km and at most 85.8 percent of TeleGeography's 1,500,000 km. 365 systems have a published length, together 1,143,656 km; we draw 1,012,417.8 km of them, 88.5 percent. 148 systems are drawn with less than 50 km. With published lengths where they exist, 1,418,852 km, 90 percent of SubTel Forum's total. The record "2Africa (core system)" now has no published length (`lengthKm` null, the 45,000 km are in `projectLengthKm`) and 30,625 km drawn, so it is not among the 365; Pearls and the Red Sea section are not drawn. So do not write "593 of 607" either. The site takes its numbers from `src/lib/data/cable-facts.json` (593 systems, 1,287,608 km). `coverage` in `data/raw/ocean/statistics.json` (written 2026-12-17T00:50) has the same 593 systems and 1,287,613.6 km, but older published lengths: 1,142,285 km, 0.886 and 1,417,481 km; run `loops.py --write` again.
 
 ## "99 percent of intercontinental traffic"
 

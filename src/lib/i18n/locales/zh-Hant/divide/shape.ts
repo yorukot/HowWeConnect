@@ -5,10 +5,11 @@ export const ui: Catalog['ui'] = {
 	'shape.figure.neighbors': '與 Google 主要網路相連的網路',
 	'shape.figure.neighbors.note': '直接相連，見於公開路由資料（CAIDA）',
 	'shape.figure.networks': '畫出的網路',
-	'shape.figure.networks.note': '公開路由資料中所見的全部網路（CAIDA）',
+	'shape.figure.networks.note': '在公開路由資料所見的全部網路之中（CAIDA）',
 	'networks.shape-domain': 'google.com',
 	'networks.shape-google': 'Google · {shapeAsGoogle}',
 	'networks.shape-google-graph': 'Google · {shapeAsGoogle}',
+	'networks.shape-google-below': 'Google · {shapeAsGoogle}',
 	'networks.shape-lumen': 'Lumen · {shapeAsLumen}',
 	'networks.shape-arelion': 'Arelion · {shapeAsArelion}',
 	'networks.shape-sparkle': 'Sparkle · {shapeAsSparkle}',
@@ -20,10 +21,10 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'shape.website': '你大概知道 Google 是一個網站。',
-	'shape.network': 'Google 也經營自己的網路，主要的一個是 {as}。',
-	'shape.as': '自行制定路由規則的網路，稱為自治系統。',
-	'shape.many': '網際網路由約 {count}個這樣的網路組成，各自獨立運作。它們彼此交換路由與流量。',
+	'shape.website': '以打開 google.com 為例。你的請求先進入電信商的網路。',
+	'shape.network': 'Google 也有自己的網路，主要的網路編號是 {as}。',
+	'shape.as': '能自己決定資料走哪條路的網路，叫做「自治系統」。',
+	'shape.many': '網際網路上，約有 {count} 個自治系統互相交換路由資訊。',
 	'shape.link': '一條連結：兩個網路直接交換路由。',
 	'shape.anchor': '每個網路都位於它註冊的國家，而不是設備所在的地方。',
 	'shape.neighbors': { other: '在公開的路由資料中，有 {count} 個網路與它直接相連。' },
@@ -85,7 +86,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: '{shapeAsGoogle} 在這份資料中有 {shapeGoogleLinks} 條連結：{shapeGooglePeers} 條連到對等網路，{shapeGoogleCustomers} 條連到推斷的客戶（其中 {shapeGoogleOwnCustomers} 個是 Google 其他的網路），以及 {shapeGoogleProviders} 條連到演算法推斷為其上游的網路。最後這個標籤值得懷疑：在某些交換中心，Google 與交換中心自己的網路相接，看起來就像向它購買轉接服務（[Google](source:google-peering-options)），而其中一個是非常小的網路。它的對等網路註冊在 {shapeGooglePeerCountries} 個國家。'
+				p: '{shapeAsGoogle} 在這份資料中有 {shapeGoogleLinks} 條連結：{shapeGooglePeers} 條連到對等網路，{shapeGoogleCustomers} 條連到推斷的客戶（其中 {shapeGoogleOwnCustomers} 個是 Google 其他的網路），以及 {shapeGoogleProviders} 條連到演算法推斷為其上游的網路。最後這個標籤值得懷疑：在某些交換中心，Google 與交換中心自己的網路相接，看起來就像向它購買轉接服務（[Google](source:google-peering-options)），而 {shapeGoogleProviders} 個推斷的上游之中，有一個是註冊在荷蘭的非常小的網路。{shapeAsGoogle} 的對等網路註冊在 {shapeGooglePeerCountries} 個國家。'
 			},
 			{
 				p: '相鄰的網路依客戶錐的大小出現，最大的最先：客戶錐是經由一個網路的客戶能到達的網路數量，包括它自己。Google 自己的客戶錐為 {shapeGoogleCone}；資料中最大的是 {shapeLargestCone}。'
@@ -121,7 +122,7 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'只有一條連結的 {shapeLeaves} 個網路先放在一旁；其他 {shapeCore} 個先放置。',
-					'初步位置來自每個網路與 {shapePivots} 個參考網路之間相隔的連結數。',
+					'初步位置來自每個網路與 {shapePivots} 個參考網路的距離，以兩者之間最短路徑上的連結數計算（AS 跳數）。',
 					'接著是 {shapeLayoutSteps} 步的力學模型：相連的網路互相吸引，所有網路互相排斥。這個模型會把連結稠密的群組聚在一起。',
 					'每個只有一條連結的網路，放在它唯一的相鄰網路附近。',
 					'與中央的每個距離都換成其平方根，讓稠密的中央展開。這是呈現上的選擇，不是資料。',
@@ -156,7 +157,7 @@ export const info: readonly InfoSection[] = [
 				p: 'The CAIDA UCSD AS Organizations Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
 			},
 			{
-				p: '路由資料來自 [RouteViews](https://www.routeviews.org/) 與 [RIPE RIS](https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/)。依 [CAIDA’s Acceptable Use Agreement](source:caida-public-aua) 使用。布局、錨點、出現順序與連結的挑選都是我們做的，{shapeAsGoogle} 周圍的各圈也是，由 CAIDA 的連結計算而來。CAIDA 並不背書本頁面。'
+				p: '路由資料來自 [RouteViews](https://www.routeviews.org/) 與 [RIPE RIS](https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/)。依 [CAIDA’s Acceptable Use Agreement](source:caida-public-aua) 使用。布局、錨點、出現順序與連結的挑選都是我們做的，{shapeAsGoogle} 周圍的各圈也是，由 CAIDA 的連結計算而來。CAIDA 並不為本頁面背書。'
 			},
 			{
 				sources: [

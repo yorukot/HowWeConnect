@@ -85,7 +85,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Qué se midió', id: 'divide-speed-statistic' },
 			{
-				p: 'Las personas usaron la aplicación Speedtest en un teléfono o una tableta, con la ubicación activada: {speedTestsFixed} de pruebas por wifi o Ethernet y {speedTestsMobile} de pruebas por redes móviles en el trimestre. Ookla las publica como teselas de unos {speedTile}, cada una con la media de sus pruebas y su número. Unimos las teselas a los países y tomamos la media de todas las pruebas de cada país. [Ookla, descripción de las teselas](source:ookla-open-data-readme).'
+				p: 'Las personas usaron la aplicación Speedtest en un teléfono o una tableta, con la ubicación activada: {speedTestsFixed} de pruebas por wifi o Ethernet y {speedTestsMobile} de pruebas por redes móviles en el trimestre. Ookla las publica como teselas de unos {speedTile}, cada una con la media de sus pruebas y cuántas son. Unimos las teselas a los países y tomamos la media de todas las pruebas de cada país. [Ookla, descripción de las teselas](source:ookla-open-data-readme).'
 			},
 			{
 				p: '“Fija” significa aquí una prueba desde un teléfono o una tableta por wifi o Ethernet. Un teléfono conectado al wifi de un router 4G o 5G también cuenta como fija. No es la velocidad de un cable hasta cada hogar: el wifi, el dispositivo y el servidor pueden frenar una prueba, y la velocidad que la gente paga es otra cifra.'

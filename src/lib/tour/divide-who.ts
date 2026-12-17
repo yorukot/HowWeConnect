@@ -74,12 +74,10 @@ const WHO_T = {
 	gone: [2, 4.2],
 	/** The fine points come, all alike at first, and then divide. */
 	people: [2.4, 5.2],
-	question: [0.8, 7.6],
-	ask: 6.4,
-	divided: [7.2, 9.6],
-	online: 9.2,
-	offline: 11.2,
-	end: 15.8
+	divided: [5.2, 7.2],
+	online: 1,
+	offline: 6.6,
+	end: 11.4
 } as const;
 
 const who: Step = {
@@ -89,10 +87,9 @@ const who: Step = {
 	packs: ['space', 'cables', 'divide-humanity'],
 	enter: 0.4,
 	duration: WHO_T.end,
-	hold: 4,
-	stops: [WHO_T.ask, WHO_T.end],
+	hold: 1.8,
+	stops: [WHO_T.end],
 	cues: [
-		{ id: 'who.question', from: WHO_T.question[0], to: WHO_T.question[1] },
 		{ id: 'who.online', from: WHO_T.online },
 		{ id: 'who.offline', from: WHO_T.offline }
 	],
@@ -221,4 +218,9 @@ const today: Step = {
 export const WHO: readonly Step[] = [who, past, today];
 
 /** For tests: the timeline of the second step, and the years that it stops at. */
-export const WHO_TIMES = { momentAt, first: PAST_T.first, years: people.timeline.years } as const;
+export const WHO_TIMES = {
+	divideAt: WHO_T.divided[0],
+	momentAt,
+	first: PAST_T.first,
+	years: people.timeline.years
+} as const;

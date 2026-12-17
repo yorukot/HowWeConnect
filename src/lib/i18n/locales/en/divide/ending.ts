@@ -46,7 +46,7 @@ export const info: readonly InfoSection[] = [
 		title: 'The Internet is us',
 		blocks: [
 			{
-				p: 'The last scene goes back through the places of the tour: the people of part seven, the aircraft, the ship and the satellites of part six, the cable of part five across the Pacific, and the coast, city and home of part four, down to the computer of its beginning. Each picture is the one that its part shows, and the notes of that part apply to it.'
+				p: 'The last scene goes back through the places of the tour: the people of part seven, the aircraft, the ship and the satellites of part six, the cable of part five across the Pacific, and the coast, city and home of part four, down to the computer where part four begins. Each picture is the one that its part shows, and the notes of that part apply to it.'
 			},
 			{
 				p: 'The screen of the computer shows a drawing of the first picture of this site, made from the same image of the Earth. It is not a copy of your screen, and nothing on your device is read for it.'

@@ -1,10 +1,10 @@
 # Assets
 
-Every file that the site ships, where it comes from, under which licence, what was changed, and
-which script makes it. Licences are stated as recorded in `data/sources/` or in the package of the
+Every file that the site ships, where it comes from, under which license, what was changed, and
+which script makes it. Licenses are stated as recorded in `data/sources/` or in the package of the
 asset. What could not be established is under [Open questions](#open-questions).
 
-"Own work" means made for this project. The project itself has no licence yet, see
+"Own work" means made for this project. The project itself has no license yet, see
 [Open questions](#open-questions).
 
 ## 3D models
@@ -25,8 +25,8 @@ The objects that the story uses for comparison:
 | `references.glb`             | Person, building, Taipei 101, airliner, space station, satellites       | `build_references.py`       |
 | `crowd.glb`                  | Three standing adults in everyday clothes, which stand for a hundred people | `build_crowd.py`        |
 
-- **Origin and author**: own work, modelled in Python with Blender. No model was downloaded.
-- **Licence**: own work. No credit to others is required.
+- **Origin and author**: own work, modeled in Python with Blender. No model was downloaded.
+- **License**: own work. No credit to others is required.
 - **Basis**: published dimensions, used as facts. The documents themselves are under copyright and are
   not shipped. Hard drive: Seagate data sheet and product manual, Serial ATA specification. Other
   objects: the sources in `data/sources/physical-comparisons.json` and `astronomy.json`. One outline was
@@ -35,7 +35,7 @@ The objects that the story uses for comparison:
   was judged from two CC0 photographs on Wikimedia Commons, of which nothing is shipped.
   The standing adults are 1.72 m tall before they are varied. This height is our own choice.
 - **Labels**: original artwork without any maker's marks. The lettering is rendered into the textures
-  with Inter, IBM Plex Mono and Instrument Serif, see [Fonts](#fonts).
+  with Inter, IBM Plex Mono and Frank Ruhl Libre, see [Fonts](#fonts).
 
 ## Home, city and networks
 
@@ -51,7 +51,7 @@ The models of "How data travels". The buildings and the district are invented, t
 | `exchange-1k.glb` | Telecommunications building, cut open, with its equipment | [modelling-exchange.md](../research/isp-architecture/modelling-exchange.md) | `build_exchange.py` |
 | `interconnect.glb` | Room of an Internet exchange point, cut open | [README.md](../research/internet-exchange-points/README.md) | `build_interconnect.py` |
 
-- **Origin and licence**: own work, textures included. No credit to others is required.
+- **Origin and license**: own work, textures included. No credit to others is required.
 - **Basis**: published dimensions, used as facts. The numbers are in `data/raw/connectivity/`, the sources
   in `data/sources/connectivity-*.json`. A few sizes of the home were scaled from a photograph. Nothing was
   traced or used as a texture.
@@ -63,7 +63,7 @@ The models of "How data travels". The buildings and the district are invented, t
 `subsea-1k.glb` (0.71 MB) and `subsea-2k.glb` (0.91 MB) in `static/assets/models`, with textures of 1024 and
 2048 px. Made by `build_subsea.py`, shown by `src/lib/engine/actors/subsea.ts` and `fiber.ts`.
 
-- **Origin and licence**: own work, modelled in Python with Blender, textures included. No credit to
+- **Origin and license**: own work, modeled in Python with Blender, textures included. No credit to
   others is required.
 - **Content**: the layers of a deep-sea cable, which slide along its axis, an armored cable for shallow
   water, a pencil, a coin, and the coating of one optical fiber at 100 times its size. Parts have up to
@@ -88,9 +88,9 @@ The models of "How data travels". The buildings and the district are invented, t
 
 The land at Toucheng is real, the station is not. Real data in these files:
 
-| File and part | Data | Licence | Required credit |
+| File and part | Data | License | Required credit |
 | --- | --- | --- | --- |
-| `coast-1k.glb`: heights of the land, the beach and Turtle Island | Copernicus DEM GLO-30, cell N24 E121 | Copernicus licence, free for the general public | The notice below |
+| `coast-1k.glb`: heights of the land, the beach and Turtle Island | Copernicus DEM GLO-30, cell N24 E121 | Copernicus license, free for the general public | The notice below |
 | `coast-1k.glb`: fields, woods, roads and a part of the houses | OpenStreetMap, extract by Geofabrik of 2026-12-09 | ODbL 1.0 | © OpenStreetMap contributors, with the ODbL named |
 | `landing-1k.glb`: ground around the station | The ground of `coast-1k.glb` | As the two rows above | As the two rows above |
 | `landing-1k.glb`: sea floor beside the beach | GEBCO_2026 Grid | Public domain | Acknowledgement of GEBCO |
@@ -130,12 +130,12 @@ The models of "Beyond the reach of cables". All are invented. Only the land of t
 | `mountain-1k.glb` | Cabin with a satellite terminal, and the mountains around it | [Mountain](#mountain) | `build_mountain.py` |
 | `space-1k.glb` | A high and a low satellite, and two ground stations | [modelling-space.md](../research/part-06/modelling-space.md) | `build_space.py` |
 
-- **Origin and licence**: own work, textures included. No credit to others is required, except for the land
+- **Origin and license**: own work, textures included. No credit to others is required, except for the land
   of the mountain.
 - **Basis**: published dimensions, used as facts. The numbers are in `data/raw/remote/`, the sources in
   `data/sources/remote-*.json`. Documents of makers are "All rights reserved". Only numbers were taken.
 - **Photographs**: looked at for shape, proportion and material. The notes name each one, with its author and
-  licence where they are known. Nothing was traced or copied into a texture.
+  license where they are known. Nothing was traced or copied into a texture.
 - **Hull of the ship**: drawn by us from the main dimensions. No table of offsets was used.
 - **Labels**: none. No name, logo, flag or writing.
 
@@ -143,7 +143,7 @@ The models of "Beyond the reach of cables". All are invented. Only the land of t
 
 The cabin stands at 51.5978 N, 117.9525 W, in the northern Selkirk Mountains in Canada.
 
-| Part | Data | Licence | Required credit |
+| Part | Data | License | Required credit |
 | --- | --- | --- | --- |
 | Shape of the land down to about 24 m | Terrain Tiles by Mapzen, zoom 12, 11 and 9. In Canada they use the Canadian Digital Elevation Model | Open Government Licence – Canada | Mapzen, and "Contains information licensed under the Open Government Licence – Canada" |
 | Outlines of glaciers and small lakes, zones of vegetation, in `data/raw/remote/terrain-outlines.json` | BC Data Catalogue, layers `FWA_GLACIERS_POLY`, `FWA_LAKES_POLY` and `BEC_BIOGEOCLIMATIC_POLY` | Open Government Licence – British Columbia | "Contains information licensed under the Open Government Licence – British Columbia" |
@@ -163,7 +163,7 @@ The cabin stands at 51.5978 N, 117.9525 W, in the northern Selkirk Mountains in 
 `aircraft-1k.glb` (2.50 MB) and `aircraft-2k.glb` (2.66 MB) in `static/assets/models`, with textures of 1024 and
 2048 px. Made by `build_aircraft.py` with the shapes in `flight.py`.
 
-- **Origin and licence**: own work, modelled in Python with Blender, textures included. No model and no
+- **Origin and license**: own work, modeled in Python with Blender, textures included. No model and no
   texture was downloaded. No credit to others is required.
 - **Content**: the outside of a twin-engine wide-body in cruise, 64 m long with a span of 62.6 m. It has
   no name, no logo and no maker's marks.
@@ -185,7 +185,7 @@ The cabin stands at 51.5978 N, 117.9525 W, in the northern Selkirk Mountains in 
   `radome` come off. The objects `inside-…` and `opening` show the cut edges and are drawn only while the shell
   is off. `opening-deck`, `blind-port` and `blind-starboard` close the view while no cabin is drawn.
 - **Bend of the wing**: the vertex attribute `_FLEX` holds the share of a movement of the tip, from 0 to 1.
-- **Our choice**: the colours, the number and the places of the windows, the positions of the small antennas,
+- **Our choice**: the colors, the number and the places of the windows, the positions of the small antennas,
   and the stretch that opens.
 
 ## Spacecraft
@@ -197,7 +197,7 @@ The models of "Internet from space".
 | `orbiters-1k.glb`, `orbiters-2k.glb` | The International Space Station as of December 2026 and a GPS III satellite, at true size | [modelling-orbiters.md](../research/part-07/modelling-orbiters.md) | `build_orbiters.py` |
 | `spacecraft-1k.glb`, `spacecraft-2k.glb` | One broadband satellite, and its optical terminal in parts | [modelling-spacecraft.md](../research/part-07/modelling-spacecraft.md) | `build_spacecraft.py` |
 
-- **Origin and licence**: own work, textures included. No credit to others is required. No model file of
+- **Origin and license**: own work, textures included. No credit to others is required. No model file of
   others was used.
 - **Station and GPS satellite**: these two are real machines. Sizes are published, measured by us in public
   photographs, most of them by NASA, or estimated. No picture is shipped.
@@ -210,9 +210,9 @@ The models of "Internet from space".
 ## Textures
 
 In `static/assets/textures`, WebP. The maps store distances, shading and heights in one channel.
-The shaders add the colours.
+The shaders add the colors.
 
-| Files                             | Data                                               | Licence                                   | Required credit                                   |
+| Files                             | Data                                               | License                                   | Required credit                                   |
 | --------------------------------- | -------------------------------------------------- | ----------------------------------------- | ------------------------------------------------- |
 | `globe-relief-2k`, `-4k`          | NOAA ETOPO 2022, 60 arc-seconds                    | Free for any use                          | Citation requested: DOI 10.25921/fd45-gt74        |
 | `globe-height-2k`                 | NOAA ETOPO 2022                                    | Free for any use                          | As above                                          |
@@ -234,13 +234,13 @@ The shaders add the colours.
 - **`peaks`** is the land around the mountain cabin from above, up to 850 km away. Heights, coast and large
   lakes are real. Woods, meadows, rock and snow follow height and slope by the rules of the model. Made by
   `scripts/assets/build_peaks.py`.
-- **Changes to the Moon**: colour and height combined into one shaded picture of 1024 × 512 px.
+- **Changes to the Moon**: color and height combined into one shaded picture of 1024 × 512 px.
 - **Terrain Tiles** combine data sets with terms of their own. For the two areas of the regional maps
   (East Asia and the Taipei basin) our record names ETOPO1, GMTED2010, SRTM, GMRT and national models.
   The [attribution page of the tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
   asks for Mapzen and for a line for each source, such as "SRTM data courtesy of the U.S. Geological
   Survey".
-- **OpenStreetMap** asks that the credit be near the map and name the licence, see its
+- **OpenStreetMap** asks that the credit be near the map and name the license, see its
   [attribution guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines).
 - **Stack pictures** are baked by `scripts/assets/bake_stack.py`.
 - **Clouds, waves and sea floor** are computed by `build_clouds.py`, `build_sea.py` and `build_seabed.py` in
@@ -254,7 +254,7 @@ The credits are in the section `credits` of `src/lib/i18n/locales/en/info.ts`.
 
 In `static/assets/maps`, unless a path is given. Made by `scripts/data/build_travel_maps.py`.
 
-| Files | Content | Data | Licence | Required credit |
+| Files | Content | Data | License | Required credit |
 | --- | --- | --- | --- | --- |
 | `taiwan-relief.webp`, `taiwan-height.webp` | Shaded relief, and height | Terrain Tiles, zoom 10. Shore from OpenStreetMap | A composite, see [Textures](#textures); ODbL 1.0 | Mapzen and the contributing sources; as below |
 | `taiwan-coast.webp` | Distance from the shore | OpenStreetMap, simplified land polygons | ODbL 1.0 | © OpenStreetMap contributors, with the ODbL named |
@@ -278,7 +278,7 @@ In `static/assets/maps`, unless a path is given. Made by `scripts/data/build_tra
 
 `src/lib/data/network.json` has the lines, and `src/lib/data/cables.json` the details.
 
-- **Cables**: names, years and landings are facts from licences, operators, Wikipedia and the press, no
+- **Cables**: names, years and landings are facts from licenses, operators, Wikipedia and the press, no
   text copied. Each record in `data/raw/cables/` names its sources. How many there are, and which share
   of the routes is charted, is in [research/cables/README.md](../research/cables/README.md).
 - **Routes**: charted where an open chart exists, see the table. All the rest is computed by us and
@@ -286,13 +286,13 @@ In `static/assets/maps`, unless a path is given. Made by `scripts/data/build_tra
 - **Hubs**: 50 cities with large exchange points, in `data/raw/network-hubs.json`, each with its
   source. Coordinates are from Wikidata.
 
-| Charted routes and shore ends from | Licence | What it asks |
+| Charted routes and shore ends from | License | What it asks |
 | --- | --- | --- |
 | OpenStreetMap | ODbL 1.0 | Credit, and the derived lines on offer: `static/assets/cables/openstreetmap.geojson` |
 | NOAA Marine Cadastre | US public domain | Citation |
-| ACMA and Geoscience Australia | CC BY 4.0 | Credit, link to the licence, note of changes |
-| EMODnet Human Activities and its providers | CC BY 4.0 | Credit, link to the licence, note of changes |
-| LINZ (New Zealand), shore ends only | CC BY 4.0 | Credit, link to the licence, note of changes |
+| ACMA and Geoscience Australia | CC BY 4.0 | Credit, link to the license, note of changes |
+| EMODnet Human Activities and its providers | CC BY 4.0 | Credit, link to the license, note of changes |
+| LINZ (New Zealand), shore ends only | CC BY 4.0 | Credit, link to the license, note of changes |
 | Province of British Columbia, strips of seabed and shore ends | OGL British Columbia | Credit |
 | KHOA (South Korea), shore ends only | No restriction | Nothing |
 | GeoNames, towns | CC BY 4.0 | Credit |
@@ -305,42 +305,70 @@ The full records are in `data/raw/cables/routes-sources.json`. The credits are i
 
 KIS-ORCA data must not be used either. Its terms forbid redistribution.
 
-Data of TeleGeography must not be used, in any form. Its licence does not allow it.
+Data of TeleGeography must not be used, in any form. Its license does not allow it.
 
 ## Satellites and stars
 
-| File | Content | Origin | Licence | What it asks |
+| File | Content | Origin | License | What it asks |
 | --- | --- | --- | --- | --- |
 | `static/data/space/satellites.bin` | Orbits of 16,962 active satellites on 2026-12-16, fitted for six hours before and after 16:00 UTC | Public orbital elements of the US Space Force, downloaded once from CelesTrak | Released by US Space Command for redistribution | Citation |
 | `static/data/space/details.bin` | Their names, numbers, launch dates and elements | As above | As above | Citation |
-| The same file | Operator and purpose | GCAT by J. McDowell, planet4589.org/space/gcat | CC BY 4.0 | Credit, link to the licence, note of changes |
-| `static/data/space/people.bin` | 8,262 points, one for every million people | Settlements of GeoNames (`cities500.zip` of 2026-12-16), populations and shares online of the World Bank, totals of ITU | CC BY 4.0 (GeoNames, World Bank) | Credit, link to the licence, note of changes |
+| The same file | Operator and purpose | GCAT by J. McDowell, planet4589.org/space/gcat | CC BY 4.0 | Credit, link to the license, note of changes |
+| `static/data/space/people.bin` | 8,262 points, one for every million people | Settlements of GeoNames (`cities500.zip` of 2026-12-16), populations and shares online of the World Bank, totals of ITU | CC BY 4.0 (GeoNames, World Bank) | Credit, link to the license, note of changes |
 | `src/lib/space/layout/delhi.json` | Built-up land around Delhi as cells of 2.5 km, and 300 invented places of users on it | Settlements of GeoNames (the same `cities500.zip`); the area of each town is calculated from its people | CC BY 4.0 | Credit, as for `people.bin` |
 | `src/lib/data/requests.json` | 995 illustrative places from which a web request starts, and the city each one runs to | Chosen among the points of `people.bin` that stand for people online; land from Natural Earth | CC BY 4.0 (as `people.bin`) | Credit, as for `people.bin` |
-| Places of bright stars in `src/lib/engine/actors/space.ts` and `src/lib/space/link-views.ts` | A shortened list, rounded | HYG database 4.4 by David Nash | **CC BY-SA 4.0** | Credit; the list itself stays under the same licence |
-| `src/lib/space/sgp4.ts` | Calculation of satellite orbits | A port of `sgp4` 2.27 by Brandon Rhodes | MIT | The text of the licence, in `static/licenses.txt` |
+| Places of bright stars in `src/lib/engine/actors/space.ts` and `src/lib/space/link-views.ts` | A shortened list, rounded | HYG database 4.4 by David Nash | **CC BY-SA 4.0** | Credit; the list itself stays under the same license |
+| `src/lib/space/sgp4.ts` | Calculation of satellite orbits | A port of `sgp4` 2.27 by Brandon Rhodes | MIT | The text of the license, in `static/licenses.txt` |
 
-- CelesTrak states no licence for its own work. Its status codes and its groups are therefore not in the
+- CelesTrak states no license for its own work. Its status codes and its groups are therefore not in the
   repository; only numbers that we counted with them are.
-- `scripts/data/build_space.py` makes both files from the download. A packed copy of the orbit data and of GCAT is in
-  `data/raw/space/catalog/`: the US Space Command allows passing on the first with citation, and GCAT is CC BY 4.0.
+- `scripts/part-07/prepare_orbits.py` makes both files from the packed copy of the orbit data in `data/raw/space/catalog/`
+  and the classes in `data/processed/space/classes.json.xz`. That folder also holds a packed copy of GCAT: the US Space
+  Command allows passing on the orbit data with citation, and GCAT is CC BY 4.0.
   `research/part-07/satellite-catalog.md` says how to get it again and what would then be different.
 - `scripts/data/build_people.py` makes `people.bin` from the download, which is not in the repository.
 - `scripts/data/build_delhi.py` makes `delhi.json` from the same download.
 - `scripts/part-07/place_requests.py` makes `requests.json` from `people.bin`. Run it again whenever `people.bin` changes.
 - The picture never shows live positions. The date of the data is on the page.
 
+## Data of Parts 08 and 09
+
+In `static/data/divide`, loaded when a picture first needs it. Made by the scripts in `scripts/part-08/`,
+whose headers name every input. The numbers that the texts say are in `src/lib/data/divide-*.json`, each
+with the ids of its sources.
+
+| Files | Content | Origin | License | Made by |
+| --- | --- | --- | --- | --- |
+| `humanity-10k.bin`, `humanity-100k.bin` | The people of the world as points, one for about 10,000 or 100,000 people, online or offline from 1990 to 2026 | Settlements of GeoNames, UN World Population Prospects 2024, shares online of the World Bank and Our World in Data, ITU for 2026, the survey of Taiwan's Ministry of Digital Affairs | CC BY 4.0; CC BY 3.0 IGO (UN); CC BY-NC-SA 3.0 IGO (ITU); CC0 1.0 (Taiwan) | `prepare_population.py`, `build_humanity.py` |
+| `addresses/ipv4-map.bin` | The IPv4 address space as sums for each /16 | IANA registries and the statistics of the five regional registries | CC0 1.0 (IANA); the terms of each registry | `build_addresses.py` |
+| `atlas/regions.json`, `regions-2048.webp`, `regions-4096.webp` | The countries of the atlas, and which one each point of the Earth belongs to | Natural Earth 1:50m | Public domain | `build_speed_atlas.py` |
+| `atlas/speed-*.json` | Speed tests per country, 2026 Q3 | Speedtest by Ookla Global Fixed and Mobile Network Performance Maps | **CC BY-NC-SA 4.0**, with the attribution text in each file | `build_speed_atlas.py` |
+| `atlas/adoption.json`, `adoption-<year>.json` | Share of people using the Internet, as published | World Bank and Our World in Data; Taiwan's Ministry of Digital Affairs | CC BY 4.0; CC0 1.0 | `build_atlas_layers.py` |
+| `atlas/coverage-3g.json`, `coverage-4g.json` | Share of people within reach of 3G or 4G | ITU through the World Bank | CC BY 4.0 | `build_atlas_layers.py` |
+| `atlas/ipv6.json` | Share of tested users that can use IPv6 | APNIC Labs | © APNIC, re-use with attribution | `build_addresses.py` |
+| `atlas/ipv4-per-person.json` | IPv4 addresses registered in a country, per person | Statistics of the regional registries, UN World Population Prospects 2024 | As the registries; CC BY 3.0 IGO | `build_atlas_layers.py` |
+| `atlas/profile.json` | Population, working time for mobile data in eight economies, and the point that the globe turns to | UN World Population Prospects 2024, our calculations | CC BY 3.0 IGO | `build_atlas_layers.py` |
+| `topology/as-*.bin` | The networks of the Internet and the links that the pictures draw, with AS names | The CAIDA UCSD AS Relationships and AS Organizations Datasets, 2026-12-01, with routing data from RouteViews and RIPE RIS | **CAIDA Acceptable Use Agreement** | `prepare_as_topology.py`, `layout_as_topology.py`, `build_shape.py` |
+
+- Each file of the atlas states its license, its period and the ids of its sources in its header. The
+  legend of the atlas shows them.
+- The RIPE NCC allows its records only unmodified, so `ipv4-map.bin` holds sums and no single record.
+- CAIDA's agreement grants use in publications, not passing on the datasets. Only links that a picture
+  draws and AS names are shipped, no names of organizations. CAIDA's files are not in the repository.
+- Prices and affordability per country are not shipped: ITU's country files of prices have no license
+  that lets them be passed on.
+
 ## Fonts
 
-Inter, Instrument Serif and IBM Plex Mono come from npm packages. `src/lib/ui/fonts.css` selects the
+Inter, Frank Ruhl Libre and IBM Plex Mono come from npm packages. `src/lib/ui/fonts.css` selects the
 files, and the build copies five of them. The Noto families for Chinese and Japanese come from
 [google/fonts](https://github.com/google/fonts) at commit `214da10a99e5a6d390cb7465c4bd217f4d3f41ce`,
 subset by `scripts/assets/subset_fonts.py`.
 
-| Typeface         | Files                                                                        | Source                               | Copyright                                         | Licence |
+| Typeface         | Files                                                                        | Source                               | Copyright                                         | License |
 | ---------------- | ---------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------- | ------- |
 | Inter            | Latin, Latin Extended                                                        | `@fontsource-variable/inter` 5.3.2   | 2016 The Inter Project Authors                    | OFL 1.1 |
-| Instrument Serif | Latin, Latin Extended                                                        | `@fontsource/instrument-serif` 5.3.1 | 2022 The Instrument Serif Project Authors         | OFL 1.1 |
+| Frank Ruhl Libre | Latin, Latin Extended                                                        | `@fontsource/frank-ruhl-libre` 5.3.1 | 2015 The Frank Ruhl Libre Project Authors         | OFL 1.1 |
 | IBM Plex Mono    | Latin                                                                        | `@fontsource/ibm-plex-mono` 5.3.2    | 2017 IBM Corp.                                    | OFL 1.1 |
 | Noto Serif TC    | `static/fonts/zh-Hant/serif*.woff2`                                          | google/fonts `214da10`, subset       | 2017-2024 Adobe                                   | OFL 1.1 |
 | Noto Sans TC     | `static/fonts/zh-Hant/sans*.woff2`, `src/lib/ui/fonts/languages-tc.woff2`    | google/fonts `214da10`, subset       | 2014-2021 Adobe, with Reserved Font Name 'Source' | OFL 1.1 |
@@ -349,18 +377,18 @@ subset by `scripts/assets/subset_fonts.py`.
 
 The npm fonts are not changed by us. The copyright lines of Noto are those in the name table of each
 font. The Noto files keep only the characters that the page in their locale can show, without Latin,
-which falls through to Inter and Instrument Serif: a serif fixed at weight 400 and a sans with a weight
+which falls through to Inter and Frank Ruhl Libre: a serif fixed at weight 400 and a sans with a weight
 axis from 400 to 700. `fonts.css` next to them lists the characters of each file in its
 `unicode-range`. The two `languages-*.woff2` hold only the letters of the language menu. Keeping the
 name Noto is allowed; the one reserved name, Source, is not used.
 
-The licence asks that its text and the copyright line go with every copy of the fonts.
+The license asks that its text and the copyright line go with every copy of the fonts.
 `scripts/assets/licenses/` holds the `OFL.txt` of each Noto family from the same folder of google/fonts,
 and `build_licenses.mjs` adds them to `static/licenses.txt`.
 
 ## Poster and icons
 
-| File                       | Content                                         | Origin                     | Licence and credit                                          | Made by              |
+| File                       | Content                                         | Origin                     | License and credit                                          | Made by              |
 | -------------------------- | ----------------------------------------------- | -------------------------- | ----------------------------------------------------------- | -------------------- |
 | `static/assets/earth.webp` | The globe, shown until the 3D view has loaded   | Picture of this site       | Own work; carries the credits of the globe and the cables   | `render_poster.mjs`  |
 | `static/favicon.svg`       | Icon of the page                                | Own work                   | None needed                                                 | Written by hand      |
@@ -372,9 +400,19 @@ Render the poster again after a change to the globe, the cables on it or the ope
 ## Data
 
 Figures from publications are used as facts and cited in the notes panel. `data/sources/` records
-the licence of each source. No table, picture or text of a source is shipped as a copy. One
-condition to keep in mind: ITU publishes under CC BY-NC-SA 3.0 IGO, which excludes commercial use of
-its material.
+the license of each source. No picture or text of a source is shipped as a copy. Tables of data are
+shipped only where their license allows it, in the form that the page draws: see
+[Satellites and stars](#satellites-and-stars) and [Data of Parts 08 and 09](#data-of-parts-08-and-09).
+Conditions to keep in mind:
+
+- **Non-commercial.** ITU publishes Facts and Figures under CC BY-NC-SA 3.0 IGO, Ookla its open data
+  under CC BY-NC-SA 4.0, and Cloudflare the data files of Radar under CC BY-NC 4.0. All three exclude
+  commercial use. The speed layers derived from Ookla's data carry its license.
+- **CAIDA.** Its Acceptable Use Agreement asks that the data be cited, and that every publication that
+  uses it, web pages included, be reported to CAIDA. By `research/part-08/as-topology.md`, the report
+  has not been made yet.
+- **Credits.** The page names its sources in the section `credits` of
+  `src/lib/i18n/locales/en/info.ts` and in the notes of each scene of Parts 08 and 09.
 
 ## Software in the build
 
@@ -390,7 +428,7 @@ node scripts/assets/build_licenses.mjs
 ## Photographs in the research notes
 
 60 photographs lie in `research/architectural-references/images` and `research/part-06/images`. They are
-working material and not part of the site. Most are under CC BY or CC BY-SA. Author, licence and page of each
+working material and not part of the site. Most are under CC BY or CC BY-SA. Author, license and page of each
 one are in [the first README](../research/architectural-references/README.md) and in
 [visual-references.md](../research/part-06/visual-references.md). Keep these lists with the pictures, also in
 a copy of the repository.
@@ -504,7 +542,7 @@ locale whose sans would exceed 600 KB is cut into `*-core.woff2` and `*-panel.wo
 the characters that only the notes use.
 
 Poster, with the development server running. It must match the first frame of the 3D view, so render
-it again after any change to the globe, its colours or the opening view:
+it again after any change to the globe, its colors or the opening view:
 
 ```sh
 node scripts/assets/render_poster.mjs
@@ -520,9 +558,9 @@ The numbers are the azimuth and the elevation of the camera in degrees.
 
 ## Adding an asset
 
-1. Prefer own work from published dimensions. Download only what has a licence that allows changes and
-   distribution, and check the licence on the page of the author.
-2. Record the source in `data/sources/`, with its licence in the words of the publisher.
+1. Prefer own work from published dimensions. Download only what has a license that allows changes and
+   distribution, and check the license on the page of the author.
+2. Record the source in `data/sources/`, with its license in the words of the publisher.
 3. Commit the script that makes the shipped file.
 4. Stay within the budgets that `pnpm data:validate` checks: 1.2 MB for a texture, 2.75 MB for a model
    and 3.5 MB for its version with 2048 px textures. Large models load only with the part that shows
@@ -531,9 +569,9 @@ The numbers are the azimuth and the elevation of the camera in degrees.
 
 ## Open questions
 
-1. **Maps and the ODbL.** The site names OpenStreetMap and the licence, offers the cables and landing points
+1. **Maps and the ODbL.** The site names OpenStreetMap and the license, offers the cables and landing points
    as GeoJSON, and describes how all other maps were derived. What is left: nobody with legal knowledge has
-   checked that this description is enough under section 4.6 of the licence. It also leaves out the
+   checked that this description is enough under section 4.6 of the license. It also leaves out the
    computed routes of cables. For them the land polygons only served to keep the lines off the land, and we
    take it that they are no data of OpenStreetMap.
 2. **Terrain Tiles.** It is not established which contributing sources cover each area. The site names
@@ -542,10 +580,13 @@ The numbers are the azimuth and the elevation of the camera in degrees.
 3. **Outlines taken from pictures.** The manual of the hard drive is "All rights reserved". The proportions of the aircraft were measured in planning documents of makers, and
    those of the broadband satellite in drawings of its operator. Whether tracing or measuring an outline
    needs permission was not examined.
-4. **The project itself** has no licence file. Until there is one, nobody else may reuse its code or
+4. **The project itself** has no license file. Until there is one, nobody else may reuse its code or
    its own models.
 5. **SIGCables routes.** EMODnet publishes them under CC BY 4.0, and we use them from there. The SIGCables
-   site itself states no licence, and an import of the same cables into OpenStreetMap has no recorded
+   site itself states no license, and an import of the same cables into OpenStreetMap has no recorded
    permission.
-6. **Text of the Copernicus licence.** The terms were read on the web page of the data space, not in the
-   licence document itself. Whether it asks for more than the notice is not established.
+6. **Text of the Copernicus license.** The terms were read on the web page of the data space, not in the
+   license document itself. Whether it asks for more than the notice is not established.
+7. **Files derived from CAIDA's data.** In our reading of the agreement, the page may ship the files
+   derived for its pictures, with the citation and the report to CAIDA. This has not been confirmed with
+   CAIDA, see `research/part-08/as-topology.md`.

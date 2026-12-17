@@ -424,7 +424,7 @@ test('Escape lets go of a cable or a satellite, wherever the focus is', async ({
 		expect((await state(page)).cable, where).toBe(-1);
 	}
 
-	await go(page, word('explore.space'));
+	await go(page, { place: 'space' });
 	await rest(page);
 	const { view } = await state(page);
 	expect((await state(page)).catalog).toBe(true);
@@ -551,14 +551,17 @@ for (const [width, height] of [
 			await open(page);
 			const button = page.getByTestId('menu');
 			await openMenu(page);
-			const names = await page.getByTestId('menu-panel').locator('[data-place] .name').allInnerTexts();
+			const ids = await page
+				.getByTestId('menu-panel')
+				.locator('[data-place]')
+				.evaluateAll((all) => all.map((e) => e.getAttribute('data-place')!));
 			await page.keyboard.press('Escape');
-			expect(names.length).toBeGreaterThan(6);
+			expect(ids.length).toBeGreaterThan(6);
 			const found: Record<string, string[]> = {};
-			for (const name of names) {
-				await go(page, name);
+			for (const name of ids) {
+				await go(page, { place: name });
 				await rest(page);
-				await expect(place(page, name)).toHaveAttribute('aria-current', 'location');
+				await expect(place(page, { place: name })).toHaveAttribute('aria-current', 'location');
 				await expect(button).toBeInViewport({ ratio: 0.99 });
 				// In the top corner beside the way back into the tour; on a phone in the bottom one.
 				const box = (await button.boundingBox())!;
@@ -588,7 +591,7 @@ test('the amount since the arrival is shown over the Earth, but not while a topi
 	await rest(page);
 	expect((await state(page)).counter).toBe(true);
 	await expect.poll(shown).toBe(true);
-	await go(page, word('explore.travel'));
+	await go(page, { place: 'travel' });
 	await rest(page);
 	expect((await state(page)).counter).toBe(false);
 	await expect.poll(shown).toBe(false);

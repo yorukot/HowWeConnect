@@ -35,21 +35,14 @@ describe('Scene 06, the last mile', () => {
 		}
 		expectChain(LAST_MILE, frames);
 	});
-	it('shows the satellites only within six hours of the moment of their catalogue', () => {
+	it('goes directly from costs to the coverage gap without replaying the infrastructure', () => {
+		expect(LAST_MILE[0]!.id).toBe('lastmile-gaps');
 		for (const s of LAST_MILE)
 			for (const t of moments(s.duration)) {
-				const { space } = s.compose(t, frames[0]!);
-				if (space!.sky.presence > 0)
-					expect(Math.abs(space!.clock), `${s.id} ${t}`).toBeLessThanOrEqual(21_600);
+				const moment = s.compose(t, frames[0]!);
+				expect(moment.space!.sky.presence).toBe(0);
+				expect(moment.ocean!.globe.atlas).toBe(0);
 			}
-	});
-	it('shows cables, satellites and network together at its first picture, and the question at its second', () => {
-		const means = step('lastmile');
-		const at = means.compose(means.stops[0]!, frames[0]!);
-		expect(at.ocean!.globe.atlas).toBeGreaterThan(0.3);
-		expect(at.space!.sky.presence).toBeCloseTo(1, 6);
-		expect(at.world.activity).toBeGreaterThan(0);
-		expect(at.divide!.humanity).toMatchObject({ presence: 1, divided: 1, reach: 0, within: 0 });
 	});
 	it('shows those beyond reach first, then keeps them while those within reach are added', () => {
 		const gaps = step('lastmile-gaps');
@@ -70,28 +63,17 @@ describe('Scene 06, the last mile', () => {
 			expect(humanity).toMatchObject({ presence: 1, divided: 1 });
 			if (t >= first + 0.2) expect(humanity).toMatchObject({ reach: 0, within: 0 });
 		}
-		expect(barriers.stops).toHaveLength(3);
+		expect(barriers.stops).toHaveLength(2);
 	});
 	it('says the figures of ITU and the other sources, from the data', () => {
 		const f = english.format;
 		const fig = people.figures;
-		expect(said('lastmile.question')).toBe('So why are about 2 billion people still offline?');
-		expect(said('lastmile.beyond-count')).toBe(
-			`about ${f.large(fig.beyond.value, 3)} people, ${f.percent(fig.beyond.share)} of the world, ${f.percent(fig.beyondAfrica.share)} of them in Africa.`
-		);
-		expect(said('lastmile.beyond-count')).toBe(
-			'about 282 million people, 3% of the world, 52% of them in Africa.'
-		);
-		expect(said('lastmile.within-count')).toBe('at least 1.7 billion.');
-		expect(said('lastmile.price')).toContain(`5 GB`);
-		expect(said('lastmile.price')).toContain(f.percent(fig.priceLowIncome.value));
+		const beyond = said('lastmile.beyond-count');
+		expect(beyond).toContain(f.large(fig.beyond.value, 3));
+		expect(beyond).toContain(f.percent(fig.beyond.share));
+		expect(beyond).toContain(f.percent(fig.beyondAfrica.share));
+		expect(said('lastmile.within-count')).toBe('At least 1.7 billion people.');
 		expect(said('lastmile.phone')).toContain(f.percent(fig.handsetPoorest.value));
-		expect(said('lastmile.power')).toBe(
-			`${f.large(fig.electricity.value, 3)} people have no electricity at home.`
-		);
-		expect(said('lastmile.access')).toBe(
-			`${f.large(fig.disability.value, 2)} people live with a significant disability.`
-		);
 		for (const s of LAST_MILE)
 			for (const cue of s.cues) expect(said(cue.id), cue.id).not.toMatch(/[{}]|undefined|NaN/);
 	});

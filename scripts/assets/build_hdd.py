@@ -50,7 +50,7 @@ def font(kind, size):
     path = {
         "sans": "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
         "mono": "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff",
-        "serif": "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+        "serif": "@fontsource/frank-ruhl-libre/files/frank-ruhl-libre-latin-400-normal.woff2",
     }[kind]
     return ImageFont.truetype(str(f.FONTS / path), size)
 

@@ -10,32 +10,26 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'lastmile.cables': 'Tenemos cables bajo los océanos.',
-	'lastmile.satellites': 'Satélites en el espacio.',
-	'lastmile.networks': 'Y redes que los unen.',
-	'lastmile.question': 'Entonces, ¿por qué unos {count} de personas siguen sin conexión?',
-	'lastmile.beyond': 'Algunas viven fuera del alcance de una red de banda ancha móvil:',
-	'lastmile.beyond-count': 'unos {count} de personas, el {share} del mundo; el {africa} de ellas, en África.',
-	'lastmile.within': 'Muchas más viven al alcance de una red que no usan:',
-	'lastmile.within-count': 'al menos {count}.',
-	'lastmile.price':
-		'En los países de ingreso bajo, {amount} de datos móviles al mes cuestan normalmente el {share} del ingreso promedio.',
+	'lastmile.beyond': 'Hay lugares donde no llega la banda ancha móvil.',
+	'lastmile.beyond-count':
+		'Allí viven unos {count} de personas, el {share} del mundo. El {africa} de ellas vive en África.',
+	'lastmile.within': 'Muchas más personas viven donde sí hay cobertura y siguen sin usar internet.',
+	'lastmile.within-count': 'Al menos {count} de personas.',
+
 	'lastmile.phone':
-		'Para el quinto más pobre de los países de ingreso bajo y mediano, el teléfono con internet más barato cuesta el {share} del ingreso de un mes.',
-	'lastmile.power': '{count} de personas no tienen electricidad en casa.',
+		'Para el quinto más pobre de la población de los países de ingreso bajo y mediano, el teléfono con internet más barato cuesta el {share} del ingreso de un mes.',
+
 	'lastmile.reasons':
-		'Al preguntarles por qué no usan internet, las personas suelen dar tres razones: no la necesitan, pocas habilidades, el costo.',
-	'lastmile.access': '{count} de personas viven con una discapacidad importante.',
-	'lastmile.signal': 'Estar conectado requiere más que una señal.'
+		'Quienes no usan internet suelen decir que no lo necesitan, que no saben usarlo o que no pueden pagarlo.',
+
+	'lastmile.signal': 'Una vez en línea, ¿cómo te conecta tu proveedor a una página web?'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
-	lastmile:
-		'Alrededor del globo del presente vuelven los cables submarinos, luego los satélites, luego las redes entre ciudades. Las personas siguen como puntos, oscuros para las conectadas y grises para las que no lo están.',
 	'lastmile-gaps':
-		'Los cables y los satélites se desvanecen. El globo gira hacia África. Una parte de los puntos grises se vuelve naranja: personas que viven fuera del alcance de una red de banda ancha móvil, elegidas lejos de las ciudades grandes. Luego los demás puntos grises se vuelven marrón oscuro y los puntos de las personas conectadas se atenúan: las personas sin conexión que viven al alcance de una red. Son muchas más.',
+		'El globo gira hacia África. En el modelo, los puntos naranjas representan a quienes viven fuera de la cobertura móvil. Muchos más se vuelven marrones para mostrar a quienes tienen cobertura y siguen sin usar internet.',
 	'lastmile-barriers':
-		'El naranja y el marrón se desvanecen y todos los puntos pasan a segundo plano. El globo se queda quieto mientras aparecen datos breves uno tras otro: el precio de los datos móviles, el precio de un teléfono, la electricidad en casa, las razones que da la gente y la discapacidad. Ninguno se dibuja como una parte de las personas sin conexión.',
+		'Los puntos se atenúan mientras se explica el precio de un teléfono y las razones que se dan para no usar internet.',
 	'lastmile-humanity':
 		'Los puntos vuelven a primer plano, y el globo vuelve a las personas del presente, oscuras las conectadas y grises las que no lo están.'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
@@ -47,10 +41,6 @@ export const info: readonly InfoSection[] = [
 		blocks: [
 			{
 				p: 'Los cables, los satélites y las redes llegan a casi todo el mundo. Aun así, unos {lastmileOffline} de personas están sin conexión en {lastmileYear}. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). Esta escena separa a quienes viven fuera del alcance de una red de quienes viven dentro de él, y nombra algunas razones que se han medido. Todas las cifras de personas son de la UIT, para el mismo año y la misma población, salvo que se nombre otra fuente.'
-			},
-			{ h: 'Cables, satélites, redes', id: 'divide-lastmile-networks' },
-			{
-				p: 'Los cables son los de la parte bajo el océano, los satélites los de la parte sobre el espacio, y las líneas entre ciudades las de la primera parte. Aquí se muestran de nuevo, no se miden de nuevo.'
 			},
 			{ h: 'Fuera del alcance', id: 'divide-lastmile-coverage' },
 			{
@@ -73,7 +63,7 @@ export const info: readonly InfoSection[] = [
 				p: '{lastmileBeyond} y {lastmileWithin} no suman las personas sin conexión, y ninguna otra cifra de aquí es una parte de ellas.'
 			},
 			{
-				p: 'La GSMA mide otra cosa: quién usa internet móvil en un dispositivo propio. Según su recuento, {lastmileGsma} de personas, el {lastmileGsmaShare} del mundo, vivían al alcance de la banda ancha móvil a finales de {lastmileGsmaYear} pero no usaban internet móvil. [GSMA](source:gsma-somic-2026). [Nota sobre la publicación](source:gsma-somic-2026-developingtelecoms). Eso incluye a personas que se conectan de otras maneras: con un teléfono compartido, una computadora o por wifi. Por eso es más que las personas sin conexión de la UIT, y las dos cifras no deben sumarse ni contraponerse.'
+				p: 'La GSMA mide otra cosa: quién usa internet móvil en un dispositivo propio. Según su recuento, {lastmileGsma} de personas, el {lastmileGsmaShare} del mundo, vivían al alcance de la banda ancha móvil a finales de {lastmileGsmaYear} pero no usaban internet móvil. [GSMA](source:gsma-somic-2026). [Nota sobre la publicación](source:gsma-somic-2026-developingtelecoms). Eso incluye a personas que se conectan de otras maneras: con un teléfono compartido, una computadora o por wifi. Por eso es mayor que el recuento de personas sin conexión de la UIT. Las dos cifras miden cosas distintas: ninguna se puede sumar a la otra ni restar de ella.'
 			},
 			{ h: 'Por qué la gente sigue sin conexión', id: 'divide-lastmile-barriers' },
 			{

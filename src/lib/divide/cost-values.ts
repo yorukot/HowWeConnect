@@ -8,7 +8,7 @@
  */
 import data from '../data/divide-cost.json';
 import type { Params, Translator } from '../i18n/translator';
-import { HOME, WORK } from './money-layout';
+import { WORK } from './money-layout';
 
 type Offer = NonNullable<(typeof data.ten)[number]['headline']>;
 
@@ -30,9 +30,6 @@ const days = (t: Translator, value: number) => t.format.unit(value, 'day', 'long
 /** A share given in percent, such as 0.4 for 0.4%, with its one decimal where it has one. */
 const percent = (t: Translator, value: number) =>
 	t.format.percent(value / 100, Number.isInteger(value) ? 0 : 1);
-const blocks = (t: Translator, count: number) =>
-	t.ui('cost.blocks', { count: t.format.number(count) }, count);
-
 /** Minutes of work as the scene says them: minutes, hours and minutes, or hours. */
 export function duration(t: Translator, minutes: number): string {
 	const f = t.format;
@@ -44,29 +41,6 @@ export function duration(t: Translator, minutes: number): string {
 }
 
 const budget = (t: Translator) => usd(t, data.budget.usd);
-/** What an offer gives: an amount for some days, or so much a day and what comes once, never one sum. */
-const amount = (t: Translator, o: Offer) =>
-	o.daily
-		? [
-				t.ui('cost.daily', { gb: gb(t, o.daily.gb), days: days(t, o.daily.days) }),
-				...(o.daily.once ? [t.ui('cost.once', { gb: gb(t, o.daily.once) })] : [])
-			].join('\n')
-		: t.ui('cost.amount', { gb: gb(t, o.gb), days: days(t, o.days) });
-const next = (t: Translator, o: Offer) => t.ui('cost.next', { price: usd(t, o.usd), gb: gb(t, o.gb) });
-
-/** The name of one country of the test: what the budget buys there, and the next step above it. */
-function tenLines(t: Translator, c: (typeof data.ten)[number]): string {
-	const lines = [c.headline ? amount(t, c.headline) : t.ui('cost.nothing', { budget: budget(t) })];
-	if (c.next) lines.push(next(t, c.next));
-	return lines.join('\n');
-}
-
-const homeLine = (t: Translator, h: (typeof data.home)[number]) =>
-	t.ui('cost.monthly', {
-		price: usd(t, h.usd),
-		speed: t.ui('unit.megabits', { value: t.format.number(h.mbps) })
-	});
-
 const GROUP_KEY = {
 	high: 'High',
 	upperMiddle: 'UpperMiddle',
@@ -74,12 +48,6 @@ const GROUP_KEY = {
 	low: 'Low'
 } as const;
 const groupKey = (id: string) => GROUP_KEY[id as keyof typeof GROUP_KEY];
-
-/** The fixed plans of the group that the scene compares: cheapest and dearest. */
-const homeRange = () => {
-	const sorted = [...HOME].sort((a, b) => a.usd - b.usd);
-	return { low: sorted[0]!, high: sorted.at(-1)! };
-};
 
 /** Countries whose English name takes an article in a sentence. Other languages may leave it out. */
 const ARTICLE = new Set(['GB', 'US']);
@@ -95,29 +63,6 @@ const income = data.income;
 export function costCueParams(t: Translator, key: string): { params: Params; count?: number } | null {
 	const f = t.format;
 	switch (key) {
-		case 'cost.budget':
-		case 'cost.worth':
-			return { params: { budget: budget(t) } };
-		case 'cost.cube':
-			return { params: { days: days(t, data.rule.minDays) } };
-		case 'cost.home-range': {
-			const { low, high } = homeRange();
-			const tier = low.tier!;
-			return {
-				params: {
-					tier: t.ui('cost.tier', {
-						from: f.number(tier.from),
-						to: t.ui('unit.megabits', { value: f.number(tier.to ?? tier.from) })
-					}),
-					low: usd(t, low.usd),
-					lowPlace: placeName(t, low.code),
-					high: usd(t, high.usd),
-					highPlace: placeName(t, high.code)
-				}
-			};
-		}
-		case 'cost.units':
-			return { params: { units: f.number(income.units) }, count: income.units };
 		case 'cost.basket':
 			return { params: { gb: gb(t, income.basketGb) } };
 		case 'cost.twenty':
@@ -136,16 +81,10 @@ export function costCueParams(t: Translator, key: string): { params: Params; cou
 	}
 }
 
-/** Placeholders of the names in the pictures: `costTenIND`, `costHomeIND`, `costGroupLow`, `costWorkGBR`… */
+/** Percentages in the chart and times beside the clocks. */
 export function costNameParams(t: Translator): Params {
 	const params: Params = {};
-	for (const c of data.ten) params[`costTen${c.iso3}`] = tenLines(t, c);
-	for (const h of HOME) params[`costHome${h.iso3}`] = homeLine(t, h);
-	for (const g of income.groups)
-		params[`costGroup${groupKey(g.id)}`] = t.ui('cost.share', {
-			share: percent(t, g.pct),
-			blocks: blocks(t, g.units)
-		});
+	for (const g of income.groups) params[`costGroup${groupKey(g.id)}`] = percent(t, g.pct);
 	params.costTarget = percent(t, income.target.pct);
 	for (const w of WORK) params[`costWork${w.iso3}`] = duration(t, w.shown);
 	return params;
@@ -165,8 +104,6 @@ export function costInfoParams(t: Translator): Params {
 		costBelow: f.number(data.worldMedian.below),
 		costAtMedian: f.number(data.worldMedian.at),
 		costAbove: f.number(data.worldMedian.above),
-		costUnits: f.number(income.units),
-		costUnit: percent(t, 100 / income.units),
 		costBasketGb: gb(t, income.basketGb),
 		costFixedGb: gb(t, income.fixedBasketGb),
 		costIncomeYear: f.year(income.year),
@@ -175,7 +112,6 @@ export function costInfoParams(t: Translator): Params {
 		costRatioMin: f.decimal(income.ratio.min, 1),
 		costRatioMax: f.decimal(income.ratio.max, 1),
 		costTarget: percent(t, income.target.pct),
-		costTargetUnits: blocks(t, income.target.units),
 		costMeets: f.number(income.target.meets),
 		costOf: f.number(income.target.of),
 		costMeetsFixed: f.number(income.target.meetsFixed),
@@ -184,11 +120,8 @@ export function costInfoParams(t: Translator): Params {
 	};
 	for (const g of income.groups) {
 		const key = groupKey(g.id);
-		params[`costIncome${key}`] = t.ui('cost.share', { share: percent(t, g.pct), blocks: blocks(t, g.units) });
-		params[`costFixed${key}`] = t.ui('cost.share', {
-			share: percent(t, g.fixedPct),
-			blocks: blocks(t, g.fixedUnits)
-		});
+		params[`costIncome${key}`] = percent(t, g.pct);
+		params[`costFixed${key}`] = percent(t, g.fixedPct);
 	}
 	for (const c of data.ten) {
 		const offer = (o: Offer) => {
@@ -203,11 +136,13 @@ export function costInfoParams(t: Translator): Params {
 				: t.ui('cost.offer', { ...price, gb: gb(t, o.gb), days: days(t, o.days) });
 		};
 		// Each offer is a sentence of its own; where the budget buys nothing, one sentence says so and the next step.
+		// Two sentences in one cell follow each other as the locale writes them, with or without a space.
 		const next = c.next ? offer(c.next) : '';
-		const rows = c.headline
-			? [offer(c.headline), ...(c.next ? [t.ui('cost.offer-next', { offer: next })] : [])]
-			: [t.ui('cost.offer-none', { budget: budget(t), offer: next })];
-		params[`costTable${c.iso3}`] = rows.join(' ');
+		params[`costTable${c.iso3}`] = !c.headline
+			? t.ui('cost.offer-none', { budget: budget(t), offer: next })
+			: c.next
+				? t.ui('cost.cell', { first: offer(c.headline), second: t.ui('cost.offer-next', { offer: next }) })
+				: offer(c.headline);
 		if (c.short) {
 			params[`costShort${c.iso3}`] = offer(c.short);
 			params[`costShortDays${c.iso3}`] = days(t, c.short.days);
@@ -237,6 +172,8 @@ export function costInfoParams(t: Translator): Params {
 			time: duration(t, w.shown)
 		});
 		params[`costEmployees${w.iso3}`] = percent(t, Math.round(w.employeesPct));
+		params[`costTime${w.iso3}`] = duration(t, w.shown);
+		if (w.shownYearBefore !== null) params[`costTimeYearBefore${w.iso3}`] = duration(t, w.shownYearBefore);
 	}
 	return params;
 }

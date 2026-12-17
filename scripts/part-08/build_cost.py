@@ -262,6 +262,11 @@ def work():
         assert abs(float(r["working_time_hours"]) * 60 - minutes) < 1, r["iso3"]
         price, wage = float(r["price_lcu"]), float(r["median_hourly_earnings_lcu"])
         assert abs(price / wage * 60 - minutes) < 1, r["iso3"]
+        # The same survey one year earlier, where there is one: how much the result moves.
+        before = r["median_hourly_earnings_year_before_lcu"]
+        minutes_before = round(price / float(before) * 60) if before else None
+        if before:
+            assert abs(float(r["working_time_hours_at_pay_of_year_before"]) * 60 - minutes_before) < 1, r["iso3"]
         out.append(
             {
                 "iso3": r["iso3"],
@@ -274,6 +279,7 @@ def work():
                 "wageYear": int(r["median_hourly_year"]),
                 "minutes": minutes,
                 "shown": shown_minutes(minutes),
+                "shownYearBefore": shown_minutes(minutes_before) if before else None,
                 "employeesPct": number(r["employees_share_of_employment_pct"]),
                 "sources": list(dict.fromkeys([r["price_source_id"], r["wage_source_id"], *ids(r["other_source_ids"])])),
             }

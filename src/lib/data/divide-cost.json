@@ -661,6 +661,7 @@
 			"wageYear": 2025,
 			"minutes": 35,
 			"shown": 35,
+			"shownYearBefore": 35,
 			"employeesPct": 86.8,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -685,6 +686,7 @@
 			"wageYear": 2024,
 			"minutes": 71,
 			"shown": 70,
+			"shownYearBefore": 75,
 			"employeesPct": 47,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -709,6 +711,7 @@
 			"wageYear": 2025,
 			"minutes": 97,
 			"shown": 95,
+			"shownYearBefore": 100,
 			"employeesPct": 94,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -733,6 +736,7 @@
 			"wageYear": 2025,
 			"minutes": 133,
 			"shown": 135,
+			"shownYearBefore": 150,
 			"employeesPct": 69.4,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -757,6 +761,7 @@
 			"wageYear": 2025,
 			"minutes": 170,
 			"shown": 170,
+			"shownYearBefore": 180,
 			"employeesPct": 25.3,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -781,6 +786,7 @@
 			"wageYear": 2025,
 			"minutes": 285,
 			"shown": 285,
+			"shownYearBefore": null,
 			"employeesPct": 42.5,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -805,6 +811,7 @@
 			"wageYear": 2024,
 			"minutes": 758,
 			"shown": 780,
+			"shownYearBefore": 840,
 			"employeesPct": 13.2,
 			"sources": [
 				"itu-ipb-2025-baskets",
@@ -829,6 +836,7 @@
 			"wageYear": 2025,
 			"minutes": 1019,
 			"shown": 1020,
+			"shownYearBefore": 900,
 			"employeesPct": 15.5,
 			"sources": [
 				"itu-ipb-2025-baskets",

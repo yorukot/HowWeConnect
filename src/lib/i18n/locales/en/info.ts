@@ -271,7 +271,7 @@ export const info: readonly InfoSection[] = [
 					'wikipedia-pencil'
 				]
 			},
-			{ h: 'All cables and records' },
+			{ h: 'Submarine cables in general' },
 			{
 				sources: [
 					'stf-report-15',
@@ -853,7 +853,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'These shares are whole percents. The report prints the three largest volumes in tenths of a gigabyte, so their shares are only known to within half a point.'
+				p: 'The shares in this table are rounded to whole percents. The report prints the three largest volumes in tenths of a gigabyte, so their shares are only known to within half a point.'
 			},
 			{
 				p: 'The two lists do not hold the same apps. One that is missing from a list is outside the ten largest, not zero. The TV services are a group of many operators and have no single owner. {nameAmazonPrime} means the video service, not the membership.'
@@ -976,7 +976,7 @@ export const info: readonly InfoSection[] = [
 					['Data of machines', '{usersBelgiumDataMachinesAmount} million GB, {usersBelgiumDataMachines}'],
 					['Data of all others', '{usersBelgiumDataPersonalAmount} million GB, {usersBelgiumDataPersonal}'],
 					['One machine, per month', 'about {usersDataPerMachine}'],
-					['One other card, per month', 'about {usersDataPerOtherCard}']
+					['One of the other SIM cards, per month', 'about {usersDataPerOtherCard}']
 				]
 			},
 			{
@@ -1487,7 +1487,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'From the device to the roof', id: 'remote-onboard' },
 			{
-				p: 'It starts as it does at home, with Wi-Fi. A device talks to an access point above the ceiling. [Example](source:kontron-a201). But this Wi-Fi only joins the network of the aircraft. That is not yet the Internet. Behind the access point, the data pass through:'
+				p: 'It starts as it does at home, with Wi-Fi. A device talks to an access point above the ceiling. [Example](source:kontron-a201). But this Wi-Fi connects only to the network of the aircraft. That is not yet the Internet. Behind the access point, the data pass through:'
 			},
 			{
 				list: [
@@ -1779,6 +1779,9 @@ export const info: readonly InfoSection[] = [
 				p: 'Many texts still give 550 km for Starlink. That was the height in its license of 2021. [FCC, 2021](source:fcc-21-48). In January 2026 the operator announced that it would bring these satellites down. [Space.com](source:space-com-starlink-lowering). A new license gives 480 km. [FCC, 2026](source:fcc-26-36). By our count, 9,106 of the 11,149 satellites flew 460 to 486 km above the radius of the equator on December 16, 2026.'
 			},
 			{ h: 'Three kinds of orbit', id: 'space-orbits' },
+			{
+				p: 'Each percentage compares the area that can see one satellite at the height shown with the entire surface of Earth. We count places where it is at least 25° above the horizon. This describes line of sight. Actual service also depends on the network.'
+			},
 			{
 				p: 'On a circle, height alone decides how long one trip around Earth takes. A higher satellite has a longer way, and it also flies more slowly, because the pull of Earth is weaker there. We calculated:'
 			},
@@ -2164,7 +2167,7 @@ export const info: readonly InfoSection[] = [
 				list: [
 					'The stack is far too thin to see from a distance. It is drawn as a line of constant width. Its height is true.',
 					'The airliner, the Space Station and the satellites are enlarged. Their height above the ground is true.',
-					'Satellites are a small sample of orbits used for Internet service, and they move 60 times faster than in reality.',
+					'In the first part, the satellites are a small sample of orbits used for Internet service. In the part about space, they are all the active satellites of a public catalog. They move faster than in reality: 60 times in most pictures, and where another speed is used, its notes say so.',
 					'Most of the lines of the submarine cables are computed and approximate, and not every cable is shown. See [Submarine cables](#cables). The moving light on them is an illustration, not a measurement.',
 					'Hills around the Taipei basin are at true height. On the globe, shading makes relief easier to see.',
 					'The distance to the Moon varies. On average it is about 363,300 km at the nearest and 405,500 km at the farthest.'
@@ -2286,7 +2289,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Every 3D model was made for this page, most of them from published dimensions. They carry no manufacturer’s marks. Nearly all show generic or invented things. The space station and the navigation satellite follow real ones, and the beach and the mountains follow real terrain. Product names are used only to cite measurements.'
 			},
 			{
-				p: 'Typefaces: Instrument Serif, Inter and IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte and Blender. Full texts: [Licenses of software and fonts](asset:licenses.txt).'
+				p: 'Typefaces: Frank Ruhl Libre, Inter and IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte and Blender. Full texts: [Licenses of software and fonts](asset:licenses.txt).'
 			},
 			{
 				p: 'Typefaces for Chinese and Japanese: Noto Sans TC, Noto Serif TC, Noto Sans JP and Noto Serif JP, SIL Open Font License 1.1. They come from the Google Fonts repository on GitHub and were reduced to the letters each language uses here.'

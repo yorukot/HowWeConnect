@@ -84,7 +84,7 @@ class Screen {
 		earth.onload = draw;
 		earth.src = asset('assets/earth.webp' as Parameters<typeof asset>[0]);
 		// The number in the typeface of the page, once it is there.
-		document.fonts?.load(`150px 'Instrument Serif'`).then(draw, () => {});
+		document.fonts?.load(`150px 'Frank Ruhl Libre'`).then(draw, () => {});
 	}
 
 	update(view: View, on: number): void {
@@ -145,7 +145,7 @@ function paint(c: CanvasRenderingContext2D, earth: HTMLImageElement | null): voi
 	}
 	c.fillStyle = ink;
 	c.textBaseline = 'alphabetic';
-	c.font = `400 ${150 * px}px 'Instrument Serif', 'Times New Roman', serif`;
+	c.font = `400 ${150 * px}px 'Frank Ruhl Libre', 'Times New Roman', serif`;
 	c.fillText(figure, left(30), 410 * px);
 	bar(left(30) + c.measureText(figure).width + 12 * px, 388, 116, 14, ink);
 	// The bar of the tour: the parts as dashes, and the button that goes on.

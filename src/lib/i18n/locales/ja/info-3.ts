@@ -155,7 +155,7 @@ export const info3: readonly InfoSection[] = [
 				p: 'IXは1台の中央のコンピューターではなく、スイッチで構成される。複数の建物にまたがることもある（[PeeringDB](source:peeringdb-ix-2026-12-16)）。参加者は、ほかのすべての参加者と自動的にトラフィックを交換するわけではない（[TPIX](source:tpix-site)）。'
 			},
 			{
-				p: '2026年12月16日、あるディレクトリには、世界で稼働中のIXが約{travelExchangePoints}か所載っていた（[PCH](source:pch-ixp-directory)）。運営者が自ら登録する別のディレクトリには、約{travelExchangeRecords}件の登録があった（[PeeringDB](source:peeringdb-ix-2026-12-16)）。TPIXとTWIXは台湾にある2つのIXである（[TPIX](source:tpix-site)、[TWIX](source:cht-twix)）。画面のIXは、そのどちらでもない。'
+				p: '2026年12月16日、あるディレクトリには、世界で稼働中のIXが約{travelExchangePoints}か所載っていた（[PCH](source:pch-ixp-directory)）。運営者が自ら登録する別のディレクトリには、約{travelExchangeRecords}件の登録があった（[PeeringDB](source:peeringdb-ix-2026-12-16)）。TPIXとTWIXは、台湾にあるIXのうちの2つである（[TPIX](source:tpix-site)、[TWIX](source:cht-twix)）。画面のIXは、そのどちらでもない。'
 			},
 			{ h: '経路の見つけ方', id: 'travel-bgp' },
 			{

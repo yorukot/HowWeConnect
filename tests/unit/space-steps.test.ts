@@ -7,6 +7,9 @@ import { narrative } from '../../src/lib/i18n/locales/en/narrative';
 import { Translator } from '../../src/lib/i18n/translator';
 import type { UiKey } from '../../src/lib/i18n/types';
 import { nameParams } from '../../src/lib/ui/values';
+import { STAGES } from '../../src/lib/space/constellation';
+import { STOPS } from '../../src/lib/space/height-views';
+import { footprintShare } from '../../src/lib/space/visibility';
 import { arrivals, RACE, raceResult } from '../../src/lib/space/link-views';
 import type { Space } from '../../src/lib/space/state';
 import { makeFrame } from '../../src/lib/tour/frame';
@@ -239,24 +242,46 @@ describe('the steps of "Internet from space"', () => {
 	});
 
 	it('shows far places only with the satellites that serve them', () => {
-		for (const [id, t] of [
-			['both', 12],
-			['offline', 9.6]
-		] as const) {
-			const { remote } = at(id).compose(t, FRAMES[0]!);
-			expect(remote!.links, id).toBe(1);
-			// Neither the ship nor the first aircraft, whose satellite is far outside of the picture.
-			expect([remote!.few, remote!.second, remote!.ship, remote!.first], id).toEqual([1, 1, 0, 0]);
-		}
+		const { duration, compose } = at('both');
+		const { remote } = compose(12, FRAMES[0]!);
+		expect(remote!.links).toBe(1);
+		expect([remote!.few, remote!.second, remote!.ship, remote!.first]).toEqual([1, 1, 0, 0]);
 		// One satellite for each of them as long as they are on show: no line jumps to another.
-		const clocks = [at('both'), at('offline')].flatMap(({ duration, compose }) =>
-			moments(duration)
-				.map((t) => compose(t, FRAMES[0]!).remote!)
-				.filter(({ links }) => links > 0.004)
-				.map(({ orbit }) => orbit)
-		);
+		const clocks = moments(duration)
+			.map((t) => compose(t, FRAMES[0]!).remote!)
+			.filter(({ links }) => links > 0.004)
+			.map(({ orbit }) => orbit);
+		expect(at('offline').compose(9.6, FRAMES[0]!).remote).toBeUndefined();
 		for (const place of ['second', 'home'] as const)
 			expect(new Set(clocks.map((orbit) => servedBy(place, orbit).join())).size, place).toBe(1);
+	});
+
+	it('compares the visible area of one satellite, then reports coverage for complete configurations', () => {
+		const orbit = at('orbits');
+		expect(orbit.stops).toEqual([orbit.duration]);
+		expect(orbit.marks.map((m) => m.id)).toEqual(['visible-low', 'visible-medium', 'visible-geostationary']);
+		const low = footprintShare(STOPS.broadband);
+		const medium = footprintShare(STOPS.navigation);
+		const high = footprintShare(STOPS.geostationary);
+		expect(low).toBeCloseTo(STAGES[0]!.globe, 4);
+		expect(low).toBeLessThan(medium);
+		expect(medium).toBeLessThan(high);
+		const cover = at('cover');
+		const seen = new Set<number>();
+		for (const t of moments(cover.duration)) {
+			const { count, presence } = cover.compose(t, FRAMES[0]!).space.cover;
+			const figures = cover.measures!(t).figures;
+			if (!figures) continue;
+			expect(presence).toBe(1);
+			const stage = STAGES.find((s) => s.count === count);
+			const area = figures.find((f) => f.label === 'figure.covered');
+			if (!stage) expect(area).toBeUndefined();
+			else {
+				expect(area!.value).toBeCloseTo(stage.globe * 100);
+				seen.add(count);
+			}
+		}
+		expect([...seen]).toEqual([1, 28, 196, 616]);
 	});
 
 	it('says what a point stands for before the last question', () => {

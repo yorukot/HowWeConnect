@@ -604,11 +604,17 @@ export async function holdings(page: Page): Promise<Record<string, number>> {
 // ── The menu of free exploration ─────────────────────────────────────────────
 
 /**
- * An entry of the menu, by its name. It is in the page while the menu is closed, so that what it says
- * can be read; only `go` and `goByKeys` choose it.
+ * An entry of the menu: by its name, or by the id of the place it leads to (`{ place: 'ocean' }`), which
+ * is the same in every language. It is in the page while the menu is closed, so that what it says can be
+ * read; only `go` and `goByKeys` choose it.
  */
-export const place = (page: Page, name: string) =>
-	page.getByTestId('menu-panel').getByRole('button', { name, exact: true, includeHidden: true });
+export type Destination = string | { readonly place: string };
+export const place = (page: Page, to: Destination) => {
+	const panel = page.getByTestId('menu-panel');
+	return typeof to === 'string'
+		? panel.getByRole('button', { name: to, exact: true, includeHidden: true })
+		: panel.locator(`[data-place="${to.place}"]`);
+};
 /** Opens the menu, unless it is open. */
 export async function openMenu(page: Page, how: 'click' | 'tap' = 'click'): Promise<void> {
 	const panel = page.getByTestId('menu-panel');
@@ -617,17 +623,19 @@ export async function openMenu(page: Page, how: 'click' | 'tap' = 'click'): Prom
 	await expect(panel).toBeVisible();
 }
 /** Goes to a place as a visitor does: opens the menu and chooses the place in it, which closes it. */
-export async function go(page: Page, name: string, how: 'click' | 'tap' = 'click'): Promise<void> {
+export async function go(page: Page, to: Destination, how: 'click' | 'tap' = 'click'): Promise<void> {
 	await openMenu(page, how);
-	await place(page, name)[how]();
+	const entry = place(page, to);
+	await entry.scrollIntoViewIfNeeded();
+	await entry[how]();
 	await expect(page.getByTestId('menu-panel')).toBeHidden();
 }
 /** The same with the keyboard alone. */
-export async function goByKeys(page: Page, name: string): Promise<void> {
+export async function goByKeys(page: Page, to: Destination): Promise<void> {
 	await page.getByTestId('menu').focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByTestId('menu-panel')).toBeVisible();
-	await place(page, name).focus();
+	await place(page, to).focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByTestId('menu-panel')).toBeHidden();
 }

@@ -201,7 +201,8 @@
 		<div
 			class={['mark', flat && 'flat', flat, side && side !== 'below' && 'beside']}
 			class:note={id.startsWith('illustrative')}
-			class:lines={t.ui(text, params).includes('\n')}
+			class:income={id.startsWith('cost-group-')}
+			class:lines={id === 'cost-target' || t.ui(text, params).includes('\n')}
 			bind:this={elements[text]}
 			style="opacity: 0"
 		>
@@ -293,6 +294,10 @@
 	.beside:global(.leftward) > :last-child {
 		left: auto;
 		right: var(--pole, 34px);
+	}
+	.income > :last-child {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
 	}
 	.flat::before,
 	.flat::after {

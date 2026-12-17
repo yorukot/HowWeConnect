@@ -160,7 +160,7 @@ describe('registry', () => {
 		expect(new Set(LOCALES.map((l) => l.name)).size).toBe(LOCALES.length);
 		for (const l of LOCALES) expect(Intl.getCanonicalLocales(l.code)[0], l.code).toBe(l.code);
 	});
-	it('has fonts for every script that Inter and Instrument Serif lack, and only there', () => {
+	it('has fonts for every script that Inter and Frank Ruhl Libre lack, and only there', () => {
 		for (const l of LOCALES) {
 			const sheet = `static/fonts/${l.code}/fonts.css`;
 			expect(existsSync(sheet), sheet).toBe(l.fonts);

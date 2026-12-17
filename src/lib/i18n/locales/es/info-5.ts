@@ -33,7 +33,7 @@ export const info5: readonly InfoSection[] = [
 			},
 			{ h: 'Del dispositivo al techo', id: 'remote-onboard' },
 			{
-				p: 'Empieza igual que en casa, con wifi. Un dispositivo se comunica con un punto de acceso sobre el techo de la cabina. [Ejemplo](source:kontron-a201). Pero este wifi solo une la red del avión. Eso todavía no es internet. Detrás del punto de acceso, los datos pasan por:'
+				p: 'Empieza igual que en casa, con wifi. Un dispositivo se comunica con un punto de acceso sobre el techo de la cabina. [Ejemplo](source:kontron-a201). Pero este wifi solo conecta con la red del avión. Eso todavía no es internet. Detrás del punto de acceso, los datos pasan por:'
 			},
 			{
 				list: [
@@ -146,7 +146,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'Las redes reales no reparten a partes iguales. Reparten según la demanda, y los planes fijan límites. Una aerolínea tiene un plan solo para mensajes. [TAP](source:tap-wifi). Un satélite también se comparte, entre muchos aviones, barcos y hogares a la vez.'
 			},
 			{
-				p: 'Nuestro ejemplo está en un rango probable. A principios de 2025, los pasajeros midieron estas medianas con un dispositivo. [Ookla](source:ookla-inflight-2025q1).'
+				p: 'Nuestro ejemplo está en un rango probable. A principios de 2025, los pasajeros midieron estas medianas con un solo dispositivo. [Ookla](source:ookla-inflight-2025q1).'
 			},
 			{
 				table: [

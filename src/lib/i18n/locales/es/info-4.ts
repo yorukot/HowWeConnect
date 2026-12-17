@@ -43,13 +43,13 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: 'Cuánto mide el camino', id: 'ocean-length' },
 			{
-				p: 'La longitud exacta de la fibra entre Toucheng y California no figura en los documentos públicos que leímos. Describen un cable principal de unos {oceanTrunk}. Termina donde sale de él el ramal a Filipinas. Un ramal de unos {oceanBranch} lleva a Taiwán, y sale antes del cable principal. [FCC](source:fcc-da-22-141). Así que solo podemos dar dos límites. Nuestro ejemplo es un número redondo entre ellos.'
+				p: 'La longitud exacta de la fibra entre Toucheng y California no figura en los documentos públicos que leímos. Describen un cable principal de unos {oceanTrunk}. Termina donde sale de él el ramal a Filipinas. Un ramal de unos {oceanBranch} lleva a Taiwán, y se separa del cable principal antes. [FCC](source:fcc-da-22-141). Así que solo podemos dar dos límites. Nuestro ejemplo es un número redondo entre ellos.'
 			},
 			{
 				table: [
 					['Línea más corta sobre la Tierra, calculada', 'unos {oceanShortestWay}'],
 					['Nuestro ejemplo', '{oceanExample}'],
-					['Ambas partes juntas, calculado', 'unos {oceanLongestWay}']
+					['Suma de ambas partes, calculada', 'unos {oceanLongestWay}']
 				]
 			},
 			{ h: 'Hacia las profundidades', id: 'ocean-descent' },
@@ -116,7 +116,7 @@ export const info4: readonly InfoSection[] = [
 				p: 'Una fibra lleva muchas longitudes de onda de luz al mismo tiempo. Cada longitud de onda lleva su propia señal. Comparten el núcleo, y un equipo en el otro extremo las vuelve a separar. [Wikipedia](source:wikipedia-wdm). La imagen muestra cuatro. Dos fibras forman un par, una para cada sentido. [Wikipedia](source:wikipedia-submarine-cable).'
 			},
 			{
-				p: 'La luz se debilita en su camino por el vidrio. Cada {oceanAmplifierFrom} a {oceanAmplifierTo} kilómetros, un amplificador en el fondo marino vuelve a hacerla más intensa. [ICPC, 2009](source:icpc-unep-2009-text), [patente, 2021](source:hengtong-wo2021003805). El amplificador de la imagen está simplificado y no es el producto de un fabricante. Mide unos {oceanAmplifierLength} de largo y {oceanAmplifierWidth} de grosor, como uno de un dibujo de 2009. [ICPC](source:icpc-unep-2009-fig25). Su forma y su color, y su lugar en el fondo marino, son elección nuestra.'
+				p: 'La luz se debilita en su camino por el vidrio. Cada {oceanAmplifierFrom} a {oceanAmplifierTo} kilómetros, un amplificador en el fondo marino vuelve a hacerla más intensa. [ICPC, 2009](source:icpc-unep-2009-text), [patente, 2021](source:hengtong-wo2021003805). El amplificador de la imagen está simplificado y no es el producto de ningún fabricante concreto. Mide unos {oceanAmplifierLength} de largo y {oceanAmplifierWidth} de grosor, como uno de un dibujo de 2009. [ICPC](source:icpc-unep-2009-fig25). Su forma y su color, y su lugar en el fondo marino, son elección nuestra.'
 			},
 			{
 				p: 'La licencia de la Pacific Light Cable Network indica al menos {oceanPairCapacity} terabits por segundo por cada par de fibras del cable principal. [FCC](source:fcc-da-22-141). En 2018, la empresa que está detrás planeaba {oceanWavelengths} longitudes de onda con {oceanWavelengthRate} gigabits por segundo cada una, lo que da la misma cifra. [Pacific Light Data Communication](source:pldc-landing-2018).'
@@ -152,7 +152,7 @@ export const info4: readonly InfoSection[] = [
 				p: 'No compares nuestro número de sistemas con el de las bases de datos. Cada lista tiene sus propias reglas sobre qué cuenta como un sistema. Hay más sobre nuestro mapa en [Cables submarinos](#cables).'
 			},
 			{
-				p: 'Algunas líneas siguen cartas abiertas. Para las demás, un programa busca un camino probable por el agua. El cable real puede estar en otro lugar. Todas las líneas se dibujan mucho más anchas que los cables. A escala real no se vería ninguno.'
+				p: 'Algunas líneas siguen cartas náuticas abiertas. Para las demás, un programa busca un camino probable por el agua. El cable real puede estar en otro lugar. Todas las líneas se dibujan mucho más anchas que los cables. A escala real no se vería ninguno.'
 			},
 			{ h: 'El sistema de cable más largo', id: 'ocean-records' },
 			{
@@ -177,7 +177,7 @@ export const info4: readonly InfoSection[] = [
 			{
 				p: 'No es un récord mundial. SEA-ME-WE 3 también llegó a {oceanCountriesRetired} países con las mismas reglas. [Operador](source:smw3-operator). 2Africa solo tiene la cifra más alta entre los sistemas en servicio que registramos.'
 			},
-			{ h: 'Por qué ningún cable se llama el más transitado', id: 'ocean-busiest' },
+			{ h: 'Por qué no se nombra el cable más transitado', id: 'ocean-busiest' },
 			{
 				p: '¿Qué cable lleva más datos? Nadie ha publicado una respuesta. Los propietarios saben cuánto pasa por sus cables, pero no lo publican para cada cable.'
 			},
@@ -199,7 +199,7 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: 'Cuánto pasa por los cables', id: 'ocean-share' },
 			{
-				p: 'Casi todos los datos entre continentes viajan por cables submarinos. Se suele citar “más del 99 %”, también la Unión Internacional de Telecomunicaciones, que no da ninguna fuente. [UIT, 2026](source:itu-iab-2026). TeleGeography buscó el origen de la cifra en 2023. Cree que la afirmación es cierta, pero no pudo calcular la proporción, porque faltan cifras sobre los satélites. [TeleGeography](source:tg-myth-99). Por eso el recorrido no la usa.'
+				p: 'Casi todos los datos entre continentes viajan por cables submarinos. Se suele citar “más del 99 %”; también lo hace la Unión Internacional de Telecomunicaciones, que no da ninguna fuente. [UIT, 2026](source:itu-iab-2026). TeleGeography buscó el origen de la cifra en 2023. Cree que la afirmación es cierta, pero no pudo calcular la proporción, porque faltan cifras sobre los satélites. [TeleGeography](source:tg-myth-99). Por eso el recorrido no la usa.'
 			},
 			{ h: 'Un avión sobre el océano', id: 'ocean-above' },
 			{

@@ -8,7 +8,7 @@ export const ENDING_LAYOUT = {
 	'ending.all': { row: 1 },
 	'ending.time': { row: 2, figure: 'medium', live: true, wrap: true },
 	'ending.transferred': { row: 3 },
-	'ending.amount': { row: 4, figure: 'large', live: true },
+	'ending.amount': { row: 4, figure: 'large', wide: true, live: true },
 	'ending.message': { row: 1 },
 	'ending.photograph': { row: 2 },
 	'ending.idea': { row: 3 },

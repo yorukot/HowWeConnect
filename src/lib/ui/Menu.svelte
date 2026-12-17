@@ -1,21 +1,22 @@
 <script lang="ts">
 	import type { Experience, Status } from '../engine/experience';
+	import type { UiKey } from '../i18n/types';
 	import { useTranslator } from './context';
+	import { fade } from './fade';
 	import Icon from './Icon.svelte';
-	import { hereIn, MENU_GROUPS, type MenuEntry, ready } from './menu';
+	import { hereIn, type MenuEntry, type MenuLink, ready, TOUR_PARTS, type TourPart } from './menu';
 
 	/**
-	 * The way to every place of free exploration (menu.ts). On a wide screen the button stands in the
-	 * top corner beside the way back into the tour, and the menu opens below it at the side of the
-	 * picture; on a phone the button is at the bottom, and the menu is a sheet that rises there.
+	 * The way to every place of free exploration (menu.ts): the data first, then the tour part by part,
+	 * each with the views it made. On a wide screen the button stands in the top corner beside the way
+	 * back into the tour, and the menu opens below it at the side of the picture; on a phone the button is
+	 * at the bottom, and the menu is a sheet that rises there.
 	 */
 	const { status, tour, reduced }: { status: Status; tour: Experience; reduced: boolean } = $props();
 	const t = useTranslator();
-	const groups = MENU_GROUPS.map((group) => ({
-		...group,
-		entries: ready().filter((entry) => entry.group === group.id)
-	})).filter(({ entries }) => entries.length);
+	const entries = ready();
 	const here = $derived(hereIn(status));
+	const title = (part: TourPart) => t.ui(`chapter.${part.id}` as UiKey);
 
 	let open = $state(false);
 	let button: HTMLButtonElement | undefined = $state();
@@ -28,7 +29,9 @@
 		dialog.showModal();
 		// The keyboard starts where the visitor is.
 		const at =
-			list?.querySelector<HTMLElement>('[aria-current]') ?? list?.querySelector<HTMLElement>('button');
+			list?.querySelector<HTMLElement>('.data [aria-current]') ??
+			list?.querySelector<HTMLElement>('[aria-current]') ??
+			list?.querySelector<HTMLElement>('button');
 		at?.focus();
 	}
 	function close() {
@@ -36,15 +39,20 @@
 		open = false;
 		button?.focus({ preventScroll: true });
 	}
-	function choose(entry: MenuEntry) {
+	function choose(way: MenuEntry | MenuLink) {
 		close();
-		entry.go?.(tour);
+		way.go?.(tour);
+	}
+	/** The tour, from the beginning of a part. */
+	function play(part: TourPart) {
+		close();
+		tour.goTo(part.start);
 	}
 
 	function keys(e: KeyboardEvent) {
-		const entries = [...(list?.querySelectorAll<HTMLElement>('[data-place]') ?? [])];
-		const at = entries.indexOf(document.activeElement as HTMLElement);
-		const go = (i: number) => entries[(i + entries.length) % entries.length]?.focus();
+		const all = [...(list?.querySelectorAll<HTMLElement>('li > button, .links button') ?? [])];
+		const at = all.indexOf(document.activeElement as HTMLElement);
+		const go = (i: number) => all[(i + all.length) % all.length]?.focus();
 		if (e.key === 'Escape') close();
 		else if (e.key === 'ArrowDown') go(at + 1);
 		else if (e.key === 'ArrowUp') go(at < 0 ? -1 : at - 1);
@@ -87,28 +95,59 @@
 			<Icon name="close" />
 		</button>
 	</header>
-	<nav bind:this={list} aria-label={t.ui('explore.places')}>
-		{#each groups as { id: group, name, entries } (group)}
-			<h3 id="menu-{group}">{t.ui(name)}</h3>
-			<ul class={group} aria-labelledby="menu-{group}">
-				{#each entries as entry (entry.id)}
-					<li>
-						<button
-							data-place={entry.id}
-							aria-current={here === entry.id ? 'location' : undefined}
-							aria-labelledby="menu-{entry.id}"
-							aria-describedby={entry.about ? `menu-${entry.id}-about` : undefined}
-							onclick={() => choose(entry)}
-						>
-							<span class="name" id="menu-{entry.id}">{t.ui(entry.name)}</span>
-							{#if entry.about}
-								<span class="about" id="menu-{entry.id}-about">{t.ui(entry.about)}</span>
-							{/if}
-						</button>
-					</li>
-				{/each}
-			</ul>
-		{/each}
+	<nav bind:this={list} aria-label={t.ui('explore.places')} {@attach fade}>
+		<h3 id="menu-data">{t.ui('menu.data')}</h3>
+		<ul class="data" aria-labelledby="menu-data">
+			{#each entries as entry (entry.id)}
+				<li>
+					<button
+						data-place={entry.id}
+						aria-current={here === entry.id ? 'location' : undefined}
+						aria-labelledby="menu-{entry.id}"
+						aria-describedby="menu-{entry.id}-about"
+						onclick={() => choose(entry)}
+					>
+						<span class="name" id="menu-{entry.id}">{t.ui(entry.name)}</span>
+						<span class="about" id="menu-{entry.id}-about">{t.ui(entry.about)}</span>
+					</button>
+				</li>
+			{/each}
+		</ul>
+
+		<h3 id="menu-tour">{t.ui('menu.tour')}</h3>
+		<p class="hint">{t.ui('menu.tour.about')}</p>
+		<ol class="parts" aria-labelledby="menu-tour">
+			{#each TOUR_PARTS as part (part.id)}
+				<li>
+					<button
+						class="part"
+						data-part={part.id}
+						aria-label={t.ui('tour.part', { n: part.n, title: title(part) })}
+						onclick={() => play(part)}
+					>
+						<span class="n">{t.format.number(part.n)}</span>
+						<span class="title" id="menu-part-{part.id}">{title(part)}</span>
+						<Icon name="play" />
+					</button>
+					{#if part.links.length}
+						<ul class="links" aria-labelledby="menu-part-{part.id}" {@attach fade}>
+							{#each part.links as link (link.id)}
+								<li>
+									<button
+										data-view={link.id}
+										data-place={link.place}
+										aria-current={link.here(status) ? 'location' : undefined}
+										onclick={() => choose(link)}
+									>
+										{t.ui(link.name)}
+									</button>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</li>
+			{/each}
+		</ol>
 	</nav>
 </dialog>
 
@@ -140,7 +179,7 @@
 		--top: calc(var(--edge-t) + 38px);
 		position: fixed;
 		inset: var(--top) calc(var(--edge-r) - 14px) auto auto;
-		width: 340px;
+		width: 360px;
 		max-width: calc(100vw - var(--edge-l) - var(--edge-r));
 		max-height: calc(100dvh - var(--top) - var(--edge-b) - 60px);
 		margin: 0;
@@ -196,7 +235,18 @@
 		min-height: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
+		scrollbar-width: thin;
 		padding: 0 20px 16px;
+	}
+	/* More follows below, or lies above. */
+	nav:global([data-more]) {
+		mask-image: linear-gradient(to bottom, black calc(100% - 36px), transparent);
+	}
+	nav:global([data-past]) {
+		mask-image: linear-gradient(to bottom, transparent, black 24px);
+	}
+	nav:global([data-past][data-more]) {
+		mask-image: linear-gradient(to bottom, transparent, black 24px, black calc(100% - 36px), transparent);
 	}
 	h3 {
 		margin: 6px 0 2px;
@@ -204,18 +254,40 @@
 		font-weight: 400;
 		color: var(--ink-2);
 	}
-	ul {
+	ul,
+	ol {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
+	button {
+		text-align: start;
+	}
+	@media (hover: hover) {
+		button:hover :is(.name, .title),
+		.links button:hover {
+			color: var(--data);
+		}
+	}
+	li button:focus-visible {
+		outline-offset: 1px;
+	}
+	[aria-current] .name,
+	.links [aria-current] {
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--rule-strong);
+		text-underline-offset: 5px;
+	}
+
+	/* The data: a name and what can be done there. */
 	.data button {
 		display: grid;
 		justify-items: start;
 		gap: 1px;
 		width: 100%;
 		padding: 8px 0;
-		text-align: start;
 	}
 	.name {
 		font-size: 15px;
@@ -228,52 +300,75 @@
 		color: var(--ink-2);
 		text-wrap: pretty;
 	}
-	/* The places of the tour: smaller, in two columns below a line. */
-	.tour {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		column-gap: 16px;
-	}
-	h3:not(:first-child) {
+
+	/* The tour below a line: each part plays it from there, and its views follow in smaller letters. */
+	#menu-tour {
 		margin-top: 10px;
 		padding-top: 12px;
 		border-top: 1px solid var(--rule);
 	}
-	.tour button {
-		display: flex;
-		align-items: center;
-		width: 100%;
-		min-height: 34px;
-		text-align: start;
-	}
-	.tour .name {
-		font-size: 14px;
+	.hint {
+		margin: 0 0 4px;
+		font-size: 12.5px;
+		line-height: 1.4;
 		color: var(--ink-2);
 	}
-	@media (hover: hover) {
-		li button:hover .name {
-			color: var(--data);
-		}
+	.parts > li + li {
+		margin-top: 2px;
 	}
-	[aria-current] .name {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-decoration-color: var(--rule-strong);
-		text-underline-offset: 5px;
+	.part {
+		display: grid;
+		grid-template-columns: 22px auto 14px;
+		align-items: center;
+		column-gap: 4px;
+		min-height: 34px;
+		padding-block: 3px;
 	}
-	.tour [aria-current] .name {
+	.n {
+		font: 400 11.5px/1 var(--mono);
+		color: var(--ink-2);
+	}
+	.title {
+		font-size: 14.5px;
+		line-height: 1.3;
 		color: var(--ink);
 	}
-	li button:focus-visible {
-		outline-offset: 1px;
+	.part :global(svg) {
+		width: 13px;
+		height: 13px;
+		color: var(--ink-2);
+		opacity: 0.7;
 	}
-	@media (pointer: coarse), (max-width: 700px) {
-		.tour button {
+	.part:hover :global(svg) {
+		color: var(--data);
+		opacity: 1;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 12px;
+		margin: -2px 0 4px 26px;
+	}
+	.links button {
+		min-height: 26px;
+		font-size: 13px;
+		line-height: 1.3;
+		color: var(--ink-2);
+		white-space: nowrap;
+	}
+	@media (pointer: coarse) {
+		.part {
 			min-height: 44px;
+		}
+		.links button {
+			min-height: 36px;
 		}
 	}
 
-	/* On a phone the button stands in the bottom corner, and the menu is a sheet that rises there. */
+	/*
+	 * On a phone the button stands in the bottom corner, and the menu is a sheet that rises there. The
+	 * views of a part are one line that can be pushed along.
+	 */
 	@media (max-width: 700px) {
 		.toggle {
 			position: fixed;
@@ -307,6 +402,22 @@
 		}
 		nav {
 			padding: 0 var(--edge-r) calc(var(--edge-b) + 12px) var(--edge-l);
+		}
+		.part {
+			min-height: 44px;
+		}
+		.links {
+			flex-wrap: nowrap;
+			overflow: auto hidden;
+			scrollbar-width: none;
+			margin-inline-end: calc(-1 * var(--edge-r));
+			padding-inline-end: var(--edge-r);
+		}
+		.links:global([data-more]) {
+			mask-image: linear-gradient(to right, black calc(100% - 44px), transparent);
+		}
+		.links button {
+			min-height: 40px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

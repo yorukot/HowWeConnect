@@ -66,7 +66,11 @@ printed 45.5 m column grid, and are good to about ±0.3 m (crown ±0.5 m).
 - n runs from 0 to 7. Each of the eight modules has eight 4.2 m storeys and
   leans outward by about 4.7 degrees. The base leans inward by about 4.4 degrees.
 - Storey heights: level 1 is 4.2 m, level 2 is 8.4 m, levels 3 to 6 are 6.3 m
-  and levels 7 to 90 are 4.2 m. They sum to exactly 448.0 m at the roof.
+  and levels 7 to 90 are 4.2 m. They sum to 390.6 m, the height of level 91
+  (the roof deck). The source record writes "levels 7 to 91", from floor 7 to
+  floor 91; that is the same 84 storeys. With the storeys above level 91 that
+  `scripts/data/verify_comparisons.py` adds (five of 3.4 m, four of 5.8 m, then
+  7.2 m and 10 m), the sum is exactly 448.0 m at the roof.
 - The base plan is square. Above level 26 each corner has a "double notch" with
   2.5 m steps (STRUCTURE magazine).
 - The drawing does not show the spire, so its width and taper are an assumption.
