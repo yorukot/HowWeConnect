@@ -3,7 +3,7 @@
  * sorted by code point. subset_fonts.py reads it to know which glyphs a font subset must keep.
  *
  * Two sources: every character in the files of src/lib/i18n/locales/<code>/ (keys and code are
- * ASCII, which the fonts leave to Inter and Frank Ruhl Libre), and what `Intl` writes at run time
+ * ASCII, which the fonts leave to Instrument Sans and Newsreader), and what `Intl` writes at run time
  * with the options of src/lib/i18n/formats.ts: numbers, units, months, dates, lists and the names
  * of countries.
  *

@@ -69,7 +69,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each panel.rows as { id, name, shares, printed, notes } (id)}
+					{#each panel.rows as { id, name, apps, shares, printed, notes } (id)}
 						<tr class:chosen={focus === id} class:rest={focus !== undefined && focus !== id}>
 							<th scope="row">
 								{#if panel.pick}
@@ -79,6 +79,8 @@
 								{/if}
 								{#if focus === id || !panel.pick}
 									{#each notes as line (line)}<p>{line}</p>{/each}
+								{:else if apps && apps !== name}
+									<p>{apps}</p>
 								{/if}
 							</th>
 							{#each shares as share, i (i)}
@@ -220,7 +222,7 @@
 		width: 4.6em;
 		text-align: end;
 		vertical-align: top;
-		font: 400 13px/31px var(--mono);
+		font: 400 13px/31px var(--sans);
 		font-variant-numeric: tabular-nums;
 	}
 	.rest {
@@ -228,7 +230,7 @@
 	}
 	.chosen button,
 	.chosen td {
-		font-weight: 560;
+		color: var(--data);
 	}
 	th button:hover {
 		color: var(--data);

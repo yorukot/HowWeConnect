@@ -3,12 +3,19 @@ import { DIVIDE_UI } from './divide';
 
 /**
  * Interface text in Japanese. Sentences are in です・ます調, labels are noun phrases. Text of Part 08
- * is in `./divide`; keys not translated yet fall back to English.
+ * is in `./divide`.
  */
 export const ui: Catalog['ui'] = {
 	'site.title': 'How We Connect',
+	'site.topic': '3Dでわかるインターネットの仕組み',
 	'site.description':
-		'世界がインターネットでやり取りするデータの量を、1台のハードディスクから月まで、インタラクティブな3Dで示します。',
+		'台北の家から太平洋の向こうまで、データはどう届くのでしょうか。3Dの地球儀を回しながら、海底ケーブルや衛星、世界の通信量やデジタルデバイドを見ていきます。',
+	'site.preview': 'How We Connect の題名と、東アジアの海底ケーブルを青い線で示した地球儀。',
+	'guide.read': '解説を読む',
+	'guide.view': '3Dで見る',
+	'guide.title': 'データはどう世界を巡るのか。海底ケーブルから衛星まで',
+	'guide.intro':
+		'インターネットでは毎秒どれほどのデータが行き交うのでしょうか。光ファイバーや衛星を通る通信の経路をたどり、数字の出典と計算方法も確認できます。',
 	'tour.start': 'ツアーを始める',
 	'tour.resume': 'ツアーを再開',
 	'tour.next': '次へ',
@@ -39,6 +46,12 @@ export const ui: Catalog['ui'] = {
 	'tour.loading': '次のシーンを読み込んでいます',
 	'tour.failed': '次のシーンを読み込めませんでした。',
 	'tour.retry': '再試行',
+	// First visit. The {icon} placeholder shows the button that opens the notes.
+	'welcome.start': 'ツアーを始める',
+	'welcome.explore': '自由に探索',
+	'welcome.sources': '左下の{icon}ボタンから、各数値の出典や計算方法、データの限界を確認できます。',
+	'welcome.estimates':
+		'インターネットの全体像を正確に測ることはできないため、ここで紹介する数値の多くは推計です。国際機関、企業、研究者による推計と、私たちが計算した値を使っています。出典や時期、算出方法は注記に記載しています。',
 	'explore.places': '移動先',
 	'explore.system': '地球と月',
 	'explore.earth': '地球',
@@ -55,6 +68,23 @@ export const ui: Catalog['ui'] = {
 		'このハードディスクの容量は{capacity}です。1ゼタバイトで、これが{count}台いっぱいになります。',
 	'explore.zoomIn': 'ズームイン',
 	'explore.zoomOut': 'ズームアウト',
+	// The menu of free exploration (src/lib/ui/menu.ts).
+	'menu.title': 'メニュー',
+	'menu.close': 'メニューを閉じる',
+	'menu.data': 'データを探索',
+	'menu.tour': 'パート別のツアー',
+	'menu.tour.about': '好きなパートからツアーを再生したり、個々の画面を自由に探索したりできます。',
+	'menu.earth.about': '海底ケーブル、衛星、人々、そして昼と夜。ケーブルや衛星を検索できます。',
+	'menu.countries': '国・地域',
+	'menu.countries.about':
+		'国ごとのインターネット利用率、通信速度、IPアドレス。1か国のデータを見たり、2か国を比較したりできます。',
+	'menu.networks.about':
+		'インターネットを構成するネットワークとそのつながりを見てみましょう。名前やAS番号で検索できます。',
+	'menu.addresses': 'IPv4アドレス',
+	'menu.addresses.about': '4,294,967,296個のIPv4アドレスすべてと、その保有者を表示します。',
+	'menu.users.about': 'オンラインとオフラインの人々、人と機械の接続、ボットからのリクエストを見ていきます。',
+	'menu.plates.about':
+		'モバイル回線と固定回線で何をダウンロードしているのかを、コンテンツ別、アプリ別、企業別に見ていきます。',
 	// The Earth home: what can be switched on and off on the globe (src/lib/earth/layers.ts).
 	'layer.group': '地球に表示',
 	'layer.cables': 'ケーブル',
@@ -223,6 +253,7 @@ export const ui: Catalog['ui'] = {
 	'table.plain': '100台のハードディスクの分け方を選んでください。',
 	'table.about.mobile': '{year}年のモバイルネットワークでのダウンロード（Sandvine調べ）',
 	'table.about.fixed': '{year}年の固定ブロードバンドでのダウンロード（Sandvine調べ）',
+	'table.about.owners': '{network} · Sandvine、{year}年。各社の集計には表にあるアプリのみを含む。',
 	'table.about.pair': '{year}年のダウンロード（Sandvine調べ）',
 	'table.unlisted': 'このネットワークで挙げられた10のアプリには含まれない',
 	'table.regroup': '並べ替えをもう一度',
@@ -470,6 +501,7 @@ export const ui: Catalog['ui'] = {
 	'mix.messaging': 'メッセージ',
 	'mix.voice-calls': '音声通話',
 	'mix.other': 'その他すべて',
+	'mix.listed-apps': '{company}のアプリ{n}つ',
 	'mix.other-apps': 'その他のアプリ',
 	'mix.youtube': 'YouTube',
 	'mix.facebook': 'Facebook',

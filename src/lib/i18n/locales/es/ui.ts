@@ -4,8 +4,16 @@ import { DIVIDE_UI } from './divide';
 /** Interface text in Spanish. Keys are those of the English catalog; Part 08 comes from `./divide`. */
 export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'site.title': 'How We Connect',
+	'site.topic': 'Cómo funciona internet en 3D',
 	'site.description':
-		'Una mirada interactiva en 3D a cuántos datos mueve el mundo por internet, desde un disco duro hasta la Luna.',
+		'Sigue los datos desde una casa en Taipéi hasta el otro lado del Pacífico. Explora los cables submarinos, los satélites y la brecha digital en un globo 3D interactivo.',
+	'site.preview':
+		'How We Connect sobre un globo con los cables submarinos de Asia oriental trazados en azul.',
+	'guide.read': 'Leer la guía',
+	'guide.view': 'Ver en 3D',
+	'guide.title': 'Cómo viajan los datos por el mundo',
+	'guide.intro':
+		'¿Cuántos datos circulan por internet cada segundo? Sigue su recorrido por la fibra óptica y los enlaces por satélite y consulta las fuentes y los cálculos.',
 	'tour.start': 'Hacer el recorrido',
 	'tour.resume': 'Reanudar el recorrido',
 	'tour.next': 'Siguiente',
@@ -36,6 +44,13 @@ export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'tour.loading': 'Cargando la siguiente escena',
 	'tour.failed': 'No se pudo cargar la siguiente escena.',
 	'tour.retry': 'Reintentar',
+	// Welcome on a first visit. {icon} is the button that opens the notes.
+	'welcome.start': 'Iniciar el recorrido',
+	'welcome.explore': 'Explorar libremente',
+	'welcome.sources':
+		'Pulsa el botón {icon}, abajo a la izquierda, para consultar las fuentes, los cálculos y los límites de cada cifra.',
+	'welcome.estimates':
+		'Es imposible medir internet con exactitud. Por eso, la mayoría de las cifras son estimaciones de organismos internacionales, empresas e investigadores o cálculos nuestros. En las notas puedes consultar las fuentes, las fechas y los métodos.',
 	'explore.places': 'Ir a',
 	'explore.system': 'Tierra y Luna',
 	'explore.earth': 'Tierra',
@@ -49,6 +64,22 @@ export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'explore.earth.about': 'Cada línea azul es un cable submarino. Elige uno para verlo completo.',
 	'explore.system.about': 'La Luna está en promedio a {distance}. Son {earths} Tierras en fila.',
 	'explore.drive.about': 'Este disco duro guarda {capacity}. Un zettabyte llena {count} como él.',
+	// Free exploration and the parts of the tour.
+	'menu.title': 'Menú',
+	'menu.close': 'Cerrar el menú',
+	'menu.data': 'Explorar los datos',
+	'menu.tour': 'El recorrido, parte por parte',
+	'menu.tour.about': 'Inicia el recorrido desde cualquier parte o explora una de sus vistas.',
+	'menu.earth.about': 'Cables submarinos, satélites, personas, día y noche. Busca un cable o un satélite.',
+	'menu.countries': 'Países',
+	'menu.countries.about':
+		'Uso de internet, velocidades y direcciones por país. Consulta la ficha de un país o compara dos.',
+	'menu.networks.about':
+		'Las redes que forman internet y cómo se enlazan. Busca una por su nombre o número de AS.',
+	'menu.addresses': 'Direcciones IPv4',
+	'menu.addresses.about': 'Las 4 294 967 296 direcciones IPv4 y sus titulares.',
+	'menu.users.about': 'Personas con y sin conexión, conexiones de personas y máquinas y solicitudes de bots.',
+	'menu.plates.about': 'Lo que descargamos en redes móviles y fijas, por contenido, app y empresa.',
 	// The Earth home: what can be switched on and off on the globe (src/lib/earth/layers.ts).
 	'layer.group': 'Mostrar en la Tierra',
 	'layer.cables': 'Cables',
@@ -227,6 +258,7 @@ export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'table.plain': 'Elige cómo dividir los cien discos.',
 	'table.about.mobile': 'Descargas en redes móviles en {year}, medidas por Sandvine',
 	'table.about.fixed': 'Descargas por banda ancha fija en {year}, medidas por Sandvine',
+	'table.about.owners': '{network} · Sandvine, {year}. Solo se suman las apps que figuran bajo cada empresa.',
 	'table.about.pair': 'Descargas en {year}, medidas por Sandvine',
 	'table.unlisted': 'No está entre las diez apps listadas para esta red',
 	'table.regroup': 'Repetir la clasificación',
@@ -476,6 +508,7 @@ export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'mix.messaging': 'Mensajería',
 	'mix.voice-calls': 'Llamadas de voz',
 	'mix.other': 'Todo lo demás',
+	'mix.listed-apps': '{company} ({n} apps)',
 	'mix.other-apps': 'Todas las demás apps',
 	'mix.youtube': 'YouTube',
 	'mix.facebook': 'Facebook',

@@ -83,7 +83,7 @@
 		opacity: 0;
 		transition: opacity 0.6s var(--ease);
 		pointer-events: none;
-		font: 400 12px/1 var(--mono);
+		font: 400 12px/1 var(--sans);
 		font-variant-numeric: tabular-nums;
 		color: var(--ink-2);
 	}

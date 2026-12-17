@@ -239,6 +239,7 @@
 				{@const now = (cue.live && running[cue.key]) || cue}
 				<p
 					class={['line', cue.figure, cue.wrap && 'wrap', cue.wide && 'wide']}
+					class:basis={cue.key === 'apps.share' || cue.key === 'companies.share'}
 					class:on={step.index === status.index && shown.has(cue.key)}
 					data-caption
 					style:grid-row={cue.span ? `${cue.row} / span ${cue.span}` : cue.row}
@@ -279,7 +280,7 @@
 	.line {
 		grid-column: 1;
 		margin: 0;
-		font: 400 clamp(26px, 2.35vw, 45px) / 1.16 var(--serif);
+		font: var(--text-weight) clamp(26px, 2.35vw, 45px) / 1.16 var(--serif);
 		letter-spacing: -0.008em;
 		text-wrap: balance;
 		opacity: 0;
@@ -305,6 +306,9 @@
 	.line[style*='grid-row: 1'] {
 		margin-top: 0;
 	}
+	.value {
+		font-weight: var(--display-weight);
+	}
 	.large,
 	.medium {
 		white-space: nowrap;
@@ -323,6 +327,14 @@
 	}
 	.large .unit {
 		margin-inline-start: 0.14em;
+	}
+	.large.basis .unit {
+		display: block;
+		margin: 0.6em 0 0;
+		font: 400 14px/1.4 var(--sans);
+		letter-spacing: normal;
+		white-space: normal;
+		color: var(--ink-2);
 	}
 	.wrap {
 		white-space: normal;
@@ -372,6 +384,28 @@
 		}
 		.title .value {
 			font-size: clamp(42px, 13.5vw, 96px);
+		}
+		/* Keep the source beside the percentage, above the drives on short portrait screens. */
+		.step:has(.basis) .line {
+			font-size: clamp(18px, min(6.6vw, 3vh), 42px);
+		}
+		.large.basis {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+		}
+		.large.basis .value {
+			font-size: clamp(48px, min(19vw, 9vh), 132px);
+		}
+		.large.basis .unit {
+			margin: 0;
+			font-size: clamp(12px, 3.5vw, 14px);
+			text-wrap: balance;
+		}
+	}
+	@media (max-width: 700px) and (max-aspect-ratio: 95/100) {
+		.captions {
+			top: calc(var(--edge-t) + 80px);
 		}
 	}
 	@media (max-height: 480px) and (min-aspect-ratio: 95/100) {

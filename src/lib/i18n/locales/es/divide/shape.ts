@@ -18,7 +18,47 @@ export const ui = {
 	'networks.shape-cloudflare': 'Cloudflare · {shapeAsCloudflare}',
 	'networks.shape-amazon': 'Amazon · {shapeAsAmazon}',
 	'networks.shape-microsoft': 'Microsoft · {shapeAsMicrosoft}',
-	'networks.shape-meta': 'Meta · {shapeAsMeta}'
+	'networks.shape-meta': 'Meta · {shapeAsMeta}',
+
+	// The map of networks in Explore.
+	'explore.networks': 'Mapa de redes',
+	'views.topology': 'Redes y sus enlaces',
+	'view.network-map': 'Todas las redes',
+	'view.network-map.about':
+		'Cada punto es una red que elige sus propias rutas, un sistema autónomo que aparece en los datos públicos de enrutamiento. Las redes enlazadas se dibujan cerca unas de otras. La distancia no mide kilómetros ni retardo. Elige una red para ver sus enlaces.',
+	'view.network-map.about.chosen':
+		'Se destacan los enlaces de esta red que aparecen en el mapa. Las demás redes pasan a segundo plano. Pulsa Esc para quitar la selección.',
+	'network.find': 'Buscar una red',
+	'network.list': 'Redes',
+	'network.search': 'Número de AS o nombre',
+	'network.count': { one: '{n} red', many: '{n} de redes', other: '{n} redes' },
+	'network.some': 'Redes que aparecen en el recorrido. Busca otras por número de AS o por nombre.',
+	'network.nothing': 'En este mapa no hay ninguna red con ese número o nombre.',
+	'network.closeList': 'Cerrar la lista',
+	'network.close': 'Cerrar la ficha de la red',
+	'network.number': 'Número de AS',
+	'network.country': 'Registrada en',
+	'network.country.none': 'Sin especificar',
+	'network.country.note': 'Los equipos pueden estar en cualquier lugar, incluso fuera del país de registro.',
+	'network.organization': 'Organización',
+	'network.google': 'Una de las redes que Google identifica como propias.',
+	'network.links': 'Redes enlazadas y tipos de relación deducidos por CAIDA',
+	'network.counts': 'Proveedores ({providers}), clientes ({customers}) y pares ({peers}) según CAIDA.',
+	'network.shown': 'Aquí se muestran {shown} de {all} redes. La lista completa es de CAIDA.',
+	'network.provider': 'proveedor deducido',
+	'network.customer': 'cliente deducido',
+	'network.peer': 'par deducido',
+	'network.path': 'Camino observado desde la red principal de Google',
+	'network.path.self': 'Esta es la red principal de Google.',
+	'network.path.longer':
+		'Los enlaces dibujados aquí solo permiten caminos más largos que el más corto registrado por CAIDA.',
+	'network.path.none': 'Los enlaces dibujados aquí no forman ningún camino desde la red principal de Google.',
+	'network.path.note':
+		'El camino aparece en los datos públicos de enrutamiento. El tráfico puede seguir otra ruta. Dos redes pueden estar conectadas aunque no se observe el enlace.',
+	'network.snapshot':
+		'Relaciones entre sistemas autónomos según CAIDA, {date}. Los nombres de los AS proceden de los registros.',
+	'network.notes': 'Sobre estos datos',
+	'network.credits': 'Créditos'
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
@@ -161,13 +201,13 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Datos y cita', id: 'divide-shape-citation' },
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
+				p: '[The CAIDA UCSD AS Relationships Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
+				p: '[The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Organizations Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
+				p: '[The CAIDA UCSD AS Organizations Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
 			},
 			{
 				p: 'Con datos de enrutamiento de [RouteViews](https://www.routeviews.org/) y [RIPE RIS](https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/). Usados según el [Acceptable Use Agreement de CAIDA](source:caida-public-aua). La disposición, los anclajes, el orden de aparición y la selección de enlaces son nuestros, igual que los anillos alrededor de {shapeAsGoogle}, calculados a partir de los enlaces de CAIDA. CAIDA no respalda esta página.'

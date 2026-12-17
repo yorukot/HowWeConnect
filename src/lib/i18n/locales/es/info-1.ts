@@ -555,7 +555,7 @@ export const info1: readonly InfoSection[] = [
 					['Mensajería, móvil', '{contentMessagingVolume} ÷ {mobileTotal} = {figureMessaging}'],
 					['Las tres apps mayores, móvil', '{figureTopAppsVolume} ÷ {mobileTotal} = {figureTopApps}'],
 					[
-						'Apps de {nameMeta}, {nameAlphabet} y {nameBytedance}, móvil',
+						'Cinco apps de la lista, móvil',
 						'{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'
 					],
 					['{nameNetflix}, móvil', '{mobileNetflixVolume} ÷ {mobileTotal} = {figureNetflixMobile}'],

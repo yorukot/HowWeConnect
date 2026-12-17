@@ -18,6 +18,9 @@ const SHIPPED = [
 	'svelte',
 	'@sveltejs/kit',
 	'meshoptimizer',
+	'@fontsource-variable/newsreader',
+	'@fontsource/instrument-sans',
+	// Type used in the baked device textures.
 	'@fontsource-variable/inter',
 	'@fontsource/ibm-plex-mono',
 	'@fontsource/frank-ruhl-libre'
@@ -48,11 +51,11 @@ for (const [title, file] of PORTED) {
 	const text = (await readFile(path.join(root, 'scripts/assets/licenses', file), 'utf8')).trim();
 	parts.push(`${title}\n${'-'.repeat(60)}\n${text}`);
 }
-// Subsets of Noto made by scripts/assets/subset_fonts.py, and where they are. A family counts where its
+// Subsets of Chiron and Noto made by scripts/assets/subset_fonts.py, and where they are. A family counts where its
 // files exist, and every font file in these folders must belong to a family here.
 const FONTS = [
-	['Noto Serif TC', ['static/fonts/zh-Hant/']],
-	['Noto Sans TC', ['static/fonts/zh-Hant/', 'src/lib/ui/fonts/languages-tc.woff2']],
+	['Chiron Sung HK', ['static/fonts/zh-Hant/']],
+	['Chiron Hei HK', ['static/fonts/zh-Hant/', 'src/lib/ui/fonts/languages-tc.woff2']],
 	['Noto Serif JP', ['static/fonts/ja/']],
 	['Noto Sans JP', ['static/fonts/ja/', 'src/lib/ui/fonts/languages-jp.woff2']]
 ];

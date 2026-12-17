@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { en } from '#lib/i18n/locales/en/index.ts';
 import { LOCALES } from '#lib/i18n/registry.ts';
 import { WELCOMED } from '#lib/ui/welcome.ts';
-import { open } from './helpers';
+import { open, loadPage } from './helpers';
 
 /** The welcome of a first visit (src/lib/ui/Welcome.svelte). Every test starts with an empty storage. */
 const welcome = (page: Page) => page.getByTestId('welcome');
@@ -22,7 +22,7 @@ async function atHome(page: Page) {
 test('the first visit begins with a welcome over the Earth, which leads into the tour', async ({ page }) => {
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
-	await page.goto('/');
+	await loadPage(page, '/');
 	const dialog = page.getByRole('dialog', { name: en.ui['site.title'] });
 	await expect(dialog).toBeVisible();
 	await expect(dialog).toHaveAttribute('lang', 'en');
@@ -74,7 +74,7 @@ test('the way into the tour may be chosen before the picture is ready', async ({
 		if (body.includes('webglcontextrestored')) await new Promise((done) => setTimeout(done, 2500));
 		await route.fulfill({ response, body });
 	});
-	await page.goto('/');
+	await loadPage(page, '/');
 	await expect(start(page)).toBeFocused();
 	await expect(page.getByTestId('start')).toBeDisabled();
 	await start(page).click();
@@ -85,7 +85,7 @@ test('the way into the tour may be chosen before the picture is ready', async ({
 test('Explore freely leaves the visitor at the Earth home, and the keyboard at the picture', async ({
 	page
 }) => {
-	await page.goto('/');
+	await loadPage(page, '/');
 	await explore(page).click();
 	await atHome(page);
 	await expect(page.locator('canvas')).toBeFocused();
@@ -93,7 +93,7 @@ test('Explore freely leaves the visitor at the Earth home, and the keyboard at t
 });
 
 test('Escape is the same as Explore freely', async ({ page }) => {
-	await page.goto('/');
+	await loadPage(page, '/');
 	await expect(start(page)).toBeFocused();
 	await page.keyboard.press('Escape');
 	await atHome(page);
@@ -103,7 +103,7 @@ test('Escape is the same as Explore freely', async ({ page }) => {
 test('a language chosen in the welcome is put in place at once, and remembered', async ({ page }) => {
 	const japanese = LOCALES.find((l) => l.code === 'ja')!;
 	const catalog = await japanese.load();
-	await page.goto('/');
+	await loadPage(page, '/');
 	await expect(start(page)).toBeFocused();
 	await welcome(page).locator('a[lang="ja"]').click();
 	await expect(page).toHaveURL(/\/ja\/$/);
@@ -127,7 +127,7 @@ test('a language chosen in the welcome is put in place at once, and remembered',
 });
 
 test('a link to a section of the notes, or the test mode, opens without the welcome', async ({ page }) => {
-	await page.goto('/#sources');
+	await loadPage(page, '/#sources');
 	await expect(page.getByRole('dialog', { name: en.ui['info.title'] })).toBeVisible();
 	await expect(welcome(page)).toHaveCount(0);
 	expect(await flag(page)).toBeNull();
@@ -148,7 +148,7 @@ test('where nothing can be stored, the welcome is shown on each load and nothing
 			}
 		})
 	);
-	await page.goto('/');
+	await loadPage(page, '/');
 	await explore(page).click();
 	await atHome(page);
 	await page.reload();
@@ -158,7 +158,7 @@ test('where nothing can be stored, the welcome is shown on each load and nothing
 
 test('without motion the welcome is simply there', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.goto('/');
+	await loadPage(page, '/');
 	await expect(welcome(page)).toBeVisible();
 	expect(await welcome(page).evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
 	await explore(page).click();
@@ -172,7 +172,7 @@ test('without WebGL the article in place of the picture is not covered by the we
 			return String(args[0]).startsWith('webgl') ? null : get.apply(this, args as never);
 		} as typeof get;
 	});
-	await page.goto('/');
+	await loadPage(page, '/');
 	await expect(page.locator('main.fallback')).toBeVisible();
 	await page.waitForTimeout(500);
 	await expect(welcome(page)).toHaveCount(0);
@@ -187,7 +187,7 @@ for (const [width, height] of [
 	test.describe(`on a phone of ${width}×${height}`, () => {
 		test.use({ viewport: { width, height }, hasTouch: true, isMobile: true });
 		test('it fits without scrolling, with buttons for a finger', async ({ page }) => {
-			await page.goto('/');
+			await loadPage(page, '/');
 			await expect(welcome(page)).toBeVisible();
 			const { scroll, inside } = await welcome(page).evaluate((el) => {
 				const box = el.getBoundingClientRect();

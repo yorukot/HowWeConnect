@@ -12,6 +12,7 @@ import { MIX } from '#lib/tour/mix.ts';
 import { isUsers, offered } from '#lib/tour/looks.ts';
 import { ONLINE, show } from '#lib/tour/online.ts';
 import { CHAPTERS, SEQUENCE } from '#lib/tour/sequence.ts';
+import { tagName } from '#lib/ui/tables.ts';
 import { cueParams } from '#lib/ui/values.ts';
 
 const t = new Translator('en', 'ltr', en);
@@ -144,6 +145,28 @@ describe('the figures of the part', () => {
 			// What is printed is also what can be counted.
 			expect(total(scene, id).units, cue).toHaveLength(printed(cue));
 		}
+	});
+	it('names only the apps counted, including after the drives regroup by owner', () => {
+		const labels = step('companies').scene!().labels;
+		const group = (id: string) => labels.find((l) => l.group.id === id)!.group;
+		for (const [owner, app, name] of [
+			['alphabet', 'youtube', 'YouTube'],
+			['bytedance', 'tiktok', 'TikTok'],
+			['snap', 'snapchat', 'Snapchat']
+		] as const) {
+			expect(group(owner).parts).toEqual([app]);
+			expect(tagName(t, group(owner), false, null)).toBe(name);
+		}
+		expect(tagName(t, group('meta'), false, null)).toBe('Meta (3 apps)');
+		expect([...group('largest').parts!].sort()).toEqual([
+			'facebook',
+			'instagram',
+			'tiktok',
+			'whatsapp',
+			'youtube'
+		]);
+		expect(said('companies.share')).toContain('713 MB / 1,575 MB');
+		expect(said('apps.share')).toContain('607 MB / 1,575 MB');
 	});
 	it('agree with the sentences', () => {
 		const { streaming, messaging } = mix.figures;

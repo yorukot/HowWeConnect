@@ -11,12 +11,31 @@ declare global {
 	}
 }
 
+export const UMAMI = 'https://umami.yorukot.me/script.js';
+
+/** Record each external URL so the check catches both extra hosts and duplicate script tags. */
+export function externalRequests(page: Page, baseURL: string) {
+	const origin = new URL(baseURL).origin;
+	const urls: string[] = [];
+	page.on('request', (request) => {
+		const url = new URL(request.url());
+		if (/^https?:$/.test(url.protocol) && url.origin !== origin) urls.push(url.href);
+	});
+	return urls;
+}
+
+/** Exercise the production markup without reporting automated visits to the live site. */
+export async function loadPage(page: Page, path: string): Promise<void> {
+	await page.route(UMAMI, (route) => route.fulfill({ contentType: 'application/javascript', body: '' }));
+	await page.goto(path);
+}
+
 /**
  * Opens the page and waits until the globe is interactive. The tour plays by itself for visitors; the tests
  * walk it step by step unless they switch that on (`autoplay`).
  */
 export async function open(page: Page, path = '/?inspect', { autoplay = false } = {}): Promise<void> {
-	await page.goto(path);
+	await loadPage(page, path);
 	await page.waitForFunction(() => window.hwc?.state.ready);
 	if (!autoplay) await page.evaluate(() => window.hwc.setAutoplay(false));
 }
@@ -196,7 +215,7 @@ export interface Told {
 	cues: Timed[];
 	marks: Timed[];
 	/** Names of the groups of drives, with their shares in percent. */
-	groups: (Timed & { share: number; digits?: number })[];
+	groups: (Timed & { share: number; digits?: number; parts?: readonly string[] })[];
 }
 
 /** The steps of one part of the tour, in their order. */
@@ -213,10 +232,11 @@ export async function stepsOf(page: Page, chapter: string): Promise<Told[]> {
 				cues: cues.map(times),
 				// Some names are there only in wide windows, or only in tall ones.
 				marks: marks.filter(({ on }) => !on || (on === 'tall') === innerHeight > innerWidth).map(times),
-				groups: (scene?.().labels ?? []).map(({ group: { id, share, digits }, from, to }) => ({
+				groups: (scene?.().labels ?? []).map(({ group: { id, share, digits, parts }, from, to }) => ({
 					id,
 					share,
 					digits,
+					parts,
 					from,
 					to
 				}))
@@ -252,9 +272,13 @@ export const lines = (cues: readonly string[]): unknown[] =>
 	cues.map((cue) => expect.stringMatching(new RegExp(`^${pattern(textOf(cue))}$`)));
 
 /** A name beside drives as it is written: "15% YouTube". A group without a name is the figure of its scene. */
-const nameOf = (chapter: string, { id, share, digits }: Told['groups'][number]): string[] => {
+const nameOf = (chapter: string, { id, share, digits, parts }: Told['groups'][number]): string[] => {
 	const ui: Record<string, unknown> = en.ui;
-	const name = ui[`${chapter === 'users' ? 'users' : 'mix'}.${id}`];
+	const key = chapter === 'online' && parts?.length === 1 ? parts[0] : id;
+	const name =
+		id === 'meta' && parts
+			? `Meta (${parts.length} apps)`
+			: ui[`${chapter === 'users' ? 'users' : 'mix'}.${key}`];
 	if (name === undefined) return [];
 	const places = digits ?? (share < 2.95 ? 1 : 0);
 	const style = { style: 'percent', minimumFractionDigits: places, maximumFractionDigits: places } as const;

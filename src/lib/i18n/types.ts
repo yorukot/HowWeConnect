@@ -35,12 +35,14 @@ export interface Catalog {
 export interface LocaleDefinition {
 	/** BCP 47 tag, also the first part of the address for every locale but the default. */
 	code: string;
+	/** Open Graph uses language_TERRITORY, distinct from HTML's language tag. */
+	ogLocale: string;
 	/** Name in its own language. */
 	name: string;
 	/** The word for "language" in it, which names the menu of languages for those who hear it. */
 	word: string;
 	dir: 'ltr' | 'rtl';
-	/** Letters that Inter and Frank Ruhl Libre do not have come from `static/fonts/<code>/`. */
+	/** Letters that Instrument Sans and Newsreader do not have come from `static/fonts/<code>/`. */
 	fonts: boolean;
 	load(): Promise<Catalog>;
 }

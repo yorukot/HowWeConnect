@@ -169,7 +169,7 @@
 	h2 {
 		flex: 1;
 		margin: 0;
-		font: 400 32px/1.08 var(--serif);
+		font: var(--display-weight) 32px/1.08 var(--serif);
 		letter-spacing: -0.005em;
 		text-wrap: balance;
 		overflow-wrap: anywhere;
@@ -203,7 +203,7 @@
 	}
 	.column :global(dd) {
 		margin: 1px 0 0;
-		font: 400 14px/1.5 var(--mono);
+		font: 400 14px/1.5 var(--sans);
 		font-variant-numeric: tabular-nums;
 	}
 	.column :global(h3) {
@@ -273,7 +273,7 @@
 		outline-offset: -2px;
 	}
 	.aside {
-		font: 400 12.5px var(--mono);
+		font: 400 12.5px var(--sans);
 		color: var(--ink-2);
 	}
 	@media (max-aspect-ratio: 95/100) {

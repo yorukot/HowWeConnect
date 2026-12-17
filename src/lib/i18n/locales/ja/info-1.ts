@@ -553,7 +553,7 @@ export const info1: readonly InfoSection[] = [
 					['メッセージ、モバイル', '{contentMessagingVolume} ÷ {mobileTotal} = {figureMessaging}'],
 					['上位3アプリ、モバイル', '{figureTopAppsVolume} ÷ {mobileTotal} = {figureTopApps}'],
 					[
-						'{nameMeta}、{nameAlphabet}、{nameBytedance}のアプリ、モバイル',
+						'表にある5つのアプリ、モバイル',
 						'{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'
 					],
 					['{nameNetflix}、モバイル', '{mobileNetflixVolume} ÷ {mobileTotal} = {figureNetflixMobile}'],

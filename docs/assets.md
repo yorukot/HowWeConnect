@@ -360,30 +360,34 @@ with the ids of its sources.
 
 ## Fonts
 
-Inter, Frank Ruhl Libre and IBM Plex Mono come from npm packages. `src/lib/ui/fonts.css` selects the
-files, and the build copies five of them. The Noto families for Chinese and Japanese come from
-[google/fonts](https://github.com/google/fonts) at commit `214da10a99e5a6d390cb7465c4bd217f4d3f41ce`,
-subset by `scripts/assets/subset_fonts.py`.
+The browser loads Latin and Latin Extended from the four Fontsource files in
+`src/lib/ui/fonts.css`. Inter, Frank Ruhl Libre and IBM Plex Mono are used to render the device
+textures offline. The Chinese and Japanese fonts come from
+[google/fonts](https://github.com/google/fonts) at commit `214da10a99e5a6d390cb7465c4bd217f4d3f41ce`.
+The script `scripts/assets/subset_fonts.py` makes the local WOFF2 files.
 
 | Typeface         | Files                                                                        | Source                               | Copyright                                         | License |
 | ---------------- | ---------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------- | ------- |
+| Newsreader       | Latin, Latin Extended                                                        | `@fontsource-variable/newsreader` 5.3.1 | 2020 The Newsreader Project Authors                | OFL 1.1 |
+| Instrument Sans  | Latin, Latin Extended                                                        | `@fontsource/instrument-sans` 5.3.1 | 2022 The Instrument Sans Project Authors           | OFL 1.1 |
 | Inter            | Latin, Latin Extended                                                        | `@fontsource-variable/inter` 5.3.2   | 2016 The Inter Project Authors                    | OFL 1.1 |
 | Frank Ruhl Libre | Latin, Latin Extended                                                        | `@fontsource/frank-ruhl-libre` 5.3.1 | 2015 The Frank Ruhl Libre Project Authors         | OFL 1.1 |
 | IBM Plex Mono    | Latin                                                                        | `@fontsource/ibm-plex-mono` 5.3.2    | 2017 IBM Corp.                                    | OFL 1.1 |
-| Noto Serif TC    | `static/fonts/zh-Hant/serif*.woff2`                                          | google/fonts `214da10`, subset       | 2017-2024 Adobe                                   | OFL 1.1 |
-| Noto Sans TC     | `static/fonts/zh-Hant/sans*.woff2`, `src/lib/ui/fonts/languages-tc.woff2`    | google/fonts `214da10`, subset       | 2014-2021 Adobe, with Reserved Font Name 'Source' | OFL 1.1 |
+| Chiron Sung HK   | `static/fonts/zh-Hant/serif*.woff2`                                          | google/fonts `214da10`, subset       | 2025 The Chiron Sung HK Project Authors            | OFL 1.1 |
+| Chiron Hei HK    | `static/fonts/zh-Hant/sans*.woff2`, `src/lib/ui/fonts/languages-tc.woff2`    | google/fonts `214da10`, subset       | 2025 The Chiron Hei HK Project Authors             | OFL 1.1 |
 | Noto Serif JP    | `static/fonts/ja/serif*.woff2`                                               | google/fonts `214da10`, subset       | 2017-2024 Adobe                                   | OFL 1.1 |
 | Noto Sans JP     | `static/fonts/ja/sans*.woff2`, `src/lib/ui/fonts/languages-jp.woff2`         | google/fonts `214da10`, subset       | 2014-2021 Adobe, with Reserved Font Name 'Source' | OFL 1.1 |
 
-The npm fonts are not changed by us. The copyright lines of Noto are those in the name table of each
-font. The Noto files keep only the characters that the page in their locale can show, without Latin,
-which falls through to Inter and Frank Ruhl Libre: a serif fixed at weight 400 and a sans with a weight
-axis from 400 to 700. `fonts.css` next to them lists the characters of each file in its
-`unicode-range`. The two `languages-*.woff2` hold only the letters of the language menu. Keeping the
-name Noto is allowed; the one reserved name, Source, is not used.
+Headings and large figures use Newsreader at 380 or Chiron Sung HK at 500. Body text uses
+the same families at 400 and 440 respectively. Controls, labels and tables use Instrument Sans
+or Chiron Hei HK at 400. Japanese uses Noto Serif JP and Noto Sans JP at 400.
+
+Each locale stylesheet lists its characters in `unicode-range`. The Chinese fonts also include
+digits and punctuation for numbers. The two `languages-*.woff2` files contain just the letters
+needed by the language menu.
 
 The license asks that its text and the copyright line go with every copy of the fonts.
-`scripts/assets/licenses/` holds the `OFL.txt` of each Noto family from the same folder of google/fonts,
+`scripts/assets/licenses/` holds the `OFL.txt` of each Chiron and Noto family from google/fonts,
 and `build_licenses.mjs` adds them to `static/licenses.txt`.
 
 ## Poster and icons
@@ -391,7 +395,7 @@ and `build_licenses.mjs` adds them to `static/licenses.txt`.
 | File                       | Content                                         | Origin                     | License and credit                                          | Made by              |
 | -------------------------- | ----------------------------------------------- | -------------------------- | ----------------------------------------------------------- | -------------------- |
 | `static/assets/earth.webp` | The globe, shown until the 3D view has loaded   | Picture of this site       | Own work; carries the credits of the globe and the cables   | `render_poster.mjs`  |
-| `static/favicon.svg`       | Icon of the page                                | Own work                   | None needed                                                 | Written by hand      |
+| `static/favicon.svg`       | Site logo and tab icon                          | Provided for this site     | Supplied as SVG                                             | Project owner        |
 
 The symbols on buttons are paths in `src/lib/ui/Icon.svelte`. No icon library is used.
 

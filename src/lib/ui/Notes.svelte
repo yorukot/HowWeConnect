@@ -93,7 +93,7 @@
 		display: grid;
 	}
 	.value {
-		font: 400 12.5px/1.4 var(--mono);
+		font: 400 12.5px/1.4 var(--sans);
 		color: var(--ink-2);
 	}
 	.note:global([data-placement='side']) .text {

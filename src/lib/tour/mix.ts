@@ -42,12 +42,3 @@ export function byOwner(table: readonly Share[]): Share[] {
 	}
 	return [...totals].map(([id, share]) => ({ id, share }));
 }
-
-/** What the largest named groups of a table have together, as a share of one. */
-export const largest = (table: readonly Share[], count = 3): number =>
-	table
-		.filter(({ id }) => id !== MIX.residual)
-		.map(({ share }) => share ?? 0)
-		.sort((a, b) => b - a)
-		.slice(0, count)
-		.reduce((sum, share) => sum + share, 0) / 100;

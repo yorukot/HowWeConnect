@@ -76,7 +76,7 @@
 		display: grid;
 		justify-items: end;
 		gap: 4px;
-		font: 400 12px/1 var(--mono);
+		font: 400 12px/1 var(--sans);
 		color: var(--ink-2);
 	}
 	.credit {

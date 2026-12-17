@@ -99,6 +99,7 @@
 <style>
 	.language {
 		position: relative;
+		display: flex;
 		pointer-events: auto;
 	}
 	button {
@@ -109,6 +110,7 @@
 		margin-block: -12px;
 		padding: 0 6px;
 		font-size: 14px;
+		line-height: 20px;
 		color: var(--ink-2);
 		white-space: nowrap;
 		transition: opacity 0.2s;
@@ -174,8 +176,8 @@
 		text-decoration-color: var(--rule-strong);
 		text-underline-offset: 5px;
 	}
-	/* On a phone held upright only the globe is seen; the name of the language is still said. */
-	@media (max-width: 700px) and (max-aspect-ratio: 95/100) {
+	/* Keep the accessible name when only the globe fits in the header. */
+	@media (max-width: 700px) and (max-aspect-ratio: 95/100), (max-width: 620px) {
 		button {
 			min-width: 44px;
 			justify-content: center;
@@ -190,7 +192,8 @@
 			white-space: nowrap;
 		}
 		ul {
-			inset-inline-start: 6px;
+			inset-inline-start: auto;
+			inset-inline-end: 6px;
 		}
 	}
 	@media (pointer: coarse) {

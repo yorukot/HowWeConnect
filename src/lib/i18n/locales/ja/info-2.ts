@@ -105,20 +105,20 @@ export const info2: readonly InfoSection[] = [
 			{
 				p: '「その他のすべてのアプリ」は、合計から挙げられた10アプリを引いたものである。ソフトウェアが識別できなかったトラフィックも含む。挙げられていないアプリがゼロというわけではない。その量は多くても10位の{mobileXVolume}までである。'
 			},
-			{ h: '企業', id: 'online-companies' },
+			{ h: 'モバイルのダウンロード量に占める5つのアプリの割合', id: 'online-companies' },
 			{
-				p: 'ここでは、表7のアプリを2023年時点の所有企業ごとにまとめている。'
+				p: '[Sandvineの2024年版報告書](source:sandvine-gipr-2024-traffic-mix)の表7に載るアプリを2023年の所有企業ごとにまとめた。{nameAlphabet}のアプリで表にあるのは{nameYoutube}だけだ。契約者1人の1日あたりの{mobileYoutubeVolume}を表3の合計約{mobileTotal}で割ると{mobileYoutube}となり、図では四捨五入して{mobileYoutubeRounded}と表示している。'
 			},
 			{
 				table: [
 					['{nameMeta}：{nameFacebook}、{nameInstagram}、{nameWhatsapp}', '{figureMetaVolume}、{figureMeta}'],
-					['{nameAlphabet}：{nameYoutube}', '{figureAlphabetVolume}、{figureAlphabet}'],
-					['{nameBytedance}：{nameTiktok}', '{figureBytedanceVolume}、{figureBytedance}'],
-					['3社の合計', '{figureTopCompaniesVolume}、{figureTopCompanies}']
+					['{nameYoutube}（{nameAlphabet}）', '{figureAlphabetVolume}、{figureAlphabet}'],
+					['{nameTiktok}（{nameBytedance}）', '{figureBytedanceVolume}、{figureBytedance}'],
+					['5つのアプリの合計', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}']
 				]
 			},
 			{
-				p: '合計には、表に挙げられたアプリだけが含まれる。たとえば{nameMeta}はMessengerも、{nameAlphabet}はGoogle検索も運営している。これらのデータ量は表にないため、「その他のすべてのアプリ」に含まれる。したがって、ここでの合計はその企業のトラフィックのすべてではない。'
+				p: '各社のサービスのうち、個別の通信量が公表されていないものは「その他のアプリ」に含まれる。Google検索や{nameMeta}のMessengerなどがこれにあたる。'
 			},
 			{
 				table: [

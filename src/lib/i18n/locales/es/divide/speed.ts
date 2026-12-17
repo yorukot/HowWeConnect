@@ -1,11 +1,22 @@
 /**
  * Spanish text of Part 08, Scene 02, "How fast is your Internet?". Keys and placeholders are those of
- * `en/divide/speed.ts`. The legend of the atlas (`atlas.*`) is not translated yet.
+ * `en/divide/speed.ts`.
  */
 import type { InfoSection, Plural } from '../../../types';
 import type { cues as enCues, scenes as enScenes, ui as enUi } from '../../en/divide/speed';
 
 export const ui = {
+	// The legend of the atlas, shared by all its layers.
+	'atlas.few': 'Muy pocas pruebas',
+	'atlas.none': 'Sin datos',
+	'atlas.speed.fixed.download': 'Velocidad promedio de descarga en pruebas por wifi o Ethernet',
+	'atlas.speed.mobile.download': 'Velocidad promedio de descarga en pruebas por redes móviles',
+	'atlas.speed.fixed.upload': 'Velocidad promedio de subida en pruebas por wifi o Ethernet',
+	'atlas.speed.mobile.upload': 'Velocidad promedio de subida en pruebas por redes móviles',
+	'atlas.speed.fixed.latency': 'Latencia sin carga en pruebas por wifi o Ethernet',
+	'atlas.speed.mobile.latency': 'Latencia sin carga en pruebas por redes móviles',
+	'atlas.speed.note':
+		'Pruebas que la gente decidió hacer en un teléfono o una tableta. No representan a todos los hogares. Fuente: Speedtest® by Ookla®.',
 	'unit.milliseconds': '{value} ms',
 	'speed.figure.median': 'La mitad de los países supera en promedio',
 	'speed.figure.median.note': 'Mediana de los promedios de los países; cada país cuenta una vez.',

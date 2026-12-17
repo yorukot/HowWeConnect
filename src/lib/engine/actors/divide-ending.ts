@@ -8,6 +8,7 @@
  * nothing of the visitor's own screen is ever read. The texture exists only while the screen is on
  * show and is given back to the GPU as soon as it is not.
  */
+import { canvasFont } from '../fonts';
 import {
 	CanvasTexture,
 	LinearFilter,
@@ -73,18 +74,19 @@ class Screen {
 		const c = canvas.getContext('2d')!;
 		// The Earth of the first picture is the poster that the page shows before anything is drawn.
 		const earth = new Image();
+		const font = canvasFont('display')((150 * HEIGHT) / 900);
 		const draw = () => {
 			if (this.#gone) return;
-			paint(c, earth.complete && earth.naturalWidth ? earth : null);
+			paint(c, earth.complete && earth.naturalWidth ? earth : null, font);
 			this.#texture.needsUpdate = true;
 			kit.onChange();
 		};
-		paint(c, null);
+		paint(c, null, font);
 		earth.decoding = 'async';
 		earth.onload = draw;
 		earth.src = asset('assets/earth.webp' as Parameters<typeof asset>[0]);
 		// The number in the typeface of the page, once it is there.
-		document.fonts?.load(`150px 'Frank Ruhl Libre'`).then(draw, () => {});
+		document.fonts?.load(font, TRAFFIC_ZB).then(draw, () => {});
 	}
 
 	update(view: View, on: number): void {
@@ -107,7 +109,7 @@ class Screen {
  * as the screen: the Earth on the right, the first sentence as lines of ink and its number on the left,
  * the bar of the tour in the middle below.
  */
-function paint(c: CanvasRenderingContext2D, earth: HTMLImageElement | null): void {
+function paint(c: CanvasRenderingContext2D, earth: HTMLImageElement | null, font: string): void {
 	const [w, h] = [WIDTH, HEIGHT];
 	// One pixel of that window, and where its left edge, middle and bottom are on the screen.
 	const px = h / 900;
@@ -145,7 +147,7 @@ function paint(c: CanvasRenderingContext2D, earth: HTMLImageElement | null): voi
 	}
 	c.fillStyle = ink;
 	c.textBaseline = 'alphabetic';
-	c.font = `400 ${150 * px}px 'Frank Ruhl Libre', 'Times New Roman', serif`;
+	c.font = font;
 	c.fillText(figure, left(30), 410 * px);
 	bar(left(30) + c.measureText(figure).width + 12 * px, 388, 116, 14, ink);
 	// The bar of the tour: the parts as dashes, and the button that goes on.

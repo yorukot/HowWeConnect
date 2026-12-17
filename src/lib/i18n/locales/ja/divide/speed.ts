@@ -1,8 +1,18 @@
-/** Japanese text of Part 08, Scene 02, "How fast is your Internet?" (the atlas keys come later). */
+/** Japanese text of Part 08, Scene 02, "How fast is your Internet?", and the speed maps. */
 import type { Catalog, InfoSection } from '../../../types';
 
 export const ui: Catalog['ui'] = {
 	'unit.milliseconds': '{value} ms',
+	'atlas.few': 'テストが少なすぎる',
+	'atlas.none': 'データなし',
+	'atlas.speed.fixed.download': 'Wi-Fiまたは有線LANでのテストの平均ダウンロード速度',
+	'atlas.speed.mobile.download': 'モバイル回線でのテストの平均ダウンロード速度',
+	'atlas.speed.fixed.upload': 'Wi-Fiまたは有線LANでのテストの平均アップロード速度',
+	'atlas.speed.mobile.upload': 'モバイル回線でのテストの平均アップロード速度',
+	'atlas.speed.fixed.latency': 'Wi-Fiまたは有線LANでのテストの無負荷時のレイテンシ',
+	'atlas.speed.mobile.latency': 'モバイル回線でのテストの無負荷時のレイテンシ',
+	'atlas.speed.note':
+		'スマートフォンやタブレットで自らスピードテストを行った人の結果です。すべての家庭の速度を示すものではありません。出典：Speedtest® by Ookla®。',
 	'speed.figure.median': '半数の国の平均がこれを上回る',
 	'speed.figure.median.note': '各国の平均の中央値。どの国も1回ずつ数えます。',
 	'speed.figure.clock': 'ダウンロード開始からの時間',

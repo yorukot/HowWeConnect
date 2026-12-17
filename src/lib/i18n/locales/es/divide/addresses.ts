@@ -1,6 +1,6 @@
 /**
  * Spanish text of Part 08, Scene 05, "4,294,967,296". Keys and placeholders are those of
- * `en/divide/addresses.ts`. The legend of the atlas (`atlas.ipv6.*`) is not translated yet.
+ * `en/divide/addresses.ts`.
  */
 import type { InfoSection, Plural } from '../../../types';
 import type { cues as enCues, scenes as enScenes, ui as enUi } from '../../en/divide/addresses';
@@ -67,7 +67,12 @@ export const ui = {
 	'networks.addresses-v6-tw': 'Taiwán {addrV6Tw}',
 	'networks.addresses-v6-ng': 'Nigeria {addrV6Ng}',
 	'networks.addresses-v6-et': 'Etiopía {addrV6Et}',
-	'networks.addresses-v6-ru': 'Rusia: pocas muestras'
+	'networks.addresses-v6-ru': 'Rusia: pocas muestras',
+	// The legend of the countries.
+	'atlas.ipv6.title': 'Usuarios de internet que pueden usar IPv6',
+	'atlas.ipv6.unit': '{value} %',
+	'atlas.ipv6.few': 'Pocas muestras',
+	'atlas.ipv6.note': '(C) APNIC Pty/Ltd'
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {

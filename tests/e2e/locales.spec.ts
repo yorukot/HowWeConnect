@@ -1,14 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { DEFAULT_LOCALE, LOCALES } from '#lib/i18n/registry.ts';
-import { finish, open, pose, sentences, state } from './helpers';
+import { externalRequests, finish, open, pose, sentences, state, UMAMI } from './helpers';
 
 /** Each language at its own address, written the right way round, with its own words on screen. */
 for (const locale of LOCALES.filter((l) => l.code !== DEFAULT_LOCALE)) {
-	test(`${locale.code}: opens at its own address and goes on with Next`, async ({ page }) => {
+	test(`${locale.code}: opens at its own address and goes on with Next`, async ({ page, baseURL }) => {
 		const errors: string[] = [];
-		const hosts = new Set<string>();
+		const external = externalRequests(page, baseURL!);
 		page.on('pageerror', (e) => errors.push(e.message));
-		page.on('request', (r) => /^https?:/.test(r.url()) && hosts.add(new URL(r.url()).host));
 		await open(page, `/${locale.code}/?inspect`);
 		const html = page.locator('html');
 		await expect(html).toHaveAttribute('lang', locale.code);
@@ -26,7 +25,7 @@ for (const locale of LOCALES.filter((l) => l.code !== DEFAULT_LOCALE)) {
 		await expect
 			.poll(async () => (await state(page)).stop + 10 * (await state(page)).index)
 			.toBeGreaterThan(0);
-		expect([...hosts]).toHaveLength(1);
+		expect(external).toEqual([UMAMI]);
 		expect(errors).toEqual([]);
 	});
 }

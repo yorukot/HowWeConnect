@@ -17,7 +17,45 @@ export const ui: Catalog['ui'] = {
 	'networks.shape-cloudflare': 'Cloudflare · {shapeAsCloudflare}',
 	'networks.shape-amazon': 'Amazon · {shapeAsAmazon}',
 	'networks.shape-microsoft': 'Microsoft · {shapeAsMicrosoft}',
-	'networks.shape-meta': 'Meta · {shapeAsMeta}'
+	'networks.shape-meta': 'Meta · {shapeAsMeta}',
+
+	// The map of networks in Explore (`tour/network-explore.ts`, `ui/NetworkFinder.svelte`).
+	'explore.networks': 'ネットワークの地図',
+	'views.topology': 'ネットワークとそのつながり',
+	'view.network-map': 'すべてのネットワーク',
+	'view.network-map.about':
+		'1つの点が、公開の経路データで観測された1つの自律システム、つまり経路を自分で決めるネットワークです。直接つながるネットワーク同士を近くに描いています。点の間隔は実際の距離や遅延を表すものではありません。1つ選ぶと、その接続先がわかります。',
+	'view.network-map.about.chosen':
+		'表示中のリンクのうち、選んだネットワークにつながるものが強調され、ほかのネットワークは薄くなります。Escキーで選択を解除できます。',
+	'network.find': 'ネットワークを探す',
+	'network.list': 'ネットワーク',
+	'network.search': 'AS番号または名前',
+	'network.count': { other: '{n}件のネットワーク' },
+	'network.some': 'ツアーで紹介したネットワークです。ほかのネットワークはAS番号や名前で検索できます。',
+	'network.nothing': 'この地図には、その番号や名前のネットワークはありません。',
+	'network.closeList': '一覧を閉じる',
+	'network.close': 'ネットワークの詳細を閉じる',
+	'network.number': 'AS番号',
+	'network.country': '登録国・地域',
+	'network.country.none': '記載なし',
+	'network.country.note': '登録先と設備の所在地は異なる場合があります。設備は世界各地に置けます。',
+	'network.organization': '組織',
+	'network.google': 'Googleが自社のものとして挙げているネットワークの1つです。',
+	'network.links': '接続先のネットワークとCAIDAが推定した関係',
+	'network.counts': 'CAIDAのデータでは、プロバイダー{providers}、顧客{customers}、ピア{peers}です。',
+	'network.shown': '全{all}件のうち{shown}件を表示しています。完全な一覧はCAIDAが保有しています。',
+	'network.provider': 'プロバイダー（推定）',
+	'network.customer': '顧客（推定）',
+	'network.peer': 'ピア（推定）',
+	'network.path': 'Googleの主要ネットワークから観測された経路',
+	'network.path.self': 'これがGoogleの主要ネットワークです。',
+	'network.path.longer': 'ここに描いたリンクだけでは、CAIDAのデータにある最短経路よりも長くなります。',
+	'network.path.none': 'ここに描いたリンクだけでは、Googleの主要ネットワークからたどり着けません。',
+	'network.path.note':
+		'公開の経路データで観測された経路です。実際の通信がこの経路を通るとは限りません。経路が観測されなくても、つながっていないとは言い切れません。',
+	'network.snapshot': 'AS間の関係は{date}時点のCAIDAのデータ、AS名はレジストリの登録名です。',
+	'network.notes': 'このデータについて',
+	'network.credits': 'クレジット'
 };
 
 // \u2060 (word joiner, invisible) keeps 約 with its number in one piece, where Chrome would break the line.
@@ -156,13 +194,13 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'データと引用', id: 'divide-shape-citation' },
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
+				p: '[The CAIDA UCSD AS Relationships Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
+				p: '[The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Organizations Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
+				p: '[The CAIDA UCSD AS Organizations Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
 			},
 			{
 				p: '[RouteViews](https://www.routeviews.org/)と[RIPE RIS](https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/)の経路データを含む。[CAIDA’s Acceptable Use Agreement](source:caida-public-aua)の下で使用。レイアウト、アンカー、現れる順序、リンクの選択は私たちによるものであり、CAIDAのリンクから計算した{shapeAsGoogle}の周りの輪も同様である。CAIDAはこのページを承認していない。'

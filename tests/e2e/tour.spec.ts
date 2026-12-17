@@ -8,6 +8,7 @@ import { hold } from './chapter';
 import {
 	atEnd,
 	current,
+	externalRequests,
 	finish,
 	go,
 	goTo,
@@ -21,21 +22,32 @@ import {
 	sentences,
 	state,
 	telling,
+	UMAMI,
 	where
 } from './helpers';
 
-test('opens on the Earth, offline from everyone else and without errors', async ({ page }) => {
+test('opens on the Earth with local assets, the project link and the Umami script', async ({
+	page,
+	baseURL
+}) => {
 	const errors: string[] = [];
-	const hosts = new Set<string>();
+	const external = externalRequests(page, baseURL!);
 	page.on('pageerror', (e) => errors.push(e.message));
 	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-	page.on('request', (r) => /^https?:/.test(r.url()) && hosts.add(new URL(r.url()).host));
 	await open(page);
 	await expect(page.locator('h1')).toHaveText('How We Connect');
+	await expect(page.locator('h1 img')).toHaveAttribute('src', /favicon\.svg$/);
+	const repo = page.getByRole('link', { name: 'GitHub', exact: true });
+	await expect(repo).toHaveAttribute('href', 'https://github.com/yorukot/HowWeConnect');
+	await expect(repo).toHaveAttribute('target', '_blank');
+	await expect(page.locator('script[defer][data-website-id]')).toHaveAttribute(
+		'data-website-id',
+		'8199269c-37f3-4fe0-8517-ea0e1deb2ec2'
+	);
 	await expect(page.getByTestId('start')).toBeVisible();
 	await page.waitForTimeout(2500);
 	expect(await inked(page)).toBeGreaterThan(0.15);
-	expect([...hosts]).toEqual(['localhost:5318']);
+	expect(external).toEqual([UMAMI]);
 	expect(errors).toEqual([]);
 });
 

@@ -97,7 +97,25 @@ pnpm preview
 ```
 
 `pnpm build` writes the site to `build/`. `pnpm preview` serves the last build on
-<http://localhost:5318>.
+<http://localhost:5318>. Each language also has a static reading guide at `guide/` under its
+tour URL. The guides include all ten chapters, calculations and sources without loading the 3D engine.
+
+### Search and link previews
+
+The canonical URLs, language alternates, Open Graph cards, JSON-LD, `sitemap.xml` and `robots.txt`
+use `https://howweconnect.yorukot.me/` by default. Make sure the host has a valid certificate before
+publishing. Set `VITE_SITE_URL` to the full HTTPS base including any path for another deployment.
+The host must serve `/robots.txt` at its root. See the [SEO audit and release checks](docs/seo.md).
+
+After changing a title, logo, opening globe, font or language, regenerate the share cards with
+Chromium and rebuild to include the new files.
+
+```sh
+pnpm build
+node scripts/assets/render_share.mjs
+pnpm build
+pnpm test:e2e tests/e2e/seo.spec.ts
+```
 
 ## Static deployment
 
@@ -105,11 +123,12 @@ The [GitHub Pages workflow](.github/workflows/pages.yml) builds the site and pub
 every push to `main`. To redeploy the same version, run the workflow manually on `main` from the
 Actions tab.
 
-Copy the content of `build/` to any static host. There is no server code, and the page makes no
-request to any other host at run time.
+Copy the content of `build/` to any static host. All site assets, including fonts, are served
+locally. The page also loads Umami from `umami.yorukot.me` for analytics. For a separate deployment,
+update the website ID and script URL in `src/app.html` or remove the script.
 
-- **Sub-path**: works without configuration, because the build uses relative addresses. The address of
-  the page must end in `/`.
+- **Sub-path**: local links and assets use relative addresses. The address of the page must end in
+  `/`. For example, run `VITE_SITE_URL=https://example.org/story/ pnpm build` for a site under `/story/`.
 - **Caching**: names in `_app/immutable/` contain a hash, so these files may be cached for good. The
   files in `assets/` keep their names when they change, so give them a short lifetime or revalidate.
 - Opening `index.html` from the disk does not work. Use a server.

@@ -553,7 +553,7 @@ export const info1: readonly InfoSection[] = [
 					['即時通訊，行動網路', '{contentMessagingVolume} ÷ {mobileTotal} = {figureMessaging}'],
 					['前三大應用程式，行動網路', '{figureTopAppsVolume} ÷ {mobileTotal} = {figureTopApps}'],
 					[
-						'{nameMeta}、{nameAlphabet} 與 {nameBytedance} 的應用程式，行動網路',
+						'表中五款 App 的行動網路下載量',
 						'{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'
 					],
 					['{nameNetflix}，行動網路', '{mobileNetflixVolume} ÷ {mobileTotal} = {figureNetflixMobile}'],

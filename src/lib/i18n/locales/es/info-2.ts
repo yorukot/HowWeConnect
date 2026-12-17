@@ -111,20 +111,20 @@ export const info2: readonly InfoSection[] = [
 			{
 				p: '“Todas las demás apps” es el total menos las diez apps listadas. También incluye el tráfico que el software no reconoció. Una app que no figura en la lista no está en cero. Tuvo como mucho tanto como la décima, {mobileXVolume}.'
 			},
-			{ h: 'Empresas', id: 'online-companies' },
+			{ h: 'Cinco apps de la muestra móvil', id: 'online-companies' },
 			{
-				p: 'Aquí las apps de la tabla 7 se agrupan por la empresa a la que pertenecían en 2023.'
+				p: 'Agrupamos las apps de la [tabla 7 de Sandvine, 2024](source:sandvine-gipr-2024-traffic-mix) según su propietario en 2023. De {nameAlphabet} solo figura {nameYoutube}. Sus {mobileYoutubeVolume} por suscriptor al día, divididos entre los cerca de {mobileTotal} de descargas móviles de la tabla 3, dan el {mobileYoutube}. En los discos se redondea al {mobileYoutubeRounded}.'
 			},
 			{
 				table: [
 					['{nameMeta}: {nameFacebook}, {nameInstagram}, {nameWhatsapp}', '{figureMetaVolume}, {figureMeta}'],
-					['{nameAlphabet}: {nameYoutube}', '{figureAlphabetVolume}, {figureAlphabet}'],
-					['{nameBytedance}: {nameTiktok}', '{figureBytedanceVolume}, {figureBytedance}'],
-					['Las tres juntas', '{figureTopCompaniesVolume}, {figureTopCompanies}']
+					['{nameYoutube} ({nameAlphabet})', '{figureAlphabetVolume}, {figureAlphabet}'],
+					['{nameTiktok} ({nameBytedance})', '{figureBytedanceVolume}, {figureBytedance}'],
+					['Las cinco apps juntas', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}']
 				]
 			},
 			{
-				p: 'Las sumas solo contienen apps que lista la tabla. {nameMeta} también gestiona Messenger y {nameAlphabet} también gestiona Google Search, por ejemplo. Estas forman parte de “Todas las demás apps”, porque sus volúmenes no están en la tabla. Así que una suma de aquí no es todo el tráfico de una empresa.'
+				p: 'Los demás servicios de cada empresa quedan en «Todas las demás apps» si el informe no da su volumen por separado. Así ocurre con la Búsqueda de Google y con Messenger, de {nameMeta}.'
 			},
 			{
 				table: [

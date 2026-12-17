@@ -111,20 +111,20 @@ export const info2: readonly InfoSection[] = [
 			{
 				p: '「其他所有應用程式」是總量減去所列的十款應用程式，其中也包含軟體無法辨識的流量。未列出的應用程式並不等於零，只是最多與第十名一樣多，即 {mobileXVolume}。'
 			},
-			{ h: '公司', id: 'online-companies' },
+			{ h: '五款 App 的行動網路下載量', id: 'online-companies' },
 			{
-				p: '這裡把表 7 的應用程式，依 2023 年擁有它們的公司分組。'
+				p: '我們依照 2023 年的公司歸屬，把 [Sandvine 2024 年報告第 11 頁](source:sandvine-gipr-2024-traffic-mix)表 7 的 App 分組。{nameAlphabet} 旗下只有 {nameYoutube} 上榜。每位用戶每天透過 {nameYoutube} 下載 {mobileYoutubeVolume}，除以表 3 各類下載量合計約 {mobileTotal}，得到 {mobileYoutube}，圖中四捨五入為 {mobileYoutubeRounded}。'
 			},
 			{
 				table: [
 					['{nameMeta}：{nameFacebook}、{nameInstagram}、{nameWhatsapp}', '{figureMetaVolume}，{figureMeta}'],
-					['{nameAlphabet}：{nameYoutube}', '{figureAlphabetVolume}，{figureAlphabet}'],
-					['{nameBytedance}：{nameTiktok}', '{figureBytedanceVolume}，{figureBytedance}'],
-					['三家合計', '{figureTopCompaniesVolume}，{figureTopCompanies}']
+					['{nameYoutube}（{nameAlphabet}）', '{figureAlphabetVolume}，{figureAlphabet}'],
+					['{nameTiktok}（{nameBytedance}）', '{figureBytedanceVolume}，{figureBytedance}'],
+					['五款 App 合計', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}']
 				]
 			},
 			{
-				p: '這些總和只包含表中列出的應用程式。例如，{nameMeta} 也經營 Messenger，{nameAlphabet} 也經營 Google 搜尋。它們的資料量不在表中，因此算在「其他所有應用程式」裡。所以這裡的總和，並不是一家公司的全部流量。'
+				p: '這裡無法算出整家公司的下載量。報告沒有單獨列出 Google 搜尋和 Messenger 的下載量，因此它們仍算在「其他所有應用程式」裡。'
 			},
 			{
 				table: [

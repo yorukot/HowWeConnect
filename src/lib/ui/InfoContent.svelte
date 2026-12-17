@@ -6,7 +6,11 @@
 	import RichText from './RichText.svelte';
 	import { infoParams } from './values';
 
-	const { sections, topic }: { sections: readonly InfoSection[]; topic?: string } = $props();
+	const {
+		sections,
+		topic,
+		contents = false
+	}: { sections: readonly InfoSection[]; topic?: string; contents?: boolean } = $props();
 	const t = useTranslator();
 	const params = infoParams(t);
 	const fill = (text: string) => interpolate(text, params);
@@ -64,6 +68,9 @@
 				</ol>
 			{/if}
 		{/each}
+		{#if contents}
+			<a class="contents" href="#contents">↑ {t.ui('info.contents')}</a>
+		{/if}
 	</section>
 {/each}
 
@@ -73,13 +80,12 @@
 		margin-bottom: 44px;
 	}
 	h2 {
-		font: 400 31px/1.15 var(--serif);
+		font: var(--display-weight) 31px/1.15 var(--serif);
 		margin: 0 0 14px;
 		scroll-margin-top: 24px;
 	}
 	h3 {
-		font-size: 15px;
-		font-weight: 620;
+		font-size: 19px;
 		line-height: 1.4;
 		margin: 26px 0 8px;
 		scroll-margin-top: 24px;
@@ -97,6 +103,8 @@
 	}
 	p,
 	li {
+		font-family: var(--serif);
+		font-weight: var(--text-weight);
 		max-width: 62ch;
 		text-wrap: pretty;
 	}
@@ -146,6 +154,12 @@
 	a:hover {
 		color: var(--data);
 	}
+	.contents {
+		display: inline-block;
+		padding-block: 10px;
+		color: var(--data);
+		font-size: 15px;
+	}
 	dl {
 		margin: 0 0 14px;
 	}
@@ -163,7 +177,8 @@
 	dd {
 		margin: 0;
 		margin-inline-start: auto;
-		font: 400 14px/1.6 var(--mono);
+		font: 400 14px/1.6 var(--sans);
+		font-variant-numeric: tabular-nums;
 		text-align: end;
 	}
 </style>

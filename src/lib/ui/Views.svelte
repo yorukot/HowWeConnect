@@ -185,6 +185,7 @@
 	h2 {
 		margin: 0 0 2px;
 		font-size: 12px;
+		font-family: var(--sans);
 		font-weight: 400;
 		color: var(--ink-2);
 	}

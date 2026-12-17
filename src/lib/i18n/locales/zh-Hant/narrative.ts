@@ -29,10 +29,10 @@ export const narrative: Catalog['narrative'] = {
 		'remaining.messaging': '即時通訊只占 {share}。',
 		'apps.question': '但這些流量是由哪些應用程式產生的？',
 		'apps.largest': '在這個樣本中，三款應用程式就占了超過三分之一的下載量。',
-		'apps.share': '[[{share}]]',
-		'companies.same': '其中許多應用程式屬於同一家公司。',
-		'companies.largest': '在這個樣本中，光是三家公司的應用程式，就占了將近一半的下載量。',
-		'companies.share': '[[{share}]]',
+		'apps.share': '[[{share}]] {part} / {whole} · Sandvine，{year} 年樣本',
+		'companies.same': 'Facebook、Instagram 和 WhatsApp 都屬於 Meta。',
+		'companies.largest': '加上 YouTube 和 TikTok，這五款 App 就占了近一半的行動網路下載量。',
+		'companies.share': '[[{share}]] {part} / {whole} · Sandvine，{year} 年樣本',
 		'networks.home': '但在家裡，組成就不一樣了。',
 		'networks.netflix': '在固定寬頻的下載中，Netflix 占比較高。',
 		'networks.social': '而在行動網路上，社群媒體占比較高。',
@@ -172,7 +172,7 @@ export const narrative: Catalog['narrative'] = {
 		remaining: '其餘三十六顆硬碟分成幾組：檔案傳輸、其他流量、遊戲、視訊通話、網頁瀏覽、即時通訊與語音通話。',
 		apps: '硬碟合攏，變回素面的金屬。接著再次分開，這次每款應用程式一組，最大的三組被移到前方。',
 		companies:
-			'Facebook、Instagram 與 WhatsApp 的硬碟靠在一起，合成一組：Meta。其他每款應用程式都換上所屬公司的名稱。',
+			'Facebook、Instagram 和 WhatsApp 的硬碟合成一組，和 YouTube、TikTok 一起升起。其他 App 保留原來的名稱。',
 		networks:
 			'代表行動網路的一百顆硬碟移到左邊。另一組代表固定寬頻的一百顆硬碟出現在右邊。兩邊標出相同的應用程式。',
 		asking: '兩個正方形都合攏，變回普通的硬碟。鏡頭靠近。',

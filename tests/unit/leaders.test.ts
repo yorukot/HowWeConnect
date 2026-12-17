@@ -2,13 +2,12 @@ import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { makeAnchor, Units } from '#lib/engine/actors/units.ts';
 import { Director } from '#lib/engine/director.ts';
-import { around } from '#lib/engine/experience.ts';
 import { View } from '#lib/engine/view.ts';
 import { en } from '#lib/i18n/locales/en/index.ts';
 import { UNIT } from '#lib/stats/field.ts';
 import { fromFloor } from '#lib/stats/floor.ts';
 import type { Look } from '#lib/stats/show.ts';
-import type { Box } from '#lib/ui/labels.ts';
+import { around, type Box } from '#lib/ui/labels.ts';
 import {
 	layoutLeaders,
 	type Leader,

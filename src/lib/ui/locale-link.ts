@@ -6,8 +6,13 @@ import { prefs } from './prefs.svelte';
 /** What of the page's address is kept in another language. */
 type Where = Pick<URL, 'search' | 'hash'>;
 
+export function guideHref(code: string): string {
+	const path = resolve('/[[locale=locale]]/guide', code === DEFAULT_LOCALE ? {} : { locale: code });
+	return path.replace(/\/?$/, '/');
+}
+
 /** The address of this page in another language; what follows the path is kept. */
-export function localeHref(code: string, url: Where): string {
+export function localeHref(code: string, url: Where = { search: '', hash: '' }): string {
 	const path = resolve('/[[locale=locale]]', code === DEFAULT_LOCALE ? {} : { locale: code });
 	return `${path.replace(/\/?$/, '/')}${url.search}${url.hash}`;
 }

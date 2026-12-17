@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { UiKey } from '../i18n/types';
 	import { isUsers, type Look } from '../tour/looks';
-	import { around, type Live, type Tag } from '../engine/experience';
+	import type { Live, Tag } from '../engine/experience';
 	import { type LiveFeed, useTranslator } from './context';
-	import type { Box } from './labels';
+	import { around, type Box } from './labels';
 	import { placeNames } from './leaders';
-	import { groupName, shareOf } from './tables';
+	import { shareOf, tagName } from './tables';
 
 	const {
 		feed,
@@ -31,6 +31,7 @@
 		key: string;
 		name: string;
 		value: string;
+		grouped: boolean;
 	}
 	/** Names change a few times per scene; their places change with every frame. */
 	let entries = $state.raw<Entry[]>([]);
@@ -87,8 +88,9 @@
 		if (keys.join() !== entries.map((e) => e.key).join())
 			entries = tags.map((tag, i) => ({
 				key: keys[i]!,
-				name: groupName(t, tag.group.id, users, look),
-				value: shareOf(t, tag.group)
+				name: tagName(t, tag.group, users, look),
+				value: shareOf(t, tag.group),
+				grouped: !users && (tag.group.parts?.length ?? 0) > 1
 			}));
 		const sizes = keys.map((key) => {
 			const el = elements[key];
@@ -180,10 +182,11 @@
 			<polyline bind:this={lines[key]} points="" style="opacity: 0" />
 		{/each}
 	</svg>
-	{#each entries as { key, name, value } (key)}
+	{#each entries as { key, name, value, grouped } (key)}
 		{@const id = key.split(':')[1]!}
 		<span
 			bind:this={elements[key]}
+			class:grouped
 			class:lit={lit === id}
 			class:rest={chosen && !chosen.includes(id)}
 			style="opacity: 0"
@@ -232,7 +235,7 @@
 			0 0 9px var(--paper);
 	}
 	b {
-		font: 400 21px/1.12 var(--serif);
+		font: var(--display-weight) 21px/1.12 var(--serif);
 		font-variant-numeric: lining-nums;
 	}
 	i {
@@ -252,7 +255,6 @@
 		left: 0;
 		margin: 0;
 		font-size: 14px;
-		font-weight: 560;
 		line-height: 1.3;
 		white-space: nowrap;
 		opacity: 0;
@@ -283,6 +285,13 @@
 		}
 		span {
 			gap: 5px;
+		}
+	}
+	@media (max-width: 360px) {
+		span.grouped {
+			flex-direction: column;
+			align-items: center;
+			gap: 0;
 		}
 	}
 	/* On a large screen the picture grows, and the words in it grow with it. */

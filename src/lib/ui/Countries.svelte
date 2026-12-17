@@ -371,7 +371,7 @@
 		text-align: end;
 	}
 	.value {
-		font: 400 14px/1.4 var(--mono);
+		font: 400 14px/1.4 var(--sans);
 		font-variant-numeric: tabular-nums;
 		color: var(--ink);
 		white-space: nowrap;

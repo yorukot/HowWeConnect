@@ -72,7 +72,7 @@
 	}
 	dd {
 		margin: 2px 0 0;
-		font: 400 21px/1.25 var(--mono);
+		font: var(--display-weight) 21px/1.25 var(--serif);
 		font-variant-numeric: tabular-nums;
 		letter-spacing: -0.02em;
 		min-height: 1.25em;

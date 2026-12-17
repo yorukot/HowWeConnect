@@ -281,10 +281,10 @@ export const info7: readonly InfoSection[] = [
 				p: '3Dモデルはすべてこのページのために作成したもので、その多くは公表された寸法にもとづく。メーカーのマークは付けていない。ほぼすべてが、一般的なものか架空のものを表している。宇宙ステーションと測位衛星は実物に、浜辺と山々は実際の地形にもとづく。製品名は、測定値の出典を示すためにのみ用いている。'
 			},
 			{
-				p: '書体：Frank Ruhl Libre、Inter、IBM Plex Mono、SIL Open Font License。ソフトウェア：three.js、d3-geo、Svelte、Blender。全文：[ソフトウェアとフォントのライセンス](asset:licenses.txt)。'
+				p: '書体：Newsreader、Instrument Sans、SIL Open Font License。ソフトウェア：three.js、d3-geo、Svelte、Blender。全文：[ソフトウェアとフォントのライセンス](asset:licenses.txt)。'
 			},
 			{
-				p: '中国語と日本語の書体：Noto Sans TC、Noto Serif TC、Noto Sans JP、Noto Serif JP、SIL Open Font License 1.1。GitHub上のGoogle Fontsリポジトリから取得し、各言語がここで使う文字だけに絞り込んだ。'
+				p: '中国語と日本語の書体：Chiron Hei HK、Chiron Sung HK、Noto Sans JP、Noto Serif JP、SIL Open Font License 1.1。GitHub上のGoogle Fontsリポジトリから取得し、各言語がここで使う文字だけに絞り込んだ。'
 			}
 		]
 	},

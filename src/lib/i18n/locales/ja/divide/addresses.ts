@@ -1,4 +1,4 @@
-/** Japanese text of Part 08, Scene 05, "4,294,967,296": interface, cues, scene descriptions and notes (keys `atlas.*` follow later). */
+/** Japanese text of Part 08, Scene 05, "4,294,967,296", and the IPv6 map. */
 import type { Catalog, InfoSection } from '../../../types';
 
 export const ui: Catalog['ui'] = {
@@ -63,7 +63,11 @@ export const ui: Catalog['ui'] = {
 	'networks.addresses-v6-tw': '台湾\n{addrV6Tw}',
 	'networks.addresses-v6-ng': 'ナイジェリア\n{addrV6Ng}',
 	'networks.addresses-v6-et': 'エチオピア\n{addrV6Et}',
-	'networks.addresses-v6-ru': 'ロシア\nサンプルが少ない'
+	'networks.addresses-v6-ru': 'ロシア\nサンプルが少ない',
+	'atlas.ipv6.title': 'インターネット利用者のうちIPv6を使える人の割合',
+	'atlas.ipv6.unit': '{value}%',
+	'atlas.ipv6.few': 'サンプルが少ない',
+	'atlas.ipv6.note': '(C) APNIC Pty/Ltd'
 };
 
 // \u2060 (word joiner, invisible) keeps 約, が and を with their number and 正方形 in one piece, where Chrome would break the line.

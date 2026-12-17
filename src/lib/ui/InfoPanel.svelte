@@ -138,8 +138,7 @@
 		padding: calc(var(--edge-t) - 8px) 20px 12px var(--edge-l);
 	}
 	h1 {
-		font-size: 15px;
-		font-weight: 560;
+		font-size: 19px;
 		margin: 0;
 	}
 	.close {
@@ -188,7 +187,7 @@
 		outline-offset: -3px;
 	}
 	.display h2 {
-		font: 400 31px/1.15 var(--serif);
+		font: var(--display-weight) 31px/1.15 var(--serif);
 		margin: 0 0 14px;
 		scroll-margin-top: 24px;
 	}

@@ -77,7 +77,7 @@
 	.moment {
 		display: block;
 		min-height: 1.5em;
-		font: 400 13px/1.5 var(--mono);
+		font: 400 13px/1.5 var(--sans);
 		font-variant-numeric: tabular-nums;
 	}
 	.paces {

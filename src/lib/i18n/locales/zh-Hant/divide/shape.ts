@@ -17,7 +17,44 @@ export const ui: Catalog['ui'] = {
 	'networks.shape-cloudflare': 'Cloudflare · {shapeAsCloudflare}',
 	'networks.shape-amazon': 'Amazon · {shapeAsAmazon}',
 	'networks.shape-microsoft': 'Microsoft · {shapeAsMicrosoft}',
-	'networks.shape-meta': 'Meta · {shapeAsMeta}'
+	'networks.shape-meta': 'Meta · {shapeAsMeta}',
+	'explore.networks': '網路連結圖',
+	'views.topology': '網路與彼此的連結',
+	'view.network-map': '所有網路',
+	'view.network-map.about':
+		'每個點代表公開路由資料中的一個自治系統（AS），也就是能自行決定資料路徑的網路。彼此相連的網路會畫得比較近，圖上的距離不代表實際里程或延遲。選擇一個網路即可查看它的連結。',
+	'view.network-map.about.chosen':
+		'圖中與這個網路相連的線條會特別標示，其他網路則會淡化。按 Esc 鍵可取消選取。',
+	'network.find': '搜尋網路',
+	'network.list': '網路清單',
+	'network.search': 'AS 編號或名稱',
+	'network.count': { other: '{n} 個網路' },
+	'network.some': '這裡列出導覽中提到的網路。其他網路可用 AS 編號或名稱搜尋。',
+	'network.nothing': '圖中找不到符合這個編號或名稱的網路。',
+	'network.closeList': '關閉清單',
+	'network.close': '關閉網路資料',
+	'network.number': 'AS 編號',
+	'network.country': '註冊地',
+	'network.country.none': '未註明',
+	'network.country.note': '註冊地和設備所在地可能不同，設備可以設在世界各地。',
+	'network.organization': '組織',
+	'network.google': '這是 Google 列出的自有網路之一。',
+	'network.links': '相連的網路（關係類型由 CAIDA 推斷）',
+	'network.counts':
+		'依 CAIDA 的資料，上游網路有 {providers} 個、客戶網路有 {customers} 個、對等網路有 {peers} 個。',
+	'network.shown': '共 {all} 個網路，這裡顯示其中 {shown} 個。完整清單請參閱 CAIDA 的資料。',
+	'network.provider': '推斷為上游網路',
+	'network.customer': '推斷為客戶網路',
+	'network.peer': '推斷為對等網路',
+	'network.path': '從 Google 主要網路出發的觀測路徑',
+	'network.path.self': '這就是 Google 的主要網路。',
+	'network.path.longer': '圖中能找到的最短路徑，比 CAIDA 資料中的最短路徑更長。',
+	'network.path.none': '圖中顯示的連結無法從 Google 的主要網路連到這個網路。',
+	'network.path.note':
+		'這是公開路由資料中觀測到的路徑，流量實際經過的路線可能不同。沒有觀測到，不代表沒有相連。',
+	'network.snapshot': '自治系統之間的關係取自 CAIDA 於 {date} 的資料。AS 名稱依註冊機構的紀錄顯示。',
+	'network.notes': '資料說明',
+	'network.credits': '致謝'
 };
 
 export const cues: Catalog['narrative']['cues'] = {
@@ -148,13 +185,13 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '資料與引用', id: 'divide-shape-citation' },
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
+				p: '[The CAIDA UCSD AS Relationships Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
+				p: '[The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Organizations Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
+				p: '[The CAIDA UCSD AS Organizations Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
 			},
 			{
 				p: '路由資料來自 [RouteViews](https://www.routeviews.org/) 與 [RIPE RIS](https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/)。依 [CAIDA’s Acceptable Use Agreement](source:caida-public-aua) 使用。布局、錨點、出現順序與連結的挑選都是我們做的，{shapeAsGoogle} 周圍的各圈也是，由 CAIDA 的連結計算而來。CAIDA 並不為本頁面背書。'

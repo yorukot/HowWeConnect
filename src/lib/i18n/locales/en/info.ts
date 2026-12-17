@@ -560,10 +560,7 @@ export const info: readonly InfoSection[] = [
 					],
 					['Messaging, mobile', '{contentMessagingVolume} ÷ {mobileTotal} = {figureMessaging}'],
 					['The three largest apps, mobile', '{figureTopAppsVolume} ÷ {mobileTotal} = {figureTopApps}'],
-					[
-						'Apps of {nameMeta}, {nameAlphabet} and {nameBytedance}, mobile',
-						'{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'
-					],
+					['Five listed apps, mobile', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'],
 					['{nameNetflix}, mobile', '{mobileNetflixVolume} ÷ {mobileTotal} = {figureNetflixMobile}'],
 					['{nameNetflix}, fixed', '{fixedNetflixVolume} ÷ {fixedTotal} = {figureNetflixFixed}'],
 					['Everything else', 'all downloads − the listed rows']
@@ -771,20 +768,20 @@ export const info: readonly InfoSection[] = [
 			{
 				p: '“All other apps” is the total minus the ten listed apps. It also holds traffic that the software did not recognize. An app that is not listed is not zero. It had at most as much as the tenth, {mobileXVolume}.'
 			},
-			{ h: 'Companies', id: 'online-companies' },
+			{ h: 'Five apps in the mobile sample', id: 'online-companies' },
 			{
-				p: 'Here the apps of Table 7 are grouped by the company that owned them in 2023.'
+				p: 'We grouped the apps in table 7 of [Sandvine’s 2024 report](source:sandvine-gipr-2024-traffic-mix) by their owners in 2023. Only {nameYoutube} appears under {nameAlphabet}. Its {mobileYoutubeVolume} per subscriber per day divided by about {mobileTotal} of mobile downloads in table 3 gives {mobileYoutube}, rounded to {mobileYoutubeRounded} on the drives.'
 			},
 			{
 				table: [
 					['{nameMeta}: {nameFacebook}, {nameInstagram}, {nameWhatsapp}', '{figureMetaVolume}, {figureMeta}'],
-					['{nameAlphabet}: {nameYoutube}', '{figureAlphabetVolume}, {figureAlphabet}'],
-					['{nameBytedance}: {nameTiktok}', '{figureBytedanceVolume}, {figureBytedance}'],
-					['The three together', '{figureTopCompaniesVolume}, {figureTopCompanies}']
+					['{nameYoutube} ({nameAlphabet})', '{figureAlphabetVolume}, {figureAlphabet}'],
+					['{nameTiktok} ({nameBytedance})', '{figureBytedanceVolume}, {figureBytedance}'],
+					['Five apps combined', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}']
 				]
 			},
 			{
-				p: 'The sums contain only apps that the table lists. {nameMeta} also runs Messenger and {nameAlphabet} also runs Google Search, for example. These are part of “All other apps”, because their volumes are not in the table. So a sum here is not all the traffic of a company.'
+				p: 'The other services of each company remain in “All other apps” when the report gives no separate volume for them. For instance, we cannot add Google Search to {nameYoutube}, or Messenger to the three {nameMeta} apps.'
 			},
 			{
 				table: [
@@ -2289,10 +2286,10 @@ export const info: readonly InfoSection[] = [
 				p: 'Every 3D model was made for this page, most of them from published dimensions. They carry no manufacturer’s marks. Nearly all show generic or invented things. The space station and the navigation satellite follow real ones, and the beach and the mountains follow real terrain. Product names are used only to cite measurements.'
 			},
 			{
-				p: 'Typefaces: Frank Ruhl Libre, Inter and IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte and Blender. Full texts: [Licenses of software and fonts](asset:licenses.txt).'
+				p: 'Typefaces: Newsreader and Instrument Sans, SIL Open Font License. Software: three.js, d3-geo, Svelte and Blender. Full texts: [Licenses of software and fonts](asset:licenses.txt).'
 			},
 			{
-				p: 'Typefaces for Chinese and Japanese: Noto Sans TC, Noto Serif TC, Noto Sans JP and Noto Serif JP, SIL Open Font License 1.1. They come from the Google Fonts repository on GitHub and were reduced to the letters each language uses here.'
+				p: 'Typefaces for Chinese and Japanese: Chiron Hei HK, Chiron Sung HK, Noto Sans JP and Noto Serif JP, SIL Open Font License 1.1. They come from the Google Fonts repository on GitHub and were reduced to the letters each language uses here.'
 			}
 		]
 	},

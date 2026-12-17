@@ -31,6 +31,8 @@
 	import Satellites from './Satellites.svelte';
 	import InfoPanel from './InfoPanel.svelte';
 	import Language from './Language.svelte';
+	import { guideHref } from './locale-link';
+	import Masthead from './Masthead.svelte';
 	import Marks from './Marks.svelte';
 	import Menu from './Menu.svelte';
 	import Notes from './Notes.svelte';
@@ -495,7 +497,7 @@
 			class="poster"
 			class:gone={status?.ready && !status.lost}
 			src={asset('assets/earth.webp' as Parameters<typeof asset>[0])}
-			alt=""
+			alt={status?.ready && !status.lost ? '' : t.ui('fallback.image')}
 			width="1200"
 			height="1200"
 			fetchpriority="high"
@@ -557,15 +559,18 @@
 			{/if}
 		{/key}
 
-		<header class:aside={browsing || satelliteOpen || countryOpen || networkColumn || (status?.cable ?? -1) >= 0}>
-			<div class="masthead" class:touring={status?.mode === 'tour'}>
-				<h1>{t.ui('site.title')}</h1>
+		<header
+			class:aside={browsing || satelliteOpen || countryOpen || networkColumn || (status?.cable ?? -1) >= 0}
+		>
+			<div class="masthead">
+				<Masthead />
 				<Language />
 			</div>
 			{#if !status || (exploring && status.index < 0)}
 				<button class="start" onclick={() => tour?.start()} disabled={!status?.ready} data-testid="start">
 					{t.ui('tour.start')}<Icon name="next" />
 				</button>
+				<a class="start guide" href={guideHref(t.locale)} data-sveltekit-reload>{t.ui('guide.read')}</a>
 			{/if}
 			{#if onGlobe && !home && status?.ready && !browsing}
 				<button class="start quiet" bind:this={list} onclick={() => (browsing = true)} data-testid="cables">
@@ -578,7 +583,9 @@
 
 		{#key t.locale}
 			{#if status && tour && clock}
-				<Captions {status} live={liveCue} />
+				{#if status.index >= 0}
+					<Captions {status} live={liveCue} />
+				{/if}
 				<Readout {status} {feed} />
 				{#if !explored}
 					<Figures {feed} cues={status.cues} />
@@ -711,6 +718,12 @@
 		user-select: none;
 		-webkit-user-select: none;
 	}
+	/* With scripting disabled the article is the only main landmark. */
+	@media (scripting: none) {
+		.scene {
+			display: none;
+		}
+	}
 	canvas {
 		position: absolute;
 		inset: 0;
@@ -836,33 +849,14 @@
 	.masthead {
 		display: flex;
 		align-items: center;
+		height: 20px;
 		gap: 10px;
 	}
-	/*
-	 * On a phone held upright the languages are a globe (Language.svelte). In Explore it shares the first
-	 * line with the name and the button back into the tour, so that the way into the tour follows right
-	 * below. In the tour its own buttons take the second line at the other side (TourBar.svelte), and the
-	 * globe goes below the name, beside them.
-	 */
 	@media (max-width: 700px) and (max-aspect-ratio: 95/100) {
 		.masthead {
+			width: calc(100vw - var(--edge-l) - var(--edge-r) + 14px);
 			gap: 4px;
 		}
-		.masthead.touring {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 2px;
-		}
-		.masthead.touring > :global(.language) {
-			margin-inline-start: -14px;
-		}
-	}
-	h1 {
-		margin: 0;
-		font-size: 15px;
-		font-weight: 560;
-		line-height: 1.35;
-		letter-spacing: -0.005em;
 	}
 	.start {
 		pointer-events: auto;
@@ -874,6 +868,11 @@
 		font-size: 15px;
 		color: var(--data);
 		transition: opacity 0.3s;
+	}
+	.guide {
+		margin-inline-start: 14px;
+		color: var(--ink-2);
+		text-decoration: none;
 	}
 	.quiet {
 		display: flex;
@@ -888,12 +887,14 @@
 		header {
 			display: flex;
 			align-items: center;
-			gap: 22px;
-			height: 22px;
+			gap: 16px;
+			height: 20px;
 		}
 		.start,
 		.quiet {
 			margin: 0;
+			line-height: 1.2;
+			text-wrap: balance;
 		}
 		.aside .start {
 			display: none;
@@ -970,7 +971,7 @@
 	}
 	.tip strong {
 		display: block;
-		font-weight: 560;
+		font-weight: 400;
 		color: var(--ink);
 	}
 	@media (max-aspect-ratio: 95/100) {

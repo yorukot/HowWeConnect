@@ -86,7 +86,10 @@ test('shows the published shares of every table, as precisely as the report give
 	await choice(page, tab('mobile')).click();
 	expect(await read(page)).toEqual(expected(companies('mobile'), 'mobile'));
 	await settled(page);
-	for (const name of ['19% Meta', '15% Alphabet', '11% ByteDance'])
+	await expect(row(page, 'Alphabet')).toContainText('YouTube');
+	await expect(row(page, 'ByteDance')).toContainText('TikTok');
+	await expect(row(page, 'Meta')).toContainText('Facebook, Instagram, and WhatsApp');
+	for (const name of ['19% Meta (3 apps)', '15% YouTube', '11% TikTok'])
 		await expect.poll(() => names(page)).toContain(name);
 });
 

@@ -25,7 +25,7 @@ import type { UiKey } from '../i18n/types';
 import type { Measures } from '../tour/figures';
 import type { Flat, Side, Where } from '../tour/step';
 import { canPick, isUsers, type Look } from '../tour/looks';
-import type { Box } from '../ui/labels';
+import { around, type Box } from '../ui/labels';
 import { type Anchor, makeAnchor } from './actors/units';
 import { AdaptiveQuality, initialTier, type QualitySetting, type Tier } from './quality';
 import { FrameScheduler } from './scheduler';
@@ -243,12 +243,10 @@ export class Experience {
 		this.#scheduler.invalidate();
 		this.#refreshLanes();
 		const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 600));
-		// Finer maps and the next scene follow once the first view is up and running.
+		// Refine the globe here. The first tour step preloads the next scene when the tour begins.
 		idle(() => {
-			if (stage !== this.#stage) return;
+			if (stage !== this.#stage || this.#disposed) return;
 			void stage.refine().catch(() => {});
-			const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-			if (!saver) setTimeout(() => stage === this.#stage && !this.#disposed && this.#preload('site'), 1800);
 		});
 	}
 
@@ -908,21 +906,6 @@ export class Experience {
 		this.#stage.dispose();
 	}
 }
-
-/** The box around several others. */
-export const around = (boxes: readonly (Box | null | undefined)[]): Box =>
-	boxes.reduce<Box>(
-		(all, b) =>
-			b
-				? {
-						left: Math.min(all.left, b.left),
-						top: Math.min(all.top, b.top),
-						right: Math.max(all.right, b.right),
-						bottom: Math.max(all.bottom, b.bottom)
-					}
-				: all,
-		{ left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
-	);
 
 const _p = new Vector3();
 const _q = new Vector3();

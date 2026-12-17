@@ -47,6 +47,7 @@ export const pseudoCatalog: Catalog = {
 
 export const pseudoLocale: LocaleDefinition = {
 	code: 'en-XA',
+	ogLocale: 'en_XA',
 	name: 'Pseudo',
 	word: 'Ļåñgüågë',
 	dir: 'ltr',

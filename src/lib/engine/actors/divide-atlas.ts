@@ -17,6 +17,7 @@
  * Transfer: the raster (25 kB or 56 kB) and the three layers of the tour (about 2 kB each compressed)
  * come with the pack; other layers when a state first names them.
  */
+import { canvasFont } from '../fonts';
 import {
 	CanvasTexture,
 	Color,
@@ -569,7 +570,7 @@ class Legend {
 	#paint(layer: AtlasLayer, words: Words, dpr: number, dark: boolean, noted: boolean) {
 		const c = this.#canvas;
 		const g = c.getContext('2d')!;
-		const font = (size: number, weight = 400) => `${weight} ${size}px Inter, system-ui, sans-serif`;
+		const font = canvasFont('label');
 		/** Words in lines no wider than the legend, at most `most` of them. */
 		const wrap = (text: string, size: number, most: number) => {
 			g.font = font(size);

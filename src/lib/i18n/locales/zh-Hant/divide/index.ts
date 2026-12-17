@@ -1,7 +1,4 @@
-/**
- * Part 08 in Traditional Chinese, joined from one file per scene in the English order. The atlas of
- * the Earth home (`../../en/divide/atlas.ts`) is not translated yet, so it shows in English.
- */
+/** Part 08 and the Internet Atlas in Traditional Chinese, in the same order as the English text. */
 import type { Catalog, InfoSection } from '../../../types';
 import * as who from './who';
 import * as speed from './speed';
@@ -10,6 +7,7 @@ import * as shape from './shape';
 import * as addresses from './addresses';
 import * as lastmile from './lastmile';
 import * as ending from './ending';
+import * as atlas from './atlas';
 
 export const DIVIDE_UI: Catalog['ui'] = {
 	...who.ui,
@@ -18,7 +16,8 @@ export const DIVIDE_UI: Catalog['ui'] = {
 	...shape.ui,
 	...addresses.ui,
 	...lastmile.ui,
-	...ending.ui
+	...ending.ui,
+	...atlas.ui
 };
 export const DIVIDE_CUES: Catalog['narrative']['cues'] = {
 	...who.cues,
@@ -27,7 +26,8 @@ export const DIVIDE_CUES: Catalog['narrative']['cues'] = {
 	...shape.cues,
 	...addresses.cues,
 	...lastmile.cues,
-	...ending.cues
+	...ending.cues,
+	...atlas.cues
 };
 export const DIVIDE_SCENES: Catalog['narrative']['scenes'] = {
 	...who.scenes,
@@ -36,7 +36,8 @@ export const DIVIDE_SCENES: Catalog['narrative']['scenes'] = {
 	...shape.scenes,
 	...addresses.scenes,
 	...lastmile.scenes,
-	...ending.scenes
+	...ending.scenes,
+	...atlas.scenes
 };
 export const DIVIDE_INFO: readonly InfoSection[] = [
 	...who.info,
@@ -45,5 +46,6 @@ export const DIVIDE_INFO: readonly InfoSection[] = [
 	...lastmile.info,
 	...shape.info,
 	...addresses.info,
-	...ending.info
+	...ending.info,
+	...atlas.info
 ];

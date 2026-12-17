@@ -19,7 +19,7 @@ import remote from '../data/remote.json';
 import space from '../data/space.json';
 import journey from '../data/travel.json';
 import usage from '../data/users.json';
-import { byOwner, largest, MIX, STREAMING, together } from '../tour/mix';
+import { MIX, STREAMING, together } from '../tour/mix';
 import { users } from '../tour/users';
 import { PAIR_DESIGN } from '../ocean/capacity';
 import { LONGEST_MORE_KM, TOTAL, TOTAL_LOOPS } from '../ocean/lengths';
@@ -75,9 +75,18 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 		case 'remaining.messaging':
 			return { params: { share: f.percent(together(MIX.content, ['messaging'])) } };
 		case 'apps.share':
-			return { params: { share: f.percent(largest(MIX.mobile)) } };
-		case 'companies.share':
-			return { params: { share: f.percent(largest(byOwner(MIX.mobile))) } };
+		case 'companies.share': {
+			const figure = mix.figures[key === 'apps.share' ? 'top-apps' : 'top-companies'];
+			const { total } = mix.distributions['apps-mobile'];
+			return {
+				params: {
+					share: f.percent(figure.share / 100),
+					part: f.unit(figure.volume.value, figure.volume.unit, 'short', figure.volume.digits),
+					whole: f.unit(total.value, total.unit, 'short', total.digits),
+					year: f.year(mix.period)
+				}
+			};
+		}
 		case 'people.online':
 			return { params: { count: f.number(users().online) } };
 		case 'people.offline':
@@ -215,6 +224,7 @@ function mixParams({ format: f }: Translator): Params {
 			const key = group + pascal(id);
 			const { printedShare } = volumes[id]!;
 			params[key] = f.percent(share / 100, table.digits);
+			params[`${key}Rounded`] = f.percent(share / 100);
 			params[`${key}Volume`] = volume(volumes[id]!);
 			if (printedShare) params[`${key}Printed`] = f.percent(Number(printedShare) / 100);
 		}

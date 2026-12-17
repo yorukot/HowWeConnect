@@ -309,7 +309,6 @@
 		width: max-content;
 		padding: 1px 5px 2px;
 		font-size: 14px;
-		font-weight: 550;
 		line-height: 1.2;
 		text-align: center;
 		border-radius: 2px;

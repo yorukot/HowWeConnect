@@ -28,11 +28,10 @@ export const narrative = {
 		'remaining.messaging': 'Messaging accounts for just {share}.',
 		'apps.question': 'But which apps generate all this traffic?',
 		'apps.largest': 'Three apps account for more than a third of the downloads in this sample.',
-		'apps.share': '[[{share}]]',
-		'companies.same': 'Many of these apps belong to the same company.',
-		'companies.largest':
-			'Apps from just three companies account for nearly half of the downloads in this sample.',
-		'companies.share': '[[{share}]]',
+		'apps.share': '[[{share}]] {part} / {whole} · Sandvine, {year} sample',
+		'companies.same': 'Facebook, Instagram and WhatsApp all belong to Meta.',
+		'companies.largest': 'YouTube, TikTok and three Meta apps account for nearly half of mobile downloads.',
+		'companies.share': '[[{share}]] {part} / {whole} · Sandvine, {year} sample',
 		'networks.home': 'But the mix looks different at home.',
 		'networks.netflix': 'Netflix takes a larger share of fixed broadband downloads.',
 		'networks.social': 'And social media takes a larger share on mobile networks.',
@@ -179,7 +178,7 @@ export const narrative = {
 			'The other thirty-six drives part into groups: file delivery, other traffic, games, video calls, web browsing, messaging and voice calls.',
 		apps: 'The drives close up and turn back into plain metal. Then they part again, this time into one group for each app, and the three largest are brought forward.',
 		companies:
-			'The drives of Facebook, Instagram and WhatsApp move together and become one group, Meta. Every other app takes the name of its company.',
+			'The drives for Facebook, Instagram and WhatsApp form one group. The three Meta apps rise alongside YouTube and TikTok. Each of the other apps keeps its own name.',
 		networks:
 			'The hundred drives for mobile networks move to the left. A second hundred, for fixed broadband, takes its place on the right. The same apps are picked out on both sides.',
 		asking: 'Both squares close up and turn back into plain hard drives. The camera comes closer.',

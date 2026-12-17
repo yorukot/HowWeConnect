@@ -3,8 +3,15 @@ import { DIVIDE_UI } from './divide';
 
 export const ui = {
 	'site.title': 'How We Connect',
+	'site.topic': 'How the Internet Works in 3D',
 	'site.description':
-		'An interactive 3D look at how much data the world moves over the Internet, from one hard drive to the Moon.',
+		'Follow data from a home in Taipei across the Pacific. Explore submarine cables, satellites and the digital divide on an interactive 3D globe.',
+	'site.preview': 'How We Connect above a globe with blue submarine cable routes around East Asia.',
+	'guide.read': 'Read the guide',
+	'guide.view': 'View in 3D',
+	'guide.title': 'How Data Travels Around the World',
+	'guide.intro':
+		'How much data crosses the Internet every second? Trace its path through fiber and satellite links, then check the sources and calculations behind the figures.',
 	'tour.start': 'Take a Tour',
 	'tour.resume': 'Resume Tour',
 	'tour.next': 'Next',
@@ -243,6 +250,8 @@ export const ui = {
 	'table.plain': 'Choose how to divide the hundred drives.',
 	'table.about.mobile': 'Downloads on mobile networks in {year}, measured by Sandvine',
 	'table.about.fixed': 'Downloads over fixed broadband in {year}, measured by Sandvine',
+	'table.about.owners':
+		'{network} · Sandvine, {year}. Each company’s share includes only the apps listed here.',
 	'table.about.pair': 'Downloads in {year}, measured by Sandvine',
 	'table.unlisted': 'Not among the ten apps listed for this network',
 	'table.regroup': 'Replay the sorting',
@@ -489,6 +498,7 @@ export const ui = {
 	'mix.messaging': 'Messaging',
 	'mix.voice-calls': 'Voice calls',
 	'mix.other': 'Everything else',
+	'mix.listed-apps': '{company} ({n} apps)',
 	'mix.other-apps': 'All other apps',
 	'mix.youtube': 'YouTube',
 	'mix.facebook': 'Facebook',

@@ -9,6 +9,7 @@ export const DEFAULT_LOCALE = 'en';
 export const LOCALES: readonly LocaleDefinition[] = [
 	{
 		code: 'en',
+		ogLocale: 'en_US',
 		name: 'English',
 		word: 'Language',
 		dir: 'ltr',
@@ -17,6 +18,7 @@ export const LOCALES: readonly LocaleDefinition[] = [
 	},
 	{
 		code: 'zh-Hant',
+		ogLocale: 'zh_TW',
 		name: '繁體中文',
 		word: '語言',
 		dir: 'ltr',
@@ -25,6 +27,7 @@ export const LOCALES: readonly LocaleDefinition[] = [
 	},
 	{
 		code: 'es',
+		ogLocale: 'es_ES',
 		name: 'Español',
 		word: 'Idioma',
 		dir: 'ltr',
@@ -33,6 +36,7 @@ export const LOCALES: readonly LocaleDefinition[] = [
 	},
 	{
 		code: 'ja',
+		ogLocale: 'ja_JP',
 		name: '日本語',
 		word: '言語',
 		dir: 'ltr',

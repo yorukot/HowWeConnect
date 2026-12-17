@@ -312,7 +312,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		column-gap: 6px;
-		font: 400 11.5px/1.6 var(--mono);
+		font: 400 11.5px/1.6 var(--sans);
 		color: var(--ink-2);
 	}
 	.ramp i {

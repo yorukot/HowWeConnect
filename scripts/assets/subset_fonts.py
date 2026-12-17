@@ -1,24 +1,21 @@
-"""Web fonts for the Chinese and Japanese pages: subsets of Noto in static/fonts/<code>/.
+"""Local Chinese and Japanese fonts for the website.
 
-Each locale gets a serif for captions and headings, a static instance of weight 400, and a sans for
-the interface, variable in weight from 400 to 700. Both keep only the characters that the page in
-that locale can show (scripts/assets/locale_text.mjs) and leave out U+0000–024F, which Inter and
-Frank Ruhl Libre cover, so Latin letters fall through to them. Japanese also keeps all of kana, CJK
-punctuation and the full-width forms. All OpenType layout features stay, and names go but
-copyright, licence and family.
+Keep the characters of each locale, plus all kana and full-width forms for Japanese.
+Latin letters fall through to Newsreader and Instrument Sans. The Chinese fonts also
+cover the digits and punctuation in the counters. Only Chiron Sung HK needs a weight
+axis, for body text at 440 and headings and large figures at 500.
 
-A locale is cut in two when its sans would exceed 600 KB: <role>-core.woff2 with the characters of
-the interface, the narrative and Intl, and <role>-panel.woff2 with those that occur only in the
-notes (info*.ts), which a visitor downloads only when the notes panel shows them.
+Split faces over 600 KB into core and panel files so characters used only in the notes
+are fetched on demand.
 
 Writes static/fonts/<code>/*.woff2, static/fonts/<code>/fonts.css (one @font-face per file with the
-exact unicode-range, and the --serif, --sans and --mono of the locale) and the licence of each family
+exact unicode-range, and the families and weights of the locale) and the licence of each family
 to scripts/assets/licenses/. The target `names` writes src/lib/ui/fonts/languages-*.woff2: the sans,
 static at 400, with only the letters of the language names in the language menu, which every page
 shows; it prints their unicode-range for src/lib/ui/fonts.css. Run build_licenses.mjs afterwards.
 
 The sources come from google/fonts at the commit below and must match their SHA-256. They are cached
-in data/raw/cache/fonts/, about 52 MB. Needs node on the PATH.
+in data/raw/cache/fonts/. Needs node on the PATH.
 
 Run:  .venv/bin/python scripts/assets/subset_fonts.py              names, and locales with catalogs
       .venv/bin/python scripts/assets/subset_fonts.py ja           only these
@@ -52,17 +49,17 @@ AGENT = "internet-research/1.0"
 
 # Family: folder in ofl/, font file, SHA-256 of the font, SHA-256 of its OFL.txt.
 FAMILIES = {
-    "Noto Serif TC": (
-        "notoseriftc",
-        "NotoSerifTC[wght].ttf",
-        "0077e18f57c6908f4a000969880940bdb0dad057c0e8d98b49dc364c3d1b09c6",
-        "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6",
+    "Chiron Sung HK": (
+        "chironsunghk",
+        "ChironSungHK[wght].ttf",
+        "c88d5db947f4aad3399105d2c1c808a64580ab65e8cb26e58bb81cd96843d130",
+        "b8aea45c9cb6a682b68e32d2cfa454ce34117770b6bd6a956c1661428918c1f4",
     ),
-    "Noto Sans TC": (
-        "notosanstc",
-        "NotoSansTC[wght].ttf",
-        "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
-        "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+    "Chiron Hei HK": (
+        "chironheihk",
+        "ChironHeiHK[wght].ttf",
+        "0d788ded72dc88f478818182179af4c7cd143df0bf86557d29729ab132333930",
+        "68b9a31cc191bb8f5f428f191209f7d08c6b5b0d4816a293e5bd230724e84f10",
     ),
     "Noto Serif JP": (
         "notoserifjp",
@@ -80,7 +77,7 @@ FAMILIES = {
 
 # Role (and file name) to family. They become --serif and --sans of the locale.
 LOCALES = {
-    "zh-Hant": {"serif": "Noto Serif TC", "sans": "Noto Sans TC"},
+    "zh-Hant": {"serif": "Chiron Sung HK", "sans": "Chiron Hei HK"},
     "ja": {"serif": "Noto Serif JP", "sans": "Noto Sans JP"},
 }
 # Blocks kept whole, whatever the text uses.
@@ -92,18 +89,17 @@ BLOCKS = {
         (0xFF00, 0xFFEF),  # half-width and full-width forms
     ],
 }
-SPLIT_BYTES = 600_000  # a locale is cut into core and panel when its sans is larger than this
-STATIC_GAIN = 0.85  # two static sans (400, 600) replace the variable one only below this share of it
+SPLIT_BYTES = 600_000
 
 # The language menu: file, family, and the text it has to show.
 LANGUAGE_NAMES = [
-    ("languages-tc.woff2", "Noto Sans TC", "繁體中文 語言"),
+    ("languages-tc.woff2", "Chiron Hei HK", "繁體中文 語言"),
     ("languages-jp.woff2", "Noto Sans JP", "日本語 言語"),
 ]
 
-LATIN = 0x024F  # U+0000–024F stay with Inter and Frank Ruhl Libre
+LATIN = 0x024F  # U+0000–024F stay with the Latin families
 REGULAR = {"wght": 400}
-VARIABLE = {"wght": (400, 400, 700)}
+
 NAMES = [0, 1, 2, 13, 14]  # copyright, family, subfamily, licence, licence URL
 
 
@@ -207,7 +203,7 @@ def build(prepared, family, unicodes, axes):
     cut(font, unicodes, names=["*"])
     font = instancer.instantiateVariableFont(font, axes)
     font = load(save(font))  # a round trip, or the subsetter misses glyphs that lost their deltas
-    if "fvar" not in font:
+    if "fvar" not in font and "STAT" in font:
         del font["STAT"]  # axis names, of no use in a static font
     name = font["name"]
     name.removeNames(nameID=16)
@@ -251,9 +247,10 @@ def css(code, faces, roles):
     serif, sans = roles["serif"], roles["sans"]
     lines += [
         f":root:lang({code}) {{",
-        f"\t--serif: '{serif}', 'Frank Ruhl Libre', 'Times New Roman', serif;",
-        f"\t--sans: '{sans}', 'Inter', system-ui, sans-serif;",
-        f"\t--mono: 'IBM Plex Mono', '{sans}', ui-monospace, monospace;",
+        f"\t--serif: '{serif}', 'Newsreader', 'Times New Roman', serif;",
+        f"\t--sans: '{sans}', 'Instrument Sans', system-ui, sans-serif;",
+        f"\t--display-weight: {500 if code == 'zh-Hant' else 400};",
+        f"\t--text-weight: {440 if code == 'zh-Hant' else 400};",
         "}",
     ]
     return "\n".join(lines) + "\n"
@@ -271,53 +268,31 @@ def locale(code):
     blocks = {c for first, last in BLOCKS.get(code, []) for c in range(first, last + 1)}
     roles = LOCALES[code]
     notes = []
-    prepared, sets = {}, {}
-    for family in dict.fromkeys(roles.values()):
+    faces = []
+    for role, family in roles.items():
         font, cmap = source(family)
         core = normalised(text_core | blocks, cmap)
         panel = normalised(text_core | blocks | text_panel, cmap) - core
-        sets[family] = core, panel
+        if code == "zh-Hant":
+            core.update(map(ord, "0123456789.,%+-"))
         copyright = font["name"].getDebugName(0)
-        prepared[family] = prepare(font, core | panel)
+        prepared = prepare(font, core | panel)
         every = text_core | text_panel
         missing = sorted(c for c in every - cmap if unicodedata.category(chr(c)) != "Cf")
         if missing:
             notes.append(f"{code}: {family} lacks " + " ".join(f"U+{c:04X} {chr(c)}" for c in missing))
         notes.append(f"{code}: {family}: {copyright}")
 
-    sans = roles["sans"]
-    every = set().union(*sets[sans])
-    variable = build(prepared[sans], sans, every, VARIABLE)
-    statics = [build(prepared[sans], sans, every, {"wght": w}) for w in (400, 600)]
-    var_bytes, static_bytes = len(variable["data"]), sum(len(s["data"]) for s in statics)
-    use_static = static_bytes < STATIC_GAIN * var_bytes
-    notes.append(
-        f"{code}: sans variable 400–700 {var_bytes:,} B, static 400 + 600 {static_bytes:,} B"
-        f" -> {'static' if use_static else 'variable'}"
-    )
-    split = (static_bytes if use_static else var_bytes) > SPLIT_BYTES
-
-    faces = []
-    for role, family in roles.items():
-        core, panel = sets[family]
-        every = core | panel
-        parts = [("-core", core), ("-panel", panel)] if split else [("", every)]
-        if role != "sans":
-            kinds = [("", "400", REGULAR)]
-        elif use_static:
-            kinds = [(f"-{w}", str(w), {"wght": w}) for w in (400, 600)]
+        axes = {"wght": (400, 400, 500)} if family == "Chiron Sung HK" else REGULAR
+        weight = "400 500" if axes != REGULAR else "400"
+        whole = build(prepared, family, core | panel, axes)
+        if panel and len(whole["data"]) > SPLIT_BYTES:
+            parts = [("-core", build(prepared, family, core, axes)), ("-panel", build(prepared, family, panel, axes))]
         else:
-            kinds = [("", "400 700", VARIABLE)]
-        for suffix, weight, axes in kinds:
-            if split:
-                whole = build(prepared[family], family, every, axes)
-                size = len(whole["data"])
-                notes.append(f"{code}: {role}{suffix} unsplit {size:,} B, {whole['glyphs']} glyphs")
-            for part, chars in parts:
-                built = build(prepared[family], family, chars, axes)
-                if built:
-                    file = f"{role}{suffix}{part}.woff2"
-                    faces.append({"file": file, "family": family, "weight": weight, **built})
+            parts = [("", whole)]
+        for part, built in parts:
+            if built:
+                faces.append({"file": f"{role}{part}.woff2", "family": family, "weight": weight, **built})
 
     folder = OUT / code
     folder.mkdir(parents=True, exist_ok=True)

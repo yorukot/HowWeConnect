@@ -78,14 +78,14 @@
 		text-shadow: 0 0 8px var(--paper);
 	}
 	.figure {
-		font: 400 clamp(38px, 3.6vw, 60px) / 1.15 var(--serif);
+		font: var(--display-weight) clamp(38px, 3.6vw, 60px) / 1.15 var(--serif);
 		letter-spacing: -0.01em;
 		white-space: nowrap;
 		min-height: 1.15em;
 	}
 	.figure :global(.digit) {
 		display: inline-block;
-		width: 0.5em;
+		width: 1ch;
 		text-align: center;
 	}
 	@media (max-aspect-ratio: 95/100) {

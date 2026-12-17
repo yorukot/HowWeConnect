@@ -217,8 +217,7 @@
 	}
 	h2 {
 		margin: 0;
-		font-size: 15px;
-		font-weight: 560;
+		font-size: 19px;
 	}
 	.close {
 		width: 44px;
@@ -251,6 +250,7 @@
 	h3 {
 		margin: 6px 0 2px;
 		font-size: 12px;
+		font-family: var(--sans);
 		font-weight: 400;
 		color: var(--ink-2);
 	}
@@ -325,7 +325,7 @@
 		padding-block: 3px;
 	}
 	.n {
-		font: 400 11.5px/1 var(--mono);
+		font: 400 11.5px/1 var(--sans);
 		color: var(--ink-2);
 	}
 	.title {

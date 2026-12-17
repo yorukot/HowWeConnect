@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { asset } from '$app/paths';
 	import { DEFAULT_LOCALE, LOCALES } from '#lib/i18n/registry.ts';
 	import { Translator } from '#lib/i18n/translator.ts';
 	import { provideTranslator } from '#lib/ui/context.ts';
 	import Fallback from '#lib/ui/Fallback.svelte';
+	import PageHead from '#lib/ui/PageHead.svelte';
 	import Scene from '#lib/ui/Scene.svelte';
 	import '#lib/ui/global.css';
 	import type { PageProps } from './$types';
@@ -19,11 +19,11 @@
 	});
 
 	/**
-	 * The root address opens in the language chosen last, before anything is drawn. Only the menu
-	 * stores a choice; the language of the browser is not asked.
+	 * Honor the saved language on arrival. Links within the site already express a language,
+	 * including the English guide's links to the root. They must win over an older preference.
 	 */
 	const remembered =
-		`<script>try{var c=JSON.parse(localStorage.getItem('how-we-connect')||'{}').locale;if(${JSON.stringify(
+		`<script>try{var c=JSON.parse(localStorage.getItem('how-we-connect')||'{}').locale;if(!document.referrer.startsWith(location.origin+'/')&&${JSON.stringify(
 			LOCALES.filter((l) => l.code !== DEFAULT_LOCALE).map((l) => l.code)
 		)}.indexOf(c)>=0)location.replace(c+'/'+location.search+location.hash)}catch(e){}<` + `/script>`;
 </script>
@@ -33,15 +33,9 @@
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- a fixed text, written here -->
 		{@html remembered}
 	{/if}
-	{#if data.fonts}
-		<link rel="stylesheet" href={asset(`fonts/${data.code}/fonts.css` as Parameters<typeof asset>[0])} />
-	{/if}
-	<title>{t.ui('site.title')}</title>
-	<meta name="description" content={t.ui('site.description')} />
-	<meta property="og:title" content={t.ui('site.title')} />
-	<meta property="og:description" content={t.ui('site.description')} />
 </svelte:head>
 
+<PageHead edition="tour" />
 <Scene />
 
 <!-- Without scripts the scene stays empty, and the same story is told as an article over it. -->

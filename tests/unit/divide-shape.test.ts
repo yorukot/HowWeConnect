@@ -203,8 +203,8 @@ describe('the steps of "The shape of the Internet"', () => {
 		for (const step of SHAPE) expect(anchors).toContain(step.topic);
 		const joined = texts.join('\n');
 		for (const citation of shape.citations) {
-			const [name, url] = citation.split(', https://');
-			expect(joined).toContain(`${name}, [https://${url}](https://${url})`);
+			const [, url] = citation.split(', https://');
+			expect(joined).toContain(`[${citation}](https://${url})`);
 		}
 		expect(joined).toContain('RouteViews');
 		expect(joined).toContain('RIPE RIS');

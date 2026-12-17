@@ -2,6 +2,15 @@
 import type { Catalog, InfoSection } from '../../../types';
 
 export const ui: Catalog['ui'] = {
+	'atlas.few': '測試太少',
+	'atlas.none': '沒有資料',
+	'atlas.speed.fixed.download': '平均下載速度（經由 Wi-Fi 或乙太網路測試）',
+	'atlas.speed.mobile.download': '平均下載速度（經由行動網路測試）',
+	'atlas.speed.fixed.upload': '平均上傳速度（經由 Wi-Fi 或乙太網路測試）',
+	'atlas.speed.mobile.upload': '平均上傳速度（經由行動網路測試）',
+	'atlas.speed.fixed.latency': '無負載時的延遲（經由 Wi-Fi 或乙太網路測試）',
+	'atlas.speed.mobile.latency': '無負載時的延遲（經由行動網路測試）',
+	'atlas.speed.note': '測速資料來自 Speedtest® by Ookla®，由使用者自行在手機或平板上測試，無法代表所有家庭。',
 	'unit.milliseconds': '{value} 毫秒',
 	'speed.figure.median': '一半國家的平均速度超過',
 	'speed.figure.median.note': '各國平均值的中位數；每個國家只算一次。',

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { asset } from '$app/paths';
 	import { page } from '$app/state';
 	import { LOCALES } from '../i18n/registry';
 	import type { UiKey } from '../i18n/types';
 	import { useTranslator } from './context';
 	import Icon from './Icon.svelte';
-	import { chooseLocale, localeHref } from './locale-link';
+	import { chooseLocale, guideHref, localeHref } from './locale-link';
 	import { rememberWelcome, shouldWelcome } from './welcome';
 
 	/**
@@ -31,7 +32,9 @@
 	const sources = $derived(t.ui('welcome.sources').split('{icon}'));
 	const store = () => localStorage;
 
-	let shown = $state(false);
+	// Prerender the introduction and language links in a closed dialog. Only the
+	// browser knows whether it should open for this visit or be removed.
+	let shown = $state<boolean>();
 	let dialog: HTMLDialogElement | undefined = $state();
 	let start: HTMLButtonElement | undefined = $state();
 
@@ -39,7 +42,7 @@
 		shown = shouldWelcome(location, store);
 	});
 	$effect(() => {
-		if (!dialog || dialog.open) return;
+		if (!shown || !dialog || dialog.open) return;
 		dialog.showModal();
 		start?.focus();
 	});
@@ -74,7 +77,7 @@
 	}
 </script>
 
-{#if shown}
+{#if shown !== false}
 	<!-- A click beside it, like Escape, is a choice to look around freely. Nothing is lost by either. -->
 	<dialog
 		bind:this={dialog}
@@ -94,7 +97,7 @@
 					{#each LOCALES as locale (locale.code)}
 						<li>
 							<a
-								href={localeHref(locale.code, page.url)}
+								href={localeHref(locale.code, shown ? page.url : undefined)}
 								hreflang={locale.code}
 								lang={locale.code}
 								aria-current={locale.code === current.code ? 'true' : undefined}
@@ -106,8 +109,14 @@
 					{/each}
 				</ul>
 			</div>
-			<h2 id="welcome-title">{t.ui('site.title')}</h2>
-			<p id="welcome-about" class="about" lang={lang('site.description')}>{t.ui('site.description')}</p>
+			<h2 id="welcome-title" class="site-title" lang="en">
+				<img src={asset('favicon.svg')} width="48" height="48" alt="" />
+				{t.ui('site.title')}
+			</h2>
+			<p id="welcome-about" class="about" lang={lang('site.description')}>
+				{t.ui('site.description')}
+				<a class="guide" href={guideHref(t.locale)} data-sveltekit-reload>{t.ui('guide.read')}</a>
+			</p>
 			<div id="welcome-notes" class="notes">
 				<!-- For those who hear it, the question mark is the name of the button. -->
 				<p lang={lang('welcome.sources')}>
@@ -204,7 +213,7 @@
 		padding: 0;
 		list-style: none;
 	}
-	a {
+	.languages a {
 		display: flex;
 		align-items: center;
 		min-height: 44px;
@@ -229,18 +238,26 @@
 		outline-offset: -2px;
 	}
 	/* Each name in its own letters, as in the menu of languages (Language.svelte). */
-	a:lang(zh-Hant) {
+	.languages a:lang(zh-Hant) {
 		font-family: 'HWC Names TC', var(--sans);
 	}
-	a:lang(ja) {
+	.languages a:lang(ja) {
 		font-family: 'HWC Names JP', var(--sans);
 	}
 
 	h2 {
 		grid-area: title;
+		display: flex;
+		align-items: center;
+		gap: 0.3em;
 		margin: 0;
-		font: 400 48px/1.05 var(--serif);
+		font-size: 48px;
+		line-height: 1.05;
 		letter-spacing: -0.01em;
+	}
+	h2 img {
+		width: 1em;
+		height: 1em;
 	}
 	.about {
 		grid-area: about;
@@ -248,6 +265,11 @@
 		font-size: 17px;
 		line-height: 1.45;
 		text-wrap: pretty;
+	}
+	.guide {
+		display: inline-block;
+		color: var(--data);
+		text-underline-offset: 3px;
 	}
 	/* Japanese lines break between phrases where the browser can (scripts.css). */
 	.about:lang(ja) {
@@ -265,8 +287,14 @@
 		color: var(--ink-2);
 	}
 	.notes p {
+		font-family: var(--serif);
+		font-weight: var(--text-weight);
 		margin: 0;
 		text-wrap: pretty;
+	}
+	/* Use the same CJK face as the controls until the reader starts the tour. */
+	dialog:is(:lang(zh), :lang(ja)) :is(.about, .notes p) {
+		font-family: var(--sans);
 	}
 	/* The same question mark as the button in the corner, at the size of the text. */
 	.mark {
@@ -302,7 +330,6 @@
 		padding-inline-end: 16px;
 		background: var(--data);
 		color: #fff;
-		font-weight: 560;
 	}
 	.primary:hover {
 		background: color-mix(in srgb, var(--data) 84%, #000);
@@ -319,13 +346,13 @@
 	/* A phone upright: the buttons are as wide as the card, the way into the tour on top. */
 	@media (max-width: 560px) {
 		.card {
-			padding: 12px 22px 22px;
+			padding: 12px clamp(14px, 5.5vw, 22px) 22px;
 		}
 		.languages {
 			margin-bottom: 12px;
 		}
 		h2 {
-			font-size: min(40px, 10.5vw);
+			font-size: min(40px, 8.5vw);
 		}
 		.about {
 			font-size: 16px;
@@ -338,6 +365,14 @@
 		.actions {
 			flex-direction: column;
 			margin-top: 22px;
+		}
+	}
+	@media (max-width: 359px) {
+		.languages {
+			margin-bottom: 4px;
+		}
+		.actions {
+			margin-top: 14px;
 		}
 	}
 	/* A phone on its side: the notes beside the name, and the buttons below both. */

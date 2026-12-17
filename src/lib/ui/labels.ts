@@ -17,6 +17,21 @@ export interface Box {
 	bottom: number;
 }
 
+/** The box around several others. */
+export const around = (boxes: readonly (Box | null | undefined)[]): Box =>
+	boxes.reduce<Box>(
+		(all, b) =>
+			b
+				? {
+						left: Math.min(all.left, b.left),
+						top: Math.min(all.top, b.top),
+						right: Math.max(all.right, b.right),
+						bottom: Math.max(all.bottom, b.bottom)
+					}
+				: all,
+		{ left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
+	);
+
 const SIDES: readonly Side[] = ['right', 'left', 'above', 'below'];
 const GAP = 9;
 

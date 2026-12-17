@@ -279,10 +279,10 @@ export const info7: readonly InfoSection[] = [
 				p: '每個 3D 模型都是為本頁面製作的，大多依據公布的尺寸。它們沒有任何製造商的標誌，幾乎全部呈現通用或虛構的物件。太空站與導航衛星依照真實的樣貌，海灘與山脈依照真實的地形。產品名稱只用於引用測量數據。'
 			},
 			{
-				p: '字型：Frank Ruhl Libre、Inter 與 IBM Plex Mono，SIL Open Font License。軟體：three.js、d3-geo、Svelte 與 Blender。全文：[軟體與字型的授權](asset:licenses.txt)。'
+				p: '字型：Newsreader 與 Instrument Sans，SIL Open Font License。軟體：three.js、d3-geo、Svelte 與 Blender。全文：[軟體與字型的授權](asset:licenses.txt)。'
 			},
 			{
-				p: '中文與日文字型：Noto Sans TC、Noto Serif TC、Noto Sans JP 與 Noto Serif JP，SIL Open Font License 1.1。它們取自 GitHub 上的 Google Fonts 儲存庫，並縮減為各語言在此使用的字元。'
+				p: '中文與日文字型：昭源黑體、昭源宋體、Noto Sans JP 與 Noto Serif JP，SIL Open Font License 1.1。它們取自 GitHub 上的 Google Fonts 儲存庫，並縮減為各語言在此使用的字元。'
 			}
 		]
 	},

@@ -30,10 +30,11 @@ export const narrative: Catalog['narrative'] = {
 		'remaining.messaging': 'メッセージは、わずか{share}です。',
 		'apps.question': 'では、このトラフィックを生み出しているのはどのアプリでしょうか。',
 		'apps.largest': 'このサンプルでは、3つのアプリがダウンロードの3分の1以上を占めています。',
-		'apps.share': '[[{share}]]',
-		'companies.same': 'これらのアプリの多くは、同じ企業のものです。',
-		'companies.largest': 'このサンプルでは、わずか3社のアプリがダウンロードの半分近くを占めています。',
-		'companies.share': '[[{share}]]',
+		'apps.share': '[[{share}]] {part} / {whole} · Sandvine、{year}年のデータ',
+		'companies.same': 'Facebook、Instagram、WhatsAppはどれもMetaのアプリです。',
+		'companies.largest':
+			'YouTubeとTikTokを加えた5つのアプリで、モバイルのダウンロード量の半分近くを占めます。',
+		'companies.share': '[[{share}]] {part} / {whole} · Sandvine、{year}年のデータ',
 		'networks.home': 'ところが、家庭では内訳が違って見えます。',
 		'networks.netflix': '固定ブロードバンドのダウンロードでは、Netflixの割合が大きくなります。',
 		'networks.social': 'そしてモバイル回線では、ソーシャルメディアの割合が大きくなります。',
@@ -182,7 +183,7 @@ export const narrative: Catalog['narrative'] = {
 			'残りの36台が、ファイル配信、その他のトラフィック、ゲーム、ビデオ通話、ウェブ閲覧、メッセージ、音声通話のグループに分かれる。',
 		apps: 'ハードディスクが寄り集まり、元の金属の色に戻る。今度はアプリごとのグループに分かれ、上位3つが前に出る。',
 		companies:
-			'Facebook、Instagram、WhatsAppのハードディスクが寄り集まり、Metaという1つのグループになる。ほかのアプリは、それぞれの企業名に変わる。',
+			'Facebook、Instagram、WhatsAppのディスクが1つのグループになる。Metaの3つのアプリとYouTube、TikTokが一緒に浮かび上がる。他のアプリの名前は変わらない。',
 		networks:
 			'モバイルネットワークの100台が左へ移る。代わりに右には、固定ブロードバンドの100台が並ぶ。両側で同じアプリが強調される。',
 		asking: '2つの正方形が閉じて、ただのハードディスクに戻る。カメラが近づく。',

@@ -281,10 +281,10 @@ export const info7: readonly InfoSection[] = [
 				p: 'Cada modelo 3D se hizo para esta página, la mayoría a partir de dimensiones publicadas. No llevan marcas de fabricantes. Casi todos muestran cosas genéricas o inventadas. La estación espacial y el satélite de navegación siguen modelos reales, y la playa y las montañas siguen un relieve real. Los nombres de productos solo se usan para citar medidas.'
 			},
 			{
-				p: 'Tipografías: Frank Ruhl Libre, Inter e IBM Plex Mono, SIL Open Font License. Software: three.js, d3-geo, Svelte y Blender. Textos completos: [Licencias de software y tipografías](asset:licenses.txt).'
+				p: 'Tipografías: Newsreader e Instrument Sans, SIL Open Font License. Software: three.js, d3-geo, Svelte y Blender. Textos completos: [Licencias de software y tipografías](asset:licenses.txt).'
 			},
 			{
-				p: 'Tipografías para el chino y el japonés: Noto Sans TC, Noto Serif TC, Noto Sans JP y Noto Serif JP, SIL Open Font License 1.1. Proceden del repositorio de Google Fonts en GitHub y se redujeron a las letras que usa aquí cada idioma.'
+				p: 'Tipografías para el chino y el japonés: Chiron Hei HK, Chiron Sung HK, Noto Sans JP y Noto Serif JP, SIL Open Font License 1.1. Proceden del repositorio de Google Fonts en GitHub y se redujeron a las letras que usa aquí cada idioma.'
 			}
 		]
 	},

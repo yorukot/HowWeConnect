@@ -207,7 +207,6 @@
 	h3 {
 		margin: 14px 0 2px;
 		font-size: 13px;
-		font-weight: 560;
 	}
 	.foot {
 		margin: 4px 0 0;
@@ -256,7 +255,7 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font: 400 13px/1.5 var(--mono);
+		font: 400 13px/1.5 var(--sans);
 	}
 	.path li + li::before {
 		content: '→ ';

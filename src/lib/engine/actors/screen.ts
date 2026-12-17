@@ -5,6 +5,7 @@
  * the name of the mobile network, which is the only writing and comes from the texts of the
  * interface. The shader shows one of the two signs, with a moment of neither in between.
  */
+import { canvasFont } from '../fonts';
 import {
 	type BufferGeometry,
 	CanvasTexture,
@@ -148,10 +149,11 @@ function paint(label: string): CanvasTexture {
 		c.arc(x, base - size * 0.05, size * 0.1, 0, 7);
 		c.fill();
 	};
+	const font = canvasFont('label');
 	const word = (x: number, base: number, size: number, ink: string, align: CanvasTextAlign) => {
 		c.fillStyle = ink;
 		c.textAlign = align;
-		c.font = `500 ${size}px 'Inter Variable', Inter, system-ui, sans-serif`;
+		c.font = font(size);
 		c.fillText(label, x, base);
 	};
 	const ALWAYS = 'rgb(235,0,0)';

@@ -196,13 +196,13 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Data and citation', id: 'divide-shape-citation' },
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
+				p: '[The CAIDA UCSD AS Relationships Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_2](https://catalog.caida.org/dataset/as_relationships_serial_2)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, [https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
+				p: '[The CAIDA UCSD AS Relationships Dataset (customer cones, serial-1) - 2026-12-01, https://catalog.caida.org/dataset/as_relationships_serial_1](https://catalog.caida.org/dataset/as_relationships_serial_1)'
 			},
 			{
-				p: 'The CAIDA UCSD AS Organizations Dataset - 2026-12-01, [https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
+				p: '[The CAIDA UCSD AS Organizations Dataset - 2026-12-01, https://catalog.caida.org/dataset/as_organizations](https://catalog.caida.org/dataset/as_organizations)'
 			},
 			{
 				p: 'With routing data from [RouteViews](https://www.routeviews.org/) and [RIPE RIS](https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/). Used under [CAIDA’s Acceptable Use Agreement](source:caida-public-aua). The layout, the anchors, the order of appearance and the selection of links are ours, and so are the rings around {shapeAsGoogle}, calculated from CAIDA’s links. CAIDA does not endorse this page.'

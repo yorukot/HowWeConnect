@@ -31,16 +31,17 @@ stands behind every missing text. Another language is loaded when the visitor ch
 `src/lib/ui/Language.svelte` lists `LOCALES` by `name`, with `lang` and `hreflang` on each link. A link
 keeps the search and hash parts of the address, so that a link to a step or a note stays there. A click
 puts the other language in place on the same page: the tour, the view and the camera stay where they
-are. The choice is stored in `localStorage` (`src/lib/ui/prefs.svelte.ts`). The root address then
-opens in that language before anything is drawn (`src/routes/[[locale=locale]]/+page.svelte`). The
-language of the browser is not asked.
+are. The choice is stored in `localStorage` (`src/lib/ui/prefs.svelte.ts`). On a direct visit, the root
+address opens in that language before anything is drawn (`src/routes/[[locale=locale]]/+page.svelte`).
+A same-origin referrer keeps an explicit link to English from being redirected by an older choice.
+The reading guide and the fallback article also have ordinary language links in `LocaleLinks.svelte`.
 
 ### Fonts
 
-Inter and Frank Ruhl Libre have no Chinese or Japanese letters. A locale with `fonts: true` in the
-registry loads `static/fonts/<code>/fonts.css`, with subsets of Noto made by
-`scripts/assets/subset_fonts.py`. That file also sets `--serif`, `--sans` and `--mono` for the
-language. The names of the languages in the menu use two small subsets in `src/lib/ui/fonts/`, so
+Newsreader and Instrument Sans cover the Latin text. A locale with `fonts: true` in the
+registry loads `static/fonts/<code>/fonts.css`, with subsets of Chiron or Noto made by
+`scripts/assets/subset_fonts.py`. That file sets `--serif`, `--sans`, `--display-weight` and
+`--text-weight` for the language. The names of the languages in the menu use two small subsets in `src/lib/ui/fonts/`, so
 that every page can show them. Run the script again after a change to the texts of such a language,
 see [assets.md](assets.md#fonts).
 
@@ -98,6 +99,7 @@ In `src/lib/i18n/registry.ts`:
 ```ts
 {
 	code: 'de',
+	ogLocale: 'de_DE',
 	name: 'Deutsch',
 	word: 'Sprache',
 	dir: 'ltr',
@@ -107,6 +109,7 @@ In `src/lib/i18n/registry.ts`:
 ```
 
 - `code` is a BCP 47 tag, such as `de` or `zh-Hant`. `Intl` uses it for all formats.
+- `ogLocale` is the Open Graph language and territory, such as `de_DE` or `zh_TW`.
 - `name` is the name of the language in itself, as the menu lists it.
 - `word` is the word for "language" in it, which names the menu for those who hear it.
 - `fonts` says whether `static/fonts/<code>/fonts.css` exists, see [Fonts](#fonts).
@@ -128,8 +131,8 @@ pnpm check && pnpm test && pnpm build && pnpm preview
 ```
 
 Open `http://localhost:5318/de/`. `tests/e2e/locales.spec.ts` opens every language at its own address,
-checks `lang` and `dir`, the name on the language button, and that the page asks no other host, and
-tests the button with the mouse and the keyboard.
+checks `lang`, `dir` and the name on the language button, and tests the button with the mouse and
+the keyboard. The only expected external request is the Umami script, stubbed in the tests.
 
 ## Rules for texts
 
@@ -165,12 +168,9 @@ here. One exception: `Intl` has no zettabyte, so `ZB` is fixed text in `infoPara
 - The text column is 372 px wide on large windows (`COLUMN` in `src/lib/engine/framing.ts`). The camera
   keeps the subject clear of it. Longer text grows downwards.
 - Controls must stay at least 44 px high and inside the page at all sizes.
-- `src/lib/ui/fonts.css` contains Latin and Latin Extended for Inter and Frank Ruhl Libre, Latin only
-  for IBM Plex Mono, and the subsets for the names of the languages. Other scripts need font files of
-  their own, as Chinese and Japanese have, see [Fonts](#fonts). The installed packages have Cyrillic,
-  Greek and Vietnamese for Inter, Cyrillic and Vietnamese for IBM Plex Mono, and Hebrew for
-  Frank Ruhl Libre. Record new fonts in
-  [assets.md](assets.md#fonts).
+- `src/lib/ui/fonts.css` contains Latin and Latin Extended for Newsreader and Instrument Sans,
+  and the subsets for the language names. For another script, add the fonts it needs as described
+  under [Fonts](#fonts) and record them in [assets.md](assets.md#fonts).
 - For a language written from right to left, set `dir: 'rtl'`. Most styles use logical properties
   and the arrows are mirrored, but no such language is published. Some styles in `Notes.svelte`,
   `Tags.svelte` and `TourBar.svelte` still use `left` and `right`, and the camera assumes that the
@@ -200,10 +200,11 @@ Do not register it in `registry.ts`.
 | A missing text                                | A warning of `tests/unit/i18n-locales.test.ts`. The page falls back to English. |
 | Text in a component instead of a catalog      | Nothing. Look at the page in the new language.          |
 
-## Not done yet
+## Search and social sharing
 
-`<link rel="alternate" hreflang="…">` for every language, and `x-default`, in the head of
-`src/routes/[[locale=locale]]/+page.svelte`. These need the full public address of the site, which
-the project does not know yet.
+`src/lib/ui/PageHead.svelte` reads the locale registry for reciprocal `hreflang` links on the tour
+and the reading guide. Each edition has its own canonical URL and English `x-default`.
+Translate `site.topic`, `site.description`, `site.preview` and all `guide.*` texts. Regenerate
+the localized JPEGs and check the published URLs following the [build instructions](../README.md#search-and-link-previews).
 
 Do not choose a language from the browser settings without showing the visitor how to change it.

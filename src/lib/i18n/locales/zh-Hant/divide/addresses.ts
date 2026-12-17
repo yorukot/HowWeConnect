@@ -63,7 +63,11 @@ export const ui: Catalog['ui'] = {
 	'networks.addresses-v6-tw': '台灣 {addrV6Tw}',
 	'networks.addresses-v6-ng': '奈及利亞 {addrV6Ng}',
 	'networks.addresses-v6-et': '衣索比亞 {addrV6Et}',
-	'networks.addresses-v6-ru': '俄羅斯：樣本很少'
+	'networks.addresses-v6-ru': '俄羅斯：樣本很少',
+	'atlas.ipv6.title': '能使用 IPv6 的網際網路使用者比例',
+	'atlas.ipv6.unit': '{value}%',
+	'atlas.ipv6.few': '樣本很少',
+	'atlas.ipv6.note': '(C) APNIC Pty/Ltd'
 };
 
 export const cues: Catalog['narrative']['cues'] = {

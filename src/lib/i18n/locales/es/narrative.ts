@@ -37,11 +37,10 @@ export const narrative: {
 		'remaining.messaging': 'La mensajería supone solo el {share}.',
 		'apps.question': 'Pero ¿qué apps generan todo este tráfico?',
 		'apps.largest': 'Tres apps suman más de un tercio de las descargas de esta muestra.',
-		'apps.share': '[[{share}]]',
-		'companies.same': 'Muchas de estas apps pertenecen a la misma empresa.',
-		'companies.largest':
-			'Las apps de solo tres empresas suman casi la mitad de las descargas de esta muestra.',
-		'companies.share': '[[{share}]]',
+		'apps.share': '[[{share}]] {part} / {whole} · Sandvine, muestra de {year}',
+		'companies.same': 'Facebook, Instagram y WhatsApp pertenecen a Meta.',
+		'companies.largest': 'YouTube, TikTok y tres apps de Meta suman casi la mitad de las descargas móviles.',
+		'companies.share': '[[{share}]] {part} / {whole} · Sandvine, muestra de {year}',
 		'networks.home': 'Pero en casa la mezcla es distinta.',
 		'networks.netflix': 'Netflix se lleva una parte mayor de las descargas por banda ancha fija.',
 		'networks.social': 'Y las redes sociales, una parte mayor en las redes móviles.',
@@ -192,7 +191,7 @@ export const narrative: {
 			'Los otros treinta y seis discos se dividen en grupos: entrega de archivos, otro tráfico, juegos, videollamadas, navegación web, mensajería y llamadas de voz.',
 		apps: 'Los discos se juntan y vuelven a ser de metal liso. Luego se separan de nuevo, esta vez en un grupo por app, y los tres mayores pasan al frente.',
 		companies:
-			'Los discos de Facebook, Instagram y WhatsApp se juntan y forman un solo grupo, Meta. Cada una de las demás apps toma el nombre de su empresa.',
+			'Los discos de Facebook, Instagram y WhatsApp se unen. Las tres apps de Meta se elevan junto con YouTube y TikTok. Las demás conservan su nombre.',
 		networks:
 			'Los cien discos de las redes móviles se mueven a la izquierda. Otros cien, de la banda ancha fija, ocupan su lugar a la derecha. Las mismas apps se destacan en ambos lados.',
 		asking: 'Ambos cuadrados se juntan y vuelven a ser simples discos duros. La cámara se acerca.',

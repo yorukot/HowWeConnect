@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { finish, nextStep, open, pose, state } from './helpers';
+import { finish, nextStep, open, pose, state, loadPage } from './helpers';
 
 test('opens at the notes for the current scene and returns to that scene', async ({ page }) => {
 	await open(page);
@@ -38,7 +38,7 @@ test('holds the tour while it is open', async ({ page }) => {
 });
 
 test('every section has an address, and the browser goes back', async ({ page }) => {
-	await page.goto('/?inspect#limitations');
+	await loadPage(page, '/?inspect#limitations');
 	const panel = page.getByRole('dialog');
 	await expect(panel.getByRole('heading', { name: 'Scientific limitations' })).toBeInViewport();
 	await panel.getByRole('link', { name: 'Data sources' }).click();

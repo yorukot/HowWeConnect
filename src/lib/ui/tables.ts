@@ -22,6 +22,8 @@ export interface Option {
 export interface Row {
 	readonly id: string;
 	readonly name: string;
+	/** Listed applications behind an owner, visible before the row is opened. */
+	readonly apps?: string;
 	/** Percent in each column; null if the source does not list it there. */
 	readonly shares: readonly (number | null)[];
 	readonly printed: readonly string[];
@@ -57,6 +59,15 @@ export const panelOf = (t: Translator, look: Look): Panel =>
 /** Name of a group of drives: those of the third part mean something else than those of the second. */
 export const groupName = (t: Translator, id: string, ofUsers: boolean, look: Look | null = null): string =>
 	t.ui(`${ofUsers ? 'users' : 'mix'}.${id}${id === MIX.residual && ofApps(look) ? '-apps' : ''}` as UiKey);
+
+/** Grouping drives by owner never makes a single app a measurement of the entire company. */
+export function tagName(t: Translator, group: UnitGroup, users: boolean, look: Look | null): string {
+	const { id, parts } = group;
+	const name = (key: string) => groupName(t, key, users, look);
+	if (users || !parts?.length || MIX.owners[parts[0]!] !== id) return name(id);
+	if (parts.length === 1) return name(parts[0]!);
+	return t.ui('mix.listed-apps', { company: name(id), n: t.format.number(parts.length) });
+}
 
 /** What the source lists by application has the other applications at its end, and not everything else. */
 const ofApps = (look: Look | null) => look !== null && (look.by === 'apps' || look.by === 'owners');
@@ -112,11 +123,11 @@ function onlinePanel(t: Translator, look: OnlineLook): Panel {
 				: [...byOwner(MIX[network]), MIX[network].find((s) => s.id === MIX.residual)!]
 	);
 	/** Applications behind a company, or the company behind an application. */
+	const listed = (id: string) => MIX[columns[0]!].filter((s) => MIX.owners[s.id] === id);
 	const relation = (id: string): string => {
 		if (id === MIX.residual) return t.ui('table.residual');
 		if (by === 'owners') {
-			const apps = MIX[columns[0]!].filter((s) => MIX.owners[s.id] === id);
-			return f.list(apps.map((s) => `${name(s.id)} ${percent(s.share ?? null)}`));
+			return f.list(listed(id).map((s) => `${name(s.id)} ${percent(s.share ?? null)}`));
 		}
 		const owner = by === 'apps' ? MIX.owners[id] : undefined;
 		return owner && name(owner) !== name(id) ? t.ui('table.owner', { company: name(owner) }) : '';
@@ -139,6 +150,7 @@ function onlinePanel(t: Translator, look: OnlineLook): Panel {
 			return {
 				id,
 				name: name(id),
+				apps: by === 'owners' ? f.list(listed(id).map((app) => name(app.id))) : undefined,
 				shares,
 				printed: shares.map((share, i) => percent(share, i)),
 				notes: [relation(id), amount(id)].filter(Boolean)
@@ -152,7 +164,10 @@ function onlinePanel(t: Translator, look: OnlineLook): Panel {
 			on: id === network,
 			look: { by, network: id }
 		})),
-		about: t.ui(`table.about.${network === 'both' ? 'pair' : network}`, { year: t.format.year(mix.period) }),
+		about:
+			by === 'owners'
+				? t.ui('table.about.owners', { network: t.ui(`table.${columns[0]!}`), year: f.year(mix.period) })
+				: t.ui(`table.about.${network === 'both' ? 'pair' : network}`, { year: f.year(mix.period) }),
 		columns: columns.map((id) => ({ id, label: `table.${id}` })),
 		rows,
 		pick: true

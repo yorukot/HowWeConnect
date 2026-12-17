@@ -10,9 +10,11 @@
 	--rule-strong: rgb(23 25 24 / 0.5);
 	--data: #2454e6;
 	--accent: #eb693d;
-	--serif: 'Frank Ruhl Libre', 'Times New Roman', serif;
-	--sans: 'Inter', system-ui, sans-serif;
-	--mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--latin-serif: 'Newsreader', 'Times New Roman', serif;
+	--serif: var(--latin-serif);
+	--sans: 'Instrument Sans', system-ui, sans-serif;
+	--display-weight: 380;
+	--text-weight: 400;
 	--edge: 32px;
 	--edge-l: max(var(--edge), env(safe-area-inset-left));
 	--edge-r: max(var(--edge), env(safe-area-inset-right));
@@ -85,8 +87,25 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-webkit-text-size-adjust: 100%;
 }
+:where(h1, h2, h3) {
+	font-family: var(--serif);
+	font-weight: var(--display-weight);
+}
+/* The site name is English in every translation. */
+.site-title {
+	font-family: var(--latin-serif);
+	font-weight: 380;
+}
+p.about,
+p.foot,
+p.hint {
+	font-family: var(--serif);
+	font-weight: var(--text-weight);
+}
 button {
 	font: inherit;
+	font-family: var(--sans);
+	font-weight: 400;
 	color: inherit;
 	background: none;
 	border: 0;

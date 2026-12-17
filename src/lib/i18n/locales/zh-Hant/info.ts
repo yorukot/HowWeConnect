@@ -1,7 +1,6 @@
 /**
- * Text of the notes panel in Traditional Chinese (Taiwan), in seven parts with the sections in
- * the English order. Ids, link targets and {placeholders} are those of `../en/info.ts`; a
- * section that is missing here, such as the atlas of Part 08, is shown in English.
+ * Notes in Traditional Chinese (Taiwan), with the section order, ids, link targets
+ * and {placeholders} of `../en/info.ts`.
  */
 import type { InfoSection } from '../../types';
 import { info1 } from './info-1';
@@ -21,6 +20,6 @@ export const info: readonly InfoSection[] = [
 	...info5,
 	...info6,
 	...info7,
-	// Part 08, one file for each scene.
+	// Part 08, including the Internet Atlas.
 	...DIVIDE_INFO
 ];

@@ -163,7 +163,7 @@
 		/* The number stands at the boundary where its class begins. */
 		margin-inline-start: -2px;
 		min-height: 1.5em;
-		font: 400 10.5px/1.5 var(--mono);
+		font: 400 10.5px/1.5 var(--sans);
 		white-space: nowrap;
 	}
 	.missing {
@@ -235,7 +235,7 @@
 	}
 	.years output {
 		min-width: 4ch;
-		font: 400 12.5px var(--mono);
+		font: 400 12.5px var(--sans);
 		color: var(--ink);
 	}
 	.brief {

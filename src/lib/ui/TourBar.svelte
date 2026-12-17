@@ -103,8 +103,8 @@
 					<Icon name="replay" />{t.ui('tour.replayPart')}
 				</button>
 				<!-- The two ways on from the end of the tour (SPEC §14.8): again from the beginning, or the Earth as it is. -->
-				<button class="text strong" onclick={again} data-testid="again">{t.ui('ending.again')}</button>
-				<button class="text strong" bind:this={main} onclick={tour.exit} data-testid="explore">
+				<button class="text" onclick={again} data-testid="again">{t.ui('ending.again')}</button>
+				<button class="text" bind:this={main} onclick={tour.exit} data-testid="explore">
 					{t.ui('ending.explore')}
 				</button>
 			{:else}
@@ -127,7 +127,7 @@
 					</button>
 				{/if}
 				{#if !last}
-					<button class="text strong" bind:this={main} onclick={tour.next} data-testid="next">
+					<button class="text" bind:this={main} onclick={tour.next} data-testid="next">
 						{t.ui('tour.next')}<Icon name="next" />
 					</button>
 				{/if}
@@ -138,7 +138,7 @@
 
 <!-- Into free exploration and back again, at the same place. -->
 {#if status.mode === 'tour' && !over}
-	<div class="side below">
+	<div class="side">
 		<button
 			class="text quiet auto"
 			role="switch"
@@ -152,7 +152,7 @@
 {:else if status.mode === 'explore' && (status.index >= 0 || corner)}
 	<div class="side">
 		{#if status.index >= 0}
-			<button class="text strong" bind:this={main} onclick={tour.resume} data-testid="resume">
+			<button class="text" bind:this={main} onclick={tour.resume} data-testid="resume">
 				{t.ui('tour.resume')}<Icon name="next" />
 			</button>
 		{/if}
@@ -267,9 +267,6 @@
 		white-space: nowrap;
 		padding: 0 10px;
 	}
-	.strong {
-		font-weight: 560;
-	}
 	.side {
 		position: absolute;
 		top: calc(var(--edge-t) - 12px);
@@ -282,6 +279,7 @@
 		color: var(--ink-2);
 	}
 	.switch {
+		flex: none;
 		width: 24px;
 		height: 13px;
 		border: 1.2px solid currentColor;
@@ -370,19 +368,28 @@
 			inset-inline-end: calc(var(--edge-r) - 7px);
 		}
 	}
+	/* Long translations can share the top row with the masthead by wrapping within each button. */
+	@media (max-width: 800px) {
+		.side {
+			max-width: 264px;
+		}
+		.side .text {
+			white-space: normal;
+			line-height: 1.2;
+			text-wrap: balance;
+		}
+	}
 	/* On a phone the name of the site and the languages take the first line. */
 	@media (max-width: 700px) and (max-aspect-ratio: 95/100) {
-		.below {
-			top: calc(var(--edge-t) + 14px);
+		.side {
+			top: calc(var(--edge-t) + 32px);
+			max-width: calc(100vw - var(--edge-l) - var(--edge-r) + 14px);
 		}
 	}
 	@media (max-width: 359px) {
 		.text {
 			font-size: 13px;
 			padding: 0 4px;
-		}
-		.side {
-			top: calc(var(--edge-t) + 14px);
 		}
 	}
 </style>
