@@ -1,7 +1,7 @@
 /**
- * Writes static/licenses.txt: the licences of the libraries and fonts that the built site contains.
+ * Writes static/licenses.txt for the project's code, libraries and fonts.
  * They ask that their text goes along with every copy.
- * Run after a change of dependencies:  node scripts/assets/build_licenses.mjs
+ * Run after a change to LICENSE, dependencies or fonts: node scripts/assets/build_licenses.mjs
  */
 import { readdir, readFile, realpath, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -36,7 +36,16 @@ async function folderOf(chain) {
 	return from;
 }
 
-const parts = [];
+const projectLicense = (await readFile(path.join(root, 'LICENSE'), 'utf8')).trim();
+const parts = [
+	`How We Connect (original source code)
+${'-'.repeat(60)}
+The MIT license below covers the original code. Data, editorial content,
+models, images, fonts and third-party materials have separate terms.
+See the site credits and the repository's DATA-LICENSES.md and ASSETS-LICENSES.md.
+
+${projectLicense}`
+];
 for (const chain of SHIPPED) {
 	const folder = await folderOf(chain);
 	const { name, version, license } = createRequire(import.meta.url)(path.join(folder, 'package.json'));

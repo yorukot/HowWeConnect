@@ -26,13 +26,15 @@ test('the first visit begins with a welcome over the Earth, which leads into the
 	const dialog = page.getByRole('dialog', { name: en.ui['site.title'] });
 	await expect(dialog).toBeVisible();
 	await expect(dialog).toHaveAttribute('lang', 'en');
-	await expect(dialog).toHaveAccessibleDescription(new RegExp(`^${en.ui['site.description']}`));
+	const sources = en.ui['welcome.sources'].replace('{icon}', en.ui['info.open']);
+	await expect(dialog).toHaveAccessibleDescription(
+		[en.ui['site.description'], sources, en.ui['welcome.estimates']].join(' ')
+	);
 	await expect(dialog).toContainText(en.ui['site.description']);
 	await expect(dialog).toContainText(before!);
 	await expect(dialog).toContainText(en.ui['welcome.estimates']);
 	// The question mark of the corner, and the name of that button for those who hear it.
 	await expect(dialog.locator('.mark svg circle')).toHaveCount(1);
-	await expect(dialog).toHaveAccessibleDescription(new RegExp(en.ui['info.open']));
 	for (const { code, name } of LOCALES) await expect(dialog.locator(`a[lang="${code}"]`)).toHaveText(name);
 	await expect(dialog.locator('a[aria-current]')).toHaveAttribute('lang', 'en');
 

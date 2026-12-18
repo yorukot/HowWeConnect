@@ -30,7 +30,7 @@
     "orbit": "space.altitude"
   },
   "mix": {
-    "about": "Figures of 'What we do online', in percent of all downloads on the same network. Names stand for printed volumes in megabytes per subscriber and day, with _ for -: content.* is Table 5, mobile.* Table 7 and fixed.* Table 6 of data/raw/traffic-mix/sandvine-gipr-2024.json. mobile.total is the sum of Table 3 rounded to whole megabytes; fixed.total is the printed total of Table 2. Company sums contain only the applications listed in the table. The validator compares the results with src/lib/data/traffic-mix.json, which is computed separately by scripts/data/build_mix.py.",
+    "about": "Archived calculations for the retired download chapter, in percent of all downloads on the same network. Names stand for printed volumes in megabytes per subscriber and day, with _ for -: content.* is Table 5, mobile.* Table 7 and fixed.* Table 6 of data/raw/traffic-mix/sandvine-gipr-2024.json. mobile.total is the sum of Table 3 rounded to whole megabytes; fixed.total is the printed total of Table 2. Company sums contain only the applications listed in the table. The validator compares the results with data/processed/traffic-mix.json, which is computed separately by scripts/data/build_mix.py.",
     "figures": {
       "streaming": "100 * (content.on_demand_streaming + content.live_streaming) / mobile.total",
       "on-demand": "100 * content.on_demand_streaming / mobile.total",

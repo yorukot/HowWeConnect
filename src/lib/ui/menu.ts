@@ -14,7 +14,7 @@ import type { Place } from '../engine/director';
 import type { Experience, Status } from '../engine/experience';
 import type { UiKey } from '../i18n/types';
 import { isTopic, TOPICS, type TopicId } from '../tour/explore';
-import { isUsers, type Look } from '../tour/looks';
+import type { Look } from '../tour/looks';
 import { CHAPTERS, type ChapterId } from '../tour/sequence';
 import { FAMILIES } from './tables';
 
@@ -56,8 +56,7 @@ export const MENU: readonly MenuEntry[] = [
 		go: (tour) => tour.exploreNetwork()
 	},
 	{ id: 'addresses', name: 'menu.addresses', about: 'menu.addresses.about', go: null },
-	{ id: 'users', name: 'explore.users', about: 'menu.users.about', go: visit('users') },
-	{ id: 'plates', name: 'explore.plates', about: 'menu.plates.about', go: visit('plates') }
+	{ id: 'users', name: 'explore.users', about: 'menu.users.about', go: visit('users') }
 ];
 
 /** The entries that can be chosen. */
@@ -65,8 +64,7 @@ export const ready = (entries: readonly MenuEntry[] = MENU): MenuEntry[] =>
 	entries.filter((entry) => entry.go !== null);
 
 /** Where the visitor is, as the ids of the places say it: the topic, the tables of people, or the subject. */
-export const whereIs = (status: Status): string =>
-	status.topic ?? (status.look && isUsers(status.look) ? 'users' : status.subject);
+export const whereIs = (status: Status): string => status.topic ?? (status.look ? 'users' : status.subject);
 
 /** The id of the entry that the visitor is at, or null where none of them is. */
 export function hereIn(status: Status, entries: readonly MenuEntry[] = MENU): string | null {
@@ -113,11 +111,7 @@ const tableLink = (id: string, look: Look, kinds: readonly string[] = [look.by])
 	id: `table-${id}`,
 	name: `table.${id}` as UiKey,
 	go: (tour) => tour.look(look),
-	here: (status) =>
-		status.subject === 'plates' &&
-		!!status.look &&
-		isUsers(status.look) === isUsers(look) &&
-		kinds.includes(status.look.by)
+	here: (status) => status.subject === 'plates' && !!status.look && kinds.includes(status.look.by)
 });
 
 /** Every view of a topic; with `place`, its first view is also the way into the whole topic. */
@@ -138,8 +132,6 @@ const viewLinks = (topic: TopicId, place = false): MenuLink[] =>
  */
 const LINKS: Partial<Record<ChapterId, () => MenuLink[]>> = {
 	scale: () => [placeLink('drive'), placeLink('system')],
-	online: () =>
-		(['content', 'apps', 'owners'] as const).map((by) => tableLink(by, { by, network: 'mobile' })),
 	users: () => FAMILIES.map(({ id, members }) => tableLink(id, { by: members[0]! }, members)),
 	travel: () => viewLinks('travel', true),
 	ocean: () => viewLinks('ocean', true),

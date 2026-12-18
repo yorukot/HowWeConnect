@@ -61,15 +61,6 @@ export const info7: readonly InfoSection[] = [
 					'旅客機の巡航高度はさまざまで、11 kmが典型的である。国際宇宙ステーションは高度400 kmに描いているが、通常は370〜460 kmを飛行している。'
 				]
 			},
-			{ h: 'ダウンロードの割合' },
-			{
-				list: [
-					'想定した100 GBは、サンプルにおけるモバイルの平均的なダウンロードと同じ割合で分けている。個人の実際の使い方がこのとおりになることはない。',
-					'報告書は単位を定義していない。1 GBを1,000 MBとみなす。',
-					'下りと上りも定義していない。加入者へ向かう方向と加入者から出る方向という、一般的な意味で用いる。',
-					'報告書の記述が矛盾する箇所では、表5のラベルを正しいものとみなす。'
-				]
-			},
 			{ h: '人と機械' },
 			{
 				list: [
@@ -131,17 +122,6 @@ export const info7: readonly InfoSection[] = [
 			{
 				list: [
 					'Seagateの製品マニュアルは、同じハードディスクの高さを20.20 mmとしている。この値を使うと、積み重ねは1.05%高くなる。'
-				]
-			},
-			{ h: 'ダウンロードの割合' },
-			{
-				list: [
-					'割合は、集計に使うソフトウェアを販売する1社の、1つのサンプルによる。同社はこのサンプルを代表的なものとしている。それは世界全体ではなく、事業者、国、重み付け、誤差の幅のいずれも示されていない。',
-					'示しているのは{year}年ではなく、2023年である。',
-					'アップロードは含まれていない。アップロードは報告書ではトラフィックの7〜8%を占め、内訳も異なる。',
-					'報告書は、ソフトウェアがどれだけのトラフィックを分類したかは示しているが、どれほどの頻度で誤るかは示していない。',
-					'報告書のいくつかの量は、すべてが同時に正しいことはありえない。モバイルネットワークでは、{nameFacebook}と{nameTiktok}の利用者1人あたりのデータ量が、加入者1人あたりより少ない。量よりも割合のほうが確かである。',
-					'小さな差にはあまり意味がない。モバイルと固定ネットワークでの{nameYoutube}の差は1〜2ポイントにすぎないため、取り上げていない。'
 				]
 			},
 			{ h: '人と機械' },
@@ -212,25 +192,25 @@ export const info7: readonly InfoSection[] = [
 		title: 'クレジット',
 		blocks: [
 			{
-				p: 'トラフィックのデータ：ITU, Measuring digital development: Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。合計と毎秒の量はHow We Connectが計算した。ITUはこのページを承認していない。'
+				p: 'How We Connect 独自のプログラムコード（© 2026 Yorukot）には [MIT ライセンス](asset:licenses.txt)が適用される。[データ](https://github.com/yorukot/HowWeConnect/blob/main/DATA-LICENSES.md)と[画像・モデル・フォント](https://github.com/yorukot/HowWeConnect/blob/main/ASSETS-LICENSES.md)にはそれぞれ別の利用条件がある。'
 			},
 			{
-				p: 'ダウンロードの割合：Sandvine, The Global Internet Phenomena Report, March 2024, © 2024 Sandvine Corporation。全ダウンロードに占める割合と企業ごとの合計は、公表された量からHow We Connectが計算した。SandvineとAppLogic Networksはこのページを承認していない。'
+				p: 'トラフィックのデータ：ITU, [Measuring digital development: Facts and Figures 2026](source:itu-ff2026-pdf) (© ITU 2026), [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)。合計と毎秒の量はHow We Connectが計算した。ITUはこのページを承認していない。'
 			},
 			{
-				p: 'インターネットを使う人：ITU, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。接続：Ericsson Mobility Report, November 2026, © Ericsson 2026。ベルギー：BIPT。ドイツ：Bundesnetzagentur, CC BY 4.0。リクエスト：CloudflareとFastly。Wikipedia：Wikimedia Foundation, CC0。私たちの計算と記した割合はHow We Connectによる。これらの発行者はいずれも、このページを承認していない。'
+				p: 'インターネットを使う人：ITU, Facts and Figures 2026, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)。接続：Ericsson Mobility Report, November 2026, © Ericsson 2026。ベルギー：BIPT。ドイツ：Bundesnetzagentur, CC BY 4.0。リクエスト：CloudflareとFastly。Wikipedia：Wikimedia Foundation, CC0。私たちの計算と記した割合はHow We Connectによる。これらの発行者はいずれも、このページを承認していない。'
 			},
 			{
 				p: '製品名と企業名は各所有者の商標であり、ここでは識別のためにのみ用いている。このページは、そのいずれとも提携しておらず、承認も受けていない。'
 			},
 			{
-				p: '信号の旅：各数値の出典は「データの出典」に記載している。オープンデータ：台湾の国家通訊伝播委員会、Open Government Data License第1版（政府資料開放授權條款）による。インターネットエクスチェンジ：Packet Clearing House。モデルは一般的なものである。注記で名前を挙げた発行者とメーカーは、いずれもこのページを承認していない。'
+				p: '信号の旅：各数値の出典は「データの出典」に記載している。オープンデータ：台湾の国家通訊伝播委員会、[Open Government Data License](https://data.gov.tw/license)第1版（政府資料開放授權條款）による。インターネットエクスチェンジ：Packet Clearing House。モデルは一般的なものである。注記で名前を挙げた発行者とメーカーは、いずれもこのページを承認していない。'
 			},
 			{
 				p: '海底ケーブル：数値はSubTel Forum、TeleGeography、FCC、ITU、各ケーブルの所有者によるもので、それぞれ使用箇所に示した。衛星と航空機：高度は[Jonathan McDowell](https://planet4589.org)（CC BY）、速度テストはOoklaによる。船の航路の一部は、Open Government Licence v3.0（United Kingdom）の下で提供される公共部門情報を含む報告書による。これらの発行者はいずれも、このページを承認していない。'
 			},
 			{
-				p: 'デジタルデバイド：各数値の出典は、それぞれのシーンの注記に記載している。インターネットを使う人：ITU（世界銀行とOur World in Data経由）、CC BY 4.0、およびITU Facts and Figures 2026、CC BY-NC-SA 3.0 IGO。台湾：デジタル発展部（Ministry of Digital Affairs）、CC0 1.0。人口：国際連合、World Population Prospects 2024、CC BY 3.0 IGO。スピードテスト：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps、CC BY-NC-SA 4.0。Ookla trademarks used under license and reprinted with permission. Measurement Lab、CC0 1.0。料金：ITU ICT Price Baskets（値を引用）。所得：世界銀行、CC BY 4.0。アドレス：IANA、CC0 1.0、および地域インターネットレジストリのAFRINIC、APNIC、ARIN、LACNIC、RIPE NCC。IPv6：APNIC Labs、© APNIC。ネットワーク：The CAIDA UCSD AS Relationships DatasetとThe CAIDA UCSD AS Organizations Dataset、2026-12-01、RouteViewsとRIPE RISの経路データを含む。CAIDA’s Acceptable Use Agreementの下で使用。これらの発行者はいずれも、このページを承認していない。'
+				p: 'デジタルデバイド：各数値の出典は、それぞれのシーンの注記に記載している。インターネットを使う人：ITU（世界銀行とOur World in Data経由）、CC BY 4.0、およびITU Facts and Figures 2026、[CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)。台湾：デジタル発展部（Ministry of Digital Affairs）、CC0 1.0。人口：国際連合、World Population Prospects 2024、[CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)。スピードテスト：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps、[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。Ookla trademarks used under license and reprinted with permission. Measurement Lab、CC0 1.0。料金：ITU ICT Price Baskets（値を引用）。所得：世界銀行、CC BY 4.0。アドレス：IANA、CC0 1.0、および地域インターネットレジストリのAFRINIC、APNIC、ARIN、LACNIC、RIPE NCC。IPv6：APNIC Labs、© APNIC。ネットワーク：The CAIDA UCSD AS Relationships DatasetとThe CAIDA UCSD AS Organizations Dataset、2026-12-01、RouteViewsとRIPE RISの経路データを含む。[CAIDA’s Acceptable Use Agreement](https://www.caida.org/about/legal/aua/public_aua/)の下で使用。これらの発行者はいずれも、このページを承認していない。'
 			},
 			{ h: '地図と地形', id: 'map-credits' },
 			{
@@ -240,7 +220,7 @@ export const info7: readonly InfoSection[] = [
 					'地球儀の起伏と海底の一部：NOAA National Centers for Environmental Information, 2022: ETOPO 2022 Global Relief Model. [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74)。',
 					'台湾付近の海底：GEBCO Bathymetric Compilation Group 2026, The GEBCO_2026 Grid. [doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa)。航海用ではない。',
 					'東アジア、台湾、台北盆地、セルカーク山脈の起伏：Mapzenの[Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。SRTMデータは米国地質調査所（U.S. Geological Survey）の提供。GMTED2010データは米国地質調査所の提供。ETOPO1：National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce。[Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada)の下で提供される情報を含む。[タイルのすべての出典](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。',
-					'頭城の浜辺周辺の陸地：produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
+					'頭城の浜辺周辺の陸地：produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. 法令または委任により Copernicus 計画を担当する機関は、Copernicus WorldDEM-30 のいかなる利用についても責任を負わない。 [Copernicus のライセンス](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf#page=2)',
 					'宜蘭沿岸の高さ：台湾内政部。內政部 2025, 2025年版全臺灣20公尺網格數值地形模型DTM資料、および內政部 2020, 2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料。[Open Government Data License](https://data.gov.tw/license)第1版の下で提供。',
 					'山小屋周辺の氷河、湖、植生：[Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc)の下で提供される情報を含む。',
 					'月：NASAのScientific Visualization Studio、[CGI Moon Kit](https://svs.gsfc.nasa.gov/4720)、LROとLOLAのデータによる。'

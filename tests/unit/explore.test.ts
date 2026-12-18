@@ -216,7 +216,7 @@ describe('leaving the part about how data travels', () => {
 		}
 	});
 	it('lets a camera that is on its way arrive first', () => {
-		for (const id of ['sample', 'apps', 'connect', 'cellular', 'provider', 'internet', 'coast']) {
+		for (const id of ['people', 'pages', 'connect', 'cellular', 'provider', 'internet', 'coast']) {
 			const index = SEQUENCE.findIndex((s) => s.id === id);
 			const d = during(SEQUENCE[index - 1]!.id, SEQUENCE[index - 1]!.duration);
 			d.machine.next();

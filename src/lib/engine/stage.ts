@@ -322,9 +322,9 @@ export class Stage {
 
 	async #loadUnits(): Promise<void> {
 		const [unit] = await Promise.all([this.#model('hdd-unit'), this.load('site')]);
-		const { model, side, top } = this.#hdd!;
+		const { model, side } = this.#hdd!;
 		this.#unit = unit;
-		this.#units = new Units(this.#near, model, unit, side, this.#spec, top);
+		this.#units = new Units(this.#near, model, unit, side, this.#spec);
 	}
 
 	/** People, and drives in blocks. */

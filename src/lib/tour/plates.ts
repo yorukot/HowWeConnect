@@ -10,12 +10,10 @@
 import { Vector3 } from 'three';
 import { boundsOf, type Field, UNIT } from '../stats/field';
 import { FLOOR, fromFloor } from '../stats/floor';
-import { finish } from '../stats/choreography';
-import type { SceneId, Show } from '../stats/show';
 import { SITE } from '../world/layout';
 import { DEG, easeInOut, lookFrom } from '../world/math';
 import { blendPose, clonePose, FOV_DEG, type Pose } from '../world/pose';
-import { type Frame, textEnd } from './frame';
+import { type Frame } from './frame';
 
 const HALF_TAN = Math.tan((FOV_DEG / 2) * DEG);
 
@@ -39,12 +37,6 @@ export function roomFor(frame: Frame, pair: boolean): Room {
 	if (frame.short) return { left: 0.42, right: 0.94, top: 0.2, bottom: 1 - bar - 0.03 };
 	// The names on the left of the plates need some space between them and the text.
 	return { left: Math.min(0.45, (COLUMN + 104) / width), right: 0.915, top: 0.125, bottom: 1 - bar };
-}
-
-/** A large number and a sentence stand below the first one, so that the plate begins lower. */
-function leadRoom(frame: Frame): Room {
-	const room = roomFor(frame, false);
-	return frame.portrait ? { ...room, top: Math.max(room.top, textEnd(frame, [2, 1], true) + 0.02) } : room;
 }
 
 /** On a phone small groups are named at the right, where the plate leaves room for a few words. */
@@ -158,57 +150,6 @@ export interface Key {
 	/** Angles for tall screens, if the usual change does not suit the view. */
 	tall?: { readonly azimuth: number; readonly elevation: number };
 }
-
-/** Views of every scene, in degrees. The first one is where the scene starts. */
-function keys(show: Show, scene: SceneId): Key[] {
-	const end = (id: SceneId) => () => finish(show.act(id));
-	const start = { from: -1, to: 0 };
-	switch (scene) {
-		case 'matrix':
-			return [{ ...start, azimuth: -20, elevation: 37, field: end('matrix') }];
-		case 'lead':
-			return [
-				{ ...start, azimuth: -20, elevation: 37, field: end('matrix') },
-				{ from: 0.6, to: 3.8, azimuth: -25, elevation: 34, field: end('content'), room: leadRoom }
-			];
-		case 'content':
-			return [
-				{ ...start, azimuth: -25, elevation: 34, field: end('content'), room: leadRoom },
-				{ from: 0.2, to: 4.8, azimuth: -17, elevation: 39, field: end('content'), room: namesRoom }
-			];
-		case 'apps':
-			return [
-				{ ...start, azimuth: -17, elevation: 39, field: end('content'), room: namesRoom },
-				{ from: 0.4, to: 4, azimuth: -20, elevation: 37, field: end('apps') },
-				{ from: 7.6, to: 10.6, azimuth: -23, elevation: 37, field: end('apps') }
-			];
-		case 'owners':
-			return [
-				{ ...start, azimuth: -23, elevation: 37, field: end('apps') },
-				{ from: 2, to: 6.6, azimuth: -16, elevation: 38, field: end('owners') },
-				{ from: 9.6, to: 12.2, azimuth: -22, elevation: 37, field: end('owners') }
-			];
-		case 'compare':
-			return [
-				{ ...start, azimuth: -22, elevation: 37, field: end('owners') },
-				{ from: 0.2, to: 4, azimuth: 0, elevation: 50, pair: true, field: end('compare') }
-			];
-		case 'closing':
-			return [
-				{ ...start, azimuth: 0, elevation: 50, pair: true, field: end('compare') },
-				{ from: 0.5, to: 6, ...CLOSING_VIEW, field: end('closing') }
-			];
-	}
-}
-
-/** Three by three drives at the near left corner of the first plate, for a view from close by. */
-export const CORNER: readonly number[] = [0, 1, 2, 10, 11, 12, 20, 21, 22];
-/** Where the camera stands when the part ends. */
-export const CLOSING_VIEW = { azimuth: -24, elevation: 24, units: CORNER } as const;
-
-/** Pose of the camera at a moment of a scene. */
-export const platePose = (show: Show, scene: SceneId, time: number, frame: Frame): Pose =>
-	poseAlong(show, scene, keys(show, scene), time, frame);
 
 /**
  * Pose on the way from view to view.

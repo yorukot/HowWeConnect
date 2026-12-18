@@ -69,7 +69,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each panel.rows as { id, name, apps, shares, printed, notes } (id)}
+					{#each panel.rows as { id, name, printed, notes } (id)}
 						<tr class:chosen={focus === id} class:rest={focus !== undefined && focus !== id}>
 							<th scope="row">
 								{#if panel.pick}
@@ -79,15 +79,10 @@
 								{/if}
 								{#if focus === id || !panel.pick}
 									{#each notes as line (line)}<p>{line}</p>{/each}
-								{:else if apps && apps !== name}
-									<p>{apps}</p>
 								{/if}
 							</th>
-							{#each shares as share, i (i)}
-								<td title={share === null ? t.ui(panel.unlisted) : undefined}>
-									<span aria-hidden={share === null}>{printed[i]}</span>
-									{#if share === null}<span class="visually-hidden">{t.ui(panel.unlisted)}</span>{/if}
-								</td>
+							{#each printed as value, i (i)}
+								<td><span>{value}</span></td>
 							{/each}
 						</tr>
 					{/each}

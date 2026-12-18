@@ -20,26 +20,6 @@ export const narrative: Catalog['narrative'] = {
 		'multiply.year': 'それが、{year}年にインターネットで転送されると推計されるデータの量です。',
 		'second.every': '世界のインターネット通信量は1秒あたり',
 		'second.figure': '約[[{value}]] TBです。',
-		'sample.question': 'では、私たちはこれほどのデータを実際に何に使っているのでしょうか。',
-		'sample.imagine': '{year}年のモバイルのダウンロード{amount}を思い浮かべてください。',
-		'sample.unit': 'ここでは、ハードディスク1台がそのデータの{share}を表します。',
-		'streaming.most': 'そのダウンロードの3分の2近くがストリーミングです。',
-		'streaming.share': '[[{share}]]',
-		'streaming.demand': 'その大半は、オンデマンドで視聴されています。',
-		'remaining.question': 'では、残りの{amount}は何でしょうか。',
-		'remaining.messaging': 'メッセージは、わずか{share}です。',
-		'apps.question': 'では、このトラフィックを生み出しているのはどのアプリでしょうか。',
-		'apps.largest': 'このサンプルでは、3つのアプリがダウンロードの3分の1以上を占めています。',
-		'apps.share': '[[{share}]] {part} / {whole} · Sandvine、{year}年のデータ',
-		'companies.same': 'Facebook、Instagram、WhatsAppはどれもMetaのアプリです。',
-		'companies.largest':
-			'YouTubeとTikTokを加えた5つのアプリで、モバイルのダウンロード量の半分近くを占めます。',
-		'companies.share': '[[{share}]] {part} / {whole} · Sandvine、{year}年のデータ',
-		'networks.home': 'ところが、家庭では内訳が違って見えます。',
-		'networks.netflix': '固定ブロードバンドのダウンロードでは、Netflixの割合が大きくなります。',
-		'networks.social': 'そしてモバイル回線では、ソーシャルメディアの割合が大きくなります。',
-		'asking.seen': 'インターネットを何が行き交っているかを見てきました。',
-		'asking.who': 'では、実際に使っているのは誰でしょうか。',
 		'people.imagine': '世界を100人だと考えてみましょう。',
 		'people.online': 'そのうち{count}人がインターネットを使っています。',
 		'people.offline': '残りの{rest}人は、約{count}人を表しています。',
@@ -175,20 +155,7 @@ export const narrative: Catalog['narrative'] = {
 		multiply:
 			'ハードディスクの山はさらに伸びて元の高さの9倍を超え、下の地球は小さな円盤になる。山は92億台、地表から183,908キロメートルで止まる。',
 		second: '人の横に、ハードディスク292台のまとまりが1秒ごとに1組ずつ現れる。6秒後には6組が横一列に並ぶ。',
-		sample:
-			'カメラがハードディスクのブロックへ移動する。最初のブロックから100台が離れ、10×10の正方形に並ぶ。ブロックは消えていく。',
-		streaming:
-			'100台のうち64台が持ち上がり、青くなる。それらはオンデマンド配信の57台とライブ配信の7台に分かれる。',
-		remaining:
-			'残りの36台が、ファイル配信、その他のトラフィック、ゲーム、ビデオ通話、ウェブ閲覧、メッセージ、音声通話のグループに分かれる。',
-		apps: 'ハードディスクが寄り集まり、元の金属の色に戻る。今度はアプリごとのグループに分かれ、上位3つが前に出る。',
-		companies:
-			'Facebook、Instagram、WhatsAppのディスクが1つのグループになる。Metaの3つのアプリとYouTube、TikTokが一緒に浮かび上がる。他のアプリの名前は変わらない。',
-		networks:
-			'モバイルネットワークの100台が左へ移る。代わりに右には、固定ブロードバンドの100台が並ぶ。両側で同じアプリが強調される。',
-		asking: '2つの正方形が閉じて、ただのハードディスクに戻る。カメラが近づく。',
-		people:
-			'ハードディスクが消え、代わりに100人が1列ずつ現れて、10人ずつ10列に並ぶ。最後の24人が淡くなり、後ろへ下がる。',
+		people: '100人が1列ずつ現れて、10人ずつ10列に並ぶ。最後の24人が淡くなり、後ろへ下がる。',
 		connections:
 			'人々が去り、100台のハードディスクが戻ってくる。人の接続の64台と機械の36台に分かれ、機械の分が持ち上がって琥珀色になる。',
 		quiet:

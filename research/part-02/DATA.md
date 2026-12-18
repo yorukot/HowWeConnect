@@ -1,7 +1,6 @@
 # Part 02: data contract
 
-The research agents fill the raw tables; the visualisation reads one compact file built from
-them. Ids are stable and never shown; names live in the locale files.
+This document records the format used for the retired chapter. The generated file stays in the research archive.
 
 `data/raw/traffic-mix/<source-id>.json`, one per report, exactly as published:
 
@@ -36,7 +35,7 @@ web-browsing, messaging, voice-calls, other; youtube, facebook, tiktok, instagra
 netflix, disney-plus, whatsapp, telegram, x, operator-content, amazon-prime, xbox-live, other;
 meta, alphabet, bytedance, snap, netflix-inc, disney, telegram-owner, x-corp, amazon, microsoft.
 
-`src/lib/data/traffic-mix.json` is built from these by `scripts/data/build_mix.py`:
+`data/processed/traffic-mix.json` is built from these by `scripts/data/build_mix.py`:
 
 ```json
 {

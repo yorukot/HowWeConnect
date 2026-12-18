@@ -6,7 +6,7 @@ import { View } from '#lib/engine/view.ts';
 import { en } from '#lib/i18n/locales/en/index.ts';
 import { UNIT } from '#lib/stats/field.ts';
 import { fromFloor } from '#lib/stats/floor.ts';
-import type { Look } from '#lib/stats/show.ts';
+import type { Look } from '#lib/tour/looks.ts';
 import { around, type Box } from '#lib/ui/labels.ts';
 import {
 	layoutLeaders,
@@ -299,7 +299,7 @@ describe('names that are shown', () => {
 
 // ── The real tables, as they stand in real windows ──────────────────────────
 
-const label = (id: string) => String((en.ui as Record<string, unknown>)[`mix.${id}`]);
+const label = (id: string) => String((en.ui as Record<string, unknown>)[`users.${id}`]);
 
 /** What `Tags.svelte` asks for, with the width of the letters estimated. */
 function table(width: number, height: number, look: Look) {
@@ -344,7 +344,7 @@ function table(width: number, height: number, look: Look) {
 			weight: group.units.length
 		};
 	});
-	const pair = look.network === 'both';
+	const pair = look.by === 'both';
 	const left = narrow ? 8 : low ? 306 : 334;
 	const there = objects.filter((b) => b !== null);
 	// On tall screens each of two squares has its title above it.
@@ -370,14 +370,14 @@ function table(width: number, height: number, look: Look) {
 }
 
 const LOOKS: readonly Look[] = [
-	{ by: 'content', network: 'mobile' },
-	{ by: 'apps', network: 'mobile' },
-	{ by: 'apps', network: 'fixed' },
-	{ by: 'apps', network: 'both' },
-	{ by: 'owners', network: 'mobile' },
-	{ by: 'owners', network: 'fixed' }
+	{ by: 'connections' },
+	{ by: 'pages' },
+	{ by: 'files' },
+	{ by: 'both' },
+	{ by: 'crawlers' },
+	{ by: 'sims' }
 ];
-const titled = (look: Look) => `${look.by} ${look.network}`;
+const titled = (look: Look) => look.by;
 
 describe('the names of the real tables', () => {
 	it.each([
@@ -391,7 +391,7 @@ describe('the names of the real tables', () => {
 	])('do not touch each other or the edge at %i × %i', (width, height) => {
 		for (const look of LOOKS) {
 			const { requests, found, surroundings } = table(width, height, look);
-			expect(requests.length, titled(look)).toBeGreaterThan(5);
+			expect(requests.length, titled(look)).toBeGreaterThanOrEqual(2);
 			expect(faults(requests, found, surroundings), titled(look)).toEqual([]);
 		}
 	});

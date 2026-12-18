@@ -7,8 +7,8 @@ import type { CueKey } from '#lib/i18n/types.ts';
 import { finish, play } from '#lib/stats/choreography.ts';
 import { makeField } from '#lib/stats/field.ts';
 import { makeFrame } from '#lib/tour/frame.ts';
-import { isUsers, type Look, offered, tableOf, worldOf } from '#lib/tour/looks.ts';
-import { CHAPTERS, SEQUENCE } from '#lib/tour/sequence.ts';
+import { type Look, tableOf, worldOf } from '#lib/tour/looks.ts';
+import { CHAPTERS, SEQUENCE, stepIndex } from '#lib/tour/sequence.ts';
 import { USERS, users } from '#lib/tour/users.ts';
 import { panelOf, shareOf } from '#lib/ui/tables.ts';
 import { cueParams } from '#lib/ui/values.ts';
@@ -38,15 +38,24 @@ function atEnd(id: string): Director {
 	return d;
 }
 
-describe('the steps of the third part', () => {
-	it('follow the second part and can be started on their own', () => {
+describe('the steps of the second part', () => {
+	it('keeps old download links working without adding steps to the tour', () => {
+		for (const id of ['sample', 'streaming', 'remaining', 'apps', 'companies', 'networks', 'asking']) {
+			expect(indexOf(id)).toBe(-1);
+			expect(stepIndex(id)).toBe(indexOf('people'));
+		}
+		for (const [i, step] of SEQUENCE.entries()) expect(stepIndex(step.id)).toBe(i);
+		expect(stepIndex('unknown')).toBe(-1);
+		expect(stepIndex(null)).toBe(-1);
+	});
+	it('follow the global traffic estimate and can be started on their own', () => {
 		const ids = SEQUENCE.map((s) => s.id);
 		const start = ids.indexOf('people');
-		expect(ids[start - 1]).toBe('asking');
+		expect(ids[start - 1]).toBe('second');
 		expect(ids.slice(start, start + USERS.length)).toEqual(USERS.map((s) => s.id));
 		expect(CHAPTERS.find((c) => c.id === 'users')!.start).toBe(start);
 	});
-	it.each(SCENES.map((s) => s.id))('%s starts where the scene before has ended', (id) => {
+	it.each(SCENES.slice(1).map((s) => s.id))('%s starts where the scene before has ended', (id) => {
 		const i = indexOf(id);
 		const before = SEQUENCE[i - 1]!;
 		const step = SEQUENCE[i]!;
@@ -76,7 +85,7 @@ describe('the steps of the third part', () => {
 		for (const { from, to } of labels) expect(Math.min(from, to ?? from)).toBeLessThan(duration);
 	});
 	it('show the same pictures forwards and backwards', () => {
-		const d = atEnd('asking');
+		const d = atEnd('second');
 		const ends: { world: object; present: number[]; dist: number }[] = [];
 		const picture = () => ({
 			world: { ...d.world },
@@ -140,7 +149,7 @@ describe('the sentences of the third part', () => {
 	});
 });
 
-describe('the tables of the third part', () => {
+describe('the tables of the second part', () => {
 	const ALL = ['people', 'connections', 'sims', 'data', 'pages', 'files', 'both', 'crawlers'] as const;
 	it('can all be reached from the panel, and say what they count', () => {
 		const seen = new Set<string>();
@@ -188,13 +197,13 @@ describe('the tables of the third part', () => {
 		for (const { id, duration } of SCENES)
 			for (const time of [0, duration / 3, duration]) {
 				const look = lookOf(id, time);
-				expect(offered(look)).toEqual(look);
-				if (time > 3) expect(isUsers(look), id).toBe(true);
+				expect(tableOf(look).field).toBeDefined();
+				if (id === 'people') expect(look).toEqual({ by: 'people' });
 			}
 	});
 	it.each(SCENES.map((s) => s.id))('are completed when %s is left halfway', (id) => {
 		for (const part of [0.15, 0.4, 0.7]) {
-			const d = atEnd('asking');
+			const d = atEnd('second');
 			while (d.step!.id !== id) d.machine.next();
 			// The visitor goes on from every picture on the way.
 			while (d.machine.state.time < d.step!.duration * part) {
@@ -206,7 +215,7 @@ describe('the tables of the third part', () => {
 			const { look, field } = d.exhibit;
 			expect(d.transitioning, `${id} at ${part}`).toBe(false);
 			const { crowd, split, lit } = worldOf(look!);
-			expect(d.world).toMatchObject({ crowd, split, lit, haze: 1 });
+			expect(d.world).toMatchObject({ crowd, split, lit, blocks: 0 });
 			if (d.exhibit.tags.length) continue;
 			// Without names nothing may have stopped on its way.
 			const to = tableOf(look!).field;

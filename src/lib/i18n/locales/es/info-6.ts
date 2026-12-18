@@ -238,7 +238,7 @@ export const info6: readonly InfoSection[] = [
 			},
 			{ h: 'Dos caminos a través del Pacífico', id: 'space-paths' },
 			{
-				p: 'Ambos caminos conectan Taipéi y Los Ángeles, y ambos son ilustrativos. El azul es el cable de la quinta parte. Su longitud bajo el mar es nuestro ejemplo, {oceanExample}. Añadimos 82 km de fibra en tierra.'
+				p: 'Ambos caminos conectan Taipéi y Los Ángeles, y ambos son ilustrativos. El azul es el cable de la cuarta parte. Su longitud bajo el mar es nuestro ejemplo, {oceanExample}. Añadimos 82 km de fibra en tierra.'
 			},
 			{
 				p: 'El naranja va por satélites de un patrón autorizado: 1584 satélites a 550 km, en 72 órbitas. [FCC, 2021](source:fcc-21-48). Lo usamos porque es completo y público, aunque hoy los satélites reales vuelan más bajo. Eso cambia poco: a 480 km, el tiempo típico sería de 41,8 ms en lugar de 42,0. Nuestro programa busca el camino más rápido y puede elegir entre los cuatro vecinos más cercanos de cada satélite. Cada satélite del camino solo necesita dos de sus tres láseres. Pero si los tres fueran fijos, como en la imagen de los enlaces, el camino sería un poco más largo. Los operadores no publican el camino que siguen los datos reales.'
@@ -255,7 +255,7 @@ export const info6: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Nada de esto está medido. Los satélites se mueven, así que su tiempo varía entre 40,9 y 46,6 ms durante una órbita. Mostramos un momento típico. Entre el cable probable más corto y el más largo, el tiempo en el vidrio es de 53,7 a 61,5 ms. La quinta parte da {oceanTime} para el cable, porque redondea la velocidad y deja fuera el tramo en tierra. En pantalla, ambas señales corren una vez a la velocidad real de la luz y luego otra vez 200 veces más despacio.'
+				p: 'Nada de esto está medido. Los satélites se mueven, así que su tiempo varía entre 40,9 y 46,6 ms durante una órbita. Mostramos un momento típico. Entre el cable probable más corto y el más largo, el tiempo en el vidrio es de 53,7 a 61,5 ms. La cuarta parte da {oceanTime} para el cable, porque redondea la velocidad y deja fuera el tramo en tierra. En pantalla, ambas señales corren una vez a la velocidad real de la luz y luego otra vez 200 veces más despacio.'
 			},
 			{ h: 'Lo que la carrera deja fuera', id: 'space-race-limits' },
 			{
@@ -298,11 +298,11 @@ export const info6: readonly InfoSection[] = [
 			},
 			{ h: 'Un mensaje, por ambos caminos', id: 'space-message' },
 			{
-				p: 'Las proporciones de satélites y cables no sumarían el 100 % de todos modos, porque un mensaje puede usar ambos. Este es inventado. Va del barco de la sexta parte a un satélite, sigue a un segundo, baja a una estación terrestre, cruza tierra firme, pasa por el cable del Pacífico y llega a un servidor en Taipéi. Nadie ha visto un mensaje seguir este camino. Su tiempo en pantalla sigue la historia, no la luz.'
+				p: 'Las proporciones de satélites y cables no sumarían el 100 % de todos modos, porque un mensaje puede usar ambos. Este es inventado. Va del barco de la quinta parte a un satélite, sigue a un segundo, baja a una estación terrestre, cruza tierra firme, pasa por el cable del Pacífico y llega a un servidor en Taipéi. Nadie ha visto un mensaje seguir este camino. Su tiempo en pantalla sigue la historia, no la luz.'
 			},
 			{ h: 'Personas sin conexión', id: 'space-offline' },
 			{
-				p: 'Unos {usersPeopleOfflineCount} de personas no usan internet en {year}. Es la estimación de la tercera parte. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). Ver también [Personas](#users-people). Por región, calculado por nosotros a partir de datos de la UIT [UIT, noviembre de 2026](source:itu-aggregates-nov-2026-regions):'
+				p: 'Unos {usersPeopleOfflineCount} de personas no usan internet en {year}. Es la estimación de la segunda parte. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). Ver también [Personas](#users-people). Por región, calculado por nosotros a partir de datos de la UIT [UIT, noviembre de 2026](source:itu-aggregates-nov-2026-regions):'
 			},
 			{
 				table: [

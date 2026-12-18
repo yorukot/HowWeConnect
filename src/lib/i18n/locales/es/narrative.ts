@@ -27,25 +27,6 @@ export const narrative: {
 		'multiply.year': 'Es la cantidad estimada de datos transferidos por internet en {year}.',
 		'second.every': 'Cada segundo se transfieren por internet',
 		'second.figure': 'casi [[{value}]] terabytes.',
-		'sample.question': 'Pero ¿para qué usamos en realidad todos estos datos?',
-		'sample.imagine': 'Imagina {amount} de descargas móviles en {year}.',
-		'sample.unit': 'Cada disco representa ahora el {share} de esos datos.',
-		'streaming.most': 'Casi dos tercios de esas descargas son streaming.',
-		'streaming.share': '[[{share}]]',
-		'streaming.demand': 'La mayor parte se ve bajo demanda.',
-		'remaining.question': '¿Y los {amount} restantes?',
-		'remaining.messaging': 'La mensajería supone solo el {share}.',
-		'apps.question': 'Pero ¿qué apps generan todo este tráfico?',
-		'apps.largest': 'Tres apps suman más de un tercio de las descargas de esta muestra.',
-		'apps.share': '[[{share}]] {part} / {whole} · Sandvine, muestra de {year}',
-		'companies.same': 'Facebook, Instagram y WhatsApp pertenecen a Meta.',
-		'companies.largest': 'YouTube, TikTok y tres apps de Meta suman casi la mitad de las descargas móviles.',
-		'companies.share': '[[{share}]] {part} / {whole} · Sandvine, muestra de {year}',
-		'networks.home': 'Pero en casa la mezcla es distinta.',
-		'networks.netflix': 'Netflix se lleva una parte mayor de las descargas por banda ancha fija.',
-		'networks.social': 'Y las redes sociales, una parte mayor en las redes móviles.',
-		'asking.seen': 'Hemos visto lo que viaja por internet.',
-		'asking.who': 'Pero ¿quién la usa en realidad?',
 		'people.imagine': 'Imagina el mundo como 100 personas.',
 		'people.online': '{count} de ellas usan internet.',
 		'people.offline': 'Las otras {rest} representan a unos {count} de personas.',
@@ -183,20 +164,8 @@ export const narrative: {
 			'La pila de discos duros sigue creciendo, hasta más de nueve veces su altura, mientras la Tierra se encoge debajo hasta ser un pequeño disco. Termina en 9200 millones de discos, a 183.908 kilómetros de la superficie.',
 		second:
 			'Cada segundo aparece un bloque de 292 discos duros junto a la silueta de una persona. A los seis segundos hay seis bloques en fila.',
-		sample:
-			'La cámara se acerca a los bloques de discos duros. Cien discos salen del primer bloque y se alinean en un cuadrado de diez por diez. Los bloques se desvanecen.',
-		streaming:
-			'Sesenta y cuatro de los cien discos se elevan y se vuelven azules. Se dividen en cincuenta y siete para el streaming bajo demanda y siete para el streaming en vivo.',
-		remaining:
-			'Los otros treinta y seis discos se dividen en grupos: entrega de archivos, otro tráfico, juegos, videollamadas, navegación web, mensajería y llamadas de voz.',
-		apps: 'Los discos se juntan y vuelven a ser de metal liso. Luego se separan de nuevo, esta vez en un grupo por app, y los tres mayores pasan al frente.',
-		companies:
-			'Los discos de Facebook, Instagram y WhatsApp se unen. Las tres apps de Meta se elevan junto con YouTube y TikTok. Las demás conservan su nombre.',
-		networks:
-			'Los cien discos de las redes móviles se mueven a la izquierda. Otros cien, de la banda ancha fija, ocupan su lugar a la derecha. Las mismas apps se destacan en ambos lados.',
-		asking: 'Ambos cuadrados se juntan y vuelven a ser simples discos duros. La cámara se acerca.',
 		people:
-			'Los discos se desvanecen. En su lugar llegan cien personas, fila por fila, en diez filas de diez. Las últimas veinticuatro palidecen y dan un paso atrás.',
+			'Llegan cien personas, fila por fila, en diez filas de diez. Las últimas veinticuatro palidecen y dan un paso atrás.',
 		connections:
 			'Las personas se van y vuelven cien discos. Se dividen en sesenta y cuatro para las conexiones de personas y treinta y seis para las máquinas, que se elevan y se vuelven ámbar.',
 		quiet:

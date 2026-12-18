@@ -1,25 +1,10 @@
-/**
- * Cameras for "Who is using it?", composed for any window like those of the part before.
- *
- * The first scene rises from the drives until a hundred people fit behind them. From then on
- * the plate is the subject again; it is only left for a moment, to see one drive become ten
- * blocks.
- */
+/** Cameras for the crowd, drives and blocks in “Who is using it?”. */
 import { finish } from '../stats/choreography';
 import { crowdCorners } from '../stats/crowd';
 import { QUIET, type Users, type UsersSceneId } from '../stats/users';
 import type { Pose } from '../world/pose';
 import { type Frame, textEnd } from './frame';
-import {
-	CLOSING_VIEW,
-	type Corner,
-	fitKey,
-	type Key,
-	namesRoom,
-	poseAlong,
-	type Room,
-	roomFor
-} from './plates';
+import { type Corner, fitKey, type Key, namesRoom, poseAlong, type Room, roomFor } from './plates';
 
 const PEOPLE: { corners: readonly Corner[]; middle: Corner } = {
 	corners: crowdCorners(),
@@ -38,10 +23,12 @@ function crowdRoom(frame: Frame): Room {
 	return { ...room, left: room.left - 0.03, right: 0.965, top: 0.09 };
 }
 
-/** Three lines of text and a large number stand above the plate of requests on a tall window. */
-function pagesRoom(frame: Frame): Room {
-	const room = roomFor(frame, false);
-	return frame.portrait ? { ...room, top: 0.43 } : room;
+/** On a tall screen the captions sit above a percentage or two labelled plates. */
+function requestsRoom(frame: Frame, pair: boolean): Room {
+	const room = roomFor(frame, pair);
+	if (!frame.portrait) return room;
+	const top = (pair ? 0.38 : 0.46) + Math.max(0, 96 / frame.height - 0.11);
+	return { ...room, top: Math.min(top, 0.6) };
 }
 
 type View = Omit<Key, 'from' | 'to'>;
@@ -73,17 +60,18 @@ function keys(users: Users, scene: UsersSceneId): Key[] {
 	const start = { from: -1, to: 0 };
 	const crowd = crowdView(users);
 	const plate = { azimuth: -20, elevation: 37 };
-	const pages = { ...plate, room: pagesRoom, field: end('pages') };
+	const pages = { ...plate, room: (f: Frame) => requestsRoom(f, false), field: end('pages') };
 	const blocks = blocksView(users);
-	const pair = { azimuth: 0, elevation: 50, pair: true, field: end('counting') };
+	const pair = {
+		azimuth: 0,
+		elevation: 50,
+		pair: true,
+		room: (f: Frame) => requestsRoom(f, true),
+		field: end('counting')
+	};
 	switch (scene) {
 		case 'people':
-			return [
-				{ ...start, ...CLOSING_VIEW, field: () => users.start },
-				// Up first, then back, so that the view has widened before the first people come.
-				{ from: 0.2, to: 2.2, azimuth: -16, elevation: 44, field: () => users.start },
-				{ from: 0.8, to: 3.4, ...crowd }
-			];
+			return [{ ...start, ...crowd }];
 		case 'connections':
 			return [
 				{ ...start, ...crowd },

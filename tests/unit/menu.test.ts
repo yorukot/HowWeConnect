@@ -19,8 +19,7 @@ function recorder(): { tour: Experience; calls: string[] } {
 	const tour = {
 		visit: (place: string) => calls.push(`visit ${place}`),
 		open: (view: string) => calls.push(`open ${view}`),
-		look: (look: { by: string; network?: string }) =>
-			calls.push(`look ${look.by} ${look.network ?? ''}`.trim()),
+		look: (look: { by: string }) => calls.push(`look ${look.by}`),
 		exploreCountries: () => calls.push('countries'),
 		exploreNetwork: () => calls.push('networks')
 	} as unknown as Experience;
@@ -29,14 +28,7 @@ function recorder(): { tour: Experience; calls: string[] } {
 
 describe('the data in the menu of Explore', () => {
 	it('come in their order, with the Earth first', () => {
-		expect(MENU.map((entry) => entry.id)).toEqual([
-			'earth',
-			'countries',
-			'networks',
-			'addresses',
-			'users',
-			'plates'
-		]);
+		expect(MENU.map((entry) => entry.id)).toEqual(['earth', 'countries', 'networks', 'addresses', 'users']);
 		expect(new Set(MENU.map((entry) => entry.id)).size).toBe(MENU.length);
 	});
 
@@ -62,13 +54,13 @@ describe('the data in the menu of Explore', () => {
 
 	it('show only what can be reached', () => {
 		expect(MENU.filter((entry) => !entry.go).map((entry) => entry.id)).toEqual(['addresses']);
-		expect(ready().map((entry) => entry.id)).toEqual(['earth', 'countries', 'networks', 'users', 'plates']);
+		expect(ready().map((entry) => entry.id)).toEqual(['earth', 'countries', 'networks', 'users']);
 	});
 
 	it('take the visitor where each says', () => {
 		const { tour, calls } = recorder();
 		for (const entry of ready()) entry.go!(tour);
-		expect(calls).toEqual(['visit earth', 'countries', 'networks', 'visit users', 'visit plates']);
+		expect(calls).toEqual(['visit earth', 'countries', 'networks', 'visit users']);
 	});
 
 	it('know where the visitor is', () => {
@@ -78,7 +70,6 @@ describe('the data in the menu of Explore', () => {
 		expect(hereIn(at({ choices: `cables:1 ${COUNTRY_SET.id}:0` }))).toBe('earth');
 		expect(hereIn(at({ topic: 'networks', view: 'network-map' }))).toBe('networks');
 		expect(hereIn(at({ subject: 'plates', look: { by: 'people' } }))).toBe('users');
-		expect(hereIn(at({ subject: 'plates', look: { by: 'content', network: 'mobile' } }))).toBe('plates');
 		// The places of the tour are not among the data.
 		expect(hereIn(at({ topic: 'ocean', view: 'cable' }))).toBeNull();
 		expect(whereIs(at({ subject: 'drive', view: '' }))).toBe('drive');
@@ -106,7 +97,6 @@ describe('the tour in the menu of Explore', () => {
 	it('gives each part the ways into Explore that it made, each with a name', () => {
 		const ids = (id: string) => TOUR_PARTS.find((part) => part.id === id)?.links.map((link) => link.id);
 		expect(ids('scale')).toEqual(['drive', 'system']);
-		expect(ids('online')).toEqual(['table-content', 'table-apps', 'table-owners']);
 		expect(ids('users')).toEqual(['table-people', 'table-connections', 'table-requests', 'table-crawlers']);
 		// Every view of every topic, under the part of the same name.
 		for (const [topic, { groups }] of Object.entries(TOPICS))
@@ -137,7 +127,6 @@ describe('the tour in the menu of Explore', () => {
 		};
 		expect(go('drive')).toBe('visit drive');
 		expect(go('system')).toBe('visit system');
-		expect(go('table-owners')).toBe('look owners mobile');
 		expect(go('table-requests')).toBe('look pages');
 		expect(go(firstView('ocean').id)).toBe('visit ocean');
 		expect(go('longest')).toBe('open longest');
@@ -150,8 +139,7 @@ describe('the tour in the menu of Explore', () => {
 		expect(here(at({ subject: 'drive', view: '' }))).toEqual(['drive']);
 		expect(here(at({ subject: 'system', view: '' }))).toEqual(['system']);
 		expect(here(at({ topic: 'ocean', view: 'longest', subject: 'cable' }))).toEqual(['longest']);
-		expect(here(at({ subject: 'plates', look: { by: 'apps', network: 'fixed' } }))).toEqual(['table-apps']);
 		expect(here(at({ subject: 'plates', look: { by: 'sims' } }))).toEqual(['table-connections']);
-		expect(here(at({ subject: 'plates', look: { by: 'plain', network: 'both' } }))).toEqual([]);
+		expect(here(at({ subject: 'plates', look: { by: 'plain' } }))).toEqual([]);
 	});
 });

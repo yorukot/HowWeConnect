@@ -34,7 +34,7 @@ export const cues = {
 
 export const scenes = {
 	'ending-home':
-		'Las personas del mundo se desvanecen de la Tierra. La vista gira hacia el Pacífico, con sus satélites, un avión, un barco y el cable entre Taiwán y California, y baja sobre Taiwán hasta la ciudad, el edificio y el hogar de la cuarta parte, hasta la computadora. Su pantalla muestra el comienzo de este sitio.',
+		'Las personas del mundo se desvanecen de la Tierra. La vista gira hacia el Pacífico, con sus satélites, un avión, un barco y el cable entre Taiwán y California, y baja sobre Taiwán hasta la ciudad, el edificio y el hogar de la tercera parte, hasta la computadora. Su pantalla muestra el comienzo de este sitio.',
 	'ending-since':
 		'La vista deja la computadora y sube hasta la Tierra de la primera imagen. Muestra cuánto ha durado tu viaje y cuánto tráfico ha enviado el mundo en ese tiempo. Luego, un disco duro de 1 TB, el mismo de la primera parte, y una pila de ellos que crece hasta la cantidad de ese tráfico.',
 	'ending-earth':
@@ -47,7 +47,7 @@ export const info: readonly InfoSection[] = [
 		title: 'Internet somos nosotros',
 		blocks: [
 			{
-				p: 'La última escena recorre de nuevo los lugares del recorrido: las personas de la séptima parte, el avión, el barco y los satélites de la sexta, el cable de la quinta a través del Pacífico, y la costa, la ciudad y el hogar de la cuarta, hasta la computadora de su comienzo. Cada imagen es la que muestra su parte, y las notas de esa parte valen para ella.'
+				p: 'La última escena recorre de nuevo los lugares del recorrido: las personas de la sexta parte, el avión, el barco y los satélites de la quinta, el cable de la cuarta a través del Pacífico, y la costa, la ciudad y el hogar de la tercera, hasta la computadora de su comienzo. Cada imagen es la que muestra su parte, y las notas de esa parte valen para ella.'
 			},
 			{
 				p: 'La pantalla de la computadora muestra un dibujo de la primera imagen de este sitio, hecho con la misma imagen de la Tierra. No es una copia de tu pantalla, y para hacerlo no se lee nada de tu dispositivo.'
@@ -89,7 +89,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'La última imagen' },
 			{
-				p: 'La Tierra del final muestra, más tenues que en sus propias partes, las personas de la séptima parte, los lugares remotos, los satélites y las estaciones terrestres de la sexta, la red de la primera imagen y el cable de la quinta. Un mensaje cruza el Pacífico por el cable. Está dibujado para explicar y no muestra tráfico real.'
+				p: 'La Tierra del final muestra, más tenues que en sus propias partes, las personas de la sexta parte, los lugares remotos, los satélites y las estaciones terrestres de la quinta, la red de la primera imagen y el cable de la cuarta. Un mensaje cruza el Pacífico por el cable. Está dibujado para explicar y no muestra tráfico real.'
 			}
 		]
 	}

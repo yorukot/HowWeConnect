@@ -14,8 +14,6 @@ export interface World {
 	references: number;
 	/** Seconds' worth of traffic standing on the ground as blocks of drives. */
 	blocks: number;
-	/** Drives missing from the first block, because they are shown somewhere else. */
-	taken: number;
 	/** How far the blocks have faded into the paper. */
 	haze: number;
 	/** People who have arrived behind the hundred drives: 0 none, 1 all hundred. */
@@ -36,7 +34,6 @@ export const REST: World = {
 	drivesOpacity: 0,
 	references: 0,
 	blocks: 0,
-	taken: 0,
 	haze: 0,
 	crowd: 0,
 	offline: 1,
@@ -52,3 +49,6 @@ export function blendWorld(a: World, b: World, t: number, out: World): World {
 		out[key] = t >= 1 ? b[key] : a[key] + (b[key] - a[key]) * t;
 	return out;
 }
+
+/** Bare ground for the people, drives and models in the tour. */
+export const PAPER: World = { ...REST, drivesOpacity: 0, activity: 0.3, satellites: 0 };

@@ -61,15 +61,6 @@ export const info7: readonly InfoSection[] = [
 					'客機的巡航高度各不相同，11 公里是典型值。國際太空站畫在 400 公里，通常在 370 至 460 公里之間飛行。'
 				]
 			},
-			{ h: '下載量的占比' },
-			{
-				list: [
-					'想像中的 100 GB，依樣本中行動網路的平均下載量分配。沒有任何一個人的使用情形是這樣的。',
-					'報告沒有定義它的單位。我們把 1 GB 視為 1,000 MB。',
-					'報告也沒有定義下行與上行。我們採用一般的意義，即傳往用戶與來自用戶。',
-					'報告自相矛盾之處，我們以表 5 的標籤為準。'
-				]
-			},
 			{ h: '人與機器' },
 			{
 				list: [
@@ -130,17 +121,6 @@ export const info7: readonly InfoSection[] = [
 			{ h: '硬碟' },
 			{
 				list: ['Seagate 的產品手冊對同一款硬碟寫的是 20.20 公釐。若用這個數值，堆疊會高 1.05%。']
-			},
-			{ h: '下載量的占比' },
-			{
-				list: [
-					'它們來自一家公司的一份樣本，而這家公司銷售用來統計的軟體。公司稱這份樣本具有代表性。它不是全世界，也沒有提供營運者、國家、權重或誤差範圍。',
-					'它們描述的是 2023 年，不是 {year} 年。',
-					'它們不包括上傳。上傳占報告中流量的 7% 至 8%，組成也不同。',
-					'報告說明軟體分類了多少流量，但沒有說明分類錯誤的頻率。',
-					'報告中的某些數量不可能全部正確。在行動網路上，{nameFacebook} 與 {nameTiktok} 以每位應用程式使用者計的資料量，比以每位用戶計的還少。占比比數量可靠。',
-					'小差距意義不大。{nameYoutube} 在行動與固定網路上的差距只有一到兩個百分點，所以我們不特別指出。'
-				]
 			},
 			{ h: '人與機器' },
 			{
@@ -210,25 +190,25 @@ export const info7: readonly InfoSection[] = [
 		title: '致謝與授權',
 		blocks: [
 			{
-				p: '流量資料：ITU, Measuring digital development: Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。總量與速率由 How We Connect 計算。ITU 並不為本頁面背書。'
+				p: 'How We Connect 的原創程式碼（© 2026 Yorukot）採用 [MIT 授權](asset:licenses.txt)。[資料](https://github.com/yorukot/HowWeConnect/blob/main/DATA-LICENSES.md)與[視覺素材和字型](https://github.com/yorukot/HowWeConnect/blob/main/ASSETS-LICENSES.md)各有適用的授權條款。'
 			},
 			{
-				p: '下載量的占比：Sandvine, The Global Internet Phenomena Report, March 2024, © 2024 Sandvine Corporation。所有下載量的占比與各公司的合計，由 How We Connect 依公布的數量計算。Sandvine 與 AppLogic Networks 並不為本頁面背書。'
+				p: '流量資料：ITU, [Measuring digital development: Facts and Figures 2026](source:itu-ff2026-pdf) (© ITU 2026), [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)。總量與速率由 How We Connect 計算。ITU 並不為本頁面背書。'
 			},
 			{
-				p: '上網人數：ITU, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO。連線：Ericsson Mobility Report, November 2026, © Ericsson 2026。比利時：BIPT。德國：Bundesnetzagentur, CC BY 4.0。請求：Cloudflare 與 Fastly。維基百科：Wikimedia Foundation, CC0。標示為我們計算的占比，由 How We Connect 計算。這些發布者都不為本頁面背書。'
+				p: '上網人數：ITU, Facts and Figures 2026, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)。連線：Ericsson Mobility Report, November 2026, © Ericsson 2026。比利時：BIPT。德國：Bundesnetzagentur, CC BY 4.0。請求：Cloudflare 與 Fastly。維基百科：Wikimedia Foundation, CC0。標示為我們計算的占比，由 How We Connect 計算。這些發布者都不為本頁面背書。'
 			},
 			{
 				p: '產品與公司名稱為其所有者的商標，在此僅用於識別。本頁面與它們均無關聯，也未獲它們背書。'
 			},
 			{
-				p: '訊號的旅程：每個數字的來源都列在「資料來源」中。開放資料：國家通訊傳播委員會（台灣），依政府資料開放授權條款第 1 版。交換中心：Packet Clearing House。模型都是通用的。附註中提到的發布者與製造商，都不為本頁面背書。'
+				p: '訊號的旅程：每個數字的來源都列在「資料來源」中。開放資料：國家通訊傳播委員會（台灣），依[政府資料開放授權條款](https://data.gov.tw/license)第 1 版。交換中心：Packet Clearing House。模型都是通用的。附註中提到的發布者與製造商，都不為本頁面背書。'
 			},
 			{
 				p: '海底電纜：數字來自 SubTel Forum、TeleGeography、FCC、ITU 與各海纜的擁有者，各自在使用處註明。衛星與飛機：高度來自 [Jonathan McDowell](https://planet4589.org)，CC BY；速度測試來自 Ookla。船的部分航線取自一份報告，其中包含依 Open Government Licence v3.0（英國）授權的公部門資訊。這些發布者都不為本頁面背書。'
 			},
 			{
-				p: '數位落差：每個數字的來源都在其場景的附註中註明。上網人口：ITU，經由世界銀行與 Our World in Data，CC BY 4.0，以及 ITU Facts and Figures 2026，CC BY-NC-SA 3.0 IGO。台灣：數位發展部，CC0 1.0。人口：聯合國，World Population Prospects 2024，CC BY 3.0 IGO。測速：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps，CC BY-NC-SA 4.0；Ookla trademarks used under license and reprinted with permission. Measurement Lab，CC0 1.0。價格：ITU ICT Price Baskets，引用其數值。所得：世界銀行，CC BY 4.0。位址：IANA，CC0 1.0，以及區域註冊機構 AFRINIC、APNIC、ARIN、LACNIC 與 RIPE NCC。IPv6：APNIC Labs，© APNIC。網路：The CAIDA UCSD AS Relationships Dataset 與 The CAIDA UCSD AS Organizations Dataset，2026-12-01，路由資料來自 RouteViews 與 RIPE RIS，依 CAIDA’s Acceptable Use Agreement 使用。這些發布者都不為本頁面背書。'
+				p: '數位落差：每個數字的來源都在其場景的附註中註明。上網人口：ITU，經由世界銀行與 Our World in Data，CC BY 4.0，以及 ITU Facts and Figures 2026，[CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/)。台灣：數位發展部，CC0 1.0。人口：聯合國，World Population Prospects 2024，[CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)。測速：Speedtest by Ookla Global Fixed and Mobile Network Performance Maps，[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)；Ookla trademarks used under license and reprinted with permission. Measurement Lab，CC0 1.0。價格：ITU ICT Price Baskets，引用其數值。所得：世界銀行，CC BY 4.0。位址：IANA，CC0 1.0，以及區域註冊機構 AFRINIC、APNIC、ARIN、LACNIC 與 RIPE NCC。IPv6：APNIC Labs，© APNIC。網路：The CAIDA UCSD AS Relationships Dataset 與 The CAIDA UCSD AS Organizations Dataset，2026-12-01，路由資料來自 RouteViews 與 RIPE RIS，依 [CAIDA’s Acceptable Use Agreement](https://www.caida.org/about/legal/aua/public_aua/) 使用。這些發布者都不為本頁面背書。'
 			},
 			{ h: '地圖與地形', id: 'map-credits' },
 			{
@@ -238,7 +218,7 @@ export const info7: readonly InfoSection[] = [
 					'地球的地形與部分海床：NOAA National Centers for Environmental Information, 2022: ETOPO 2022 Global Relief Model. [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74)。',
 					'台灣附近的海床：GEBCO Bathymetric Compilation Group 2026, The GEBCO_2026 Grid. [doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa)。不可用於航行。',
 					'東亞、台灣、台北盆地與塞爾扣克山脈的地形：Mapzen 的 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。SRTM 資料由美國地質調查局（U.S. Geological Survey）提供。GMTED2010 資料由美國地質調查局提供。ETOPO1：National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce。包含依 [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada) 授權的資訊。[圖磚的所有來源](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。',
-					'頭城海灘周圍的陸地：produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
+					'頭城海灘周圍的陸地：produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. 依法或受委託負責 Copernicus 計畫的機構，對 Copernicus WorldDEM-30 的任何使用均不承擔責任。 [Copernicus 授權條款](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf#page=2)',
 					'宜蘭海岸的高度：內政部（台灣）。內政部 2025, 2025年版全臺灣20公尺網格數值地形模型DTM資料，以及內政部 2020, 2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料。依[政府資料開放授權條款](https://data.gov.tw/license)第 1 版提供。',
 					'山屋周圍的冰河、湖泊與植被：包含依 [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc) 授權的資訊。',
 					'月球：NASA’s Scientific Visualization Studio，[CGI Moon Kit](https://svs.gsfc.nasa.gov/4720)，使用 LRO 與 LOLA 資料。'

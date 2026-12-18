@@ -3,14 +3,14 @@
 Free exploration starts at the Earth, and every way into it that has no more specific place ends
 there: the first entry of the menu (`src/lib/ui/menu.ts`), the start of the site, and leaving the tour at a
 picture of the Earth that belongs to no topic. At the Earth the visitor switches layers on and off:
-the submarine cables, the satellites of the catalog, the people points of Part 07, and day and
+the submarine cables, the satellites of the catalog, the people points of Part 06, and day and
 night. The visitor can also color the countries by one measure of the Internet Atlas, read the
 profile of one country and compare two. This page explains how the layers work and how to add one.
 
 When the visitor leaves the tour at such a picture, for example with "Explore the Internet" at its
 end, the switches start from what the picture shows (`seen`). The camera stays, and over about a
 second the picture becomes what the switches say: things that no switch stands for, such as the few
-satellites of Part 01 or the places of Part 06, fade.
+satellites of Part 01 or the places of Part 05, fade.
 
 ## How it fits together
 
@@ -92,7 +92,7 @@ Internet use has a slider over the years 1990 to 2024, and starts at the latest 
   of its sources. A missing value stays missing, never 0. The files are written by
   `build_speed_atlas.py`, `build_addresses.py` and `build_atlas_layers.py` in `scripts/part-08/`.
 - A coloring writes the state `divide.atlas` and nothing else, so the drawing is that of the speed
-  scene of Part 08 (`src/lib/engine/actors/divide-atlas.ts`, pack `divide-atlas`).
+  scene of Part 07 (`src/lib/engine/actors/divide-atlas.ts`, pack `divide-atlas`).
 - The countries are the regions of `static/data/divide/atlas/regions.json`, numbered in
   `regions-2048.webp` and `regions-4096.webp`. A click on a country picks it out, and a second one
   compares the two.

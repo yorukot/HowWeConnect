@@ -768,7 +768,7 @@ const places = (k: number, passed: number): Remote => ({
 	links: k,
 	satellites: k
 });
-/** Seconds on the clock of Part 06 between which each of both places keeps its satellite, nearly above it. */
+/** Seconds on the clock of the remote chapter between which each of both places keeps its satellite, nearly above it. */
 const PASS = [1436, 1487] as const;
 /** Both off and on the west coast of North America, seen from over the equator. */
 const farPlaces = (frame: Frame): Pose =>
@@ -951,7 +951,7 @@ export const SPACE: readonly SpaceStep[] = [
 	offline
 ];
 
-/** Section of the panel and packs of every step, for `sequence.ts`. `remote` are packages of Part 06. */
+/** Section of the panel and packs of every step, for `sequence.ts`. `remote` are packages of the remote chapter. */
 export const ABOUT_SPACE: Record<
 	SpaceStepId,
 	{ topic: string; craft?: true; orbiters?: true; cables?: true; remote?: true }

@@ -2,8 +2,8 @@
  * The last three parts of the tour, scene by scene, each scene a file of its own (see
  * `docs/adding-a-sequence.md`):
  *
- * - Part 08, "The digital divide": who is online, how fast, at what price, and who is still offline.
- * - Part 09, "The shape of the Internet": the networks that make it up, and their addresses.
+ * - "The digital divide": who is online, how fast, at what price, and who is still offline.
+ * - "The shape of the Internet": the networks that make it up, and their addresses.
  * - The ending, "The Internet is us".
  *
  * They share one layer of the world, `divide`, and one picture between scenes, `hub`.
@@ -26,9 +26,9 @@ const withPeople = (steps: readonly Step[]): readonly Step[] =>
 		step.packs.includes('divide-humanity') ? step : { ...step, packs: [...step.packs, 'divide-humanity'] }
 	);
 
-/** Part 08: people, online and offline. */
+/** People, online and offline. */
 export const DIVIDE: readonly Step[] = withPeople([...WHO, ...SPEED, ...COST, ...LAST_MILE]);
-/** Part 09: networks and addresses. */
+/** Networks and addresses. */
 export const NETWORKS: readonly Step[] = withPeople([...SHAPE, ...ADDRESSES]);
 /** The end of the tour. */
 export const FINALE: readonly Step[] = withPeople(ENDING);

@@ -1,12 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import sources from '#lib/data/sources.json';
-import mix from '#lib/data/traffic-mix.json';
-import { en } from '#lib/i18n/locales/en/index.ts';
-import { interpolate, Translator } from '#lib/i18n/translator.ts';
-import type { InfoBlock } from '#lib/i18n/types.ts';
-import { apportion } from '#lib/stats/apportion.ts';
-import { infoParams } from '#lib/ui/values.ts';
+import mix from '../../data/processed/traffic-mix.json';
 
 interface RawRow {
 	id: string;
@@ -77,7 +71,7 @@ describe('shares of downloads', () => {
 	});
 	it('names its source and table', () => {
 		for (const key of KEYS) {
-			expect(sources).toHaveProperty(mix.distributions[key].source);
+			expect(mix.distributions[key].source).toBe('sandvine-gipr-2024-traffic-mix');
 			expect(mix.distributions[key].table).toBe(tables.get(RAW[key])!.reference);
 		}
 	});
@@ -120,7 +114,7 @@ describe('owners', () => {
 	});
 });
 
-describe('figures of the story', () => {
+describe('archived traffic mix', () => {
 	it('are the sums of their rows', () => {
 		for (const [id, figure] of Object.entries(mix.figures))
 			expect(
@@ -128,7 +122,7 @@ describe('figures of the story', () => {
 				id
 			).toBeCloseTo(figure.share, 8);
 	});
-	it('read as the text says', () => {
+	it('round to the archived percentages', () => {
 		const shown = Object.fromEntries(
 			Object.entries(mix.figures).map(([id, f]) => [id, f.share.toFixed(f.digits)])
 		);
@@ -147,71 +141,5 @@ describe('figures of the story', () => {
 			'social-mobile': '34',
 			'social-fixed': '17'
 		});
-	});
-});
-
-describe('a hundred drives', () => {
-	const drives = (key: Key) => {
-		const { portions } = apportion(
-			shares(key).map(([id, s]) => ({ id, share: s })),
-			100,
-			{ residual: mix.residual }
-		);
-		return Object.fromEntries(portions.map((p) => [p.id, p.units]));
-	};
-	it.each(KEYS)('%s uses all of them and loses no group', (key) => {
-		const counts = Object.values(drives(key));
-		expect(counts.reduce((a, b) => a + b, 0)).toBe(100);
-		expect(Math.min(...counts)).toBeGreaterThan(0);
-	});
-	it('gives streaming 64 of them', () => {
-		const counts = drives('content-mobile');
-		expect(counts['on-demand-streaming']).toBe(57);
-		expect(counts['live-streaming']).toBe(7);
-	});
-	it('gives Disney+ one, the example in the notes', () => {
-		expect(drives('apps-mobile')['disney-plus']).toBe(1);
-		expect(share('apps-mobile', 'disney-plus').toFixed(1)).toBe('1.6');
-	});
-});
-
-describe('notes', () => {
-	const t = new Translator('en', 'ltr', en);
-	const params = infoParams(t);
-	const blocks = t.info.flatMap((s) => s.blocks as readonly InfoBlock[]);
-	it('have a part for every step', () => {
-		const ids = [...t.info.map((s) => s.id), ...blocks.flatMap((b) => ('h' in b && b.id ? [b.id] : []))];
-		expect(new Set(ids).size).toBe(ids.length);
-		for (const id of ['online', 'online-streaming', 'online-apps', 'online-companies', 'online-networks'])
-			expect(ids).toContain(id);
-	});
-	it('show every row with its volume', () => {
-		const rows = blocks.flatMap((b) =>
-			'table' in b ? b.table.map((r) => r.map((c) => interpolate(c, params))) : []
-		);
-		expect(rows).toContainEqual(['YouTube', '233 MB, 14.8% (printed 21%)']);
-		expect(rows).toContainEqual(['YouTube', '1.9 GB, 13% (printed 16%)']);
-		expect(rows).toContainEqual(['Live streaming', '107 MB, 6.8% (printed 7%)']);
-		expect(rows).toContainEqual(['All other apps', '6.0 GB, 41%']);
-		const text = JSON.stringify(blocks);
-		for (const key of KEYS) {
-			const group = key === 'content-mobile' ? 'content' : mix.distributions[key].network;
-			for (const [id] of shares(key)) {
-				const name = id.replace(/(?:^|-)(\w)/g, (_, c: string) => c.toUpperCase());
-				expect(text, `${key} ${id}`).toContain(`{${group}${name}Volume}, {${group}${name}}`);
-			}
-		}
-	});
-	it('format numbers for the locale', () => {
-		const german = infoParams(new Translator('de', 'ltr', en));
-		expect(german.mobileTotal).toBe('1.575 MB');
-		expect(german.figureTopApps).toBe('38,5 %');
-	});
-	it('cite only sources on record', () => {
-		const cited = [...JSON.stringify(t.info).matchAll(/\]\(source:([a-z0-9-]+)\)/g)].map((m) => m[1]!);
-		expect(cited.length).toBeGreaterThan(10);
-		for (const id of cited) expect(sources, id).toHaveProperty(id);
-		for (const b of blocks)
-			if ('sources' in b) for (const id of b.sources) expect(sources, id).toHaveProperty(id);
 	});
 });

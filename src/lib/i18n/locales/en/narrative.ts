@@ -18,25 +18,6 @@ export const narrative = {
 		'multiply.year': 'That’s the estimated amount of data transferred over the Internet in {year}.',
 		'second.every': 'Every second, the Internet carries',
 		'second.figure': 'nearly [[{value}]] terabytes.',
-		'sample.question': 'But what do we actually use all this data for?',
-		'sample.imagine': 'Imagine {amount} of mobile downloads in {year}.',
-		'sample.unit': 'Each drive now represents {share} of that data.',
-		'streaming.most': 'Nearly two-thirds of those downloads are streaming.',
-		'streaming.share': '[[{share}]]',
-		'streaming.demand': 'Most of it is watched on demand.',
-		'remaining.question': 'And the remaining {amount}?',
-		'remaining.messaging': 'Messaging accounts for just {share}.',
-		'apps.question': 'But which apps generate all this traffic?',
-		'apps.largest': 'Three apps account for more than a third of the downloads in this sample.',
-		'apps.share': '[[{share}]] {part} / {whole} · Sandvine, {year} sample',
-		'companies.same': 'Facebook, Instagram and WhatsApp all belong to Meta.',
-		'companies.largest': 'YouTube, TikTok and three Meta apps account for nearly half of mobile downloads.',
-		'companies.share': '[[{share}]] {part} / {whole} · Sandvine, {year} sample',
-		'networks.home': 'But the mix looks different at home.',
-		'networks.netflix': 'Netflix takes a larger share of fixed broadband downloads.',
-		'networks.social': 'And social media takes a larger share on mobile networks.',
-		'asking.seen': 'We’ve seen what travels across the Internet.',
-		'asking.who': 'But who is actually using it?',
 		'people.imagine': 'Imagine the world as 100 people.',
 		'people.online': '{count} of them use the Internet.',
 		'people.offline': 'The other {rest} stand for about {count} people.',
@@ -170,20 +151,8 @@ export const narrative = {
 			'The stack of hard drives grows on, to more than nine times its height, while the Earth below it shrinks to a small disc. It ends at 9.2 billion drives, 183,908 kilometers from the surface.',
 		second:
 			'A block of 292 hard drives appears beside a person every second. After six seconds, six blocks stand in a row.',
-		sample:
-			'The camera moves to the blocks of hard drives. A hundred drives leave the first block and line up as a square of ten by ten. The blocks fade away.',
-		streaming:
-			'Sixty-four of the hundred drives rise and turn blue. They part into fifty-seven for on-demand streaming and seven for live streaming.',
-		remaining:
-			'The other thirty-six drives part into groups: file delivery, other traffic, games, video calls, web browsing, messaging and voice calls.',
-		apps: 'The drives close up and turn back into plain metal. Then they part again, this time into one group for each app, and the three largest are brought forward.',
-		companies:
-			'The drives for Facebook, Instagram and WhatsApp form one group. The three Meta apps rise alongside YouTube and TikTok. Each of the other apps keeps its own name.',
-		networks:
-			'The hundred drives for mobile networks move to the left. A second hundred, for fixed broadband, takes its place on the right. The same apps are picked out on both sides.',
-		asking: 'Both squares close up and turn back into plain hard drives. The camera comes closer.',
 		people:
-			'The drives fade away. In their place a hundred people arrive, row by row, in ten rows of ten. The last twenty-four turn pale and step back.',
+			'A hundred people arrive, row by row, in ten rows of ten. The last twenty-four turn pale and step back.',
 		connections:
 			'The people leave, and a hundred drives return. They part into sixty-four for personal connections and thirty-six for machines, which rise and turn amber.',
 		quiet:

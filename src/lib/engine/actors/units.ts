@@ -12,8 +12,8 @@ import {
 	Vector3
 } from 'three';
 import { CAPACITY, DYE, type Field, type Hit, pickUnit, UNIT } from '../../stats/field';
-import { FLOOR, fromFloor, inStack, toFloor, touching } from '../../stats/floor';
-import type { Side, UnitGroup } from '../../stats/show';
+import { FLOOR, fromFloor, toFloor } from '../../stats/floor';
+import type { Side, UnitGroup } from '../../stats/plate';
 import { DRIVE_AXES } from '../../world/layout';
 import { DEG, smoothstep } from '../../world/math';
 import { FOV_DEG } from '../../world/pose';
@@ -21,7 +21,6 @@ import type { Model, Part } from '../models';
 import { color } from '../palette';
 import type { View } from '../view';
 import { Pools, shadowOnly } from './pools';
-import { Stacked } from './stacked';
 
 type Detail = 'near' | 'high' | 'medium' | 'low';
 
@@ -81,13 +80,12 @@ const _up = new Vector3(0, 1, 0);
  *
  * All of them are drawn with a few instanced calls. The shapes are reduced versions of the
  * detailed model and wear its own cover texture; the side is the strip that also covers the
- * blocks the drives are taken from. In the shadow map every drive is a plain closed block.
+ * blocks of drives in the traffic estimate. In the shadow map every drive is a plain closed block.
  */
 export class Units {
 	readonly #levels = new Map<Detail, Level>();
 	readonly #caster: InstancedMesh;
 	readonly #pools: Pools;
-	readonly #stacked: Stacked;
 	readonly #dyes: InstancedBufferAttribute[] = [];
 	readonly #materials: Material[] = [];
 	readonly #lit: MeshStandardMaterial[] = [];
@@ -103,15 +101,13 @@ export class Units {
 	 * @param hdd the detailed model, for its materials and for drives seen close up
 	 * @param unit the reduced shapes (models/hdd-unit)
 	 * @param side the strip around one layer of drives (textures/stack-side)
-	 * @param top the covers of a stack as seen from afar (textures/stack-top)
 	 */
 	constructor(
 		readonly scene: Scene,
 		hdd: Model,
 		unit: Model,
 		side: Texture,
-		spec: { triangles: number; shadows: boolean },
-		top: Texture | null = null
+		spec: { triangles: number; shadows: boolean }
 	) {
 		this.#limit = spec.triangles * SHARE;
 		this.#shadows = spec.shadows;
@@ -140,7 +136,6 @@ export class Units {
 
 		this.#caster = shadowOnly(new InstancedMesh(unit.get('unit-caster')![0]!.geometry, small, CAPACITY));
 		this.#pools = new Pools(CAPACITY, UNIT.depth / 2, UNIT.width / 2);
-		this.#stacked = new Stacked(scene, CAPACITY, side, top);
 		scene.add(this.#caster, this.#pools.mesh);
 	}
 
@@ -175,11 +170,9 @@ export class Units {
 	/** @param opacity fades everything into the paper at once */
 	update(view: View, field: Field | null, opacity = 1): void {
 		for (const level of this.#levels.values()) level.count = 0;
-		this.#stacked.begin();
 		let shown = 0;
 		if (field && opacity > 0.01 && view.dist < 400) shown = this.#fill(view, field, opacity);
 		this.#drawn = shown > 0;
-		this.#stacked.end();
 		for (const { meshes, count } of this.#levels.values())
 			for (const mesh of meshes) {
 				mesh.visible = count > 0;
@@ -219,21 +212,18 @@ export class Units {
 			centre.divideScalar(unit);
 			this.#matrix.compose(centre, DRIVE_AXES.quat, this.#scale.setScalar(1 / unit));
 
-			if (inStack(field, i)) this.#stacked.add(this.#matrix, haze, !touching(field, i, 1));
-			else {
-				let detail: Detail = common.find((d) => px >= WORTH[d]) ?? 'low';
-				if (near && px > WORTH.near && spare > near.triangles) {
-					detail = 'near';
-					spare -= near.triangles;
-				}
-				const level = this.#levels.get(detail)!;
-				for (const mesh of level.meshes) mesh.setMatrixAt(level.count, this.#matrix);
-				const geometry = level.meshes[0]!.geometry;
-				const dyes = geometry.getAttribute('aDye') as InstancedBufferAttribute;
-				dyes.setXYZW(level.count, dye[i * DYE]!, dye[i * DYE + 1]!, dye[i * DYE + 2]!, dye[i * DYE + 3]!);
-				(geometry.getAttribute('aHaze') as InstancedBufferAttribute).setX(level.count, haze);
-				level.count++;
+			let detail: Detail = common.find((d) => px >= WORTH[d]) ?? 'low';
+			if (near && px > WORTH.near && spare > near.triangles) {
+				detail = 'near';
+				spare -= near.triangles;
 			}
+			const level = this.#levels.get(detail)!;
+			for (const mesh of level.meshes) mesh.setMatrixAt(level.count, this.#matrix);
+			const geometry = level.meshes[0]!.geometry;
+			const dyes = geometry.getAttribute('aDye') as InstancedBufferAttribute;
+			dyes.setXYZW(level.count, dye[i * DYE]!, dye[i * DYE + 1]!, dye[i * DYE + 2]!, dye[i * DYE + 3]!);
+			(geometry.getAttribute('aHaze') as InstancedBufferAttribute).setX(level.count, haze);
+			level.count++;
 
 			// Drives that fade away take their shadow with them.
 			const solid = 1 - smoothstep(0.66, 0.98, haze);
@@ -275,7 +265,7 @@ export class Units {
 		);
 		out.reach = 0;
 		if (!edge.open) {
-			const first = group.network === 'fixed' ? CAPACITY / 2 : 0;
+			const first = group.plate === 'second' ? CAPACITY / 2 : 0;
 			const k = x ? 0 : 2;
 			const sign = x || z;
 			for (let i = first; i < first + CAPACITY / 2; i++)
@@ -311,7 +301,6 @@ export class Units {
 		this.#caster.removeFromParent();
 		this.#caster.dispose();
 		this.#pools.dispose();
-		this.#stacked.dispose();
 		for (const material of this.#materials) material.dispose();
 	}
 }

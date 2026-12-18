@@ -142,7 +142,7 @@ export async function arrive(page: Page): Promise<void> {
 export const sentences = async (page: Page) =>
 	(await page.locator('.captions .current .on').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim());
 
-/** The names that can be read at the moment, such as "15% YouTube" or "Base station". */
+/** The names that can be read at the moment, such as "4.5% Googlebot" or "Base station". */
 export const names = (page: Page) =>
 	page.evaluate(() => [
 		...[...document.querySelectorAll<HTMLElement>('.tags span')]
@@ -271,14 +271,10 @@ export const isText = (text: string, written: string): boolean =>
 export const lines = (cues: readonly string[]): unknown[] =>
 	cues.map((cue) => expect.stringMatching(new RegExp(`^${pattern(textOf(cue))}$`)));
 
-/** A name beside drives as it is written: "15% YouTube". A group without a name is the figure of its scene. */
-const nameOf = (chapter: string, { id, share, digits, parts }: Told['groups'][number]): string[] => {
+/** A name beside drives as it is written: "4.5% Googlebot". A group without a name is the figure of its scene. */
+const nameOf = ({ id, share, digits }: Told['groups'][number]): string[] => {
 	const ui: Record<string, unknown> = en.ui;
-	const key = chapter === 'online' && parts?.length === 1 ? parts[0] : id;
-	const name =
-		id === 'meta' && parts
-			? `Meta (${parts.length} apps)`
-			: ui[`${chapter === 'users' ? 'users' : 'mix'}.${key}`];
+	const name = ui[`users.${id}`];
 	if (name === undefined) return [];
 	const places = digits ?? (share < 2.95 ? 1 : 0);
 	const style = { style: 'percent', minimumFractionDigits: places, maximumFractionDigits: places } as const;
@@ -305,7 +301,7 @@ export async function telling(page: Page, chapter: string, stops = false): Promi
 			names: [
 				...new Set([
 					...last(marks).map((m) => String(ui[`${chapter}.${m.id}`])),
-					...last(groups).flatMap((g) => nameOf(chapter, g))
+					...last(groups).flatMap(nameOf)
 				])
 			]
 		};
@@ -732,7 +728,7 @@ export const raised = (page: Page) =>
 		const { field, groups } = window.hwc.director.exhibit;
 		return groups
 			.filter((g) => g.units.every((u) => field.at[u * 3 + 1]! > 0.05))
-			.map((g) => `${g.network} ${g.id}`);
+			.map((g) => `${g.plate} ${g.id}`);
 	});
 
 /** A point of the window where the pointer meets a drive of the group and nothing else. */

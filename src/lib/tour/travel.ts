@@ -1,5 +1,5 @@
 /**
- * Fourth part of the tour: how data travels.
+ * How data travels.
  *
  * One shot without a cut, from the globe into a flat, along the cables and through the air
  * to the exchange and back up over the city. A step says when its sentences appear, where
@@ -23,7 +23,7 @@ import { type Web, WEB_STILL } from '../travel/topology';
 import { lerp, saturate, smoothstep, track } from '../world/math';
 import type { Pose } from '../world/pose';
 import type { Layers } from '../world/layers';
-import type { World } from '../world/state';
+import { PAPER, type World } from '../world/state';
 import { type Frame, openingPose } from './frame';
 import {
 	INTERCONNECT_CUES,
@@ -31,7 +31,6 @@ import {
 	type InterconnectMark,
 	interconnectView
 } from './interconnect';
-import { PAPER } from './online';
 import type { StepTiming } from './machine';
 import type { Cue, Mark as StepMark } from './step';
 import { DESCENT_S, descentPose, HANDOVER, MAP_SCENES, type MapMark, type MapSceneId } from './travel-poses';

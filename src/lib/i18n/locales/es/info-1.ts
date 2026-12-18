@@ -13,19 +13,16 @@ export const info1: readonly InfoSection[] = [
 				p: 'Todo ocurre en un mismo espacio y a una misma escala. El disco duro, el Taipei 101, la Tierra y la Luna tienen entre sí sus tamaños y distancias reales. Solo se mueve el punto de vista, salvo que una nota de aquí diga lo contrario.'
 			},
 			{
-				p: 'La segunda parte usa los mismos discos para otra pregunta: ¿qué descarga la gente? Allí ya no miden tamaño. Cada uno de los 100 discos representa el 1 %.'
+				p: 'La segunda parte pregunta quién usa internet. Allí, en casi todas las escenas, una persona, un disco o un bloque representa una parte de otra cosa. Las notas de cada escena dicen de qué.'
 			},
 			{
-				p: 'La tercera parte pregunta quién usa internet. Allí, en casi todas las escenas, una persona, un disco o un bloque representa una parte de otra cosa. Las notas de cada escena dicen de qué.'
+				p: 'La tercera parte sigue una señal desde un apartamento de Taipéi hasta la costa. Pasa por los equipos que transportan los datos. La isla y la ciudad son reales; la calle y las redes, inventadas.'
 			},
 			{
-				p: 'La cuarta parte sigue una señal desde un apartamento de Taipéi hasta la costa. Pasa por los equipos que transportan los datos. La isla y la ciudad son reales; la calle y las redes, inventadas.'
+				p: 'La cuarta parte sigue un cable submarino desde Taiwán hasta las profundidades del mar y luego muestra cuántos cables hay. La quinta busca lugares a los que no llega ningún cable: un avión, un barco, una montaña y la Antártida.'
 			},
 			{
-				p: 'La quinta parte sigue un cable submarino desde Taiwán hasta las profundidades del mar y luego muestra cuántos cables hay. La sexta busca lugares a los que no llega ningún cable: un avión, un barco, una montaña y la Antártida.'
-			},
-			{
-				p: 'La séptima parte mira internet desde el espacio. Muestra los satélites activos de un día, explica por qué las redes necesitan tantos y pone a competir la luz por un cable y por satélites.'
+				p: 'La sexta parte mira internet desde el espacio. Muestra los satélites activos de un día, explica por qué las redes necesitan tantos y pone a competir la luz por un cable y por satélites.'
 			}
 		]
 	},
@@ -93,35 +90,6 @@ export const info1: readonly InfoSection[] = [
 					'geonames',
 					'wikipedia-cable-systems',
 					'wikidata-place-coordinates'
-				]
-			},
-			{ h: 'Qué descarga la gente' },
-			{
-				sources: [
-					'sandvine-gipr-2024-traffic-mix',
-					'applogic-gipr-via-satellite-2026',
-					'ericsson-short-form-video-2025',
-					'arcep-interconnexion-2026',
-					'bipt-mobile-media-share-2026'
-				]
-			},
-			{ h: 'De quién son las apps' },
-			{
-				sources: [
-					'meta-10k-2023',
-					'alphabet-10k-2023',
-					'tiktok-scotus-application-2024',
-					'snap-10k-2022',
-					'netflix-10k-2023',
-					'disney-10k-2023',
-					'telegram-privacy-2024',
-					'x-corp-scotus-2024',
-					'amazon-10k-2023',
-					'microsoft-ar-2023',
-					'tiktok-usds-jv-2026',
-					'xai-x-merger-2025',
-					'xai-joins-spacex-2026',
-					'disney-10k-2026'
 				]
 			},
 			{ h: 'Personas y máquinas conectadas' },
@@ -458,37 +426,6 @@ export const info1: readonly InfoSection[] = [
 					'La cámara se mueve a ritmo constante en potencias de diez. Las distancias en pantalla son reales en todo momento, y la barra de abajo a la derecha indica la escala.',
 					'Mientras un disco se ve grande en pantalla, se usan modelos detallados. Más lejos, una sola forma con textura representa a todos.'
 				]
-			},
-			{ h: 'De dónde vienen las proporciones de descargas' },
-			{
-				p: 'Un solo informe aporta todas las proporciones de la segunda parte: el Global Internet Phenomena Report, publicado en marzo de 2024 por Sandvine, hoy AppLogic Networks. La empresa vende software que reconoce el tráfico en las redes de los operadores. Los datos son de 2023; el informe no dice de qué meses. [Sandvine, 2024](source:sandvine-gipr-2024-traffic-mix).'
-			},
-			{
-				p: 'Existen ediciones más recientes. La de 2025 no tiene proporciones de este tipo, y la completa de 2026 no estaba disponible en abierto cuando lo comprobamos.'
-			},
-			{
-				list: [
-					'A quién se midió: “decenas de millones” de suscriptores de “docenas” de operadores, todos clientes de la empresa. No se dan sus nombres ni sus países.',
-					'Qué se midió: datos por suscriptor y día, promediados entre todos, incluidas las personas que no usan una app determinada.',
-					'Las descargas, que el informe llama downstream, son datos enviados al suscriptor. Las subidas, o upstream, van en sentido contrario. Las proporciones de aquí solo cuentan descargas.',
-					'Las redes fijas son cable, fibra, DSL e inalámbrica fija. Un suscriptor es un hogar con todo lo que se conecta a su wifi.',
-					'Las redes móviles son 3G, 4G y 5G. Un suscriptor es un usuario de teléfono.'
-				]
-			},
-			{ h: 'Cómo se clasifica el tráfico' },
-			{
-				list: [
-					'Por contenido: qué son los datos, como streaming bajo demanda o una videollamada. El informe tiene once grupos. Los nombra, pero no los define.',
-					'Por aplicación: a qué app o servicio pertenecen los datos. El software reconoce las apps por patrones en su tráfico. El informe dice que clasifica más del 95 % de todo el tráfico.',
-					'Por categoría de aplicación: apps enteras en 14 grupos, como redes sociales o video.',
-					'Por empresa: un paso nuestro. Sumamos las apps listadas de cada propietario.'
-				]
-			},
-			{
-				p: 'Son formas distintas de clasificar los mismos datos. El informe no dice cuánto de cada tipo de contenido pasó por cada app. Por eso los discos pierden sus colores antes de clasificarse de otra manera.'
-			},
-			{
-				p: 'Una proporción de descargas cuenta bytes. No es una proporción de personas, de tiempo ni de solicitudes. Un minuto de video mueve muchos más datos que un minuto de mensajes de texto, así que una proporción pequeña no significa poco uso.'
 			}
 		]
 	},
@@ -541,30 +478,6 @@ export const info1: readonly InfoSection[] = [
 			},
 			{
 				p: 'Cada bloque de la escena contiene 292 discos, es decir, un segundo de tráfico redondeado hacia arriba a discos enteros. El contador es este promedio multiplicado por tu propio reloj. No mide el tráfico en vivo.'
-			},
-			{ h: 'Proporciones de descargas', id: 'shares' },
-			{
-				p: 'Una proporción es el volumen publicado dividido entre todas las descargas de la misma red, ambos por suscriptor y día. Para las redes móviles sumamos los 14 grupos de la tabla 3, porque el total impreso, 1,6 GB, es demasiado aproximado. Para las redes fijas usamos el total impreso de la tabla 2.'
-			},
-			{
-				table: [
-					[
-						'Streaming, móvil',
-						'({contentOnDemandStreamingVolume} + {contentLiveStreamingVolume}) ÷ {mobileTotal} = {figureStreaming}'
-					],
-					['Mensajería, móvil', '{contentMessagingVolume} ÷ {mobileTotal} = {figureMessaging}'],
-					['Las tres apps mayores, móvil', '{figureTopAppsVolume} ÷ {mobileTotal} = {figureTopApps}'],
-					[
-						'Cinco apps de la lista, móvil',
-						'{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'
-					],
-					['{nameNetflix}, móvil', '{mobileNetflixVolume} ÷ {mobileTotal} = {figureNetflixMobile}'],
-					['{nameNetflix}, fija', '{fixedNetflixVolume} ÷ {fixedTotal} = {figureNetflixFixed}'],
-					['Todo lo demás', 'todas las descargas − las filas listadas']
-				]
-			},
-			{
-				p: 'Las sumas se hacen antes de redondear, así que pueden diferir en la última cifra de una suma de las proporciones redondeadas.'
 			},
 			{ h: 'Personas y máquinas', id: 'user-shares' },
 			{

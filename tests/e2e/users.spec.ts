@@ -67,7 +67,7 @@ const printed = (table: string, ...ids: string[]) => {
 	return `${sum.toFixed(digits)}%`;
 };
 
-test('tells the third part forwards and backwards, and ends with the next question', async ({ page }) => {
+test('tells the second part forwards and backwards, and ends with the next question', async ({ page }) => {
 	test.slow();
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
@@ -157,20 +157,38 @@ test('survives impatient visitors and ends where it was sent', async ({ page }) 
 	expect(await page.evaluate(() => window.hwc.director.exhibit.opacity)).toBe(1);
 });
 
+test('old links to the retired chapter open the crowd', async ({ page }) => {
+	await open(page, '/?inspect&step=apps#step-apps');
+	await expect.poll(() => current(page)).toBe('people');
+	await arrive(page);
+	await expect.poll(() => sentences(page)).toEqual(lines((await toldAt(page, CHAPTER, 'people')).cues));
+});
+
+test('the last traffic picture leads directly to the people, in both directions', async ({ page }) => {
+	test.slow();
+	await open(page);
+	await goTo(page, 'second');
+	await arrive(page);
+	await page.getByTestId('next').click();
+	await expect.poll(() => current(page)).toBe('people');
+	await says(page, await toldAt(page, CHAPTER, 'people'));
+	expect(await state(page)).toMatchObject({ counter: false });
+	await previousStep(page);
+	await expect.poll(() => current(page)).toBe('second');
+	await arrive(page);
+	await whole(page);
+});
+
 test('one can jump between the parts while groups have their names', async ({ page }) => {
 	test.slow();
 	await open(page);
-	await goTo(page, 'apps');
-	await arrive(page);
-	await expect.poll(() => names(page)).toContain('15% YouTube');
-	await part(page, 'Who is using it').click();
-	await says(page, await toldAt(page, CHAPTER, 'people'));
 	await goTo(page, 'crawlers');
 	await arrive(page);
 	await expect.poll(() => names(page)).toContain('18% Search');
-	await part(page, 'What we do online').click();
-	await expect.poll(() => current(page)).toBe('sample');
-	await arrive(page);
+	await part(page, 'How much is a zettabyte').click();
+	await expect.poll(() => current(page)).toBe('traffic');
+	await part(page, 'Who is using it').click();
+	await says(page, await toldAt(page, CHAPTER, 'people'));
 	await whole(page);
 });
 
@@ -274,7 +292,7 @@ test('shows the published figures of every table', async ({ page }) => {
 	await settled(page);
 	await row(page, group('bots')).getByRole('button').click();
 	await settled(page);
-	expect(await raised(page)).toEqual(['mobile bots', 'fixed bots']);
+	expect(await raised(page)).toEqual(['first bots', 'second bots']);
 
 	await choice(page, tab('crawlers')).click();
 	expect(await read(page)).toEqual([
@@ -305,11 +323,11 @@ test('groups are chosen with the pointer, people and blocks are not', async ({ p
 	await page.mouse.click(at.x, at.y);
 	await expect(row(page, group('search')).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
 	await settled(page);
-	expect(await raised(page)).toEqual(['mobile search']);
+	expect(await raised(page)).toEqual(['first search']);
 
 	await choice(page, tab('regroup')).click();
 	await settled(page);
-	expect(await raised(page)).toEqual(['mobile search']);
+	expect(await raised(page)).toEqual(['first search']);
 	await choice(page, tab('inspect')).click();
 	await settled(page);
 	expect(await page.evaluate(() => window.hwc.director.pose.dist)).toBeLessThan(1);
@@ -321,16 +339,12 @@ test('groups are chosen with the pointer, people and blocks are not', async ({ p
 	expect(await drives(page)).toEqual(before);
 });
 
-test('the tables of both parts follow each other in any order', async ({ page }) => {
+test('the tables follow each other in any order', async ({ page }) => {
 	test.slow();
 	const errors: string[] = [];
 	page.on('pageerror', (e) => errors.push(e.message));
 	page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-	await visit(page, 'What we do online');
-	await choice(page, tab('apps')).click();
-	await settled(page);
-	await expect.poll(() => names(page)).toContain('15% YouTube');
-	await go(page, PLACE);
+	await visit(page, PLACE);
 	await expect(choice(page, tab('people'))).toHaveAttribute('aria-pressed', 'true');
 	await settled(page);
 	expect(await names(page)).toEqual([]);
@@ -339,9 +353,9 @@ test('the tables of both parts follow each other in any order', async ({ page })
 	await settled(page);
 	await expect.poll(() => names(page)).toContain('4.5% Googlebot');
 	const pages = await picture(page);
-	await go(page, 'What we do online');
+	await choice(page, tab('crawlers')).click();
 	await settled(page);
-	await expect.poll(() => names(page)).toContain('57% On-demand streaming');
+	await expect.poll(() => names(page)).toContain('18% Search');
 
 	// Without waiting for anything to finish.
 	await go(page, PLACE);
@@ -387,10 +401,10 @@ for (const [id, pressed] of [
 		expect(await picture(page)).toEqual(before);
 	});
 
-test('the tour can be left in the middle of any step of both parts', async ({ page }) => {
+test('the tour can be left in the middle of any step of this part', async ({ page }) => {
 	test.slow();
 	await open(page);
-	const steps = [...(await idsOf(page, 'online')), ...(await idsOf(page, CHAPTER))];
+	const steps = await idsOf(page, CHAPTER);
 	const found: Record<string, unknown> = {};
 	for (const id of steps)
 		for (const part of [0.25, 0.6]) {
@@ -430,7 +444,7 @@ test('can be entered and left again and again without leaving anything behind', 
 	await open(page);
 	const rounds: Record<string, number>[] = [];
 	for (let round = 0; round < 4; round++) {
-		await goTo(page, 'asking');
+		await goTo(page, 'second');
 		await arrive(page);
 		await holdings(page);
 		for (const id of ['people', 'quiet', 'crawlers']) {
@@ -514,7 +528,7 @@ test.describe('on a phone', () => {
 		await page.touchscreen.tap(at.x, at.y);
 		await expect(row(page, group('machines')).getByRole('button')).toHaveAttribute('aria-pressed', 'true');
 		await settled(page);
-		expect(await raised(page)).toEqual(['mobile machines']);
+		expect(await raised(page)).toEqual(['first machines']);
 		const again = await spot(page, 'machines');
 		await page.touchscreen.tap(again.x, again.y);
 		expect(await chosen(page)).toEqual([]);

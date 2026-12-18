@@ -126,7 +126,10 @@ test.describe('prerendered pages as seen by crawlers', () => {
 						links.map((a) => [a.getAttribute('hreflang'), (a as HTMLAnchorElement).pathname])
 					)
 				).toEqual(LOCALES.map(({ code }) => [code, '/' + path(code, guide)]));
-				await expect(article.locator('#contents a[href^="#chapter-"]')).toHaveCount(10);
+				const chaptersInOrder = article.locator('#contents a[href^="#chapter-"]');
+				await expect(chaptersInOrder).toHaveCount(9);
+				await expect(chaptersInOrder.nth(1)).toHaveAttribute('href', '#chapter-users');
+				await expect(article.locator('#chapter-online, #online, #step-apps, #step-companies')).toHaveCount(0);
 				await expect(article.locator('#divide-atlas')).toHaveText(
 					info!.find((s) => s.id === 'divide-atlas')!.title
 				);
@@ -150,7 +153,7 @@ test.describe('prerendered pages as seen by crawlers', () => {
 								.map((a) => a.href)
 						)
 					).toEqual([]);
-					await expect(page.locator('main .chapter a[href*="?step="]')).toHaveCount(10);
+					await expect(page.locator('main .chapter a[href*="?step="]')).toHaveCount(9);
 					await expect(page.locator('main #sources')).toBeVisible();
 					await expect(page.locator('canvas, link[rel=modulepreload]')).toHaveCount(0);
 					const chapters = await article
@@ -225,7 +228,7 @@ test('switching languages updates the whole head and keeps query parameters out 
 	await page.getByTestId('menu').click();
 	await page.getByTestId('menu-panel').getByRole('link', { name: '閱讀圖文版' }).click();
 	await expect(page).toHaveURL(/\/zh-Hant\/guide\/$/);
-	await expect(page.locator('main .chapter')).toHaveCount(10);
+	await expect(page.locator('main .chapter')).toHaveCount(9);
 });
 
 test('an English chapter chosen in the guide takes priority over a previous language', async ({ page }) => {

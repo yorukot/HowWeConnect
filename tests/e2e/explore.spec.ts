@@ -195,19 +195,16 @@ interface Table {
 const load = (name: string) =>
 	JSON.parse(readFileSync(new URL(`../../src/lib/data/${name}.json`, import.meta.url), 'utf8')) as {
 		distributions: Record<string, Table>;
-		owners?: Record<string, string>;
-		residual?: string;
 	};
-const mix = load('traffic-mix');
 const usage = load('users');
 
 /** A table as it has to be printed: the name of each group and its share in every column. */
 type Printed = Record<string, string[]>;
-const columns = (prefix: 'mix' | 'users', ...tables: Table[]): Printed => {
+const columns = (...tables: Table[]): Printed => {
 	const ids = [...new Set(tables.flatMap(({ shares }) => shares.map(([id]) => id)))];
 	return Object.fromEntries(
 		ids.map((id) => [
-			word(`${prefix}.${id}`),
+			word(`users.${id}`),
 			tables.map(({ shares, digits }) => {
 				const share = shares.find(([other]) => other === id)?.[1];
 				return share === undefined ? '–' : `${share.toFixed(digits)}%`;
@@ -221,133 +218,118 @@ const grouped = ({ shares, digits }: Table, to: (id: string) => string): Table =
 	for (const [id, share] of shares) sums.set(to(id), (sums.get(to(id)) ?? 0) + share);
 	return { shares: [...sums], digits };
 };
-const online = (id: string) => mix.distributions[id]!;
-/** Between apps and companies the rest has a name of its own. */
-const apps = (id: string) =>
-	grouped(online(id), (group) => (group === mix.residual ? `${group}-apps` : group));
 const users = (id: string) => usage.distributions[id]!;
 const bots = (id: string) => (id === 'people' ? id : 'bots');
 
 /** What the data files say about each table that a step can leave behind. */
 const TABLES: Record<string, () => Printed> = {
-	'content mobile': () => columns('mix', online('content-mobile')),
-	'apps mobile': () => columns('mix', apps('apps-mobile')),
-	'apps both': () => columns('mix', apps('apps-mobile'), apps('apps-fixed')),
-	'owners mobile': () =>
-		columns(
-			'mix',
-			grouped(apps('apps-mobile'), (id) => mix.owners![id] ?? id)
-		),
-	people: () => columns('users', users('people-online')),
-	connections: () => columns('users', users('mobile-connections')),
-	sims: () => columns('users', users('belgium-sims')),
-	data: () => columns('users', users('belgium-data')),
-	pages: () => columns('users', users('page-requests')),
-	files: () => columns('users', grouped(users('all-requests'), bots)),
-	both: () => columns('users', grouped(users('page-requests'), bots), grouped(users('all-requests'), bots)),
-	crawlers: () => columns('users', users('crawler-purpose'))
+	people: () => columns(users('people-online')),
+	connections: () => columns(users('mobile-connections')),
+	sims: () => columns(users('belgium-sims')),
+	data: () => columns(users('belgium-data')),
+	pages: () => columns(users('page-requests')),
+	files: () => columns(grouped(users('all-requests'), bots)),
+	both: () => columns(grouped(users('page-requests'), bots), grouped(users('all-requests'), bots)),
+	crawlers: () => columns(users('crawler-purpose'))
 };
 
-for (const chapter of ['online', 'users'] as const)
-	test(`whoever leaves a step of "${word(`chapter.${chapter}`)}" finds the numbers of the data files`, async ({
-		page
-	}) => {
-		test.setTimeout(1_200_000);
-		await open(page);
-		const left = new Set<string>();
-		for (const id of await idsOf(page, chapter))
-			for (const share of [0.15, 0.5, 1]) {
-				await goTo(page, id);
-				// Leaving before the drives are to be seen is the subject of the next tests.
-				await page.waitForFunction(
-					() => !window.hwc.director.step!.scene || window.hwc.director.exhibit.opacity > 0.5,
-					null,
-					{ timeout: 120_000, polling: 50 }
-				);
-				if (share === 1) await arrive(page);
-				else await hold(page, (await page.evaluate(() => window.hwc.director.step!.duration)) * share);
-				await page.keyboard.press('Escape');
-				const message = `${id} at ${share * 100} %`;
-				expect(await state(page), message).toMatchObject({ mode: 'explore' });
-				const now = await look(page);
-				if (!now) {
-					// The drives are gone, and so there is nothing that could be divided.
-					await expect(tables(page), message).toHaveCount(0);
-					continue;
-				}
-				await settled(page);
-				const on = tables(page).locator('.choice [aria-pressed=true]');
-				if (now.by === 'plain') {
-					// Closed drives stand for no table: nothing is listed, and nothing is chosen yet.
-					await expect(on, message).toHaveCount(0);
-					await expect(tables(page).getByRole('table'), message).toHaveCount(0);
-					await expect(tables(page), message).not.toContainText('%');
-					expect(await tables(page).locator('.choice button').count(), message).toBeGreaterThan(1);
-					expect(await names(page), message).toEqual([]);
-					continue;
-				}
-				const table = 'network' in now ? `${now.by} ${now.network}` : now.by;
-				left.add(table);
-				await expect(on.first(), message).toBeVisible();
-				const rows = await read(page);
-				const wanted = TABLES[table]!();
-				expect(Object.fromEntries(rows.map(([name, ...shares]) => [name!, shares])), message).toEqual(wanted);
-				expect(rows, `${message}: every group once`).toHaveLength(Object.keys(wanted).length);
-				// What stands beside the drives is the same number, only rounded.
-				const strange = async () =>
-					(await names(page)).filter((label) => {
-						const [, shown, name] = /^([\d.]+)% (.+)$/.exec(label) ?? [];
-						if (!name) return false;
-						return !wanted[name]?.some((v) => Math.abs(parseFloat(v) - Number(shown)) <= 0.5001);
-					});
-				// The names of the tour give way to those of the table with the next picture.
-				await expect.poll(strange, { message: `${message}: names that are not in the table` }).toEqual([]);
+const chapter = 'users';
+test(`whoever leaves a step of "${word(`chapter.${chapter}`)}" finds the numbers of the data files`, async ({
+	page
+}) => {
+	test.setTimeout(1_200_000);
+	await open(page);
+	const left = new Set<string>();
+	for (const id of await idsOf(page, chapter))
+		for (const share of [0.15, 0.5, 1]) {
+			await goTo(page, id);
+			// Leaving before the drives are to be seen is the subject of the next tests.
+			await page.waitForFunction(
+				() => !window.hwc.director.step!.scene || window.hwc.director.exhibit.opacity > 0.5,
+				null,
+				{ timeout: 120_000, polling: 50 }
+			);
+			if (share === 1) await arrive(page);
+			else await hold(page, (await page.evaluate(() => window.hwc.director.step!.duration)) * share);
+			await page.keyboard.press('Escape');
+			const message = `${id} at ${share * 100} %`;
+			expect(await state(page), message).toMatchObject({ mode: 'explore' });
+			const now = await look(page);
+			if (!now) {
+				// The drives are gone, and so there is nothing that could be divided.
+				await expect(tables(page), message).toHaveCount(0);
+				continue;
 			}
-		expect(left.size, 'tables that were compared').toBeGreaterThan(2);
-		await whole(page);
-	});
+			await settled(page);
+			const on = tables(page).locator('.choice [aria-pressed=true]');
+			if (now.by === 'plain') {
+				// Closed drives stand for no table: nothing is listed, and nothing is chosen yet.
+				await expect(on, message).toHaveCount(0);
+				await expect(tables(page).getByRole('table'), message).toHaveCount(0);
+				await expect(tables(page), message).not.toContainText('%');
+				expect(await tables(page).locator('.choice button').count(), message).toBeGreaterThan(1);
+				expect(await names(page), message).toEqual([]);
+				continue;
+			}
+			const table = now.by;
+			left.add(table);
+			await expect(on.first(), message).toBeVisible();
+			const rows = await read(page);
+			const wanted = TABLES[table]!();
+			expect(Object.fromEntries(rows.map(([name, ...shares]) => [name!, shares])), message).toEqual(wanted);
+			expect(rows, `${message}: every group once`).toHaveLength(Object.keys(wanted).length);
+			// What stands beside the drives is the same number, only rounded.
+			const strange = async () =>
+				(await names(page)).filter((label) => {
+					const [, shown, name] = /^([\d.]+)% (.+)$/.exec(label) ?? [];
+					if (!name) return false;
+					return !wanted[name]?.some((v) => Math.abs(parseFloat(v) - Number(shown)) <= 0.5001);
+				});
+			// The names of the tour give way to those of the table with the next picture.
+			await expect.poll(strange, { message: `${message}: names that are not in the table` }).toEqual([]);
+		}
+	expect(left.size, 'tables that were compared').toBeGreaterThan(2);
+	await whole(page);
+});
 
 // The first step of "Who is using it?" shows people, not drives: the drives come with the step after it.
-for (const { chapter, onward, other, name } of [
-	{ chapter: 'online', onward: false, other: 'table.apps', name: '15% YouTube' },
-	{ chapter: 'users', onward: true, other: 'table.crawlers', name: '80% Training AI models' }
-] as const)
-	test(`leaving "${word(`chapter.${chapter}`)}" while it still loads does not lose the drives`, async ({
-		page
-	}) => {
-		test.slow();
-		// The models stay on their way until the visitor has left.
-		let release = () => {};
-		const released = new Promise<void>((done) => (release = done));
-		await page.route(/\/models\//, async (route) => {
-			await released;
-			await route.continue();
-		});
-		await open(page);
-		await page.getByTestId('start').click();
-		await part(page, word(`chapter.${chapter}`)).click();
-		await expect.poll(async () => (await state(page)).waiting).toBe(true);
-		if (onward) await nextStep(page, () => page.keyboard.press('ArrowRight'), false);
-		await page.keyboard.press('Escape');
-		expect(await state(page)).toMatchObject({ mode: 'explore', subject: 'plates' });
-		await expect(tables(page)).toBeVisible();
-		release();
-
-		const there = () =>
-			page.evaluate(() => {
-				const { opacity, field } = window.hwc.director.exhibit;
-				return { opacity, some: field.present.some((v) => v > 0.5) };
-			});
-		await expect.poll(there, { timeout: 60_000 }).toEqual({ opacity: 1, some: true });
-		await settled(page);
-		expect(await inked(page), 'share of the picture that is not paper').toBeGreaterThan(0.02);
-
-		await choice(page, word(other)).click();
-		await settled(page);
-		expect(await there()).toEqual({ opacity: 1, some: true });
-		await expect(choice(page, word(other))).toHaveAttribute('aria-pressed', 'true');
-		await expect.poll(() => names(page)).toContain(name);
+const other = 'table.crawlers';
+test(`leaving "${word(`chapter.${chapter}`)}" while it still loads does not lose the drives`, async ({
+	page
+}) => {
+	test.slow();
+	// The models stay on their way until the visitor has left.
+	let release = () => {};
+	const released = new Promise<void>((done) => (release = done));
+	await page.route(/\/models\//, async (route) => {
+		await released;
+		await route.continue();
 	});
+	await open(page);
+	await page.getByTestId('start').click();
+	await part(page, word(`chapter.${chapter}`)).click();
+	await expect.poll(async () => (await state(page)).waiting).toBe(true);
+	await nextStep(page, () => page.keyboard.press('ArrowRight'), false);
+	await page.keyboard.press('Escape');
+	expect(await state(page)).toMatchObject({ mode: 'explore', subject: 'plates' });
+	await expect(tables(page)).toBeVisible();
+	release();
+
+	const there = () =>
+		page.evaluate(() => {
+			const { opacity, field } = window.hwc.director.exhibit;
+			return { opacity, some: field.present.some((v) => v > 0.5) };
+		});
+	await expect.poll(there, { timeout: 60_000 }).toEqual({ opacity: 1, some: true });
+	await settled(page);
+	expect(await inked(page), 'share of the picture that is not paper').toBeGreaterThan(0.02);
+
+	await choice(page, word(other)).click();
+	await settled(page);
+	expect(await there()).toEqual({ opacity: 1, some: true });
+	await expect(choice(page, word(other))).toHaveAttribute('aria-pressed', 'true');
+	await expect.poll(() => names(page)).toContain('80% Training AI models');
+});
 
 // ── The keyboard goes on where it was ────────────────────────────────────────
 
@@ -473,33 +455,32 @@ for (const [width, height] of [
 			test.slow();
 			await open(page);
 			const moved: string[] = [];
-			for (const topic of ['plates', 'users']) {
-				await go(page, word(`explore.${topic}`));
+			const topic = 'users';
+			await go(page, word(`explore.${topic}`));
+			await settled(page);
+			const groups = tables(page).locator('.choice');
+			/** The names in one row of tables, and where each of them stands. */
+			const row = (n: number) =>
+				groups.nth(n).evaluate((e) =>
+					[...e.querySelectorAll('button')].map((b) => {
+						const { left, top } = b.getBoundingClientRect();
+						return [b.innerText, `${left.toFixed()}, ${top.toFixed()}`] as const;
+					})
+				);
+			const first = (await row(0)).map(([name]) => name);
+			expect(first.length).toBeGreaterThan(1);
+			for (const family of first) {
+				const before = await row(0);
+				await groups.nth(0).getByRole('button', { name: family, exact: true }).click();
 				await settled(page);
-				const groups = tables(page).locator('.choice');
-				/** The names in one row of tables, and where each of them stands. */
-				const row = (n: number) =>
-					groups.nth(n).evaluate((e) =>
-						[...e.querySelectorAll('button')].map((b) => {
-							const { left, top } = b.getBoundingClientRect();
-							return [b.innerText, `${left.toFixed()}, ${top.toFixed()}`] as const;
-						})
-					);
-				const first = (await row(0)).map(([name]) => name);
-				expect(first.length).toBeGreaterThan(1);
-				for (const family of first) {
-					const before = await row(0);
-					await groups.nth(0).getByRole('button', { name: family, exact: true }).click();
+				if (JSON.stringify(await row(0)) !== JSON.stringify(before)) moved.push(`${topic}: ${family}`);
+				if ((await groups.count()) < 2) continue;
+				for (const [name] of await row(1)) {
+					const rows = [await row(0), await row(1)];
+					await groups.nth(1).getByRole('button', { name, exact: true }).click();
 					await settled(page);
-					if (JSON.stringify(await row(0)) !== JSON.stringify(before)) moved.push(`${topic}: ${family}`);
-					if ((await groups.count()) < 2) continue;
-					for (const [name] of await row(1)) {
-						const rows = [await row(0), await row(1)];
-						await groups.nth(1).getByRole('button', { name, exact: true }).click();
-						await settled(page);
-						if (JSON.stringify([await row(0), await row(1)]) !== JSON.stringify(rows))
-							moved.push(`${topic}: ${family}, ${name}`);
-					}
+					if (JSON.stringify([await row(0), await row(1)]) !== JSON.stringify(rows))
+						moved.push(`${topic}: ${family}, ${name}`);
 				}
 			}
 			expect(moved).toEqual([]);

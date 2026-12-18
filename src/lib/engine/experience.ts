@@ -24,7 +24,7 @@ import type { UnitGroup } from '../stats/plate';
 import type { UiKey } from '../i18n/types';
 import type { Measures } from '../tour/figures';
 import type { Flat, Side, Where } from '../tour/step';
-import { canPick, isUsers, type Look } from '../tour/looks';
+import { canPick, type Look } from '../tour/looks';
 import { around, type Box } from '../ui/labels';
 import { type Anchor, makeAnchor } from './actors/units';
 import { AdaptiveQuality, initialTier, type QualitySetting, type Tier } from './quality';
@@ -312,13 +312,11 @@ export class Experience {
 				? ['site']
 				: place === 'system'
 					? ['moon']
-					: place === 'plates'
-						? ['site', 'units']
-						: place === 'users'
-							? ['site', 'units', 'users']
-							: isTopic(place)
-								? firstView(place).packs
-								: []
+					: place === 'users'
+						? ['site', 'units', 'users']
+						: isTopic(place)
+							? firstView(place).packs
+							: []
 		);
 		this.#command(() => {
 			this.#choose(-1);
@@ -431,7 +429,7 @@ export class Experience {
 
 	/** Shows one of the tables of the hundred drives. */
 	look = (look: Look) => {
-		this.#want(isUsers(look) ? ['site', 'units', 'users'] : ['site', 'units']);
+		this.#want(['site', 'units', 'users']);
 		this.#command(() => {
 			this.#choose(-1);
 			this.director.look(look);
@@ -850,8 +848,8 @@ export class Experience {
 	#counterShown(mode: 'explore' | 'tour', index: number, time: number): boolean {
 		if (mode === 'tour') {
 			const id = SEQUENCE[index]?.id;
-			// It stays for a moment while the next part begins, then withdraws.
-			const here = (id === 'second' && time >= COUNTER_AT) || (id === 'sample' && time < 1.2);
+			// The live counter leaves with the traffic blocks.
+			const here = id === 'second' && time >= COUNTER_AT;
 			if (here) this.#counterKnown = true;
 			return here;
 		}

@@ -13,13 +13,11 @@ import {
 } from '../physics/facts';
 import cables from '../data/cable-facts.json';
 import facts from '../data/facts.json';
-import mix from '../data/traffic-mix.json';
 import ocean from '../data/ocean.json';
 import remote from '../data/remote.json';
 import space from '../data/space.json';
 import journey from '../data/travel.json';
 import usage from '../data/users.json';
-import { MIX, STREAMING, together } from '../tour/mix';
 import { users } from '../tour/users';
 import { PAIR_DESIGN } from '../ocean/capacity';
 import { LONGEST_MORE_KM, TOTAL, TOTAL_LOOPS } from '../ocean/lengths';
@@ -62,31 +60,6 @@ export function cueParams(t: Translator, key: CueKey): { params: Params; count?:
 			return { params: { value: annual } };
 		case 'second.figure':
 			return { params: { value: f.number(Math.ceil(DRIVES_PER_SECOND)) } };
-		case 'sample.imagine':
-			return { params: { amount: f.unit(100, 'gigabyte'), year: f.year(mix.period) } };
-		case 'sample.unit':
-			return { params: { share: f.percent(0.01) } };
-		case 'streaming.share':
-			return { params: { share: f.percent(together(MIX.content, STREAMING)) } };
-		case 'remaining.question':
-			return {
-				params: { amount: f.unit(100 - Math.round(100 * together(MIX.content, STREAMING)), 'gigabyte') }
-			};
-		case 'remaining.messaging':
-			return { params: { share: f.percent(together(MIX.content, ['messaging'])) } };
-		case 'apps.share':
-		case 'companies.share': {
-			const figure = mix.figures[key === 'apps.share' ? 'top-apps' : 'top-companies'];
-			const { total } = mix.distributions['apps-mobile'];
-			return {
-				params: {
-					share: f.percent(figure.share / 100),
-					part: f.unit(figure.volume.value, figure.volume.unit, 'short', figure.volume.digits),
-					whole: f.unit(total.value, total.unit, 'short', total.digits),
-					year: f.year(mix.period)
-				}
-			};
-		}
 		case 'people.online':
 			return { params: { count: f.number(users().online) } };
 		case 'people.offline':
@@ -197,44 +170,7 @@ export const nameParams = (t: Translator): Params => ({
 	}
 });
 
-interface Volume {
-	value: number;
-	unit: string;
-	digits: number;
-	printedShare?: string | null;
-}
-
-/** "disney-plus" as part of a placeholder: "DisneyPlus". */
 const pascal = (id: string) => id.replace(/(?:^|-)(\w)/g, (_, first: string) => first.toUpperCase());
-
-/**
- * Names, volumes and shares of the traffic tables. Every row of a table has three values,
- * such as {mobileYoutube}, {mobileYoutubeVolume} and {mobileYoutubePrinted}; figures that
- * the story states have two, such as {figureTopApps} and {figureTopAppsVolume}.
- */
-function mixParams({ format: f }: Translator): Params {
-	const volume = (v: Volume) => f.unit(v.value, v.unit, 'short', v.digits);
-	const params: Params = {};
-	for (const [id, name] of Object.entries(mix.names)) params[`name${pascal(id)}`] = name;
-	for (const table of Object.values(mix.distributions)) {
-		const group = table.dimension === 'content' ? 'content' : table.network;
-		const volumes: Record<string, Volume> = table.volumes;
-		params[`${group}Total`] = volume(table.total);
-		for (const [id, share] of table.shares as [string, number][]) {
-			const key = group + pascal(id);
-			const { printedShare } = volumes[id]!;
-			params[key] = f.percent(share / 100, table.digits);
-			params[`${key}Rounded`] = f.percent(share / 100);
-			params[`${key}Volume`] = volume(volumes[id]!);
-			if (printedShare) params[`${key}Printed`] = f.percent(Number(printedShare) / 100);
-		}
-	}
-	for (const [id, figure] of Object.entries(mix.figures)) {
-		params[`figure${pascal(id)}`] = f.percent(figure.share / 100, figure.digits);
-		params[`figure${pascal(id)}Volume`] = volume(figure.volume);
-	}
-	return params;
-}
 
 interface Amount {
 	value: number;
@@ -362,7 +298,6 @@ export function infoParams(t: Translator): Params {
 	const km = (metres: number) => f.unit(metres / 1000, 'kilometer');
 	const zb = (value: number) => `${f.decimal(value, 1)} ZB`;
 	return {
-		...mixParams(t),
 		...usersParams(t),
 		...figureParams('travel', journey.figures, t),
 		...cableParams(t),

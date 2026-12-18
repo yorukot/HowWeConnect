@@ -10,20 +10,14 @@ import { dye, PLAIN } from './dyes';
 import { CAPACITY, copyField, DYE, type Field, makeField, PITCH } from './field';
 import { type Branch, branch, type Partition, piecesOf, pull } from './partition';
 
-/** Groups that are looked at together, such as the applications of one kind. */
-export interface Bundle {
-	readonly id: string;
-	readonly members: readonly string[];
-}
-
-/** Which of the two plates is meant; the first is the one for mobile networks. */
-export type Network = 'mobile' | 'fixed';
+/** In the side-by-side comparison the second plate represents requests for all files. */
+export type PlateId = 'first' | 'second';
 export type Side = 'left' | 'right' | 'far' | 'near';
 
 /** A set of units with a name; names are ids that the locale files translate. */
 export interface UnitGroup {
 	readonly id: string;
-	readonly network: Network;
+	readonly plate: PlateId;
 	readonly units: readonly number[];
 	/** Published share, or the sum of published shares, in percent. */
 	readonly share: number;
@@ -88,12 +82,12 @@ export class Plate {
 	constructor(
 		readonly partition: Partition,
 		readonly counts: Apportionment,
-		readonly network: Network,
+		readonly plate: PlateId,
 		readonly residual?: string,
 		readonly aisle?: Side,
 		readonly digits?: number
 	) {
-		this.first = network === 'fixed' ? SIZE : 0;
+		this.first = plate === 'second' ? SIZE : 0;
 	}
 
 	/** @param parts ids of the groups it is made of, if it is a sum */
@@ -104,7 +98,7 @@ export class Plate {
 		const share = (of: string) => this.counts.portions.find((p) => p.id === of)?.share ?? 0;
 		return {
 			id,
-			network: this.network,
+			plate: this.plate,
 			units: cells.map((c) => this.first + c),
 			edge: { ...edge, units: edge.cells.map((c) => this.first + c) },
 			share: Math.round(ids.reduce((sum, p) => sum + share(p), 0) * 1e6) / 1e6,

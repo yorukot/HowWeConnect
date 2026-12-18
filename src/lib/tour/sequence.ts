@@ -6,7 +6,6 @@
 import type { Pack } from '../engine/stage';
 import { DIVIDE, FINALE, NETWORKS } from './divide';
 import { OCEAN, type OceanStepId } from './ocean';
-import { ONLINE } from './online';
 import { ABOUT_REMOTE, REMOTE, type RemotePack } from './remote';
 import { SCALE } from './scale';
 import { ABOUT_SPACE, SPACE } from './space';
@@ -17,7 +16,7 @@ import { USERS } from './users';
 export type { ChapterId, Cue, Mark, Step, SubjectId } from './step';
 export { COUNTER_AT } from './scale';
 
-/** What the steps of the fourth part need and where the panel explains them. */
+/** What the steps of the journey need and where the panel explains them. */
 const ABOUT: Record<TravelStepId, Pick<Step, 'topic' | 'packs'>> = {
 	connect: { topic: 'travel', packs: ['maps', 'town', 'home'] },
 	local: { topic: 'travel-ethernet', packs: ['home', 'town'] },
@@ -37,12 +36,11 @@ const BENEATH: Record<OceanStepId, Pick<Step, 'topic' | 'packs'>> = {
 	above: { topic: 'ocean-above', packs: ['cables'] }
 };
 
-/** The models of Part 06 under the names of their packs. */
+/** The remote locations and their models under the names of their packs. */
 export const packOf = (model: RemotePack): Pack => (model === 'space' ? 'relays' : model);
 
 export const SEQUENCE: readonly Step[] = [
 	...SCALE,
-	...ONLINE,
 	...USERS,
 	...TRAVEL.map((step) => ({ ...step, ...ABOUT[step.id] })),
 	...OCEAN.map((step) => ({ ...step, ...BENEATH[step.id] })),
@@ -77,3 +75,12 @@ export const CHAPTERS: readonly { id: ChapterId; start: number; count: number }[
 	else list.push({ id: chapter, start: i, count: 1 });
 	return list;
 }, []);
+
+/** Links to retired download scenes continue at the first scene after them. */
+const retired = new Set(['sample', 'streaming', 'remaining', 'apps', 'companies', 'networks', 'asking']);
+
+export function stepIndex(id: string | null): number {
+	if (!id) return -1;
+	const target = retired.has(id) ? 'people' : id;
+	return SEQUENCE.findIndex((step) => step.id === target);
+}

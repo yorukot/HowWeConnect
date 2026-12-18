@@ -244,10 +244,10 @@ def common_base(rows):
 
 
 def check_mix():
-    mix = load("src/lib/data/traffic-mix.json")
+    mix = load("data/processed/traffic-mix.json")
     report = load("data/raw/traffic-mix/sandvine-gipr-2024.json")
     owners = {r["id"]: r for r in load("data/raw/traffic-mix/ownership.json")}
-    shown = load("src/lib/data/sources.json")
+    archive = {r["id"] for name in ("traffic-mix", "traffic-method", "application-ownership") for r in _records(load(f"data/sources/{name}.json"))}
     tables = {t["id"]: t for t in report["tables"]}
     for t in report["tables"]:
         check(len({r["id"] for r in t["rows"]}) == len(t["rows"]), f"{t['id']}: an id appears twice")
@@ -284,7 +284,7 @@ def check_mix():
         total = totals[table["network"]]
         group = key.split("-")[0] if key.startswith("content") else table["network"]
         names |= {f"{group}.{i.replace('-', '_')}": v for i, (v, _) in volumes[raw].items()}
-        check(d["source"] in shown, f"{key}: its source {d['source']} is not listed on the site")
+        check(d["source"] in archive, f"{key}: its source {d['source']} is missing from the archive")
         check((d["table"], d["page"]) == (table["reference"], table["page"]), f"{key}: wrong table or page")
         check(F(str(d["total"]["value"])) * MEGABYTES[d["total"]["unit"]] == total, f"{key}: wrong total")
         shares = dict(d["shares"])
@@ -315,7 +315,6 @@ def check_mix():
 
     # Owners.
     apps = {i for key in ("apps-mobile", "apps-fixed") for i, _ in mix["distributions"][key]["shares"]} - {mix["residual"]}
-    archive = {r["id"] for name in ("traffic-mix", "traffic-method", "application-ownership") for r in _records(load(f"data/sources/{name}.json"))}
     for app in apps:
         record = owners.get(app)
         check(record is not None, f"{app}: no ownership record")
@@ -324,7 +323,7 @@ def check_mix():
         check(mix["owners"].get(app) == record["parentId"], f"{app}: owner differs from the record")
         check(app in mix["names"] or record["parentId"] is None, f"{app}: no name")
         check(set(record["sources"]) <= archive, f"{app}: unknown source for its owner")
-        check(bool(set(record["sources"]) & set(shown)), f"{app}: no source for its owner is listed on the site")
+        check(bool(record["sources"]), f"{app}: no source for its owner")
         started = record["validFrom"]
         check(started is None or started[:4] <= mix["period"], f"{app}: the owner is later than the data")
         check(record["validTo"] is None or record["validTo"][:4] > mix["period"], f"{app}: the owner is earlier than the data")

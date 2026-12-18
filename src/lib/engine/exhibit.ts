@@ -1,7 +1,7 @@
 import { type Act, passage, play } from '../stats/choreography';
 import { CAPACITY, copyField, DYE, type Field, makeField } from '../stats/field';
 import { passageTo, type UnitGroup } from '../stats/plate';
-import { type Look, offered, origin, plain, tableOf, unrelated } from '../tour/looks';
+import { type Look, origin, plain, tableOf, unrelated } from '../tour/looks';
 import type { Scene, Step } from '../tour/step';
 import { saturate, smoothstep } from '../world/math';
 
@@ -124,8 +124,7 @@ export class Exhibit {
 	}
 
 	/** Goes to a table of one's own choice; returns the seconds it takes. */
-	arrange(choice: Look, reduced: boolean): number {
-		const look = offered(choice);
+	arrange(look: Look, reduced: boolean): number {
 		const shown = this.opacity > 0.01;
 		const before = this.look;
 		this.#depart();
@@ -168,7 +167,7 @@ export class Exhibit {
 	 */
 	adopt(look: Look, reduced = false): void {
 		const named = this.tags.length > 0;
-		this.look = offered(look);
+		this.look = look;
 		const to = tableOf(this.look);
 		this.#groups = to.groups;
 		if (named || alike(this.field, to.field)) {

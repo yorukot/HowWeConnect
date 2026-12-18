@@ -1,19 +1,18 @@
 <script lang="ts">
 	import type { UiKey } from '../i18n/types';
-	import { isUsers, type Look } from '../tour/looks';
+	import type { Look } from '../tour/looks';
 	import type { Live, Tag } from '../engine/experience';
 	import { type LiveFeed, useTranslator } from './context';
 	import { around, type Box } from './labels';
 	import { placeNames } from './leaders';
-	import { shareOf, tagName } from './tables';
+	import { shareOf, groupName } from './tables';
 
 	const {
 		feed,
 		cues,
 		hidden = [],
 		lit = null,
-		look = null,
-		users = look !== null && isUsers(look)
+		look = null
 	}: {
 		feed: LiveFeed;
 		cues: string;
@@ -22,8 +21,6 @@
 		lit?: string | null;
 		/** The table on show in free exploration, with a panel of its own beside or below the drives. */
 		look?: Look | null;
-		/** The drives stand for something in the part about people and machines. */
-		users?: boolean;
 	} = $props();
 	const t = useTranslator();
 
@@ -31,16 +28,15 @@
 		key: string;
 		name: string;
 		value: string;
-		grouped: boolean;
 	}
 	/** Names change a few times per scene; their places change with every frame. */
 	let entries = $state.raw<Entry[]>([]);
 	const elements: Record<string, HTMLElement> = $state({});
 	const lines: Record<string, SVGPolylineElement> = $state({});
 	const chosen = $derived(look && look.by !== 'plain' && look.focus?.length ? look.focus : null);
-	const keyOf = ({ group }: Tag) => `${group.network}:${group.id}`;
+	const keyOf = ({ group }: Tag) => `${group.plate}:${group.id}`;
 	const titles: HTMLElement[] = $state([]);
-	const titleKeys = $derived<UiKey[]>(users ? ['users.pages', 'users.files'] : ['mix.mobile', 'mix.fixed']);
+	const titleKeys: UiKey[] = ['users.pages', 'users.files'];
 	let pair = $state(false);
 	let width = $state(0);
 	let height = $state(0);
@@ -88,15 +84,14 @@
 		if (keys.join() !== entries.map((e) => e.key).join())
 			entries = tags.map((tag, i) => ({
 				key: keys[i]!,
-				name: tagName(t, tag.group, users, look),
-				value: shareOf(t, tag.group),
-				grouped: !users && (tag.group.parts?.length ?? 0) > 1
+				name: groupName(t, tag.group.id),
+				value: shareOf(t, tag.group)
 			}));
 		const sizes = keys.map((key) => {
 			const el = elements[key];
 			return el ? { width: el.offsetWidth, height: el.offsetHeight } : null;
 		});
-		// With two squares of drives on show, each says which network it stands for.
+		// The two plates compare requests for web pages and for files of all kinds.
 		const sides = [live.drivesAt.slice(0, 100), live.drivesAt.slice(100)].map((list) =>
 			list.some(Boolean) ? around(list) : null
 		);
@@ -182,11 +177,10 @@
 			<polyline bind:this={lines[key]} points="" style="opacity: 0" />
 		{/each}
 	</svg>
-	{#each entries as { key, name, value, grouped } (key)}
+	{#each entries as { key, name, value } (key)}
 		{@const id = key.split(':')[1]!}
 		<span
 			bind:this={elements[key]}
-			class:grouped
 			class:lit={lit === id}
 			class:rest={chosen && !chosen.includes(id)}
 			style="opacity: 0"
@@ -285,13 +279,6 @@
 		}
 		span {
 			gap: 5px;
-		}
-	}
-	@media (max-width: 360px) {
-		span.grouped {
-			flex-direction: column;
-			align-items: center;
-			gap: 0;
 		}
 	}
 	/* On a large screen the picture grows, and the words in it grow with it. */

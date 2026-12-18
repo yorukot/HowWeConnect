@@ -1,26 +1,22 @@
 /**
- * Third part of the tour: who is using it.
+ * Second part of the tour: who is using it.
  *
  * The same hundred drives stand for something else in every scene, and once a hundred people
  * take their place. `Users` decides where everything is at any moment; this file says which
  * scene belongs to which step and when its sentences appear.
  */
 import data from '../data/users.json';
-import { finish } from '../stats/choreography';
 import { QUIET, Users, usersData, type UsersSceneId, usersWorld } from '../stats/users';
 import { track } from '../world/math';
 import { openingPose } from './frame';
-import { gone, PAPER, show } from './online';
+import { PAPER } from '../world/state';
 import type { Cue, Mark, Scene, Step } from './step';
 import { usersPose } from './users-poses';
 
 let made: Users | null = null;
 /** The compositions, worked out once when they are first needed. */
 export const users = (): Users =>
-	(made ??= new Users(
-		usersData(data.distributions as unknown as Parameters<typeof usersData>[0]),
-		finish(show().act('closing'))
-	));
+	(made ??= new Users(usersData(data.distributions as unknown as Parameters<typeof usersData>[0])));
 
 interface Outline {
 	id: UsersSceneId;
@@ -44,7 +40,7 @@ const step = ({ id, enter = 1.6, ...rest }: Outline): Step => ({
 	scene: (): Scene => ({ act: users().act(id), labels: users().labels(id) }),
 	compose: (time, frame) => ({
 		pose: usersPose(users(), id, time, frame),
-		world: { ...gone(), ...usersWorld(id, time) }
+		world: { ...PAPER, ...usersWorld(id, time) }
 	})
 });
 
@@ -52,17 +48,18 @@ export const USERS: readonly Step[] = [
 	step({
 		id: 'people',
 		topic: 'users-people',
-		duration: 9.4,
+		enter: 2.4,
+		duration: 7,
 		hold: 2.5,
-		stops: [5.9, 9.4],
+		stops: [3.5, 7],
 		cues: [
-			{ id: 'people.imagine', from: 0.9 },
-			{ id: 'people.online', from: 6 },
-			{ id: 'people.offline', from: 7.8 }
+			{ id: 'people.imagine', from: 0.3 },
+			{ id: 'people.online', from: 3.6 },
+			{ id: 'people.offline', from: 5.4 }
 		],
 		marks: [
-			{ id: 'online', at: 'people:online', from: 6.6, to: 99, flat: 'tag' },
-			{ id: 'offline', at: 'people:offline', from: 8.4, to: 99, flat: 'tag' }
+			{ id: 'online', at: 'people:online', from: 4.2, to: 99, flat: 'tag' },
+			{ id: 'offline', at: 'people:offline', from: 6, to: 99, flat: 'tag' }
 		]
 	}),
 	step({

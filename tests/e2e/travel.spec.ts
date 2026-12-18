@@ -543,7 +543,7 @@ test('one can leave at every step, look around, and go on from there', async ({ 
 	await goTo(page, 'cellular');
 	await page.waitForFunction(() => window.hwc.director.machine.state.time > 2);
 	await page.keyboard.press('Escape');
-	await go(page, 'What we do online');
+	await go(page, 'Who is using it?');
 	await expect(page.getByTestId('tables')).toBeVisible();
 	await expect(views(page)).toHaveCount(0);
 	await rest(page);

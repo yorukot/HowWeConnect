@@ -21,19 +21,16 @@ export const info: readonly InfoSection[] = [
 				p: 'All of it happens in one space at one scale. The hard drive, Taipei 101, the Earth and the Moon stand at their true sizes and distances from each other. Only the viewpoint moves, unless a note here says otherwise.'
 			},
 			{
-				p: 'The second part uses the same drives for another question: what do people download? There they are no longer a measure of size. Each of 100 drives stands for 1%.'
+				p: 'The second part asks who is using the Internet. There, a person, a drive or a block stands for a share of something else in almost every scene. The notes on each scene say of what.'
 			},
 			{
-				p: 'The third part asks who is using the Internet. There, a person, a drive or a block stands for a share of something else in almost every scene. The notes on each scene say of what.'
+				p: 'The third part follows a signal from a flat in Taipei to the coast. It passes through the equipment that carries data. The island and the city are real, the street and the networks are invented.'
 			},
 			{
-				p: 'The fourth part follows a signal from a flat in Taipei to the coast. It passes through the equipment that carries data. The island and the city are real, the street and the networks are invented.'
+				p: 'The fourth part follows a submarine cable from Taiwan to the deep sea and then shows how many cables there are. The fifth part looks for places that no cable reaches: an aircraft, a ship, a mountain and Antarctica.'
 			},
 			{
-				p: 'The fifth part follows a submarine cable from Taiwan to the deep sea and then shows how many cables there are. The sixth part looks for places that no cable reaches: an aircraft, a ship, a mountain and Antarctica.'
-			},
-			{
-				p: 'The seventh part looks at the Internet from space. It shows the active satellites of one day, explains why networks need so many of them, and lets light race through a cable and over satellites.'
+				p: 'The sixth part looks at the Internet from space. It shows the active satellites of one day, explains why networks need so many of them, and lets light race through a cable and over satellites.'
 			}
 		]
 	},
@@ -99,35 +96,6 @@ export const info: readonly InfoSection[] = [
 					'geonames',
 					'wikipedia-cable-systems',
 					'wikidata-place-coordinates'
-				]
-			},
-			{ h: 'What people download' },
-			{
-				sources: [
-					'sandvine-gipr-2024-traffic-mix',
-					'applogic-gipr-via-satellite-2026',
-					'ericsson-short-form-video-2025',
-					'arcep-interconnexion-2026',
-					'bipt-mobile-media-share-2026'
-				]
-			},
-			{ h: 'Who owns the apps' },
-			{
-				sources: [
-					'meta-10k-2023',
-					'alphabet-10k-2023',
-					'tiktok-scotus-application-2024',
-					'snap-10k-2022',
-					'netflix-10k-2023',
-					'disney-10k-2023',
-					'telegram-privacy-2024',
-					'x-corp-scotus-2024',
-					'amazon-10k-2023',
-					'microsoft-ar-2023',
-					'tiktok-usds-jv-2026',
-					'xai-x-merger-2025',
-					'xai-joins-spacex-2026',
-					'disney-10k-2026'
 				]
 			},
 			{ h: 'People and connected machines' },
@@ -464,37 +432,6 @@ export const info: readonly InfoSection[] = [
 					'The camera moves at an even pace in powers of ten. Distances on screen are true at every moment, and the bar at the bottom right gives the scale.',
 					'Close-up models are used while a drive is large on screen. Farther away, one textured shape stands for all of them.'
 				]
-			},
-			{ h: 'Where the shares of downloads come from' },
-			{
-				p: 'One report supplies every share in the second part: the Global Internet Phenomena Report, published in March 2024 by Sandvine, now AppLogic Networks. The company sells software that recognizes traffic in the networks of operators. The data are from 2023; the report does not say which months. [Sandvine, 2024](source:sandvine-gipr-2024-traffic-mix).'
-			},
-			{
-				p: 'Newer editions exist. The one of 2025 has no shares of this kind, and the full one of 2026 was not openly available when we checked.'
-			},
-			{
-				list: [
-					'Who was measured: “tens of millions” of subscribers of “dozens” of operators, all customers of the company. Their names and countries are not given.',
-					'What was measured: data per subscriber and day, averaged over everyone, including people who do not use a given app.',
-					'Downloads, which the report calls downstream, are data sent to the subscriber. Uploads, or upstream, go the other way. The shares here count downloads only.',
-					'Fixed networks are cable, fiber, DSL and fixed wireless. A subscriber is a household with everything on its Wi-Fi.',
-					'Mobile networks are 3G, 4G and 5G. A subscriber is one phone user.'
-				]
-			},
-			{ h: 'How traffic is sorted' },
-			{
-				list: [
-					'By content: what the data is, such as on-demand streaming or a video call. The report has eleven groups. It names them but does not define them.',
-					'By application: which app or service the data belongs to. The software recognizes apps by patterns in their traffic. The report says that it classifies more than 95% of all traffic.',
-					'By application category: whole apps in 14 groups, such as social media or video.',
-					'By company: our own step. We add up the listed apps of each owner.'
-				]
-			},
-			{
-				p: 'These are separate ways to sort the same data. The report does not say how much of each kind of content came through each app. That is why the drives lose their colors before they are sorted in a new way.'
-			},
-			{
-				p: 'A share of downloads counts bytes. It is not a share of people, of time or of requests. A minute of video moves far more data than a minute of text messages, so a small share does not mean little use.'
 			}
 		]
 	},
@@ -547,27 +484,6 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				p: 'Each block in the scene holds 292 drives, which is one second of traffic rounded up to whole drives. The counter is this average multiplied by your own clock. It does not measure live traffic.'
-			},
-			{ h: 'Shares of downloads', id: 'shares' },
-			{
-				p: 'A share is the published volume divided by all downloads on the same network, both per subscriber and day. For mobile networks we add up the 14 groups of Table 3, because the printed total, 1.6 GB, is too coarse. For fixed networks we use the printed total of Table 2.'
-			},
-			{
-				table: [
-					[
-						'Streaming, mobile',
-						'({contentOnDemandStreamingVolume} + {contentLiveStreamingVolume}) ÷ {mobileTotal} = {figureStreaming}'
-					],
-					['Messaging, mobile', '{contentMessagingVolume} ÷ {mobileTotal} = {figureMessaging}'],
-					['The three largest apps, mobile', '{figureTopAppsVolume} ÷ {mobileTotal} = {figureTopApps}'],
-					['Five listed apps, mobile', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}'],
-					['{nameNetflix}, mobile', '{mobileNetflixVolume} ÷ {mobileTotal} = {figureNetflixMobile}'],
-					['{nameNetflix}, fixed', '{fixedNetflixVolume} ÷ {fixedTotal} = {figureNetflixFixed}'],
-					['Everything else', 'all downloads − the listed rows']
-				]
-			},
-			{
-				p: 'Sums are made before rounding, so they can differ in the last digit from a sum of the rounded shares.'
 			},
 			{ h: 'People and machines', id: 'user-shares' },
 			{
@@ -657,232 +573,6 @@ export const info: readonly InfoSection[] = [
 			{
 				p: 'The places of the real satellites come from SGP4, the usual model for public orbit data. Our code is a port of a Python library. [sgp4](source:python-sgp4). The teaching constellation and the satellites of the race fly on circles around a sphere with a radius of 6,371 km.'
 			}
-		]
-	},
-	{
-		id: 'online',
-		title: 'What we do online',
-		blocks: [
-			{
-				p: 'The drives now stand for percent, not for terabytes. Imagine 100 GB of mobile downloads: each of the 100 drives is 1% of them.'
-			},
-			{
-				p: 'The 100 GB are an example. They are not a part of the {annual} from the beginning. That figure estimates uploads and downloads of the whole world in {year}. The shares come from a sample of networks in 2023 and count downloads only. Multiplying one by the other would not give a measured result, so we do not do it.'
-			},
-			{
-				table: [
-					['Report', 'Global Internet Phenomena Report'],
-					['Publisher', 'Sandvine, March 2024'],
-					['Data from', '2023'],
-					['Shares', 'Tables 5, 6 and 7'],
-					['All downloads', 'Tables 2 and 3'],
-					['Mobile, per subscriber and day', '{mobileTotal}'],
-					['Fixed, per subscriber and day', '{fixedTotal}']
-				]
-			},
-			{ h: 'How 100 drives are shared out' },
-			{
-				p: 'Shares are rarely whole numbers, but drives are. First, each group gets the whole drives that its share covers. The drives left over go one by one to the groups with the largest fractions. This is the largest remainder method. It always uses exactly 100 drives.'
-			},
-			{
-				p: 'The labels show the share, not the number of drives, so the two can differ a little. {nameDisneyPlus} has {mobileDisneyPlus} of mobile downloads and gets one drive.'
-			},
-			{ h: 'Streaming and the rest', id: 'online-streaming' },
-			{
-				p: 'Here the report sorts mobile downloads by content (Table 5). Each row gives the data per subscriber and day, its share of all downloads, and the percentage printed in the report. The two agree when rounded.'
-			},
-			{
-				table: [
-					[
-						'On-demand streaming',
-						'{contentOnDemandStreamingVolume}, {contentOnDemandStreaming} (printed {contentOnDemandStreamingPrinted})'
-					],
-					[
-						'File delivery',
-						'{contentFileDeliveryVolume}, {contentFileDelivery} (printed {contentFileDeliveryPrinted})'
-					],
-					[
-						'Live streaming',
-						'{contentLiveStreamingVolume}, {contentLiveStreaming} (printed {contentLiveStreamingPrinted})'
-					],
-					['Games', '{contentGamingVolume}, {contentGaming} (printed {contentGamingPrinted})'],
-					[
-						'Video calls',
-						'{contentVideoCallsVolume}, {contentVideoCalls} (printed {contentVideoCallsPrinted})'
-					],
-					[
-						'Web browsing',
-						'{contentWebBrowsingVolume}, {contentWebBrowsing} (printed {contentWebBrowsingPrinted})'
-					],
-					['Messaging', '{contentMessagingVolume}, {contentMessaging} (printed {contentMessagingPrinted})'],
-					[
-						'Voice calls',
-						'{contentVoiceCallsVolume}, {contentVoiceCalls} (printed {contentVoiceCallsPrinted})'
-					],
-					['Everything else', '{contentOtherVolume}, {contentOther}']
-				]
-			},
-			{
-				p: 'Streaming is the sum of on-demand and live: {figureStreamingVolume} of {mobileTotal}, or {figureStreaming}. It is not only films and series. The report says that on-demand streaming is larger than the video apps alone mainly because of social media.'
-			},
-			{
-				p: '“Everything else” is what remains when the rows above are taken from the total. Nearly all of it is a group of the same name in the report, which does not explain it. It also holds two groups far below 0.01%: machines talking to machines (68 KB) and augmented and virtual reality (1 KB).'
-			},
-			{
-				p: 'The report contradicts itself on this table. Its appendix repeats the same numbers in the same order, but five of the labels have changed places. There, live streaming has 11% and file delivery 7%, instead of 7% and 11%. The labels in the appendix follow the order of the table for fixed networks, so they were probably copied from it by mistake. We use Table 5. With the labels of the appendix, streaming would be 68% instead of 64%. Both are about two-thirds.'
-			},
-			{ h: 'Apps', id: 'online-apps' },
-			{
-				p: 'Table 7 lists the ten apps with the most mobile downloads. Each row gives the data per subscriber and day, its share of all downloads, and the percentage printed in the report.'
-			},
-			{
-				table: [
-					['{nameYoutube}', '{mobileYoutubeVolume}, {mobileYoutube} (printed {mobileYoutubePrinted})'],
-					['{nameFacebook}', '{mobileFacebookVolume}, {mobileFacebook} (printed {mobileFacebookPrinted})'],
-					['{nameTiktok}', '{mobileTiktokVolume}, {mobileTiktok} (printed {mobileTiktokPrinted})'],
-					[
-						'{nameInstagram}',
-						'{mobileInstagramVolume}, {mobileInstagram} (printed {mobileInstagramPrinted})'
-					],
-					['{nameSnapchat}', '{mobileSnapchatVolume}, {mobileSnapchat} (printed {mobileSnapchatPrinted})'],
-					['{nameNetflix}', '{mobileNetflixVolume}, {mobileNetflix} (printed {mobileNetflixPrinted})'],
-					[
-						'{nameDisneyPlus}',
-						'{mobileDisneyPlusVolume}, {mobileDisneyPlus} (printed {mobileDisneyPlusPrinted})'
-					],
-					['{nameWhatsapp}', '{mobileWhatsappVolume}, {mobileWhatsapp} (printed {mobileWhatsappPrinted})'],
-					['{nameTelegram}', '{mobileTelegramVolume}, {mobileTelegram} (printed {mobileTelegramPrinted})'],
-					['{nameX}', '{mobileXVolume}, {mobileX} (printed {mobileXPrinted})'],
-					['All other apps', '{mobileOtherVolume}, {mobileOther}']
-				]
-			},
-			{
-				p: 'Our shares are lower than the printed ones because they are shares of everything. {mobileYoutubeVolume} for {nameYoutube} is {mobileYoutube} of the {mobileTotal} that a mobile subscriber downloads in a day. The report prints {mobileYoutubePrinted}. Its percentages only fit a smaller total of about 1,130 MB, which it does not explain.'
-			},
-			{
-				p: 'The report itself shows that the printed values cannot be shares of all downloads. Five of the ten apps are social media, and their printed values add up to 48%. For all social media together, the report gives 35%.'
-			},
-			{
-				p: 'We therefore divide the printed volumes by all downloads. This way 100% means the same in every step.'
-			},
-			{
-				p: '“All other apps” is the total minus the ten listed apps. It also holds traffic that the software did not recognize. An app that is not listed is not zero. It had at most as much as the tenth, {mobileXVolume}.'
-			},
-			{ h: 'Five apps in the mobile sample', id: 'online-companies' },
-			{
-				p: 'We grouped the apps in table 7 of [Sandvine’s 2024 report](source:sandvine-gipr-2024-traffic-mix) by their owners in 2023. Only {nameYoutube} appears under {nameAlphabet}. Its {mobileYoutubeVolume} per subscriber per day divided by about {mobileTotal} of mobile downloads in table 3 gives {mobileYoutube}, rounded to {mobileYoutubeRounded} on the drives.'
-			},
-			{
-				table: [
-					['{nameMeta}: {nameFacebook}, {nameInstagram}, {nameWhatsapp}', '{figureMetaVolume}, {figureMeta}'],
-					['{nameYoutube} ({nameAlphabet})', '{figureAlphabetVolume}, {figureAlphabet}'],
-					['{nameTiktok} ({nameBytedance})', '{figureBytedanceVolume}, {figureBytedance}'],
-					['Five apps combined', '{figureTopCompaniesVolume} ÷ {mobileTotal} = {figureTopCompanies}']
-				]
-			},
-			{
-				p: 'The other services of each company remain in “All other apps” when the report gives no separate volume for them. For instance, we cannot add Google Search to {nameYoutube}, or Messenger to the three {nameMeta} apps.'
-			},
-			{
-				table: [
-					['{nameSnapchat}', '{nameSnap}'],
-					['{nameDisneyPlus}', '{nameDisney}'],
-					['{nameX}', '{nameXCorp}'],
-					['{nameAmazonPrime} (listed for fixed networks)', '{nameAmazon}'],
-					['{nameXboxLive} (listed for fixed networks)', '{nameMicrosoft}']
-				]
-			},
-			{
-				p: '{nameNetflix} has no parent company. {nameTelegram} belongs to Telegram Group Inc., which is private. The owners come from annual reports, court papers and, for {nameTelegram}, its privacy policy. Three things changed in 2023 or later:'
-			},
-			{
-				list: [
-					'{nameTiktok}: since January 2026 a joint venture runs the app in the United States. {nameBytedance} keeps 19.9% of it. [TikTok](source:tiktok-usds-jv-2026).',
-					'{nameX}: the company was Twitter, Inc. until it became {nameXCorp} in March 2023. xAI bought it in March 2025, and SpaceX bought xAI in February 2026. [TechCrunch](source:xai-x-merger-2025), [xAI](source:xai-joins-spacex-2026).',
-					'{nameDisneyPlus}: the Indian business of {nameDisney} went into a joint venture in November 2024. {nameDisney} holds 37% of it. [Disney](source:disney-10k-2026).'
-				]
-			},
-			{
-				p: 'The report also has a table of brands with all their services (Table 1). It gives {nameMeta} 22%, {nameAlphabet} 20% and {nameTiktok} 12% of mobile traffic. It does not say whether uploads are included, and it is a different measure, so we do not mix the two.'
-			},
-			{ h: 'Mobile and fixed networks', id: 'online-networks' },
-			{
-				p: 'The two groups of 100 drives compare kinds of network, not places. A phone on Wi-Fi counts as fixed. The same phone on 5G counts as mobile, also at home.'
-			},
-			{
-				table: [
-					['{nameNetflix}', 'mobile {figureNetflixMobile}, fixed {figureNetflixFixed}'],
-					[
-						'{nameFacebook}, {nameTiktok}, {nameInstagram} and {nameSnapchat} together',
-						'mobile {figureSocialMobile}, fixed {figureSocialFixed}'
-					]
-				]
-			},
-			{
-				p: 'For the whole category of social media, which has more apps in it, the report gives 35% on mobile and 18% on fixed networks.'
-			},
-			{
-				p: 'Both sides have 100 drives, but not the same amount of data. A fixed connection downloads {fixedTotal} a day, about nine times as much as a mobile subscriber with {mobileTotal}. So a larger share does not always mean more data. {nameFacebook} has a larger share on mobile networks, {mobileFacebook} against about {fixedFacebook}, but more data on fixed ones: {fixedFacebookVolume} against {mobileFacebookVolume}.'
-			},
-			{ p: 'The ten largest apps on fixed networks (Table 6), as above:' },
-			{
-				table: [
-					['{nameYoutube}', '{fixedYoutubeVolume}, {fixedYoutube} (printed {fixedYoutubePrinted})'],
-					['{nameNetflix}', '{fixedNetflixVolume}, {fixedNetflix} (printed {fixedNetflixPrinted})'],
-					['{nameFacebook}', '{fixedFacebookVolume}, {fixedFacebook} (printed {fixedFacebookPrinted})'],
-					['{nameTiktok}', '{fixedTiktokVolume}, {fixedTiktok} (printed {fixedTiktokPrinted})'],
-					[
-						'TV services of network operators',
-						'{fixedOperatorContentVolume}, {fixedOperatorContent} (printed {fixedOperatorContentPrinted})'
-					],
-					[
-						'{nameAmazonPrime}',
-						'{fixedAmazonPrimeVolume}, {fixedAmazonPrime} (printed {fixedAmazonPrimePrinted})'
-					],
-					[
-						'{nameDisneyPlus}',
-						'{fixedDisneyPlusVolume}, {fixedDisneyPlus} (printed {fixedDisneyPlusPrinted})'
-					],
-					['{nameXboxLive}', '{fixedXboxLiveVolume}, {fixedXboxLive} (printed {fixedXboxLivePrinted})'],
-					['{nameInstagram}', '{fixedInstagramVolume}, {fixedInstagram} (printed {fixedInstagramPrinted})'],
-					['{nameSnapchat}', '{fixedSnapchatVolume}, {fixedSnapchat} (printed {fixedSnapchatPrinted})'],
-					['All other apps', '{fixedOtherVolume}, {fixedOther}']
-				]
-			},
-			{
-				p: 'The shares in this table are rounded to whole percents. The report prints the three largest volumes in tenths of a gigabyte, so their shares are only known to within half a point.'
-			},
-			{
-				p: 'The two lists do not hold the same apps. One that is missing from a list is outside the ten largest, not zero. The TV services are a group of many operators and have no single owner. {nameAmazonPrime} means the video service, not the membership.'
-			},
-			{
-				p: 'A newer table by the same company, published in July 2026, gives {nameYoutube} 13% and {nameNetflix} 10% on fixed networks, as here. It does not say whether uploads are included, so we use it only to check ours. [Via Satellite](source:applogic-gipr-via-satellite-2026).'
-			},
-			{ h: 'One video, several labels' },
-			{ p: 'Take a single Reel on {nameInstagram}. It can be counted as:' },
-			{
-				table: [
-					['Application', '{nameInstagram}'],
-					['Company', '{nameMeta}'],
-					['Application category', 'Social media'],
-					['Content category', 'On-demand streaming'],
-					['Network', 'Mobile on 5G, fixed on Wi-Fi']
-				]
-			},
-			{
-				p: 'These are different questions about the same data, so their answers must not be added together. The report does not mention Reels. Counting them as on-demand streaming is our reading of it.'
-			},
-			{ h: 'Why studies disagree' },
-			{
-				list: [
-					'They divide by different totals. {mobileYoutubeVolume} of {nameYoutube} is {mobileYoutubePrinted} of one total and {mobileYoutube} of another, in the same report.',
-					'They define groups differently. In a model for Belgium, media have 3% or 19% of mobile data, depending only on the definition. [BIPT, 2026](source:bipt-mobile-media-share-2026).',
-					'They sort the same video differently. Ericsson counts part of the video in {nameInstagram} as social networking, not as video. [Ericsson, 2025](source:ericsson-short-form-video-2025).',
-					'They measure at different points. In France, Arcep counts by the network that delivers the data. {nameBytedance} has only 1.1% there, because others deliver most of the traffic of {nameTiktok}. [Arcep, 2026](source:arcep-interconnexion-2026).',
-					'They cover different people, years and directions.'
-				]
-			},
-			{ p: 'Compare shares only within one study.' }
 		]
 	},
 	{
@@ -1923,7 +1613,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Two ways across the Pacific', id: 'space-paths' },
 			{
-				p: 'Both ways connect Taipei and Los Angeles, and both are illustrative. The blue one is the cable of part five. Its length under the sea is our example, {oceanExample}. We add 82 km of fiber on land.'
+				p: 'Both ways connect Taipei and Los Angeles, and both are illustrative. The blue one is the cable of part four. Its length under the sea is our example, {oceanExample}. We add 82 km of fiber on land.'
 			},
 			{
 				p: 'The orange one goes over satellites of a licensed pattern: 1,584 of them at 550 km, in 72 orbits. [FCC, 2021](source:fcc-21-48). We use it because it is complete and public, although the real satellites fly lower today. That changes little: at 480 km the typical time would be 41.8 instead of 42.0 ms. Our computer looks for the quickest way, and may choose among the four nearest neighbors of every satellite. Each satellite on the way needs only two of its three lasers. But if all three were fixed, as in the picture of the links, the way would be a little longer. Operators do not publish the way that real data take.'
@@ -1940,7 +1630,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Nothing here is measured. The satellites move, so their time changes between 40.9 and 46.6 ms during one orbit. We show a typical moment. Between the shortest and the longest likely cable, the time in glass is 53.7 to 61.5 ms. Part five gives {oceanTime} for the cable, because it rounds the speed and leaves out the land. On screen both signals run once as fast as light is, and then again 200 times slower.'
+				p: 'Nothing here is measured. The satellites move, so their time changes between 40.9 and 46.6 ms during one orbit. We show a typical moment. Between the shortest and the longest likely cable, the time in glass is 53.7 to 61.5 ms. Part four gives {oceanTime} for the cable, because it rounds the speed and leaves out the land. On screen both signals run once as fast as light is, and then again 200 times slower.'
 			},
 			{ h: 'What the race leaves out', id: 'space-race-limits' },
 			{
@@ -1980,11 +1670,11 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'One message, both ways', id: 'space-message' },
 			{
-				p: 'The shares of satellites and cables would not add up to 100% anyway, because one message can use both. This one is made up. It goes from the ship of part six to a satellite, on to a second one, down to a ground station, over land, through the Pacific cable and to a server in Taipei. Nobody has seen a message take this way. Its time on screen follows the story, not the light.'
+				p: 'The shares of satellites and cables would not add up to 100% anyway, because one message can use both. This one is made up. It goes from the ship of part five to a satellite, on to a second one, down to a ground station, over land, through the Pacific cable and to a server in Taipei. Nobody has seen a message take this way. Its time on screen follows the story, not the light.'
 			},
 			{ h: 'People offline', id: 'space-offline' },
 			{
-				p: 'About {usersPeopleOffline} billion people do not use the Internet in {year}. This is the estimate of part three. [ITU, Facts and Figures 2026](source:itu-ff2026-internet-use). See also [People](#users-people). By region, calculated by us from ITU data [ITU, November 2026](source:itu-aggregates-nov-2026-regions):'
+				p: 'About {usersPeopleOffline} billion people do not use the Internet in {year}. This is the estimate of part two. [ITU, Facts and Figures 2026](source:itu-ff2026-internet-use). See also [People](#users-people). By region, calculated by us from ITU data [ITU, November 2026](source:itu-aggregates-nov-2026-regions):'
 			},
 			{
 				table: [
@@ -2066,15 +1756,6 @@ export const info: readonly InfoSection[] = [
 					'Airliners cruise at different heights. 11 km is typical. The International Space Station is drawn at 400 km and usually flies between 370 and 460 km.'
 				]
 			},
-			{ h: 'Shares of downloads' },
-			{
-				list: [
-					'The imagined 100 GB are divided like the average mobile downloads in the sample. No single person’s use looks like this.',
-					'The report does not define its units. We take 1 GB as 1,000 MB.',
-					'It does not define downstream and upstream either. We use the common meaning, to and from the subscriber.',
-					'Where the report contradicts itself, we take the labels of Table 5 to be the right ones.'
-				]
-			},
 			{ h: 'People and machines' },
 			{
 				list: [
@@ -2136,17 +1817,6 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'Seagate’s product manual gives 20.20 mm for the same drive. With that value the stack would be 1.05% taller.'
-				]
-			},
-			{ h: 'The shares of downloads' },
-			{
-				list: [
-					'They come from one sample of one company that sells the software used for the count. The company calls the sample representative. It is not the world, and neither operators, countries, weights nor a margin of error are given.',
-					'They describe 2023, not {year}.',
-					'They leave out uploads, which are between 7 and 8% of the traffic in the report and are made up differently.',
-					'The report says how much traffic the software classifies, but not how often it is wrong.',
-					'Some volumes in the report cannot all be right. On mobile networks, {nameFacebook} and {nameTiktok} have less data per user than per subscriber. Shares are safer than amounts.',
-					'Small differences mean little. The gap between {nameYoutube} on mobile and on fixed networks is only one to two points, so we do not point it out.'
 				]
 			},
 			{ h: 'People and machines' },
@@ -2217,25 +1887,25 @@ export const info: readonly InfoSection[] = [
 		title: 'Credits',
 		blocks: [
 			{
-				p: 'Traffic data: ITU, Measuring digital development: Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Total and rates calculated by How We Connect. ITU does not endorse this page.'
+				p: 'The original code for How We Connect is © 2026 Yorukot and is available under the [MIT License](asset:licenses.txt). Separate terms apply to the [data](https://github.com/yorukot/HowWeConnect/blob/main/DATA-LICENSES.md) and [visual assets and fonts](https://github.com/yorukot/HowWeConnect/blob/main/ASSETS-LICENSES.md).'
 			},
 			{
-				p: 'Shares of downloads: Sandvine, The Global Internet Phenomena Report, March 2024, © 2024 Sandvine Corporation. Shares of all downloads and company sums calculated by How We Connect from the published volumes. Sandvine and AppLogic Networks do not endorse this page.'
+				p: 'Traffic data: ITU, [Measuring digital development: Facts and Figures 2026](source:itu-ff2026-pdf) (© ITU 2026), [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Total and rates calculated by How We Connect. ITU does not endorse this page.'
 			},
 			{
-				p: 'People online: ITU, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Connections: Ericsson Mobility Report, November 2026, © Ericsson 2026. Belgium: BIPT. Germany: Bundesnetzagentur, CC BY 4.0. Requests: Cloudflare and Fastly. Wikipedia: Wikimedia Foundation, CC0. Shares marked as our calculation are by How We Connect. None of these publishers endorses this page.'
+				p: 'People online: ITU, Facts and Figures 2026, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Connections: Ericsson Mobility Report, November 2026, © Ericsson 2026. Belgium: BIPT. Germany: Bundesnetzagentur, CC BY 4.0. Requests: Cloudflare and Fastly. Wikipedia: Wikimedia Foundation, CC0. Shares marked as our calculation are by How We Connect. None of these publishers endorses this page.'
 			},
 			{
 				p: 'Product and company names are trademarks of their owners and are used here only to identify them. This page is not affiliated with or endorsed by any of them.'
 			},
 			{
-				p: 'The journey of a signal: the sources of each number are listed under data sources. Open data: National Communications Commission, Taiwan, under the Open Government Data License, version 1.0. Exchange points: Packet Clearing House. The models are generic. None of the publishers and makers named in the notes endorses this page.'
+				p: 'The journey of a signal: the sources of each number are listed under data sources. Open data: National Communications Commission, Taiwan, under the [Open Government Data License](https://data.gov.tw/license), version 1.0. Exchange points: Packet Clearing House. The models are generic. None of the publishers and makers named in the notes endorses this page.'
 			},
 			{
 				p: 'Submarine cables: numbers from SubTel Forum, TeleGeography, the FCC, the ITU and the owners of the cables, each named where it is used. Satellites and aircraft: heights from [Jonathan McDowell](https://planet4589.org), CC BY, and speed tests from Ookla. A part of the route of the ship comes from a report that contains public sector information licensed under the Open Government Licence v3.0 (United Kingdom). None of these publishers endorses this page.'
 			},
 			{
-				p: 'The digital divide: the sources of each number are named in the notes of its scene. People online: ITU, through the World Bank and Our World in Data, CC BY 4.0, and ITU Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Taiwan: Ministry of Digital Affairs, CC0 1.0. Population: United Nations, World Population Prospects 2024, CC BY 3.0 IGO. Speed tests: Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, CC BY-NC-SA 4.0; Ookla trademarks used under license and reprinted with permission. Measurement Lab, CC0 1.0. Prices: ITU ICT Price Baskets, values cited. Incomes: World Bank, CC BY 4.0. Addresses: IANA, CC0 1.0, and the regional registries AFRINIC, APNIC, ARIN, LACNIC and RIPE NCC. IPv6: APNIC Labs, © APNIC. Networks: The CAIDA UCSD AS Relationships Dataset and The CAIDA UCSD AS Organizations Dataset, 2026-12-01, with routing data from RouteViews and RIPE RIS, used under CAIDA’s Acceptable Use Agreement. None of these publishers endorses this page.'
+				p: 'The digital divide: the sources of each number are named in the notes of its scene. People online: ITU, through the World Bank and Our World in Data, CC BY 4.0, and ITU Facts and Figures 2026, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Taiwan: Ministry of Digital Affairs, CC0 1.0. Population: United Nations, World Population Prospects 2024, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Speed tests: Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); Ookla trademarks used under license and reprinted with permission. Measurement Lab, CC0 1.0. Prices: ITU ICT Price Baskets, values cited. Incomes: World Bank, CC BY 4.0. Addresses: IANA, CC0 1.0, and the regional registries AFRINIC, APNIC, ARIN, LACNIC and RIPE NCC. IPv6: APNIC Labs, © APNIC. Networks: The CAIDA UCSD AS Relationships Dataset and The CAIDA UCSD AS Organizations Dataset, 2026-12-01, with routing data from RouteViews and RIPE RIS, used under [CAIDA’s Acceptable Use Agreement](https://www.caida.org/about/legal/aua/public_aua/). None of these publishers endorses this page.'
 			},
 			{ h: 'Maps and terrain', id: 'map-credits' },
 			{
@@ -2245,7 +1915,7 @@ export const info: readonly InfoSection[] = [
 					'Relief of the globe and a part of the sea floor: NOAA National Centers for Environmental Information, 2022: ETOPO 2022 Global Relief Model. [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74).',
 					'Sea floor near Taiwan: GEBCO Bathymetric Compilation Group 2026, The GEBCO_2026 Grid. [doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). Not for navigation.',
 					'Relief of East Asia, Taiwan, the Taipei basin and the Selkirk Mountains: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen. SRTM data courtesy of the U.S. Geological Survey. GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1: National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). [All sources of the tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).',
-					'Land around the beach at Toucheng: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.',
+					'Land around the beach at Toucheng: produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. [Copernicus license](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf#page=2)',
 					'Heights at the coast of Yilan: Ministry of the Interior, Taiwan. 內政部 2025, 2025年版全臺灣20公尺網格數值地形模型DTM資料, and 內政部 2020, 2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料. Made available under the [Open Government Data License](https://data.gov.tw/license), version 1.0.',
 					'Glaciers, lakes and vegetation around the cabin: contains information licensed under the [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).',
 					'Moon: NASA’s Scientific Visualization Studio, [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), from LRO and LOLA data.'

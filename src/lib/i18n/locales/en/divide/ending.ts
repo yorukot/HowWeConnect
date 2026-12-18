@@ -33,7 +33,7 @@ export const cues = {
 
 export const scenes = {
 	'ending-home':
-		'The people of the world fade from the Earth. The view turns to the Pacific, with its satellites, an aircraft, a ship and the cable between Taiwan and California, and comes down over Taiwan into the city, the building and the home of part four, to the computer. Its screen shows the beginning of this site.',
+		'The people of the world fade from the Earth. The view turns to the Pacific, with its satellites, an aircraft, a ship and the cable between Taiwan and California, and comes down over Taiwan into the city, the building and the home of part three, to the computer. Its screen shows the beginning of this site.',
 	'ending-since':
 		'The view leaves the computer and rises to the Earth of the first picture. It shows how long your journey has lasted and how much traffic the world sent in that time. Then one 1 TB hard drive, the same as in part one, and a stack of them growing to the amount of that traffic.',
 	'ending-earth':
@@ -46,7 +46,7 @@ export const info: readonly InfoSection[] = [
 		title: 'The Internet is us',
 		blocks: [
 			{
-				p: 'The last scene goes back through the places of the tour: the people of part seven, the aircraft, the ship and the satellites of part six, the cable of part five across the Pacific, and the coast, city and home of part four, down to the computer where part four begins. Each picture is the one that its part shows, and the notes of that part apply to it.'
+				p: 'The last scene goes back through the places of the tour: the people of part six, the aircraft, the ship and the satellites of part five, the cable of part four across the Pacific, and the coast, city and home of part three, down to the computer where part three begins. Each picture is the one that its part shows, and the notes of that part apply to it.'
 			},
 			{
 				p: 'The screen of the computer shows a drawing of the first picture of this site, made from the same image of the Earth. It is not a copy of your screen, and nothing on your device is read for it.'
@@ -88,7 +88,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'The last picture' },
 			{
-				p: 'The Earth at the end shows, more faintly than their own parts, the people of part seven, the remote places, satellites and ground stations of part six, the network of the first picture and the cable of part five. A message crosses the Pacific in the cable. It is drawn to explain and does not show real traffic.'
+				p: 'The Earth at the end shows, more faintly than their own parts, the people of part six, the remote places, satellites and ground stations of part five, the network of the first picture and the cable of part four. A message crosses the Pacific in the cable. It is drawn to explain and does not show real traffic.'
 			}
 		]
 	}

@@ -5,23 +5,19 @@ import { BLOCK, BLOCKS, division, LEAD, piece } from '#lib/stats/blocks.ts';
 import { finish, play } from '#lib/stats/choreography.ts';
 import { CROWD, crowdCorners, PEOPLE, standing } from '#lib/stats/crowd.ts';
 import { CAPACITY, clashes, DYE, type Field, makeField, PITCH } from '#lib/stats/field.ts';
-import { REFERENCE } from '#lib/stats/fixture.ts';
 import { fromFloor } from '#lib/stats/floor.ts';
-import { type Look, Show } from '#lib/stats/show.ts';
 import { QUIET, Users, usersData, type UsersLook, type UsersSceneId, usersWorld } from '#lib/stats/users.ts';
 import { makeFrame } from '#lib/tour/frame.ts';
-import { platePose, unitCorners } from '#lib/tour/plates.ts';
+import { unitCorners } from '#lib/tour/plates.ts';
 import { usersPose } from '#lib/tour/users-poses.ts';
 import { DEG } from '#lib/world/math.ts';
 import { cameraPosition, FOV_DEG, type Pose } from '#lib/world/pose.ts';
 
 const SCENES: readonly UsersSceneId[] = ['people', 'connections', 'quiet', 'pages', 'counting', 'crawlers'];
-const show = new Show(REFERENCE);
-const closing = finish(show.act('closing'));
-const users = new Users(usersData(data.distributions), closing);
+const users = new Users(usersData(data.distributions));
 
 const counts = (look: UsersLook) =>
-	users.arrange(look).groups.map((g) => [`${g.network}:${g.id}`, g.units.length]);
+	users.arrange(look).groups.map((g) => [`${g.plate}:${g.id}`, g.units.length]);
 
 /** All that are present lie flat, side by side and undyed. */
 function plain(field: Field, units: readonly number[]): boolean {
@@ -45,25 +41,25 @@ describe('tables about the users', () => {
 	it('give every group the units the published shares ask for', () => {
 		expect(users.online).toBe(76);
 		expect(counts({ by: 'connections' })).toEqual([
-			['mobile:personal', 64],
-			['mobile:machines', 36]
+			['first:personal', 64],
+			['first:machines', 36]
 		]);
 		expect(counts({ by: 'sims' })).toEqual([
-			['mobile:personal', 60],
-			['mobile:machines', 40]
+			['first:personal', 60],
+			['first:machines', 40]
 		]);
 		// The printed shares of this table add up to 100.1.
 		expect(counts({ by: 'pages' })).toEqual([
-			['mobile:other-bots', 48],
-			['mobile:people', 43],
-			['mobile:googlebot', 5],
-			['mobile:ai-bots', 4]
+			['first:other-bots', 48],
+			['first:people', 43],
+			['first:googlebot', 5],
+			['first:ai-bots', 4]
 		]);
 		expect(counts({ by: 'both' })).toEqual([
-			['mobile:bots', 57],
-			['mobile:people', 43],
-			['fixed:bots', 30],
-			['fixed:people', 70]
+			['first:bots', 57],
+			['first:people', 43],
+			['second:bots', 30],
+			['second:people', 70]
 		]);
 		expect(counts({ by: 'crawlers' }).map(([, n]) => n)).toEqual([80, 18, 2]);
 	});
@@ -80,7 +76,7 @@ describe('tables about the users', () => {
 
 describe('scenes about the users', () => {
 	it('each begin with the field the one before ends with', () => {
-		let before = closing;
+		let before = makeField();
 		for (const scene of SCENES) {
 			const start = users.sample(scene, 0, makeField());
 			const end = before;
@@ -137,7 +133,7 @@ describe('scenes about the users', () => {
 				expect(clashes(users.sample(scene, (users.act(scene).duration * k) / 80, field), 0.002)).toEqual([]);
 	});
 	it('are the same for the same time, in whatever order they are asked for', () => {
-		const again = new Users(usersData(data.distributions), closing);
+		const again = new Users(usersData(data.distributions));
 		for (const scene of [...SCENES].reverse())
 			expect(again.sample(scene, 3.3, makeField())).toEqual(users.sample(scene, 3.3, makeField()));
 	});
@@ -152,8 +148,8 @@ describe('scenes about the users', () => {
 			}
 	});
 	it('never put a name between the two plates', () => {
-		const inner = { mobile: 'right', fixed: 'left' };
-		for (const { group } of users.labels('counting')) expect(group.edge.side).not.toBe(inner[group.network]);
+		const inner = { first: 'right', second: 'left' };
+		for (const { group } of users.labels('counting')) expect(group.edge.side).not.toBe(inner[group.plate]);
 	});
 });
 
@@ -193,13 +189,8 @@ describe('free exploration of the users', () => {
 		expect(dyeOf({ by: 'connections' }, 'machines')).not.toEqual(dyeOf({ by: 'files' }, 'bots'));
 		expect(dyeOf({ by: 'connections' }, 'personal')).toEqual(dyeOf({ by: 'files' }, 'people'));
 	});
-	it('goes from any table to any other, also to those of the part before, without clashes', () => {
-		const before: Look[] = [
-			{ by: 'plain', network: 'both' },
-			{ by: 'content', network: 'mobile' },
-			{ by: 'apps', network: 'both' }
-		];
-		const all = [...LOOKS.map((l) => users.arrange(l)), ...before.map((l) => show.arrange(l))];
+	it('goes from any table to any other without clashes', () => {
+		const all = [...LOOKS.map((l) => users.arrange(l)), users.plain(true)];
 		const field = makeField();
 		for (const a of all)
 			for (const b of all) {
@@ -329,11 +320,8 @@ describe('cameras for the users', () => {
 		expect([...new Set(behind)]).toEqual([]);
 	});
 	it.each(frames)('begin where the scene before has ended at $width × $height', (frame) => {
-		const ends = [
-			platePose(show, 'closing', 999, frame),
-			...SCENES.map((s) => usersPose(users, s, 999, frame))
-		];
-		SCENES.forEach((scene, i) => {
+		const ends = SCENES.map((s) => usersPose(users, s, 999, frame));
+		SCENES.slice(1).forEach((scene, i) => {
 			const [a, b] = [ends[i]!, usersPose(users, scene, 0, frame)];
 			expect(a.dist / b.dist).toBeCloseTo(1, 4);
 			expect(a.quat.angleTo(b.quat)).toBeLessThan(1e-4);

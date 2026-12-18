@@ -15,7 +15,7 @@ import {
 	tablePose,
 	type TableShot
 } from './interconnect';
-import { PAPER } from './online';
+import { PAPER } from '../world/state';
 import { MAP_SCENES, mapPose } from './travel-poses';
 import {
 	type Connection,

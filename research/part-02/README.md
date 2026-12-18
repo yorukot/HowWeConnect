@@ -1,6 +1,6 @@
 # Part 02: what we do online
 
-Index of the research behind the second part of the tour, with the decisions and their reasons. Checked on 2026-12-16.
+This chapter was removed from the tour. These notes document the original calculations and their sources. Checked on 2026-12-16.
 
 ## Result
 
@@ -26,7 +26,7 @@ All shares come from one report: Sandvine, *The Global Internet Phenomena Report
 | `data/raw/traffic-mix/` | Tables as printed, one file per report, and `ownership.json` |
 | `data/sources/traffic-mix.json`, `traffic-method.json`, `application-ownership.json` | Source records: address, dates, licence, how each was read |
 | `data/calculations/derivations.json`, part `mix` | Formula of every figure in the story |
-| `scripts/data/build_mix.py` | Raw tables to `src/lib/data/traffic-mix.json` |
+| `scripts/data/build_mix.py` | Raw tables to `data/processed/traffic-mix.json` |
 | `scripts/validation/validate.py`, `check_mix` | Recomputes everything from the raw tables |
 
 The reports may not be redistributed, so they are not stored here. The two notes on the report list the addresses and SHA-256 checksums.

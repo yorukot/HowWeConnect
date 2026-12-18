@@ -19,7 +19,7 @@ import {
 	viewOfId
 } from '../tour/explore';
 import type { Measures } from '../tour/figures';
-import { isPair, isUsers, type Look, offered, tableOf, worldOf } from '../tour/looks';
+import { isPair, type Look, tableOf, worldOf } from '../tour/looks';
 import { TourMachine } from '../tour/machine';
 import { fitPose, roomFor } from '../tour/plates';
 import { type Mark, SEQUENCE, type Step, type SubjectId } from '../tour/sequence';
@@ -57,7 +57,7 @@ interface Flight {
 	loose: boolean;
 }
 
-export type Place = 'system' | 'earth' | 'drive' | 'plates' | 'users' | TopicId;
+export type Place = 'system' | 'earth' | 'drive' | 'users' | TopicId;
 
 /**
  * Decides where the camera is and what the world looks like, in both modes.
@@ -581,9 +581,7 @@ export class Director {
 			return;
 		}
 		const { look } = this.exhibit;
-		if (place === 'plates')
-			return this.look(look && !isUsers(look) ? look : { by: 'content', network: 'mobile' });
-		if (place === 'users') return this.look(look && isUsers(look) ? look : { by: 'people' });
+		if (place === 'users') return this.look(look ?? { by: 'people' });
 		this.#leave();
 		this.#close();
 		this.#snapshot();
@@ -591,7 +589,7 @@ export class Director {
 		const f = this.frame;
 		const rest: World = { ...REST, drivesOpacity: 1 };
 		const middle = f.portrait ? 0 : 0.02;
-		const targets: Record<Exclude<Place, 'earth' | 'plates' | 'users' | TopicId>, () => [Pose, World]> = {
+		const targets: Record<Exclude<Place, 'earth' | 'users' | TopicId>, () => [Pose, World]> = {
 			drive: () => [drivePose(f, -18, 26, 0, middle), rest],
 			system: () => [moonPose(f), { ...rest, satellites: 0 }]
 		};
@@ -612,8 +610,7 @@ export class Director {
 	}
 
 	/** Shows one of the tables of the hundred drives. The camera only moves if it has to. */
-	look(wanted: Look): void {
-		const look = offered(wanted);
+	look(look: Look): void {
 		const near = this.subject === 'plates' && this.exhibit.opacity > 0.5;
 		this.#leave();
 		this.#close();
@@ -845,11 +842,9 @@ export class Director {
 		// Blocks stay on the ground as the camera leaves and are there when it returns.
 		if (to.blocks < 0.001) {
 			out.blocks = t < 0.7 ? from.blocks : 0;
-			Object.assign(out, { haze: from.haze, taken: from.taken });
+			if (from.blocks > 0) out.haze = lerp(from.haze, 1, smoothstep(0, 0.65, t));
 		} else {
 			if (from.blocks < 0.001) Object.assign(out, { blocks: t > 0.4 ? to.blocks : 0, haze: to.haze });
-			// The drives shown elsewhere are missing from their block from the first moment on.
-			out.taken = to.taken;
 		}
 	}
 
@@ -897,19 +892,8 @@ const FINISHING = ['crowd', 'offline', 'split', 'lit', 'haze'] as const;
 /** The table a step of the tour is showing when the visitor leaves it there. */
 export function lookOf(step: string, time: number): Look {
 	switch (step) {
-		case 'sample':
-			return { by: 'plain', network: 'mobile' };
-		case 'streaming':
-		case 'remaining':
-			return { by: 'content', network: 'mobile' };
-		case 'apps':
-			return { by: 'apps', network: 'mobile' };
-		case 'companies':
-			return { by: time < 5 ? 'apps' : 'owners', network: 'mobile' };
-		case 'networks':
-			return { by: 'apps', network: 'both' };
 		case 'people':
-			return time < 2.8 ? { by: 'plain', network: 'both' } : { by: 'people' };
+			return { by: 'people' };
 		case 'connections':
 			return { by: 'connections' };
 		case 'quiet':
@@ -921,7 +905,7 @@ export function lookOf(step: string, time: number): Look {
 		case 'crawlers':
 			return { by: 'crawlers' };
 		default:
-			return { by: 'plain', network: 'both' };
+			return { by: 'plain' };
 	}
 }
 

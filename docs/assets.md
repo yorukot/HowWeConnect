@@ -4,8 +4,9 @@ Every file that the site ships, where it comes from, under which license, what w
 which script makes it. Licenses are stated as recorded in `data/sources/` or in the package of the
 asset. What could not be established is under [Open questions](#open-questions).
 
-"Own work" means made for this project. The project itself has no license yet, see
-[Open questions](#open-questions).
+"Own work" means made for this project. The [MIT License](../LICENSE) covers the original software.
+See [asset licenses](../ASSETS-LICENSES.md) and [data licenses](../DATA-LICENSES.md) for the separate
+terms that apply to the content, including data embedded in source files.
 
 ## 3D models
 
@@ -90,7 +91,7 @@ The land at Toucheng is real, the station is not. Real data in these files:
 
 | File and part | Data | License | Required credit |
 | --- | --- | --- | --- |
-| `coast-1k.glb`: heights of the land, the beach and Turtle Island | Copernicus DEM GLO-30, cell N24 E121 | Copernicus license, free for the general public | The notice below |
+| `coast-1k.glb`: heights of the land, the beach and Turtle Island | Copernicus DEM GLO-30, cell N24 E121 | Copernicus license, free for the general public | Both [Article 6 notices](../ASSETS-LICENSES.md#copernicus-worlddem-30) |
 | `coast-1k.glb`: fields, woods, roads and a part of the houses | OpenStreetMap, extract by Geofabrik of 2026-12-09 | ODbL 1.0 | © OpenStreetMap contributors, with the ODbL named |
 | `landing-1k.glb`: ground around the station | The ground of `coast-1k.glb` | As the two rows above | As the two rows above |
 | `landing-1k.glb`: sea floor beside the beach | GEBCO_2026 Grid | Public domain | Acknowledgement of GEBCO |
@@ -99,9 +100,8 @@ The land at Toucheng is real, the station is not. Real data in these files:
 | `src/lib/data/ocean-profile.json`: depth along the cable | GEBCO_2026 for the first 1,180 km, then NOAA ETOPO 2022 | Public domain; CC0 1.0 | Acknowledgement of GEBCO; citation of ETOPO requested |
 | `src/lib/data/travel-coast.json`: places of the trees | Written together with `coast-1k.glb` | As `coast-1k.glb` | As `coast-1k.glb` |
 
-- **Copernicus asks for this notice**: "produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and
-  © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all
-  rights reserved".
+- Keep the [Copernicus attribution and liability statement](../ASSETS-LICENSES.md#copernicus-worlddem-30)
+  with the modified terrain, including the landing station scene.
 - **Titles of the model of Taiwan**: 內政部 2025, 2025年版全臺灣20公尺網格數值地形模型DTM資料, and 內政部 2020,
   2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料.
 - **Changes to the land**: simplified, and smoothed where it is flat, because the elevation model contains
@@ -331,7 +331,7 @@ Data of TeleGeography must not be used, in any form. Its license does not allow 
 - `scripts/part-07/place_requests.py` makes `requests.json` from `people.bin`. Run it again whenever `people.bin` changes.
 - The picture never shows live positions. The date of the data is on the page.
 
-## Data of Parts 08 and 09
+## Data of Parts 07 and 08
 
 In `static/data/divide`, loaded when a picture first needs it. Made by the scripts in `scripts/part-08/`,
 whose headers name every input. The numbers that the texts say are in `src/lib/data/divide-*.json`, each
@@ -344,7 +344,7 @@ with the ids of its sources.
 | `atlas/regions.json`, `regions-2048.webp`, `regions-4096.webp` | The countries of the atlas, and which one each point of the Earth belongs to | Natural Earth 1:50m | Public domain | `build_speed_atlas.py` |
 | `atlas/speed-*.json` | Speed tests per country, 2026 Q3 | Speedtest by Ookla Global Fixed and Mobile Network Performance Maps | **CC BY-NC-SA 4.0**, with the attribution text in each file | `build_speed_atlas.py` |
 | `atlas/adoption.json`, `adoption-<year>.json` | Share of people using the Internet, as published | World Bank and Our World in Data; Taiwan's Ministry of Digital Affairs | CC BY 4.0; CC0 1.0 | `build_atlas_layers.py` |
-| `atlas/coverage-3g.json`, `coverage-4g.json` | Share of people within reach of 3G or 4G | ITU through the World Bank | CC BY 4.0 | `build_atlas_layers.py` |
+| `atlas/coverage-3g.json`, `coverage-4g.json` | Share of people within reach of 3G or 4G | ITU through the World Bank | CC BY 4.0 per catalog record, [scope under review](../DATA-LICENSES.md#itu) | `build_atlas_layers.py` |
 | `atlas/ipv6.json` | Share of tested users that can use IPv6 | APNIC Labs | © APNIC, re-use with attribution | `build_addresses.py` |
 | `atlas/ipv4-per-person.json` | IPv4 addresses registered in a country, per person | Statistics of the regional registries, UN World Population Prospects 2024 | As the registries; CC BY 3.0 IGO | `build_atlas_layers.py` |
 | `atlas/profile.json` | Population, working time for mobile data in eight economies, and the point that the globe turns to | UN World Population Prospects 2024, our calculations | CC BY 3.0 IGO | `build_atlas_layers.py` |
@@ -353,10 +353,10 @@ with the ids of its sources.
 - Each file of the atlas states its license, its period and the ids of its sources in its header. The
   legend of the atlas shows them.
 - The RIPE NCC allows its records only unmodified, so `ipv4-map.bin` holds sums and no single record.
-- CAIDA's agreement grants use in publications, not passing on the datasets. Only links that a picture
-  draws and AS names are shipped, no names of organizations. CAIDA's files are not in the repository.
-- Prices and affordability per country are not shipped: ITU's country files of prices have no license
-  that lets them be passed on.
+- The site uses selected CAIDA links and AS names. The repository also contains derived node and
+  neighbor tables. See [CAIDA](../DATA-LICENSES.md#caida) for the distinction.
+- The atlas shows working time for eight economies. The repository contains additional price
+  fields from ITU spreadsheets. See [ITU](../DATA-LICENSES.md#itu) before redistributing them.
 
 ## Fonts
 
@@ -404,26 +404,24 @@ Render the poster again after a change to the globe, the cables on it or the ope
 ## Data
 
 Figures from publications are used as facts and cited in the notes panel. `data/sources/` records
-the license of each source. No picture or text of a source is shipped as a copy. Tables of data are
-shipped only where their license allows it, in the form that the page draws: see
-[Satellites and stars](#satellites-and-stars) and [Data of Parts 08 and 09](#data-of-parts-08-and-09).
+the terms recorded for each source. For the data files used in the visualizations, see
+[Satellites and stars](#satellites-and-stars) and [Data of Parts 07 and 08](#data-of-parts-07-and-08).
 Conditions to keep in mind:
 
 - **Non-commercial.** ITU publishes Facts and Figures under CC BY-NC-SA 3.0 IGO, Ookla its open data
   under CC BY-NC-SA 4.0, and Cloudflare the data files of Radar under CC BY-NC 4.0. All three exclude
   commercial use. The speed layers derived from Ookla's data carry its license.
 - **CAIDA.** Its Acceptable Use Agreement asks that the data be cited, and that every publication that
-  uses it, web pages included, be reported to CAIDA. By `research/part-08/as-topology.md`, the report
-  has not been made yet.
+  uses it, web pages included, be reported to CAIDA. See [reporting instructions](../DATA-LICENSES.md#caida).
 - **Credits.** The page names its sources in the section `credits` of
-  `src/lib/i18n/locales/en/info.ts` and in the notes of each scene of Parts 08 and 09.
+  `src/lib/i18n/locales/en/info.ts` and in the notes of each scene of Parts 07 and 08.
 
 ## Software in the build
 
 three.js with its meshopt decoder (MIT), d3-geo (ISC), Svelte and SvelteKit (MIT).
 
-`static/licenses.txt` holds the full texts for this software, for the fonts and for `sgp4`. The site links to
-it. Write it again after a change of dependencies:
+`static/licenses.txt` contains the project's MIT license and the notices for dependencies, fonts and
+`sgp4`. The site links to it. Regenerate it when the license, dependencies or fonts change.
 
 ```sh
 node scripts/assets/build_licenses.mjs
@@ -439,7 +437,7 @@ a copy of the repository.
 
 ## Making the assets again
 
-Needs `.venv`, see the [README](../README.md#requirements-and-installation). Run everything from the
+Set up [the Python environment](development.md#requirements-and-installation) first. Run everything from the
 root of the project.
 
 Models, in this order, because some scripts read what earlier ones write. `build_coast.py` also needs the
@@ -584,13 +582,12 @@ The numbers are the azimuth and the elevation of the camera in degrees.
 3. **Outlines taken from pictures.** The manual of the hard drive is "All rights reserved". The proportions of the aircraft were measured in planning documents of makers, and
    those of the broadband satellite in drawings of its operator. Whether tracing or measuring an outline
    needs permission was not examined.
-4. **The project itself** has no license file. Until there is one, nobody else may reuse its code or
-   its own models.
-5. **SIGCables routes.** EMODnet publishes them under CC BY 4.0, and we use them from there. The SIGCables
+4. **SIGCables routes.** EMODnet publishes them under CC BY 4.0, and we use them from there. The SIGCables
    site itself states no license, and an import of the same cables into OpenStreetMap has no recorded
    permission.
-6. **Text of the Copernicus license.** The terms were read on the web page of the data space, not in the
-   license document itself. Whether it asks for more than the notice is not established.
-7. **Files derived from CAIDA's data.** In our reading of the agreement, the page may ship the files
-   derived for its pictures, with the citation and the report to CAIDA. This has not been confirmed with
-   CAIDA, see `research/part-08/as-topology.md`.
+5. **CAIDA.** Confirm publication reporting and the scope of permission for the browser files and
+   the tables in Git. See [topology research](../research/part-08/as-topology.md).
+6. **Coverage and prices.** Verify the scope of the World Bank release of ITU indicators and permission
+   for the selected spreadsheet fields. See [data licenses](../DATA-LICENSES.md#itu).
+7. **Transcribed tables.** Check applicable rights before redistributing extracts from commercial
+   reports, including the traffic tables in `data/raw/traffic-mix/`.

@@ -250,19 +250,15 @@ Never edit files in `src/lib/data/` by hand.
 
 ## Scenes with the hundred drives
 
-Scenes of this kind show shares as groups of drives on a plate. Two chapters use them. They are the
-model for further ones:
+The `users` chapter shows shares as groups of drives on a plate. Files below are in `src/lib`.
 
-| Part of the work                            | Chapter `online`        | Chapter `users`                     |
-| ------------------------------------------- | ----------------------- | ----------------------------------- |
-| Steps and their sentences                   | `tour/online.ts`        | `tour/users.ts`                     |
-| Where each drive is at any moment           | `stats/show.ts`         | `stats/users.ts`                    |
-| What stands beside the drives               |                         | `stats/crowd.ts`, `stats/blocks.ts` |
-| Cameras                                     | `tour/plates.ts`        | `tour/users-poses.ts`               |
-| Shares                                      | `data/traffic-mix.json` | `data/users.json`                   |
-| Script that writes the shares               | `build_mix.py`          | `build_users.py`                    |
-
-The folders are in `src/lib`, the scripts in `scripts/data`. Both chapters share these modules:
+| Part of the work                  | Files                                  |
+| --------------------------------- | -------------------------------------- |
+| Steps and their sentences         | `tour/users.ts`                        |
+| Positions of the drives           | `stats/users.ts`                       |
+| People and blocks                 | `stats/crowd.ts`, `stats/blocks.ts`      |
+| Cameras                           | `tour/plates.ts`, `tour/users-poses.ts` |
+| Shares                            | `data/users.json`                      |
 
 - `stats/apportion.ts` turns shares into whole drives (largest remainders).
 - `stats/plate.ts` arranges groups on a plate and gives their names (`Plate`, `spotlight`, `LabelCue`).
@@ -271,33 +267,30 @@ The folders are in `src/lib`, the scripts in `scripts/data`. Both chapters share
 
 ### Adding a scene
 
-1. Add the name of the scene to `SceneId` in `show.ts` or `UsersSceneId` in `users.ts`, and its builder
+1. Add the name of the scene to `UsersSceneId` in `users.ts`, and its builder
    to the record in `#scene`. Each act starts where the one before it ends. Tables that count
    different things must close to one plain plate in between.
-2. Add its camera to `keys()` in `plates.ts` or `users-poses.ts`.
-3. Add the step with the helper `step({ ... })` at the top of `tour/online.ts` or `tour/users.ts`. It
+2. Add its camera to `keys()` in `users-poses.ts`.
+3. Add the step with the helper `step({ ... })` at the top of `tour/users.ts`. It
    fills in the chapter, the packs, the camera and the world.
 4. Add a case to `lookOf()` in `src/lib/engine/director.ts`. It says which table free exploration
    shows when the visitor leaves the tour there.
 
-The `duration` of a step must not be shorter than its act. `tests/unit/online.test.ts` and
-`tests/unit/users-steps.test.ts` compare them.
+The `duration` of a step must not be shorter than its act.
+`tests/unit/users-steps.test.ts` checks this.
 
 ### Adding a table to free exploration
 
-Free exploration offers the tables of both chapters in one panel.
-
-- `src/lib/tour/looks.ts` joins them. `Look` is the choice of a table. Here it is decided how the table
+- `src/lib/tour/looks.ts` defines `Look`, the choice of a table. It determines how the table
   is arranged (`tableOf`), from where the drives part (`origin`), what surrounds it (`worldOf`), and
   whether its groups can be picked out (`canPick`).
 - `src/lib/ui/tables.ts` says what the panel shows: the buttons, the columns, the rows and the notes
   for each row. `Tables.svelte` only lays this out.
-- The texts are in `ui.ts`: `table.*` for the panel, `mix.*` and `users.*` for the names of groups. Names
-  of products and companies come from the data file.
+- In `ui.ts`, use `table.*` for the panel and `users.*` for group names.
 
-## Parts 08 and 09 and the ending
+## Parts 07 and 08 and the ending
 
-The last three chapters are `divide` (Part 08, "The digital divide"), `networks` (Part 09, "The shape
+The last three chapters are `divide` (Part 07, "The digital divide"), `networks` (Part 08, "The shape
 of the Internet") and `ending` ("The Internet is us"). `src/lib/tour/divide.ts` joins their scenes
 into `DIVIDE`, `NETWORKS` and `FINALE`:
 
@@ -322,16 +315,15 @@ What the scenes draw is split by drawing, not by scene. The layer `divide` of `L
 `src/lib/divide/state.ts`. Each is drawn by `src/lib/engine/actors/divide-<part>.ts`, which
 `actors/divide.ts` loads the first time a step needs the pack `divide-<part>`. Nothing of them loads
 for the first view. The numbers that the texts say, each with the ids of its sources, are in
-`src/lib/data/divide-*.json`. Where those come from is in the
-[README](../README.md#the-data-of-parts-08-and-09).
+`src/lib/data/divide-*.json`. See [how to rebuild the data for Parts 07 and 08](development.md#the-data-of-parts-07-and-08).
 
 **How the scenes join.** `hub` in `src/lib/tour/divide-common.ts` is the picture between scenes: the
-Earth where Part 07 leaves it, without cables, and on it the people of the present as points, those
+Earth where the space chapter leaves it, without cables, and on it the people of the present as points, those
 online told apart from those offline. Each scene starts from it and comes back to it at its end, unless
 the scenes on both sides of a boundary agree on another picture there. Because every step starts from
 `hub` or passes it, `divide.ts` adds the pack `divide-humanity` to every step (`withPeople`).
 `tests/unit/divide-chain.test.ts` checks that the three chapters come in this order, and that each step
-begins exactly where the one before it ends, from the last picture of Part 07 on, in four window shapes.
+begins exactly where the one before it ends, from the last picture of the space chapter on, in four window shapes.
 A new scene must do the same.
 
 **Sources.** `build_facts.py` puts every source that `src/lib/i18n/locales/en/divide/*.ts` or

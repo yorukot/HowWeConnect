@@ -23,12 +23,12 @@
 | 西班牙文 | `/es/`　cómo funciona internet en 3D | `/es/guide/`　cómo viajan los datos、cables submarinos |
 | 日文 | `/ja/`　インターネットの仕組み、3D地球儀 | `/ja/guide/`　データの経路、海底ケーブル、衛星通信 |
 
-互動版導入台北到太平洋彼岸的情境，強調讀者能操作的地球、海纜和衛星。閱讀版聚焦資料傳輸過程和數字來源。十個章節都有目錄錨點和前往相對應 3D 畫面的連結。各語言閱讀版的正文直接呈現在 HTML，包含計算方式、限制與引用。文案沿用資料估算的性質，避免誤導讀者把模擬當成即時量測。
+互動版從「網際網路如何把我們連在一起？」出發，邀請讀者轉動 3D 地球，探索海底電纜、衛星軌道與各國的數位落差。閱讀版聚焦資料傳輸過程和數字來源。九個章節都有目錄錨點和前往相對應 3D 畫面的連結。各語言閱讀版的正文直接呈現在 HTML，包含計算方式、限制與引用。文案沿用資料估算的性質，避免誤導讀者把模擬當成即時量測。
 
 ## 讀者從搜尋結果進站後
 
-- 以「海底電纜」為例，進入繁中閱讀版後，點第五章可到 `#chapter-ocean`。在介紹海纜登陸的段落下方，可直接前往 `#ocean-crossing` 查證資料。每份閱讀版有 81 個這類連結，指向 79 個不同的附註位置，連結文字沿用相應的標題。頁首還能展開 31 節附註的完整目錄，各節末尾可以返回目錄。
-- 閱讀版的 JSON-LD 以 [hasPart](https://schema.org/hasPart) 和 [WebPageElement](https://schema.org/WebPageElement) 列出畫面上十個章節的順序、名稱和定位網址。它們仍是同一份文件，sitemap 只收錄閱讀版主網址。
+- 以「海底電纜」為例，進入繁中閱讀版後，點第四章可到 `#chapter-ocean`。在介紹海纜登陸的段落下方，可直接前往 `#ocean-crossing` 查證資料。每份閱讀版有 75 個這類連結，指向 74 個不同的附註位置，連結文字沿用相應的標題。頁首還能展開 30 節附註的完整目錄，各節末尾可以返回目錄。
+- 閱讀版的 JSON-LD 以 [hasPart](https://schema.org/hasPart) 和 [WebPageElement](https://schema.org/WebPageElement) 列出畫面上九個章節的順序、名稱和定位網址。它們仍是同一份文件，sitemap 只收錄閱讀版主網址。
 - 在 3D 場景連結附上 HTML 片段，例如 `?step=crossing#step-crossing`。支援 3D 時會播放該幕，停用腳本時瀏覽器可以直接捲動到對應段落。只有 `?step=` 的舊網址需有 JavaScript 才能解析參數。缺少 WebGL 時，也可以切換語言並保留場景位置。
 - 複查頁面可見文字，發現三種譯本的「網際網路地圖集」整節沿用英文。已補齊繁中、日文、西文的內文與圖例，並翻譯缺漏的介面文字。原有的九處引用、數據期間和授權聲明均保留。從英文閱讀版回到互動版時，站內連結所選語言優先於較早儲存的偏好。直接造訪首頁仍會套用偏好。[Google 多語網站指南](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
 
@@ -58,7 +58,7 @@
 - X 使用 `summary_large_image`，明列標題、摘要、圖片與替代文字。X 原開發者文件網址目前導向入口頁，欄位行為參考[列有舊版文件存檔的技術說明](https://www.septune.dev/guides/twitter-card-not-showing)。沒有指定未經確認的社群帳號。
 - 以 `max-image-preview:large` 允許大型圖片預覽。實際選圖、裁切與顯示位置由平台決定。[Google Discover 圖片建議](https://developers.google.com/search/docs/appearance/google-discover)
 - 原先的左右配置在置中裁成正方形時會切掉字首。新版把標誌、品牌和當地語言標題都放在中間 560 像素內。產圖程式會檢查文字溢出，確保置中裁成 630 × 630 仍能讀到完整標題。
-- 改動標題、字型、地球素材、圖示或新增語言後，依 [README 的產生步驟](../README.md#search-and-link-previews) 重建卡片。JPEG 只供分享工具抓取。一般瀏覽器開啟頁面時使用原有的地球 WebP。
+- 改動標題、字型、地球素材、圖示或新增語言後，依[開發指南的步驟](development.md#search-and-link-previews)重建卡片。JPEG 只供分享工具抓取。一般瀏覽器開啟頁面時使用原有的地球 WebP。
 
 ## 效能與本機驗收
 

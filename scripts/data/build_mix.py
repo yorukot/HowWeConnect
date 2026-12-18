@@ -1,9 +1,9 @@
-"""Builds the traffic shares of "What we do online" from the published tables, exactly.
+"""Rebuild the archived download shares for the retired chapter.
 
 Every share is a printed volume divided by all downloads of the same network, so that 100 %
-means the same in every step. The percentages printed beside the applications are kept for
+uses the same denominator throughout each network. The percentages printed beside the applications are kept for
 comparison: they are shares of a smaller total that the report does not define.
-Reads data/raw/traffic-mix and writes src/lib/data/traffic-mix.json. No network access.
+Reads data/raw/traffic-mix and writes data/processed/traffic-mix.json. No network access.
 Run:  python3 scripts/data/build_mix.py
 """
 
@@ -175,7 +175,7 @@ def compute(report, ownership):
 
 def main():
     mix = compute(read("sandvine-gipr-2024"), read("ownership"))
-    out = ROOT / "src/lib/data/traffic-mix.json"
+    out = ROOT / "data/processed/traffic-mix.json"
     out.write_text(json.dumps(mix, indent="\t", ensure_ascii=False) + "\n")
     for key, d in mix["distributions"].items():
         print(f"{key}: {d['table']} over {d['total']['value']} {d['total']['unit']} ({d['total']['table']})")

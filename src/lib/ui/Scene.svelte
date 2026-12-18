@@ -14,9 +14,9 @@
 	import { ENDING_TIMES, measureJourney } from '../tour/divide-ending';
 	import { journeyCue } from './journey-text';
 	import { TOPICS } from '../tour/explore';
-	import { canPick, isUsers } from '../tour/looks';
+	import { canPick } from '../tour/looks';
 	import type { Details } from '../space/catalog';
-	import { SEQUENCE } from '../tour/sequence';
+	import { SEQUENCE, stepIndex } from '../tour/sequence';
 	import Captions from './Captions.svelte';
 	import { LiveFeed, useTranslator } from './context';
 	import Counter from './Counter.svelte';
@@ -77,7 +77,6 @@
 	const topic = $derived.by(() => {
 		if (!status) return undefined;
 		if (status.mode === 'tour') return SEQUENCE[status.index]?.topic;
-		if (status.look && isUsers(status.look)) return 'users';
 		if (status.topic) return TOPICS[status.topic].info;
 		const bySubject = {
 			earth: 'traffic',
@@ -85,7 +84,7 @@
 			craft: 'remote-aloft',
 			system: 'moon',
 			blocks: 'second',
-			plates: 'online',
+			plates: 'users',
 			quarter: 'travel',
 			cable: 'ocean',
 			place: 'remote-aloft'
@@ -186,7 +185,7 @@
 					// Without motion, a picture that plays on by itself stays until its sentences are read.
 					it.director.machine.reading = (index, stop) => readingTime(t, SEQUENCE[index]!, stop);
 					if (params.has('inspect')) Object.assign(window, { hwc: it, hwcCables: CABLES });
-					const step = SEQUENCE.findIndex((s) => s.id === params.get('step'));
+					const step = stepIndex(params.get('step'));
 					if (step >= 0) it.goTo(step);
 					const cable = params.get('cable');
 					if (cable) it.select(CABLES.findIndex((c) => c.id === cable));
@@ -543,7 +542,6 @@
 					cues={status.cues}
 					lit={atTables ? group : null}
 					look={atTables ? status.look : null}
-					users={atTables ? undefined : SEQUENCE[status.index]?.chapter === 'users'}
 					hidden={exploring ? ['largest'] : ['largest', 'streaming']}
 				/>
 			{/if}
@@ -589,10 +587,7 @@
 					<Figures {feed} cues={status.cues} />
 				{/if}
 				<Depth {feed} width={windowWidth} height={windowHeight} />
-				<div
-					class="counter"
-					class:beneath={!exploring && ['second', 'sample'].includes(SEQUENCE[status.index]?.id ?? '')}
-				>
+				<div class="counter" class:beneath={!exploring && SEQUENCE[status.index]?.id === 'second'}>
 					<Counter {clock} visible={status.counter} quiet={reduced} />
 				</div>
 				<!-- The menu of Explore stands beside the way back into the tour. -->

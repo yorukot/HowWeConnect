@@ -15,7 +15,7 @@ of its own in the build. A language button beside the name of the site switches 
 | `locales/en/ui.ts`        | Buttons, labels, tables, names of chapters and of groups.                              |
 | `locales/en/narrative.ts` | `cues`: the sentences of the tour. `scenes`: descriptions of the pictures.             |
 | `locales/en/info.ts`      | The notes panel: sections, sources, methods and credits.                               |
-| `locales/en/divide/`      | Parts 08 and 09 and the ending: one file for each scene, with its `ui`, `cues`, `scenes` and `info`, and `atlas.ts` for the Internet Atlas. `index.ts` joins them, and the three files above take them in. |
+| `locales/en/divide/`      | Parts 07 and 08 and the ending: one file for each scene, with its `ui`, `cues`, `scenes` and `info`, and `atlas.ts` for the Internet Atlas. `index.ts` joins them, and the three files above take them in. |
 
 The route is `src/routes/[[locale=locale]]`. English is at the root of the site. Every other language
 has its code as the address, with a slash at the end: `/zh-Hant/`, `/es/`, `/ja/`. `+page.ts` lists
@@ -140,8 +140,7 @@ the keyboard. The only expected external request is the Umami script, stubbed in
 - `[[…]]` marks the part of a cue set in large type. Keep exactly one pair where English has one.
 - `[label](source:<id>)` in `info.ts` links to a source. Translate the label only.
 - Do not write numbers from the data into a text.
-- Names of products and companies come from `src/lib/data/traffic-mix.json`. Names of cables and
-  landing places come from the cable data. Neither is translated.
+- Cable names and landing places come from the cable data and stay in the original language.
 
 ### Plurals
 
@@ -183,7 +182,7 @@ brackets around each text. It exists only for tests.
 
 - `tests/unit/i18n.test.ts` checks that it covers every text of the interface, and that neither its
   code nor the test folder appears in `src`.
-- `tests/e2e/layout.spec.ts` and `online.spec.ts` lengthen the texts on the page and check that nothing is
+- `tests/e2e/layout.spec.ts` and `users.spec.ts` lengthen the texts on the page and check that nothing is
   cut off or covered.
 
 Do not register it in `registry.ts`.
@@ -205,6 +204,6 @@ Do not register it in `registry.ts`.
 `src/lib/ui/PageHead.svelte` reads the locale registry for reciprocal `hreflang` links on the tour
 and the reading guide. Each edition has its own canonical URL and English `x-default`.
 Translate `site.topic`, `site.description`, `site.preview` and all `guide.*` texts. Regenerate
-the localized JPEGs and check the published URLs following the [build instructions](../README.md#search-and-link-previews).
+the localized JPEGs and check the published URLs following the [build instructions](development.md#search-and-link-previews).
 
 Do not choose a language from the browser settings without showing the visitor how to change it.

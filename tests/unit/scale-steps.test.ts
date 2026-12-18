@@ -100,7 +100,7 @@ describe('what the blocks say', () => {
 	});
 	it('has a name for every mark in the first three parts', () => {
 		for (const { chapter, marks = [] } of SEQUENCE)
-			if (['scale', 'online', 'users'].includes(chapter))
+			if (['scale', 'users'].includes(chapter))
 				for (const { id } of marks) expect(en.ui).toHaveProperty([`${chapter}.${id}`]);
 	});
 });
@@ -132,7 +132,7 @@ describe('the outline of a person', () => {
 describe('the sentences of the first three parts', () => {
 	it('all have time to be read', () => {
 		for (const { chapter, cues, duration, hold } of SEQUENCE) {
-			if (!['scale', 'online', 'users'].includes(chapter)) continue;
+			if (!['scale', 'users'].includes(chapter)) continue;
 			for (const { id, from, to = duration + hold } of cues) {
 				const { params, count } = cueParams(t, id as CueKey);
 				const words = t.cue(id as CueKey, params, count).split(' ').length;

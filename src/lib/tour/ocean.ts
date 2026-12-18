@@ -1,5 +1,5 @@
 /**
- * Fifth part of the tour: beneath the ocean.
+ * Beneath the ocean.
  *
  * As in the other parts, a step says when its sentences appear, where the camera is and what
  * state everything is in, all as functions of its own time. The numbers that run beside the

@@ -102,7 +102,7 @@ export class Blocks {
 			);
 	}
 
-	update(view: View, drivesPerSecond: number, { blocks: seconds, taken, haze }: World): void {
+	update(view: View, drivesPerSecond: number, { blocks: seconds, haze }: World): void {
 		this.#haze.value = haze;
 		const visible = seconds > 0.001 && view.dist < 3000 && haze < 0.99;
 		// Shadows on the ground go first, while the blocks themselves are still there.
@@ -116,7 +116,6 @@ export class Blocks {
 			if (full < 1) continue;
 			const { right, away } = blockPosition(i);
 			for (let k = 0; k < STACKS; k++) {
-				const layers = i === 0 ? full - Math.ceil((taken - k) / STACKS) : full;
 				const dx = ((k % 2) - 0.5) * (HDD.depth + 0.004);
 				const dz = (Math.floor(k / 2) - 0.5) * (HDD.width + 0.004);
 				this.#at
@@ -126,7 +125,7 @@ export class Blocks {
 					.sub(view.position)
 					.divideScalar(view.nearUnit);
 				const s = 1 / view.nearUnit;
-				this.#scale.set(s, layers * HDD.height * s, s);
+				this.#scale.set(s, full * HDD.height * s, s);
 				this.#matrix.compose(this.#at, DRIVE_AXES.quat, this.#scale);
 				this.#mesh.setMatrixAt(n++, this.#matrix);
 			}

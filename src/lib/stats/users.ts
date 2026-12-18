@@ -1,8 +1,8 @@
 /**
  * The compositions of "Who is using it?".
  *
- * The same hundred drives as before, now cut along other tables. Each table counts something
- * else, so between two of them the plate always closes and becomes plain metal again.
+ * Each table counts something different. The hundred drives return to plain metal
+ * between tables.
  *
  * What the drives cannot show is described by four numbers from 0 to 1 beside them: a
  * hundred people behind the plates, and the division of every drive into ten blocks for a
@@ -12,7 +12,7 @@ import { apportion, type Share } from './apportion';
 import { type Act, type Change, dyeing, finish, makeAct, type Passage, play, travel } from './choreography';
 import { BLOCKS, LEAD, outermost } from './blocks';
 import { DYES } from './dyes';
-import { CAPACITY, copyField, DYE, type Field, makeField, PITCH } from './field';
+import { CAPACITY, copyField, type Field, makeField, PITCH } from './field';
 import { branch, type Branch, mirror, partition } from './partition';
 import {
 	AISLE,
@@ -144,14 +144,11 @@ export class Users {
 	/** Distance of each plate from the middle of the floor when both are on show. */
 	readonly apart: number;
 	readonly #data: UsersData;
-	/** What the part before has left on the floor. */
-	readonly start: Field;
 	readonly #plates = new Map<Cut, Plate>();
 	readonly #acts = new Map<UsersSceneId, { act: Act; labels: LabelCue[] }>();
 
-	constructor(data: UsersData, start: Field) {
+	constructor(data: UsersData) {
 		this.#data = data;
-		this.start = start;
 		this.online = counted(data.people).portions[0]!.units;
 		const machines = counted(data.data).portions[0]!.units;
 		this.lit = Array.from({ length: machines }, (_, i) => outermost(i));
@@ -178,7 +175,7 @@ export class Users {
 		plate = new Plate(
 			second ? mirror(cut) : cut,
 			counts,
-			second ? 'fixed' : 'mobile',
+			second ? 'second' : 'first',
 			undefined,
 			pair ? (second ? 'left' : 'right') : undefined,
 			this.#data[table].digits
@@ -207,7 +204,7 @@ export class Users {
 		if (!known) {
 			const labels: LabelCue[] = [];
 			const build: Record<UsersSceneId, (labels: LabelCue[]) => Act> = {
-				people: () => this.#gather(),
+				people: () => ({ ...makeAct(makeField(), []), duration: DURATION.people }),
 				connections: (l) => this.#connect(l),
 				quiet: (l) => this.#divide(l),
 				pages: (l) => this.#request(l),
@@ -231,19 +228,6 @@ export class Users {
 	/** The drives at a moment of a scene. Pure: the same time always gives the same field. */
 	sample(scene: UsersSceneId, time: number, out: Field): Field {
 		return play(this.act(scene), time, out);
-	}
-
-	/** The drives make way for the people: both plates fade into the paper. */
-	#gather(): Act {
-		const { dye, present } = this.start;
-		const faint = dye.slice();
-		for (let i = 0; i < CAPACITY; i++) faint[i * DYE + DYE - 1] = 1;
-		const units = [...present.keys()].filter((i) => present[i]! > 0.5);
-		const changes: Change[] = [
-			dyeing(faint, (i) => 0.3 + sweep(i) * 0.5, 1.1),
-			{ kind: 'leave', at: 2, units }
-		];
-		return { ...makeAct(this.start, changes), duration: DURATION.people };
 	}
 
 	/** The plain plate, with whatever else is on show left where it is. */
@@ -322,7 +306,7 @@ export class Users {
 		labels.push({
 			group: {
 				id,
-				network: 'mobile',
+				plate: 'first',
 				units,
 				share: share ?? 0,
 				digits,
@@ -355,6 +339,14 @@ export class Users {
 		changes.push(travel(kinds.at, apart, 1.6), dyeing(kinds.dye, apart, 1.2));
 		for (const id of bots) labels.push({ group: plate.group(id), from: apart + 1.1 });
 		return { ...makeAct(finish(this.act('quiet')), changes), duration: DURATION.pages };
+	}
+
+	/** Uncoloured drives between two unrelated tables. */
+	plain(pair: boolean): Arrangement {
+		if (!pair) return { field: this.#plain(), groups: [] };
+		const field = this.#plate('pages').set(makeField(), { x: -this.apart });
+		this.#plate('files').set(field, { x: this.apart });
+		return { field, groups: [] };
 	}
 
 	/** A settled composition for any table. */
@@ -391,7 +383,7 @@ export class Users {
 		return { field, groups };
 	}
 
-	/** A move from whatever is on show, also in the part before, to a settled composition. */
+	/** A move from whatever is on show, to a settled composition. */
 	passage(from: Field, to: Arrangement, seconds?: number): Passage {
 		return passageTo(from, to, seconds);
 	}
@@ -437,8 +429,7 @@ export class Users {
 		const plate = this.#plate('crawlers');
 		const ids = plate.partition.leaves.map((l) => l.id);
 		const colours = new Map(ids.map((id) => [id, this.#tone(ids, id)]));
-		const closed = this.#plate('pages').set(makeField(), { x: -this.apart });
-		this.#plate('files').set(closed, { x: this.apart });
+		const closed = this.plain(true).field;
 		const [cut, last] = [4.8, 7.8];
 		const asked = ids.at(-1)!;
 		const changes: Change[] = [
@@ -464,7 +455,7 @@ export class Users {
 
 /** Seconds until everything in a scene, people, blocks and camera included, has come to rest. */
 export const DURATION: Readonly<Record<UsersSceneId, number>> = {
-	people: 9.4,
+	people: 7,
 	connections: 8.6,
 	quiet: 14.6,
 	pages: 10.4,
@@ -488,7 +479,7 @@ export function usersWorld(scene: UsersSceneId, t: number): UsersWorld {
 	const ramp = (from: number, to: number) => Math.min(1, Math.max(0, (t - from) / (to - from)));
 	switch (scene) {
 		case 'people':
-			return { crowd: ramp(2.7, 5.7), offline: ramp(6, 9), split: 0, lit: 0 };
+			return { crowd: ramp(0.3, 3.3), offline: ramp(3.6, 6.6), split: 0, lit: 0 };
 		case 'connections':
 			return { crowd: 1 - ramp(0.1, 1.7), offline: 1, split: 0, lit: 0 };
 		case 'quiet': {

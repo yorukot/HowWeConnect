@@ -61,15 +61,6 @@ export const info7: readonly InfoSection[] = [
 					'Los aviones comerciales vuelan en crucero a distintas alturas. 11 km es lo típico. La Estación Espacial Internacional se dibuja a 400 km y suele volar entre 370 y 460 km.'
 				]
 			},
-			{ h: 'Proporciones de descargas' },
-			{
-				list: [
-					'Los 100 GB imaginados se reparten como las descargas móviles medias de la muestra. El uso de ninguna persona concreta es así.',
-					'El informe no define sus unidades. Tomamos 1 GB como 1000 MB.',
-					'Tampoco define downstream y upstream. Usamos el significado habitual: hacia el suscriptor y desde él.',
-					'Donde el informe se contradice, tomamos como correctas las etiquetas de la tabla 5.'
-				]
-			},
 			{ h: 'Personas y máquinas' },
 			{
 				list: [
@@ -131,17 +122,6 @@ export const info7: readonly InfoSection[] = [
 			{
 				list: [
 					'El manual del producto de Seagate da 20,20 mm para el mismo disco. Con ese valor, la pila sería un 1,05 % más alta.'
-				]
-			},
-			{ h: 'Las proporciones de descargas' },
-			{
-				list: [
-					'Proceden de una sola muestra de una empresa que vende el software usado para el recuento. La empresa dice que la muestra es representativa. No es el mundo, y no se dan ni operadores, ni países, ni ponderaciones, ni un margen de error.',
-					'Describen 2023, no {year}.',
-					'Dejan fuera las subidas, que son entre el 7 y el 8 % del tráfico del informe y tienen otra composición.',
-					'El informe dice cuánto tráfico clasifica el software, pero no con qué frecuencia se equivoca.',
-					'Algunos volúmenes del informe no pueden ser todos correctos. En las redes móviles, {nameFacebook} y {nameTiktok} tienen menos datos por usuario que por suscriptor. Las proporciones son más fiables que las cantidades.',
-					'Las diferencias pequeñas significan poco. La diferencia entre {nameYoutube} en redes móviles y en fijas es de solo uno o dos puntos, así que no la destacamos.'
 				]
 			},
 			{ h: 'Personas y máquinas' },
@@ -212,25 +192,25 @@ export const info7: readonly InfoSection[] = [
 		title: 'Créditos',
 		blocks: [
 			{
-				p: 'Datos de tráfico: UIT, Measuring digital development: Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Total y tasas calculados por How We Connect. La UIT no respalda esta página.'
+				p: 'El código original de How We Connect (© 2026 Yorukot) se publica bajo la [licencia MIT](asset:licenses.txt). Los [datos](https://github.com/yorukot/HowWeConnect/blob/main/DATA-LICENSES.md) y los [recursos visuales y tipografías](https://github.com/yorukot/HowWeConnect/blob/main/ASSETS-LICENSES.md) tienen sus propias condiciones de uso.'
 			},
 			{
-				p: 'Proporciones de descargas: Sandvine, The Global Internet Phenomena Report, marzo de 2024, © 2024 Sandvine Corporation. Proporciones de todas las descargas y sumas por empresa calculadas por How We Connect a partir de los volúmenes publicados. Sandvine y AppLogic Networks no respaldan esta página.'
+				p: 'Datos de tráfico: UIT, [Measuring digital development: Facts and Figures 2026](source:itu-ff2026-pdf) (© ITU 2026), [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Total y tasas calculados por How We Connect. La UIT no respalda esta página.'
 			},
 			{
-				p: 'Personas conectadas: UIT, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Conexiones: Ericsson Mobility Report, noviembre de 2026, © Ericsson 2026. Bélgica: BIPT. Alemania: Bundesnetzagentur, CC BY 4.0. Solicitudes: Cloudflare y Fastly. Wikipedia: Wikimedia Foundation, CC0. Las proporciones marcadas como cálculo nuestro son de How We Connect. Ninguno de estos editores respalda esta página.'
+				p: 'Personas conectadas: UIT, Facts and Figures 2026, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Conexiones: Ericsson Mobility Report, noviembre de 2026, © Ericsson 2026. Bélgica: BIPT. Alemania: Bundesnetzagentur, CC BY 4.0. Solicitudes: Cloudflare y Fastly. Wikipedia: Wikimedia Foundation, CC0. Las proporciones marcadas como cálculo nuestro son de How We Connect. Ninguno de estos editores respalda esta página.'
 			},
 			{
 				p: 'Los nombres de productos y empresas son marcas de sus propietarios y se usan aquí solo para identificarlos. Esta página no está afiliada a ninguno de ellos ni cuenta con su respaldo.'
 			},
 			{
-				p: 'El viaje de una señal: las fuentes de cada cifra se listan en las fuentes de datos. Datos abiertos: National Communications Commission, Taiwán, bajo la Open Government Data License, versión 1.0. Puntos de intercambio: Packet Clearing House. Los modelos son genéricos. Ninguno de los editores ni fabricantes nombrados en las notas respalda esta página.'
+				p: 'El viaje de una señal: las fuentes de cada cifra se listan en las fuentes de datos. Datos abiertos: National Communications Commission, Taiwán, bajo la [Open Government Data License](https://data.gov.tw/license), versión 1.0. Puntos de intercambio: Packet Clearing House. Los modelos son genéricos. Ninguno de los editores ni fabricantes nombrados en las notas respalda esta página.'
 			},
 			{
 				p: 'Cables submarinos: cifras de SubTel Forum, TeleGeography, la FCC, la UIT y los propietarios de los cables, cada uno nombrado donde se usa. Satélites y aviones: alturas de [Jonathan McDowell](https://planet4589.org), CC BY, y pruebas de velocidad de Ookla. Una parte de la ruta del barco procede de un informe que contiene información del sector público con licencia Open Government Licence v3.0 (Reino Unido). Ninguno de estos editores respalda esta página.'
 			},
 			{
-				p: 'La brecha digital: las fuentes de cada cifra se nombran en las notas de su escena. Personas conectadas: UIT, a través del Banco Mundial y Our World in Data, CC BY 4.0, y UIT, Facts and Figures 2026, CC BY-NC-SA 3.0 IGO. Taiwán: Ministerio de Asuntos Digitales, CC0 1.0. Población: Naciones Unidas, World Population Prospects 2024, CC BY 3.0 IGO. Pruebas de velocidad: Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, CC BY-NC-SA 4.0; “Ookla trademarks used under license and reprinted with permission”. Measurement Lab, CC0 1.0. Precios: UIT, ICT Price Baskets, valores citados. Ingresos: Banco Mundial, CC BY 4.0. Direcciones: IANA, CC0 1.0, y los registros regionales AFRINIC, APNIC, ARIN, LACNIC y RIPE NCC. IPv6: APNIC Labs, © APNIC. Redes: The CAIDA UCSD AS Relationships Dataset y The CAIDA UCSD AS Organizations Dataset, 2026-12-01, con datos de enrutamiento de RouteViews y RIPE RIS, usados según CAIDA’s Acceptable Use Agreement. Ninguno de estos editores respalda esta página.'
+				p: 'La brecha digital: las fuentes de cada cifra se nombran en las notas de su escena. Personas conectadas: UIT, a través del Banco Mundial y Our World in Data, CC BY 4.0, y UIT, Facts and Figures 2026, [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Taiwán: Ministerio de Asuntos Digitales, CC0 1.0. Población: Naciones Unidas, World Population Prospects 2024, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). Pruebas de velocidad: Speedtest by Ookla Global Fixed and Mobile Network Performance Maps, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); “Ookla trademarks used under license and reprinted with permission”. Measurement Lab, CC0 1.0. Precios: UIT, ICT Price Baskets, valores citados. Ingresos: Banco Mundial, CC BY 4.0. Direcciones: IANA, CC0 1.0, y los registros regionales AFRINIC, APNIC, ARIN, LACNIC y RIPE NCC. IPv6: APNIC Labs, © APNIC. Redes: The CAIDA UCSD AS Relationships Dataset y The CAIDA UCSD AS Organizations Dataset, 2026-12-01, con datos de enrutamiento de RouteViews y RIPE RIS, usados según [CAIDA’s Acceptable Use Agreement](https://www.caida.org/about/legal/aua/public_aua/). Ninguno de estos editores respalda esta página.'
 			},
 			{ h: 'Mapas y relieve', id: 'map-credits' },
 			{
@@ -240,7 +220,7 @@ export const info7: readonly InfoSection[] = [
 					'Relieve del globo y parte del fondo marino: NOAA National Centers for Environmental Information, 2022: ETOPO 2022 Global Relief Model. [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74).',
 					'Fondo marino cerca de Taiwán: GEBCO Bathymetric Compilation Group 2026, The GEBCO_2026 Grid. [doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa). No apto para la navegación.',
 					'Relieve de Asia oriental, Taiwán, la cuenca de Taipéi y los montes Selkirk: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) de Mapzen. Datos SRTM por cortesía del U.S. Geological Survey. Datos GMTED2010 por cortesía del U.S. Geological Survey. ETOPO1: National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce. Contiene información con licencia [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). [Todas las fuentes de las teselas](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).',
-					'Tierra alrededor de la playa de Toucheng: “produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved”.',
+					'Tierra alrededor de la playa de Toucheng: “produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved”. Las organizaciones responsables del programa Copernicus por ley o por delegación no asumen responsabilidad alguna por el uso de Copernicus WorldDEM-30. [Licencia de Copernicus](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf#page=2)',
 					'Alturas en la costa de Yilan: Ministerio del Interior, Taiwán. 內政部 2025, 2025年版全臺灣20公尺網格數值地形模型DTM資料, y 內政部 2020, 2020年版全臺灣及部分離島20公尺網格數值地形模型DTM資料. Disponible bajo la [Open Government Data License](https://data.gov.tw/license), versión 1.0.',
 					'Glaciares, lagos y vegetación alrededor de la cabaña: contiene información con licencia [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc).',
 					'Luna: Scientific Visualization Studio de la NASA, [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), a partir de datos de LRO y LOLA.'

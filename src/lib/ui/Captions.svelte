@@ -30,25 +30,6 @@
 		'multiply.year': { row: 2 },
 		'second.every': { row: 1 },
 		'second.figure': { row: 2, figure: 'large', wide: true },
-		'sample.question': { row: 1 },
-		'sample.imagine': { row: 1 },
-		'sample.unit': { row: 2 },
-		'streaming.most': { row: 1 },
-		'streaming.share': { row: 2, figure: 'large' },
-		'streaming.demand': { row: 3 },
-		'remaining.question': { row: 1 },
-		'remaining.messaging': { row: 2 },
-		'apps.question': { row: 1 },
-		'apps.largest': { row: 1 },
-		'apps.share': { row: 2, figure: 'large' },
-		'companies.same': { row: 1 },
-		'companies.largest': { row: 1 },
-		'companies.share': { row: 2, figure: 'large' },
-		'networks.home': { row: 1 },
-		'networks.netflix': { row: 1 },
-		'networks.social': { row: 1 },
-		'asking.seen': { row: 1 },
-		'asking.who': { row: 2 },
 		'people.imagine': { row: 1 },
 		'people.online': { row: 2 },
 		'people.offline': { row: 3 },
@@ -234,12 +215,15 @@
 
 <div class="captions" aria-hidden="true">
 	{#each steps as step (step.id)}
-		<div class="step" class:current={status.mode === 'tour' && step.index === status.index}>
+		<div
+			class="step"
+			class:current={status.mode === 'tour' && step.index === status.index}
+			class:requests={step.id === 'pages' || step.id === 'counting'}
+		>
 			{#each step.cues as cue (cue.key)}
 				{@const now = (cue.live && running[cue.key]) || cue}
 				<p
 					class={['line', cue.figure, cue.wrap && 'wrap', cue.wide && 'wide']}
-					class:basis={cue.key === 'apps.share' || cue.key === 'companies.share'}
 					class:on={step.index === status.index && shown.has(cue.key)}
 					data-caption
 					style:grid-row={cue.span ? `${cue.row} / span ${cue.span}` : cue.row}
@@ -328,14 +312,6 @@
 	.large .unit {
 		margin-inline-start: 0.14em;
 	}
-	.large.basis .unit {
-		display: block;
-		margin: 0.6em 0 0;
-		font: 400 14px/1.4 var(--sans);
-		letter-spacing: normal;
-		white-space: normal;
-		color: var(--ink-2);
-	}
 	.wrap {
 		white-space: normal;
 		text-wrap: balance;
@@ -379,28 +355,18 @@
 		.large .value {
 			font-size: clamp(72px, 23vw, 168px);
 		}
+		/* Leave space below both sentences for the request counts and their labels. */
+		.requests .line {
+			font-size: clamp(19px, min(5.8vw, 3.1vh), 34px);
+		}
+		.requests .large .value {
+			font-size: clamp(56px, min(21vw, 10vh), 120px);
+		}
 		.medium .value {
 			font-size: clamp(34px, 11vw, 76px);
 		}
 		.title .value {
 			font-size: clamp(42px, 13.5vw, 96px);
-		}
-		/* Keep the source beside the percentage, above the drives on short portrait screens. */
-		.step:has(.basis) .line {
-			font-size: clamp(18px, min(6.6vw, 3vh), 42px);
-		}
-		.large.basis {
-			display: flex;
-			align-items: center;
-			gap: 14px;
-		}
-		.large.basis .value {
-			font-size: clamp(48px, min(19vw, 9vh), 132px);
-		}
-		.large.basis .unit {
-			margin: 0;
-			font-size: clamp(12px, 3.5vw, 14px);
-			text-wrap: balance;
 		}
 	}
 	@media (max-width: 700px) and (max-aspect-ratio: 95/100) {

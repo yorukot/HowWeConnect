@@ -1,5 +1,5 @@
 /**
- * Sixth part of the tour: beyond the reach of cables.
+ * Beyond the reach of cables.
  *
  * As in the other parts, a step says when its sentences appear, where the camera is and what
  * state everything is in, all as functions of its own time. The cameras and the moments stand in

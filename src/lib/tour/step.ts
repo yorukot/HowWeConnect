@@ -21,7 +21,7 @@ export type SubjectId =
 
 /** The parts of the tour, in order. Each can be started on its own. */
 export type ChapterId =
-	'scale' | 'online' | 'users' | 'travel' | 'ocean' | 'remote' | 'space' | 'divide' | 'networks' | 'ending';
+	'scale' | 'users' | 'travel' | 'ocean' | 'remote' | 'space' | 'divide' | 'networks' | 'ending';
 
 /** A piece of text and the local times between which it is shown. */
 export interface Cue {

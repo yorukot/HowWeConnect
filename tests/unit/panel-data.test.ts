@@ -464,8 +464,21 @@ describe('the panel', () => {
 
 describe('credits', () => {
 	const credits = textsOf('credits').join('\n');
+	it('ships the project license with the code and links the separate content terms', () => {
+		const license = readFileSync('LICENSE', 'utf8').trim();
+		expect(license).toContain('MIT License');
+		expect(readFileSync('static/licenses.txt', 'utf8')).toContain(license);
+		for (const file of ['DATA-LICENSES.md', 'ASSETS-LICENSES.md']) {
+			expect(existsSync(file)).toBe(true);
+			expect(credits).toContain(`/blob/main/${file})`);
+		}
+	});
 	it('name the data that ask for it', () => {
 		for (const name of [
+			'https://creativecommons.org/licenses/by-nc-sa/3.0/igo/',
+			'https://creativecommons.org/licenses/by/3.0/igo/',
+			'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+			'https://www.caida.org/about/legal/aua/public_aua/',
 			'© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)',
 			'https://opendatacommons.org/licenses/odbl/1-0/',
 			'by Mapzen',
@@ -475,6 +488,7 @@ describe('credits', () => {
 			'GEBCO Bathymetric Compilation Group 2026',
 			'ETOPO 2022',
 			'Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018',
+			'do not incur any liability for any use of the Copernicus WorldDEM-30',
 			'2025年版全臺灣20公尺網格數值地形模型DTM資料',
 			'Natural Earth',
 			'NASA’s Scientific Visualization Studio',

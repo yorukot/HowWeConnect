@@ -12,7 +12,7 @@ const word = (key: string): string => {
 	return text;
 };
 /** The data to explore that can be chosen now, in their order (src/lib/ui/menu.ts). */
-const DATA = ['earth', 'countries', 'networks', 'users', 'plates'];
+const DATA = ['earth', 'countries', 'networks', 'users'];
 /** The parts of the tour as the page has them: id, number and first step. */
 const partsOf = (page: Page) =>
 	page.evaluate(() =>
@@ -49,7 +49,8 @@ test('the data come first, then the tour part by part, with the hard drive in it
 	expect((await attributes(data, 'data-place'))[0]).toBe('earth');
 	// Every part, in its order, says that it plays the tour from there.
 	const parts = await partsOf(page);
-	expect(parts.length).toBeGreaterThanOrEqual(10);
+	expect(parts).toHaveLength(9);
+	expect(parts[1]).toMatchObject({ id: 'users', n: 2 });
 	expect(await attributes(tour, 'data-part')).toEqual(parts.map((part) => part.id));
 	for (const { id, n } of parts)
 		await expect(tour.locator(`[data-part="${id}"]`)).toHaveAccessibleName(
