@@ -16,7 +16,7 @@ function crowdRoom(frame: Frame): Room {
 	const room = roomFor(frame, false);
 	if (frame.portrait) {
 		// Between the text and the heads of the last row is the name of those who are offline.
-		const top = Math.max(0.33, textEnd(frame, [1, 1, 2]) + 0.06);
+		const top = Math.max(0.33, textEnd(frame, [2, 2, 2]) + 0.06);
 		return { ...room, left: 0.04, right: 0.96, top };
 	}
 	if (frame.short) return { ...room, left: 0.4, right: 0.97, top: 0.1 };

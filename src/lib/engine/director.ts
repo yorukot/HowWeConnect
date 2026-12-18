@@ -846,6 +846,8 @@ export class Director {
 		} else {
 			if (from.blocks < 0.001) Object.assign(out, { blocks: t > 0.4 ? to.blocks : 0, haze: to.haze });
 		}
+		// Once the blocks disappear, the stack's buildings would otherwise flash into view.
+		if (out.blocks < 0.001 && out.drivesOpacity < 0.01) out.references = 0;
 	}
 
 	#at = new Vector3();

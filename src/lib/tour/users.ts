@@ -7,7 +7,7 @@
  */
 import data from '../data/users.json';
 import { QUIET, Users, usersData, type UsersSceneId, usersWorld } from '../stats/users';
-import { track } from '../world/math';
+import { smoothstep, track } from '../world/math';
 import { openingPose } from './frame';
 import { PAPER } from '../world/state';
 import type { Cue, Mark, Scene, Step } from './step';
@@ -22,6 +22,7 @@ interface Outline {
 	id: UsersSceneId;
 	topic: string;
 	enter?: number;
+	pace?: Step['pace'];
 	/** Seconds until everything has come to rest; a test compares it with the choreography. */
 	duration: number;
 	hold: number;
@@ -48,12 +49,14 @@ export const USERS: readonly Step[] = [
 	step({
 		id: 'people',
 		topic: 'users-people',
-		enter: 2.4,
+		// Pull back from the traffic blocks as the rows fill, settling before the answer.
+		enter: 3.3,
+		pace: (t) => smoothstep(0, 1, t),
 		duration: 7,
 		hold: 2.5,
 		stops: [3.5, 7],
 		cues: [
-			{ id: 'people.imagine', from: 0.3 },
+			{ id: 'people.question', from: 0.3 },
 			{ id: 'people.online', from: 3.6 },
 			{ id: 'people.offline', from: 5.4 }
 		],

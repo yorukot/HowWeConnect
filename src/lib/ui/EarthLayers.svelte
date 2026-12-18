@@ -69,7 +69,7 @@
 		return () => clearInterval(timer);
 	});
 
-	const lit = $derived(EARTH_LAYERS.filter((layer) => isOn(chosen, layer)));
+	const lit = $derived(EARTH_LAYERS.filter((layer) => layer.legend && isOn(chosen, layer)));
 	/** Above the globe of a tall screen there is room for two notes; more are said in one line each. */
 	const brief = $derived(part === 'meanings' && lit.length > 2);
 	const meaning = (layer: EarthLayer) => {
@@ -109,11 +109,13 @@
 {/snippet}
 
 {#if part === 'meanings'}
-	<div class="meanings" class:brief>
-		{#each lit as layer (layer.id)}
-			{@render legend(layer)}
-		{/each}
-	</div>
+	{#if lit.length}
+		<div class="meanings" class:brief>
+			{#each lit as layer (layer.id)}
+				{@render legend(layer)}
+			{/each}
+		</div>
+	{/if}
 {:else}
 	<section class="layers" aria-label={t.ui('layer.group')} data-testid="layers">
 		{#each overlays as layer (layer.id)}
@@ -129,7 +131,7 @@
 					<span class="track" aria-hidden="true"></span>{t.ui(layer.name)}
 				</button>
 				{#if shown}
-					<div class="legend">{@render legend(layer)}</div>
+					{#if layer.legend}<div class="legend">{@render legend(layer)}</div>{/if}
 					{#if layer.find && layer.id === 'cables'}
 						<button class="find" bind:this={list} onclick={() => search(layer.id)} data-testid="cables">
 							{t.ui(layer.find)}

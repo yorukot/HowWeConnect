@@ -60,7 +60,6 @@ export const ui: Catalog['ui'] = {
 	'explore.ocean': '海の底',
 	'explore.remote': 'ケーブルの届かない場所',
 	'explore.space': '宇宙からのインターネット',
-	'explore.earth.about': '青い線は1本1本が海底ケーブルです。1本選ぶと全体が表示されます。',
 	'explore.system.about': '月までの平均距離は{distance}です。地球を{earths}個並べた長さです。',
 	'explore.drive.about':
 		'このハードディスクの容量は{capacity}です。1ゼタバイトで、これが{count}台いっぱいになります。',
@@ -92,7 +91,6 @@ export const ui: Catalog['ui'] = {
 	'layer.daylight.about': '{moment}の日の当たり方です。夜の側は暗く表示されます。',
 	'layer.daylight.about.catalog': '衛星と同じ時刻の日の当たり方です。',
 	// Shorter, for a phone while more than two layers are on.
-	'layer.cables.brief': '青い線：海底ケーブル。',
 	'layer.satellites.brief': '点：計算上の位置にある衛星。',
 	'layer.people.brief': '点：1つで100万人。輪：オフライン、抽選による。',
 	'layer.daylight.brief': '{moment}の日の当たり方。',

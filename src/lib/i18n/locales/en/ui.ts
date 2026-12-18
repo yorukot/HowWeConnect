@@ -58,7 +58,6 @@ export const ui = {
 	'explore.ocean': 'Beneath the ocean',
 	'explore.remote': 'Beyond cables',
 	'explore.space': 'Internet from space',
-	'explore.earth.about': 'Each blue line is a submarine cable. Choose one to see all of it.',
 	'explore.system.about': 'The Moon is {distance} away on average. That is {earths} Earths in a row.',
 	'explore.drive.about': 'This hard drive holds {capacity}. A zettabyte fills {count} of them.',
 	'explore.zoomIn': 'Zoom in',
@@ -91,7 +90,6 @@ export const ui = {
 	'layer.daylight.about.catalog': 'Sunlight at the same moment as the satellites.',
 	'layer.missing': 'No data',
 	// Shorter, for a phone while more than two layers are on.
-	'layer.cables.brief': 'Blue lines: submarine cables.',
 	'layer.satellites.brief': 'Dots: satellites where they are calculated to be.',
 	'layer.people.brief': 'Points: a million people each. Rings: offline, by lot.',
 	'layer.daylight.brief': 'Sunlight at {moment}.',

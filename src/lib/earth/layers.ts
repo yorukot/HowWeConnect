@@ -128,7 +128,6 @@ const cables: EarthLayer = {
 	initial: true,
 	packs: [],
 	find: 'cable.all',
-	legend: () => ({ note: 'explore.earth.about', brief: 'layer.cables.brief' }),
 	paint: ({ world }) => void (world.activity = 0.5),
 	seen: ({ world }) => world.activity > 0.05
 };

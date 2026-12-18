@@ -30,7 +30,7 @@
 		'multiply.year': { row: 2 },
 		'second.every': { row: 1 },
 		'second.figure': { row: 2, figure: 'large', wide: true },
-		'people.imagine': { row: 1 },
+		'people.question': { row: 1 },
 		'people.online': { row: 2 },
 		'people.offline': { row: 3 },
 		'connections.alone': { row: 1 },
@@ -218,6 +218,7 @@
 		<div
 			class="step"
 			class:current={status.mode === 'tour' && step.index === status.index}
+			class:people={step.id === 'people'}
 			class:requests={step.id === 'pages' || step.id === 'counting'}
 		>
 			{#each step.cues as cue (cue.key)}
@@ -354,6 +355,9 @@
 		}
 		.large .value {
 			font-size: clamp(72px, 23vw, 168px);
+		}
+		.people .line {
+			font-size: clamp(19px, min(6.6vw, 3.1vh), 42px);
 		}
 		/* Leave space below both sentences for the request counts and their labels. */
 		.requests .line {

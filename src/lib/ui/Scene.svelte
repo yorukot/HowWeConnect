@@ -386,9 +386,6 @@
 	const about = $derived.by(() => {
 		if (!exploring || !status?.ready || explored) return '';
 		switch (status.subject) {
-			case 'earth':
-				// The Earth home says what each of its layers shows.
-				return home ? '' : t.ui('explore.earth.about');
 			case 'system':
 				return t.ui('explore.system.about', {
 					distance: t.format.unit(Math.round(MOON_DISTANCE / 1e3), 'kilometer'),

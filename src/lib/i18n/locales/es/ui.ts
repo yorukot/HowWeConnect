@@ -59,7 +59,6 @@ export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'explore.ocean': 'Bajo el océano',
 	'explore.remote': 'Más allá de los cables',
 	'explore.space': 'Internet desde el espacio',
-	'explore.earth.about': 'Cada línea azul es un cable submarino. Elige uno para verlo completo.',
 	'explore.system.about': 'La Luna está en promedio a {distance}. Son {earths} Tierras en fila.',
 	'explore.drive.about': 'Este disco duro guarda {capacity}. Un zettabyte llena {count} como él.',
 	// Free exploration and the parts of the tour.
@@ -89,7 +88,6 @@ export const ui: Partial<Record<UiKey, string | Plural>> = {
 	'layer.daylight.about.catalog': 'La luz del sol en el mismo momento que los satélites.',
 	'layer.missing': 'Sin datos',
 	// Shorter, for a phone while more than two layers are on.
-	'layer.cables.brief': 'Líneas azules: cables submarinos.',
 	'layer.satellites.brief': 'Puntos: satélites donde se calcula que están.',
 	'layer.people.brief': 'Puntos: un millón de personas cada uno. Anillos: sin conexión, por sorteo.',
 	'layer.daylight.brief': 'Luz del sol el {moment}.',

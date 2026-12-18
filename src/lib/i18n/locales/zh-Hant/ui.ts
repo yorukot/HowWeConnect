@@ -56,7 +56,6 @@ export const ui: Catalog['ui'] = {
 	'explore.ocean': '海面之下',
 	'explore.remote': '纜線之外',
 	'explore.space': '來自太空的網際網路',
-	'explore.earth.about': '每條藍線都是一條海底電纜。選一條即可看到它的全貌。',
 	'explore.system.about': '月球的平均距離是 {distance}，相當於 {earths} 個地球排成一列。',
 	'explore.drive.about': '這顆硬碟可存 {capacity}。1 ZB 要裝滿 {count} 顆。',
 	'explore.zoomIn': '放大',
@@ -84,7 +83,6 @@ export const ui: Catalog['ui'] = {
 	'layer.daylight.about.catalog': '與衛星同一時刻的日照。',
 	'layer.missing': '沒有資料',
 	// Shorter, for a phone while more than two layers are on.
-	'layer.cables.brief': '藍線：海底電纜。',
 	'layer.satellites.brief': '點：衛星計算出的位置。',
 	'layer.people.brief': '點：每點一百萬人。圓環：沒有上網，以抽籤決定。',
 	'layer.daylight.brief': '{moment} 的日照。',

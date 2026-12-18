@@ -201,7 +201,7 @@ describe('the second part, step by step', () => {
 		d.advance(1 / 60);
 		expect(d.exhibit.tags).toEqual([]);
 	});
-	it('fades the traffic blocks and goes straight to the crowd', () => {
+	it('asks about Internet use over the traffic blocks and finishes the pullback before answering', () => {
 		const d = atRest('second');
 		const blocks = d.world.blocks;
 		expect(blocks).toBe(6);
@@ -210,10 +210,29 @@ describe('the second part, step by step', () => {
 		expect(d.step!.id).toBe('people');
 		expect(d.world.blocks).toBe(blocks);
 		expect(seen(d.exhibit.field).size).toBe(0);
+		playTo(d, 1);
+		expect(d.step!.cues.filter((cue) => cue.from <= d.time).map((cue) => cue.id)).toEqual([
+			'people.question'
+		]);
+		expect(d.world.blocks).toBe(blocks);
+		expect(d.world.haze).toBeLessThan(0.5);
+		playTo(d, 2.5);
+		expect(d.world.blocks).toBe(0);
+		expect(d.world.references).toBe(0);
+		expect(d.world.crowd).toBeGreaterThan(0);
+		expect(d.machine.blend).toBeLessThan(1);
 		settle(d);
+		expect(d.time).toBeLessThan(d.step!.cues.find((cue) => cue.id === 'people.online')!.from);
 		expect(d.world.blocks).toBe(0);
 		expect(d.world.crowd).toBe(1);
 		expect(seen(d.exhibit.field).size).toBe(0);
+		d.machine.previous();
+		while (d.machine.blend < 1) {
+			d.advance(1 / 60);
+			if (d.world.blocks === 0) expect(d.world.references).toBe(0);
+		}
+		expect(d.world.blocks).toBe(blocks);
+		expect(d.world.references).toBe(1);
 	});
 	it('plays by itself from its first step to whatever comes after it', () => {
 		const d = atRest('second');

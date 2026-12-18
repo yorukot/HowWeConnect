@@ -107,10 +107,10 @@ describe('the steps of the second part', () => {
 	});
 });
 
-describe('the sentences of the third part', () => {
+describe('the sentences of the second part', () => {
 	it('say what the sources say', () => {
-		expect(said('people.online')).toBe('76 of them use the Internet.');
-		expect(said('people.offline')).toBe('The other 24 stand for about 2 billion people.');
+		expect(said('people.online')).toBe('76 out of every 100 people worldwide.');
+		expect(said('people.offline')).toBe('The other 24 are offline. That’s about 2 billion people.');
 		expect(said('connections.machines')).toBe('About 36% belong to machines.');
 		expect(said('quiet.cards')).toBe('In Belgium, they held about 40% of all SIM cards in 2024.');
 		expect(said('quiet.thousand')).toBe('Now take 1,000 gigabytes of that country’s mobile data.');
