@@ -114,7 +114,7 @@ Ericsson's table of mobile traffic for December 2026 has 173 EB a month. Smartph
 | IoT (app category) | 0.03%, 4 MB | 1%, 15 MB | 0.02%, 238 KB | 0.2%, 234 KB |
 | Machine to Machine (content category) | 0.01%, 2 MB | 0.06%, 731 KB | 0.00%, 68 KB | 0.03%, 33 KB |
 
-Volumes are per subscriber per day. Downstream is in `data/raw/traffic-mix/sandvine-gipr-2024.json`; the upstream tables (12 to 15, p. 15) were not transcribed there before.
+Volumes are per subscriber per day. Sandvine lists downloads in Tables 2 to 5 and uploads in Tables 12 to 15 (p. 15).
 
 - **Cover:** traffic of applications that the vendor recognises and files under IoT. Its examples are Nest, Alexa, EasyN cameras, Siri, Arlo and Tesla (Tables 9 and 10). Neither row is defined.
 - **Not purely machines:** Siri runs mostly on phones and computers (our remark).

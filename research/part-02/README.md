@@ -1,6 +1,6 @@
 # Part 02: what we do online
 
-This chapter was removed from the tour. These notes document the original calculations and their sources. Checked on 2026-12-16.
+This chapter was removed from the tour. The notes below document the calculations and sources checked on 2026-12-16. File paths in this directory refer to Git revision `81f87c5`, which still contains the tables, source records and scripts for this chapter.
 
 ## Result
 
@@ -22,12 +22,7 @@ All shares come from one report: Sandvine, *The Global Internet Phenomena Report
 | [classifications.md](classifications.md) | Tables 1 to 7: what they measure, denominators, contradictions, rejected reports, search queries, checksums |
 | [fixed-vs-mobile.md](fixed-vs-mobile.md) | Method of the report, whether the two networks can be compared, what may be said, other studies |
 | [ownership.md](ownership.md) | Owners in 2023, later changes, limits of company sums, names and logos |
-| [DATA.md](DATA.md) | Data dictionary: raw tables, ids, and the file the site reads |
-| `data/raw/traffic-mix/` | Tables as printed, one file per report, and `ownership.json` |
-| `data/sources/traffic-mix.json`, `traffic-method.json`, `application-ownership.json` | Source records: address, dates, licence, how each was read |
-| `data/calculations/derivations.json`, part `mix` | Formula of every figure in the story |
-| `scripts/data/build_mix.py` | Raw tables to `data/processed/traffic-mix.json` |
-| `scripts/validation/validate.py`, `check_mix` | Recomputes everything from the raw tables |
+| [DATA.md](DATA.md) | Data dictionary for the retired chapter |
 
 The reports may not be redistributed, so they are not stored here. The two notes on the report list the addresses and SHA-256 checksums.
 
@@ -48,17 +43,6 @@ The reports may not be redistributed, so they are not stored here. The two notes
 
 - **Mobile:** volumes are printed in whole megabytes, so one decimal of a percentage is supported.
 - **Fixed:** YouTube, Netflix and Facebook are printed in tenths of a gigabyte. Their shares are known to within half a point, so the panel shows whole percents.
-
-## Rebuild and check
-
-```sh
-python3 scripts/data/build_facts.py   # source list and manifest
-python3 scripts/data/build_mix.py     # traffic-mix.json
-python3 scripts/validation/validate.py
-pnpm vitest run tests/unit/mix.test.ts
-```
-
-None of them needs a network connection.
 
 ## Open points
 

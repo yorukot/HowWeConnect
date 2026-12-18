@@ -118,7 +118,7 @@ Read but not used: an AppLogic manager's column in Via Satellite (2026-07-01), w
 - **Tables 8 to 10** give volume per user of an app. Multiplied by the share of users, they do not give the volumes of Tables 6 and 7 (YouTube mobile: 23% of 334 MB is 77 MB, not 233 MB). The report does not explain this, so the volumes carry some doubt too. They are still the only app figures that agree with the category totals.
 - **Text slips.** P. 10 gives mobile Video as 35% (the table says 31%) and refers to a page 28 that does not exist.
 
-## Data files
+## Data files at Git revision `81f87c5`
 
 Raw tables: `data/raw/traffic-mix/` (`sandvine-gipr-2024`, `applogic-gipr-2025`, `sandvine-gipr-2023`). Source records: `data/sources/traffic-mix.json`.
 

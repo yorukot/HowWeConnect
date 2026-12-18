@@ -29,24 +29,6 @@
     "iss": "iss.altitude",
     "orbit": "space.altitude"
   },
-  "mix": {
-    "about": "Archived calculations for the retired download chapter, in percent of all downloads on the same network. Names stand for printed volumes in megabytes per subscriber and day, with _ for -: content.* is Table 5, mobile.* Table 7 and fixed.* Table 6 of data/raw/traffic-mix/sandvine-gipr-2024.json. mobile.total is the sum of Table 3 rounded to whole megabytes; fixed.total is the printed total of Table 2. Company sums contain only the applications listed in the table. The validator compares the results with data/processed/traffic-mix.json, which is computed separately by scripts/data/build_mix.py.",
-    "figures": {
-      "streaming": "100 * (content.on_demand_streaming + content.live_streaming) / mobile.total",
-      "on-demand": "100 * content.on_demand_streaming / mobile.total",
-      "live": "100 * content.live_streaming / mobile.total",
-      "messaging": "100 * content.messaging / mobile.total",
-      "top-apps": "100 * (mobile.youtube + mobile.facebook + mobile.tiktok) / mobile.total",
-      "meta": "100 * (mobile.facebook + mobile.instagram + mobile.whatsapp) / mobile.total",
-      "alphabet": "100 * mobile.youtube / mobile.total",
-      "bytedance": "100 * mobile.tiktok / mobile.total",
-      "top-companies": "100 * (mobile.facebook + mobile.instagram + mobile.whatsapp + mobile.youtube + mobile.tiktok) / mobile.total",
-      "netflix-mobile": "100 * mobile.netflix / mobile.total",
-      "netflix-fixed": "100 * fixed.netflix / fixed.total",
-      "social-mobile": "100 * (mobile.facebook + mobile.tiktok + mobile.instagram + mobile.snapchat) / mobile.total",
-      "social-fixed": "100 * (fixed.facebook + fixed.tiktok + fixed.instagram + fixed.snapchat) / fixed.total"
-    }
-  },
   "users": {
     "about": "Shares of 'Who is using it?' in percent, and the other numbers of its notes. Names are record ids of data/raw/machines/connected.json and bots.json with _ for -, in whole units: 5.0 billion connections is 5000000000, 3.72 million GB a year is 3720000, and a percentage is itself. Every distribution has its own total; no formula may use records of two of them. The validator compares the results with src/lib/data/users.json, which is computed separately by scripts/data/build_users.py.",
     "shares": {

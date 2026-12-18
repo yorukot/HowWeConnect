@@ -23,7 +23,7 @@
 		"test": "vitest run",
 		"test:e2e": "playwright test",
 		"data:validate": "python3 scripts/validation/validate.py",
-		"data:build": "python3 scripts/data/build_facts.py && python3 scripts/data/build_mix.py && python3 scripts/data/build_users.py && python3 scripts/data/build_travel.py && node scripts/data/measure_scenes.mjs && python3 scripts/data/build_ocean.py && python3 scripts/data/build_remote.py && python3 scripts/data/build_space.py",
+		"data:build": "python3 scripts/data/build_facts.py && python3 scripts/data/build_users.py && python3 scripts/data/build_travel.py && node scripts/data/measure_scenes.mjs && python3 scripts/data/build_ocean.py && python3 scripts/data/build_remote.py && python3 scripts/data/build_space.py",
 		"verify": "pnpm check && pnpm lint && pnpm test && pnpm data:validate && pnpm build && pnpm test:e2e"
 	},
 	"devDependencies": {

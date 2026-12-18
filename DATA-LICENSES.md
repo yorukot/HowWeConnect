@@ -38,10 +38,10 @@ alone does not grant permission to distribute a table.
 - **Cloudflare Radar.** The request and network statistics use Radar data. API and downloaded
   data are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The
   [Radar terms](https://radar.cloudflare.com/about) distinguish data from charts and reports.
-- **Commercial reports.** The archived [download shares and company totals](data/processed/traffic-mix.json)
-  are excluded from the website. Sandvine, AppLogic, Ericsson and other publishers retain their rights.
-  Check the source terms before reproducing tables, including [traffic extracts](data/raw/traffic-mix/)
-  from the [2024 Sandvine report](https://www.sandvine.com/hubfs/Sandvine_Redesign_2019/Downloads/2024/GIPR/GIPR%202024.pdf#page=14).
+- **Commercial reports.** Sandvine, AppLogic, Ericsson and other publishers retain their rights.
+  Check the source terms before reproducing tables from reports cited in the
+  [connected devices research](data/sources/machines-connected.json), including the
+  [2024 Sandvine report](https://www.sandvine.com/hubfs/Sandvine_Redesign_2019/Downloads/2024/GIPR/GIPR%202024.pdf).
 
 ## CAIDA
 

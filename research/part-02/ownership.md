@@ -1,6 +1,6 @@
 # Who owned the applications
 
-Checked on 2026-12-16. Data: `data/raw/traffic-mix/ownership.json` (one record per application, with dated changes) and `data/sources/application-ownership.json` (49 sources).
+Checked on 2026-12-16. Files at Git revision `81f87c5` include `data/raw/traffic-mix/ownership.json` (one record per application, with dated changes) and `data/sources/application-ownership.json` (49 sources).
 
 The traffic tables are for 2023 and were published in March 2024. We therefore show the owners of 2023 and early 2024, and say what has changed since.
 

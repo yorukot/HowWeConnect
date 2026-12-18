@@ -189,10 +189,9 @@ pnpm data:validate
 ```
 
 `data:build` writes `src/lib/data/` from the records. `data:validate` calculates the results again,
-separately. It can also check individual parts with `python3 scripts/validation/validate.py sources facts mix users`.
-The parts are `sources`, `facts`, `mix`, `users`, `travel`, `ocean`, `remote`, `network`, `people`,
-`delhi` and `part08`. The `mix` checks cover the archived calculations in
-`data/processed/traffic-mix.json`, which are excluded from the site.
+separately. It can also check individual parts with `python3 scripts/validation/validate.py sources facts users`.
+The parts are `sources`, `facts`, `users`, `travel`, `ocean`, `remote`, `network`, `people`,
+`delhi` and `part08`.
 
 ### How a source reaches the notes panel
 

@@ -13,7 +13,7 @@ from fractions import Fraction as F
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "data/sources"
-SECTIONS = ["internet-traffic", "storage-devices", "physical-comparisons", "astronomy", "geographic-data", "traffic-mix", "traffic-method", "application-ownership", "machines-connected", "machines-bots", "connectivity-home", "connectivity-networks", "connectivity-cellular", "connectivity-architecture", "connectivity-panel", "ocean-pacific-light", "ocean-cable", "ocean-statistics", "ocean-records", "ocean-panel", "remote-aircraft", "remote-satellites", "remote-places", "remote-shapes", "space-catalog", "space-operators", "space-mechanics", "space-optical", "space-propagation", "space-traffic", "space-people", "part08-addresses", "part08-adoption", "part08-pricing", "part08-affordability"]
+SECTIONS = ["internet-traffic", "storage-devices", "physical-comparisons", "astronomy", "geographic-data", "machines-connected", "machines-bots", "connectivity-home", "connectivity-networks", "connectivity-cellular", "connectivity-architecture", "connectivity-panel", "ocean-pacific-light", "ocean-cable", "ocean-statistics", "ocean-records", "ocean-panel", "remote-aircraft", "remote-satellites", "remote-places", "remote-shapes", "space-catalog", "space-operators", "space-mechanics", "space-optical", "space-propagation", "space-traffic", "space-people", "part08-addresses", "part08-adoption", "part08-pricing", "part08-affordability"]
 # Part 08 keeps one file of sources for each topic of its research; all of them belong here.
 SECTIONS += [p.stem for p in sorted(SOURCES.glob("part08-*.json")) if p.stem not in SECTIONS]
 # Our own choices and calculations are no sources for a visitor.

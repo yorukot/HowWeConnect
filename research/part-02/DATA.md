@@ -1,6 +1,6 @@
 # Part 02: data contract
 
-This document records the format used for the retired chapter. The generated file stays in the research archive.
+This document records the format used for the retired chapter. The tables, scripts and generated file are available in Git at revision `81f87c5`.
 
 `data/raw/traffic-mix/<source-id>.json`, one per report, exactly as published:
 

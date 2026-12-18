@@ -590,4 +590,4 @@ The numbers are the azimuth and the elevation of the camera in degrees.
 6. **Coverage and prices.** Verify the scope of the World Bank release of ITU indicators and permission
    for the selected spreadsheet fields. See [data licenses](../DATA-LICENSES.md#itu).
 7. **Transcribed tables.** Check applicable rights before redistributing extracts from commercial
-   reports, including the traffic tables in `data/raw/traffic-mix/`.
+   reports. See the [commercial reports notice](../DATA-LICENSES.md).

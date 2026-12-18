@@ -2,7 +2,7 @@
 
 Uses only the standard library. Exits with status 1 and a list of problems if anything fails.
 Run:  python3 scripts/validation/validate.py              everything
-      python3 scripts/validation/validate.py mix travel   only these parts
+      python3 scripts/validation/validate.py users travel only these parts
 """
 
 import ast
@@ -214,159 +214,6 @@ def check_arithmetic(facts):
         check(close(site["measurements"][key]["value"], F(m["value"])), f"site: {key} differs from the archive")
     for key, v in facts["derived"].items():
         check(close(site["derived"][key], F(v)), f"site: {key} differs from the archive")
-
-
-# ── Traffic shares ───────────────────────────────────────────────────────────
-
-
-MEGABYTES = {"KB": F(1, 1000), "MB": F(1), "GB": F(1000), "megabyte": F(1), "gigabyte": F(1000)}
-
-
-def printed_volume(text):
-    """Megabytes of a printed volume, and the most that rounding can have changed it by."""
-    number, unit = text.split()
-    return F(number) * MEGABYTES[unit], MEGABYTES[unit] / 10 ** len(number.partition(".")[2]) / 2
-
-
-def printed_range(row):
-    """Lowest and highest value that a printed percentage can stand for."""
-    half = F(1, 10 ** len(row["share"].partition(".")[2])) / 2
-    return F(row["share"]) - half, F(row["share"]) + half
-
-
-def common_base(rows):
-    """Range of totals for which every printed volume is the printed percentage of it."""
-    bounds = []
-    for r in rows:
-        (v, e), (low, high) = printed_volume(r["perSubscriberPrinted"]), printed_range(r)
-        bounds.append(((v - e) / high * 100, (v + e) / low * 100))
-    return max(b[0] for b in bounds), min(b[1] for b in bounds)
-
-
-def check_mix():
-    mix = load("data/processed/traffic-mix.json")
-    report = load("data/raw/traffic-mix/sandvine-gipr-2024.json")
-    owners = {r["id"]: r for r in load("data/raw/traffic-mix/ownership.json")}
-    archive = {r["id"] for name in ("traffic-mix", "traffic-method", "application-ownership") for r in _records(load(f"data/sources/{name}.json"))}
-    tables = {t["id"]: t for t in report["tables"]}
-    for t in report["tables"]:
-        check(len({r["id"] for r in t["rows"]}) == len(t["rows"]), f"{t['id']}: an id appears twice")
-        for r in t["rows"]:
-            if r["perSubscriberMB"] is not None:
-                value, _ = printed_volume(r["perSubscriberPrinted"])
-                check(close(value, r["perSubscriberMB"]), f"{t['id']}: {r['id']} is converted wrongly")
-
-    volumes = {i: {r["id"]: printed_volume(r["perSubscriberPrinted"]) for r in t["rows"]} for i, t in tables.items() if t["dimension"] != "brand"}
-    added = sum(v for v, _ in volumes["category-mobile-downstream"].values())
-    totals = {"mobile": F(round(added)), "fixed": printed_volume(tables["category-fixed-downstream"]["printedVolumeTotal"])[0]}
-    for network, total in totals.items():
-        value, half = printed_volume(tables[f"category-{network}-downstream"]["printedVolumeTotal"])
-        check(abs(total - value) <= half, f"all {network} downloads: {float(total)} MB does not round to the printed total")
-
-    # Tables 2 to 5 are shares of all downloads: each printed share agrees with its volume.
-    for name in ("category-fixed", "category-mobile", "content-fixed", "content-mobile"):
-        rows = tables[f"{name}-downstream"]["rows"]
-        total = totals[name.split("-")[1]]
-        low, high = common_base([r for r in rows if F(r["share"]) > 0])
-        check(low <= total <= high, f"{name}: printed shares and volumes do not fit {float(total)} MB")
-    # Tables 6 and 7 are not, which is why the shares are computed. The panel states both bases.
-    for network, (low, high) in {"mobile": (1126, 1139), "fixed": (11447, 12353)}.items():
-        base = common_base(tables[f"application-{network}-downstream"]["rows"])
-        check((round(base[0]), round(base[1])) == (low, high), f"applications, {network}: base is {float(base[0]):.1f} to {float(base[1]):.1f} MB")
-        check(base[1] < totals[network] * F(9, 10), f"applications, {network}: the printed shares may be of all downloads after all")
-
-    names = {"mobile.total": totals["mobile"], "fixed.total": totals["fixed"]}
-    raw_of = {"content-mobile": "content-mobile-downstream", "apps-mobile": "application-mobile-downstream", "apps-fixed": "application-fixed-downstream"}
-    check(set(mix["distributions"]) == set(raw_of), "shares: not the three expected distributions")
-    checked = 0
-    for key, raw in raw_of.items():
-        d, table = mix["distributions"][key], tables[raw]
-        total = totals[table["network"]]
-        group = key.split("-")[0] if key.startswith("content") else table["network"]
-        names |= {f"{group}.{i.replace('-', '_')}": v for i, (v, _) in volumes[raw].items()}
-        check(d["source"] in archive, f"{key}: its source {d['source']} is missing from the archive")
-        check((d["table"], d["page"]) == (table["reference"], table["page"]), f"{key}: wrong table or page")
-        check(F(str(d["total"]["value"])) * MEGABYTES[d["total"]["unit"]] == total, f"{key}: wrong total")
-        shares = dict(d["shares"])
-        check(len(shares) == len(d["shares"]) and set(shares) == set(d["volumes"]), f"{key}: shares and volumes list different rows")
-        check(abs(sum(F(str(s)) for s in shares.values()) - 100) < F(1, 10**9), f"{key}: shares add up to {sum(shares.values())}")
-
-        listed = {i: v for i, (v, _) in volumes[raw].items() if i in shares and i != mix["residual"]}
-        for i, v in listed.items():
-            row = next(r for r in table["rows"] if r["id"] == i)
-            own = d["volumes"][i]
-            check(close(F(str(shares[i])), v * 100 / total), f"{key}: {i} is {shares[i]}, recomputed {float(v * 100 / total)}")
-            check(F(str(own["value"])) * MEGABYTES[own["unit"]] == v, f"{key}: {i} has another volume than the table")
-            check(own["printedShare"] == row["share"], f"{key}: {i} has another printed share than the table")
-            if key == "content-mobile":
-                low, high = printed_range(row)
-                check(low <= v * 100 / total <= high, f"{key}: {i} is printed as {row['share']} % but computed as {shares[i]}")
-            else:
-                check(v * 100 / total < F(row["share"]), f"{key}: {i} is not lower than the printed share, as the panel says")
-        # The rest is what is left, and nothing disappears into it without being accounted for.
-        rest = total - sum(listed.values())
-        check(close(F(str(shares[mix["residual"]])), rest * 100 / total), f"{key}: the rest is not total minus listed rows")
-        check(d["volumes"][mix["residual"]]["printedShare"] is None, f"{key}: the rest is our own figure, not a printed one")
-        for i, (v, _) in volumes[raw].items():
-            check(i in shares or v / total < F(1, 10**4), f"{key}: {i} is missing")
-        if key != "content-mobile":
-            check(sorted(listed.values(), reverse=True) == list(listed.values()), f"{key}: not in order of size")
-        checked += len(shares)
-
-    # Owners.
-    apps = {i for key in ("apps-mobile", "apps-fixed") for i, _ in mix["distributions"][key]["shares"]} - {mix["residual"]}
-    for app in apps:
-        record = owners.get(app)
-        check(record is not None, f"{app}: no ownership record")
-        if record is None:
-            continue
-        check(mix["owners"].get(app) == record["parentId"], f"{app}: owner differs from the record")
-        check(app in mix["names"] or record["parentId"] is None, f"{app}: no name")
-        check(set(record["sources"]) <= archive, f"{app}: unknown source for its owner")
-        check(bool(record["sources"]), f"{app}: no source for its owner")
-        started = record["validFrom"]
-        check(started is None or started[:4] <= mix["period"], f"{app}: the owner is later than the data")
-        check(record["validTo"] is None or record["validTo"][:4] > mix["period"], f"{app}: the owner is earlier than the data")
-    check(set(mix["owners"]) <= apps, "owners: an application that no table lists")
-    check(set(mix["owners"].values()) <= set(mix["names"]), "owners: a company without a name")
-
-    # Figures of the story, from the formulas in the archive.
-    formulas = load("data/calculations/derivations.json")["mix"]["figures"]
-    figures = mix["figures"]
-    check(set(formulas) == set(figures), "derivations and published shares do not cover the same figures")
-    for key, formula in formulas.items():
-        value, f = evaluate(formula, names), figures[key]
-        d = mix["distributions"][f["distribution"]]
-        check(close(value, F(str(f["share"]))), f"{key}: {formula} = {float(value)}, published {f['share']}")
-        check(abs(sum(F(str(dict(d["shares"])[i])) for i in f["rows"]) - value) < F(1, 10**9), f"{key}: is not the sum of its rows")
-    for company in ("meta", "alphabet", "bytedance"):
-        listed = {i for i, _ in mix["distributions"]["apps-mobile"]["shares"] if mix["owners"].get(i) == company}
-        check(set(figures[company]["rows"]) == listed, f"{company}: not exactly its listed applications")
-
-    # What the sentences say, checked against the numbers rather than against themselves.
-    stated = {"streaming": "64", "on-demand": "57", "live": "7", "messaging": "2", "top-apps": "38.5", "top-companies": "45.3", "netflix-mobile": "5", "netflix-fixed": "10"}
-    for key, text in stated.items():
-        check(f"{figures[key]['share']:.{figures[key]['digits']}f}" == text, f"text: {key} is {figures[key]['share']}, not {text} %")
-    check(figures["on-demand"]["rows"] + figures["live"]["rows"] == figures["streaming"]["rows"], "text: streaming is on-demand and live")
-    table5, appendix = (tables[f"content-mobile-downstream{end}"]["rows"] for end in ("", "-appendix"))
-    check([(r["share"], r["perSubscriberPrinted"]) for r in table5] == [(r["share"], r["perSubscriberPrinted"]) for r in appendix], "text: the appendix has the same numbers in the same order")
-    swapped = {r["id"]: r["share"] for r in appendix}
-    check((swapped["live-streaming"], swapped["file-delivery"]) == ("11", "7"), "text: the appendix exchanges live streaming and file delivery")
-    check(int(swapped["on-demand-streaming"]) + int(swapped["live-streaming"]) == 68, "text: 68 % streaming by the appendix")
-    social = ("facebook", "tiktok", "instagram", "snapchat", "x")
-    check(sum(int(d["share"]) for d in tables["application-mobile-downstream"]["rows"] if d["id"] in social) == 48, "text: 48 % for five social apps")
-    check(sum(names[f"mobile.{i}"] for i in social) <= volumes["category-mobile-downstream"]["social-media"][0], "text: the volumes of the social apps fit their category")
-    printed = {n: next(r["share"] for r in tables[f"category-{n}-downstream"]["rows"] if r["id"] == "social-media") for n in totals}
-    check(printed == {"mobile": "35", "fixed": "18"}, "text: social media has 35 % on mobile and 18 % on fixed networks")
-    brands = {r["id"]: r["share"] for r in tables["brand-mobile-total"]["rows"]}
-    check((brands["meta"], brands["alphabet"], brands["tiktok"]) == ("22", "20", "12"), "text: brands in Table 1")
-    check(F(17, 2) < totals["fixed"] / totals["mobile"] < F(19, 2), "text: about nine times as much on fixed networks")
-    for i in ("youtube", "netflix", "facebook"):
-        v, e = volumes["application-fixed-downstream"][i]
-        t, te = printed_volume(tables["category-fixed-downstream"]["printedVolumeTotal"])
-        spread = max((v + e) / (t - te) - v / t, v / t - (v - e) / (t + te)) * 100
-        check(spread < F(1, 2), f"text: {i} on fixed networks is known to within half a point")
-    return checked
 
 
 # ── People and machines ──────────────────────────────────────────────────────
@@ -1093,7 +940,7 @@ def check_delhi():
 
 def main():
     facts = load("data/processed/facts.json")
-    parts = {"sources": lambda: check_sources(facts), "facts": lambda: check_arithmetic(facts), "mix": check_mix, "users": check_users, "travel": check_travel, "ocean": lambda: check_panel("ocean"), "remote": lambda: check_panel("remote"), "network": check_network, "people": check_people, "delhi": check_delhi, "part08": lambda: check_part08_sources(facts)}
+    parts = {"sources": lambda: check_sources(facts), "facts": lambda: check_arithmetic(facts), "users": check_users, "travel": check_travel, "ocean": lambda: check_panel("ocean"), "remote": lambda: check_panel("remote"), "network": check_network, "people": check_people, "delhi": check_delhi, "part08": lambda: check_part08_sources(facts)}
     if sys.argv[1:]:
         for name in sys.argv[1:]:
             parts[name]()
@@ -1101,7 +948,7 @@ def main():
         return finish()
     sources = check_sources(facts)
     check_arithmetic(facts)
-    shares = check_mix() + check_users()
+    shares = check_users()
     travel = check_travel()
     panel = check_panel("ocean") + check_panel("remote")
     cables, hubs = check_network()
