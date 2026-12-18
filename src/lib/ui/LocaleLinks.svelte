@@ -8,7 +8,7 @@
 	const t = useTranslator();
 </script>
 
-<nav aria-label={findLocale(t.locale)?.word} data-sveltekit-reload>
+<nav aria-label={findLocale(t.locale)?.word} data-language-links data-sveltekit-reload>
 	{#each LOCALES as locale (locale.code)}
 		<a
 			href={guide

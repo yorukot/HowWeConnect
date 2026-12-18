@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { DEFAULT_LOCALE, LOCALES } from '#lib/i18n/registry.ts';
 	import { Translator } from '#lib/i18n/translator.ts';
 	import { provideTranslator } from '#lib/ui/context.ts';
 	import Fallback from '#lib/ui/Fallback.svelte';
@@ -17,23 +16,7 @@
 		document.documentElement.lang = data.code;
 		document.documentElement.dir = data.dir;
 	});
-
-	/**
-	 * Honor the saved language on arrival. Links within the site already express a language,
-	 * including the English guide's links to the root. They must win over an older preference.
-	 */
-	const remembered =
-		`<script>try{var c=JSON.parse(localStorage.getItem('how-we-connect')||'{}').locale;if(!document.referrer.startsWith(location.origin+'/')&&${JSON.stringify(
-			LOCALES.filter((l) => l.code !== DEFAULT_LOCALE).map((l) => l.code)
-		)}.indexOf(c)>=0)location.replace(c+'/'+location.search+location.hash)}catch(e){}<` + `/script>`;
 </script>
-
-<svelte:head>
-	{#if data.code === DEFAULT_LOCALE}
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- a fixed text, written here -->
-		{@html remembered}
-	{/if}
-</svelte:head>
 
 <PageHead edition="tour" />
 <Scene />

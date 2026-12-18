@@ -1,6 +1,37 @@
 import { expect, test } from '@playwright/test';
 import { DEFAULT_LOCALE, LOCALES } from '#lib/i18n/registry.ts';
-import { externalRequests, finish, open, pose, sentences, state, UMAMI } from './helpers';
+import { externalRequests, finish, loadPage, open, pose, sentences, state, UMAMI } from './helpers';
+
+test.describe('English until a language is chosen', () => {
+	test.use({ locale: 'zh-TW' });
+
+	test('the browser language and shared links do not set a preference', async ({ page }) => {
+		await loadPage(page, '/ja/guide/');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+		await page.goto('/guide/');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+		await page.goto('/');
+		await expect(page.getByTestId('welcome')).toHaveAttribute('lang', 'en');
+		await expect(page.getByTestId('welcome').locator('[aria-current]')).toHaveAttribute('lang', 'en');
+	});
+
+	test('only a language selection changes the default for both editions', async ({ page }) => {
+		await loadPage(page, '/guide/');
+		await page.locator('header a[hreflang="zh-Hant"]').click();
+		await expect(page).toHaveURL(/\/zh-Hant\/guide\/$/);
+		await page.goto('/guide/?from=link#chapter-ocean');
+		await expect(page).toHaveURL(/\/zh-Hant\/guide\/\?from=link#chapter-ocean$/);
+		await page.goto('/es/');
+		await expect(page.getByTestId('welcome')).toHaveAttribute('lang', 'es');
+		await page.goto('/');
+		const welcome = page.getByTestId('welcome');
+		await expect(welcome).toHaveAttribute('lang', 'zh-Hant');
+		await welcome.locator('a[lang="en"]').click();
+		await expect(welcome).toHaveAttribute('lang', 'en');
+		await page.goto('/guide/');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	});
+});
 
 /** Each language at its own address, written the right way round, with its own words on screen. */
 for (const locale of LOCALES.filter((l) => l.code !== DEFAULT_LOCALE)) {

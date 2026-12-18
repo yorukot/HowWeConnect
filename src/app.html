@@ -10,6 +10,43 @@
 			data-website-id="8199269c-37f3-4fe0-8517-ea0e1deb2ec2"
 		></script>
 		%sveltekit.head%
+		<script>
+			(() => {
+				const key = 'how-we-connect';
+				const read = () => {
+					try {
+						return JSON.parse(localStorage.getItem(key) || '{}') || {};
+					} catch {
+						return {};
+					}
+				};
+
+				// The static guide and the fallback article use ordinary language links.
+				document.addEventListener('click', (event) => {
+					if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+					const link = event.target.closest?.('[data-language-links] a[hreflang]');
+					if (!link) return;
+					try {
+						localStorage.setItem(key, JSON.stringify({ ...read(), locale: link.hreflang }));
+					} catch {
+						// The link still works when storage is blocked.
+					}
+				});
+
+				// Start in English unless the visitor picked a language. Explicit links keep their language.
+				if (document.referrer.startsWith(location.origin + '/')) return;
+				const current = document.querySelector('link[rel="canonical"]');
+				const english = document.querySelector('link[hreflang="x-default"]');
+				if (!english || current?.href !== english.href) return;
+				const { locale } = read();
+				const target = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].find(
+					(link) => link.hreflang === locale
+				);
+				if (target && target.href !== english.href) {
+					location.replace(new URL(target.href).pathname + location.search + location.hash);
+				}
+			})();
+		</script>
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>

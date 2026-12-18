@@ -39,4 +39,8 @@ test('a scene link without WebGL keeps the step while changing languages', async
 	await expect(page).toHaveURL(/:\d+\/\?step=crossing$/);
 	await expect(article.locator('#step-crossing')).toBeInViewport();
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	await article.locator('a[hreflang="ja"]').click();
+	await expect(page).toHaveURL(/\/ja\/\?step=crossing$/);
+	await page.goto('/');
+	await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
 });

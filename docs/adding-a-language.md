@@ -31,10 +31,13 @@ stands behind every missing text. Another language is loaded when the visitor ch
 `src/lib/ui/Language.svelte` lists `LOCALES` by `name`, with `lang` and `hreflang` on each link. A link
 keeps the search and hash parts of the address, so that a link to a step or a note stays there. A click
 puts the other language in place on the same page: the tour, the view and the camera stay where they
-are. The choice is stored in `localStorage` (`src/lib/ui/prefs.svelte.ts`). On a direct visit, the root
-address opens in that language before anything is drawn (`src/routes/[[locale=locale]]/+page.svelte`).
-A same-origin referrer keeps an explicit link to English from being redirected by an older choice.
-The reading guide and the fallback article also have ordinary language links in `LocaleLinks.svelte`.
+are. The tour saves the choice in `localStorage` through `src/lib/ui/prefs.svelte.ts`. The guide and
+fallback article use ordinary links in `LocaleLinks.svelte`, whose clicks are saved by `src/app.html`.
+
+Direct visits to `/` and `/guide/` start in English regardless of the browser language. Once a visitor
+chooses a language, both addresses open in that language using the alternate links in `PageHead.svelte`.
+Links within the site and addresses such as `/ja/` keep their own language. Opening a shared link leaves
+the saved choice unchanged.
 
 ### Fonts
 
