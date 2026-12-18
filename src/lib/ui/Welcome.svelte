@@ -6,7 +6,7 @@
 	import type { UiKey } from '../i18n/types';
 	import { useTranslator } from './context';
 	import Icon from './Icon.svelte';
-	import { chooseLocale, guideHref, localeHref } from './locale-link';
+	import { chooseLocale, localeHref } from './locale-link';
 	import { rememberWelcome, shouldWelcome } from './welcome';
 
 	/**
@@ -115,7 +115,6 @@
 			</h2>
 			<p id="welcome-about" class="about" lang={lang('site.description')}>
 				{t.ui('site.description')}
-				<a class="guide" href={guideHref(t.locale)} data-sveltekit-reload>{t.ui('guide.read')}</a>
 			</p>
 			<div id="welcome-notes" class="notes">
 				<!-- For those who hear it, the question mark is the name of the button. -->
@@ -265,11 +264,6 @@
 		font-size: 17px;
 		line-height: 1.45;
 		text-wrap: pretty;
-	}
-	.guide {
-		display: inline-block;
-		color: var(--data);
-		text-underline-offset: 3px;
 	}
 	/* Japanese lines break between phrases where the browser can (scripts.css). */
 	.about:lang(ja) {

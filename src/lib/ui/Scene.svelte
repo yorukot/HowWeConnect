@@ -31,7 +31,6 @@
 	import Satellites from './Satellites.svelte';
 	import InfoPanel from './InfoPanel.svelte';
 	import Language from './Language.svelte';
-	import { guideHref } from './locale-link';
 	import Masthead from './Masthead.svelte';
 	import Marks from './Marks.svelte';
 	import Menu from './Menu.svelte';
@@ -570,7 +569,6 @@
 				<button class="start" onclick={() => tour?.start()} disabled={!status?.ready} data-testid="start">
 					{t.ui('tour.start')}<Icon name="next" />
 				</button>
-				<a class="start guide" href={guideHref(t.locale)} data-sveltekit-reload>{t.ui('guide.read')}</a>
 			{/if}
 			{#if onGlobe && !home && status?.ready && !browsing}
 				<button class="start quiet" bind:this={list} onclick={() => (browsing = true)} data-testid="cables">
@@ -868,11 +866,6 @@
 		font-size: 15px;
 		color: var(--data);
 		transition: opacity 0.3s;
-	}
-	.guide {
-		margin-inline-start: 14px;
-		color: var(--ink-2);
-		text-decoration: none;
 	}
 	.quiet {
 		display: flex;

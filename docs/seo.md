@@ -39,7 +39,7 @@
 | 標題與摘要 | 原先四語標題只有英文品牌，舊摘要偏重第一章。現在把每頁的主題放在品牌前，摘要沿用頁面實際導言。Google 可能依查詢改寫[標題](https://developers.google.com/search/docs/appearance/title-link)與[摘要](https://developers.google.com/search/docs/appearance/snippet)。 | 比對各頁 title、description、OG、X 及 JSON-LD 的文字。 |
 | 正規網址 | 每個語言、每種閱讀方式各有自己的 canonical。操作狀態 `?step=`、`?cable=`、`?inspect`、追蹤參數與片段識別碼不進入正式網址清單。保留分享指定場景的原功能。[Google 正規網址指南](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) | 比對 canonical、og:url、WebPage.url 和 sitemap。以帶查詢字串的網址測試語言切換。 |
 | 國際化 | 每個版本連回相同類型的四語頁面，含自己。使用 `en`、`zh-Hant`、`es`、`ja` 和指向英文對應頁的 `x-default`。語言對照維護在 HTML head 一處。[Google 本地化版本指南](https://developers.google.com/search/docs/specialty/international/localized-versions) | 每頁五個完整 alternate URL。一般 HTML 語言連結保持可點擊。 |
-| 抓取與導覽 | 原本完整敘事集中在 `noscript` 與動態介面。保留無腳本備援，加入有固定網址的靜態閱讀版，首頁、歡迎視窗與備援頁皆可進入。CAIDA 的三筆引用改用完整資料集名稱、日期與網址當作連結文字。[JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) 與[可檢索連結](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | 停用 JS，逐頁檢查目錄、來源、站內錨點與語言。 |
+| 抓取與導覽 | 原本完整敘事集中在 `noscript` 與動態介面。保留無腳本備援，加入有固定網址的靜態閱讀版，讀者可從自由探索選單底部或備援頁進入。CAIDA 的三筆引用改用完整資料集名稱、日期與網址當作連結文字。[JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) 與[可檢索連結](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) | 停用 JS，逐頁檢查目錄、來源、站內錨點與語言。 |
 | 爬蟲檔案 | `robots.txt` 允許抓取並公告 sitemap。`sitemap.xml` 只列八個正式 URL。未取得可靠的頁面修改時間，因此省略 lastmod。部署在子目錄時，爬蟲仍會到主機根目錄尋找 robots.txt。[robots.txt 規格](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt) 與 [Sitemap 指南](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) | 確認兩檔為 200、類型正確、XML 可解析、網址集合完全吻合。 |
 | 結構化資料 | JSON-LD 使用 WebSite、WebPage 與 ImageObject，讓頁面連到同一個網站識別碼。主要圖片是頁面上實際可見的地球圖。沒有加入無從驗證的評分、作者、日期或問答。[網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[圖片](https://developers.google.com/search/docs/appearance/google-images) 與[結構化資料政策](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) | 從每份 HTML 讀出 JSON，檢查 URL、語言與頁面文字。這些類型沒有保證觸發特定的複合式搜尋結果。 |
 
@@ -62,7 +62,7 @@
 
 ## 效能與本機驗收
 
-互動版在載入程式前就能取得地球圖、介紹、語言連結和閱讀版入口。原本標籤元件直接引用 3D 引擎中的方框計算函式，使原定的動態載入失效。將函式移至共用排版模組後，瀏覽器可以先檢查 WebGL 支援，再載入引擎。
+互動版在載入程式前就能取得地球圖、介紹和語言連結。停用 JavaScript 時，備援頁也提供閱讀版入口。原本標籤元件直接引用 3D 引擎中的方框計算函式，使原定的動態載入失效。將函式移至共用排版模組後，瀏覽器可以先檢查 WebGL 支援，再載入引擎。
 
 | 英文互動首頁的建置結果 | 拆分前 | 拆分後 |
 | --- | ---: | ---: |

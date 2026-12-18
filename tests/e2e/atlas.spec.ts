@@ -38,6 +38,29 @@ async function over(page: Page, lat: number, lon: number): Promise<{ x: number; 
 	);
 }
 
+test('the country data picker scrolls with the keyboard and Escape cancels the change', async ({ page }) => {
+	test.skip(
+		!(await page.evaluate(() => CSS.supports('(appearance: base-select) and selector(::picker(select))'))),
+		'The system picker is outside the page.'
+	);
+	await page.setViewportSize({ width: 375, height: 640 });
+	await open(page);
+	const set = page.getByRole('combobox', { name: word('atlas.set') });
+	await set.click();
+	await page.keyboard.press('End');
+	const last = set.locator('option').last();
+	await expect(last).toBeFocused();
+	await expect(last).toBeInViewport({ ratio: 0.99 });
+	await page.keyboard.press('Escape');
+	await expect(set).toHaveValue('0');
+	await expect(set).toBeFocused();
+	await page.keyboard.press('Space');
+	await page.keyboard.press('ArrowDown');
+	await page.keyboard.press('Enter');
+	await expect(set).toHaveValue('1');
+	await expect(page.getByTestId('find-countries')).toBeVisible();
+});
+
 test('the countries can be colored by one measure, none at first', async ({ page }) => {
 	await open(page);
 	const set = page.getByRole('combobox', { name: word('atlas.set') });

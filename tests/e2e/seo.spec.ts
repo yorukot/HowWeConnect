@@ -178,7 +178,9 @@ test.describe('prerendered pages as seen by crawlers', () => {
 					await expect(page.locator('#welcome-about')).toContainText(String(description));
 					await expect(page.getByTestId('welcome-start')).toHaveText(String(ui['welcome.start']));
 					await expect(page.locator('dialog a[hreflang]')).toHaveCount(LOCALES.length);
-					const href = await page.locator('main.scene a.guide').getAttribute('href');
+					const href = await article
+						.getByRole('link', { name: String(ui['guide.read']) })
+						.getAttribute('href');
 					expect(new URL(href!, page.url()).pathname).toBe('/' + path(code, true));
 				}
 			});
@@ -218,7 +220,10 @@ test('switching languages updates the whole head and keeps query parameters out 
 	);
 	const json = await page.locator('script[type="application/ld+json"]').textContent();
 	expect(JSON.parse(json!)['@graph'][1]).toMatchObject({ inLanguage: 'zh-Hant', url });
-	await dialog.locator('a.guide').click();
+	await expect(dialog.locator('a[href*="guide/"]')).toHaveCount(0);
+	await dialog.getByTestId('welcome-explore').click();
+	await page.getByTestId('menu').click();
+	await page.getByTestId('menu-panel').getByRole('link', { name: '閱讀圖文版' }).click();
 	await expect(page).toHaveURL(/\/zh-Hant\/guide\/$/);
 	await expect(page.locator('main .chapter')).toHaveCount(10);
 });

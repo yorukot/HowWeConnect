@@ -36,6 +36,7 @@ test('the data come first, then the tour part by part, with the hard drive in it
 	await expect(button).toHaveAccessibleName(word('menu.title'));
 	await expect(button).toHaveAttribute('aria-expanded', 'false');
 	await expect(panel).toBeHidden();
+	await expect(page.getByRole('link', { name: word('guide.read') })).toHaveCount(0);
 	await button.click();
 	await expect(panel).toBeVisible();
 	await expect(button).toHaveAttribute('aria-expanded', 'true');
@@ -102,6 +103,8 @@ test('a choice goes there and closes the menu; Escape, the close button and a cl
 	await page.keyboard.press('ArrowDown');
 	await expect(panel.locator('[data-place]').nth(1)).toBeFocused();
 	await page.keyboard.press('End');
+	await expect(panel.getByRole('link', { name: word('guide.read') })).toBeFocused();
+	await page.keyboard.press('ArrowUp');
 	await expect(panel.locator(`[data-part="${(await partsOf(page)).at(-1)!.id}"]`)).toBeFocused();
 	await page.keyboard.press('Escape');
 	await expect(panel).toBeHidden();
@@ -196,6 +199,9 @@ for (const [width, height] of [
 			const last = page.getByTestId('menu-panel').locator(`[data-part="${end}"]`);
 			await last.scrollIntoViewIfNeeded();
 			await expect(last).toBeInViewport({ ratio: 0.99 });
+			const guide = page.getByTestId('menu-panel').getByRole('link', { name: word('guide.read') });
+			await guide.scrollIntoViewIfNeeded();
+			await expect(guide).toBeInViewport({ ratio: 0.99 });
 			for (const entry of await page.getByTestId('menu-panel').locator('.data button, [data-part]').all())
 				expect((await entry.boundingBox())!.height).toBeGreaterThanOrEqual(width <= 700 ? 44 : 34);
 		});

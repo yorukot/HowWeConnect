@@ -156,7 +156,7 @@
 		{/each}
 		{#each sets as { set, members, groups } (set.id)}
 			{@const value = chosen[set.id] ?? 0}
-			<label class="set">
+			<label class="set" class:empty={!value}>
 				<span class="name">{t.ui(set.name)}</span>
 				<select
 					{value}
@@ -168,6 +168,7 @@
 					{#each groups as { group, members: listed } (group)}
 						{#if group}
 							<optgroup label={t.ui(group)}>
+								<legend>{t.ui(group)}</legend>
 								{#each listed as layer (layer.id)}
 									<option value={members.indexOf(layer) + 1}>{t.ui(layer.name)}</option>
 								{/each}
@@ -333,18 +334,22 @@
 	}
 	.set {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		column-gap: 9px;
 		margin-top: 4px;
 		font-size: 14px;
 		color: var(--ink-2);
+		max-width: 100%;
+	}
+	.name {
+		white-space: nowrap;
 	}
 	select {
+		min-width: 0;
 		max-width: 220px;
 		min-height: 32px;
-		padding: 0 4px;
-		font: inherit;
+		padding: 3px 4px;
+		font: 400 13px/1.35 var(--sans);
 		color: var(--ink);
 		background: transparent;
 		border: 0;
@@ -354,6 +359,129 @@
 	select:focus-visible {
 		outline: 2px solid var(--data);
 		outline-offset: 1px;
+	}
+	/* Keep the native select, including its keyboard controls and system picker on older browsers. */
+	@supports (appearance: base-select) and selector(::picker(select)) {
+		.set {
+			anchor-name: --layer-set;
+		}
+		select,
+		select::picker(select) {
+			appearance: base-select;
+		}
+		select {
+			align-items: center;
+			justify-content: space-between;
+			gap: 6px;
+			min-width: 6em;
+			padding-inline-end: 6px;
+			text-wrap: balance;
+		}
+		select::picker-icon {
+			content: '';
+			flex: none;
+			width: 7px;
+			height: 7px;
+			border: solid currentColor;
+			border-width: 0 1.5px 1.5px 0;
+			transform: translateY(-2px) rotate(45deg);
+		}
+		select:open::picker-icon {
+			transform: translateY(2px) rotate(225deg);
+		}
+		select:is(:hover, :open) {
+			color: var(--data);
+			border-color: currentColor;
+		}
+		select::picker(select) {
+			position-anchor: --layer-set;
+			position-area: block-start span-inline-end;
+			position-try-fallbacks: flip-block;
+			position-try-order: most-block-size;
+			width: 288px;
+			max-width: calc(100vw - var(--edge-l) - var(--edge-r));
+			max-height: calc(100% - 22px);
+			margin-block: 6px;
+			padding: 6px;
+			scroll-padding-block: 6px;
+			overscroll-behavior: contain;
+			scrollbar-width: thin;
+			text-shadow: none;
+			color: var(--ink);
+			background: var(--paper);
+			border: 1px solid var(--rule);
+			border-radius: 8px;
+			box-shadow:
+				0 12px 36px rgb(23 25 24 / 14%),
+				0 2px 6px rgb(23 25 24 / 6%);
+		}
+		optgroup {
+			margin-top: 4px;
+		}
+		legend {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			width: 100%;
+			padding: 8px 10px 5px;
+			font: 400 12px/1.4 var(--sans);
+			letter-spacing: 0.04em;
+			color: var(--ink-2);
+		}
+		legend::after {
+			content: '';
+			flex: 1;
+			height: 1px;
+			background: var(--rule);
+		}
+		option {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			min-height: 34px;
+			padding-block: 5px;
+			padding-inline: 10px 15px;
+			border-radius: 4px;
+			font: 400 14px/1.35 var(--sans);
+			color: var(--ink);
+			background: transparent;
+		}
+		@media (hover: hover) {
+			option:hover {
+				background: var(--paper-2);
+			}
+		}
+		option:checked {
+			color: var(--data);
+			background: color-mix(in srgb, var(--data) 9%, transparent);
+		}
+		option::checkmark {
+			content: '';
+			order: 1;
+			flex: none;
+			margin-inline-start: auto;
+			width: 6px;
+			height: 11px;
+			border: solid currentColor;
+			border-width: 0 2px 2px 0;
+			transform: translateY(-1px) rotate(45deg);
+		}
+		option:focus-visible {
+			outline: 1px solid var(--data);
+			outline-offset: -1px;
+		}
+		@media (pointer: coarse) {
+			option {
+				min-height: 44px;
+			}
+		}
+		@media (max-aspect-ratio: 95/100) {
+			select::picker(select) {
+				position-area: block-start span-all;
+				justify-self: center;
+				width: 320px;
+			}
+		}
 	}
 	.only-tall {
 		display: none;
@@ -438,12 +566,9 @@
 		.set {
 			margin-top: 0;
 		}
-		/* The name of the set is said to screen readers; the list says what it is. */
-		.set .name {
+		/* With no layer selected, "None" alone would not say what can be chosen. */
+		.set:not(.empty) .name {
 			display: none;
-		}
-		select {
-			max-width: 190px;
 		}
 		.find {
 			margin-inline-start: -6px;

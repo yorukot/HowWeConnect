@@ -4,6 +4,7 @@
 	import { useTranslator } from './context';
 	import { fade } from './fade';
 	import Icon from './Icon.svelte';
+	import { guideHref } from './locale-link';
 	import { hereIn, type MenuEntry, type MenuLink, ready, TOUR_PARTS, type TourPart } from './menu';
 
 	/**
@@ -50,7 +51,7 @@
 	}
 
 	function keys(e: KeyboardEvent) {
-		const all = [...(list?.querySelectorAll<HTMLElement>('li > button, .links button') ?? [])];
+		const all = [...(list?.querySelectorAll<HTMLElement>('button, a[href]') ?? [])];
 		const at = all.indexOf(document.activeElement as HTMLElement);
 		const go = (i: number) => all[(i + all.length) % all.length]?.focus();
 		if (e.key === 'Escape') close();
@@ -148,6 +149,7 @@
 				</li>
 			{/each}
 		</ol>
+		<a class="guide" href={guideHref(t.locale)} data-sveltekit-reload>{t.ui('guide.read')}</a>
 	</nav>
 </dialog>
 
@@ -355,6 +357,22 @@
 		line-height: 1.3;
 		color: var(--ink-2);
 		white-space: nowrap;
+	}
+	.guide {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: 12px;
+		border-top: 1px solid var(--rule);
+		color: var(--ink-2);
+		font-size: 13px;
+		text-underline-offset: 4px;
+		text-decoration-color: var(--rule-strong);
+	}
+	.guide:hover,
+	.guide:focus-visible {
+		color: var(--data);
+		text-decoration-color: currentColor;
 	}
 	@media (pointer: coarse) {
 		.part {
