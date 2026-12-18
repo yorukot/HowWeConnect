@@ -46,7 +46,7 @@ export const info: readonly InfoSection[] = [
 		title: 'The Internet is us',
 		blocks: [
 			{
-				p: 'The last scene goes back through the places of the tour: the people of part six, the aircraft, the ship and the satellites of part five, the cable of part four across the Pacific, and the coast, city and home of part three, down to the computer where part three begins. Each picture is the one that its part shows, and the notes of that part apply to it.'
+				p: 'The final scene retraces the journey from the map of Internet users past the satellites, plane and ship to the cable across the Pacific. We follow it back to Taiwan and return to the computer in Taipei. The notes for each scene still apply.'
 			},
 			{
 				p: 'The screen of the computer shows a drawing of the first picture of this site, made from the same image of the Earth. It is not a copy of your screen, and nothing on your device is read for it.'
@@ -56,7 +56,7 @@ export const info: readonly InfoSection[] = [
 				p: 'The time is active viewing time. It counts while this tab is visible and stops while it is hidden, minimized or asleep. It begins when you start the tour in part one and goes on through the other parts, Explore, and reloads of the page in the same tab.'
 			},
 			{
-				p: 'It is kept only in this tab, in the session storage of the browser: two durations in milliseconds, one since you came to the site and one since the tour began. There is no date, no identifier and no cookie, nothing is sent anywhere, and closing the tab removes it. While a page reloads, nothing is counted.'
+				p: 'The timer saves two durations in this tab’s session storage, one since you opened the site and one since you started the tour. It stores them in milliseconds without dates, identifiers or cookies. The timer keeps these values on your device and pauses during reloads.'
 			},
 			{
 				list: [
@@ -84,11 +84,11 @@ export const info: readonly InfoSection[] = [
 				p: 'The stack is made of the 1 TB hard drive of part one. The number of drives is the amount in bytes divided by 10¹². A part of a drive is drawn as a part of its height.'
 			},
 			{
-				p: 'The drives show how much storage the traffic would fill. Traffic is data that moves from one connection to another. It is not kept, and the stack does not mean that anyone stores it.'
+				p: 'The drives show how much storage the traffic would fill. The stack illustrates the volume of data transferred. It tells us nothing about how much of that data anyone stores.'
 			},
 			{ h: 'The last picture' },
 			{
-				p: 'The Earth at the end shows, more faintly than their own parts, the people of part six, the remote places, satellites and ground stations of part five, the network of the first picture and the cable of part four. A message crosses the Pacific in the cable. It is drawn to explain and does not show real traffic.'
+				p: 'People, remote locations, satellites, ground stations and cables reappear faintly on the globe. An animated message crosses the Pacific by cable to illustrate one possible route.'
 			}
 		]
 	}

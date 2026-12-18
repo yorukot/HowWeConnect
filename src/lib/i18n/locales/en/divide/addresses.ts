@@ -21,7 +21,7 @@ export const ui = {
 	'addresses.figure.amazon': 'Amazon, at least (two holder records)',
 	'addresses.figure.gb': 'United Kingdom, all holders',
 	'addresses.figure.free': 'Still free at the registries',
-	'addresses.figure.private': 'Private addresses, reused in every network',
+	'addresses.figure.private': 'Private addresses that networks can reuse',
 	'addresses.figure.spaces': 'Whole IPv4 spaces in the square',
 	'addresses.figure.v6-world': 'World: Internet users able to use IPv6',
 	// Names in the picture.
@@ -72,7 +72,7 @@ export const ui = {
 } as const;
 
 export const cues = {
-	'addresses.need': 'Networks need addresses to reach one another. Every device on a network has one.',
+	'addresses.need': 'IP addresses tell networks where to send data.',
 	'addresses.count': '[[{addrTotal}]]',
 	'addresses.exist': 'That’s how many IPv4 addresses exist.',
 	'addresses.curve':
@@ -91,9 +91,9 @@ export const cues = {
 		'The US Department of Defense alone, in several registry records, holds {addrDod}. Only the United States and China have more.',
 	'addresses.question': 'Can one company hold more IPv4 addresses than an entire country?',
 	'addresses.apple':
-		'Apple’s one block, {addrAppleBlock}, holds slightly more addresses than all holders in Viet Nam together, a country of {addrVnPeople} people.',
+		'Just one of Apple’s blocks, {addrAppleBlock}, contains slightly more addresses than all those registered in Viet Nam, a country of {addrVnPeople} people.',
 	'addresses.four':
-		'It is also more than everything registered in Pakistan, Nigeria, Bangladesh and Ethiopia, home to {addrFourPeople} people.',
+		'That block also exceeds the combined total for Pakistan, Nigeria, Bangladesh and Ethiopia, home to {addrFourPeople} people.',
 	'addresses.amazon':
 		'Amazon holds at least {addrAmazonLarge}: more than all the organizations of the United Kingdom together.',
 	'addresses.out': 'What happens when the available addresses run out?',
@@ -101,7 +101,7 @@ export const cues = {
 		'IANA gave out its last blocks on {addrOutIana}. The registries then rationed theirs, from {addrOutFirst}; the last registry reserved its last block on {addrOutLast}.',
 	'addresses.sharing': 'The network keeps working because addresses are shared.',
 	'addresses.nat':
-		'Inside a home, devices take private addresses like these, which every home reuses. The router lets them all reach the Internet through one public address.',
+		'Many homes use the same private addresses. A router lets devices in one home share a public IPv4 address.',
 	'addresses.v6': 'IPv6 gives us {addrV6Bits} bits.',
 	'addresses.v6-96': 'This whole square, all of IPv4, is the size of one small block of IPv6, a {addrP96}.',
 	'addresses.v6-80': 'A {addrP80} holds {addrV80Spaces} squares like it.',
@@ -125,7 +125,7 @@ export const scenes = {
 	uneven:
 		'Everything registered to holders in the United States stands out in blue, a large part of the square. Inside it, whole blocks and many smaller pieces of the US Department of Defense turn dark.',
 	holders:
-		'Apple’s single block stands out as one square. The many small blocks of Viet Nam light up, scattered over the square, and beside Apple’s block they are gathered into one square of the same number of addresses, almost as large. Then the same for Pakistan, Nigeria, Bangladesh and Ethiopia together: a smaller square. Then Amazon’s blocks beside those of the United Kingdom.',
+		'One of Apple’s blocks stands out as a square. The many small blocks of Viet Nam light up, scattered over the square, and beside Apple’s block they are gathered into one square of the same number of addresses, almost as large. Then the same for Pakistan, Nigeria, Bangladesh and Ethiopia together: a smaller square. Then Amazon’s blocks beside those of the United Kingdom.',
 	exhaustion:
 		'The last five blocks that IANA gave out are outlined, one for each registry, with the year in which each began to ration or gave out its last addresses. The few addresses still free light up. Then the private ranges light up and the camera zooms into one of them, down to single addresses of one home network: a router and three devices.',
 	ipv6: 'The square of all IPv4 addresses shrinks into the corner of a larger square, one block of IPv6, then into ever larger ones, until the whole of IPv6 is reached and one IPv4 space is far too small to be seen.',
@@ -146,7 +146,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				p: 'No address is stored. Where any address lies follows from arithmetic, and the page checks it against test points of our data work. The colors come from one table of the registries with one value for each block of {addrCell} addresses (a /16), the smallest square you see from afar. Inside such a square the table says how many addresses belong to each kind, registry or country, but not where they lie; shares inside a square are drawn as a part of it filled in curve order.'
-			},
+			}
 		]
 	},
 	{
@@ -173,10 +173,7 @@ export const info: readonly InfoSection[] = [
 				p: 'That is {addrNotPublicShare} of all addresses. The rest, {addrRegistered} registered to holders and a little more kept by the registries ({addrRirReserved} reserved, {addrFree} free) and by IANA ({addrIanaHeld}), is for public use. Public does not mean used: no source counts the addresses that are in use.'
 			},
 			{
-				sources: [
-					'iana-ipv4-special-registry',
-					'iana-ipv4-address-space'
-				]
+				sources: ['iana-ipv4-special-registry', 'iana-ipv4-address-space']
 			}
 		]
 	},
@@ -230,10 +227,7 @@ export const info: readonly InfoSection[] = [
 				p: 'The US Department of Defense (several registry records): ARIN files them under one holder identifier, with records of four registrants, DNIC (the Department’s network information center), HEADQU-3 (the Army), NNICN-1 (the Navy) and UNOC (the Marine Corps). Together they hold {addrDod} addresses, among them {addrDodWhole} whole blocks /8. Only the United States as a whole and China have more; that stays true when only the records of DNIC itself are counted. We checked {addrDodChecked} of the records one by one in the registry’s lookup service (RDAP), every whole block among them. [RDAP lookups](source:rir-rdap-2026-12-17).'
 			},
 			{
-				sources: [
-					'un-wpp-2024-countries',
-					'rir-rdap-2026-12-17'
-				]
+				sources: ['un-wpp-2024-countries', 'rir-rdap-2026-12-17']
 			}
 		]
 	},
@@ -257,15 +251,13 @@ export const info: readonly InfoSection[] = [
 				p: 'The blocks of Viet Nam, and then those of the four economies, lie scattered over the square; the picture also gathers them into one square of as many addresses beside Apple’s block. Its size is true; its place means nothing.'
 			},
 			{
-				p: 'Apple’s lead over Viet Nam is narrow, {addrAppleMore} addresses, and true for the files of {addrDate}. The value for Amazon is a lower bound: further records of Amazon, also at other registries, are not added. Amazon’s addresses serve customers in many countries.'
+				p: 'The picture highlights one large Apple block. The table includes Apple’s smaller blocks too. Across all those records Apple had {addrAppleMore} more addresses than the total for Viet Nam on {addrDate}. The value for Amazon is a lower bound: further records of Amazon, also at other registries, are not added. Amazon’s addresses serve customers in many countries.'
 			},
 			{
 				p: 'Some famous early blocks have changed hands. The block 3.0.0.0/8 of General Electric is Amazon’s today, and so are large parts of the blocks of MIT, DuPont, Merck and the US Postal Service. We name only holders that the registries name today. [Transfer logs](source:rir-transfer-logs-2026-12-17).'
 			},
 			{
-				sources: [
-					'rir-transfer-logs-2026-12-17'
-				]
+				sources: ['rir-transfer-logs-2026-12-17']
 			}
 		]
 	},
@@ -292,7 +284,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Sources: [APNIC](source:apnic-2011-final-8), [RIPE NCC 2012](source:ripencc-2012-last-8), [LACNIC 2014](source:lacnic-2014-last-10), [ARIN](source:arin-2015-free-pool-zero), [AFRINIC](source:afrinic-ipv4-exhaustion-page), [RIPE NCC 2019](source:ripencc-2019-run-out), [LACNIC 2020](source:lacnic-2020-last-block). Rationing did not mean zero: on {addrDate} the registries still listed {addrFree} addresses as free, {addrFreeShare} of all. Addresses now move mainly by transfer between holders. [Geoff Huston, 2026](source:huston-ip-addresses-2025).'
 			},
 			{
-				p: 'Many devices share one public address through network address translation (NAT). The private ranges ({addrPrivate} addresses) are reused in every home and office; the shared range {addrSharedPrefix} is reused inside the networks of providers. The home network in the picture, {addrHomeNetwork}, its router and its three devices, is made up.'
+				p: 'Many devices share one public address through network address translation (NAT). Homes and offices can reuse the same private ranges ({addrPrivate} addresses). Service providers can reuse the shared range {addrSharedPrefix} within their own networks. The home network in the picture, {addrHomeNetwork}, its router and its three devices, is made up.'
 			},
 			{
 				sources: [
@@ -326,9 +318,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Not every address is usable. Global unicast addresses come only from {addrV6Unicast}, one eighth of the space. The registries have registered {addrV6Handed} of all IPv6 to holders, counted from their files of {addrDate}. [IANA IPv6 address space](source:iana-ipv6-address-space). That is allocation, not use: a large registration says nothing about how many people reach the Internet over IPv6.'
 			},
 			{
-				sources: [
-					'iana-ipv6-address-space'
-				]
+				sources: ['iana-ipv6-address-space']
 			}
 		]
 	},
@@ -349,11 +339,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Data: {addrV6Attribution}, re-use with attribution permitted.'
 			},
 			{
-				sources: [
-					'apnic-ipv6-method-2025',
-					'apnic-labs-ipv6-2026-11-15',
-					'apnic-labs-ipv6-2026-12-15'
-				]
+				sources: ['apnic-ipv6-method-2025', 'apnic-labs-ipv6-2026-11-15', 'apnic-labs-ipv6-2026-12-15']
 			}
 		]
 	},
@@ -378,9 +364,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Made with scripts/part-08/prepare_ipv4.py and build_addresses.py from the files of {addrDate}, checked on {addrChecked}.'
 			},
 			{
-				sources: [
-					'natural-earth-admin0-50m'
-				]
+				sources: ['natural-earth-admin0-50m']
 			}
 		]
 	}

@@ -20,7 +20,7 @@ export const info3: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Nada de esto muestra dónde están realmente los equipos ni por dónde pasa realmente un cable. El camino mostrado es un ejemplo. No es una medición de tu propia conexión, que puede tomar otro camino. Eso depende de tu proveedor y del estado de las redes.'
+				p: 'La ubicación de los equipos y el trazado del cable son ilustrativos. Los datos de tu conexión pueden seguir otra ruta según el proveedor y el estado de las redes.'
 			},
 			{ h: 'La señal azul', id: 'travel-signal' },
 			{
@@ -41,7 +41,7 @@ export const info3: readonly InfoSection[] = [
 				p: 'El wifi es una conexión por radio a corta distancia, dentro de un hogar o un edificio. [IEEE 802.11](source:ieee-802-11). Las ondas de radio no se ven y se propagan en todas direcciones. Los círculos son un dibujo de ello. Su separación y su ritmo son elección nuestra.'
 			},
 			{
-				p: 'El wifi no es internet. Solo llega hasta el router. Un portátil puede estar conectado al wifi y aun así no tener acceso a internet. [Microsoft](source:microsoft-wifi-help).'
+				p: 'La conexión wifi enlaza la computadora con el router. Es posible mantener ese enlace aunque el router pierda la conexión a internet. [Microsoft](source:microsoft-wifi-help).'
 			},
 			{ h: 'El router', id: 'travel-router' },
 			{
@@ -131,7 +131,7 @@ export const info3: readonly InfoSection[] = [
 				p: 'El 16 de diciembre de 2026, unas {travelNetworks} eran visibles desde un punto de observación. [CIDR Report](source:cidr-report-2026-12-16). Ningún punto las ve todas, así que otros recuentos difieren. [Huston](source:huston-bgp-2025). Los números que identifican estas redes pertenecen a unos {travelNetworkHolders} titulares. [NRO](source:nro-delegated-stats-2026-12-16).'
 			},
 			{
-				p: 'La mayoría no son proveedores de servicios de internet. Una encuesta de 2021 contó {travelCarriers} proveedores y operadores. [PCH](source:pch-survey-2021). Las empresas, las universidades y las oficinas públicas también tienen redes. El {travelNetworksAtTheEnd} de las redes visibles nunca es más que el final de un camino. No llevan tráfico de otras. [Huston](source:potaroo-bgp-table-2026-12-16).'
+				p: 'Muchas redes pertenecen a empresas, universidades y organismos públicos. Una encuesta de 2021 contó {travelCarriers} proveedores y operadores. [PCH](source:pch-survey-2021). En la tabla de rutas IPv4 de este punto de observación, el {travelNetworksAtTheEnd} de las redes visibles solo aparece al final de las rutas. Desde allí no se observan rutas en las que esas redes den tránsito a otras. [Huston](source:potaroo-bgp-table-2026-12-16).'
 			},
 			{
 				p: 'Las seis redes de la imagen son inventadas. No nombramos ahí ninguna empresa real, porque un nombre junto a una línea diría algo sobre sus contratos y rutas. Las redes y los puntos de intercambio que aparecen al final también son inventados.'
@@ -162,7 +162,7 @@ export const info3: readonly InfoSection[] = [
 				p: 'Las redes se indican unas a otras a qué destinos pueden llegar. Lo hacen con el Border Gateway Protocol, o BGP. [RFC 4271](source:rfc4271).'
 			},
 			{
-				p: 'Luego cada red elige entre los caminos que se le ofrecen, según sus propias reglas. El costo y los contratos son ejemplos. BGP no compara distancias ni retardos entre redes, así que el camino elegido no siempre es el más corto ni el más rápido. [RFC 7311](source:rfc7311).'
+				p: 'Cada red elige una ruta según sus propias reglas, que pueden tener en cuenta los costos y los contratos. BGP no garantiza que esa ruta sea la más corta ni la de menor latencia. [RFC 7311](source:rfc7311).'
 			},
 			{ h: 'Entre ciudades', id: 'travel-backbone' },
 			{

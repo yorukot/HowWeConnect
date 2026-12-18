@@ -207,7 +207,7 @@ describe('the numbers in the notes on space', () => {
 			`Active satellites with public orbit data: ${n(active)}\n`,
 			`Of these, drawn: ${n(drawn)}\n`,
 			`Active, but without public orbit data: ${withoutElements}\n`,
-			`Of the ${withoutElements} that are missing, ${counts.activeWithoutElementsByReason.NEA} are secret and ${counts.activeWithoutElementsByReason['not around the Earth']} are not`,
+			`Of the ${withoutElements} other active entries, ${counts.activeWithoutElementsByReason.NEA} have no orbital elements available, ${counts.activeWithoutElementsByReason['not around the Earth']} are outside Earth orbit and ${counts.activeWithoutElementsByReason.other} lack data`,
 			`${counts.sharedElements} dots lie exactly on others`,
 			`Navigation: ${counts.any.navigation}\n`,
 			`Weather: ${counts.any.weather}\n`,
@@ -363,12 +363,12 @@ describe('the numbers in the notes on space', () => {
 		const satellites = (of: string, digits: number) =>
 			n(unitedStates.years[of]!.satelliteShareOfCableAndSatellitePercent, digits);
 		says(
-			`Cloudflare in ${year}, ${sharePercent}% came from Starlink, about ${count} of every ${n(whole)}`,
+			`IPv4 web requests in Cloudflare’s ${year} data, ${sharePercent}% came from Starlink, about ${count} of every ${n(whole)}`,
 			`The other ${whole - count} requests`,
 			`about ${n(value(calculated, 'share-of-people'))}%, a rough estimate`,
-			`Subscriptions of Starlink, among fixed broadband: ${n((100 * lines) / world, 1)}%`,
-			`we divided ${n(lines, 1)} million subscriptions`,
-			`by ${n(world)} million in the world`,
+			`Starlink consumer lines compared with global fixed broadband subscriptions: ${n((100 * lines) / world, 1)}%`,
+			`we divided ${n(lines, 1)} million consumer service lines`,
+			`by ${n(world)} million fixed broadband subscriptions worldwide`,
 			`${n(lines, 1)} million ÷ ${n(world)} million subscriptions: ${n((100 * lines) / world, 1)}%`,
 			`${satellites('2000', 1)}% in 2000 and ${satellites('2013', 2)}% in 2013`,
 			`with its reserves: ${value(calculated, 'us-satellite-share-2015')}%`,
@@ -402,8 +402,8 @@ describe('the numbers in the notes on space', () => {
 			'Both ways connect Taipei and Los Angeles, and both are illustrative.',
 			'Nothing here is measured.',
 			'Satellites above Taiwan do not mean service in Taiwan.',
-			'Nobody has seen a message take this way.',
-			'Neither is a share of traffic.'
+			'We chose the route and slowed down the animation to show each stage.',
+			'It cannot establish market share or the share of traffic.'
 		);
 		for (const kind of [
 			'Observed',

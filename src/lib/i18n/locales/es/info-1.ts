@@ -7,22 +7,22 @@ export const info1: readonly InfoSection[] = [
 		title: 'Acerca de',
 		blocks: [
 			{
-				p: 'How We Connect muestra lo grande que se ha vuelto el uso cotidiano de internet. Empieza con una cifra publicada y la compara con cosas cuyo tamaño ya conoces.'
+				p: 'How We Connect muestra el volumen de datos que circula por internet a diario. Para calcular el tráfico anual sumamos las estimaciones de la UIT para la banda ancha fija y la móvil. Después comparamos el resultado con objetos de tamaño conocido.'
 			},
 			{
 				p: 'Todo ocurre en un mismo espacio y a una misma escala. El disco duro, el Taipei 101, la Tierra y la Luna tienen entre sí sus tamaños y distancias reales. Solo se mueve el punto de vista, salvo que una nota de aquí diga lo contrario.'
 			},
 			{
-				p: 'La segunda parte pregunta quién usa internet. Allí, en casi todas las escenas, una persona, un disco o un bloque representa una parte de otra cosa. Las notas de cada escena dicen de qué.'
+				p: 'La segunda parte explora cómo usan internet las personas y las máquinas. Las notas explican qué representa cada persona, disco o bloque en cada escena.'
 			},
 			{
-				p: 'La tercera parte sigue una señal desde un apartamento de Taipéi hasta la costa. Pasa por los equipos que transportan los datos. La isla y la ciudad son reales; la calle y las redes, inventadas.'
+				p: 'En la tercera parte seguimos una señal desde un apartamento de Taipéi hasta la costa y vemos los equipos por los que pasa. La isla y la ciudad son reales. La calle y las redes son ejemplos ficticios.'
 			},
 			{
 				p: 'La cuarta parte sigue un cable submarino desde Taiwán hasta las profundidades del mar y luego muestra cuántos cables hay. La quinta busca lugares a los que no llega ningún cable: un avión, un barco, una montaña y la Antártida.'
 			},
 			{
-				p: 'La sexta parte mira internet desde el espacio. Muestra los satélites activos de un día, explica por qué las redes necesitan tantos y pone a competir la luz por un cable y por satélites.'
+				p: 'La sexta parte muestra internet desde el espacio. Vemos los satélites activos en una fecha concreta, por qué las redes necesitan tantos y cuánto tarda la luz en cruzar el Pacífico por cable y por satélite.'
 			}
 		]
 	},
@@ -416,7 +416,7 @@ export const info1: readonly InfoSection[] = [
 				p: 'La Unión Internacional de Telecomunicaciones (UIT) estima dos cifras para {year}: {fixed} por banda ancha fija y {mobile} por banda ancha móvil. No publica su suma. Nosotros las sumamos y obtenemos {annual}. [UIT, Facts and Figures 2026](source:itu-ff2026-pdf).'
 			},
 			{
-				p: 'La UIT cuenta lo que personas y organizaciones envían y reciben en su propia conexión, subidas y descargas juntas. Un teléfono conectado por wifi cuenta como tráfico fijo. El tráfico que nunca llega a una conexión así, por ejemplo entre centros de datos, no forma parte de la definición tal como la entendemos. La UIT también deja fuera la televisión que va por la red cerrada de un proveedor. [Manual de la UIT, 2026](source:itu-handbook-2026).'
+				p: 'La UIT cuenta el volumen de datos que personas y organizaciones envían y reciben a través de sus conexiones. Por ejemplo, el tráfico de un teléfono que usa el wifi de una línea fija cuenta como tráfico fijo. Según nuestra interpretación, los intercambios que no pasan por una conexión de abonado, como los que se producen entre centros de datos, quedan fuera. La UIT también excluye la televisión transmitida por una red cerrada del proveedor. [Manual de la UIT, 2026](source:itu-handbook-2026).'
 			},
 			{ h: 'Cómo se construye la imagen' },
 			{
@@ -477,29 +477,29 @@ export const info1: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Cada bloque de la escena contiene 292 discos, es decir, un segundo de tráfico redondeado hacia arriba a discos enteros. El contador es este promedio multiplicado por tu propio reloj. No mide el tráfico en vivo.'
+				p: 'Cada bloque contiene 292 discos, el equivalente a un segundo de tráfico medio redondeado hacia arriba a discos enteros. El contador multiplica el promedio por el tiempo transcurrido desde que abriste la página. Es una estimación.'
 			},
 			{ h: 'Personas y máquinas', id: 'user-shares' },
 			{
-				p: 'Cada fila tiene su propio total. Las cantidades son las que imprimen las fuentes.'
+				p: 'Cada fila usa un total distinto como referencia. Las cantidades de partida son las publicadas por las fuentes.'
 			},
 			{
 				table: [
 					['Personas sin conexión', '100 % − {usersPeopleOnlineOnline} = {usersPeopleOnlineOffline}'],
 					[
-						'Máquinas entre las conexiones móviles, mundo',
-						'{usersMobileConnectionsMachinesAmount} ÷ ({usersMobileConnectionsPersonalAmount} + {usersMobileConnectionsMachinesAmount}) mil millones = {usersMobileConnectionsMachines}'
+						'Conexiones móviles de máquinas en el mundo (miles de millones)',
+						'{usersMobileConnectionsMachinesAmount} ÷ ({usersMobileConnectionsPersonalAmount} + {usersMobileConnectionsMachinesAmount}) = {usersMobileConnectionsMachines}'
 					],
 					[
-						'Máquinas entre las tarjetas SIM, Bélgica',
-						'{usersBelgiumSimsMachinesAmount} ÷ ({usersBelgiumSimsPersonalAmount} + {usersBelgiumSimsMachinesAmount}) millones = {usersBelgiumSimsMachines}'
+						'Tarjetas SIM en máquinas en Bélgica (millones)',
+						'{usersBelgiumSimsMachinesAmount} ÷ ({usersBelgiumSimsPersonalAmount} + {usersBelgiumSimsMachinesAmount}) = {usersBelgiumSimsMachines}'
 					],
 					[
-						'Máquinas en los datos móviles, Bélgica',
-						'{usersBelgiumDataMachinesAmount} ÷ ({usersBelgiumDataPersonalAmount} + {usersBelgiumDataMachinesAmount}) millones de GB = {usersBelgiumDataMachines}'
+						'Tráfico móvil de las máquinas en Bélgica (millones de GB)',
+						'{usersBelgiumDataMachinesAmount} ÷ ({usersBelgiumDataPersonalAmount} + {usersBelgiumDataMachinesAmount}) = {usersBelgiumDataMachines}'
 					],
 					[
-						'Máquinas en las solicitudes de páginas web',
+						'Solicitudes de páginas HTML atribuidas a bots',
 						'{usersPageRequestsOtherBots} + {usersPageRequestsGooglebot} + {usersPageRequestsAiBots} = {usersMachinesPages}'
 					],
 					[

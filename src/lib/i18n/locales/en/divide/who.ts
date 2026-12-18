@@ -4,7 +4,7 @@ import type { InfoSection } from '../../../types';
 export const ui = {
 	'who.figure.point.plain': 'All of one country; roughly, as countries differ a little.',
 	'who.figure.point.note':
-		'Dark: used the Internet in the last three months. Grey: did not. Pale: no data. Which points of a country are dark is drawn by lot.',
+		'Dark: used the Internet in the last three months. Grey: did not. Pale: no data. We choose the dark dots at random within each country.',
 	'who.figure.year': 'Year',
 	'who.figure.year.interpolated': 'Some values interpolated between two years',
 	'who.figure.year.estimate': 'Estimate for the present, shared out among countries by us',
@@ -39,7 +39,7 @@ export const info: readonly InfoSection[] = [
 		title: 'Who is online',
 		blocks: [
 			{
-				p: 'The last part begins with the people of the world: who uses the Internet today, and since when. The numbers of ITU are estimates. Which points stand for people online is drawn, not observed.'
+				p: 'This chapter looks at who uses the Internet and how access has changed over time. The totals are ITU estimates. We assign the dots representing Internet users at random within each country.'
 			},
 			{ h: 'What a point says', id: 'divide-who-points' },
 			{

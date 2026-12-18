@@ -15,19 +15,19 @@ export const info: readonly InfoSection[] = [
 		title: 'About',
 		blocks: [
 			{
-				p: 'How We Connect shows how large everyday Internet use has become. It starts with one published number and compares it with things whose size you already know.'
+				p: 'How much data travels over the Internet? We start by adding ITU’s estimates for fixed and mobile broadband, then compare the result with familiar objects.'
 			},
 			{
 				p: 'All of it happens in one space at one scale. The hard drive, Taipei 101, the Earth and the Moon stand at their true sizes and distances from each other. Only the viewpoint moves, unless a note here says otherwise.'
 			},
 			{
-				p: 'The second part asks who is using the Internet. There, a person, a drive or a block stands for a share of something else in almost every scene. The notes on each scene say of what.'
+				p: 'The second part looks at how people and machines use the Internet. The notes explain what each person, drive or block represents in each scene.'
 			},
 			{
 				p: 'The third part follows a signal from a flat in Taipei to the coast. It passes through the equipment that carries data. The island and the city are real, the street and the networks are invented.'
 			},
 			{
-				p: 'The fourth part follows a submarine cable from Taiwan to the deep sea and then shows how many cables there are. The fifth part looks for places that no cable reaches: an aircraft, a ship, a mountain and Antarctica.'
+				p: 'The fourth part follows a submarine cable from Taiwan to the deep sea and then shows how many cables there are. The fifth follows satellite connections on an aircraft, a ship, a mountain and an Antarctic research station.'
 			},
 			{
 				p: 'The sixth part looks at the Internet from space. It shows the active satellites of one day, explains why networks need so many of them, and lets light race through a cable and over satellites.'
@@ -589,7 +589,7 @@ export const info: readonly InfoSection[] = [
 					['A drive, “Belgium, SIMs”', '1% of the SIM cards in Belgium'],
 					['A block, “Belgium, data”', '0.1% of the mobile data in Belgium'],
 					['A drive, “Web pages”', '1% of the pages requested from Cloudflare'],
-					['A drive, “All files”', '1% of all requests to Cloudflare'],
+					['A drive, “All requests”', '1% of all requests to Cloudflare'],
 					['A drive, “AI crawlers”', '1% of the requests of AI crawlers']
 				]
 			},
@@ -610,7 +610,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Why none of this applies to all Internet traffic' },
 			{
-				p: 'The {annual} of the first part are data. Shares of people, connections and requests are not shares of data. The share of data in Belgium is one, but only for the mobile networks of one country.'
+				p: 'The first part counts {annual} of data. Here we count people, connections and requests. Only the Belgian example measures how much data machines transfer, and it covers mobile networks in just one country.'
 			},
 			{
 				p: 'Many bots are probably not in the {annual} at all. ITU counts data at the connection of the subscriber. A bot in a data center that reads a website in another data center does not pass one. This is our conclusion from the definition. We found no published figure for how much of the world’s data machines move.'
@@ -638,13 +638,13 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Connections', id: 'users-connections' },
 			{
-				p: 'For December 2026, Ericsson estimates {usersMobileConnectionsPersonalAmount} billion mobile subscriptions and about {usersMobileConnectionsMachinesAmount} billion mobile connections of machines. We add the two. Machines then have about {usersMobileConnectionsMachines}. [Ericsson, subscriptions](source:ericsson-mobility-report-nov-2026-devices), [Ericsson, machines](source:ericsson-iot-outlook-nov-2026).'
+				p: 'Ericsson projects {usersMobileConnectionsPersonalAmount} billion mobile subscriptions and about {usersMobileConnectionsMachinesAmount} billion cellular IoT connections for December 2026. Assuming the two groups are separate, we estimate that machines account for about {usersMobileConnectionsMachines} of the combined total. [Ericsson, subscriptions](source:ericsson-mobility-report-nov-2026-devices), [Ericsson, machines](source:ericsson-iot-outlook-nov-2026).'
 			},
 			{
 				p: 'Subscriptions are not people. Many people have two, some share one, and some are no longer used. Tablets and mobile routers are included.'
 			},
 			{
-				p: 'Ericsson does not say whether the machines are already part of the subscriptions. Its own table shows that they cannot be. Without smartphones, tablets, computers and routers, only {usersOtherSubscriptions} million subscriptions are left.'
+				p: 'Ericsson’s table leaves only {usersOtherSubscriptions} million subscriptions outside the categories for smartphones, tablets, computers and routers. The table alone cannot rule out some overlap with cellular IoT connections.'
 			},
 			{
 				p: 'The share differs between countries. From official counts we calculate {usersMachinesGermany} for Germany at the end of 2025 and {usersMachinesChina} for China in October 2026. China alone has more than half of these machines, so the share in the rest of the world is smaller than {usersMobileConnectionsMachines}. [Bundesnetzagentur](source:bnetza-annual-report-2025), [MIIT](source:miit-monthly-2026-10).'
@@ -697,15 +697,15 @@ export const info: readonly InfoSection[] = [
 					'AI bots are known by the name they give. Those that give none are not in this group.'
 				]
 			},
-			{ h: 'Why 57% and 30% are both right' },
+			{ h: 'Why the bot estimates differ' },
 			{
-				p: 'The two shares come from the same company, the same year and the same way of telling machines from people. Only the thing that is counted differs.'
+				p: 'Cloudflare published both estimates in 2025. One covers requests for HTML pages. The other covers all web requests. The observation periods may also differ.'
 			},
 			{
-				p: 'To show one page, a browser asks for the page and then for its images, its fonts and its programs. Each of these is a request of its own. Bots often ask for the page alone. Counted by pages, machines make {usersMachinesPages} of the requests, or 57 in 100. Counted by every request, they make around {usersAllRequestsMachines}. [Cloudflare, July 2025](source:cloudflare-who-is-crawling-2025).'
+				p: 'A browser may request a page and then make separate requests for its images, fonts and scripts. A crawler may fetch only the HTML. Adding the three published bot categories gives {usersMachinesPages} of HTML requests, about 57 in 100. Its separate estimate across all content types was around {usersAllRequestsMachines}. [Cloudflare, July 2025](source:cloudflare-who-is-crawling-2025).'
 			},
 			{
-				p: 'The second number is less exact. Cloudflare writes “around 30%” and gives no period. The {usersAllRequestsPeople} for people are what remains.'
+				p: 'The July article gives no date range for the second estimate, so we cannot tell how much of the difference comes from the choice of requests. We show the remaining {usersAllRequestsPeople} as human traffic.'
 			},
 			{
 				p: 'Neither number is a share of visitors or of data. Neither is true for the whole web, because Cloudflare sees only the websites of its customers. Other companies see other websites and publish other shares, and most do not say exactly what they count.'
@@ -729,10 +729,10 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				list: [
-					'The purpose is the one that the owner of the crawler states. What happens to the pages afterwards is not measured.',
+					'Cloudflare inferred each crawler’s purpose from operator disclosures and industry sources. It did not track how the pages were used after collection.',
 					'Crawlers that do not give their name are missing. Googlebot and Bingbot are left out too, although they also collect for AI.',
 					'With those two included, Cloudflare gives {usersTraining2026} for training in June 2026. The total is a different one, so this is not a decline. [Cloudflare, 2026](source:cloudflare-content-independence-2026).',
-					'The last group differs between networks. Fastly, a competitor, gives {usersUserActionFastly} for May 2026. [Fastly](source:fastly-ai-traffic-2026-06).'
+					'Fastly attributed {usersUserActionFastly} of AI bot requests to AI fetchers in May 2026. Its classification differs from Cloudflare’s. [Fastly](source:fastly-ai-traffic-2026-06).'
 				]
 			}
 		]
@@ -866,7 +866,7 @@ export const info: readonly InfoSection[] = [
 				p: 'On December 16, 2026, about {travelNetworks} of them were visible from one observation point. [CIDR Report](source:cidr-report-2026-12-16). No point sees them all, so other counts differ. [Huston](source:huston-bgp-2025). The numbers that identify such networks belong to about {travelNetworkHolders} holders. [NRO](source:nro-delegated-stats-2026-12-16).'
 			},
 			{
-				p: 'Most of them are not Internet service providers. A survey of 2021 counted {travelCarriers} providers and carriers. [PCH](source:pch-survey-2021). Companies, universities and public offices have networks too. {travelNetworksAtTheEnd} of the visible networks are only ever the end of a path. They carry no traffic for others. [Huston](source:potaroo-bgp-table-2026-12-16).'
+				p: 'Most of them are not Internet service providers. A survey of 2021 counted {travelCarriers} providers and carriers. [PCH](source:pch-survey-2021). Companies, universities and public offices have networks too. In this IPv4 routing snapshot, {travelNetworksAtTheEnd} of the visible networks appeared only at the end of a path. The collector saw no routes through them to another network. [Huston](source:potaroo-bgp-table-2026-12-16).'
 			},
 			{
 				p: 'The six networks in the picture are invented. We name no real company there, because a name beside a line would say something about its contracts and routes. The networks and exchange points that appear at the end are invented too.'
@@ -897,7 +897,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Networks tell each other which destinations they can reach. They do so with the Border Gateway Protocol, or BGP. [RFC 4271](source:rfc4271).'
 			},
 			{
-				p: 'Each network then chooses among the paths it is offered, by rules of its own. Cost and contracts are examples. BGP does not compare distances or delays between networks, so the chosen path is not always the shortest or the fastest. [RFC 7311](source:rfc7311).'
+				p: 'Each network chooses among the routes it receives according to its own policies, which can reflect costs and contracts. BGP does not guarantee the shortest path or the lowest delay. [RFC 7311](source:rfc7311).'
 			},
 			{ h: 'Between cities', id: 'travel-backbone' },
 			{
@@ -1105,7 +1105,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'How many countries it connects', id: 'ocean-countries' },
 			{
-				p: 'By December 16, 2026, 2Africa had come ashore in {oceanCountries} countries. This is our count. The owners’ map of November 2025 shows {oceanCountriesOnMap} of them. [2Africa](source:2africa-site). Greece, where Vodafone reported a landing, is missing there. [Vodafone](source:land-gr). Another {oceanCountriesPlanned} are planned: Gabon, Sudan and Iraq. The owners speak of {oceanCountriesStated} countries, which is the whole project. [Meta, 2025](source:meta-2025).'
+				p: 'By December 16, 2026, 2Africa had come ashore in {oceanCountries} countries. This is our count. The owners’ map of November 2025 shows {oceanCountriesOnMap} of them. [2Africa](source:2africa-site). Greece, where Vodafone reported a landing, is missing there. [Vodafone](source:land-gr). The consortium map marks {oceanCountriesPlanned} more countries as planned (Gabon, Sudan and Iraq). Meta also lists Gabon among the western landings and reports {oceanCountriesStated} countries for the project as a whole. [Meta, 2025](source:meta-2025).'
 			},
 			{
 				p: 'A country counts once, however many landings it has. It counts as soon as a landing is documented, even if that landing is not in use. Territories are listed apart. We follow the list of ISO 3166-1. This is a rule for counting, not a statement on sovereignty.'
@@ -1416,10 +1416,10 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'The one that we left out was only about 200 km up and falling on December 15. For the time in the picture our calculation finds no orbit for it. Of the 728 that are missing, 670 are secret and 34 are not in orbit around Earth. Dead satellites, rocket stages and debris are not shown. 16 dots lie exactly on others, for example spacecraft that are docked to a space station.'
+				p: 'We could not calculate the position of one satellite that was descending at about 200 km altitude on December 15. Of the 728 other active entries, 670 have no orbital elements available, 34 are outside Earth orbit and 24 lack data for other reasons. The catalog includes two rocket stages carrying active payloads. Debris is excluded. On the map, 16 dots lie exactly on others, including spacecraft docked to a space station.'
 			},
 			{
-				p: '“Active” does not mean “in service”. In this catalog a spare satellite is active too, and neither power nor communication is required. [CelesTrak](source:celestrak-satcat-status). We found no page on how it decides. ESA counted about 15,700 working satellites in November 2026. [ESA](source:esa-environment-statistics-2026-11).'
+				p: '“Active” does not mean “in service”. In this catalog a spare satellite is active too, and neither power nor communication is required. [CelesTrak](source:celestrak-satcat-status). ESA counted about 15,700 working satellites in November 2026. [ESA](source:esa-environment-statistics-2026-11).'
 			},
 			{
 				p: 'Public orbit data are good to about a kilometer when they are made, and they get worse from then on. [Study, 2006](source:vallado-2006). Our shorter form of the calculation adds at most 5.4 km within six hours.'
@@ -1522,7 +1522,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'The first number is an assumption of a study for one beam of a Starlink satellite. It was not measured, and the study has not been reviewed by others. [Meinrath and others, 2025](source:meinrath-2025). The second follows a rule in the United States. Since 2026, up to eight satellites of one network may serve the same area on the same frequencies. Before, it was one. [FCC, 2026](source:fcc-26-26). The third is what the same regulator expects of broadband at home. [FCC, 2024](source:fcc-24-27). The fourth is our choice.'
+				p: 'The first number is an assumption of a study for one beam of a Starlink satellite. It was not measured, and the study has not been reviewed by others. [Meinrath and others, 2025](source:meinrath-2025). For the second number, we used an example from the US Federal Communications Commission. Under the revised rules, Starlink could use up to eight satellites at once to serve the same area on the same frequencies, up from one. [FCC, 2026](source:fcc-26-26). The third is what the same regulator expects of broadband at home. [FCC, 2024](source:fcc-24-27). The fourth is our choice.'
 			},
 			{
 				p: 'Two satellites can use the same frequencies for one place only if they stand in clearly different directions. In the model, chance decides where they stand. So each one adds a little less than the one before. With 6,000 active users:'
@@ -1650,27 +1650,27 @@ export const info: readonly InfoSection[] = [
 				p: 'How much of the Internet travels through space? No share can be given. We found no published amount of what customers use, neither for all satellites nor for one network. There is one old number, told second-hand, for the lasers between the satellites of SpaceX. There the same data may count on several links, so we do not use it. [Hackaday, 2024](source:hackaday-laser-2024). Operators give the highest capacity of their satellites, and that is not what is used.'
 			},
 			{
-				p: 'What has been counted are web requests. Of all requests to Cloudflare in 2026, 0.525% came from Starlink, about 5 of every 1,000. [Cloudflare](source:cf-yir2026-ipv4-networks). This is one large company that delivers websites, not the whole Internet. It counted requests and not data, and only those over IPv4. Bots are not excluded. Other satellite networks are not in its list.'
+				p: 'Of the IPv4 web requests in Cloudflare’s 2026 data, 0.525% came from Starlink, about 5 of every 1,000. [Cloudflare](source:cf-yir2026-ipv4-networks). This figure counts requests to one network. It tells us neither how many bytes they carried nor what share of all Internet traffic traveled by satellite. The file excludes IPv6 and does not specify whether bots were filtered out. No other satellite operator appears on the list.'
 			},
 			{
-				p: 'The other 995 requests are not “by cable”, so they are gray here. Many never cross an ocean. And all 1,000 also went through networks on the ground, the 5 included. The places of the points of light are invented.'
+				p: 'The other 995 requests are gray because we do not know which paths they took. Many may never have crossed an ocean. Even a request that uses Starlink also travels over networks on the ground. The positions of the dots are illustrative.'
 			},
 			{ h: 'Other ways to count', id: 'space-share' },
 			{
 				table: [
 					['People who use Starlink, among Internet users', 'about 1%, a rough estimate'],
-					['Subscriptions of Starlink, among fixed broadband', '0.8%']
+					['Starlink consumer lines compared with global fixed broadband subscriptions', '0.8%']
 				]
 			},
 			{
-				p: 'The first comes from advertisements on web pages in late 2026. [APNIC](source:apnic-aspop-2026-12-14). It can be wrong by a fifth or more. [Method](source:apnic-method-2024). For the second we divided 13.6 million subscriptions, as stated by the operator for September 2026 [SpaceX](source:spacex-10q-2026q3), by 1,741 million in the world. [ITU, 2026](source:itu-aggregates-nov-2026-regions). The operator and ITU do not count subscriptions in quite the same way, so the share is approximate. Neither is a share of traffic.'
+				p: 'The first comes from advertisements on web pages in late 2026. [APNIC](source:apnic-aspop-2026-12-14). It can be wrong by a fifth or more. [Method](source:apnic-method-2024). For the second we divided 13.6 million consumer service lines reported by [SpaceX](source:spacex-10q-2026q3) for September 2026 by 1,741 million fixed broadband subscriptions worldwide [ITU, 2026](source:itu-aggregates-nov-2026-regions). The Starlink count includes roaming plans, so this comparison illustrates scale. It cannot establish market share or the share of traffic.'
 			},
 			{
 				p: '“Over 99 percent” is often said of cables. We could not find its origin. See [How much goes through cables](#ocean-share). One country did count lines that were in service, not traffic: the United States. Of its lines to other countries by cable or satellite, satellites had 6.5% in 2000 and 0.02% in 2013. [FCC, 2003](source:fcc-csr-2003), [2013](source:fcc-csr-2013). For 2015 there is another count, of all capacity that was switched on, with its reserves: 0.006%. [FCC, 2015](source:fcc-capacity-2015). We found no later number, so networks like Starlink are not in it.'
 			},
 			{ h: 'One message, both ways', id: 'space-message' },
 			{
-				p: 'The shares of satellites and cables would not add up to 100% anyway, because one message can use both. This one is made up. It goes from the ship of part five to a satellite, on to a second one, down to a ground station, over land, through the Pacific cable and to a server in Taipei. Nobody has seen a message take this way. Its time on screen follows the story, not the light.'
+				p: 'Satellite and cable traffic can overlap because a message may use both. In our example a ship sends a message via two satellites to a ground station. It continues over land and through a Pacific cable to a server in Taipei. We chose the route and slowed down the animation to show each stage.'
 			},
 			{ h: 'People offline', id: 'space-offline' },
 			{
@@ -1687,7 +1687,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'These are the regions of ITU and not exactly continents. They say nothing about single countries. A satellite above a place does not bring anyone online by itself. The scene asks why, and these notes do not answer it.'
+				p: 'These six ITU regions differ from continents. Another 4 million people in the global estimate fall outside these regional totals. The next chapter explores why people can remain offline even when a network reaches them.'
 			},
 			{
 				p: 'Each point stands for one million people and marks where people have their homes. It does not say who is offline at that place. We know the shares only for whole countries, so which points are offline is drawn by lot.'
@@ -1760,7 +1760,7 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'The hundred people stand for everyone in the world, small children included. ITU divides by the whole population.',
-					'Ericsson counts machine connections apart from its mobile subscriptions. We add the two together; the machines are not a part of the subscriptions.',
+					'We assume that Ericsson’s mobile subscription and cellular IoT figures cover separate groups when we add them together.',
 					'All requests that Cloudflare does not class as automated are shown as people.'
 				]
 			},

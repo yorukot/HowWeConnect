@@ -31,7 +31,7 @@ export const info6: readonly InfoSection[] = [
 			},
 			{ h: 'Cada punto', id: 'space-dots' },
 			{
-				p: 'Los puntos son los satélites activos de un catálogo público, tal como estaba el 16 de diciembre de 2026. [CelesTrak](source:celestrak-gp-active-2026-12-16). Los datos proceden de la red de seguimiento de Estados Unidos. La imagen no es en vivo. Calculamos dónde estaba cada satélite ese día a las 16:00 UTC y en las horas de alrededor. En el recorrido se mueven 60 veces más rápido que en la realidad.'
+				p: 'Los puntos son los satélites activos de un catálogo público, tal como estaba el 16 de diciembre de 2026. [CelesTrak](source:celestrak-gp-active-2026-12-16). Los datos proceden de la red de seguimiento de Estados Unidos. Simulamos la posición de cada satélite a las 16:00 UTC de ese día y durante las horas anteriores y posteriores. En el recorrido se mueven 60 veces más rápido que en la realidad.'
 			},
 			{
 				table: [
@@ -41,10 +41,10 @@ export const info6: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'El que dejamos fuera estaba a solo unos 200 km de altura y cayendo el 15 de diciembre. Para el momento de la imagen, nuestro cálculo no le encuentra órbita. De los 728 que faltan, 670 son secretos y 34 no están en órbita alrededor de la Tierra. No se muestran los satélites muertos, las etapas de cohetes ni los desechos. 16 puntos coinciden exactamente con otros, por ejemplo naves acopladas a una estación espacial.'
+				p: 'El satélite que excluimos estaba a unos 200 km de altura y en descenso el 15 de diciembre. No pudimos calcular su órbita para el instante representado. De los 728 objetos sin posición, 670 figuran sin parámetros orbitales disponibles (NEA), 34 no orbitan la Tierra y los otros 24 se omitieron por otros motivos. El catálogo incluye dos etapas de cohete que llevan equipos en funcionamiento. No se muestran desechos espaciales. Hay 16 puntos que coinciden exactamente con otros, por ejemplo, naves acopladas a una estación espacial.'
 			},
 			{
-				p: '“Activo” no significa “en servicio”. En este catálogo, un satélite de reserva también está activo, y no se exige ni energía ni comunicación. [CelesTrak](source:celestrak-satcat-status). No encontramos ninguna página sobre cómo lo decide. La ESA contó unos 15.700 satélites en funcionamiento en noviembre de 2026. [ESA](source:esa-environment-statistics-2026-11).'
+				p: '“Activo” no significa “en servicio”. En este catálogo, un satélite de reserva también está activo, y no se exige ni energía ni comunicación. [CelesTrak](source:celestrak-satcat-status). La ESA contó unos 15.700 satélites en funcionamiento en noviembre de 2026. [ESA](source:esa-environment-statistics-2026-11).'
 			},
 			{
 				p: 'Los datos orbitales públicos tienen una precisión de alrededor de un kilómetro cuando se generan, y a partir de entonces empeoran. [Estudio, 2006](source:vallado-2006). Nuestra forma abreviada del cálculo añade como mucho 5,4 km en seis horas.'
@@ -147,7 +147,7 @@ export const info6: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'La primera cifra es un supuesto de un estudio para un haz de un satélite Starlink. No se midió, y el estudio no ha sido revisado por otros. [Meinrath y otros, 2025](source:meinrath-2025). La segunda sigue una norma de Estados Unidos. Desde 2026, hasta ocho satélites de una red pueden dar servicio a la misma zona con las mismas frecuencias. Antes era uno. [FCC, 2026](source:fcc-26-26). La tercera es lo que el mismo regulador espera de la banda ancha en casa. [FCC, 2024](source:fcc-24-27). La cuarta es elección nuestra.'
+				p: 'La primera cifra es una hipótesis de un estudio sobre un haz de un satélite Starlink que aún no se ha sometido a revisión por pares. [Meinrath y otros, 2025](source:meinrath-2025). La segunda se basa en un ejemplo de la FCC de Estados Unidos. Con las reglas revisadas, Starlink podría usar hasta ocho satélites a la vez, en lugar de uno, para cubrir la misma zona con las mismas frecuencias. [FCC, 2026](source:fcc-26-26). La tercera corresponde al criterio de la FCC para la banda ancha residencial. [FCC, 2024](source:fcc-24-27). La cuarta es una elección nuestra.'
 			},
 			{
 				p: 'Dos satélites solo pueden usar las mismas frecuencias para un lugar si están en direcciones claramente distintas. En el modelo, el azar decide dónde están. Así que cada uno añade un poco menos que el anterior. Con 6000 usuarios activos:'
@@ -265,20 +265,20 @@ export const info6: readonly InfoSection[] = [
 				p: 'Entre un usuario, un satélite y una estación terrestre se midieron, en el mejor de los casos, de 30 a 40 ms de ida y vuelta. [Estudio, 2024](source:mohan-2024-reunion). La luz necesita unos 7 ms de ese tiempo. Estimamos que el resto, de 11 a 16 ms en cada sentido, consumiría casi toda la ventaja.'
 			},
 			{
-				p: 'En diciembre de 2026, un mensaje de Taipéi a Los Ángeles y de vuelta tardó 133 ms por la internet normal. [WonderNetwork](source:wondernetwork-taipei-los-angeles). Solo la luz necesitaría 118 ms en nuestro cable. No encontramos ninguna medición así para láseres en el espacio.'
+				p: 'En diciembre de 2026, un mensaje de Taipéi a Los Ángeles y de vuelta tardó 133 ms por internet. [WonderNetwork](source:wondernetwork-taipei-los-angeles). Solo la luz necesitaría 118 ms en nuestro cable. No encontramos ninguna medición así para láseres en el espacio.'
 			},
 			{
 				p: 'En distancias cortas gana el vidrio. Por debajo de unos 1070 km, la luz en una fibra recta siempre llega antes que la luz por satélites a 550 km, según nuestro cálculo. De Londres a París, la luz necesita 1,7 ms en una fibra recta y 4,1 ms por un satélite. Un estudio de 2018 esperaba que los satélites ganaran a partir de unos 3000 km, para una red que vuela más alto. [Handley](source:handley-2018).'
 			},
 			{ h: 'Por qué seguimos necesitando cables', id: 'space-both' },
 			{
-				p: '¿Cuánto de internet viaja por el espacio? No se puede dar ninguna proporción. No encontramos ninguna cantidad publicada de lo que usan los clientes, ni para todos los satélites ni para una red. Hay una cifra antigua, contada de segunda mano, para los láseres entre los satélites de SpaceX. Ahí los mismos datos pueden contar en varios enlaces, así que no la usamos. [Hackaday, 2024](source:hackaday-laser-2024). Los operadores dan la capacidad máxima de sus satélites, y eso no es lo que se usa.'
+				p: '¿Qué parte del tráfico de internet viaja por el espacio? No encontramos cifras publicadas sobre el consumo de datos de los clientes que permitieran calcular esa proporción. Una cifra antigua, citada de segunda mano, se refiere a los enlaces láser entre satélites de SpaceX. Un mismo mensaje puede contarse en varios enlaces, por lo que descartamos esa cifra. [Hackaday, 2024](source:hackaday-laser-2024). Los operadores publican la capacidad máxima de los satélites, que puede ser muy distinta del tráfico real.'
 			},
 			{
-				p: 'Lo que sí se ha contado son solicitudes web. De todas las solicitudes a Cloudflare en 2026, el 0,525 % vino de Starlink, unas 5 de cada 1000. [Cloudflare](source:cf-yir2026-ipv4-networks). Es una gran empresa que entrega sitios web, no toda internet. Contó solicitudes y no datos, y solo las que van por IPv4. No se excluyen los bots. Otras redes de satélites no están en su lista.'
+				p: 'En 2026, el 0,525 % de las solicitudes web que Cloudflare recibió por IPv4 procedió de Starlink, unas 5 de cada 1000. [Cloudflare](source:cf-yir2026-ipv4-networks). La cifra solo abarca solicitudes IPv4 a la red de Cloudflare. No indica cuántos bytes se transfirieron ni qué proporción del tráfico mundial pasó por satélites. La fuente no aclara si excluye las solicitudes de bots. Otras redes satelitales no aparecen en la lista.'
 			},
 			{
-				p: 'Las otras 995 solicitudes no son “por cable”, por eso aquí son grises. Muchas nunca cruzan un océano. Y las 1000 pasaron también por redes en tierra, incluidas las 5. Las posiciones de los puntos de luz son inventadas.'
+				p: 'Las otras 995 solicitudes aparecen en gris porque no sabemos cuántas pasaron por cables submarinos. Es posible que muchas nunca cruzaran un océano. Incluso las solicitudes que pasan por Starlink también recorren redes terrestres. Los puntos de luz se colocan a modo de ejemplo.'
 			},
 			{ h: 'Otras formas de contar', id: 'space-share' },
 			{
@@ -287,18 +287,18 @@ export const info6: readonly InfoSection[] = [
 						'Personas que usan Starlink, entre los usuarios de internet',
 						'alrededor del 1 %, una estimación aproximada'
 					],
-					['Suscripciones de Starlink, entre la banda ancha fija', '0,8 %']
+					['Suscripciones de consumo de Starlink frente al total mundial de banda ancha fija', '0,8 %']
 				]
 			},
 			{
-				p: 'La primera procede de anuncios en páginas web a finales de 2026. [APNIC](source:apnic-aspop-2026-12-14). Puede equivocarse en una quinta parte o más. [Método](source:apnic-method-2024). Para la segunda dividimos 13,6 millones de suscripciones, según el operador para septiembre de 2026 [SpaceX](source:spacex-10q-2026q3), entre 1741 millones en el mundo. [UIT, 2026](source:itu-aggregates-nov-2026-regions). El operador y la UIT no cuentan las suscripciones exactamente de la misma manera, así que la proporción es aproximada. Ninguna es una proporción del tráfico.'
+				p: 'La primera estimación se basa en anuncios en páginas web de finales de 2026. [APNIC](source:apnic-aspop-2026-12-14). El error puede alcanzar el 20 % o más. [Método](source:apnic-method-2024). Para la segunda comparación dividimos los 13,6 millones de suscripciones de consumo de Starlink en septiembre de 2026 [SpaceX](source:spacex-10q-2026q3) entre los 1741 millones de suscripciones de banda ancha fija en el mundo. [UIT, 2026](source:itu-aggregates-nov-2026-regions). SpaceX cuenta líneas de servicio de clientes particulares, incluidos los planes de itinerancia. Excluye los contratos directos con empresas y gobiernos. El 0,8 % solo sirve para comparar magnitudes. Ninguna de las cifras mide la cuota de mercado ni la proporción del tráfico.'
 			},
 			{
 				p: 'De los cables se suele decir “más del 99 %”. No pudimos encontrar su origen. Ver [Cuánto pasa por los cables](#ocean-share). Un país sí contó líneas en servicio, no tráfico: Estados Unidos. De sus líneas con otros países por cable o satélite, los satélites tenían el 6,5 % en 2000 y el 0,02 % en 2013. [FCC, 2003](source:fcc-csr-2003), [2013](source:fcc-csr-2013). Para 2015 hay otro recuento, de toda la capacidad activada, con sus reservas: 0,006 %. [FCC, 2015](source:fcc-capacity-2015). No encontramos ninguna cifra posterior, así que redes como Starlink no están incluidas.'
 			},
 			{ h: 'Un mensaje, por ambos caminos', id: 'space-message' },
 			{
-				p: 'Las proporciones de satélites y cables no sumarían el 100 % de todos modos, porque un mensaje puede usar ambos. Este es inventado. Va del barco de la quinta parte a un satélite, sigue a un segundo, baja a una estación terrestre, cruza tierra firme, pasa por el cable del Pacífico y llega a un servidor en Taipéi. Nadie ha visto un mensaje seguir este camino. Su tiempo en pantalla sigue la historia, no la luz.'
+				p: 'Las proporciones del tráfico por satélite y por cable pueden solaparse. En este ejemplo, un mensaje sale del barco de la quinta parte, pasa por dos satélites, llega a una estación terrestre y sigue por tierra. Luego cruza el Pacífico por cable hasta un servidor en Taipéi. La ruta es ilustrativa y la animación sigue el ritmo del relato.'
 			},
 			{ h: 'Personas sin conexión', id: 'space-offline' },
 			{
@@ -315,10 +315,10 @@ export const info6: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Son las regiones de la UIT y no exactamente continentes. No dicen nada de países concretos. Un satélite sobre un lugar no conecta a nadie por sí solo. La escena pregunta por qué, y estas notas no lo responden.'
+				p: 'Las seis regiones de la UIT no coinciden exactamente con los continentes. La estimación mundial incluye a otros 4 millones de personas que no usan internet y que quedan fuera de estos totales regionales. La siguiente parte explica por qué hay personas que no usan internet aun cuando viven en zonas con cobertura.'
 			},
 			{
-				p: 'Cada punto representa un millón de personas y marca dónde tiene la gente su hogar. No dice quién está sin conexión en ese lugar. Solo conocemos las proporciones de países enteros, así que qué puntos están sin conexión se decide por sorteo.'
+				p: 'Cada punto representa a un millón de personas y ofrece una referencia aproximada de dónde viven. Como solo conocemos las proporciones nacionales, seleccionamos al azar los puntos de cada país que representan a quienes no usan internet.'
 			},
 			{
 				p: 'El número de puntos de un país sigue su población en 2025. [Banco Mundial](source:worldbank-population). Cuántos de ellos están sin conexión sigue su última proporción publicada, ajustada a los totales de la UIT para 2026. [Banco Mundial](source:worldbank-internet-users). Dentro de un país, los puntos están en los asentamientos de una lista de [GeoNames](source:geonames-cities500). Solo alrededor de la mitad de todas las personas están en esa lista. Las demás se colocan en los mismos asentamientos, así que el campo parece más vacío de lo que es. La lista mezcla cifras de distintos años. Solo decide en qué parte de un país está un punto.'

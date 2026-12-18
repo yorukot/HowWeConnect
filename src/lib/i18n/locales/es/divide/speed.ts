@@ -19,9 +19,9 @@ export const ui = {
 		'Pruebas que la gente decidió hacer en un teléfono o una tableta. No representan a todos los hogares. Fuente: Speedtest® by Ookla®.',
 	'unit.milliseconds': '{value} ms',
 	'speed.figure.median': 'La mitad de los países supera en promedio',
-	'speed.figure.median.note': 'Mediana de los promedios de los países; cada país cuenta una vez.',
+	'speed.figure.median.note': 'Mediana de las velocidades medias nacionales. Cada país cuenta una vez.',
 	'speed.figure.clock': 'Tiempo desde el inicio de la descarga',
-	'speed.figure.clock.note': 'Idealizado: el tamaño del archivo dividido por cada velocidad promedio.',
+	'speed.figure.clock.note': 'Tiempo ideal según el tamaño del archivo y la velocidad media de descarga.',
 	'speed.info.row': '{speed}, {tests} pruebas: {time}',
 	// Names in the pictures: the country, and under it what was measured there.
 	'divide.speed-twn': '{speedNameTWN}\n{speedFixedTWN}',
@@ -52,38 +52,37 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'speed.question': '¿Qué tan rápida es internet donde vives?',
+	'speed.question': '¿A qué velocidad te conectas a internet donde vives?',
 	'speed.fixed':
-		'Cada país toma el color de su velocidad promedio de descarga en pruebas por wifi o Ethernet, de julio a septiembre de {year}.',
-	'speed.tests':
-		'Son pruebas que la gente decidió hacer en un teléfono o una tableta: no la velocidad de cada hogar.',
-	'speed.half': 'La mitad de los {count} países con suficientes pruebas supera en promedio {median}.',
-	'speed.mobile': '¿Y qué pasa al cambiar a datos móviles?',
+		'El color de cada país indica la velocidad media de descarga por wifi o Ethernet entre julio y septiembre de {year}.',
+	'speed.tests': 'Son pruebas voluntarias desde teléfonos y tabletas. No representan a todos los hogares.',
+	'speed.half': 'En la mitad de los {count} países con suficientes pruebas, el promedio supera los {median}.',
+	'speed.mobile': '¿Y si usamos datos móviles?',
 	'speed.faster':
-		'En {count} de {of} países, las pruebas por redes móviles fueron en promedio más rápidas que las pruebas por wifi o Ethernet.',
+		'En {count} de {of} países, la descarga media fue más rápida por redes móviles que por wifi o Ethernet.',
 	'speed.upload':
-		'Enviar es más lento que recibir: en el país del medio, la subida promedio es el {share} de la descarga.',
+		'Subir datos suele ser más lento. Por wifi o Ethernet, la mediana de la relación entre subida y descarga por país es del {share}.',
 	'speed.latency':
-		'Y rápido no es lo mismo que cerca. La latencia, la espera de una respuesta del servidor de prueba, tiene su propio mapa.',
+		'Una descarga rápida no garantiza una respuesta inmediata. El mapa de latencia muestra cuánto tarda en responder el servidor de prueba.',
 	'speed.game': '¿Cuánto tardaría en descargarse un juego de {size}?',
 	'speed.same':
-		'El mismo archivo en cinco países, cada uno a la velocidad promedio de sus pruebas. El reloj empieza para todos a la vez.',
-	'speed.first': 'El primer archivo está completo tras {time}. Los demás siguen descargándose.',
-	'speed.last': 'Con el más lento de los cinco promedios, el archivo tarda {time}.',
+		'En cinco países empieza a descargarse el mismo archivo a la vez. Usamos la velocidad media de cada país.',
+	'speed.first': 'La primera descarga termina en {time}. Las demás siguen en curso.',
+	'speed.last': 'Con la velocidad media más baja de las cinco, la descarga tarda {time}.',
 	'speed.ideal':
-		'Estos tiempos son idealizados: una descarga real se topa con sobrecarga, servidores ocupados y wifi, y tarda más.',
-	'speed.pay': 'Ahora imagina pagar por esos datos.'
+		'Es una simulación. La descarga real puede tardar más o menos según la conexión, el servidor y la congestión de la red.',
+	'speed.pay': '¿Y cuánto costarían esos datos?'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
 	'speed-fixed':
-		'Los puntos de las personas se desvanecen y los países toman colores: azul claro donde las pruebas de velocidad descargaron lento en promedio, azul oscuro donde fueron rápidas, en escalones que duplican cada uno la velocidad. Unos puntos marcan los países con muy pocas pruebas, y un rayado los que no tienen datos. Una leyenda en la esquina inferior da los escalones. Unos nombres dan los promedios de Taiwán, la India, Nigeria y Alemania. Luego el globo gira hacia América, donde se nombran Estados Unidos y Brasil.',
+		'Los puntos que representan a la población se desvanecen. Los países se colorean en tonos de azul, más oscuros cuanto mayor es la velocidad media de descarga. Cada nivel de la escala duplica la velocidad del anterior. Un patrón de puntos indica que hubo muy pocas pruebas y las rayas señalan la falta de datos. Aparecen los promedios de Taiwán, la India, Nigeria y Alemania. El globo gira hacia América y muestra los de Estados Unidos y Brasil.',
 	'speed-mobile':
-		'Los colores cambian a las pruebas por redes móviles mientras el globo gira hacia Asia. Más países tienen muy pocas pruebas. La India y Corea del Sur se nombran con ambos promedios: en los dos, las pruebas móviles fueron más rápidas.',
+		'El mapa pasa a mostrar las velocidades de las redes móviles y gira hacia Asia. Hay más países con pocas pruebas. Aparecen las cifras de las redes fijas y móviles de la India y Corea del Sur. En ambos países, las redes móviles fueron más rápidas.',
 	'speed-upload':
-		'Los colores cambian a las velocidades de subida, en su mayoría más claras que las de descarga. Alemania se nombra con ambas. Luego el globo gira hacia Asia oriental y los colores cambian a la latencia, en naranja, más oscuro cuanto más larga es la espera: Japón es rápido, pero espera más que Taiwán.',
+		'El mapa de velocidades de subida tiene tonos más claros que el de descarga. Se muestran ambos valores para Alemania. Después, el globo gira hacia Asia oriental y se colorea de naranja según la latencia. Cuanto más oscura es la zona, mayor es la espera. Japón registra descargas rápidas, pero la respuesta tarda más que en Taiwán.',
 	'speed-race':
-		'Cinco placas de cien discos, un gigabyte por disco, se elevan desde Estados Unidos, Brasil, Nigeria, la India y Taiwán y se sitúan sobre el globo, cada una unida a su país por una línea fina. Desde el mismo momento se llenan de azul, disco a disco, cada una a la velocidad promedio de su país, mientras un reloj cuenta los minutos. Estados Unidos termina primero; las demás están llenas en parte, y se nombran sus proporciones. Luego el reloj se acelera hasta que Nigeria también tiene el archivo entero, y se nombran los tiempos de los cinco. Las placas se van y el globo vuelve con sus personas.'
+		'Sobre Estados Unidos, Brasil, Nigeria, la India y Taiwán aparecen paneles de cien discos de un gigabyte cada uno. Una línea une cada panel con su país. Los cinco empiezan a llenarse de azul a la vez, a la velocidad media de descarga de cada país, mientras un reloj marca los minutos. Cuando termina Estados Unidos, aparecen los porcentajes descargados en los demás países. El reloj se acelera hasta que Nigeria completa la descarga. Se muestran los cinco tiempos, desaparecen los paneles y vuelven los puntos de población.'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
 
 export const info: readonly InfoSection[] = [
@@ -96,7 +95,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Qué se midió', id: 'divide-speed-statistic' },
 			{
-				p: 'Las personas usaron la aplicación Speedtest en un teléfono o una tableta, con la ubicación activada: {speedTestsFixed} de pruebas por wifi o Ethernet y {speedTestsMobile} de pruebas por redes móviles en el trimestre. Ookla las publica como teselas de unos {speedTile}, cada una con la media de sus pruebas y cuántas son. Unimos las teselas a los países y tomamos la media de todas las pruebas de cada país. [Ookla, descripción de las teselas](source:ookla-open-data-readme).'
+				p: 'Durante el trimestre se realizaron {speedTestsFixed} de pruebas por wifi o Ethernet y {speedTestsMobile} de pruebas por redes móviles con la aplicación Speedtest en teléfonos y tabletas con la ubicación activada. Ookla agrupa los resultados en celdas de unos {speedTile} de lado en el ecuador y publica la media y el número de pruebas de cada celda. Asignamos las celdas a países y calculamos la velocidad media por país ponderando cada celda por su número de pruebas. [Descripción de las celdas de Ookla](source:ookla-open-data-readme).'
 			},
 			{
 				p: '“Fija” significa aquí una prueba desde un teléfono o una tableta por wifi o Ethernet. Un teléfono conectado al wifi de un router 4G o 5G también cuenta como fija. No es la velocidad de un cable hasta cada hogar: el wifi, el dispositivo y el servidor pueden frenar una prueba, y la velocidad que la gente paga es otra cifra.'
@@ -116,10 +115,10 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Subida y latencia', id: 'divide-speed-upload' },
 			{
-				p: 'En el país mediano, las pruebas por wifi o Ethernet suben al {speedUploadShareFixed} de su velocidad de descarga, y las pruebas por redes móviles al {speedUploadShareMobile}. En Alemania, la prueba promedio descarga a {speedFixedDEU} y sube a {speedUploadDEU}.'
+				p: 'Para cada país dividimos la velocidad media de subida entre la de descarga. La mediana de estas proporciones es del {speedUploadShareFixed} en las pruebas por wifi o Ethernet y del {speedUploadShareMobile} en las pruebas por redes móviles. Por ejemplo, en Alemania la descarga media por wifi o Ethernet es de {speedFixedDEU} y la subida media, de {speedUploadDEU}.'
 			},
 			{
-				p: 'La latencia es el tiempo hasta el servidor de prueba y de vuelta mientras no se envía nada más, tal como la mide Ookla; no es el tiempo para llegar a cualquier sitio web. Para la latencia tomamos la mediana de las medias de las teselas, ponderada por sus pruebas, porque unas pocas pruebas muy lentas suben su media. Su mapa tiene colores propios, más oscuros cuanto más larga es la espera, que se duplican en {speedLatencyStops} ms. Las pruebas en Japón promedian {speedFixedJPN}, con una latencia de {speedLatencyJPN}; las de Taiwán, {speedFixedTWN}, con {speedLatencyTWN}.'
+				p: 'Ookla mide la latencia sin carga, el tiempo de ida y vuelta hasta el servidor de prueba cuando la conexión está en reposo. La latencia puede ser distinta para otros sitios web. Para limitar la influencia de valores extremos, usamos la mediana de las latencias medias de las celdas, ponderada por el número de pruebas de cada una. El mapa usa tonos más oscuros cuanto mayor es la espera, con umbrales de {speedLatencyStops} ms. Japón registra una descarga media de {speedFixedJPN} y una latencia de {speedLatencyJPN}. En Taiwán son {speedFixedTWN} y {speedLatencyTWN}, respectivamente.'
 			},
 			{ h: 'Un archivo, cinco países', id: 'divide-speed-download' },
 			{
@@ -138,11 +137,11 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Es un modelo idealizado. Deja fuera la sobrecarga de los protocolos, los servidores lentos, el wifi, la congestión y todo lo demás que frena una descarga real, y una prueba de velocidad no es una tienda de juegos. Los tiempos dicen cuánto tardaría el archivo a la velocidad promedio medida en un país, no cuánto tarda allí una descarga. Dentro de un país, los resultados de las pruebas varían mucho.'
+				p: 'El cálculo supone que la velocidad se mantiene en el promedio nacional durante toda la descarga. Las pruebas por wifi ya reflejan las condiciones de esa conexión. En la práctica, una descarga puede tardar más o menos según la conexión, la congestión, los protocolos y el servidor desde el que se descargue el juego.'
 			},
 			{ h: 'Comparación con M-Lab', id: 'divide-speed-mlab' },
 			{
-				p: 'Como control, comparamos los promedios con las pruebas de M-Lab (NDT), cuyos datos están libres de derechos. En los {speedMlabCountries} países con al menos {speedMinimum} pruebas en ambas, las dos ordenan los países de forma muy parecida: la correlación de Spearman es {speedMlabSpearman} para la descarga, y {speedMlabUploadSpearman} para la subida en {speedMlabUploadCountries} países. Pero en el país del medio, el valor de Ookla es {speedMlabRatio} veces el de M-Lab. M-Lab da medianas de pruebas por una sola conexión, a otros servidores, hechas por otras personas, y un estudio con pruebas emparejadas encontró que las dos herramientas difieren en su diseño y en los servidores que usan. Las dos no pueden ponerse lado a lado, así que las cifras de M-Lab no están en el globo. [M-Lab, Monthly Stats](source:mlab-monthly-stats-2026q3). [MacMillan y otros, 2023](source:macmillan-2023-ookla-ndt7).'
+				p: 'Comparamos los promedios de Ookla con las pruebas NDT de M-Lab, de dominio público. En los {speedMlabCountries} países con al menos {speedMinimum} pruebas en ambas fuentes, la clasificación por velocidad de descarga es similar. La correlación de Spearman es de {speedMlabSpearman} en descarga y de {speedMlabUploadSpearman} en subida para {speedMlabUploadCountries} países. La mediana de las razones entre las velocidades de Ookla y M-Lab es de {speedMlabRatio}. M-Lab publica medianas de pruebas con una sola conexión. Los usuarios y los servidores difieren entre ambas fuentes. Un estudio con pruebas emparejadas también halló diferencias de diseño y de servidores. Para evitar mezclar mediciones distintas, el globo solo muestra los datos de Ookla. [M-Lab, Monthly Stats](source:mlab-monthly-stats-2026q3). [MacMillan y otros, 2023](source:macmillan-2023-ookla-ndt7).'
 			},
 			{ h: 'Países sin color', id: 'divide-speed-coverage' },
 			{

@@ -111,7 +111,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '網速', id: 'divide-atlas-speed' },
 			{
-				p: '六張網速地圖與導覽中的相同，呈現使用者在 2026 年第 3 季透過 Speedtest 應用程式測速的平均值。數據取自 [Ookla 的開放資料](source:ookla-open-data-2026q3-fixed)。測試次數太少的國家以圓點標示。這一版資料未涵蓋古巴、北韓、伊朗、俄羅斯、白俄羅斯和敘利亞。計算方式請參閱「網際網路有多快」的說明。資料採用 CC BY-NC-SA 4.0 授權。'
+				p: '六張網速地圖使用與導覽相同的 [Ookla 開放資料](source:ookla-open-data-2026q3-fixed)，來自 2026 年第 3 季的 Speedtest 測速結果。上傳和下載速度取各國測試的平均值，延遲則先算出每個圖磚的平均值，再按測試次數取加權中位數。測試次數太少的國家以圓點標示。這一版資料未涵蓋古巴、北韓、伊朗、俄羅斯、白俄羅斯和敘利亞。計算方式詳見「網際網路有多快」。資料採用 CC BY-NC-SA 4.0 授權。'
 			},
 			{ p: '{speedAttribution}' },
 			{ h: 'IP 位址', id: 'divide-atlas-addresses' },

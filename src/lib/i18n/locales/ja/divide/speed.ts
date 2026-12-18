@@ -3,7 +3,7 @@ import type { Catalog, InfoSection } from '../../../types';
 
 export const ui: Catalog['ui'] = {
 	'unit.milliseconds': '{value} ms',
-	'atlas.few': 'テストが少なすぎる',
+	'atlas.few': '測定数不足',
 	'atlas.none': 'データなし',
 	'atlas.speed.fixed.download': 'Wi-Fiまたは有線LANでのテストの平均ダウンロード速度',
 	'atlas.speed.mobile.download': 'モバイル回線でのテストの平均ダウンロード速度',
@@ -13,10 +13,10 @@ export const ui: Catalog['ui'] = {
 	'atlas.speed.mobile.latency': 'モバイル回線でのテストの無負荷時のレイテンシ',
 	'atlas.speed.note':
 		'スマートフォンやタブレットで自らスピードテストを行った人の結果です。すべての家庭の速度を示すものではありません。出典：Speedtest® by Ookla®。',
-	'speed.figure.median': '半数の国の平均がこれを上回る',
-	'speed.figure.median.note': '各国の平均の中央値。どの国も1回ずつ数えます。',
+	'speed.figure.median': '各国の平均速度の中央値',
+	'speed.figure.median.note': '人口にかかわらず、各国を同じ重みで集計しています。',
 	'speed.figure.clock': 'ダウンロード開始からの時間',
-	'speed.figure.clock.note': '理想化した値です。ファイルの大きさを、それぞれの平均速度で割っています。',
+	'speed.figure.clock.note': 'ファイルのサイズを各国の平均速度で割った計算値です。',
 	'speed.info.row': '{speed}、テスト{tests}回：{time}',
 	// Names in the pictures: the country, and under it what was measured there.
 	'divide.speed-twn': '{speedNameTWN}\n{speedFixedTWN}',
@@ -48,26 +48,24 @@ export const ui: Catalog['ui'] = {
 
 // \u2060 (word joiner, invisible) keeps Wi-Fi and 7〜9月 in one piece, where Chrome would break the line.
 export const cues: Catalog['narrative']['cues'] = {
-	'speed.question': 'あなたの住む場所では、インターネットはどれほど速いでしょうか。',
+	'speed.question': 'あなたの街では、どれくらいの通信速度が出ますか。',
 	'speed.fixed':
-		'国の色は、{year}年7\u2060〜\u20609月にWi-\u2060Fiか有線LANで行われたテストでの、平均の下り速度です。',
-	'speed.tests': '人々が自ら選び、スマートフォンやタブレットで行ったテストです。全家庭の速度ではありません。',
-	'speed.half': '平均が{median}を超える国は、テストが十分にある{count}か国の半数です。',
-	'speed.mobile': 'では、モバイルデータに切り替えるとどうなるでしょうか。',
-	'speed.faster':
-		'{of}か国中{count}か国で、モバイル回線でのテストのほうが、Wi-⁠Fiか有線LANより平均で速くなりました。',
+		'国ごとに、{year}年7\u2060〜\u20609月にWi-\u2060Fiと有線LANで測った平均ダウンロード速度を色で示します。',
+	'speed.tests': 'スマートフォンやタブレットで利用者が自ら測った結果です。全世帯の平均ではありません。',
+	'speed.half': '十分な測定結果が得られた{count}か国のうち、半数で平均速度が{median}を超えました。',
+	'speed.mobile': 'モバイル回線の測定結果も見てみましょう。',
+	'speed.faster': '{of}か国中{count}か国で、モバイル回線の平均速度がWi-\u2060Fi・有線LANを上回りました。',
 	'speed.upload':
-		'送信は受信より遅くなります。中央値にあたる国では、アップロードの平均はダウンロードの{share}です。',
+		'一般に上りは下りより遅くなります。Wi-Fi・有線LANで各国の平均上り速度を平均下り速度で割ると、その比率の中央値は{share}です。',
 	'speed.latency':
-		'そして、速いことと近いことは同じではありません。テストサーバーからの応答を待つ時間、レイテンシには、独自の地図があります。',
+		'通信速度が速くても、応答が早いとは限りません。サーバーからの応答を待つ時間「レイテンシ」を見てみましょう。',
 	'speed.game': '{size}のゲームのダウンロードには、どれくらいの時間がかかるでしょうか。',
-	'speed.same':
-		'5か国で同じファイルを、各国のテストの平均速度でダウンロードします。時計は一斉に動き出します。',
-	'speed.first': '最初のファイルは{time}で完了します。ほかはまだダウンロード中です。',
-	'speed.last': '5つの平均のうち最も遅い速度では、ファイルに{time}かかります。',
+	'speed.same': '5か国で同じファイルを一斉にダウンロードすると仮定し、各国の平均速度で所要時間を比べます。',
+	'speed.first': '最も速い国では{time}で完了します。ほかの国はまだダウンロード中です。',
+	'speed.last': '5か国で最も平均速度が遅い国では、{time}かかります。',
 	'speed.ideal':
-		'これは理想化した時間です。実際はオーバーヘッドや混んだサーバー、Wi-\u2060Fiで長くなります。',
-	'speed.pay': 'では、そのデータにお金を払うところを想像してみてください。'
+		'これは平均速度での試算です。回線速度やサーバーの混雑状況によって、実際の時間は短くも長くもなります。',
+	'speed.pay': 'では、通信料金はどのくらいの負担になるのでしょうか。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -91,16 +89,16 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '何を測ったか', id: 'divide-speed-statistic' },
 			{
-				p: '人々が、位置情報をオンにしたスマートフォンやタブレットでSpeedtestアプリを実行した。この四半期のテストは、Wi-Fiまたはイーサネットで{speedTestsFixed}回、モバイルネットワークで{speedTestsMobile}回である。Ooklaはこれを約{speedTile}四方のタイルにまとめて公開しており、各タイルにはテストの平均値とテストの数がある。私たちはタイルを国に割り当て、国ごとにすべてのテストの平均をとった（[Ookla、タイルの説明](source:ookla-open-data-readme)）。'
+				p: '利用者が位置情報を有効にしたスマートフォンやタブレットでSpeedtestアプリを使って測定した結果である。この四半期の測定回数は、Wi-Fi・有線LANが{speedTestsFixed}回、モバイル回線が{speedTestsMobile}回だった。Ooklaは地図をタイルに区切り、各タイルの平均値と測定回数を公開している。赤道上でのタイルの一辺は約{speedTile}である。各タイルを国別に振り分け、測定回数で重み付けして平均速度を求めた（[Ookla、タイルの説明](source:ookla-open-data-readme)）。'
 			},
 			{
 				p: 'ここでの「固定」とは、スマートフォンやタブレットからWi-Fiまたはイーサネットで行ったテストを指す。4Gや5GのルーターのWi-Fiにつないだスマートフォンも固定に数える。これはすべての家庭に届くケーブルの速度ではない。Wi-Fi、端末、サーバーのどれもがテストの速度を抑えることがあり、人々が契約している速度はまた別の数字である。'
 			},
 			{
-				p: '値はテストの平均値であり、中央値ではない。ごく速い少数のテストが平均値を引き上げる。頻繁にテストする人ほど多く数えられ、一度もテストしない人はまったく数えられない。タイルからは、すべてのテストの中央値は求められない。'
+				p: '上りと下りの速度には測定値の平均を使った。ごく速い少数のテストが平均値を引き上げる。頻繁にテストする人ほど多く数えられ、一度もテストしない人はまったく数えられない。タイルからは、すべてのテストの中央値は求められない。'
 			},
 			{
-				p: '平均値の幅が{speedLowest}から{speedHighest}までと広いため、色は{speedStops} Mbpsと、1段ごとに2倍になる。Wi-Fiまたはイーサネットでのテストの地図では、6つの階級にそれぞれ{speedClassesFixed}か国が入る。四半期のテストが{speedMinimum}回未満の国は点模様で示し、「テストが少なすぎる」とする。データのない国は斜線で示す。どちらも遅い国として描くことはない。'
+				p: '平均値の幅が{speedLowest}から{speedHighest}までと広いため、色は{speedStops} Mbpsと、1段ごとに2倍になる。Wi-Fiまたはイーサネットでのテストの地図では、6つの階級にそれぞれ{speedClassesFixed}か国が入る。四半期のテストが{speedMinimum}回未満の国は点模様で示し、「測定数不足」とする。データのない国は斜線で示す。どちらも遅い国として描くことはない。'
 			},
 			{
 				p: '基準の{speedMedianFixed}は、各国の平均の中央値である。テストが十分にある{speedMedianCountriesFixed}か国のうち、半数はこれより平均が高く、半数は低い。国の大きさにかかわらず、どの国も1回だけ数える。モバイルネットワークでのテストでは、{speedMedianCountriesMobile}か国で{speedMedianMobile}である。これらのテストについて検証された世界全体の中央値はなく、どちらの数字も「世界の速度」ではない。'
@@ -111,7 +109,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'アップロードとレイテンシ', id: 'divide-speed-upload' },
 			{
-				p: '中央値にあたる国では、Wi-Fiまたはイーサネットでのテストのアップロード速度はダウンロード速度の{speedUploadShareFixed}、モバイルネットワークでのテストでは{speedUploadShareMobile}である。ドイツでは、テストの平均はダウンロードが{speedFixedDEU}、アップロードが{speedUploadDEU}である。'
+				p: '国ごとに平均アップロード速度を平均ダウンロード速度で割り、その比率の中央値を求めた。Wi-Fi・有線LANでは{speedUploadShareFixed}、モバイル回線では{speedUploadShareMobile}である。上りは下りより遅いことが多いが、逆の場合もある。ドイツの測定結果は、下りが平均{speedFixedDEU}、上りが平均{speedUploadDEU}だった。'
 			},
 			{
 				p: 'レイテンシは、ほかに何も送っていないときにテストサーバーまで往復する時間で、Ooklaの測り方による。どこかのウェブサイトに届くまでの時間ではない。ごく遅い少数のテストが平均値を引き上げるため、レイテンシについては、タイルの平均値をテストの数で重み付けした中央値をとる。その地図には独自の色があり、待ち時間が長いほど濃く、{speedLatencyStops} msと段階ごとに2倍になる。日本のテストの平均は{speedFixedJPN}でレイテンシは{speedLatencyJPN}、台湾のテストは{speedFixedTWN}で{speedLatencyTWN}である。'
@@ -133,7 +131,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'これは理想化したモデルである。プロトコルのオーバーヘッド、遅いサーバー、Wi-Fi、混雑など、実際のダウンロードを遅くするものはすべて除いている。また、スピードテストはゲームストアではない。この時間は、その国で測られた平均速度ならファイルにどれだけかかるかを示すもので、その国で実際にダウンロードにかかる時間ではない。同じ国の中でも、テストの結果は大きくばらつく。'
+				p: 'この試算では、各国の平均ダウンロード速度が一定に保たれると仮定した。同じ国内でも測定結果には幅があり、Wi-Fiの影響もすでに測定値に含まれる。実際にゲームをダウンロードする場合、利用する回線や配信サーバー、混雑状況によって、所要時間はこの試算より短くなることも長くなることもある。'
 			},
 			{ h: 'M-Labとの比較', id: 'divide-speed-mlab' },
 			{

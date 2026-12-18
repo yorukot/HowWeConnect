@@ -35,11 +35,11 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'cost.basket': '每月至少 {gb} 的基本行動上網方案，要花掉人均月所得的多少？',
-	'cost.twenty': '以占比中位數來看，低所得組約是高所得組的 {ratio} 倍。',
-	'cost.work': '換成當地受僱者的時薪中位數，要工作多久才付得起一個月的行動網路費？',
+	'cost.basket': '每月含至少 {gb} 流量的基本行動上網方案，要花掉人均月所得的多少？',
+	'cost.twenty': '比較各組的月費占比中位數，低所得組約是高所得組的 {ratio} 倍。',
+	'cost.work': '按當地受僱者的時薪中位數計算，要工作多久才付得起一個月的網路費？',
 	'cost.employee': '在{shortPlace}約需 {short}，在{longPlace}約需 {long}。',
-	'cost.close': '網路可以到達一個地方，當地的人卻仍然負擔不起。'
+	'cost.close': '就算家裡收得到訊號，也未必付得起網路費。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {

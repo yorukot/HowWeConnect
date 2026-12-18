@@ -119,7 +119,7 @@ export const info4: readonly InfoSection[] = [
 				p: 'La luz se debilita en su camino por el vidrio. Cada {oceanAmplifierFrom} a {oceanAmplifierTo} kilómetros, un amplificador en el fondo marino vuelve a hacerla más intensa. [ICPC, 2009](source:icpc-unep-2009-text), [patente, 2021](source:hengtong-wo2021003805). El amplificador de la imagen está simplificado y no es el producto de ningún fabricante concreto. Mide unos {oceanAmplifierLength} de largo y {oceanAmplifierWidth} de grosor, como uno de un dibujo de 2009. [ICPC](source:icpc-unep-2009-fig25). Su forma y su color, y su lugar en el fondo marino, son elección nuestra.'
 			},
 			{
-				p: 'La licencia de la Pacific Light Cable Network indica al menos {oceanPairCapacity} terabits por segundo por cada par de fibras del cable principal. [FCC](source:fcc-da-22-141). En 2018, la empresa que está detrás planeaba {oceanWavelengths} longitudes de onda con {oceanWavelengthRate} gigabits por segundo cada una, lo que da la misma cifra. [Pacific Light Data Communication](source:pldc-landing-2018).'
+				p: 'La licencia de Pacific Light Cable Network especifica una capacidad de diseño de al menos {oceanPairCapacity} terabits por segundo por cada par de fibras del cable principal. [FCC](source:fcc-da-22-141). En 2018, Pacific Light Data Communication preveía {oceanWavelengths} longitudes de onda con {oceanWavelengthRate} gigabits por segundo cada una, lo que da la misma cifra. [Pacific Light Data Communication](source:pldc-landing-2018).'
 			},
 			{
 				p: 'Es una capacidad de diseño: aquello para lo que se construyó el cable. No es la cantidad de datos que pasan por él, que no encontramos publicada. El cable principal tiene {oceanPairsBuilt} pares de fibras. La licencia permite que funcionen {oceanPairsAllowed} de ellos, y uno de estos va a Taiwán. [FCC](source:fcc-da-22-141).'
@@ -169,7 +169,7 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: 'Cuántos países conecta', id: 'ocean-countries' },
 			{
-				p: 'Al 16 de diciembre de 2026, 2Africa había llegado a tierra en {oceanCountries} países. Es nuestro recuento. El mapa de los propietarios de noviembre de 2025 muestra {oceanCountriesOnMap}. [2Africa](source:2africa-site). Ahí falta Grecia, donde Vodafone informó de un amarre. [Vodafone](source:land-gr). Otros {oceanCountriesPlanned} están previstos: Gabón, Sudán e Irak. Los propietarios hablan de {oceanCountriesStated} países, que es el proyecto completo. [Meta, 2025](source:meta-2025).'
+				p: 'Nuestro recuento del 16 de diciembre de 2026 incluye amarres de 2Africa en {oceanCountries} países. Partimos de los {oceanCountriesOnMap} que figuran en el mapa del consorcio de noviembre de 2025. [2Africa](source:2africa-site). Sumamos Grecia tras el anuncio de un amarre por parte de [Vodafone](source:land-gr). El mapa señala como previstos los amarres de otros {oceanCountriesPlanned} países, Gabón, Sudán e Irak. Hay una discrepancia sobre Gabón. En su comunicado de 2025, Meta lo incluye entre los amarres del tramo occidental y menciona {oceanCountriesStated} países para el proyecto completo. [Meta, 2025](source:meta-2025).'
 			},
 			{
 				p: 'Un país cuenta una vez, tenga los amarres que tenga. Cuenta en cuanto un amarre está documentado, aunque ese amarre no esté en uso. Los territorios se listan aparte. Seguimos la lista ISO 3166-1. Es una regla para contar, no una declaración sobre soberanía.'

@@ -111,14 +111,16 @@ describe('the sentences of the second part', () => {
 	it('say what the sources say', () => {
 		expect(said('people.online')).toBe('76 out of every 100 people worldwide.');
 		expect(said('people.offline')).toBe('The other 24 are offline. That’s about 2 billion people.');
-		expect(said('connections.machines')).toBe('About 36% belong to machines.');
-		expect(said('quiet.cards')).toBe('In Belgium, they held about 40% of all SIM cards in 2024.');
-		expect(said('quiet.thousand')).toBe('Now take 1,000 gigabytes of that country’s mobile data.');
-		expect(said('quiet.data')).toBe('Machines caused only about 3 of them.');
+		expect(said('connections.machines')).toBe('We estimate that 36% connect machines.');
+		expect(said('quiet.cards')).toBe('In Belgium, machines used about 40% of all SIM cards in 2024.');
+		expect(said('quiet.thousand')).toBe('For every 1,000 gigabytes of mobile data used in Belgium,');
+		expect(said('quiet.data')).toBe('machines used about 3 GB.');
 		expect(said('pages.share')).toBe('57%');
-		expect(said('counting.files')).toMatch(/falls to around 30%\.$/);
+		expect(said('counting.files')).toMatch(
+			/separate estimate for all web requests puts bots at about 30%\.$/
+		);
 		expect(said('crawlers.training')).toMatch(
-			/^On the same network, 80 of every 100 requests .* for training/
+			/^Cloudflare linked 80 of every 100 AI crawler requests to model training/
 		);
 		expect(said('crawlers.asked')).toMatch(/^Only 2 were/);
 	});

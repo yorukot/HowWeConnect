@@ -4,34 +4,33 @@ import type { cues as enCues, scenes as enScenes, ui as enUi } from '../../en/di
 
 export const ui = {
 	'lastmile.figure.beyond':
-		'Naranja: sin conexión y fuera del alcance de la banda ancha móvil, repartido por nuestro modelo. Oscuro: con conexión. Gris: sin conexión.',
+		'En naranja, población que no usa internet y carece de cobertura de banda ancha móvil según el modelo. En oscuro, usuarios de internet. En gris, quienes no lo usan.',
 	'lastmile.figure.within':
-		'Naranja: fuera del alcance de la banda ancha móvil, según nuestro modelo. Marrón: sin conexión y al alcance. Tenue: con conexión.'
+		'En naranja, población sin cobertura móvil de banda ancha según el modelo. En marrón, quienes tienen cobertura y no usan internet. En tonos claros, quienes lo usan.'
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
 	'lastmile.beyond': 'Hay lugares donde no llega la banda ancha móvil.',
 	'lastmile.beyond-count':
-		'Allí viven unos {count} de personas, el {share} del mundo. El {africa} de ellas vive en África.',
-	'lastmile.within': 'Muchas más personas viven donde sí hay cobertura y siguen sin usar internet.',
+		'En esas zonas viven unos {count} de personas, el {share} de la población mundial. De ellas, el {africa} vive en África.',
+	'lastmile.within': 'Son muchas más las personas que viven en zonas con cobertura y no usan internet.',
 	'lastmile.within-count': 'Al menos {count} de personas.',
 
 	'lastmile.phone':
-		'Para el quinto más pobre de la población de los países de ingreso bajo y mediano, el teléfono con internet más barato cuesta el {share} del ingreso de un mes.',
+		'En países de ingreso bajo y mediano, un teléfono básico con internet cuesta, en promedio, el {share} de los ingresos mensuales del 20 % más pobre.',
 
-	'lastmile.reasons':
-		'Quienes no usan internet suelen decir que no lo necesitan, que no saben usarlo o que no pueden pagarlo.',
+	'lastmile.reasons': 'Las razones más comunes son que no lo necesitan, no saben usarlo o no pueden pagarlo.',
 
-	'lastmile.signal': 'Una vez en línea, ¿cómo te conecta tu proveedor a una página web?'
+	'lastmile.signal': 'Cuando abres una página web, ¿cómo te conecta tu proveedor con ella?'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
 	'lastmile-gaps':
-		'El globo gira hacia África. En el modelo, los puntos naranjas representan a quienes viven fuera de la cobertura móvil. Muchos más se vuelven marrones para mostrar a quienes tienen cobertura y siguen sin usar internet.',
+		'El globo gira hacia África. Los puntos naranjas representan a la población que, según el modelo, vive sin cobertura móvil de banda ancha. Un grupo mucho mayor se tiñe de marrón y representa a quienes tienen cobertura y no usan internet.',
 	'lastmile-barriers':
 		'Los puntos se atenúan mientras se explica el precio de un teléfono y las razones que se dan para no usar internet.',
 	'lastmile-humanity':
-		'Los puntos vuelven a primer plano, y el globo vuelve a las personas del presente, oscuras las conectadas y grises las que no lo están.'
+		'Vuelven a destacarse los puntos de población actual. Los oscuros representan a quienes usan internet y los grises, a quienes no lo usan.'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
 
 export const info: readonly InfoSection[] = [
@@ -40,47 +39,47 @@ export const info: readonly InfoSection[] = [
 		title: 'La última milla',
 		blocks: [
 			{
-				p: 'Los cables, los satélites y las redes llegan a casi todo el mundo. Aun así, unos {lastmileOffline} de personas están sin conexión en {lastmileYear}. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). Esta escena separa a quienes viven fuera del alcance de una red de quienes viven dentro de él, y nombra algunas razones que se han medido. Todas las cifras de personas son de la UIT, para el mismo año y la misma población, salvo que se nombre otra fuente.'
+				p: 'En {lastmileYear}, unos {lastmileOffline} de personas no usan internet. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). Esta escena muestra la diferencia entre vivir en una zona sin cobertura de banda ancha móvil y vivir en una zona con cobertura sin usar internet. Las estimaciones de la UIT sobre uso y cobertura corresponden al mismo año, pero las poblaciones de referencia difieren ligeramente.'
 			},
-			{ h: 'Fuera del alcance', id: 'divide-lastmile-coverage' },
+			{ h: 'Sin cobertura de banda ancha móvil', id: 'divide-lastmile-coverage' },
 			{
-				p: 'En {lastmileYear}, {lastmileBeyond} de personas, el {lastmileBeyondShare} del mundo, viven fuera del alcance de una señal de banda ancha móvil; {lastmileBeyondAfrica} de ellas viven en África. [UIT, noviembre de 2026](source:itu-aggregates-nov-2026-coverage). [UIT, Facts and Figures 2026](source:itu-ff2026-coverage). Banda ancha móvil significa 3G o mejor, en el sentido en que usan el término la UIT y la GSMA. Fuera del alcance del 4G viven {lastmileBeyond4g} de personas.'
-			},
-			{
-				p: 'Una persona cuenta como cubierta cuando vive dentro del alcance de una señal, la use o no. La cobertura se refiere a la población, no al territorio. A menudo se calcula a partir de las antenas, para el operador que llega a más personas, y no dice nada de la señal en interiores, su velocidad, su precio ni su fiabilidad. [UIT, manual](source:itu-handbook-2026). Los valores de la UIT para {lastmileYear} son predicciones basadas en el crecimiento pasado; no los hay para países concretos.'
+				p: 'En {lastmileYear}, {lastmileBeyond} de personas, el {lastmileBeyondShare} de la población mundial, viven sin cobertura de banda ancha móvil. De ellas, {lastmileBeyondAfrica} viven en África. [UIT, noviembre de 2026](source:itu-aggregates-nov-2026-coverage). [UIT, Facts and Figures 2026](source:itu-ff2026-coverage). Tanto la UIT como la GSMA consideran banda ancha móvil las redes 3G o superiores. Unos {lastmileBeyond4g} de personas viven en zonas sin cobertura 4G.'
 			},
 			{
-				p: 'Los puntos naranjas son un dibujo, no un mapa de cobertura. Para cada país repartimos el total de la UIT para su región según la última cobertura de los países que la forman [UIT, Data Hub, a través del Banco Mundial](source:wb-ddh-itu-datahub), CC BY 4.0, y lo convertimos en puntos, nunca más de los que el país tiene sin conexión. Las cifras por país de este modelo son nuestras y no aparecen en ninguna parte. Los puntos se eligen entre los puntos sin conexión del país, primero los que tienen menos personas alrededor, porque la propia UIT supone que las ciudades y los pueblos están cubiertos. Nunca se elige un punto con más de {lastmileLarge} de personas a menos de {lastmileNear}. En total, se dibujan {lastmilePointsBeyond} de personas fuera del alcance. Un punto no dice nada de dónde viven las personas sin señal.'
+				p: 'Hay cobertura si la señal llega al lugar donde vive una persona, la use o no. Se mide qué parte de la población tiene cobertura, independientemente de la superficie que ocupe. A menudo se usan datos de las antenas del operador que llega a más personas. La cifra no indica si la señal llega al interior de las viviendas ni cuánto cuesta el servicio o qué velocidad y fiabilidad ofrece. [UIT, manual](source:itu-handbook-2026). La UIT proyecta los valores de {lastmileYear} a partir del crecimiento de años anteriores y no publica proyecciones por país.'
 			},
 			{
-				p: 'Que la mayoría de las personas sin señal viva en el campo es probable, pero es un supuesto del método de la UIT, no una medición: la UIT calcula la cobertura rural restando del total de personas cubiertas a las personas de ciudades y pueblos, contadas como cubiertas. Da un {lastmileCoveredRural} de la población rural al alcance de la banda ancha móvil.'
-			},
-			{ h: 'Al alcance', id: 'divide-lastmile-usage' },
-			{
-				p: 'Al menos {lastmileWithin} de personas sin conexión viven al alcance de la banda ancha móvil: más de {lastmileWithinTenths} de cada 10 personas sin conexión. Restamos la proporción de personas fuera del alcance de la proporción de personas sin conexión, ambas de la UIT para {lastmileYear}, y multiplicamos por la población de la UIT. Es un límite inferior: supone que nadie fuera del alcance está conectado. Algunas personas sí lo están, por satélite, por líneas fijas o con un viaje al pueblo, así que la cifra real es mayor.'
+				p: 'Los puntos naranjas ilustran un modelo. Para distribuir el total regional de la UIT entre los países usamos los últimos datos nacionales de cobertura [UIT, Data Hub, a través del Banco Mundial](source:wb-ddh-itu-datahub), CC BY 4.0. Nuestras estimaciones por país se limitan al número de puntos que representan a quienes no usan internet. Elegimos primero los puntos con menor densidad de población, siguiendo el supuesto de la UIT de que las ciudades y los pueblos tienen cobertura. Excluimos los puntos rodeados de más de {lastmileLarge} de personas en un radio de {lastmileNear}. El modelo representa en total a {lastmilePointsBeyond} de personas sin cobertura. Los puntos no indican la ubicación real de quienes carecen de señal.'
 			},
 			{
-				p: '{lastmileBeyond} y {lastmileWithin} no suman las personas sin conexión, y ninguna otra cifra de aquí es una parte de ellas.'
+				p: 'Para estimar la cobertura rural, la UIT supone que toda la población urbana tiene cobertura y la resta del total de personas cubiertas. Según ese cálculo, el {lastmileCoveredRural} de la población rural tiene cobertura de banda ancha móvil.'
+			},
+			{ h: 'Con cobertura, pero sin usar internet', id: 'divide-lastmile-usage' },
+			{
+				p: 'Estimamos que al menos {lastmileWithin} de personas viven en zonas con cobertura de banda ancha móvil y no usan internet. Son más de {lastmileWithinTenths} de cada 10 personas que no lo usan. Al porcentaje de población que no usa internet le restamos el que carece de cobertura. Aplicamos la diferencia a una única estimación de la población mundial de {lastmileYear}.'
 			},
 			{
-				p: 'La GSMA mide otra cosa: quién usa internet móvil en un dispositivo propio. Según su recuento, {lastmileGsma} de personas, el {lastmileGsmaShare} del mundo, vivían al alcance de la banda ancha móvil a finales de {lastmileGsmaYear} pero no usaban internet móvil. [GSMA](source:gsma-somic-2026). [Nota sobre la publicación](source:gsma-somic-2026-developingtelecoms). Eso incluye a personas que se conectan de otras maneras: con un teléfono compartido, una computadora o por wifi. Por eso es mayor que el recuento de personas sin conexión de la UIT. Las dos cifras miden cosas distintas: ninguna se puede sumar a la otra ni restar de ella.'
+				p: 'La cifra de {lastmileWithin} de personas es un mínimo. Para calcularlo, suponemos que ninguna de las {lastmileBeyond} de personas sin cobertura de banda ancha móvil usa internet. Algunas podrían conectarse por una línea fija, por satélite o al desplazarse a otro lugar.'
+			},
+			{
+				p: 'La GSMA estudia el uso de internet móvil en dispositivos propios. A finales de {lastmileGsmaYear}, {lastmileGsma} de personas, el {lastmileGsmaShare} de la población mundial, tenían cobertura de banda ancha móvil y no usaban internet móvil en un dispositivo propio. [GSMA](source:gsma-somic-2026). [Nota sobre la publicación](source:gsma-somic-2026-developingtelecoms). La cifra incluye a quienes se conectan con un teléfono compartido, una computadora o por wifi. Por eso supera el total de personas que no usan internet según la UIT. Como ambas cifras miden cosas distintas, carece de sentido sumarlas o restarlas.'
 			},
 			{ h: 'Por qué la gente sigue sin conexión', id: 'divide-lastmile-barriers' },
 			{
-				p: 'Ninguna fuente da un desglose mundial de por qué la gente está sin conexión. Los datos que siguen miden cosas distintas, en años distintos. Sus grupos se solapan de maneras que nadie conoce, muchos de sus miembros están conectados, y no son partes de las personas sin conexión. No todas las personas sin conexión enfrentan las mismas barreras.'
+				p: 'No hay un desglose mundial de los motivos por los que algunas personas no usan internet. Las cifras siguientes corresponden a años e indicadores distintos. Los grupos pueden solaparse e incluir a usuarios de internet, por lo que sus cifras no se pueden sumar.'
 			},
 			{
 				list: [
-					'Precio de los datos. El plan más barato de {lastmileAmount} de datos móviles al mes del mayor operador cuesta una mediana del {lastmilePrice} del ingreso mensual promedio en las economías de ingreso bajo. [UIT, Facts and Figures 2026](source:itu-ff2026-affordability). El ingreso promedio (INB por persona) no es el ingreso de los pobres.',
-					'Dispositivos. Un teléfono básico que puede usar internet le cuesta al quinto más pobre de la población de los países de ingreso bajo y mediano el {lastmilePhone} de su ingreso mensual, a finales de {lastmileGsmaYear}. Es un cálculo de la GSMA para el teléfono más barato, no lo que la gente pagó. [Notas sobre la publicación de la GSMA](source:gsma-somic-2026-developingtelecoms). [Otra](source:gsma-somic-2026-techtrends).',
-					'Electricidad. {lastmilePower} de personas no tenían electricidad en casa en {lastmilePowerYear}. [SEforALL](source:tracking-sdg7-2026-seforall). [Banco Mundial](source:worldbank-pr-sdg7-2026). Las personas sin ella pueden cargar un teléfono en otro lugar; no es un recuento de personas sin conexión.',
-					'Razones que da la gente. En las encuestas de hogares, quienes no usan internet nombran con más constancia la falta de necesidad, la falta de habilidades y el alto costo del servicio. [UIT, Global Connectivity Report 2025](source:itu-gcr-2025-ch2). No hay porcentajes mundiales. “No lo necesito” puede referirse a lo que se ofrece, a no conocerlo o a las habilidades; no significa que la gente no quiera internet.',
-					'Habilidades. No existe una medida mundial de las habilidades digitales. Al menos {lastmileLiteracy} de jóvenes y adultos no sabían leer ni escribir en {lastmileLiteracyYear}. [UNESCO](source:unesco-literacy-2024). Eso es alfabetización, no habilidades digitales.',
+					'En cada economía de ingreso bajo se toma el plan más barato del mayor operador con {lastmileAmount} de datos móviles al mes. La mediana de su precio como porcentaje del ingreso mensual promedio es del {lastmilePrice}. [UIT, Facts and Figures 2026](source:itu-ff2026-affordability). El ingreso nacional bruto por persona es un promedio que no refleja los ingresos de los hogares más pobres.',
+					'Según la GSMA, a finales de {lastmileGsmaYear} un teléfono básico con acceso a internet costaba, en promedio, el {lastmilePhone} de los ingresos mensuales del 20 % más pobre de la población de los países de ingreso bajo y mediano. La estimación usa el precio del modelo de entrada más barato. [Reseña del informe de la GSMA](source:gsma-somic-2026-developingtelecoms). [Segunda reseña](source:gsma-somic-2026-techtrends).',
+					'Electricidad. {lastmilePower} de personas no tenían electricidad en casa en {lastmilePowerYear}. [SEforALL](source:tracking-sdg7-2026-seforall). [Banco Mundial](source:worldbank-pr-sdg7-2026). Quienes carecen de electricidad en casa pueden cargar el teléfono en otro lugar y usar internet.',
+					'En las encuestas de hogares, los motivos que más se repiten son la falta de necesidad, la falta de conocimientos y el alto costo del servicio. [UIT, Global Connectivity Report 2025](source:itu-gcr-2025-ch2). No hay porcentajes mundiales. Quienes responden «no lo necesito» quizá desconozcan lo que ofrece internet, no encuentren contenidos útiles o no sepan cómo acceder a ellos.',
+					'Habilidades. No existe una medida mundial de las habilidades digitales. Al menos {lastmileLiteracy} de jóvenes y adultos no sabían leer ni escribir en {lastmileLiteracyYear}. [UNESCO](source:unesco-literacy-2024). Esta cifra solo mide la alfabetización.',
 					'Accesibilidad. {lastmileAccess} de personas, el {lastmileAccessShare} del mundo, viven con una discapacidad importante. [OMS](source:who-disability-2026).'
 				]
 			},
 			{
-				p: 'La brecha de cobertura es la menor: las personas sin conexión que viven al alcance de una red superan a las que viven fuera de él en al menos {lastmileRatio} a uno. Una señal por sí sola no conecta a nadie.'
+				p: 'Por cada persona que vive sin cobertura de banda ancha móvil, hay al menos {lastmileRatio} que tienen cobertura y no usan internet. Disponer de señal no basta para conectarse.'
 			},
 			{
 				sources: [

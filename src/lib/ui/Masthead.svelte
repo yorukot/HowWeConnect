@@ -11,7 +11,7 @@
 		<span>{t.ui('site.title')}</span>
 	</h1>
 	<a href="https://github.com/yorukot/HowWeConnect" target="_blank" rel="noopener noreferrer" lang="en">
-		GitHub
+		{t.ui('site.github')}
 		<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true">
 			<path d="M2 10 10 2M3 2h7v7" stroke-width="1.25" />
 		</svg>

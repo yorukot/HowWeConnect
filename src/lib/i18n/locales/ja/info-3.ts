@@ -131,7 +131,7 @@ export const info3: readonly InfoSection[] = [
 				p: '2026年12月16日、ある1つの観測点からは約{travelNetworks}のASが見えていた（[CIDR Report](source:cidr-report-2026-12-16)）。すべてを見渡せる観測点はないため、ほかの集計とは数が異なる（[Huston](source:huston-bgp-2025)）。こうしたネットワークを識別する番号は、約{travelNetworkHolders}の保有者のものである（[NRO](source:nro-delegated-stats-2026-12-16)）。'
 			},
 			{
-				p: 'その大半はインターネットサービスプロバイダーではない。2021年の調査では、プロバイダーと通信事業者は{travelCarriers}社だった（[PCH](source:pch-survey-2021)）。企業、大学、官公庁もネットワークを持っている。見えているネットワークの{travelNetworksAtTheEnd}は、常に経路の終点にしかならず、ほかのネットワークのトラフィックを運ばない（[Huston](source:potaroo-bgp-table-2026-12-16)）。'
+				p: 'インターネットサービスプロバイダーや通信事業者はその一部で、2021年の調査では{travelCarriers}社だった（[PCH](source:pch-survey-2021)）。企業、大学、官公庁なども独自のネットワークを持つ。ある観測地点のIPv4経路表では、観測されたネットワークの{travelNetworksAtTheEnd}は経路の末端にしか現れず、ほかのネットワークへの中継を担う経路は観測されなかった（[Huston](source:potaroo-bgp-table-2026-12-16)）。'
 			},
 			{
 				p: '画面の6つのネットワークは架空である。そこには実在の会社の名前を出していない。線の横に名前があれば、その会社の契約や経路について何かを語ることになるからである。最後に現れるネットワークとインターネットエクスチェンジ（IX）も架空である。'
@@ -162,7 +162,7 @@ export const info3: readonly InfoSection[] = [
 				p: 'ネットワークは、どの宛先に到達できるかを互いに伝え合う。そのために使うのがBGP（Border Gateway Protocol）である（[RFC 4271](source:rfc4271)）。'
 			},
 			{
-				p: '各ネットワークは、提示された経路の中から独自の基準で選ぶ。費用や契約がその例である。BGPはネットワーク間の距離や遅延を比べないので、選ばれる経路が最短や最速とは限らない（[RFC 7311](source:rfc7311)）。'
+				p: '各ネットワークは、費用や契約条件など独自の基準で提示された経路を選ぶ。BGPで選ばれた経路が、距離の最も短い経路や遅延の最も小さい経路になる保証はない（[RFC 7311](source:rfc7311)）。'
 			},
 			{ h: '都市と都市の間', id: 'travel-backbone' },
 			{

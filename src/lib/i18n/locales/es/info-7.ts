@@ -65,7 +65,7 @@ export const info7: readonly InfoSection[] = [
 			{
 				list: [
 					'Las cien personas representan a todo el mundo, incluidos los niños pequeños. La UIT divide entre toda la población.',
-					'Ericsson cuenta las conexiones de máquinas aparte de sus suscripciones móviles. Sumamos ambas; las máquinas no forman parte de las suscripciones.',
+					'Sumamos las conexiones móviles de máquinas y las suscripciones móviles publicadas por Ericsson. Suponemos que los dos grupos son independientes, aunque no podemos descartar que haya cierta superposición.',
 					'Todas las solicitudes que Cloudflare no clasifica como automatizadas se muestran como personas.'
 				]
 			},
@@ -128,7 +128,7 @@ export const info7: readonly InfoSection[] = [
 			{
 				list: [
 					'Los totales proceden de distintos años, lugares y editores. Se suceden como una historia, no como un cálculo.',
-					'“Las máquinas hacen el 57 % de las solicitudes” es cierto para las páginas de una red en 2025. No significa que más de la mitad de internet sean bots.',
+					'En la red de Cloudflare, los bots generaron aproximadamente el 57 % de las solicitudes de páginas HTML del 1 de enero al 2 de diciembre de 2025. La cifra no se puede extrapolar al tráfico mundial de internet.',
 					'“Las máquinas generan el {usersBelgiumDataMachines} de los datos” es cierto para las redes móviles de Bélgica en 2024. No existe una cifra así para el mundo.',
 					'No mostramos crecimiento, porque los métodos detrás de varias de estas cifras han cambiado.',
 					'Ericsson vende equipos para redes móviles, y Cloudflare vende protección contra bots. Ambas publican estas cifras también para promocionar su negocio.'

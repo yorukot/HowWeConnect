@@ -3,13 +3,14 @@ import type { InfoSection, Plural } from '../../../types';
 import type { cues as enCues, scenes as enScenes, ui as enUi } from '../../en/divide/who';
 
 export const ui = {
-	'who.figure.point.plain': 'Todas de un mismo país; aproximado, porque los países difieren un poco.',
+	'who.figure.point.plain':
+		'Cada punto agrupa a personas del mismo país. La cifra varía un poco entre países.',
 	'who.figure.point.note':
-		'Oscuro: usó internet en los últimos tres meses. Gris: no la usó. Claro: sin datos. Qué puntos de un país son oscuros se decide por sorteo.',
+		'Oscuro si usaron internet en los últimos tres meses, gris si no lo usaron y claro si faltan datos. Los puntos oscuros de cada país se eligen al azar.',
 	'who.figure.year': 'Año',
 	'who.figure.year.interpolated': 'Algunos valores interpolados entre dos años',
-	'who.figure.year.estimate': 'Estimación para el presente, repartida entre los países por nosotros',
-	'who.either': '{fine} o {coarse}, según la calidad',
+	'who.figure.year.estimate': 'Estimación actual de la UIT con distribución por país calculada por nosotros',
+	'who.either': '{fine} o {coarse}, según la calidad gráfica',
 	'who.history.sum': 'Suma de los países: {sum}',
 	'who.history.both': 'Suma de los países: {sum}; UIT: {itu}',
 	'divide.who-taiwan': 'Taiwán: encuesta nacional, no la UIT',
@@ -18,20 +19,20 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'who.online': 'El {share} de la humanidad usa internet: unos {count} de personas.',
-	'who.offline': 'Unos {count} no la han usado en los últimos tres meses.',
+	'who.online': 'El {share} de la población mundial usa internet, unos {count} de personas.',
+	'who.offline': 'Otros {count} de personas no han usado internet en los últimos tres meses.',
 	'who.past': 'No siempre fue así.',
 	'who.start': 'En {year}, casi nadie usaba internet.',
-	'who.spread': 'Después se extendió, país por país.',
-	'who.today': 'Incluso hoy, estar conectado significa cosas muy distintas según el lugar.'
+	'who.spread': 'Con el tiempo, su uso se extendió de país en país.',
+	'who.today': 'Incluso hoy, la experiencia de conectarse cambia mucho según dónde vivas.'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
-	who: 'Los cables desaparecen del globo. Los puntos grandes de la parte anterior dejan paso a una capa mucho más fina, en la que cada punto es un grupo de personas de un mismo país: densa a lo largo de ríos y costas, escasa en los desiertos. Luego la mayoría de los puntos se oscurecen, por las personas que usan internet, y los demás pasan a un gris más claro. Partes de África y de Asia meridional siguen claras.',
+	who: 'Los cables desaparecen del globo. En lugar de los puntos grandes de la escena anterior aparecen puntos más pequeños. Cada uno representa a un grupo de personas del mismo país. Se concentran cerca de ríos y costas y escasean en los desiertos. Se oscurecen los que representan a quienes usan internet. El resto queda en gris claro, sobre todo en zonas de África y del sur de Asia.',
 	'who-history':
-		'Un pequeño año en la esquina retrocede hasta la época en que casi nadie usaba internet, mientras el globo gira hacia el oeste. Hay menos puntos, y casi ninguno es oscuro: unos pocos en América del Norte y Europa. Luego los años avanzan hasta el presente. Los puntos oscuros se extienden desde América del Norte y Europa por Asia oriental y América Latina, y más tarde por Asia meridional y África.',
+		'Mientras el globo gira hacia el oeste, el año que aparece en una esquina retrocede a una época en que casi nadie usaba internet. Hay menos puntos y solo se ven unos pocos oscuros en América del Norte y Europa. A medida que avanzan los años, los puntos oscuros se extienden por Asia oriental y América Latina y después por el sur de Asia y África.',
 	'who-today':
-		'El globo del presente, con las personas conectadas en oscuro y las que no lo están en gris. Unos nombres marcan África y Europa con la proporción de su población conectada. Taiwán está marcado: sus puntos siguen una encuesta nacional.'
+		'El globo muestra la población actual. Los puntos oscuros representan a quienes usan internet y los grises, a quienes no lo usan. Aparecen los porcentajes de usuarios en África y Europa. Una etiqueta indica que los datos de Taiwán proceden de una encuesta nacional.'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
 
 export const info: readonly InfoSection[] = [
@@ -40,33 +41,33 @@ export const info: readonly InfoSection[] = [
 		title: 'Quién usa internet',
 		blocks: [
 			{
-				p: 'La última parte empieza con las personas del mundo: quién usa internet hoy, y desde cuándo. Las cifras de la UIT son estimaciones. Qué puntos representan a personas conectadas se decide por sorteo, no se observa.'
+				p: 'La pregunta que abre esta parte es quién usa internet hoy y cómo ha cambiado su uso con el tiempo. La UIT proporciona las estimaciones. El modelo elige al azar los puntos que representan a quienes usan internet.'
 			},
-			{ h: 'Qué dice un punto', id: 'divide-who-points' },
+			{ h: 'Qué representa cada punto', id: 'divide-who-points' },
 			{
-				p: 'Aquí un punto representa a personas de un mismo país: unas {whoEachNow}. En calidad alta es uno por cada {whoEachFine} personas aproximadamente, {whoCountFine} puntos en total; en calidad baja y media, uno por cada {whoEachCoarse}, {whoCountCoarse} puntos. El número exacto varía un poco entre países, porque cada país tiene un número entero de puntos. Los países con menos de medio punto de personas no tienen ninguno.'
+				p: 'Cada punto representa a unas {whoEachNow} personas del mismo país. Con calidad gráfica alta se muestra un punto por cada {whoEachFine} personas, unos {whoCountFine} puntos en total. Con calidad baja o media se muestra uno por cada {whoEachCoarse} personas, unos {whoCountCoarse} en total. El redondeo a puntos enteros hace que la cifra por punto varíe un poco entre países. Si a un país le corresponde menos de medio punto, no se dibuja ninguno.'
 			},
 			{
 				p: 'Población: ONU, [World Population Prospects 2024](source:un-wpp-2024-countries), CC BY 3.0 IGO, para cada año de {whoFirst} a {whoNow}. Dentro de un país, los puntos están en los asentamientos de [GeoNames](source:geonames-cities500), como en la parte sobre el espacio. Solo alrededor de la mitad de la población está en esa lista, así que el campo parece más vacío de lo que está.'
 			},
 			{
-				p: 'Un punto no marca un pueblo ni una casa. Que esté conectado no dice nada del lugar donde está.'
+				p: 'Los puntos no representan viviendas ni pueblos concretos. Su color no indica si hay conexión en ese lugar.'
 			},
 			{ h: 'Con conexión y sin conexión', id: 'divide-who-online' },
 			{
-				p: 'La UIT estima que {whoOnlineCount} de personas usan internet en {whoNow}, el {whoOnlineShare} del mundo, y que unos {whoOfflineCount} no la usan. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). [UIT, noviembre de 2026](source:itu-aggregates-nov-2026-people). El valor de {whoNow} es una estimación del presente (nowcast), hecha antes de que terminara el año, sin margen de error.'
+				p: 'Según la UIT, en {whoNow} usan internet {whoOnlineCount} de personas, el {whoOnlineShare} de la población mundial. Unos {whoOfflineCount} de personas no lo usan. [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). [UIT, noviembre de 2026](source:itu-aggregates-nov-2026-people). La UIT elaboró la estimación de {whoNow} antes de que terminara el año y no publicó un margen de error.'
 			},
 			{
-				p: 'Estar conectado significa haber usado internet en los últimos tres meses, desde cualquier lugar y con cualquier dispositivo. [UIT, manual](source:itu-hh-manual-2020). No es una suscripción, un hogar ni una conexión. Sin conexión no significa “nunca”: muchas de las personas sin conexión ya han usado internet antes.'
+				p: 'La UIT cuenta a quienes usaron internet en los últimos tres meses desde cualquier lugar y con cualquier dispositivo. [Manual de la UIT](source:itu-hh-manual-2020). La unidad de medida es la persona. Quienes no usaron internet durante ese periodo pudieron haberlo usado antes.'
 			},
 			{
 				p: 'Cada país parte de su última proporción publicada. [Banco Mundial](source:worldbank-internet-users). Dentro de cada una de las seis regiones de la UIT, las proporciones se desplazan juntas hasta que la región tiene la estimación de la UIT para {whoNow}, como en la parte sobre el espacio. Son cálculos nuestros. Solo deciden cuántos puntos de un país están conectados; nunca los presentamos como el valor de un país. En el globo, sin Taiwán, hay {whoPointsOnline} de personas conectadas; la UIT dice {whoOnlineCount}.'
 			},
 			{
-				p: 'Dentro de un país, cada persona tiene la misma probabilidad de salir conectada en el sorteo. En realidad, hay más personas conectadas en ciudades y pueblos ({whoUrban}) que en zonas rurales ({whoRural}). [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use). La imagen no lo muestra.'
+				p: 'Dentro de cada país, todos los puntos tienen la misma probabilidad de aparecer como conectados. La imagen no refleja que la proporción de usuarios es mayor en las zonas urbanas ({whoUrban}) que en las rurales ({whoRural}). [UIT, Facts and Figures 2026](source:itu-ff2026-internet-use).'
 			},
 			{
-				p: 'Los puntos claros pertenecen a lugares sin valor: la falta de datos nunca se dibuja como sin conexión. El Sáhara Occidental y algunos territorios pequeños están entre ellos. Samoa Americana, las Islas Marianas del Norte y las Islas Turcas y Caicos no tienen valor desde un cero de {whoFirst}; también los dibujamos sin datos.'
+				p: 'Cuando faltan datos, los puntos quedan en un tono claro que los distingue de los que representan a quienes no usan internet. Esto ocurre en el Sáhara Occidental y algunos territorios pequeños. También marcamos como zonas sin datos Samoa Americana, las Islas Marianas del Norte y las Islas Turcas y Caicos, cuya última cifra fue un cero en {whoFirst}.'
 			},
 			{
 				p: 'Taiwán no tiene un valor de la UIT ni del Banco Mundial que podamos difundir. Sus puntos siguen la encuesta de acceso digital de su [Ministerio de Asuntos Digitales](source:moda-digital-access-2025) (MODA), CC0 1.0: en {whoTaiwanYear}, el {whoTaiwan} de los nacionales de 12 años o más usó internet en los últimos tres meses. Es una encuesta nacional, no un valor de la UIT: pregunta a otras personas, de otra manera. Los puntos de Taiwán la usan para los años de la encuesta ({whoTaiwanYears}; la más reciente representa el presente) y no tienen datos en los demás años. Taiwán no entra en ninguna cifra del mundo ni de una región de esta página.'
@@ -76,13 +77,13 @@ export const info: readonly InfoSection[] = [
 				p: 'De {whoFirst} a {whoLast}, cada país tiene la proporción de su población conectada en ese año, donde se ha publicado una: los Indicadores del Desarrollo Mundial del Banco Mundial desde {whoWdiFrom} [Banco Mundial](source:worldbank-internet-users), y el mismo indicador a través de [Our World in Data](source:owid-internet-share) para los años anteriores, CC BY 4.0. Los datos originales son de la UIT. Después, la línea del tiempo salta directamente a {whoNow}.'
 			},
 			{
-				p: 'Entre dos valores publicados de un país interpolamos en línea recta. El uso creció en casi todos los países, pero no de forma regular, así que estos valores son una suposición suavizada. Junto al año aparece “{whoInterpolatedLabel}” cuando al menos una de cada 100 personas con valor tiene uno interpolado. En {whoInterpolatedYear} es el {whoInterpolatedShare} de ellas. Antes del primer valor publicado de un país y después del último no se inventa nada: sus puntos se dibujan sin datos.'
+				p: 'Para los años entre dos cifras publicadas de un país, aplicamos una interpolación lineal. Es una aproximación, pues el uso de internet no creció a un ritmo constante. Mostramos el aviso “{whoInterpolatedLabel}” si al menos el 1 % de la población con datos tiene un valor interpolado. En {whoInterpolatedYear} esa proporción fue del {whoInterpolatedShare}. Antes del primer dato publicado o después del último, el país aparece sin datos.'
 			},
 			{
 				p: 'El año cambia dos cosas por separado. La población decide cuántos puntos de un país existen. La proporción decide cuántos de ellos están conectados. El mapa de dónde vive la gente es el de hoy para todos los años: en {whoFirst}, una ciudad tiene la misma parte de los puntos de su país que ahora, aunque las ciudades crecieron más rápido que el campo.'
 			},
 			{
-				p: 'La serie mundial propia de la UIT empieza en {whoItuFrom}. Antes de eso, las proporciones del mundo que siguen son solo nuestra suma de los países con valor. Donde falta un valor, la proporción es la de las personas que sí lo tienen.'
+				p: 'La serie mundial de la UIT empieza en {whoItuFrom}. Para los años anteriores calculamos el porcentaje de usuarios entre los habitantes de los países con datos disponibles.'
 			},
 			{
 				table: [

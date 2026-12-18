@@ -169,7 +169,7 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: '何か国を結ぶか', id: 'ocean-countries' },
 			{
-				p: '2026年12月16日までに、2Africaは{oceanCountries}か国に陸揚げされた。これは私たちの集計である。2025年11月の所有者による地図には、そのうち{oceanCountriesOnMap}か国が示されている（[2Africa](source:2africa-site)）。Vodafoneが陸揚げを報告したギリシャが、そこには載っていない（[Vodafone](source:land-gr)）。さらにガボン、スーダン、イラクの{oceanCountriesPlanned}か国が計画されている。所有者たちは{oceanCountriesStated}か国としているが、これはプロジェクト全体の数である（[Meta、2025年](source:meta-2025)）。'
+				p: '当サイトの集計では、2026年12月16日までに2Africaの陸揚げを確認したのは{oceanCountries}か国である。2025年11月の事業者の地図には{oceanCountriesOnMap}か国が掲載されている（[2Africa](source:2africa-site)）。地図にないギリシャは、Vodafoneが陸揚げを報告しているため集計に加えた（[Vodafone](source:land-gr)）。地図ではガボン、スーダン、イラクの{oceanCountriesPlanned}か国が計画段階とされる。一方、[Metaの2025年の発表](source:meta-2025)ではガボンも西側区間の陸揚げ地に含まれ、計画全体では{oceanCountriesStated}か国を結ぶとしている。ガボンの扱いが資料によって異なるため、ここでは地図の区分に従った。'
 			},
 			{
 				p: '1つの国は、陸揚げ地点がいくつあっても1回と数える。陸揚げが記録されていれば、使われていなくても数に入れる。海外領土などの地域は別に扱う。ISO 3166-1の一覧に従う。これは数え方の基準であり、主権についての見解ではない。'

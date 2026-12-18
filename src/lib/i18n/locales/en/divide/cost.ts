@@ -36,11 +36,11 @@ export const ui = {
 } as const;
 
 export const cues = {
-	'cost.basket': 'How much of a month’s income buys a basic mobile plan of at least {gb}?',
+	'cost.basket': 'What share of monthly income pays for at least {gb} of mobile data?',
 	'cost.twenty': 'The low-income group’s median is about {ratio} times the high-income group’s.',
-	'cost.work': 'At the local median wage, how much work pays for a month of mobile data?',
+	'cost.work': 'At the local median wage, how many hours of work pay for a month of mobile data?',
 	'cost.employee': 'About {short} in {shortPlace} and {long} in {longPlace}.',
-	'cost.close': 'A network can reach a place and still be out of reach for the people there.'
+	'cost.close': 'Even where there’s a signal, people may struggle to afford service.'
 } as const;
 
 export const scenes = {

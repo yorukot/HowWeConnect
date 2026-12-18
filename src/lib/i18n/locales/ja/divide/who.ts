@@ -2,12 +2,12 @@
 import type { Catalog, InfoSection } from '../../../types';
 
 export const ui: Catalog['ui'] = {
-	'who.figure.point.plain': 'すべて1つの国の人です。国によって少し異なるため、おおよその人数です。',
+	'who.figure.point.plain': '点1つが表すのは、同じ国の人々です。人数は国によって多少異なります。',
 	'who.figure.point.note':
-		'濃い色：過去3か月にインターネットを使った人。灰色：使わなかった人。淡い色：データなし。国のどの点を濃い色にするかは抽選で決めています。',
+		'濃い色は過去3か月にネットを使った人、灰色は使わなかった人、薄い色はデータなし。各国の利用率に合わせて無作為に点を選びます。',
 	'who.figure.year': '年',
 	'who.figure.year.interpolated': '一部は2つの年の間で補間した値',
-	'who.figure.year.estimate': '現在の推計。各国への配分は私たちによるもの',
+	'who.figure.year.estimate': '最新の推計。国別の内訳は当サイトの試算です。',
 	'who.either': '{fine}または{coarse}（画質による）',
 	'who.history.sum': '各国の合計：{sum}',
 	'who.history.both': '各国の合計：{sum}、ITU：{itu}',
@@ -18,12 +18,12 @@ export const ui: Catalog['ui'] = {
 
 // \u2060 (word joiner, invisible) keeps 約 with its number in one piece, where Chrome would break the line.
 export const cues: Catalog['narrative']['cues'] = {
-	'who.online': '人類の{share}がインターネットを使っています。約\u2060{count}人です。',
-	'who.offline': '過去3か月に使っていない人は、約\u2060{count}人です。',
-	'who.past': '昔からこうだったわけではありません。',
+	'who.online': '世界人口の{share}、約\u2060{count}人がインターネットを使っています。',
+	'who.offline': '過去3か月に一度も使わなかった人は約\u2060{count}人です。',
+	'who.past': 'かつては、状況が大きく違いました。',
 	'who.start': '{year}年、インターネットの利用者はごくわずかでした。',
-	'who.spread': 'それから、国から国へと広がっていきました。',
-	'who.today': '今日でも、オンラインであることの意味は、場所によって大きく違います。'
+	'who.spread': 'やがて、世界各地に広がっていきました。',
+	'who.today': '今でも、どんな通信環境でネットを使えるかは、住む場所によって大きく異なります。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -40,7 +40,7 @@ export const info: readonly InfoSection[] = [
 		title: '誰がオンラインか',
 		blocks: [
 			{
-				p: '最後のパートは、世界の人々から始まる。今日インターネットを使っているのは誰か、そしていつからか。ITUの数値は推計である。どの点がインターネットを使う人を表すかは抽選で決めたもので、観測したものではない。'
+				p: 'この章では、世界のどれほどの人がインターネットを使い、その割合がいつ、どう変わったのかをたどる。ITUの数値は推計値である。利用者を表す点は国ごとに無作為に選んでおり、実際の利用場所を示すものではない。'
 			},
 			{ h: '点が表すもの', id: 'divide-who-points' },
 			{

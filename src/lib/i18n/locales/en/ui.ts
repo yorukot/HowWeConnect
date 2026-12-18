@@ -3,6 +3,7 @@ import { DIVIDE_UI } from './divide';
 
 export const ui = {
 	'site.title': 'How We Connect',
+	'site.github': 'GitHub',
 	'site.topic': 'How the Internet Works in 3D',
 	'site.description':
 		'How does the Internet connect us? Spin the 3D globe to trace undersea cables, follow satellites in orbit, and see who’s still offline.',
@@ -246,7 +247,7 @@ export const ui = {
 	'table.of.sims': 'Belgium, SIMs',
 	'table.of.data': 'Belgium, data',
 	'table.of.pages': 'Web pages',
-	'table.of.files': 'All files',
+	'table.of.files': 'All requests',
 	'table.of.both': 'Side by side',
 	'table.of.crawlers': 'AI crawlers',
 	'table.about.people': 'People worldwide, estimate for {year}',
@@ -254,8 +255,8 @@ export const ui = {
 	'table.about.sims': 'SIM cards in Belgium at the end of {year}',
 	'table.about.data': 'Mobile data in Belgium in {year}. Each block is a thousandth of it.',
 	'table.about.pages': 'Requests for web pages on Cloudflare’s network in {year}',
-	'table.about.files': 'Requests for files of any kind on Cloudflare’s network, July {year}',
-	'table.about.both': 'Requests on Cloudflare’s network in {year}',
+	'table.about.files': 'All web requests on Cloudflare’s network, estimate published in July {year}',
+	'table.about.both': 'Two Cloudflare reports published in {year}',
 	'table.about.crawlers': 'Requests by AI crawlers on Cloudflare’s network, twelve months to July {year}',
 	'table.amount.people': '{amount} people',
 	'table.amount.connections': '{amount} connections',
@@ -275,7 +276,7 @@ export const ui = {
 	'users.search': 'Search',
 	'users.user-action': 'Answering a question',
 	'users.pages': 'Web pages',
-	'users.files': 'All files',
+	'users.files': 'All requests',
 	'figure.fiber': 'Length of fiber',
 	'views.cable': 'The cable',
 	'views.light': 'Light',

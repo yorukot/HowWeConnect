@@ -43,7 +43,7 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: '路程有多長', id: 'ocean-length' },
 			{
-				p: '我們讀過的公開文件中，沒有頭城與加州之間光纖的確切長度。文件描述了一條約 {oceanTrunk} 的主幹纜線，它終止於通往菲律賓的分支離開之處。一條約 {oceanBranch} 的分支通往台灣，它更早就離開主幹（[FCC](source:fcc-da-22-141)）。因此我們只能給出上下限。我們的示例是介於兩者之間的整數。'
+				p: '公開文件沒有列出頭城到加州的確切光纖長度。主幹長約 {oceanTrunk}，延伸到通往菲律賓的分支點。通往台灣的支線長約 {oceanBranch}，在到達該分支點之前就已分出（[FCC](source:fcc-da-22-141)）。因此我們只能推算長度範圍，畫面採用範圍內的一個整數作為示例。'
 			},
 			{
 				table: [
@@ -119,7 +119,7 @@ export const info4: readonly InfoSection[] = [
 				p: '光在玻璃中前進時會逐漸變弱。每隔 {oceanAmplifierFrom} 至 {oceanAmplifierTo} 公里，海床上的放大器會讓它重新變強（[ICPC, 2009](source:icpc-unep-2009-text)、[2021 年專利](source:hengtong-wo2021003805)）。畫面中的放大器經過簡化，並非某家製造商的產品。它長約 {oceanAmplifierLength}、粗 {oceanAmplifierWidth}，與一張 2009 年圖中的相同（[ICPC](source:icpc-unep-2009-fig25)）。它的形狀、顏色以及在海床上的位置，都是我們決定的。'
 			},
 			{
-				p: 'Pacific Light Cable Network 的執照載明，主幹纜線的每對光纖至少為 {oceanPairCapacity} Tbps（[FCC](source:fcc-da-22-141)）。2018 年，背後的公司規劃了 {oceanWavelengths} 個波長、每個 {oceanWavelengthRate} Gbps，得出同樣的數字（[Pacific Light Data Communication](source:pldc-landing-2018)）。'
+				p: '依 Pacific Light Cable Network 的執照，主幹每對光纖的設計容量至少為 {oceanPairCapacity} Tbps（[FCC](source:fcc-da-22-141)）。Pacific Light Data Communication 在 2018 年規劃使用 {oceanWavelengths} 個波長，每個波長傳輸 {oceanWavelengthRate} Gbps，換算結果相同（[Pacific Light Data Communication](source:pldc-landing-2018)）。'
 			},
 			{
 				p: '這是設計容量，也就是海纜建造時設定的能力，而不是實際通過的資料量；後者我們找不到公開的數字。主幹纜線有 {oceanPairsBuilt} 對光纖，執照允許其中 {oceanPairsAllowed} 對運作，其中一對通往台灣（[FCC](source:fcc-da-22-141)）。'
@@ -169,7 +169,7 @@ export const info4: readonly InfoSection[] = [
 			},
 			{ h: '它連接多少國家', id: 'ocean-countries' },
 			{
-				p: '截至 2026 年 12 月 16 日，2Africa 已在 {oceanCountries} 個國家登陸，這是我們的統計。擁有者 2025 年 11 月的地圖標出其中 {oceanCountriesOnMap} 個（[2Africa](source:2africa-site)），漏了 Vodafone 宣布已登陸的希臘（[Vodafone](source:land-gr)）。另有 {oceanCountriesPlanned} 國在規劃中：加彭、蘇丹與伊拉克。擁有者說的 {oceanCountriesStated} 國，指的是整個計畫（[Meta, 2025](source:meta-2025)）。'
+				p: '按本站的統計方式，截至 2026 年 12 月 16 日，2Africa 已在 {oceanCountries} 個國家登陸。2025 年 11 月的 [2Africa 地圖](source:2africa-site)標出其中 {oceanCountriesOnMap} 國，另加上 [Vodafone](source:land-gr) 已宣布登陸的希臘。地圖把加彭、蘇丹和伊拉克這 {oceanCountriesPlanned} 國列為規劃中，但 [Meta 的 2025 年公告](source:meta-2025)已將加彭列為西段登陸地，並稱整體計畫涵蓋 {oceanCountriesStated} 國。由於兩份資料對加彭的說法不同，本站依地圖分類。'
 			},
 			{
 				p: '無論有幾個登陸點，一個國家只算一次。只要有登陸的紀錄就算，即使該登陸點沒有在使用中。屬地另外列出。我們依照 ISO 3166-1 的清單。這是計數的規則，不是對主權的表態。'

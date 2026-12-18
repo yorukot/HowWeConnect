@@ -41,7 +41,9 @@ export function shapeCueParams(t: Translator, key: CueKey): { params: Params; co
 
 /** Values for the names in the pictures: the AS numbers of the networks that the scene names. */
 export const shapeNameParams = (_t: Translator): Params =>
-	Object.fromEntries(shape.named.map(({ id, asn }) => [`shapeAs${id[0]!.toUpperCase()}${id.slice(1)}`, as(asn)]));
+	Object.fromEntries(
+		shape.named.map(({ id, asn }) => [`shapeAs${id[0]!.toUpperCase()}${id.slice(1)}`, as(asn)])
+	);
 
 /**
  * Values for the notes: each number of `divide-shape.json` as `shape` and its name with a capital, such
@@ -60,5 +62,7 @@ export function shapeInfoParams(t: Translator): Params {
 		const name = `shape${id[0]!.toUpperCase()}${id.slice(1)}`;
 		params[name] = figure.unit === 'share' ? f.percent(figure.value, 1) : f.number(figure.value);
 	}
+	// The source splits peers seen in BGP from those found only via exchange route servers.
+	params.shapeLinksPeer = f.number(value('linksPeer') + value('linksExchange'));
 	return params;
 }

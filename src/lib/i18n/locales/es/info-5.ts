@@ -7,7 +7,7 @@ export const info5: readonly InfoSection[] = [
 		title: 'Más allá del alcance de los cables',
 		blocks: [
 			{
-				p: 'Esta parte visita cuatro lugares a los que no llega ningún cable: un avión, un barco, una cabaña en la montaña y una estación de investigación en la Antártida. Los cuatro son inventados. También lo son los satélites, las torres y las estaciones terrestres. No se alude a ninguna aerolínea, operador ni fabricante. Un nombre en estas notas solo indica de dónde procede un dato.'
+				p: 'Esta parte muestra cómo se conectan a internet un avión, un barco, una cabaña de montaña y una estación científica en la Antártida. Los cuatro escenarios son ficticios, al igual que los satélites, las torres y las estaciones terrestres. Solo mencionamos a empresas concretas cuando citamos sus datos.'
 			},
 			{
 				table: [
@@ -29,7 +29,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'El avión no es de ningún modelo existente. Mide {remoteAircraftLength} de largo, como los grandes aviones comerciales de dos motores. [Boeing](source:boeing-787-planning), [Airbus](source:airbus-a350-planning). Vuela a 35.000 pies, es decir, a {remoteAltitude}, en una ruta inventada de Taiwán a California.'
 			},
 			{
-				p: 'No todos los aviones tienen acceso a internet. Donde hay servicio, puede tener huecos en el trayecto. Una aerolínea menciona partes de Alaska, por ejemplo. [Delta](source:delta-wifi).'
+				p: 'No todos los aviones ofrecen acceso a internet. Incluso cuando lo hay, la conexión puede interrumpirse en algunos tramos, como ocurre en ciertas zonas de Alaska según [Delta](source:delta-wifi).'
 			},
 			{ h: 'Del dispositivo al techo', id: 'remote-onboard' },
 			{
@@ -47,7 +47,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'El orden sigue el diagrama de un fabricante. [Diagrama del sistema](source:viasat-gat-5520). Otros aviones reúnen algunas de estas unidades en una sola caja. [Ejemplo](source:kontron-4780). La ubicación del bastidor, el recorrido de los cables y el número de puntos de acceso son elección nuestra. No encontramos ninguna cifra publicada de puntos de acceso para un avión de este tamaño.'
 			},
 			{
-				p: 'Un teléfono a bordo no llega por sí solo a un satélite ni a una torre. En Estados Unidos, los teléfonos móviles no deben usar la red móvil en vuelo. [Norma federal](source:cfr-47-22-925).'
+				p: 'En este ejemplo, el teléfono se conecta a la red wifi de la cabina sin comunicarse directamente con torres ni satélites. En Estados Unidos, la [norma federal](source:cfr-47-22-925) restringe el uso de telefonía celular durante el vuelo.'
 			},
 			{ h: 'La antena bajo su cubierta', id: 'remote-radome' },
 			{
@@ -81,7 +81,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'En la imagen, la respuesta vuelve por el mismo camino. En la realidad no tiene por qué ser así.'
 			},
 			{
-				p: 'Un solo satélite bajo no podría hacer este trabajo en medio del océano. La estación terrestre está a unos {remoteGatewayDistance}. Un satélite a {remoteLowAltitude} puede enlazar dos lugares separados hasta {remoteLowBridge}, si tiene que estar al menos 25° sobre el horizonte de ambos. Es nuestro cálculo. Pero varios satélites bajos pueden pasarse una señal de uno a otro. Esto se ha medido en un vuelo sobre el Pacífico. [Estudio, 2025](source:asad-ullah-2025).'
+				p: 'En medio del océano, la estación terrestre de este ejemplo está a unos {remoteGatewayDistance}. Un satélite a {remoteLowAltitude} de altura solo podría enlazar dos puntos separados por un máximo de {remoteLowBridge} si desde ambos debe verse al menos 25° por encima del horizonte. Para cubrir distancias mayores se puede retransmitir la señal de un satélite de órbita baja a otro. Este tipo de enlace se ha medido en un vuelo sobre el Pacífico. [Estudio, 2025](source:asad-ullah-2025).'
 			},
 			{ h: 'Dos órbitas', id: 'remote-distance' },
 			{
@@ -156,7 +156,7 @@ export const info5: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Las torres tenían el camino más corto de los tres y aun así las descargas más lentas. Distancia corta y velocidad alta son dos cosas distintas.'
+				p: 'La ruta por las torres era la más corta de las tres y, aun así, registró las descargas más lentas. La distancia por sí sola no determina la velocidad de descarga.'
 			},
 			{
 				p: 'Las cifras anunciadas son mayores. Una aerolínea promete hasta {remoteClaim} Mbps. [Qatar Airways](source:qatar-press-2026-08). Un operador indica de {remoteAntennaFrom} a {remoteAntennaTo} Mbps por antena, según cita un estudio. [Estudio, 2025](source:asad-ullah-2025). No encontramos ninguna medición independiente para un avión entero.'
@@ -172,7 +172,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'La forma no dice qué satélites usa una antena. Algunas planas sí tienen piezas móviles, y una de ellas se ofrece para satélites altos y bajos. [Ejemplo](source:thinkom-ka2517). Una antena más nueva no siempre es una conexión más rápida.'
 			},
 			{
-				p: 'El equipo es solo una de las causas de una diferencia. La ruta, la capacidad de la red y el plan también cuentan. Una aerolínea lista cinco tipos de avión con dos servicios distintos. [Delta](source:delta-wifi). No encontramos cifras de cuántos aviones llevan cada antena.'
+				p: 'Además del equipo, influyen la ruta, la capacidad de la red y el plan contratado. [Delta](source:delta-wifi) ofrece dos servicios diferentes en cinco tipos de avión. No encontramos cifras sobre cuántos aviones llevan cada tipo de antena.'
 			},
 			{ h: 'Un barco en mar abierto', id: 'remote-adrift' },
 			{
@@ -215,7 +215,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'Visto desde aquí, un satélite geoestacionario está como mucho a {remoteStationSky}° sobre el horizonte. Más allá de unos {remoteHighLimit}° sur no se ve ninguno. [Estudio, 1994](source:soler-eisemann-1994). Los satélites bajos en órbitas inclinadas {remoteLowTilt}° nunca superan el horizonte al sur de unos {remoteTiltLimit}°. Por eso la estación de la imagen usa satélites que pasan cerca de los polos. Uno de ellos no puede ver otro continente al mismo tiempo. Pasa la señal a un segundo satélite.'
 			},
 			{
-				p: 'Aun así, la conexión de nuestro modelo tiene huecos durante el día. Vienen de nuestra ilustración y no dicen nada de un sistema real. No afirmamos que los satélites bajos cubran toda la Antártida todo el tiempo.'
+				p: 'En la simulación hay interrupciones a lo largo del día. Son propias del ejemplo y no describen el rendimiento de una red real. La cobertura de los satélites de órbita baja en la Antártida puede variar según el lugar y la hora.'
 			},
 			{ h: 'Los cuatro juntos', id: 'remote-together' },
 			{
@@ -232,7 +232,7 @@ export const info5: readonly InfoSection[] = [
 				p: 'Aquí el tiempo pasa {remoteLapse} veces más rápido. Un satélite geoestacionario también se mueve, pero junto con la Tierra.'
 			},
 			{
-				p: 'Por favor, no cuentes los satélites de la imagen. Su número es nuestro y no describe ningún sistema real. No responde a la pregunta del final.'
+				p: 'La cantidad de satélites que aparece en la imagen es ilustrativa. No indica cuántos necesita una red real para mantener una conexión.'
 			}
 		]
 	}

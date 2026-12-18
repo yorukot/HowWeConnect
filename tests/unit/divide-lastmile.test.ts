@@ -72,7 +72,7 @@ describe('Scene 06, the last mile', () => {
 		expect(beyond).toContain(f.large(fig.beyond.value, 3));
 		expect(beyond).toContain(f.percent(fig.beyond.share));
 		expect(beyond).toContain(f.percent(fig.beyondAfrica.share));
-		expect(said('lastmile.within-count')).toBe('At least 1.7 billion people.');
+		expect(said('lastmile.within-count')).toBe('At least 1.67 billion people.');
 		expect(said('lastmile.phone')).toContain(f.percent(fig.handsetPoorest.value));
 		for (const s of LAST_MILE)
 			for (const cue of s.cues) expect(said(cue.id), cue.id).not.toMatch(/[{}]|undefined|NaN/);
@@ -108,7 +108,7 @@ describe('Scene 06, the last mile', () => {
 		}
 		const params = infoParams(english);
 		expect(params.lastmileBeyond).toBe('282 million');
-		expect(params.lastmileWithin).toBe('1.7 billion');
+		expect(params.lastmileWithin).toBe('1.67 billion');
 		expect(params.lastmileGsma).toBe('3.1 billion');
 	});
 	it('describes every step for those who cannot see it', () => {

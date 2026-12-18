@@ -12,18 +12,18 @@ export const ui: Catalog['ui'] = {
 	'addresses.figure.registry-apnic': 'APNIC，亞太地區',
 	'addresses.figure.registry-lacnic': 'LACNIC，拉丁美洲與加勒比海',
 	'addresses.figure.registry-afrinic': 'AFRINIC，非洲',
-	'addresses.figure.us': '註冊給美國的持有者',
+	'addresses.figure.us': '登記在美國持有者名下的位址',
 	'addresses.figure.us-share': '占所有已註冊位址的比例',
 	'addresses.figure.dod': '美國國防部，多筆註冊紀錄',
-	'addresses.figure.apple': 'Apple Inc.，其全部紀錄',
+	'addresses.figure.apple': 'Apple Inc. 名下所有位址',
 	'addresses.figure.vn': '越南，所有持有者',
 	'addresses.figure.four': '巴基斯坦、奈及利亞、孟加拉與衣索比亞，所有持有者',
-	'addresses.figure.amazon': 'Amazon，至少（兩筆持有者紀錄）',
+	'addresses.figure.amazon': 'Amazon 持有量下限（兩筆持有者紀錄）',
 	'addresses.figure.gb': '英國，所有持有者',
 	'addresses.figure.free': '註冊機構仍未分配的位址',
-	'addresses.figure.private': '私有位址，在每個網路中重複使用',
+	'addresses.figure.private': '不同網路可重複使用的私有位址',
 	'addresses.figure.spaces': '方格中完整的 IPv4 空間數',
-	'addresses.figure.v6-world': '世界：能使用 IPv6 的網際網路使用者',
+	'addresses.figure.v6-world': '全球上網人口中能使用 IPv6 的比例',
 	// Names in the picture.
 	'networks.addresses-first': '0.0.0.0',
 	'networks.addresses-last': '255.255.255.255',
@@ -71,44 +71,44 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'addresses.need': '網路需要位址才能找到彼此。網路上的每個裝置都有一個。',
+	'addresses.need': '資料在網路上傳送時，靠 IP 位址標明要送到哪裡。',
 	'addresses.count': '[[{addrTotal}]]',
 	'addresses.exist': '這就是 IPv4 位址的總數。',
 	'addresses.curve':
-		'這裡是全部 {addrPower32} 個位址，排在一條在方格中來回折疊的線上。相鄰的位址靠在一起，所以每個 {addrBlock} 個位址的區塊都是一個正方形。',
-	'addresses.public': '而且並非全部都能公開使用。',
-	'addresses.reserved': '有 {addrNotPublicShare} 被保留下來：供私有網路、群播、電腦連到自己，以及留給未來。',
+		'把全部 {addrPower32} 個位址沿著曲線依序排進方格。相鄰的位址緊靠在一起，每個含 {addrBlock} 個位址的 /8 區塊剛好排成一個正方形。',
+	'addresses.public': '這些位址，只有一部分能在公開網路上使用。',
+	'addresses.reserved':
+		'其中 {addrNotPublicShare} 另有用途，例如私有網路、群播和本機測試，也有些留待未來使用。',
 	'addresses.history':
-		'從 {addrHistoryFirst} 到 {addrHistoryLast}，IANA 以 {addrBlock} 個位址為一個區塊分配這個空間：起初分給個別組織，之後分給五個區域註冊機構。',
-	'addresses.registries': '今天，各註冊機構為所在區域持有這些位址，並註冊給當地的網路。已註冊不代表已使用。',
+		'{addrHistoryFirst}到{addrHistoryLast}，IANA 每次以 {addrBlock} 個位址為一個區塊，早期分給個別組織，後來改由五個區域註冊機構接手。',
+	'addresses.registries': '如今，各區域註冊機構負責管理位址，並為當地網路辦理登記。登記後未必會立即使用。',
 	'addresses.uneven': '這些位址的分配並不平均。',
 	'addresses.us':
-		'美國的持有者擁有所有已註冊位址的 {addrUsShare}：當地每人 {addrUsPerPerson} 個，而全世界每人 {addrWorldPerPerson} 個。',
-	'addresses.dod': '光是美國國防部，在多筆註冊紀錄中就持有 {addrDod} 個。只有美國與中國比它多。',
+		'美國持有者名下的位址占全球已註冊位址的 {addrUsShare}。按人口計算，美國平均每人有 {addrUsPerPerson} 個，全球平均為 {addrWorldPerPerson} 個。',
+	'addresses.dod': '光是美國國防部，名下的位址就有 {addrDod} 個。放進各國排名，只有美國和中國比它多。',
 	'addresses.question': '一家公司持有的 IPv4 位址，能比整個國家還多嗎？',
 	'addresses.apple':
-		'Apple 的一個區塊 {addrAppleBlock}，位址數略多於越南所有持有者的總和，而越南有 {addrVnPeople}人。',
+		'越南有 {addrVnPeople}人。光是 Apple 名下的 {addrAppleBlock} 這一個區塊，位址就比全越南登記的還多。',
 	'addresses.four':
-		'它也多於巴基斯坦、奈及利亞、孟加拉與衣索比亞所有註冊位址的總和，這四國共有 {addrFourPeople}人。',
-	'addresses.amazon': 'Amazon 至少持有 {addrAmazonLarge}個：比英國所有組織加起來還多。',
-	'addresses.out': '可用的位址用完時，會發生什麼事？',
+		'這個區塊的位址也比巴基斯坦、奈及利亞、孟加拉和衣索比亞四國的總和還多。這四國共有 {addrFourPeople}人。',
+	'addresses.amazon': 'Amazon 至少持有 {addrAmazonLarge}個位址，比全英國登記的還多。',
+	'addresses.out': '剩下的 IPv4 位址不夠分，怎麼辦？',
 	'addresses.pools':
-		'IANA 在 {addrOutIana} 分配出最後的區塊。之後各註冊機構自 {addrOutFirst} 起限量分配；最後一個註冊機構在 {addrOutLast} 保留了它的最後一個區塊。',
-	'addresses.sharing': '網路之所以還能運作，是因為位址被共用。',
-	'addresses.nat':
-		'在家中，裝置使用像這樣的私有位址，每個家庭都重複使用它們。路由器讓它們全都透過一個公開位址連上網際網路。',
-	'addresses.v6': 'IPv6 給了我們 {addrV6Bits} 位元。',
-	'addresses.v6-96': '這整個方格，也就是全部的 IPv4，只有 IPv6 一個小區塊 {addrP96} 那麼大。',
-	'addresses.v6-80': '一個 {addrP80} 可以容納 {addrV80Spaces} 個這樣的方格。',
+		'IANA 在 {addrOutIana}分出最後一批區塊。各區域註冊機構從 {addrOutFirst}起陸續限量分配，到了 {addrOutLast}，LACNIC 也保留了最後一個區塊。',
+	'addresses.sharing': '一種辦法是共用位址。',
+	'addresses.nat': '不同家庭可以重複使用相同的私有位址。透過路由器，家裡多台裝置就能共用一個公開位址上網。',
+	'addresses.v6': '另一種辦法是改用 IPv6，把位址長度增加到 {addrV6Bits} 位元。',
+	'addresses.v6-96': '整張方格圖上所有的 IPv4 位址，數量只相當於 IPv6 的一個 {addrP96} 區塊。',
+	'addresses.v6-80': '一個 {addrP80} 區塊就裝得下 {addrV80Spaces} 張這樣的方格圖。',
 	'addresses.v6-64':
-		'{addrP64} 是單一網路通常分到的區塊，它有 {addrV64Power} 個位址：是全部 IPv4 的 {addrV64Spaces} 倍。',
-	'addresses.v6-all': '全部的 IPv6：{addrV6Power}，也就是 {addrV6Total} 個位址。',
-	'addresses.v6-handed': '到目前為止，各註冊機構已分配出其中的 {addrV6Handed}。',
-	'addresses.v6-imagine': '這種差距很難想像。',
-	'addresses.transition': '轉換仍在進行中。',
+		'單一子網路常用的 {addrP64} 區塊，包含 {addrV64Power} 個位址，是全部 IPv4 位址的 {addrV64Spaces} 倍。',
+	'addresses.v6-all': 'IPv6 一共有 {addrV6Power} 個位址，寫成十進位就是 {addrV6Total}。',
+	'addresses.v6-handed': '到目前為止，各註冊機構只分配了其中的 {addrV6Handed}。',
+	'addresses.v6-imagine': '兩者的差距大得很難想像。',
+	'addresses.transition': '從 IPv4 到 IPv6 的轉換仍在進行。',
 	'addresses.capable':
-		'在截至 {addrV6End} 的 {addrV6Days} 天內，APNIC Labs 測量的網際網路使用者中，有 {addrV6World} 能使用 IPv6。',
-	'addresses.nobody': '而位址無論有多少，都不會讓任何人上網。'
+		'截至 {addrV6End}的 {addrV6Days} 天裡，APNIC Labs 測試的上網人口中，有 {addrV6World} 能使用 IPv6。',
+	'addresses.nobody': '但光有位址，還不能讓人上網。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -120,7 +120,7 @@ export const scenes: Catalog['narrative']['scenes'] = {
 	uneven:
 		'所有註冊給美國持有者的位址以藍色凸顯，占方格的一大部分。在其中，美國國防部的整個區塊與許多較小的部分變成深色。',
 	holders:
-		'Apple 的單一區塊以一個正方形凸顯出來。越南許多小區塊亮起，散布在方格各處，並在 Apple 的區塊旁聚集成一個位址數相同的正方形，幾乎一樣大。接著巴基斯坦、奈及利亞、孟加拉與衣索比亞合在一起也是如此：一個較小的正方形。然後是 Amazon 的區塊，旁邊是英國的區塊。',
+		'圖中標出 Apple 名下的一個大型位址區塊。散布各處的越南位址區塊依序亮起，再按位址總數排成一個正方形，面積比 Apple 的單一區塊略小。接著畫面把巴基斯坦、奈及利亞、孟加拉和衣索比亞的位址合在一起，排成更小的正方形，最後並列 Amazon 和英國的位址區塊。',
 	exhaustion:
 		'IANA 分配出的最後五個區塊被框起來，每個註冊機構一個，並標出各自開始限量分配、或分配出最後位址的年份。仍未分配的少數位址亮起。接著私有範圍亮起，鏡頭放大到其中之一，一直到一個家用網路的單一位址：一台路由器與三個裝置。',
 	ipv6: '所有 IPv4 位址的方格縮小到一個更大方格的角落，那是 IPv6 的一個區塊，接著又縮進越來越大的方格，直到抵達整個 IPv6，一個 IPv4 空間已經小到完全看不見。',
@@ -180,7 +180,7 @@ export const info: readonly InfoSection[] = [
 				p: 'IANA 以每個 {addrBlock} 個位址的 /8 區塊分配這個空間。它的表格為每個區塊標註從 {addrHistoryFirst} 到 {addrHistoryLast} 的日期。有 {addrLegacy} 個區塊在區域註冊機構成立之前，就分給個別組織或為它們而分配；如今大多由某個註冊機構管理。{addrToRegistries} 個區塊分給五個註冊機構。{addrReservedBlocks} 個保留（[IANA IPv4 位址空間](source:iana-ipv4-address-space)）。'
 			},
 			{
-				p: '歷史畫面使用 IANA 的日期。對最古老的區塊而言，IANA 表格中的日期可能晚於該區塊首次使用的時間。註冊機構自己紀錄中的日期也不是乾淨的歷史：轉移之後，它們可能是轉移的日期。'
+				p: '歷史畫面採用 IANA 記載的日期。部分早期區塊在登記前就已經有人使用。註冊機構的紀錄也未必保留原始日期，因為區塊轉手後，日期可能更新為移轉日。'
 			},
 			{
 				p: '各註冊機構今天（{addrDate}）持有的位址，依它們公布的檔案計算。已註冊是指已配置或指派給持有者（[ARIN](source:arin-delegated-extended-2026-12-16)、[RIPE NCC](source:ripencc-delegated-extended-2026-12-16)、[APNIC](source:apnic-delegated-extended-2026-12-16)、[LACNIC](source:lacnic-delegated-extended-2026-12-16)、[AFRINIC](source:afrinic-delegated-extended-2026-12-16)）。'
@@ -243,10 +243,10 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: '越南的區塊，以及之後四個經濟體的區塊，散布在方格各處；畫面也把它們聚集成一個位址數相同的正方形，放在 Apple 的區塊旁。它的大小是真實的；它的位置沒有意義。'
+				p: '越南和接下來四個經濟體的位址區塊散布在圖上各處。為了方便比較，畫面把各區塊合併成正方形，移到 Apple 的單一區塊旁邊。正方形面積代表實際位址數量，移動後的位置只為方便閱讀。'
 			},
 			{
-				p: 'Apple 領先越南的差距很小，只有 {addrAppleMore} 個位址，而且是就 {addrDate} 的檔案而言。Amazon 的數值是下限：Amazon 的其他紀錄，包括在其他註冊機構的紀錄，都沒有計入。Amazon 的位址服務許多國家的客戶。'
+				p: '畫面只比較 Apple 持有的一個 /8 區塊，表格則加計名下其他小區塊。依 {addrDate}的登記資料，Apple 持有的全部位址比越南多 {addrAppleMore} 個。Amazon 的數字是下限，尚有其他紀錄未計入，包括在其他註冊機構登記的位址。這些位址服務的客戶遍及多國。'
 			},
 			{
 				p: '一些著名的早期區塊已經易手。General Electric 的 3.0.0.0/8 區塊如今屬於 Amazon，MIT、DuPont、Merck 與美國郵政署的區塊也有一大部分屬於 Amazon。我們只列出註冊機構今天所列的持有者（[轉移紀錄](source:rir-transfer-logs-2026-12-17)）。'
@@ -279,7 +279,7 @@ export const info: readonly InfoSection[] = [
 				p: '來源：[APNIC](source:apnic-2011-final-8)、[RIPE NCC 2012](source:ripencc-2012-last-8)、[LACNIC 2014](source:lacnic-2014-last-10)、[ARIN](source:arin-2015-free-pool-zero)、[AFRINIC](source:afrinic-ipv4-exhaustion-page)、[RIPE NCC 2019](source:ripencc-2019-run-out)、[LACNIC 2020](source:lacnic-2020-last-block)。限量分配不代表歸零：{addrDate}，各註冊機構仍列出 {addrFree} 個未分配的位址，占全部的 {addrFreeShare}。如今位址主要透過持有者之間的轉移流動（[Geoff Huston，2026](source:huston-ip-addresses-2025)）。'
 			},
 			{
-				p: '許多裝置透過網路位址轉換（NAT）共用一個公開位址。私有範圍（{addrPrivate} 個位址）在每個家庭與辦公室中重複使用；共用範圍 {addrSharedPrefix} 則在業者的網路內部重複使用。畫面中的家用網路 {addrHomeNetwork}，連同它的路由器與三個裝置，都是虛構的。'
+				p: '透過網路位址轉換（NAT），多台裝置可以共用一個公開位址。不同家庭或辦公室可以重複使用同一批私有位址（共 {addrPrivate} 個）。網路業者也能在內部重複使用 {addrSharedPrefix} 這段共用位址。圖中的家用網路 {addrHomeNetwork}、路由器和三台裝置都是示例。'
 			},
 			{
 				sources: [

@@ -10,11 +10,11 @@ export const ui: Catalog['ui'] = {
 	// Rows of the tables in the notes. The fixed rows are table cells (no 。), also quoted in parentheses.
 	'cost.offer': '{days}で{gb}、{price}（{usd}）。',
 	'cost.offer-daily': '{days}にわたり1日{gb}、ほかに1回のみ{once}、{price}（{usd}）。',
-	'cost.offer-next': '予算を超える最安：{offer}',
+	'cost.offer-next': '予算を超える最も安いプランは{offer}',
 	// Two sentences in one cell of the table; each ends with 。, so no space between them.
 	'cost.cell': '{first}{second}',
 	// A row where the budget buys nothing; {offer} is a whole sentence as above.
-	'cost.offer-none': '{budget}：該当なし。予算を超える最安：{offer}',
+	'cost.offer-none': '{budget}で利用できるプランはありません。最安プランは{offer}',
 	'cost.fixed-free': '月額{price}、{speed}、工事費なし。',
 	'cost.fixed-install': '月額{price}、{speed}、工事費は月額の{install}。',
 	'cost.work-row': '{gb}で{price}、時給{wage}（{year}年）：{time}。',
@@ -36,11 +36,11 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'cost.basket': '月{gb}以上の基本プランは、1人あたりの月間所得の何％でしょう。',
-	'cost.twenty': '中央値で比べると、低所得の国・地域では高所得の約{ratio}倍です。',
-	'cost.work': '現地の時給の中央値で、1か月分の通信料を払うには何時間働く必要があるでしょう。',
+	'cost.basket': '月{gb}以上の基本プランの料金は、1人あたりの月間所得の何％にあたるでしょうか。',
+	'cost.twenty': '所得に占める割合の中央値は、低所得の国・地域では高所得の国・地域の約{ratio}倍です。',
+	'cost.work': '月々の通信料を払うには、現地の時給の中央値で何時間働く必要があるでしょうか。',
 	'cost.employee': '{shortPlace}では約{short}、{longPlace}では約{long}です。',
-	'cost.close': 'ネットワークがその場所に届いていても、そこに暮らす人には手が届かないことがあります。'
+	'cost.close': '回線が通っていても、料金が高くて利用できない人もいます。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -142,7 +142,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'ITUは中央値を小数第1位に丸めている。低所得の中央値は高所得の中央値の{costRatio}倍だが、丸める前の値では{costRatioMin}倍から{costRatioMax}倍のどれでもありうる。そのため、シーンは「約」と言っている。バスケットのプランは、データ量、速度、カバー範囲が異なる。同じ基本的なプランでも、同じインターネットではない。'
+				p: 'ITUは中央値を小数第1位までに丸めている。公表値では低所得グループの負担率は高所得グループの{costRatio}倍だが、丸める前の値で比べると{costRatioMin}倍から{costRatioMax}倍までの幅があり得る。このため、ツアーでは「約」を付けている。また、同じ基準を満たす基本プランでも、使えるデータ量や速度、サービスの提供範囲は国によって異なる。'
 			},
 			{
 				p: 'この線は目標であり、測定値ではない。入門レベルのブロードバンドを、1か月の所得の{costTarget}未満で、という目標である（[ブロードバンド委員会](source:broadband-commission-target-2)）。{costIncomeYear}年には、モバイルデータでは{costOf}の国・地域のうち{costMeets}がこれを満たし、自宅の回線では{costOfFixed}のうち{costMeetsFixed}である。自宅の回線の中央値は、さらに高い：'

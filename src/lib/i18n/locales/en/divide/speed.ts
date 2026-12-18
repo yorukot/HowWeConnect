@@ -11,7 +11,8 @@ export const ui = {
 	'atlas.speed.mobile.upload': 'Average upload speed, tests over mobile networks',
 	'atlas.speed.fixed.latency': 'Latency without load, tests over Wi-Fi or Ethernet',
 	'atlas.speed.mobile.latency': 'Latency without load, tests over mobile networks',
-	'atlas.speed.note': 'Speed tests that people chose to run on a phone or tablet. Not every home. Source: Speedtest® by Ookla®.',
+	'atlas.speed.note':
+		'Speed tests that people chose to run on a phone or tablet. Not every home. Source: Speedtest® by Ookla®.',
 	'unit.milliseconds': '{value} ms',
 	'speed.figure.median': 'Half of the countries average more than',
 	'speed.figure.median.note': 'Median of the country averages; each country counts once.',
@@ -50,19 +51,22 @@ export const cues = {
 	'speed.question': 'How fast is the Internet where you live?',
 	'speed.fixed':
 		'Each country takes the color of its average download speed in speed tests over Wi-Fi or Ethernet, from July to September {year}.',
-	'speed.tests': 'These are tests that people chose to run on a phone or tablet: not the speed of every home.',
+	'speed.tests': 'The results come from people who chose to run a test on a phone or tablet.',
 	'speed.half': 'Half of the {count} countries with enough tests average more than {median}.',
 	'speed.mobile': 'And what happens when you switch to mobile data?',
 	'speed.faster':
 		'In {count} of {of} countries, tests over mobile networks were faster on average than tests over Wi-Fi or Ethernet.',
-	'speed.upload': 'Sending is slower than receiving: in the middle country, the average upload is {share} of the download.',
+	'speed.upload':
+		'Uploads are usually slower. On Wi-Fi or Ethernet, the median upload-to-download ratio across countries is {share}.',
 	'speed.latency':
-		'And fast is not the same as near. Latency, the wait for an answer from the test server, has a map of its own.',
+		'How long does a signal take to reach the test server and come back? That round-trip time is latency.',
 	'speed.game': 'How long would it take to download a {size} game?',
-	'speed.same': 'The same file in five countries, each at the average speed of its tests. The clock starts for all at once.',
+	'speed.same':
+		'Let’s start five downloads together, each at the average speed measured in a different country.',
 	'speed.first': 'The first file is complete after {time}. The others are still downloading.',
 	'speed.last': 'At the slowest of the five averages, the file takes {time}.',
-	'speed.ideal': 'These times are idealized: a real download meets overhead, busy servers and Wi-Fi, and takes longer.',
+	'speed.ideal':
+		'Your download may be faster or slower depending on your connection, the server and network congestion.',
 	'speed.pay': 'Now imagine paying for that data.'
 } as const;
 
@@ -87,7 +91,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'What was measured', id: 'divide-speed-statistic' },
 			{
-				p: 'People ran the Speedtest app on a phone or tablet, with its location on: {speedTestsFixed} tests over Wi-Fi or Ethernet and {speedTestsMobile} over mobile networks in the quarter. Ookla publishes them as tiles of about {speedTile}, each with the mean of its tests and their number. We joined the tiles to countries and took the mean of all the tests of a country. [Ookla, description of the tiles](source:ookla-open-data-readme).'
+				p: 'People ran the Speedtest app on a phone or tablet, with its location on: {speedTestsFixed} tests over Wi-Fi or Ethernet and {speedTestsMobile} over mobile networks in the quarter. Ookla groups results into map tiles about {speedTile} across at the equator. Each tile includes a test count and average results. We use these counts to calculate the national mean download and upload speeds. [Ookla, description of the tiles](source:ookla-open-data-readme).'
 			},
 			{
 				p: '“Fixed” here means a test from a phone or tablet over Wi-Fi or Ethernet. A phone on the Wi-Fi of a 4G or 5G router counts as fixed, too. It is not the speed of a cable to every home: Wi-Fi, the device and the server can all hold a test back, and the speed that people pay for is another number.'
@@ -107,7 +111,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Upload and latency', id: 'divide-speed-upload' },
 			{
-				p: 'In the median country, tests over Wi-Fi or Ethernet upload at {speedUploadShareFixed} of their download speed, and tests over mobile networks at {speedUploadShareMobile}. In Germany the average test downloads at {speedFixedDEU} and uploads at {speedUploadDEU}.'
+				p: 'For each country, we divide average upload speed by average download speed. Across countries, the median ratio is {speedUploadShareFixed} for Wi-Fi or Ethernet and {speedUploadShareMobile} for mobile networks. In Germany the average test downloads at {speedFixedDEU} and uploads at {speedUploadDEU}.'
 			},
 			{
 				p: 'Latency is the time to the test server and back while nothing else is sent, as Ookla measures it; it is not the time to reach any website. For latency we take the median of the tile means, weighted by their tests, because a few very slow tests pull its mean up. Its map has its own colors, darker for a longer wait, doubling at {speedLatencyStops} ms. Tests in Japan average {speedFixedJPN}, with a latency of {speedLatencyJPN}; tests in Taiwan {speedFixedTWN}, with {speedLatencyTWN}.'
@@ -129,7 +133,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'This is an idealized model. It leaves out the overhead of the protocols, slow servers, Wi-Fi, congestion and everything else that slows a real download, and a speed test is not a game store. The times say how long the file would take at the average speed measured in a country, not how long a download takes there. Within a country the results of the tests differ widely.'
+				p: 'The model assumes a constant download speed equal to the national test average. Individual connections vary widely. Your connection, the server and network congestion can all affect the time a real download takes.'
 			},
 			{ h: 'Compared with M-Lab', id: 'divide-speed-mlab' },
 			{

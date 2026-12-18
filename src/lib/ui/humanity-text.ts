@@ -12,6 +12,8 @@ const { figures: fig, regions, timeline, history, points } = people;
 
 /** A count of people in words with a sensible number of digits, such as "6.3 billion". */
 const large = (t: Translator, value: number, digits: number) => t.format.large(value, digits);
+/** Round the lower bound down to whole tens of millions in both the tour and its notes. */
+const withinReach = (t: Translator) => large(t, Math.floor(fig.withinReach.value / 1e7) * 1e7, 3);
 /** Shares below one percent need two decimals to say anything. */
 const share = (t: Translator, value: number) =>
 	t.format.percent(value, value < 0.01 ? 2 : value < 0.1 ? 1 : 0);
@@ -41,7 +43,7 @@ export function humanityCueParams(t: Translator, key: CueKey): { params: Params;
 				}
 			};
 		case 'lastmile.within-count':
-			return { params: { count: large(t, fig.withinReach.value, 2) } };
+			return { params: { count: withinReach(t) } };
 		case 'lastmile.phone':
 			return { params: { share: f.percent(fig.handsetPoorest.value) } };
 		default:
@@ -102,7 +104,7 @@ export function humanityInfoParams(t: Translator): Params {
 		lastmileNear: f.unit(timeline.nearKm, 'kilometer'),
 		lastmilePointsBeyond: large(t, shown().beyondPeople, 3),
 		lastmileCoveredRural: f.percent(fig.coveredRural.value, 1),
-		lastmileWithin: large(t, fig.withinReach.value, 2),
+		lastmileWithin: withinReach(t),
 		// A lower bound is never rounded up: 85.7 percent is "more than 8 in 10".
 		lastmileWithinTenths: f.number(Math.floor(fig.withinReach.share * 10)),
 		lastmileGsma: large(t, fig.gsmaUsageGap.value, 2),

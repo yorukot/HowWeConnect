@@ -118,7 +118,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Speed', id: 'divide-atlas-speed' },
 			{
-				p: 'The six maps of speed are those of the tour: means of the speed tests that people ran with the Speedtest app in the third quarter of 2026, from [Ookla’s open data](source:ookla-open-data-2026q3-fixed). Countries with too few tests are dotted. The release does not cover Cuba, North Korea, Iran, Russia, Belarus and Syria. The notes on “How fast the Internet is” say how the values were made. The data are under the license CC BY-NC-SA 4.0:'
+				p: 'The six maps use [Ookla’s open data](source:ookla-open-data-2026q3-fixed) from the third quarter of 2026. Download and upload speeds are averages across tests. For latency we take the median of the map tiles’ averages, weighted by the number of tests in each tile. Countries with too few tests are dotted. The release does not cover Cuba, North Korea, Iran, Russia, Belarus and Syria. The notes on “How fast the Internet is” say how the values were made. The data are under the license CC BY-NC-SA 4.0:'
 			},
 			{ p: '{speedAttribution}' },
 			{ h: 'Addresses', id: 'divide-atlas-addresses' },

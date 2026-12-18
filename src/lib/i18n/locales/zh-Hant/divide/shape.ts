@@ -2,10 +2,10 @@
 import type { Catalog, InfoSection } from '../../../types';
 
 export const ui: Catalog['ui'] = {
-	'shape.figure.neighbors': '與 Google 主要網路相連的網路',
-	'shape.figure.neighbors.note': '直接相連，見於公開路由資料（CAIDA）',
-	'shape.figure.networks': '畫出的網路',
-	'shape.figure.networks.note': '在公開路由資料所見的全部網路之中（CAIDA）',
+	'shape.figure.neighbors': '與 Google 主網路直接相連的網路',
+	'shape.figure.neighbors.note': '依 CAIDA 整理的公開路由資料統計',
+	'shape.figure.networks': '已顯示的網路',
+	'shape.figure.networks.note': '占 CAIDA 公開路由資料中的網路總數',
 	'networks.shape-domain': 'google.com',
 	'networks.shape-google': 'Google · {shapeAsGoogle}',
 	'networks.shape-google-graph': 'Google · {shapeAsGoogle}',
@@ -19,7 +19,7 @@ export const ui: Catalog['ui'] = {
 	'networks.shape-microsoft': 'Microsoft · {shapeAsMicrosoft}',
 	'networks.shape-meta': 'Meta · {shapeAsMeta}',
 	'explore.networks': '網路連結圖',
-	'views.topology': '網路與彼此的連結',
+	'views.topology': '網路互連方式',
 	'view.network-map': '所有網路',
 	'view.network-map.about':
 		'每個點代表公開路由資料中的一個自治系統（AS），也就是能自行決定資料路徑的網路。彼此相連的網路會畫得比較近，圖上的距離不代表實際里程或延遲。選擇一個網路即可查看它的連結。',
@@ -58,26 +58,27 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'shape.website': '以打開 google.com 為例。你的請求先進入電信商的網路。',
-	'shape.network': 'Google 也有自己的網路，主要的網路編號是 {as}。',
-	'shape.as': '能自己決定資料走哪條路的網路，叫做「自治系統」。',
+	'shape.website': '以開啟 google.com 為例，你的請求會先進入電信商的網路。',
+	'shape.network': 'Google 也有自己的網路，主網路的編號是 {as}。',
+	'shape.as': '能自行決定資料傳送路徑的網路，叫做「自治系統」。',
 	'shape.many': '網際網路上，約有 {count} 個自治系統互相交換路由資訊。',
-	'shape.link': '一條連結：兩個網路直接交換路由。',
-	'shape.anchor': '每個網路都位於它註冊的國家，而不是設備所在的地方。',
-	'shape.neighbors': { other: '在公開的路由資料中，有 {count} 個網路與它直接相連。' },
-	'shape.not-cable': '連結表示兩個網路交換路由。它不是纜線，也無法說明流量有多少。',
-	'shape.two': 'Cloudflare、Amazon、Microsoft 與 Meta 不在其中。它們各相隔兩條連結，這裡經由 Lumen。',
-	'shape.unseen': '公開收集器看不到的連結都缺漏了。沒有觀測到，不代表沒有相連。',
-	'shape.ring': '這些網路又各自連到其他網路。兩條連結之內共有 {count} 個網路，占全部的 {share}。',
-	'shape.all': '{month}，公開路由資料中總共看到 {count} 個網路。',
+	'shape.link': '圖中一條線，代表兩個網路直接交換路由資訊。',
+	'shape.anchor': '圖上的位置依網路註冊地標示，實際設備可能設在其他地方。',
+	'shape.neighbors': { other: '公開路由資料顯示，有 {count} 個網路直接連到 Google 的主網路。' },
+	'shape.not-cable': '線條只表示網路之間的連結，看不出實際纜線的位置或流量大小。',
+	'shape.two':
+		'圖中看不到 Google 直連 Cloudflare、Amazon、Microsoft 或 Meta。經過 Lumen 中轉，走兩段就能到達。',
+	'shape.unseen': '有些連線不會出現在公開路由資料中。圖上沒畫線，兩個網路仍可能直接相連。',
+	'shape.ring': '從 Google 出發，最多走兩段，連 Google 本身在內共有 {count} 個網路，占總數的 {share}。',
+	'shape.all': '{month}的公開路由資料共記錄了 {count} 個網路。',
 	'shape.registered': {
-		other: '每一塊是註冊在同一個國家的網路。這裡有 {count} 個網路沒有國家。'
+		other: '同一區的網路註冊在同一國家。另有 {count} 個網路無法在地圖上標出註冊地。'
 	},
-	'shape.question': '如果沒有地理，網際網路會是什麼樣子？',
-	'shape.answer': '網際網路是由網路組成的網路。',
-	'shape.layout': '現在只有連結決定網路的位置：相連的網路畫得彼此靠近。距離既不是公里，也不是延遲。',
+	'shape.question': '拿掉地圖，只看網路之間的連結，會是什麼樣子？',
+	'shape.answer': '一個個獨立的網路彼此相連，就形成了網際網路。',
+	'shape.layout': '相連的網路畫得比較近。圖上的距離和實際里程、延遲無關。',
 	'shape.google':
-		'Google 的網路位於稠密的中央，是因為那裡許多網路與它相連，而不是因為流量經過它。另有 {count} 個網路與中央一樣近或更近。'
+		'Google 連到許多靠近圖中央的網路，因此也排在中央附近。這和流量大小無關。另有 {count} 個網路離中央一樣近或更近。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -89,7 +90,7 @@ export const scenes: Catalog['narrative']['scenes'] = {
 		'鏡頭回到美國中部。橘色的線從 Google 通往 Lumen，再通往四個標示 Cloudflare、Amazon、Microsoft 與 Meta 的點，每個都與 Google 相隔兩條連結。接著鏡頭再次升高，數以萬計的灰色點成塊出現，每個國家一塊，直到資料中的每個網路都出現在地球上。一個數字計算它們的數量。',
 	'shape-topology':
 		'地球淡化成一張白紙。這些點離開各自的國家，向內與向外移動，直到形成一團立體的雲：稠密的中央，周圍有分支與鬆散的群集，以細細的灰線相連。Google 帶圓環的橘色點位於稠密的中央，在許多其他的點之間。',
-	'shape-return': '網路之雲折回地球上，逐漸淡去，帶著人們的地球重新出現。'
+	'shape-return': '網路圖中的點回到地球上，連線逐漸淡去，代表人口的點再次出現。'
 };
 
 export const info: readonly InfoSection[] = [
@@ -98,89 +99,89 @@ export const info: readonly InfoSection[] = [
 		title: '網際網路的形狀',
 		blocks: [
 			{
-				p: '網際網路不是單一網路，而是數以萬計的網路，各由自己的營運者經營，並同意彼此傳遞流量。這個場景畫出這些網路，以及從外部看得到的網路之間的連結，依據的是 CAIDA 從 {shapeMonth} 的公開路由資料推斷出的結果。'
+				p: '全球有數以萬計的網路，靠著彼此交換資料，組成了網際網路。這張圖以 CAIDA 整理的 {shapeMonth} 公開路由資料為基礎，呈現從外部能觀察到的網路連結。'
 			},
 			{ h: '什麼是自治系統', id: 'divide-shape-as' },
 			{
-				p: '自治系統（AS）是在單一路由政策下的一個網路或一組網路。每個自治系統都有一個編號。網路之間以 BGP 協定互相宣告自己能到達哪些位址。一家公司可能經營好幾個自治系統；一個自治系統也可能服務許多公司。'
+				p: '採用同一套路由政策的一個或多個網路，合稱一個自治系統（AS）。每個自治系統都有自己的編號，透過 BGP 協定告訴其他網路，哪些位址可以經由它到達。一家公司可能經營好幾個自治系統，一個自治系統也可能服務許多公司。'
 			},
 			{
-				p: '{shapeAsGoogle} 是 Google 的主要網路。註冊機構 ARIN 把它分配給 Google LLC（[ARIN](source:arin-rdap-as15169)），Google 自己的對等互連頁面也指向它（[Google](source:google-peering-infrastructure)）。它不是 Google 的全部：Google 列出 {shapeGoogleOwn} 個網路為自己所有（[PeeringDB](source:peeringdb-net-433)），另有 {shapeGoogleNamedAsns} 個 AS 編號位於 {shapeGoogleNamedOrgs} 筆名稱含有 Google 的組織紀錄中，其中 {shapeGoogleNamedInGraph} 個在這份資料裡。並非每項 Google 服務都經過 {shapeAsGoogle}。Google 也把伺服器放在其他網路內部，這些伺服器傳送的資料從不經過 {shapeAsGoogle} 的任何連結。'
+				p: 'Google 的主要網路編號是 {shapeAsGoogle}，由 [ARIN](source:arin-rdap-as15169) 分配給 Google LLC。[Google 的對等互連說明](source:google-peering-infrastructure)也列出 {shapeAsGoogle}。Google 在 [PeeringDB](source:peeringdb-net-433) 列出了 {shapeGoogleOwn} 個自有網路。若按名稱查詢，{shapeGoogleNamedOrgs} 筆名稱含 Google 的組織紀錄共列出 {shapeGoogleNamedAsns} 個 AS 編號，其中 {shapeGoogleNamedInGraph} 個出現在圖中。Google 也把伺服器設在其他網路裡，使用者有時可以直接從這些伺服器取得資料，無須經過 {shapeAsGoogle}。'
 			},
 			{
-				p: '第一個畫面中圓圈裡的路由器圖，只是概念的示意，不是 Google 的網路。'
+				p: '開場時圓圈裡的路由器用來示意自治系統的運作方式，Google 的實際網路架構可能大不相同。'
 			},
 			{ h: '這張圖呈現什麼', id: 'divide-shape-graph' },
 			{
-				p: '一個點是一個 AS。一條線是一條連結：在至少一條觀測到的路由中，兩個網路彼此相鄰。資料包含 {shapeNetworks} 個網路與 {shapeLinks} 條連結。'
+				p: '每個點代表一個自治系統，每條線代表 CAIDA 根據路由資料推斷出的網路連結。資料集共收錄 {shapeNetworks} 個網路、{shapeLinks} 條連結。'
 			},
 			{
 				list: [
-					'連結是邏輯上的，不是纜線：兩個網路可能在許多建築內、經由許多纜線，或透過交換中心相接。',
-					'連結無法說明其上有多少流量，也無法說明速度或延遲。',
-					'連結不是合約。它的類型是推斷的：一個網路是另一個的客戶（{shapeLinksCustomer} 條連結），或兩者互為對等（{shapeLinksPeer} 條連結）。演算法可能出錯。',
-					'一個網路的連結數不是它的規模，也不是它傳輸的流量。'
+					'一條線表示兩個網路可以直接交換資料。它們可能透過多條纜線，在不同機房或網路交換中心互連。',
+					'單看一條線，無法得知有多少資料經過、傳輸多快或延遲多久。',
+					'CAIDA 推估有 {shapeLinksCustomer} 條連結屬於客戶與上游業者的關係，另有 {shapeLinksPeer} 條屬於對等互連，後者包含只能從交換中心的路由伺服器得知的連結。實際合約通常不公開，分類可能有誤。',
+					'連結多的網路，規模或流量未必更大。'
 				]
 			},
 			{
-				p: '{shapeAsGoogle} 在這份資料中有 {shapeGoogleLinks} 條連結：{shapeGooglePeers} 條連到對等網路，{shapeGoogleCustomers} 條連到推斷的客戶（其中 {shapeGoogleOwnCustomers} 個是 Google 其他的網路），以及 {shapeGoogleProviders} 條連到演算法推斷為其上游的網路。最後這個標籤值得懷疑：在某些交換中心，Google 與交換中心自己的網路相接，看起來就像向它購買轉接服務（[Google](source:google-peering-options)），而 {shapeGoogleProviders} 個推斷的上游之中，有一個是註冊在荷蘭的非常小的網路。{shapeAsGoogle} 的對等網路註冊在 {shapeGooglePeerCountries} 個國家。'
+				p: '{shapeAsGoogle} 在資料中有 {shapeGoogleLinks} 條連結。CAIDA 推斷其中 {shapeGooglePeers} 條連到對等網路，{shapeGoogleCustomers} 條連到客戶網路（其中 {shapeGoogleOwnCustomers} 個也屬於 Google），另有 {shapeGoogleProviders} 條連到上游業者。最後一類尤其難判斷。[Google](source:google-peering-options) 在某些交換中心會連到交換中心自己的網路，從路由紀錄看來，容易被誤判為向對方購買轉接服務。這 {shapeGoogleProviders} 個推定的上游網路中，甚至有一個規模很小、註冊在荷蘭的網路。與 {shapeAsGoogle} 對等互連的網路分別註冊在 {shapeGooglePeerCountries} 個國家。'
 			},
 			{
-				p: '相鄰的網路依客戶錐的大小出現，最大的最先：客戶錐是經由一個網路的客戶能到達的網路數量，包括它自己。Google 自己的客戶錐為 {shapeGoogleCone}；資料中最大的是 {shapeLargestCone}。'
+				p: '畫面會先顯示「客戶錐」較大的相鄰網路。從一個網路出發，沿著它的客戶、客戶的客戶一路往下找，所有能到達的網路加上它自己，就是它的客戶錐。Google 的客戶錐包含 {shapeGoogleCone} 個網路，這份資料中最大的客戶錐則有 {shapeLargestCone} 個。'
 			},
-			{ h: '相隔兩條連結', id: 'divide-shape-google' },
+			{ h: '經過一個中間網路就能到達', id: 'divide-shape-google' },
 			{
-				p: '在這份資料中，Cloudflare（{shapeAsCloudflare}）、Amazon（{shapeAsAmazon}）、Microsoft（{shapeAsMicrosoft}）與 Meta（{shapeAsMeta}）都不是 {shapeAsGoogle} 直接相鄰的網路。它們各相隔兩條連結，經由許多不同的相鄰網路：Cloudflare 經由 {shapeViaCloudflare} 個，Amazon 經由 {shapeViaAmazon} 個，Microsoft 經由 {shapeViaMicrosoft} 個，Meta 經由 {shapeViaMeta} 個。畫面為每個呈現一條經由 Lumen（{shapeAsLumen}）的路徑。'
-			},
-			{
-				p: '這不代表它們沒有相連。兩個私下互連的大型網路，常把彼此之間的路由只留給自己與客戶，所以公開收集器永遠看不到這條連結。沒有觀測到，不代表沒有相連。資料只說明看到了什麼。'
+				p: '在這張圖上，{shapeAsGoogle} 要經過一個中間網路，才能到達 Cloudflare（{shapeAsCloudflare}）、Amazon（{shapeAsAmazon}）、Microsoft（{shapeAsMicrosoft}）或 Meta（{shapeAsMeta}）。中間網路有很多選擇，通往 Cloudflare 的有 {shapeViaCloudflare} 個、Amazon 有 {shapeViaAmazon} 個、Microsoft 有 {shapeViaMicrosoft} 個、Meta 有 {shapeViaMeta} 個。畫面以 Lumen（{shapeAsLumen}）為例，示範其中一種走法。'
 			},
 			{
-				p: '與 {shapeAsGoogle} 相隔一條連結的有 {shapeRing1} 個網路；兩條以內有 {shapeWithinTwo} 個，占全部的 {shapeWithinTwoShare}；相隔三條連結的另有 {shapeRing3} 個。有 {shapeRingFar} 個網路更遠，最遠的相隔 {shapeFarthest} 條連結。這些是觀測到的最短路徑，不是流量實際走的路由。'
-			},
-			{ h: '連結是如何找到的', id: 'divide-shape-inference' },
-			{
-				p: '志願參與的網路，其路由器會與公開收集器分享路由。CAIDA 取用了 {shapeCollectors} 個收集器在 {shapeMonth}初 {shapeDays} 天內看到的路由（RouteViews 的 {shapeCollectorsRouteviews} 個與 RIPE RIS 的 {shapeCollectorsRis} 個），並加入 {shapeLookingGlasses} 個交換中心路由伺服器回報的對等連結（{shapeLinksExchange} 條連結）。它移除了交換中心的 {shapeExchangesRemoved} 個網路，從一組 {shapeClique} 個彼此全都對等互連的大型網路開始，再依路徑的形狀推斷每條連結的類型。'
+				p: '實際上，這些網路仍可能和 Google 直接互連。兩個大型網路私下互連時，往往只向彼此和各自的客戶公布相關路由，公開的路由收集器就看不到這條連線。'
 			},
 			{
-				p: '收集器只看得到相鄰網路選擇分享的路由，所以許多連結都缺漏了，尤其是邊緣網路之間的對等連結。我們檢查了結果在多大程度上取決於觀察的位置：{shapeSnapshot}，單一 RouteViews 收集器看到 {shapeRouteviewsNetworks} 個網路，卻只看到 {shapeRouteviewsLinks} 條連結，占 CAIDA 資料中路由所見連結的 {shapeRouteviewsShare}，而 {shapeAsGoogle} 的連結只看到 {shapeRouteviewsGoogle}。其中每一條都在 CAIDA 的清單中（[RouteViews](source:routeviews-rib-route-views2-20261201)）。收集器越多，看到的連結越多，但永遠不會是全部。'
+				p: '在這張圖中，直接連到 {shapeAsGoogle} 的網路有 {shapeRing1} 個。從 Google 出發，走兩段以內能到達的網路連同 Google 本身，共有 {shapeWithinTwo} 個，占總數的 {shapeWithinTwoShare}。另有 {shapeRing3} 個網路相隔三段，{shapeRingFar} 個網路更遠，最遠相隔 {shapeFarthest} 段。這裡算的是圖上最短的路徑，實際流量可能走別條路。'
+			},
+			{ h: '怎麼找出這些連結？', id: 'divide-shape-inference' },
+			{
+				p: '有些網路自願把路由資料提供給公開的收集器。CAIDA 彙整了 {shapeMonth}初 {shapeDays} 天內 {shapeCollectors} 個收集器的紀錄，其中 {shapeCollectorsRouteviews} 個來自 RouteViews，{shapeCollectorsRis} 個來自 RIPE RIS。透過 {shapeLookingGlasses} 個交換中心路由伺服器，CAIDA 又找到 {shapeLinksExchange} 條對等連結。扣除交換中心本身的 {shapeExchangesRemoved} 個網路後，CAIDA 以 {shapeClique} 個彼此對等互連的大型網路為起點，根據路徑推斷各條連結的關係。'
+			},
+			{
+				p: '每個收集器只能看到相鄰網路願意分享的路由。以 {shapeSnapshot} 的一個 RouteViews 收集器為例，它看到了 {shapeRouteviewsNetworks} 個網路、{shapeRouteviewsLinks} 條連結，連結數只占 CAIDA 從 BGP 路徑中找到的 {shapeRouteviewsShare}。其中有 {shapeRouteviewsGoogle} 條連到 {shapeAsGoogle}。這個收集器看到的連結都在 CAIDA 的清單中（[RouteViews](source:routeviews-rib-route-views2-20261201)）。增加收集器可以補足部分缺漏，仍很難看見所有對等連結，尤其是邊緣網路之間的連結。'
 			},
 			{ h: '網路在地球上的位置', id: 'divide-shape-anchors' },
 			{
-				p: '在拿掉地理之前，每個網路都位於一個代表性的錨點，而不是它營運的地方。一個國家的錨點分布在該國某一點周圍的圓盤內（取自 [Natural Earth](source:natural-earth-countries)），客戶錐最大的網路位於中央。圓盤隨註冊在當地的網路數量而變大，光是美國就有 {shapeUsNetworks} 個。國家是 CAIDA 資料中持有該編號的組織所屬的國家，總共 {shapeAnchorCountries} 個國家。'
+				p: '地球上的點按網路註冊地排列。依 CAIDA 的紀錄，持有這些編號的組織分布在 {shapeAnchorCountries} 個國家。我們用 [Natural Earth](source:natural-earth-countries) 的資料為每個國家選一個中心點，將註冊在當地的網路排進周圍的圓形區域，客戶錐最大的放在中央。網路越多，圓形區域就越大。光是美國就有 {shapeUsNetworks} 個網路。'
 			},
 			{
-				p: '因此 Google、Lumen、Cloudflare、Amazon、Microsoft 與 Meta 都位於美國中部，儘管它們各自在世界各地都有設備；一個服務整個大洲的網路，也只位於一個國家。有 {shapeNoAnchor} 個網路沒有錨點：其中 {shapeNoOrganisation} 個沒有組織紀錄，其他的則註冊在某個區域，或註冊在地圖併入另一國的屬地。它們只在進入布局的途中出現。'
+				p: 'Google、Lumen、Cloudflare、Amazon、Microsoft 和 Meta 在世界各地都有設備，圖上的點卻都落在美國中部。即使一個網路服務整個大洲，圖上也只標一個註冊地。有 {shapeNoAnchor} 個網路無法標在地球上，其中 {shapeNoOrganisation} 個缺少組織紀錄，其餘只登記了區域，或註冊在地圖併入其他國家的屬地。這些網路會在畫面轉為網路圖時才出現。'
 			},
-			{ h: '沒有地理的布局', id: 'divide-shape-layout' },
+			{ h: '移開地球後，網路怎麼排列？', id: 'divide-shape-layout' },
 			{
-				p: '布局只知道連結，從不知道國家。它以固定的方法事先計算一次，每次得到的結果都相同：'
+				p: '這張網路圖只依照網路之間的連結排列，計算時不考慮國家。各點的位置都用固定方法預先算好，每次顯示的結果相同。'
 			},
 			{
 				list: [
-					'只有一條連結的 {shapeLeaves} 個網路先放在一旁；其他 {shapeCore} 個先放置。',
-					'初步位置來自每個網路與 {shapePivots} 個參考網路的距離，以兩者之間最短路徑上的連結數計算（AS 跳數）。',
-					'接著是 {shapeLayoutSteps} 步的力學模型：相連的網路互相吸引，所有網路互相排斥。這個模型會把連結稠密的群組聚在一起。',
-					'每個只有一條連結的網路，放在它唯一的相鄰網路附近。',
-					'與中央的每個距離都換成其平方根，讓稠密的中央展開。這是呈現上的選擇，不是資料。',
-					'整體盡可能轉向與地球相符的方向，讓點在轉換時移動得較少。'
+					'先排好 {shapeCore} 個有多條連結的網路，剩下 {shapeLeaves} 個只有一條連結的網路留到最後再放。',
+					'先選出 {shapePivots} 個參考網路，再依各網路到這些參考網路的最短路徑估算初始位置。距離以路徑上的連結數計算，也就是 AS 跳數。',
+					'接著模擬各點之間的作用力，共計算 {shapeLayoutSteps} 次。所有點彼此排斥，有連結的點之間另有引力，連結密集的網路因此聚在一起。',
+					'把只有一條連結的網路放在與它相連的網路旁邊。',
+					'為了讓中央密集的點分散開來，我們把各點到中心的距離改為原距離的平方根。這是繪圖時的調整。',
+					'最後旋轉整張圖，盡量讓各點靠近它們原先在地球上的位置，縮短動畫中的移動距離。'
 				]
 			},
 			{
-				p: '布局中的距離不是地理距離，不是延遲，也不是流量。點的大小隨客戶錐的對數增加。{shapeAsGoogle} 位於稠密的中央，是因為那裡許多網路與它相連，而不是因為流量經過它；有 {shapeCloserThanGoogle} 個網路與中央一樣近或更近。並沒有單一的中心。'
+				p: '圖上兩點間的距離無法換算成實際里程、延遲或流量。點的大小取決於客戶錐大小的對數。{shapeAsGoogle} 靠近中央，是因為它和許多集中在那裡的網路相連，無法據此判斷有多少流量經過它。還有 {shapeCloserThanGoogle} 個網路離中心一樣近或更近。網際網路並沒有唯一的中心。'
 			},
-			{ h: '各畫質畫出了什麼', id: 'divide-shape-drawn' },
+			{ h: '不同畫質會顯示哪些連結？', id: 'divide-shape-drawn' },
 			{
-				p: '並非每條連結都畫出，本頁面的檔案也不包含 CAIDA 的完整清單。低畫質畫出每個網路到其客戶錐最大的推斷上游的連結（{shapeDrawnTier0} 條）；中畫質加上到其他推斷上游的連結（{shapeDrawnTier1} 條）；高畫質再加上在路由中看到的、兩個客戶錐各至少有 {shapeDrawnPeerCone} 個網路的網路之間的對等連結，以及 {shapeAsGoogle} 與畫面中路徑的連結（{shapeDrawnTier2} 條）。合計為 {shapeLinks} 條中的 {shapeDrawnLinks} 條。只從交換中心路由伺服器得知的對等連結沒有畫出，有 {shapeDrawnNone} 個網路完全沒有畫出的連結。在「自由探索」中選擇一個網路時，會在 CAIDA 對其全部連結的統計旁，列出它在這些連結中的相鄰網路。完整清單屬於 CAIDA，見下方。'
+				p: '低畫質只畫出各網路與客戶錐最大的推定上游之間的連結，共 {shapeDrawnTier0} 條。中畫質再加上其他推定的上游連結，共增加 {shapeDrawnTier1} 條。高畫質還會顯示 BGP 路徑中的部分對等連結，條件是雙方的客戶錐都至少有 {shapeDrawnPeerCone} 個網路。加上 {shapeAsGoogle} 和示範路徑用到的連結，高畫質額外顯示 {shapeDrawnTier2} 條。在全部 {shapeLinks} 條連結中，網站共顯示 {shapeDrawnLinks} 條。只從交換中心路由伺服器得知的對等連結不會畫出來。圖中有 {shapeDrawnNone} 個網路看不到任何連線。在「自由探索」選取網路後，可以查看圖中的相鄰網路，以及 CAIDA 統計的完整連結數。完整清單請參閱下方的 CAIDA 資料。'
 			},
 			{ h: '限制', id: 'divide-shape-limits' },
 			{
 				list: [
-					'資料呈現的是公開收集器在 {shapeDays} 天內看到的內容。私有連結、同一公司內部的連結，以及邊緣的大多數對等連結都缺漏了。',
-					'關係類型是推斷的，有些是錯的。',
-					'地球上的錨點是示意。註冊地不是所在地。',
-					'這個布局只是許多可能的布局之一。它的形狀取決於方法，不過在所有布局中，相連的網路最後都會彼此靠近。',
-					'註冊資料說明誰持有一個編號，而不是誰經營這個網路，或網路上運行什麼。'
+					'資料涵蓋 {shapeDays} 天的公開路由紀錄和交換中心提供的資訊，仍可能漏掉私下互連、公司內部網路和邊緣網路之間的對等連結。',
+					'網路之間的商業關係由 CAIDA 推斷，可能與實際合約有出入。',
+					'地球上的點只標示註冊地，設備可能在其他地方。',
+					'我們採用的排列方式會讓相連的網路傾向聚在一起。換個算法，圖形也會改變。',
+					'註冊紀錄只能證明誰持有編號，無法確認實際營運者或網路提供的服務。'
 				]
 			},
 			{ h: '資料與引用', id: 'divide-shape-citation' },

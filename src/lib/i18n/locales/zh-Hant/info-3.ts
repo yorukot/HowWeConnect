@@ -131,7 +131,7 @@ export const info3: readonly InfoSection[] = [
 				p: '2026 年 12 月 16 日，從一個觀測點可以看到約 {travelNetworks} 個這樣的網路（[CIDR Report](source:cidr-report-2026-12-16)）。沒有任何觀測點能看到全部，因此其他統計的數字不同（[Huston](source:huston-bgp-2025)）。用來識別這些網路的編號，分屬約 {travelNetworkHolders} 個持有者（[NRO](source:nro-delegated-stats-2026-12-16)）。'
 			},
 			{
-				p: '其中大多數不是網際網路服務供應商。一項 2021 年的調查計有 {travelCarriers} 家業者與電信商（[PCH](source:pch-survey-2021)）。企業、大學與政府機關也有自己的網路。在看得到的網路中，{travelNetworksAtTheEnd} 永遠只是路徑的終點，不替其他網路傳送流量（[Huston](source:potaroo-bgp-table-2026-12-16)）。'
+				p: '除了網路服務供應商，企業、大學和政府機關也能經營自己的網路。2021 年的一項調查統計出 {travelCarriers} 家網路和電信業者（[PCH](source:pch-survey-2021)）。在這個觀測點的 IPv4 路由表中，{travelNetworksAtTheEnd} 的網路只出現在路徑末端，未觀察到它們為其他網路轉送的路由（[Huston](source:potaroo-bgp-table-2026-12-16)）。'
 			},
 			{
 				p: '畫面中的六個網路是虛構的。我們不在那裡標示任何真實的公司，因為線旁的名稱會透露它的合約與路由。最後出現的網路與交換中心也是虛構的。'
@@ -162,7 +162,7 @@ export const info3: readonly InfoSection[] = [
 				p: '網路會互相告知自己能到達哪些目的地。它們使用邊界閘道協定，簡稱 BGP（[RFC 4271](source:rfc4271)）。'
 			},
 			{
-				p: '接著，每個網路依自己的規則，在收到的路徑中做選擇，例如依成本與合約。BGP 不比較網路之間的距離或延遲，因此選出的路徑不一定最短或最快（[RFC 7311](source:rfc7311)）。'
+				p: '每個網路再依自己的規則，考量成本、合約等因素，從收到的路由中選擇一條。BGP 選出的路徑不保證距離最短或延遲最低（[RFC 7311](source:rfc7311)）。'
 			},
 			{ h: '城市之間', id: 'travel-backbone' },
 			{

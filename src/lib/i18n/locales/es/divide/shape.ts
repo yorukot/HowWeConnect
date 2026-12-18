@@ -25,7 +25,7 @@ export const ui = {
 	'views.topology': 'Redes y sus enlaces',
 	'view.network-map': 'Todas las redes',
 	'view.network-map.about':
-		'Cada punto es una red que elige sus propias rutas, un sistema autónomo que aparece en los datos públicos de enrutamiento. Las redes enlazadas se dibujan cerca unas de otras. La distancia no mide kilómetros ni retardo. Elige una red para ver sus enlaces.',
+		'Cada punto representa un sistema autónomo, una red con sus propias reglas de enrutamiento. Las redes que intercambian rutas aparecen cerca. La distancia entre puntos no representa kilómetros ni latencia. Elige una red para ver sus enlaces.',
 	'view.network-map.about.chosen':
 		'Se destacan los enlaces de esta red que aparecen en el mapa. Las demás redes pasan a segundo plano. Pulsa Esc para quitar la selección.',
 	'network.find': 'Buscar una red',
@@ -45,13 +45,13 @@ export const ui = {
 	'network.links': 'Redes enlazadas y tipos de relación deducidos por CAIDA',
 	'network.counts': 'Proveedores ({providers}), clientes ({customers}) y pares ({peers}) según CAIDA.',
 	'network.shown': 'Aquí se muestran {shown} de {all} redes. La lista completa es de CAIDA.',
-	'network.provider': 'proveedor deducido',
-	'network.customer': 'cliente deducido',
-	'network.peer': 'par deducido',
+	'network.provider': 'posible proveedor',
+	'network.customer': 'posible cliente',
+	'network.peer': 'posible par',
 	'network.path': 'Camino observado desde la red principal de Google',
 	'network.path.self': 'Esta es la red principal de Google.',
 	'network.path.longer':
-		'Los enlaces dibujados aquí solo permiten caminos más largos que el más corto registrado por CAIDA.',
+		'El camino más corto que se ve aquí es más largo que el que figura en los datos completos de CAIDA.',
 	'network.path.none': 'Los enlaces dibujados aquí no forman ningún camino desde la red principal de Google.',
 	'network.path.note':
 		'El camino aparece en los datos públicos de enrutamiento. El tráfico puede seguir otra ruta. Dos redes pueden estar conectadas aunque no se observe el enlace.',
@@ -62,63 +62,62 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'shape.website': 'Abres google.com. Tu petición sale por la red de tu proveedor.',
-	'shape.network': 'Google también gestiona redes. La principal es {as}.',
-	'shape.as': 'Una red que elige sus propias rutas se llama sistema autónomo.',
-	'shape.many': 'Unos {count} de estos sistemas intercambian rutas para conectar internet.',
-	'shape.link': 'Un enlace: las dos redes intercambian rutas directamente.',
-	'shape.anchor': 'Cada red está en el país donde está registrada, no donde están sus equipos.',
+	'shape.website': 'Al abrir google.com, tu solicitud pasa primero por la red de tu proveedor.',
+	'shape.network': 'Google gestiona varias redes. La principal es {as}.',
+	'shape.as': 'Un sistema autónomo es una red o un conjunto de redes con una política de enrutamiento común.',
+	'shape.many': 'Unos {count} sistemas autónomos intercambian rutas para que internet funcione.',
+	'shape.link': 'Cada enlace indica que dos redes intercambian rutas directamente.',
+	'shape.anchor': 'El mapa sitúa cada red en su país de registro. Sus equipos pueden estar en otros países.',
 	'shape.neighbors': {
-		one: 'En los datos públicos de enrutamiento, {count} red está enlazada con ella directamente.',
-		many: 'En los datos públicos de enrutamiento, {count} de redes están enlazadas con ella directamente.',
-		other: 'En los datos públicos de enrutamiento, {count} redes están enlazadas con ella directamente.'
+		one: 'Los datos públicos de enrutamiento muestran {count} red conectada directamente a la red de Google.',
+		many: 'Los datos públicos de enrutamiento muestran {count} de redes conectadas directamente a la red de Google.',
+		other:
+			'Los datos públicos de enrutamiento muestran {count} redes conectadas directamente a la red de Google.'
 	},
 	'shape.not-cable':
-		'Un enlace dice que dos redes intercambian rutas. No es un cable, y no dice cuánto tráfico pasa.',
+		'El enlace representa un intercambio de rutas. No indica por dónde pasan los cables ni cuánto tráfico circula.',
 	'shape.two':
-		'Cloudflare, Amazon, Microsoft y Meta no están entre ellas. Cada una está a dos enlaces, aquí a través de Lumen.',
-	'shape.unseen':
-		'Faltan los enlaces que ningún colector público ve. No observado no significa no conectado.',
+		'En estos datos, Cloudflare, Amazon, Microsoft y Meta están a dos enlaces de Google. Aquí las vemos a través de Lumen.',
+	'shape.unseen': 'Algunos enlaces directos no aparecen en los datos de los colectores públicos.',
 	'shape.ring':
-		'Cada una de estas redes se enlaza con otras. A dos enlaces o menos hay {count} redes, el {share} del total.',
-	'shape.all': 'En total, en los datos públicos de enrutamiento de {month} se vieron {count} redes.',
+		'Si incluimos la propia red de Google, hay {count} redes a dos enlaces o menos, el {share} del total.',
+	'shape.all': 'En {month}, los datos públicos de enrutamiento registraron {count} redes.',
 	'shape.registered': {
-		one: 'Cada mancha reúne las redes registradas en un país. {count} red no tiene país aquí.',
-		many: 'Cada mancha reúne las redes registradas en un país. {count} de redes no tienen país aquí.',
-		other: 'Cada mancha reúne las redes registradas en un país. {count} redes no tienen país aquí.'
+		one: 'Agrupamos las redes por país de registro. No pudimos ubicar {count} red en el mapa.',
+		many: 'Agrupamos las redes por país de registro. No pudimos ubicar {count} de redes en el mapa.',
+		other: 'Agrupamos las redes por país de registro. No pudimos ubicar {count} redes en el mapa.'
 	},
-	'shape.question': '¿Cómo sería internet sin geografía?',
+	'shape.question': '¿Qué aspecto tendría internet si quitáramos el mapa?',
 	'shape.answer': 'Internet es una red de redes.',
 	'shape.layout':
-		'Ahora solo los enlaces deciden dónde está una red: las redes enlazadas se dibujan cerca unas de otras. La distancia no son kilómetros ni retardo.',
+		'Ahora las redes enlazadas se agrupan. La distancia entre puntos no representa kilómetros ni latencia.',
 	'shape.google':
-		'La red de Google está en el centro denso porque muchas redes de allí se enlazan con ella, no porque el tráfico pase por ella. Otras {count} están igual de cerca del centro o más.'
+		'Google aparece en el núcleo por sus numerosos enlaces con otras redes de esa zona. La posición no mide el tráfico. Otras {count} redes están igual de cerca del centro o más.'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
 	'shape-google':
-		'La cámara baja desde la Tierra entera hasta el centro de Estados Unidos. Una pequeña etiqueta dice google.com y luego deja paso a un único punto naranja con un anillo alrededor, con el nombre de Google y su número de red. Aparece un círculo a su alrededor con unos pocos puntos conectados dentro y líneas que salen de él: el dibujo de una red con sus routers, enlazada con otras.',
+		'La cámara se acerca al centro de Estados Unidos. La etiqueta google.com da paso a un punto naranja rodeado de un anillo, junto al nombre de Google y su número de red. Dentro de un círculo aparecen varios puntos conectados. Representan los routers de una red y las líneas que salen del círculo muestran los enlaces con otras redes.',
 	'shape-neighbours':
-		'Un arco azul crece desde el punto de Google hasta un punto cercano, con el nombre de Lumen. Luego más arcos: diez, después cincuenta, después todos los vecinos directos de Google, mientras la cámara sube hasta que se ve la Tierra entera. La mayoría de los arcos terminan en América del Norte y Europa; algunos llegan a América del Sur, África y Asia. Un número cuenta los vecinos.',
+		'Un arco azul une el punto de Google con el de Lumen. Mientras la cámara se aleja, aparecen arcos hacia diez redes, después cincuenta y por último todas las vecinas directas de Google. La mayoría llegan a América del Norte y Europa. Otros llegan a América del Sur, África y Asia. Un contador muestra el número de redes vecinas.',
 	'shape-wider':
-		'La cámara vuelve al centro de Estados Unidos. Unas líneas naranjas van de Google a Lumen y de allí a cuatro puntos con los nombres de Cloudflare, Amazon, Microsoft y Meta, cada uno a dos enlaces de Google. Luego la cámara vuelve a subir, y aparecen decenas de miles de puntos grises en manchas, una mancha por país, hasta que todas las redes de los datos están en el globo. Un número las cuenta.',
+		'La cámara vuelve al centro de Estados Unidos. Unas líneas naranjas unen Google con Lumen y desde allí con Cloudflare, Amazon, Microsoft y Meta, a dos enlaces de Google. Al alejarse la cámara aparecen decenas de miles de puntos grises agrupados por país sobre el globo. Un contador indica cuántas redes hay.',
 	'shape-topology':
-		'La Tierra se funde en un papel en blanco. Los puntos dejan sus países y se mueven hacia dentro y hacia fuera hasta formar una nube tridimensional: un centro denso con ramas y grupos sueltos alrededor, unidos por finas líneas grises. El punto naranja de Google, con su anillo, está en el centro denso, entre muchos otros.',
-	'shape-return':
-		'La nube de redes se repliega sobre el globo y se desvanece, y vuelve la Tierra con sus personas.'
+		'El globo se desvanece y queda un fondo blanco. Los puntos se reordenan en una nube tridimensional con un núcleo denso del que salen ramificaciones y grupos dispersos unidos por finas líneas grises. El punto naranja de Google destaca en el núcleo.',
+	'shape-return': 'La nube de redes se repliega sobre el globo y da paso al mapa de población.'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
 
 export const info: readonly InfoSection[] = [
 	{
 		id: 'divide-shape',
-		title: 'La forma de internet',
+		title: 'Cómo se conectan las redes',
 		blocks: [
 			{
-				p: 'Internet no es una sola red. Son decenas de miles de redes, cada una con su propio operador, que acuerdan pasarse tráfico unas a otras. Esta escena las dibuja, junto con los enlaces entre ellas que se pueden ver desde fuera, tal como CAIDA los dedujo de los datos públicos de enrutamiento de {shapeMonth}.'
+				p: 'Internet reúne decenas de miles de redes cuyos operadores acuerdan intercambiar tráfico. La escena muestra las redes y los enlaces que CAIDA identificó a partir de los datos públicos de enrutamiento de {shapeMonth}.'
 			},
 			{ h: 'Qué es un sistema autónomo', id: 'divide-shape-as' },
 			{
-				p: 'Un sistema autónomo (AS) es una red, o un grupo de redes, con una sola política de enrutamiento. Cada uno tiene un número. Las redes se anuncian unas a otras, con el protocolo BGP, qué direcciones pueden alcanzar. Una empresa puede operar varios; uno solo puede dar servicio a muchas empresas.'
+				p: 'Un sistema autónomo (AS) es una red o un grupo de redes con una política de enrutamiento común. Cada AS tiene un número. Mediante el protocolo BGP, las redes anuncian a las demás qué direcciones pueden alcanzar. Una empresa puede operar varios sistemas autónomos y uno solo puede prestar servicio a muchas empresas.'
 			},
 			{
 				p: '{shapeAsGoogle} es la red principal de Google. El registro ARIN la asigna a Google LLC [ARIN](source:arin-rdap-as15169), y la propia página de peering de Google remite a ella [Google](source:google-peering-infrastructure). No es todo Google: Google nombra {shapeGoogleOwn} redes como propias [PeeringDB](source:peeringdb-net-433), y {shapeGoogleNamedAsns} números de AS figuran en {shapeGoogleNamedOrgs} registros de organizaciones con Google en el nombre, {shapeGoogleNamedInGraph} de ellos en estos datos. No todos los servicios de Google pasan por {shapeAsGoogle}. Google también coloca servidores dentro de otras redes, y lo que envían nunca cruza un enlace de {shapeAsGoogle}.'
@@ -128,14 +127,14 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Qué muestra el grafo', id: 'divide-shape-graph' },
 			{
-				p: 'Un punto es un AS. Una línea es un enlace: en al menos una ruta observada, las dos redes estaban una junto a la otra. Los datos contienen {shapeNetworks} redes y {shapeLinks} enlaces.'
+				p: 'Cada punto representa un sistema autónomo. Las líneas muestran enlaces que CAIDA infirió a partir de datos de enrutamiento, incluidos los informes de servidores de rutas de puntos de intercambio. El conjunto contiene {shapeNetworks} redes y {shapeLinks} enlaces.'
 			},
 			{
 				list: [
-					'Un enlace es lógico. No es un cable: dos redes pueden encontrarse en muchos edificios, por muchos cables o a través de un punto de intercambio.',
-					'Un enlace no dice nada de cuánto tráfico pasa por él, ni de velocidad ni de retardo.',
-					'Un enlace no es un contrato. Su tipo se deduce: si una red es cliente de la otra ({shapeLinksCustomer} enlaces) o si ambas son pares ({shapeLinksPeer} enlaces). El algoritmo puede equivocarse.',
-					'El número de enlaces de una red no es su tamaño, ni el tráfico que lleva.'
+					'Una sola línea puede representar conexiones a través de varios cables, en distintos edificios o en un punto de intercambio de Internet.',
+					'Las líneas no indican el volumen de tráfico, la velocidad ni la latencia.',
+					'CAIDA identificó {shapeLinksCustomer} enlaces entre clientes y proveedores y {shapeLinksPeer} enlaces entre pares. Estos últimos incluyen los que solo se conocen a través de servidores de rutas de puntos de intercambio. Son clasificaciones inferidas que pueden contener errores.',
+					'Una red con muchos enlaces puede ser pequeña o transportar poco tráfico.'
 				]
 			},
 			{
@@ -149,10 +148,10 @@ export const info: readonly InfoSection[] = [
 				p: 'Cloudflare ({shapeAsCloudflare}), Amazon ({shapeAsAmazon}), Microsoft ({shapeAsMicrosoft}) y Meta ({shapeAsMeta}) no son vecinos directos de {shapeAsGoogle} en estos datos. Cada uno está a dos enlaces, a través de muchos vecinos distintos: Cloudflare a través de {shapeViaCloudflare}, Amazon de {shapeViaAmazon}, Microsoft de {shapeViaMicrosoft}, Meta de {shapeViaMeta}. La escena muestra un camino para cada uno, a través de Lumen ({shapeAsLumen}).'
 			},
 			{
-				p: 'Esto no significa que no estén conectados. Dos redes grandes que se conectan de forma privada a menudo guardan las rutas entre ellas para sí mismas y sus clientes, así que los colectores públicos nunca ven el enlace. No observado no significa no conectado. Los datos solo dicen lo que se vio.'
+				p: 'Cuando dos grandes redes se interconectan en privado, a menudo solo comparten esas rutas entre sí y con sus clientes. El enlace puede existir aunque los colectores públicos no lo detecten.'
 			},
 			{
-				p: 'A un enlace de {shapeAsGoogle} hay {shapeRing1} redes; a dos o menos, {shapeWithinTwo}, el {shapeWithinTwoShare} del total; a tres enlaces, otras {shapeRing3}. {shapeRingFar} redes están más lejos, la más lejana a {shapeFarthest} enlaces. Son los caminos observados más cortos, no las rutas que sigue el tráfico.'
+				p: 'La red {shapeAsGoogle} tiene {shapeRing1} vecinas directas. Al contar la propia red de Google y todas las que se encuentran a uno o dos enlaces de ella, obtenemos {shapeWithinTwo} redes, el {shapeWithinTwoShare} del total. A tres enlaces hay otras {shapeRing3} redes. Las {shapeRingFar} restantes están más lejos, hasta un máximo de {shapeFarthest} enlaces. Medimos los caminos más cortos observados. El tráfico real puede seguir otras rutas.'
 			},
 			{ h: 'Cómo se encontraron los enlaces', id: 'divide-shape-inference' },
 			{
@@ -163,14 +162,14 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Dónde están las redes en el globo', id: 'divide-shape-anchors' },
 			{
-				p: 'Antes de quitar la geografía, cada red está en un punto de anclaje representativo, no en un lugar donde opera. Los anclajes de un país están en un disco alrededor de un punto de ese país, tomado de [Natural Earth](source:natural-earth-countries), con la red de mayor cono de clientes en el centro. El disco crece con el número de redes registradas allí, {shapeUsNetworks} solo en Estados Unidos. El país es el de la organización titular del número en los datos de CAIDA, {shapeAnchorCountries} países en total.'
+				p: 'En el globo agrupamos las redes por el país de registro de la organización titular de cada número de red. Los datos de CAIDA abarcan {shapeAnchorCountries} países. Para cada país distribuimos los puntos en un círculo alrededor de una ubicación de referencia de [Natural Earth](source:natural-earth-countries). La red con el mayor cono de clientes queda en el centro. Cuantas más redes tiene un país, mayor es el círculo. Solo en Estados Unidos hay {shapeUsNetworks} redes.'
 			},
 			{
-				p: 'Así, Google, Lumen, Cloudflare, Amazon, Microsoft y Meta están todas en el centro de Estados Unidos, aunque cada una opera equipos en todo el mundo, y una red que da servicio a todo un continente está en un solo país. {shapeNoAnchor} redes no tienen anclaje: {shapeNoOrganisation} no tienen registro de organización, y otras están registradas en una región o en un territorio que el mapa incluye en otro país. Solo aparecen en su camino hacia la disposición.'
+				p: 'Así, Google, Lumen, Cloudflare, Amazon, Microsoft y Meta están todas en el centro de Estados Unidos, aunque cada una opera equipos en todo el mundo, y una red que da servicio a todo un continente está en un solo país. {shapeNoAnchor} redes no tienen anclaje: {shapeNoOrganisation} no tienen registro de organización, y otras están registradas en una región o en un territorio que el mapa incluye en otro país. Estas redes aparecen al pasar del mapa geográfico al diagrama de enlaces.'
 			},
 			{ h: 'La disposición sin geografía', id: 'divide-shape-layout' },
 			{
-				p: 'La disposición solo conoce los enlaces, nunca los países. Se calculó una vez, de antemano, con un método fijo, y da el mismo resultado cada vez:'
+				p: 'Para colocar las redes solo usamos los enlaces entre ellas. Calculamos de antemano una disposición que se mantiene igual en cada visita.'
 			},
 			{
 				list: [
@@ -183,7 +182,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'La distancia en la disposición no es distancia geográfica, ni retardo, ni tráfico. El tamaño de los puntos crece con el logaritmo del cono de clientes. {shapeAsGoogle} está en el centro denso porque muchas redes de allí se enlazan con ella, no porque el tráfico pase por ella; {shapeCloserThanGoogle} redes están igual de cerca del centro o más. No hay un único centro.'
+				p: 'La distancia entre puntos no representa la distancia geográfica, la latencia ni el tráfico. El tamaño de cada punto aumenta con el logaritmo del tamaño del cono de clientes. {shapeAsGoogle} aparece en el núcleo por los numerosos enlaces que tiene con otras redes de esa zona. Hay {shapeCloserThanGoogle} redes igual de cerca del centro o más. Internet no tiene un centro único.'
 			},
 			{ h: 'Qué se dibuja en cada calidad', id: 'divide-shape-drawn' },
 			{
@@ -192,10 +191,10 @@ export const info: readonly InfoSection[] = [
 			{ h: 'Límites', id: 'divide-shape-limits' },
 			{
 				list: [
-					'Los datos muestran lo que los colectores públicos vieron en {shapeDays} días. Faltan los enlaces privados, los enlaces dentro de una misma empresa y la mayoría de los enlaces entre pares del borde.',
+					'Combinamos {shapeDays} días de registros públicos de rutas con informes de los servidores de rutas de los puntos de intercambio. Aun así, quedan fuera muchos enlaces privados, conexiones internas de las empresas y enlaces entre pares en la periferia de Internet.',
 					'Los tipos de relación son deducciones, y algunos son erróneos.',
 					'Los anclajes en el globo son ilustrativos. El registro no es la ubicación.',
-					'La disposición es una de muchas posibles. Su forma depende del método, aunque en todas ellas las redes enlazadas acaban cerca unas de otras.',
+					'El método que usamos tiende a agrupar las redes conectadas entre sí. Otros métodos pueden dar lugar a formas distintas.',
 					'El registro dice quién es titular de un número, no quién opera la red ni qué pasa por ella.'
 				]
 			},

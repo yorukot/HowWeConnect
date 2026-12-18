@@ -6,23 +6,23 @@ export const ui: Catalog['ui'] = {
 	'addresses.figure.placed': '曲線上のアドレス',
 	'addresses.figure.not-public': '一般利用の対象外',
 	'addresses.figure.not-public-share': 'IPv4アドレス全体に占める割合',
-	'addresses.figure.given': 'IANAが配った/8ブロック',
+	'addresses.figure.given': 'IANAが割り振った/8ブロック',
 	'addresses.figure.registry-arin': 'ARIN、北米',
 	'addresses.figure.registry-ripencc': 'RIPE NCC、欧州・中東・中央アジア',
 	'addresses.figure.registry-apnic': 'APNIC、アジア太平洋',
 	'addresses.figure.registry-lacnic': 'LACNIC、中南米・カリブ',
 	'addresses.figure.registry-afrinic': 'AFRINIC、アフリカ',
-	'addresses.figure.us': '米国の保有者に登録',
+	'addresses.figure.us': '米国の保有者の登録分',
 	'addresses.figure.us-share': '登録済みアドレス全体に占める割合',
 	'addresses.figure.dod': '米国防総省、複数の登録記録',
-	'addresses.figure.apple': 'Apple Inc.、すべての記録',
-	'addresses.figure.vn': 'ベトナム、すべての保有者',
-	'addresses.figure.four': '4か国、すべての保有者',
-	'addresses.figure.amazon': 'Amazon、少なくとも（2つの保有者記録）',
-	'addresses.figure.gb': '英国、すべての保有者',
+	'addresses.figure.apple': 'Apple Inc.の全登録分',
+	'addresses.figure.vn': 'ベトナムの全登録分',
+	'addresses.figure.four': '4か国の全登録分',
+	'addresses.figure.amazon': 'Amazonの登録分の下限（2件分）',
+	'addresses.figure.gb': '英国の全登録分',
 	'addresses.figure.free': 'レジストリにまだ残る空きアドレス',
-	'addresses.figure.private': 'プライベートアドレス、どこでも再利用',
-	'addresses.figure.spaces': '正方形に収まるIPv4全体の数',
+	'addresses.figure.private': '異なるネットワークで再利用できるプライベートアドレス',
+	'addresses.figure.spaces': '正方形に入るIPv4アドレス全体の何倍か',
 	'addresses.figure.v6-world': '世界：IPv6を使えるインターネット利用者',
 	// Names in the picture.
 	'networks.addresses-first': '0.0.0.0',
@@ -43,8 +43,8 @@ export const ui: Catalog['ui'] = {
 	'networks.addresses-us': '米国',
 	'networks.addresses-dod': '米国防総省',
 	'networks.addresses-apple': 'Apple、{addrAppleBlock}',
-	'networks.addresses-vn': 'ベトナム、全ブロックを並べたもの',
-	'networks.addresses-four': '4か国、全ブロックを並べたもの',
+	'networks.addresses-vn': 'ベトナムの全ブロックの合計',
+	'networks.addresses-four': '4か国の全ブロックの合計',
 	'networks.addresses-amazon': 'Amazon',
 	'networks.addresses-gb': '英国',
 	'networks.addresses-out-arin': 'ARIN：在庫枯渇、{addrOutArinYear}年',
@@ -52,7 +52,7 @@ export const ui: Catalog['ui'] = {
 	'networks.addresses-out-apnic': 'APNIC：{addrOutApnicYear}年から配分を制限',
 	'networks.addresses-out-lacnic': 'LACNIC：最後のブロック、{addrOutLacnicOutYear}年',
 	'networks.addresses-out-afrinic': 'AFRINIC：{addrOutAfrinic1Year}年から配分を制限',
-	'networks.illustrative-addresses-home': 'ある家庭のネットワーク\n画面のために作ったもの',
+	'networks.illustrative-addresses-home': '家庭内ネットワークの例',
 	'networks.addresses-device-0': 'ルーター、192.168.1.1',
 	'networks.addresses-device-1': 'ノートパソコン',
 	'networks.addresses-device-2': 'スマートフォン',
@@ -72,49 +72,48 @@ export const ui: Catalog['ui'] = {
 
 // \u2060 (word joiner, invisible) keeps 約, が and を with their number and 正方形 in one piece, where Chrome would break the line.
 export const cues: Catalog['narrative']['cues'] = {
-	'addresses.need':
-		'ネットワーク同士が通信するには、アドレスが必要です。ネットワーク上の機器は、どれも1つずつ持っています。',
+	'addresses.need': 'ネットワークは、IPアドレスを手がかりにパケットの送り先を判断します。',
 	'addresses.count': '[[{addrTotal}]]',
 	'addresses.exist': 'IPv4アドレスの総数です。',
 	'addresses.curve':
-		'その{addrPower32}個すべてを1本の線に並べ、線を正方\u2060形の中で折り返しました。隣り合うアドレスは離れないので、{addrBlock}個ずつのブロックは、どれも正方\u2060形になります。',
-	'addresses.public': 'そして、そのすべてを一般に使えるわけではありません。',
+		'{addrPower32}個のアドレスを番号順に並べ、1本の線で正方\u2060形を埋めました。連続するアドレスが隣り合うので、{addrBlock}個ずつのブロックも正方\u2060形になります。',
+	'addresses.public': 'ただし、すべてをインターネット上で自由に使えるわけではありません。',
 	'addresses.reserved':
-		'{addrNotPublicShare}は、私的なネットワーク、マルチキャスト、機器内の通信、将来のために取ってあります。',
+		'全体の{addrNotPublicShare}は、内部ネットワーク、マルチキャスト、機器内の通信、将来の利用などのために確保されています。',
 	'addresses.history':
-		'{addrHistoryFirst}から{addrHistoryLast}まで、IANAはこの空間を{addrBlock}個ずつのブロックで配りました。配った先は、はじめは個々の組織、その後は5つの地域レジストリでした。',
+		'{addrHistoryFirst}から{addrHistoryLast}にかけて、IANAはアドレスを{addrBlock}個単位で割り振りました。当初は個々の組織に、のちに5つの地域レジストリに割り振りました。',
 	'addresses.registries':
-		'今は各レジストリが地域ごとにこれを持ち、そこのネットワークに登録しています。登録は使用を意味しません。',
-	'addresses.uneven': 'これらのアドレスは、均等には配られませんでした。',
+		'今は地域ごとにレジストリがアドレスを管理しています。登録されたアドレスがすべて使用中とは限りません。',
+	'addresses.uneven': '登録されたアドレスの分布には、地域によって大きな偏りがあります。',
 	'addresses.us':
-		'米国の保有者は、登録されたアドレスの{addrUsShare}\u2060を持っています。米国では1人あたり{addrUsPerPerson}個、世界では1人あたり{addrWorldPerPerson}個です。',
+		'登録済みアドレスの{addrUsShare}\u2060を米国の組織などが保有しています。米国では1人あたり{addrUsPerPerson}個、世界平均は{addrWorldPerPerson}個です。',
 	'addresses.dod':
-		'米国防総省だけで、複数の登録記録に分けて{addrDod}個を持っています。これより多いのは米国と中国だけです。',
+		'米国防総省の登録分を合計すると{addrDod}個。国別の合計がこれを超えるのは、米国と中国だけです。',
 	'addresses.question': '1社が国全体より多くのIPv4アドレスを持つことはあるでしょうか。',
 	'addresses.apple':
-		'Appleのブロック1つ、{addrAppleBlock}だけで、人口{addrVnPeople}人のベトナムの全保有者より少し多いアドレスがあります。',
+		'Appleに登録された{addrAppleBlock}の1ブロックだけで、人口{addrVnPeople}人のベトナムの登録総数をわずかに上回ります。',
 	'addresses.four':
-		'パキスタン、ナイジェリア、バングラデシュ、エチオピアの登録の合計も上回ります。4か国の人口は{addrFourPeople}人です。',
-	'addresses.amazon': 'Amazonは少なくとも{addrAmazonLarge}個を持ち、英国の全組織の合計を上回ります。',
-	'addresses.out': '使えるアドレスが尽きると、どうなるのでしょうか。',
+		'このブロックは、パキスタン、ナイジェリア、バングラデシュ、エチオピアの登録総数も上回ります。4か国の人口は合わせて{addrFourPeople}人です。',
+	'addresses.amazon': 'Amazonの登録分は少なくとも{addrAmazonLarge}個。英国の登録総数を上回ります。',
+	'addresses.out': '新たに割り振れるアドレスがなくなると、どうなるでしょうか。',
 	'addresses.pools':
 		'IANAは{addrOutIana}に最後のブロックを配りました。各レジストリは{addrOutFirst}から配分を制限し、最後のレジストリは{addrOutLast}に最後のブロックを予約しました。',
-	'addresses.sharing': 'アドレスを共有して、ネットワークは動き続けています。',
+	'addresses.sharing': 'ひとつのアドレスを複数の機器で共有する方法があります。',
 	'addresses.nat':
-		'家の機器は、どの家でも使い回すこうしたプライベートアドレスを使い、ルーターが1つのグローバルアドレスでインターネットにつなぎます。',
-	'addresses.v6': 'IPv6では{addrV6Bits}ビットを使えます。',
+		'プライベートアドレスは別の家庭でも繰り返し使えます。この例では、家庭内の機器がルーターを通じて1つのグローバルアドレスを共有しています。',
+	'addresses.v6': 'IPv6のアドレスは{addrV6Bits}ビットです。',
 	'addresses.v6-96':
-		'この正方形全体、つまりIPv4のすべては、IPv6の小さなブロック1つ、{addrP96}と同じ大きさです。',
+		'IPv4の全アドレスを収めたこの正方形は、IPv6の小さなブロック{addrP96}ひとつ分にすぎません。',
 	'addresses.v6-80': '{addrP80}のブロックには、この正方\u2060形が{addrV80Spaces}個入ります。',
 	'addresses.v6-64':
-		'1つのネットワークに使う通常のブロック、{addrP64}には、{addrV64Power}個のアドレスがあります。IPv4全体の{addrV64Spaces}倍です。',
+		'ひとつのネットワークによく使われる{addrP64}には、{addrV64Power}個のアドレスが入ります。IPv4全体の{addrV64Spaces}倍です。',
 	'addresses.v6-all': 'IPv6全体では{addrV6Power}、つまり{addrV6Total}個のアドレスです。',
-	'addresses.v6-handed': 'これまでに各レジストリが配ったのは、そのうちの{addrV6Handed}です。',
+	'addresses.v6-handed': '地域レジストリがこれまでに割り振ったのは、全体の{addrV6Handed}です。',
 	'addresses.v6-imagine': 'その差は、想像しにくいほどです。',
-	'addresses.transition': '移行は今も続いています。',
+	'addresses.transition': 'IPv6への移行は今も続いています。',
 	'addresses.capable':
 		'{addrV6End}までの{addrV6Days}日間に、APNIC Labsが測定した利用者のうち{addrV6World}\u2060が、IPv6を使えました。',
-	'addresses.nobody': 'そして、アドレスがいくらあっても、それだけでは誰もつながりません。'
+	'addresses.nobody': 'ただ、アドレスを用意するだけでは、通信は始まりません。'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -241,18 +240,18 @@ export const info: readonly InfoSection[] = [
 			},
 			{
 				table: [
-					['Apple Inc.、{addrAppleBlock}と小さなブロック、全記録を確認', '{addrApple}'],
+					['Apple Inc.の全登録分（{addrAppleBlock}と小規模なブロック）', '{addrApple}'],
 					['ベトナムのすべての保有者', '{addrVn}'],
 					['パキスタン、ナイジェリア、バングラデシュ、エチオピアのすべての保有者', '{addrFour}'],
-					['Amazon、ARINの保有者記録2つ、少なくとも', '{addrAmazon}'],
+					['Amazonの登録分の下限（ARINの保有者記録2件）', '{addrAmazon}'],
 					['英国のすべての保有者', '{addrGb}']
 				]
 			},
 			{
-				p: 'ベトナムのブロック、そして4つの国・地域のブロックは、正方形のあちこちに散らばっている。画面ではそれらを、同じ数のアドレスの1つの正方形にもまとめて、Appleのブロックの横に置いている。その大きさは正しいが、その位置には意味がない。'
+				p: '図で比較するのは、Appleに登録された17.0.0.0/8の1ブロックである。ベトナムの登録分と、4か国の登録分は、それぞれ各地に散らばるブロックを合計し、同じ面積の正方形にまとめてこのブロックの横に並べた。正方形の位置に意味はない。'
 			},
 			{
-				p: 'Appleがベトナムを上回る差は{addrAppleMore}個とわずかであり、{addrDate}のファイルについて成り立つものである。Amazonの値は下限である。Amazonのほかの記録は、ほかのレジストリにあるものも含めて加えていない。Amazonのアドレスは、多くの国の顧客に使われている。'
+				p: '表のAppleの合計には小さなブロックも含めている。{addrDate}の登録データでは、この合計がベトナムの登録総数を{addrAppleMore}個上回る。Amazonについては、ほかのレジストリでの登録分などを加えていないため、掲載した値は下限である。Amazonのアドレスは多くの国の顧客に使われている。'
 			},
 			{
 				p: '有名な初期のブロックの中には、持ち主が変わったものがある。General Electricの3.0.0.0/8ブロックは現在Amazonのものであり、MIT、DuPont、Merck、米国郵政公社のブロックのかなりの部分も同様である。私たちは、現在レジストリが名前を挙げている保有者だけを名指ししている（[移転記録](source:rir-transfer-logs-2026-12-17)）。'
@@ -285,7 +284,7 @@ export const info: readonly InfoSection[] = [
 				p: '出典：[APNIC](source:apnic-2011-final-8)、[RIPE NCC、2012年](source:ripencc-2012-last-8)、[LACNIC、2014年](source:lacnic-2014-last-10)、[ARIN](source:arin-2015-free-pool-zero)、[AFRINIC](source:afrinic-ipv4-exhaustion-page)、[RIPE NCC、2019年](source:ripencc-2019-run-out)、[LACNIC、2020年](source:lacnic-2020-last-block)。配分の制限は、ゼロを意味しなかった。{addrDate}の時点で、レジストリはなお{addrFree}個のアドレスを空きとして記載しており、これは全体の{addrFreeShare}にあたる。現在、アドレスは主に保有者間の移転によって動いている（[Geoff Huston、2026年](source:huston-ip-addresses-2025)）。'
 			},
 			{
-				p: '多くの機器は、ネットワークアドレス変換（NAT）によって1つのグローバルアドレスを共有している。プライベートアドレスの範囲（{addrPrivate}個）は、すべての家庭やオフィスで再利用されている。共有アドレスの範囲{addrSharedPrefix}は、プロバイダーのネットワークの内部で再利用されている。画面の家庭のネットワーク{addrHomeNetwork}と、そのルーターと3台の機器は、架空のものである。'
+				p: '多くの機器は、ネットワークアドレス変換（NAT）によって1つのグローバルアドレスを共有している。プライベートアドレスの範囲（{addrPrivate}個）は、別々の家庭やオフィスのネットワークで繰り返し利用できる。共有アドレスの範囲{addrSharedPrefix}は、プロバイダーのネットワークの内部で再利用されている。画面の家庭のネットワーク{addrHomeNetwork}と、そのルーターと3台の機器は、架空のものである。'
 			},
 			{
 				sources: [

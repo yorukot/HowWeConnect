@@ -16,16 +16,16 @@ export const ui = {
 	'addresses.figure.registry-apnic': 'APNIC, Asia y el Pacífico',
 	'addresses.figure.registry-lacnic': 'LACNIC, América Latina y el Caribe',
 	'addresses.figure.registry-afrinic': 'AFRINIC, África',
-	'addresses.figure.us': 'Registradas a titulares de Estados Unidos',
+	'addresses.figure.us': 'Registradas a nombre de titulares de EE. UU.',
 	'addresses.figure.us-share': 'Proporción de todas las direcciones registradas',
 	'addresses.figure.dod': 'Departamento de Defensa de EE. UU., varios registros',
-	'addresses.figure.apple': 'Apple Inc., todos sus registros',
+	'addresses.figure.apple': 'Apple Inc., suma de todos sus bloques',
 	'addresses.figure.vn': 'Vietnam, todos los titulares',
 	'addresses.figure.four': 'Pakistán, Nigeria, Bangladés y Etiopía, todos los titulares',
-	'addresses.figure.amazon': 'Amazon, al menos (dos registros de titular)',
+	'addresses.figure.amazon': 'Amazon, mínimo según dos registros de titular',
 	'addresses.figure.gb': 'Reino Unido, todos los titulares',
 	'addresses.figure.free': 'Aún libres en los registros',
-	'addresses.figure.private': 'Direcciones privadas, reutilizadas en todas las redes',
+	'addresses.figure.private': 'Direcciones privadas que distintas redes pueden reutilizar',
 	'addresses.figure.spaces': 'Espacios IPv4 completos en el cuadrado',
 	'addresses.figure.v6-world': 'Mundo: usuarios de internet capaces de usar IPv6',
 	// Names in the picture.
@@ -76,62 +76,61 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'addresses.need':
-		'Las redes necesitan direcciones para alcanzarse unas a otras. Cada dispositivo de una red tiene una.',
+	'addresses.need': 'Las direcciones IP indican a las redes adónde enviar los paquetes de datos.',
 	'addresses.count': '[[{addrTotal}]]',
-	'addresses.exist': 'Esa es la cantidad de direcciones IPv4 que existen.',
+	'addresses.exist': 'Ese es el número total de direcciones IPv4 posibles.',
 	'addresses.curve':
-		'Aquí están las {addrPower32}, en una sola línea que se pliega por el cuadrado. Las direcciones vecinas quedan juntas, así que cada bloque de {addrBlock} es un cuadrado.',
-	'addresses.public': 'Y no todas están disponibles para uso público.',
+		'Una línea recorre las {addrPower32} direcciones en orden. Al plegarse, mantiene juntas las direcciones consecutivas. Cada bloque de {addrBlock} forma un cuadrado.',
+	'addresses.public': 'Solo una parte está disponible para uso público.',
 	'addresses.reserved':
-		'El {addrNotPublicShare} está reservado: para redes privadas, para multidifusión, para que una computadora se alcance a sí misma, para el futuro.',
+		'El {addrNotPublicShare} se reserva para redes privadas, multidifusión, comunicaciones internas de un equipo, usos futuros y otros fines.',
 	'addresses.history':
-		'De {addrHistoryFirst} a {addrHistoryLast}, la IANA repartió el espacio en bloques de {addrBlock}: primero a organizaciones individuales, luego a cinco registros regionales.',
+		'Entre {addrHistoryFirst} y {addrHistoryLast}, la IANA asignó bloques de {addrBlock} direcciones, primero a organizaciones y después a cinco registros regionales.',
 	'addresses.registries':
-		'Hoy los registros lo administran para sus regiones y lo registran a redes de allí. Registrado no significa usado.',
+		'Hoy esos registros administran las direcciones y las asignan a las redes de cada región. Algunas direcciones registradas nunca llegan a usarse.',
 	'addresses.uneven': 'Estas direcciones no se repartieron por igual.',
 	'addresses.us':
-		'Los titulares de Estados Unidos tienen el {addrUsShare} de todas las direcciones registradas: {addrUsPerPerson} por cada persona de allí, frente a {addrWorldPerPerson} por persona en el mundo.',
+		'El {addrUsShare} de las direcciones registradas corresponde a titulares de EE. UU. Son {addrUsPerPerson} por habitante, frente a {addrWorldPerPerson} en el mundo.',
 	'addresses.dod':
-		'El Departamento de Defensa de EE. UU., por sí solo y en varios registros, tiene {addrDod}. Solo Estados Unidos y China tienen más.',
+		'Solo el Departamento de Defensa de EE. UU. suma {addrDod} direcciones en varios registros. Únicamente dos países superan esa cifra, Estados Unidos y China.',
 	'addresses.question': '¿Puede una empresa tener más direcciones IPv4 que un país entero?',
 	'addresses.apple':
-		'El único bloque de Apple, {addrAppleBlock}, contiene algo más de direcciones que todos los titulares de Vietnam juntos, un país de {addrVnPeople} de habitantes.',
+		'Un solo bloque de Apple, {addrAppleBlock}, tiene más direcciones que todas las registradas en Vietnam, con {addrVnPeople} de habitantes.',
 	'addresses.four':
-		'También es más que todo lo registrado en Pakistán, Nigeria, Bangladés y Etiopía, donde viven {addrFourPeople} de personas.',
+		'Ese bloque también supera la suma de las direcciones de Pakistán, Nigeria, Bangladés y Etiopía, donde viven {addrFourPeople} de personas.',
 	'addresses.amazon':
-		'Amazon tiene al menos {addrAmazonLarge}: más que todas las organizaciones del Reino Unido juntas.',
+		'Amazon tiene al menos {addrAmazonLarge} de direcciones, más que todas las registradas en el Reino Unido.',
 	'addresses.out': '¿Qué pasa cuando se agotan las direcciones disponibles?',
 	'addresses.pools':
-		'La IANA entregó sus últimos bloques el {addrOutIana}. Luego los registros racionaron los suyos, desde el {addrOutFirst}; el último registro reservó su último bloque el {addrOutLast}.',
-	'addresses.sharing': 'La red sigue funcionando porque las direcciones se comparten.',
+		'La IANA entregó sus últimos bloques el {addrOutIana}. Los registros empezaron a limitar las asignaciones el {addrOutFirst}. El último reservó su bloque final el {addrOutLast}.',
+	'addresses.sharing': 'Una forma de seguir conectando dispositivos es compartir direcciones.',
 	'addresses.nat':
-		'Dentro de un hogar, los dispositivos toman direcciones privadas como estas, que cada hogar reutiliza. El router les permite a todos llegar a internet a través de una sola dirección pública.',
-	'addresses.v6': 'IPv6 nos da {addrV6Bits} bits.',
+		'Distintos hogares pueden usar las mismas direcciones privadas. En cada hogar, el router permite que varios dispositivos compartan una sola dirección pública.',
+	'addresses.v6': 'Cada dirección IPv6 tiene {addrV6Bits} bits.',
 	'addresses.v6-96':
-		'Todo este cuadrado, todo IPv4, tiene el tamaño de un pequeño bloque de IPv6, un {addrP96}.',
-	'addresses.v6-80': 'Un {addrP80} contiene {addrV80Spaces} cuadrados como este.',
+		'Todo el espacio IPv4 de este cuadrado cabe en un pequeño bloque IPv6 con prefijo {addrP96}.',
+	'addresses.v6-80': 'Un bloque {addrP80} contiene {addrV80Spaces} cuadrados como este.',
 	'addresses.v6-64':
-		'Un {addrP64}, el bloque habitual para una sola red, contiene {addrV64Power} direcciones: {addrV64Spaces} veces todo IPv4.',
-	'addresses.v6-all': 'Todo IPv6: {addrV6Power}, o {addrV6Total} direcciones.',
-	'addresses.v6-handed': 'Hasta ahora, los registros han entregado el {addrV6Handed} de ellas.',
+		'Un bloque {addrP64}, habitual para una sola red, contiene {addrV64Power} direcciones, {addrV64Spaces} veces el total de IPv4.',
+	'addresses.v6-all': 'En total, IPv6 admite {addrV6Power} direcciones, es decir, {addrV6Total}.',
+	'addresses.v6-handed': 'Los registros han asignado hasta ahora el {addrV6Handed} del total.',
 	'addresses.v6-imagine': 'La diferencia es difícil de imaginar.',
 	'addresses.transition': 'La transición sigue en curso.',
 	'addresses.capable':
-		'En los {addrV6Days} días hasta el {addrV6End}, el {addrV6World} de los usuarios de internet que midió APNIC Labs podía usar IPv6.',
-	'addresses.nobody': 'Y una dirección, por muchas que haya, no conecta a nadie.'
+		'En los {addrV6Days} días que terminaron el {addrV6End}, el {addrV6World} de los usuarios incluidos en las mediciones de APNIC Labs podía usar IPv6.',
+	'addresses.nobody': 'Por muchas direcciones que haya, hace falta algo más para conectarse.'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
-	ipv4: 'La cámara pasa de la Tierra a un cuadrado que está en el espacio a su lado. Una línea llena el cuadrado desde su esquina superior izquierda, plegándose de un lado a otro, mientras un contador sube hasta el número de todas las direcciones IPv4. Luego la línea se dibuja en trazo grueso, a través de una cuadrícula de cuadrados más pequeños, cada uno un bloque de direcciones.',
+	ipv4: 'Aparece un cuadrado junto a la Tierra. Desde la esquina superior izquierda, una línea se pliega una y otra vez hasta llenar el cuadrado. Un contador marca el total de direcciones IPv4. La línea se ensancha y recorre una cuadrícula en la que cada casilla representa un bloque de direcciones.',
 	reserved:
-		'El cuadrado toma colores según para qué son las direcciones. La mayor parte es para uso público. Un cuadrado grande arriba, a la derecha del centro, es multidifusión, y el de al lado, en la esquina, está reservado para uso futuro. Cuadrados más pequeños son redes privadas, loopback y “esta red”.',
+		'Los colores distinguen los usos de las direcciones. La mayoría son para uso público. En la parte superior derecha se ven dos cuadrados grandes, uno para multidifusión y otro para uso futuro. Los más pequeños corresponden a redes privadas, a la interfaz de bucle local y a la categoría «esta red».',
 	registries:
 		'Los bloques del cuadrado se llenan en el orden en que la IANA los entregó, desde comienzos de los años noventa hasta que la IANA se quedó sin direcciones, primero en gris para organizaciones individuales y luego en los colores de los cinco registros regionales. Después el cuadrado muestra qué registro administra hoy cada parte.',
 	uneven:
 		'Todo lo registrado a titulares de Estados Unidos destaca en azul, una gran parte del cuadrado. Dentro, bloques enteros y muchos trozos más pequeños del Departamento de Defensa de EE. UU. se oscurecen.',
 	holders:
-		'El único bloque de Apple destaca como un cuadrado. Los muchos bloques pequeños de Vietnam se iluminan, dispersos por el cuadrado, y junto al bloque de Apple se reúnen en un solo cuadrado del mismo número de direcciones, casi igual de grande. Luego lo mismo para Pakistán, Nigeria, Bangladés y Etiopía juntos: un cuadrado más pequeño. Luego los bloques de Amazon junto a los del Reino Unido.',
+		'Se destaca el bloque /8 de Apple. Los pequeños bloques de Vietnam se iluminan en distintos puntos de la cuadrícula y se reúnen junto al de Apple en un cuadrado casi igual de grande. Luego se agrupan las direcciones de Pakistán, Nigeria, Bangladés y Etiopía en un cuadrado más pequeño. Por último, se comparan las direcciones de Amazon con las del Reino Unido.',
 	exhaustion:
 		'Se perfilan los cinco últimos bloques que entregó la IANA, uno para cada registro, con el año en que cada uno empezó a racionar o entregó sus últimas direcciones. Se iluminan las pocas direcciones que siguen libres. Luego se iluminan los rangos privados y la cámara se acerca a uno de ellos, hasta las direcciones individuales de una red doméstica: un router y tres dispositivos.',
 	ipv6: 'El cuadrado de todas las direcciones IPv4 se encoge en la esquina de un cuadrado mayor, un bloque de IPv6, y luego en otros cada vez mayores, hasta llegar a todo IPv6, donde un espacio IPv4 es demasiado pequeño para verse.',
@@ -168,7 +167,7 @@ export const info: readonly InfoSection[] = [
 					['Reservadas para uso futuro, 240.0.0.0/4 (antigua clase E)', '{addrFuture}'],
 					['Redes privadas: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16', '{addrPrivate}'],
 					['“Esta red”, 0.0.0.0/8', '{addrThisNetwork}'],
-					['Loopback, 127.0.0.0/8: una computadora que se alcanza a sí misma', '{addrLoopback}'],
+					['Bucle local, 127.0.0.0/8, para que un equipo se comunique consigo mismo', '{addrLoopback}'],
 					['Compartidas por NAT de operador, 100.64.0.0/10', '{addrShared}'],
 					['Enlace local, 169.254.0.0/16', '{addrLinkLocal}'],
 					['Documentación y pruebas de rendimiento', '{addrDocumentation}'],
@@ -191,7 +190,7 @@ export const info: readonly InfoSection[] = [
 				p: 'La IANA repartió el espacio en bloques /8 de {addrBlock} direcciones. Su tabla da a cada bloque una fecha de {addrHistoryFirst} a {addrHistoryLast}. {addrLegacy} bloques salieron antes de que existieran los registros regionales, a organizaciones individuales o para ellas; la mayoría los administra hoy un registro. {addrToRegistries} fueron a los cinco registros. {addrReservedBlocks} están reservados. [Espacio de direcciones IPv4 de la IANA](source:iana-ipv4-address-space).'
 			},
 			{
-				p: 'La imagen de la historia usa las fechas de la IANA. Para los bloques más antiguos, la fecha de la tabla de la IANA puede ser posterior al primer uso del bloque. Las fechas de los propios registros tampoco son una historia limpia: tras una transferencia pueden ser la fecha de la transferencia.'
+				p: 'La cronología usa las fechas de la tabla de la IANA. Algunos bloques antiguos ya estaban en uso antes de la fecha que figura en esa tabla. Las fechas de los registros regionales también pueden corresponder a una transferencia posterior.'
 			},
 			{
 				p: 'Lo que administran hoy los registros, al {addrDate}, contado a partir de sus archivos publicados. Registrado significa adjudicado o asignado a un titular. [ARIN](source:arin-delegated-extended-2026-12-16), [RIPE NCC](source:ripencc-delegated-extended-2026-12-16), [APNIC](source:apnic-delegated-extended-2026-12-16), [LACNIC](source:lacnic-delegated-extended-2026-12-16), [AFRINIC](source:afrinic-delegated-extended-2026-12-16).'
@@ -242,7 +241,7 @@ export const info: readonly InfoSection[] = [
 		title: 'Una empresa y países enteros',
 		blocks: [
 			{
-				p: 'Los archivos de los registros dan a cada registro un identificador opaco. Según su formato, todos los registros con el mismo identificador están registrados al mismo titular. Sumamos las direcciones de cada identificador y consultamos los {addrHoldersChecked} mayores en el servicio de consulta de los registros (RDAP): el registro más grande, cada registro de un bloque /8 entero y algunos más al azar. Solo se nombra a un titular donde todas las muestras coinciden o, como en el caso del Departamento de Defensa, donde nombran partes de una misma organización. Los totales por país salen de los mismos archivos del mismo día, así que ambos lados son “registrado” y nada más.'
+				p: 'En los archivos de cada registro regional, un identificador opaco agrupa las entradas de un mismo titular. Sumamos las direcciones de cada grupo y comprobamos los {addrHoldersChecked} mayores mediante el servicio de consulta RDAP. Revisamos la entrada más grande, todas las correspondientes a bloques /8 completos y algunas más elegidas al azar. Solo identificamos al titular cuando las muestras concuerdan o corresponden a unidades de una misma organización, como ocurre con el Departamento de Defensa. Para comparar titulares y países usamos direcciones registradas en los mismos archivos y en la misma fecha.'
 			},
 			{
 				table: [
@@ -254,10 +253,10 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'Los bloques de Vietnam, y luego los de las cuatro economías, están dispersos por el cuadrado; la imagen también los reúne en un solo cuadrado de igual número de direcciones junto al bloque de Apple. Su tamaño es real; su lugar no significa nada.'
+				p: 'La imagen muestra solo el bloque /8 de Apple. La cifra que lo acompaña y la tabla incluyen también los bloques más pequeños de la empresa. Para comparar tamaños, agrupamos las direcciones dispersas de Vietnam en un cuadrado y después hacemos lo mismo con las cuatro economías juntas. El área representa el número de direcciones. La posición es ilustrativa.'
 			},
 			{
-				p: 'La ventaja de Apple sobre Vietnam es estrecha, {addrAppleMore} direcciones, y es cierta para los archivos del {addrDate}. El valor de Amazon es un límite inferior: no se suman otros registros de Amazon, tampoco en otros registros regionales. Las direcciones de Amazon dan servicio a clientes de muchos países.'
+				p: 'Al sumar todos sus bloques, Apple superaba a Vietnam por {addrAppleMore} direcciones en los archivos del {addrDate}. La cifra de Amazon es un mínimo, ya que no incluye todas sus inscripciones en los registros regionales. Las direcciones de Amazon dan servicio a clientes de muchos países.'
 			},
 			{
 				p: 'Algunos bloques antiguos famosos han cambiado de manos. El bloque 3.0.0.0/8 de General Electric es hoy de Amazon, igual que grandes partes de los bloques del MIT, DuPont, Merck y el Servicio Postal de EE. UU. Solo nombramos titulares que los registros nombran hoy. [Registros de transferencias](source:rir-transfer-logs-2026-12-17).'
@@ -290,7 +289,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Fuentes: [APNIC](source:apnic-2011-final-8), [RIPE NCC 2012](source:ripencc-2012-last-8), [LACNIC 2014](source:lacnic-2014-last-10), [ARIN](source:arin-2015-free-pool-zero), [AFRINIC](source:afrinic-ipv4-exhaustion-page), [RIPE NCC 2019](source:ripencc-2019-run-out), [LACNIC 2020](source:lacnic-2020-last-block). Racionar no significó llegar a cero: el {addrDate}, los registros aún listaban {addrFree} direcciones como libres, el {addrFreeShare} del total. Hoy las direcciones circulan sobre todo por transferencias entre titulares. [Geoff Huston, 2026](source:huston-ip-addresses-2025).'
 			},
 			{
-				p: 'Muchos dispositivos comparten una dirección pública mediante traducción de direcciones de red (NAT). Los rangos privados ({addrPrivate} direcciones) se reutilizan en cada hogar y oficina; el rango compartido {addrSharedPrefix} se reutiliza dentro de las redes de los proveedores. La red doméstica de la imagen, {addrHomeNetwork}, su router y sus tres dispositivos, es inventada.'
+				p: 'La traducción de direcciones de red (NAT) permite a varios dispositivos compartir una dirección pública. Distintos hogares y oficinas pueden reutilizar los mismos rangos privados ({addrPrivate} direcciones). Los proveedores pueden reutilizar el rango compartido {addrSharedPrefix} en sus propias redes. La red doméstica {addrHomeNetwork}, el router y los tres dispositivos son un ejemplo ficticio.'
 			},
 			{
 				sources: [

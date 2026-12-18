@@ -8,15 +8,15 @@ export const ui = {
 	'cost.the': '{place}',
 	'cost.hours-minutes': '{hours} {minutes}',
 	// Rows of the tables in the notes.
-	'cost.offer': '{gb} por {days}, {price} ({usd}).',
-	'cost.offer-daily': '{gb} al día por {days}, y {once} una vez, {price} ({usd}).',
-	'cost.offer-next': 'Siguiente: {offer}',
+	'cost.offer': '{gb} durante {days} por {price} ({usd}).',
+	'cost.offer-daily': '{gb} diarios durante {days} más un bono único de {once} por {price} ({usd}).',
+	'cost.offer-next': 'La siguiente opción ofrece {offer}',
 	// A row of the table for a country where the budget buys nothing; {offer} is a whole sentence as above.
-	'cost.offer-none': '{budget}: nada. Siguiente: {offer}',
+	'cost.offer-none': 'No hay planes por {budget}. La opción más barata ofrece {offer}',
 	// Two sentences in one cell of the table, one after the other, with a space between them.
 	'cost.cell': '{first} {second}',
 	'cost.fixed-free': '{price} al mes, {speed}, sin cargo de instalación.',
-	'cost.fixed-install': '{price} al mes, {speed}; instalación: {install} del precio mensual.',
+	'cost.fixed-install': '{price} al mes por {speed}. La instalación cuesta el {install} de la cuota mensual.',
 	'cost.work-row': '{price} por {gb}, salario de {wage} por hora ({year}): {time}.',
 
 	// The names in the pictures. The first line names a place; the lines below are filled in.
@@ -36,18 +36,20 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'cost.basket': '¿Qué parte del ingreso mensual por persona cuesta un plan móvil básico de al menos {gb}?',
-	'cost.twenty': 'La mediana del grupo de ingreso bajo es unas {ratio} veces la del grupo de ingreso alto.',
-	'cost.work': 'Con el salario mediano local, ¿cuánto trabajo paga un mes de datos móviles?',
-	'cost.employee': 'Unos {short} en {shortPlace} y {long} en {longPlace}.',
-	'cost.close': 'Una red puede llegar a un lugar y seguir fuera del alcance de quienes viven allí.'
+	'cost.basket':
+		'¿Qué porcentaje del ingreso mensual por persona se necesita para un plan móvil básico de al menos {gb}?',
+	'cost.twenty':
+		'La mediana de ese porcentaje en los países de ingreso bajo es unas {ratio} veces la de los de ingreso alto.',
+	'cost.work': 'Con el salario mediano local, ¿cuánto hay que trabajar para pagar un mes de datos móviles?',
+	'cost.employee': '{short} en {shortPlace} y {long} en {longPlace}, aproximadamente.',
+	'cost.close': 'Incluso donde hay cobertura, muchas personas no pueden pagar el servicio.'
 } satisfies Partial<Record<keyof typeof enCues, string | Plural>>;
 
 export const scenes = {
 	'cost-income':
-		'Cuatro barras naranjas parten de cero. De mayor a menor ingreso, las medianas del porcentaje del ingreso mensual que cuesta el plan son 0,4 %, 1,2 %, 2,8 % y 8 %. Una línea vertical marca la meta del 2 %.',
+		'Cuatro barras naranjas muestran qué porcentaje del ingreso mensual cuesta un plan de datos. De mayor a menor nivel de ingreso, las medianas son del 0,4 %, 1,2 %, 2,8 % y 8 %. Una línea vertical marca la meta del 2 %.',
 	'cost-work':
-		'Ocho relojes sustituyen a las barras. Cada vuelta representa una hora de trabajo. En el Reino Unido no llega a una vuelta y en Malí y Burkina Faso da muchas. La cámara vuelve a la Tierra.'
+		'En lugar de las barras aparecen ocho relojes. Cada vuelta de la aguja representa una hora de trabajo. En el Reino Unido la aguja no completa una vuelta, mientras que en Malí y Burkina Faso da varias. La cámara vuelve a la Tierra.'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
 
 export const info: readonly InfoSection[] = [
@@ -60,7 +62,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Qué compra el mismo dinero', id: 'divide-cost-ten' },
 			{
-				p: 'Para cada país leímos las páginas de tarifas de un operador el {costChecked} y tomamos, de sus ofertas estándar, la compra que da más datos con el presupuesto. Debe durar al menos {costMinDays}, las cuatro semanas de las cestas de precios de la UIT. [UIT](source:itu-ipb-manual-2025). Debe estar abierta a cualquier adulto con una tarjeta SIM prepago del operador: sin promociones, sin grupos de edad, sin ofertas para quienes traen su número de otro operador. No cuentan los datos solo nocturnos, los datos para una sola aplicación como YouTube ni las bonificaciones. Si varios paquetes pueden estar activos a la vez, cuentan tantas veces como permite el presupuesto; si la página no dice nada, una vez. Es nuestra regla, no un estándar.'
+				p: 'El {costChecked} consultamos las tarifas de un operador por país y seleccionamos la opción estándar que ofrece más datos dentro del presupuesto. Exigimos una vigencia mínima de {costMinDays}, las cuatro semanas de referencia de la UIT. [UIT](source:itu-ipb-manual-2025). Consideramos solo las ofertas disponibles para cualquier adulto con una SIM de prepago de ese operador. Excluimos promociones, ofertas por edad o portabilidad, bonos y datos limitados a ciertas horas o a una aplicación concreta. Si el operador permite acumular paquetes activos, sumamos tantos como admite el presupuesto. En caso de duda, contamos solo uno. Estos criterios son nuestros.'
 			},
 			{
 				table: [
@@ -130,7 +132,7 @@ export const info: readonly InfoSection[] = [
 				p: 'Cada barra indica la mediana del porcentaje del ingreso mensual que cuesta el plan en cada grupo de economías. El ingreso mensual es el ingreso nacional bruto anual por habitante dividido entre doce. La población incluye a los niños.'
 			},
 			{
-				p: 'El precio es la cesta móvil de solo datos de la UIT: el plan publicado más barato con al menos {costBasketGb} al mes del mayor operador de cada economía, en {costIncomeYear}. La UIT da la mediana de cada grupo de ingreso del Banco Mundial, sobre {costEconomies} economías. La mediana de un grupo es el centro de sus países, no un promedio ni un país concreto. [UIT, Facts and Figures {costIncomeYear}](source:itu-ff2026-affordability).'
+				p: 'En {costIncomeYear}, la UIT tomó como referencia el plan móvil de solo datos más barato del principal operador de cada economía con un mínimo de {costBasketGb} al mes. Para las {costEconomies} economías estudiadas, la UIT publicó la mediana de cada grupo de ingreso del Banco Mundial. La mediana es el valor central al ordenar las economías por el porcentaje del ingreso necesario para pagar el plan. [UIT, Facts and Figures {costIncomeYear}](source:itu-ff2026-affordability).'
 			},
 			{
 				table: [
@@ -142,7 +144,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: 'La UIT redondea las medianas a un decimal. La mediana de ingreso bajo es {costRatio} veces la de ingreso alto, pero antes de redondear podría ser cualquier valor entre {costRatioMin} y {costRatioMax} veces, así que la escena dice “unas”. Los planes de la cesta difieren en datos, velocidad y cobertura: el mismo plan básico no es la misma internet.'
+				p: 'La UIT redondea las medianas a un decimal. Con las cifras publicadas, la mediana del grupo de ingreso bajo equivale a {costRatio} veces la del grupo de ingreso alto. Antes del redondeo, la razón podría estar entre {costRatioMin} y {costRatioMax}. De ahí que hablemos de una cifra aproximada. El volumen de datos, la velocidad y la cobertura de los planes varían entre países.'
 			},
 			{
 				p: 'La línea es una meta, no una medición: banda ancha básica por menos del {costTarget} del ingreso mensual. [Comisión de la Banda Ancha](source:broadband-commission-target-2). En {costIncomeYear}, {costMeets} de {costOf} economías la cumplen para los datos móviles, y {costMeetsFixed} de {costOfFixed} para una conexión en casa, donde las medianas son aún más altas:'

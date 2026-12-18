@@ -22,7 +22,9 @@ const frames = [makeFrame(1440, 900), makeFrame(390, 844), makeFrame(844, 390), 
 const records = new Set(
 	readdirSync('data/sources')
 		.filter((f) => f.endsWith('.json') && f !== 'manifest.json')
-		.flatMap((f) => (JSON.parse(readFileSync(`data/sources/${f}`, 'utf8')) as { id: string }[]).map((r) => r.id))
+		.flatMap((f) =>
+			(JSON.parse(readFileSync(`data/sources/${f}`, 'utf8')) as { id: string }[]).map((r) => r.id)
+		)
 );
 const filled = (s: string) => expect(s, s).not.toMatch(/\{\w+\}|undefined|NaN/);
 
@@ -35,6 +37,15 @@ const samePose = (a: Pose, b: Pose, what: string) => {
 };
 
 describe('the numbers of "The shape of the Internet"', () => {
+	it('includes exchange-only peers in the breakdown of all links', () => {
+		const { links, linksCustomer, linksPeer, linksExchange } = shape.figures;
+		const peers = linksPeer.value + linksExchange.value;
+		expect(linksCustomer.value + peers).toBe(links.value);
+		expect(shapeInfoParams(t)).toMatchObject({
+			shapeLinksPeer: t.format.number(peers),
+			shapeLinksExchange: t.format.number(linksExchange.value)
+		});
+	});
 	it('give every value its sources', () => {
 		for (const [id, figure] of Object.entries(shape.figures)) {
 			expect(figure.sources.length, id).toBeGreaterThan(0);
@@ -44,10 +55,15 @@ describe('the numbers of "The shape of the Internet"', () => {
 	it('are those of the research', () => {
 		const f = shape.figures;
 		expect([f.networks.value, f.links.value]).toEqual([81_994, 745_427]);
-		expect([f.googleLinks.value, f.googlePeers.value, f.googleCustomers.value, f.googleProviders.value]).toEqual([
-			318, 292, 19, 7
+		expect([
+			f.googleLinks.value,
+			f.googlePeers.value,
+			f.googleCustomers.value,
+			f.googleProviders.value
+		]).toEqual([318, 292, 19, 7]);
+		expect([f.ring1.value, f.ring2.value, f.ring3.value, f.withinTwo.value]).toEqual([
+			318, 33_745, 42_678, 34_064
 		]);
-		expect([f.ring1.value, f.ring2.value, f.ring3.value, f.withinTwo.value]).toEqual([318, 33_745, 42_678, 34_064]);
 		expect(f.withinTwoShare.value).toBeCloseTo(0.415, 3);
 		expect(shape.paths.map((p) => [p.asns[2], p.twoLinkPaths])).toEqual([
 			[13335, 272],
@@ -57,7 +73,8 @@ describe('the numbers of "The shape of the Internet"', () => {
 		]);
 		// Two datasets are never mixed: AS Rank counts other neighbours.
 		expect(Object.values(f).map((x) => x.value)).not.toContain(327);
-		for (const citation of shape.citations) expect(citation).toMatch(/^The CAIDA UCSD .+ - 2026-12-01, https:\/\/catalog\.caida\.org\/dataset\//);
+		for (const citation of shape.citations)
+			expect(citation).toMatch(/^The CAIDA UCSD .+ - 2026-12-01, https:\/\/catalog\.caida\.org\/dataset\//);
 	});
 });
 
@@ -74,7 +91,10 @@ describe('the steps of "The shape of the Internet"', () => {
 	});
 	it('stop at finished pictures in order, the last at the end', () => {
 		for (const step of SHAPE) {
-			expect([...step.stops].sort((a, b) => a - b), step.id).toEqual(step.stops);
+			expect(
+				[...step.stops].sort((a, b) => a - b),
+				step.id
+			).toEqual(step.stops);
 			expect(new Set(step.stops).size).toBe(step.stops.length);
 			expect(step.stops[0]!).toBeGreaterThan(0);
 			expect(step.stops.at(-1), step.id).toBe(step.duration);
@@ -106,10 +126,16 @@ describe('the steps of "The shape of the Internet"', () => {
 		}
 	});
 	it('reveal one neighbour, then 10, 50 and all 318, then every network', () => {
-		const [, neighbours, wider, topology] = SHAPE as [unknown, (typeof SHAPE)[number], (typeof SHAPE)[number], (typeof SHAPE)[number]];
+		const [, neighbours, wider, topology] = SHAPE as [
+			unknown,
+			(typeof SHAPE)[number],
+			(typeof SHAPE)[number],
+			(typeof SHAPE)[number]
+		];
 		const { N, W } = SHAPE_TIMES;
 		const frame = frames[0]!;
-		const reveal = (step: (typeof SHAPE)[number], time: number) => step.compose(time, frame).divide!.graph.reveal;
+		const reveal = (step: (typeof SHAPE)[number], time: number) =>
+			step.compose(time, frame).divide!.graph.reveal;
 		// `reveal` counts rows, AS15169 among them.
 		expect(reveal(SHAPE[0]!, SHAPE[0]!.duration)).toBe(1);
 		expect(reveal(neighbours, N.asked)).toBeCloseTo(1 + 1, 9);
@@ -135,7 +161,8 @@ describe('the steps of "The shape of the Internet"', () => {
 	it('take geography away only after the globe has been seen, and bring it back', () => {
 		const frame = frames[0]!;
 		const [, , wider, topology, back] = SHAPE as unknown as (typeof SHAPE)[number][];
-		for (let s = 0; s <= wider!.duration; s += 0.25) expect(wider!.compose(s, frame).divide!.graph.morph).toBe(0);
+		for (let s = 0; s <= wider!.duration; s += 0.25)
+			expect(wider!.compose(s, frame).divide!.graph.morph).toBe(0);
 		const settled = topology!.compose(SHAPE_TIMES.T.settled, frame).divide!.graph;
 		expect(settled).toMatchObject({ morph: 1, veil: 1, web: 1 });
 		expect(back!.flows).toBe(true);
@@ -159,9 +186,11 @@ describe('the steps of "The shape of the Internet"', () => {
 	});
 	it('type no number into a sentence', () => {
 		for (const [id, cue] of Object.entries(text.cues))
-			for (const form of typeof cue === 'string' ? [cue] : Object.values(cue)) expect(form, id).not.toMatch(/\d/);
+			for (const form of typeof cue === 'string' ? [cue] : Object.values(cue))
+				expect(form, id).not.toMatch(/\d/);
 		for (const [id, label] of Object.entries(text.ui))
-			for (const form of typeof label === 'string' ? [label] : Object.values(label)) expect(form, id).not.toMatch(/\d/);
+			for (const form of typeof label === 'string' ? [label] : Object.values(label))
+				expect(form, id).not.toMatch(/\d/);
 		const section = text.info[0]!;
 		const citation = section.blocks.findIndex((b) => 'h' in b && b.id === 'divide-shape-citation');
 		section.blocks.slice(0, citation).forEach((b: InfoBlock) => {
@@ -174,7 +203,8 @@ describe('the steps of "The shape of the Internet"', () => {
 		expect(all).not.toMatch(/google['’]s providers|centre of the internet|center of the internet/);
 		expect(all).toContain('not observed does not mean not connected');
 		expect(all).toContain('inferred');
-		for (const step of text.info[0]!.blocks) if ('p' in step && /provider/.test(step.p)) expect(step.p).toMatch(/infer/);
+		for (const step of text.info[0]!.blocks)
+			if ('p' in step && /provider/.test(step.p)) expect(step.p).toMatch(/infer/);
 	});
 	it('name things with the numbers of the data', () => {
 		const names = shapeNameParams(t);
@@ -189,7 +219,9 @@ describe('the steps of "The shape of the Internet"', () => {
 				// Every name is in a finished picture, or one that goes on from the step before.
 				expect(mark.from === 0 || step.stops.some((s) => s >= mark.from && s < mark.to), mark.id).toBe(true);
 			}
-		expect(interpolate(en.ui['networks.shape-google' as keyof typeof en.ui] as string, names)).toBe('Google · AS15169');
+		expect(interpolate(en.ui['networks.shape-google' as keyof typeof en.ui] as string, names)).toBe(
+			'Google · AS15169'
+		);
 	});
 	it('fill every placeholder of the notes and cite CAIDA as its agreement asks', () => {
 		const params = shapeInfoParams(t);
@@ -199,7 +231,10 @@ describe('the steps of "The shape of the Internet"', () => {
 			'p' in b ? [b.p] : 'list' in b ? [...b.list] : 'table' in b ? b.table.flat() : 'h' in b ? [b.h] : []
 		);
 		for (const s of texts) filled(interpolate(s, params));
-		const anchors = [section.id, ...section.blocks.flatMap((b: InfoBlock) => ('h' in b && b.id ? [b.id] : []))];
+		const anchors = [
+			section.id,
+			...section.blocks.flatMap((b: InfoBlock) => ('h' in b && b.id ? [b.id] : []))
+		];
 		for (const step of SHAPE) expect(anchors).toContain(step.topic);
 		const joined = texts.join('\n');
 		for (const citation of shape.citations) {

@@ -16,7 +16,7 @@ export const cues = {
 	'lastmile.within-count': 'At least {count} people.',
 
 	'lastmile.phone':
-		'For the poorest fifth in low- and middle-income countries, the cheapest Internet phone costs {share} of a month’s income.',
+		'For the poorest fifth in low- and middle-income countries, an entry-level Internet phone costs {share} of monthly income on average.',
 
 	'lastmile.reasons':
 		'People who stay offline often say they have no need, lack the skills or cannot afford it.',
@@ -39,7 +39,7 @@ export const info: readonly InfoSection[] = [
 		title: 'The last mile',
 		blocks: [
 			{
-				p: 'Cables, satellites and networks reach almost everyone. Still about {lastmileOffline} people are offline in {lastmileYear}. [ITU, Facts and Figures 2026](source:itu-ff2026-internet-use). This scene separates those who live beyond the reach of a network from those who live within it, and names some reasons that are measured. All numbers of people are ITU’s, for the same year and the same population, unless another source is named.'
+				p: 'ITU estimates that about {lastmileOffline} people are offline in {lastmileYear}. [ITU, Facts and Figures 2026](source:itu-ff2026-internet-use). We compare Internet use with mobile broadband coverage. ITU’s two estimates for the same year use slightly different population totals.'
 			},
 			{ h: 'Beyond reach', id: 'divide-lastmile-coverage' },
 			{
@@ -56,10 +56,10 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Within reach', id: 'divide-lastmile-usage' },
 			{
-				p: 'At least {lastmileWithin} people offline live within reach of mobile broadband: more than {lastmileWithinTenths} in 10 of the people offline. We subtract the share of people beyond reach from the share of people offline, both ITU’s for {lastmileYear}, and multiply by ITU’s population. This is a lower bound: it assumes that nobody beyond reach is online. Some are, through satellites, fixed lines or a trip to town, so the true number is larger.'
+				p: 'We estimate that at least {lastmileWithin} people live within mobile broadband coverage but remain offline. That’s more than {lastmileWithinTenths} in 10 of those offline. We subtract the share outside coverage from the share offline and apply the difference to a single population estimate for {lastmileYear}.'
 			},
 			{
-				p: '{lastmileBeyond} and {lastmileWithin} do not add up to the people offline, and no other numbers here are parts of them.'
+				p: 'The {lastmileWithin} estimate is a lower bound. It assumes all {lastmileBeyond} people outside mobile broadband coverage are offline. Some may use a fixed line, a satellite connection or the Internet elsewhere.'
 			},
 			{
 				p: 'GSMA measures something else: who uses mobile internet on a device of their own. By its count, {lastmileGsma} people, {lastmileGsmaShare} of the world, lived within reach of mobile broadband at the end of {lastmileGsmaYear} but did not use mobile internet. [GSMA](source:gsma-somic-2026). [Report of the release](source:gsma-somic-2026-developingtelecoms). That includes people who go online in other ways, on a shared phone, a computer or over Wi-Fi. So it is larger than ITU’s count of people offline. The two numbers measure different things: neither can be added to the other or subtracted from it.'
@@ -71,7 +71,7 @@ export const info: readonly InfoSection[] = [
 			{
 				list: [
 					'Price of data. The cheapest plan of {lastmileAmount} of mobile data a month of the largest operator costs a median {lastmilePrice} of the average monthly income in low-income economies. [ITU, Facts and Figures 2026](source:itu-ff2026-affordability). Average income (GNI per person) is not the income of the poor.',
-					'Devices. An entry-level phone that can use the Internet costs the poorest fifth of people in low- and middle-income countries {lastmilePhone} of their monthly income, at the end of {lastmileGsmaYear}. This is GSMA’s calculation for the cheapest phone, not what people paid. [Reports of GSMA’s release](source:gsma-somic-2026-developingtelecoms). [Another](source:gsma-somic-2026-techtrends).',
+					'Devices. An entry-level phone that can use the Internet costs the poorest fifth of people in low- and middle-income countries an average of {lastmilePhone} of their monthly income at the end of {lastmileGsmaYear}. This is GSMA’s calculation for the cheapest phone, not what people paid. [Reports of GSMA’s release](source:gsma-somic-2026-developingtelecoms). [Another](source:gsma-somic-2026-techtrends).',
 					'Electricity. {lastmilePower} people had no electricity at home in {lastmilePowerYear}. [SEforALL](source:tracking-sdg7-2026-seforall). [World Bank](source:worldbank-pr-sdg7-2026). People without it may charge a phone elsewhere; it is not a count of people offline.',
 					'Reasons people give. In household surveys, those who do not use the Internet most consistently name a lack of need, a lack of skills and the high cost of the service. [ITU, Global Connectivity Report 2025](source:itu-gcr-2025-ch2). There are no global percentages. “No need” can stand for what is offered, for not knowing about it, or for skills; it does not mean that people do not want the Internet.',
 					'Skills. There is no global measure of digital skills. At least {lastmileLiteracy} young people and adults could not read and write in {lastmileLiteracyYear}. [UNESCO](source:unesco-literacy-2024). That is literacy, not digital skills.',

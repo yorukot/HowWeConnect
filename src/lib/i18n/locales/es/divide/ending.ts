@@ -17,14 +17,14 @@ export const ui = {
 } satisfies Partial<Record<keyof typeof enUi, string | Plural>>;
 
 export const cues = {
-	'ending.you': 'Y en algún lugar de todo esto estás tú.',
+	'ending.you': 'Tú también formas parte de esta red.',
 	'ending.since': 'Desde que empezaste este viaje…',
 	// {duration} is the time, such as "18 minutos y 32 segundos".
 	'ending.time': '[[{duration}]]',
-	'ending.transferred': 'El mundo ha transferido unos',
+	'ending.transferred': 'En todo el mundo han circulado por internet unos',
 	// {unit} is one of the units above, in the form that suits {value}.
 	'ending.amount': '[[{value}]] {unit}.',
-	'ending.all': 'Todo eso, en el tiempo que llevas aquí.',
+	'ending.all': 'Todo eso en el tiempo que llevas aquí.',
 	'ending.message': 'Un mensaje.',
 	'ending.photograph': 'Una fotografía.',
 	'ending.idea': 'Una idea.',
@@ -34,11 +34,11 @@ export const cues = {
 
 export const scenes = {
 	'ending-home':
-		'Las personas del mundo se desvanecen de la Tierra. La vista gira hacia el Pacífico, con sus satélites, un avión, un barco y el cable entre Taiwán y California, y baja sobre Taiwán hasta la ciudad, el edificio y el hogar de la tercera parte, hasta la computadora. Su pantalla muestra el comienzo de este sitio.',
+		'Los puntos que representan a la población se desvanecen. La cámara gira hacia el Pacífico, donde se ven satélites, un avión, un barco y el cable que une Taiwán y California. Luego regresa al apartamento de la tercera parte. En la pantalla de la computadora aparece la imagen inicial de este sitio.',
 	'ending-since':
-		'La vista deja la computadora y sube hasta la Tierra de la primera imagen. Muestra cuánto ha durado tu viaje y cuánto tráfico ha enviado el mundo en ese tiempo. Luego, un disco duro de 1 TB, el mismo de la primera parte, y una pila de ellos que crece hasta la cantidad de ese tráfico.',
+		'La cámara se aleja de la computadora hasta mostrar la Tierra tal como aparecía al comienzo. Se indican el tiempo que llevas aquí y el volumen estimado de datos transferidos en ese tiempo. Vuelve a aparecer el disco de 1 TB. Se forma una pila de discos con la capacidad necesaria para almacenar esos datos.',
 	'ending-earth':
-		'La pila se desvanece y vuelve la Tierra entera, girando despacio, con sus personas, cables, satélites y estaciones terrestres dibujados tenuemente. Un mensaje recorre el cable que cruza el Pacífico. La última frase: Esto es internet.'
+		'La pila desaparece y la Tierra vuelve a girar lentamente. Se distinguen las personas, los cables, los satélites y las estaciones terrestres. Un mensaje recorre el cable que cruza el Pacífico. Aparece la frase «Esto es internet».'
 } satisfies Partial<Record<keyof typeof enScenes, string>>;
 
 export const info: readonly InfoSection[] = [
@@ -47,17 +47,17 @@ export const info: readonly InfoSection[] = [
 		title: 'Internet somos nosotros',
 		blocks: [
 			{
-				p: 'La última escena recorre de nuevo los lugares del recorrido: las personas de la sexta parte, el avión, el barco y los satélites de la quinta, el cable de la cuarta a través del Pacífico, y la costa, la ciudad y el hogar de la tercera, hasta la computadora de su comienzo. Cada imagen es la que muestra su parte, y las notas de esa parte valen para ella.'
+				p: 'La escena final vuelve al mapa de población, al avión, al barco y a los satélites. Después seguimos el cable que cruza el Pacífico hasta la costa, la ciudad y la computadora de la tercera parte. Los detalles de cada imagen se explican en las notas de la sección correspondiente.'
 			},
 			{
 				p: 'La pantalla de la computadora muestra un dibujo de la primera imagen de este sitio, hecho con la misma imagen de la Tierra. No es una copia de tu pantalla, y para hacerlo no se lee nada de tu dispositivo.'
 			},
 			{ h: 'Cuánto ha durado tu viaje', id: 'divide-ending-journey' },
 			{
-				p: 'El tiempo es tiempo de visualización activa. Cuenta mientras esta pestaña está visible y se detiene mientras está oculta, minimizada o en reposo. Empieza cuando inicias el recorrido en la primera parte y continúa por las demás partes, Explorar y las recargas de la página en la misma pestaña.'
+				p: 'El contador solo avanza mientras esta pestaña está visible. Se detiene al ocultarla o minimizarla, o cuando la pestaña queda en reposo. Si inicias el recorrido desde la primera parte, continúa contando durante la exploración libre y conserva el tiempo acumulado al recargar la página en la misma pestaña.'
 			},
 			{
-				p: 'Se guarda solo en esta pestaña, en el almacenamiento de sesión del navegador: dos duraciones en milisegundos, una desde que llegaste al sitio y otra desde que empezó el recorrido. No hay fecha, ni identificador, ni cookie, no se envía nada a ninguna parte, y al cerrar la pestaña se borra. Mientras una página se recarga, no se cuenta nada.'
+				p: 'El contador guarda dos duraciones en milisegundos en el almacenamiento de sesión de esta pestaña. Una mide el tiempo desde que llegaste al sitio y la otra, desde que empezó el recorrido. El contador no registra fechas, identificadores ni cookies, ni envía esas duraciones a ningún servidor. El tiempo de recarga queda excluido y los datos se borran al cerrar la pestaña.'
 			},
 			{
 				list: [
@@ -68,13 +68,13 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'El tráfico durante tu viaje', id: 'divide-ending-traffic' },
 			{
-				p: 'La cantidad usa la estimación de la primera parte, {annual} en {year}, repartida por igual a lo largo del año:'
+				p: 'Para estimar el tráfico durante tu visita, repartimos el volumen anual de la primera parte ({annual} en {year}) entre los segundos del año.'
 			},
 			{
 				table: [
 					['Segundos en {year}', '{seconds}'],
 					['{annual} ÷ segundos', '{rate} TB por segundo'],
-					['Tu viaje', '{rate} TB por segundo × sus segundos']
+					['Tu viaje', '{rate} TB por segundo × duración en segundos']
 				]
 			},
 			{
@@ -85,11 +85,11 @@ export const info: readonly InfoSection[] = [
 				p: 'La pila está hecha con el disco duro de 1 TB de la primera parte. El número de discos es la cantidad en bytes dividida por 10¹². Una parte de un disco se dibuja como una parte de su altura.'
 			},
 			{
-				p: 'Los discos muestran cuánto almacenamiento llenaría el tráfico. El tráfico son datos que se mueven de una conexión a otra. No se guarda, y la pila no significa que alguien lo almacene.'
+				p: 'La pila ilustra el espacio de almacenamiento equivalente al volumen de datos transmitidos. El cálculo no presupone que todo ese tráfico se guarde.'
 			},
 			{ h: 'La última imagen' },
 			{
-				p: 'La Tierra del final muestra, más tenues que en sus propias partes, las personas de la sexta parte, los lugares remotos, los satélites y las estaciones terrestres de la quinta, la red de la primera imagen y el cable de la cuarta. Un mensaje cruza el Pacífico por el cable. Está dibujado para explicar y no muestra tráfico real.'
+				p: 'En la imagen final se superponen, en tonos más tenues, los puntos de población, los lugares remotos, los satélites, las estaciones terrestres, la red inicial y el cable de la cuarta parte. El mensaje que cruza el Pacífico por ese cable es una ilustración del trayecto.'
 			}
 		]
 	}

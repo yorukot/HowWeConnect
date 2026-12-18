@@ -7,7 +7,7 @@ export const info2: readonly InfoSection[] = [
 		title: '誰が使っているのか',
 		blocks: [
 			{
-				p: 'このパートでは7つの全体を順に示す。それぞれを100単位に分け、機械の割合がごく小さい場合は1,000単位に分ける。1単位が表すものは次のとおりである。'
+				p: 'ここでは7種類の統計を順に紹介する。各統計の合計を100等分し、機器間通信の割合がごく小さい場合は1,000等分した。図の各単位は次の値を表す。'
 			},
 			{
 				table: [
@@ -15,8 +15,8 @@ export const info2: readonly InfoSection[] = [
 					['ハードディスク1台、「世界」', '世界のモバイル接続の1%'],
 					['ハードディスク1台、「ベルギー、SIM」', 'ベルギーのSIMカードの1%'],
 					['ブロック1個、「ベルギー、データ」', 'ベルギーのモバイルデータの0.1%'],
-					['ハードディスク1台、「ウェブページ」', 'Cloudflareに要求されたページの1%'],
-					['ハードディスク1台、「すべてのファイル」', 'Cloudflareへのすべてのリクエストの1%'],
+					['ハードディスク1台、「ウェブページ」', 'Cloudflareが受け取ったHTMLページのリクエストの1%'],
+					['ハードディスク1台、「全HTTPリクエスト」', 'Cloudflareが受け取った全HTTPリクエストの1%'],
 					['ハードディスク1台、「AIクローラー」', 'AIクローラーによるリクエストの1%']
 				]
 			},
@@ -26,18 +26,18 @@ export const info2: readonly InfoSection[] = [
 			{ h: '推計、モデル、測定' },
 			{
 				list: [
-					'推計：インターネットを使う人の数（ITU）と、世界のモバイル接続数（Ericsson）。報告された数値と、誰も報告していない部分の計算を組み合わせている。',
+					'推計値。世界のネット利用者数（ITU）やモバイル回線数（Ericsson）には、報告された数値に加え、報告のない部分を補う推計が含まれる。',
 					'測定：規制当局が事業者から集めるベルギーのSIMカードとモバイルデータ、およびCloudflareが数えるリクエスト。リクエストが人によるものか機械によるものかは観測されていない。ルールとモデルで判定している。',
 					'モデル：接続されたすべてのモノの数。これはこの注記の中でだけ触れる。'
 				]
 			},
 			{ h: '2種類の機械' },
 			{
-				p: 'モバイルネットワーク上の機械とは、自動車、メーター、カメラなど、自前の接続を持つモノである。Ericssonは、どれを数えているかを挙げていない。ウェブ上の機械とはボット、つまりウェブサイトにページを要求するプログラムである。その数え方は組織によって異なる。ボットにSIMカードは要らないし、電力メーターはニュースを読まない。2つの割合は足すことも比べることもできない。'
+				p: 'モバイル回線に接続する機器の例には、自動車、計量器、カメラなどがある。Ericssonは対象機器の詳しい内訳を公表していない。一方、ウェブ上のボットはページなどを自動で取得するプログラムである。機器の接続数とボットのリクエスト件数とでは対象も単位も異なるため、両者の割合を合計したり直接比較したりすることはできない。'
 			},
 			{ h: 'なぜどれもインターネットトラフィック全体には当てはまらないのか' },
 			{
-				p: 'パート1の{annual}はデータ量である。人、接続、リクエストの割合は、データ量の割合ではない。ベルギーのデータの割合はデータ量の割合だが、1つの国のモバイルネットワークに限られる。'
+				p: '冒頭の{annual}は通信量の推計値である。一方、利用者数、回線数、リクエスト件数の比率から通信量の内訳はわからない。ここで通信量の割合を示したのはベルギーのモバイル通信だけである。'
 			},
 			{
 				p: '多くのボットは、おそらく{annual}にまったく含まれていない。ITUはデータを加入者の回線で数える。あるデータセンターのボットが別のデータセンターのウェブサイトを読むとき、そうした回線は通らない。これは定義から私たちが導いた結論である。世界のデータのうち機械が動かしている量について、公表された数値は見つからなかった。'
@@ -65,13 +65,13 @@ export const info2: readonly InfoSection[] = [
 			},
 			{ h: '接続', id: 'users-connections' },
 			{
-				p: 'Ericssonは2026年12月時点で、モバイル回線契約を{usersMobileConnectionsPersonalCount}件、機械のモバイル接続を約{usersMobileConnectionsMachinesCount}件と推計している。私たちは両者を足す。すると機械は約{usersMobileConnectionsMachines}を占める（[Ericsson、回線契約](source:ericsson-mobility-report-nov-2026-devices)、[Ericsson、機械](source:ericsson-iot-outlook-nov-2026)）。'
+				p: 'Ericssonによる2026年12月時点の推計は、モバイル回線契約が{usersMobileConnectionsPersonalCount}件、携帯電話網を使うIoT機器の接続が約{usersMobileConnectionsMachinesCount}件である。両者が重複しないと仮定して合計すると、IoT機器の割合は約{usersMobileConnectionsMachines}になる。これは当サイトの試算である（[Ericsson、回線契約](source:ericsson-mobility-report-nov-2026-devices)、[Ericsson、IoT接続](source:ericsson-iot-outlook-nov-2026)）。'
 			},
 			{
 				p: '回線契約は人の数ではない。2回線を持つ人は多く、1回線を共有する人もいれば、もう使われていない回線もある。タブレットやモバイルルーターも含まれる。'
 			},
 			{
-				p: 'Ericssonは、機械がすでに回線契約に含まれているかどうかを述べていない。だが、同社自身の表から、含まれてはいないことがわかる。スマートフォン、タブレット、コンピューター、ルーターを除くと、残る回線契約は{usersOtherSubscriptionsCount}件にすぎない。'
+				p: 'Ericssonの表で、モバイル回線契約からスマートフォン、タブレット、パソコン、ルーターの分を除くと、残りは{usersOtherSubscriptionsCount}件にすぎない。ただし、IoT機器の接続と回線契約の一部が重複している可能性は否定できない。'
 			},
 			{
 				p: 'この割合は国によって異なる。公式の統計から計算すると、2025年末のドイツでは{usersMachinesGermany}、2026年10月の中国では{usersMachinesChina}である。こうした機械の半数以上は中国にあるので、それ以外の世界での割合は{usersMobileConnectionsMachines}より小さい（[Bundesnetzagentur](source:bnetza-annual-report-2025)、[MIIT](source:miit-monthly-2026-10)）。'
@@ -101,7 +101,7 @@ export const info2: readonly InfoSection[] = [
 			},
 			{ h: 'ウェブページ', id: 'users-pages' },
 			{
-				p: 'Cloudflareは、ウェブサイトとその訪問者の間に立つ大規模なネットワークを運営している。同社はリクエストを数え、人と機械に分類している。以下は、2025年1月1日から12月2日までのウェブページへのリクエスト全体に占める割合である（[Cloudflare、2025年](source:cloudflare-radar-2025-year-in-review-bots)）。'
+				p: 'Cloudflareは、ウェブサイトとその訪問者の間に立つ大規模なネットワークを運営している。同社はリクエストを人とボットに分類している。以下は、2025年1月1日から12月2日までのHTMLページへのリクエスト全体に占める割合である（[Cloudflare、2025年](source:cloudflare-radar-2025-year-in-review-bots)）。'
 			},
 			{
 				table: [
@@ -124,42 +124,42 @@ export const info2: readonly InfoSection[] = [
 					'AIボットは、自ら名乗る名前で識別される。名乗らないものはこのグループに入らない。'
 				]
 			},
-			{ h: '57%と30%がどちらも正しい理由' },
+			{ h: '57%と約30%は何を集計した数字か' },
 			{
-				p: '2つの割合は、同じ会社、同じ年、機械と人を見分ける同じ方法によるものである。違うのは数える対象だけである。'
+				p: 'Cloudflareが2025年に公表した2つの統計は、集計の対象が異なる。片方はHTMLページへのリクエスト、もう片方は全HTTPリクエストを対象とする。集計期間も異なる可能性があり、数え方の違いでどれだけ差が生じたかはわからない。'
 			},
 			{
-				p: '1つのページを表示するために、ブラウザーはまずページを、続いてその画像、フォント、プログラムを要求する。そのそれぞれが別々のリクエストである。ボットはページだけを要求することが多い。ページ単位で数えると、機械はリクエストの{usersMachinesPages}、つまり100件中57件を占める。すべてのリクエストで数えると、約{usersAllRequestsMachines}になる（[Cloudflare、2025年7月](source:cloudflare-who-is-crawling-2025)）。'
+				p: 'ブラウザーは通常、HTMLのほかに画像、フォント、プログラムなども個別にリクエストする。ボットはHTMLだけを取得することも多い。HTMLページに関する統計では、Cloudflareが公表したボット3分類の割合を合計すると{usersMachinesPages}で、100件中およそ57件にあたる。一方、全HTTPリクエストに関する統計では約{usersAllRequestsMachines}と報告されている（[Cloudflare、2025年7月](source:cloudflare-who-is-crawling-2025)）。'
 			},
 			{
-				p: '2つ目の数値はそれほど正確ではない。Cloudflareは「約30%」と書いており、期間を示していない。人の{usersAllRequestsPeople}は、その残りである。'
+				p: '後者は概算で、Cloudflareは「約30%」とだけ記し、集計期間は明示していない。2025年7月は記事の公開時期である。残りの{usersAllRequestsPeople}を人によるリクエストとした。'
 			},
 			{
-				p: 'どちらの数値も、訪問者の割合でもデータ量の割合でもない。また、どちらもウェブ全体には当てはまらない。Cloudflareに見えるのは自社の顧客のウェブサイトだけだからである。他社は別のウェブサイトを見て別の割合を公表しており、その多くは何を数えているかを正確には述べていない。'
+				p: 'どちらもリクエスト件数の割合であり、訪問者数や通信量の割合を表すものではない。また、どちらもウェブ全体には当てはまらない。Cloudflareに見えるのは自社の顧客のウェブサイトだけだからである。他社は別のウェブサイトを見て別の割合を公表しており、その多くは何を数えているかを正確には述べていない。'
 			},
 			{
 				p: 'ウィキペディアとその姉妹プロジェクトは、同じ問いについてオープンデータを公開している。2026年7月から11月までのページビューのうち、{usersWikimediaPeople}は自動化されたものと判定されなかった。サイトも年も方法も異なるので、これは裏付けではなく、もう1つの例である（[Wikimedia](source:wikimedia-pageviews-api)）。'
 			},
 			{ h: 'AIクローラー', id: 'users-crawlers' },
 			{
-				p: 'ここでの100台は、2025年7月までの12か月間に、CloudflareのネットワークでAIクローラーが行ったリクエストだけを表す（[Cloudflare、2025年8月](source:cloudflare-crawl-to-click-2025)）。'
+				p: 'ここでは、2025年7月までの12か月間にCloudflareが観測したAIクローラーのリクエストを100台のハードディスクで表し、公表された用途に基づいて分類した（[Cloudflare、2025年8月](source:cloudflare-crawl-to-click-2025)）。'
 			},
 			{
 				table: [
 					['モデルの学習のため', '{usersCrawlerPurposeTraining}'],
 					['検索のため', '{usersCrawlerPurposeSearch}'],
-					['誰かが質問したため', '{usersCrawlerPurposeUserAction}']
+					['利用者の操作に応じた取得', '{usersCrawlerPurposeUserAction}']
 				]
 			},
 			{
-				p: '最後のグループでは、人がアシスタントに質問し、アシスタントが答えるためにページを取ってくる。これは、その時点で人の代わりに動いている機械である。'
+				p: '最後のグループには、利用者の質問に答えるためにAIアシスタントがその場でページを取得する場合などが含まれる。'
 			},
 			{
 				list: [
-					'目的は、クローラーの所有者が表明しているものである。ページがその後どう使われるかは測定されていない。',
+					'Cloudflareは、クローラー運営者の公表情報や業界資料を基に用途を推定した。取得後のページが実際にどう使われたかを追跡したわけではない。',
 					'名乗らないクローラーは含まれていない。GooglebotとBingbotも、AIのためにも収集しているが、除外されている。',
-					'この2つを含めた場合、Cloudflareは2026年6月の学習の割合を{usersTraining2026}としている。全体が異なるので、これは減少を意味しない（[Cloudflare、2026年](source:cloudflare-content-independence-2026)）。',
-					'最後のグループの割合はネットワークによって異なる。競合するFastlyは、2026年5月について{usersUserActionFastly}としている（[Fastly](source:fastly-ai-traffic-2026-06)）。'
+					'この2つを含めた場合、Cloudflareは2026年6月の学習の割合を{usersTraining2026}としている。全体が異なるので、この差から割合が減少したとはいえない（[Cloudflare、2026年](source:cloudflare-content-independence-2026)）。',
+					'Fastlyは2026年5月のAIボットによるリクエストのうち{usersUserActionFastly}を「AI fetchers」に分類した。この分類は、Cloudflareの「利用者の操作に応じた取得」と厳密には一致しない（[Fastly](source:fastly-ai-traffic-2026-06)）。'
 				]
 			}
 		]

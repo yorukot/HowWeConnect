@@ -61,10 +61,10 @@ export const ui = {
 export const cues = {
 	'shape.website': 'Open google.com. Your request starts on your provider’s network.',
 	'shape.network': 'Google runs several networks. Its main one is {as}.',
-	'shape.as': 'Each network that chooses its own routes is an autonomous system.',
+	'shape.as': 'An autonomous system is a network or group of networks with a common routing policy.',
 	'shape.many': 'About {count} of them exchange routes to connect the Internet.',
 	'shape.link': 'One link: the two networks exchange routes directly.',
-	'shape.anchor': 'Each network stands in the country where it is registered, not where its equipment is.',
+	'shape.anchor': 'The map places networks by country of registration. Their equipment may be elsewhere.',
 	'shape.neighbors': {
 		one: 'In public routing data, {count} network is linked to it directly.',
 		other: 'In public routing data, {count} networks are linked to it directly.'
@@ -72,11 +72,9 @@ export const cues = {
 	'shape.not-cable':
 		'A link says that two networks exchange routes. It is not a cable, and it does not say how much traffic flows.',
 	'shape.two':
-		'Cloudflare, Amazon, Microsoft and Meta are not among them. Each is two links away, here through Lumen.',
-	'shape.unseen':
-		'Links that no public collector sees are missing. Not observed does not mean not connected.',
-	'shape.ring':
-		'Each of these networks links to others. Within two links lie {count} networks, {share} of all.',
+		'In this dataset, Cloudflare, Amazon, Microsoft and Meta are two links away. Here we show paths through Lumen.',
+	'shape.unseen': 'Some direct connections are invisible to public route collectors.',
+	'shape.ring': 'Counting Google itself, {count} networks are within two links. That’s {share} of the total.',
 	'shape.all': 'In all, {count} networks were seen in public routing data in {month}.',
 	'shape.registered': {
 		one: 'Each patch holds the networks registered in one country. {count} network has no country here.',
@@ -85,9 +83,9 @@ export const cues = {
 	'shape.question': 'What would the Internet look like without geography?',
 	'shape.answer': 'The Internet is a network of networks.',
 	'shape.layout':
-		'Now only links decide where a network stands: linked networks are drawn close together. Distance is neither kilometers nor delay.',
+		'Here, connected networks cluster together. Distance on this map tells us nothing about geography or delay.',
 	'shape.google':
-		'Google’s network lies in the dense middle because many networks there link to it, not because traffic passes through it. {count} others lie as close to the middle or closer.'
+		'Google sits near the center because it connects to many networks in that cluster. {count} other networks are just as close or closer.'
 } as const;
 
 export const scenes = {
@@ -123,14 +121,14 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'What the graph shows', id: 'divide-shape-graph' },
 			{
-				p: 'A point is an AS. A line is a link: in at least one observed route, the two networks were next to each other. The data hold {shapeNetworks} networks and {shapeLinks} links.'
+				p: 'Each dot represents an autonomous system (AS). A line represents a link that CAIDA inferred from routing data, including reports from exchange route servers. The dataset contains {shapeNetworks} networks and {shapeLinks} links.'
 			},
 			{
 				list: [
-					'A link is logical. It is not a cable: two networks may meet in many buildings, over many cables, or through an exchange point.',
-					'A link says nothing about how much traffic flows over it, and nothing about speed or delay.',
-					'A link is not a contract. Its type is inferred: whether one network is the customer of the other ({shapeLinksCustomer} links) or both are peers ({shapeLinksPeer} links). The algorithm can be wrong.',
-					'The number of links of a network is not its size, nor the traffic it carries.'
+					'A single line can represent connections over many cables, in several buildings or at an Internet exchange.',
+					'The line tells us nothing about traffic volume, speed or latency.',
+					'CAIDA inferred {shapeLinksCustomer} customer–provider links and {shapeLinksPeer} peer links. The latter include links identified only through exchange route servers. These classifications can be wrong because the underlying contracts are private.',
+					'A network with many links may still be small or carry little traffic.'
 				]
 			},
 			{
@@ -147,18 +145,18 @@ export const info: readonly InfoSection[] = [
 				p: 'This does not mean that they are not connected. Two large networks that connect privately often keep the routes between them to themselves and their customers, so public collectors never see the link. Not observed does not mean not connected. The data say only what was seen.'
 			},
 			{
-				p: 'Within one link of {shapeAsGoogle} lie {shapeRing1} networks; within two, {shapeWithinTwo}, or {shapeWithinTwoShare} of all; three links away, another {shapeRing3}. {shapeRingFar} networks are farther, the farthest {shapeFarthest} links away. These are shortest observed paths, not the routes that traffic takes.'
+				p: '{shapeAsGoogle} has {shapeRing1} direct neighbors. Including the starting network itself, {shapeWithinTwo} networks are within two links, or {shapeWithinTwoShare} of the total. Another {shapeRing3} are three links away and {shapeRingFar} are farther away. The longest of these shortest paths spans {shapeFarthest} links. Actual traffic may take other routes.'
 			},
 			{ h: 'How the links were found', id: 'divide-shape-inference' },
 			{
-				p: 'Routers of volunteering networks share their routes with public collectors. CAIDA took the routes that {shapeCollectors} collectors saw over {shapeDays} days in early {shapeMonth}, {shapeCollectorsRouteviews} of RouteViews and {shapeCollectorsRis} of RIPE RIS, and added peer links that {shapeLookingGlasses} exchange route servers report ({shapeLinksExchange} links). It removed the {shapeExchangesRemoved} networks of exchange points, started from a group of {shapeClique} large networks that all peer with each other, and inferred the type of each link from the shape of the paths.'
+				p: 'Participating networks share routes with public collectors. CAIDA combined {shapeDays} days of data from early {shapeMonth} across {shapeCollectors} collectors, including {shapeCollectorsRouteviews} from RouteViews and {shapeCollectorsRis} from RIPE RIS. Reports from {shapeLookingGlasses} exchange route servers revealed {shapeLinksExchange} additional peer links. CAIDA removed {shapeExchangesRemoved} networks belonging to exchanges. It then inferred relationships from the paths, starting with {shapeClique} large networks that all peer with one another.'
 			},
 			{
 				p: 'Collectors see only the routes that their neighbors choose to share, so many links are missing, above all peer links between networks at the edge. We checked how much depends on where one looks: a single RouteViews collector on {shapeSnapshot} saw {shapeRouteviewsNetworks} networks but only {shapeRouteviewsLinks} links, {shapeRouteviewsShare} of the links seen in routes in CAIDA’s data, and only {shapeRouteviewsGoogle} of the links of {shapeAsGoogle}. Every one of them was in CAIDA’s list. [RouteViews](source:routeviews-rib-route-views2-20261201). More collectors reveal more links, never all.'
 			},
 			{ h: 'Where the networks stand on the globe', id: 'divide-shape-anchors' },
 			{
-				p: 'Before geography is taken away, each network stands at a representative anchor, not at a place where it operates. The anchors of one country lie in a disc around a point of that country, from [Natural Earth](source:natural-earth-countries), with the network with the largest customer cone in the middle. The disc grows with the number of networks registered there, {shapeUsNetworks} in the United States alone. The country is the one of the organization that holds the number in CAIDA’s data, {shapeAnchorCountries} countries in all.'
+				p: 'The globe groups networks by the country where the organization holding each network number is registered. CAIDA lists {shapeAnchorCountries} countries. We place each group around a point from [Natural Earth](source:natural-earth-countries), with the largest customer cone at the center. The more networks a country has, the wider the circle. The United States alone has {shapeUsNetworks} networks.'
 			},
 			{
 				p: 'So Google, Lumen, Cloudflare, Amazon, Microsoft and Meta all stand in the middle of the United States, although each runs equipment around the world, and a network that serves a whole continent stands in one country. {shapeNoAnchor} networks have no anchor: {shapeNoOrganisation} have no organization record, and others are registered to a region or a territory that the map folds into another country. They appear only on their way into the layout.'
@@ -182,15 +180,15 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'What is drawn at each quality', id: 'divide-shape-drawn' },
 			{
-				p: 'Not every link is drawn, and the files of this page do not hold CAIDA’s whole list. Low quality draws each network’s link to its inferred provider with the largest cone ({shapeDrawnTier0} links); medium adds the links to other inferred providers ({shapeDrawnTier1}); high adds peer links seen in routes between two networks whose customer cones each hold at least {shapeDrawnPeerCone} networks, the links of {shapeAsGoogle} and of the paths shown ({shapeDrawnTier2}). Together {shapeDrawnLinks} of {shapeLinks}. Peer links known only from exchange route servers are not drawn, and {shapeDrawnNone} networks have no drawn link at all. When a network is chosen in Explore, its neighbors among these links are listed beside CAIDA’s counts of all of them. The full list is CAIDA’s; see below.'
+				p: 'The site draws {shapeDrawnLinks} of the {shapeLinks} links in the dataset. At low quality, each network with inferred providers has a line to the one with the largest customer cone ({shapeDrawnTier0} lines). Medium adds the other inferred provider links ({shapeDrawnTier1} more). High adds {shapeDrawnTier2} more, including peer links seen in BGP paths where both networks have at least {shapeDrawnPeerCone} networks in their customer cones, links to {shapeAsGoogle} and the paths shown in the tour. We omit links found only through exchange route servers. This leaves {shapeDrawnNone} networks with no visible lines. Select a network in Explore to see the neighbors shown alongside CAIDA’s counts for all its links. CAIDA maintains the full list linked below.'
 			},
 			{ h: 'Limits', id: 'divide-shape-limits' },
 			{
 				list: [
-					'The data show what public collectors saw in {shapeDays} days. Private links, links inside one company, and most peer links at the edge are missing.',
+					'We combine {shapeDays} days of public routing records with reports from exchange route servers. Many private links, internal connections and peer links at the edge remain invisible.',
 					'Relationship types are inferences, and some are wrong.',
 					'The anchors on the globe are illustrative. Registration is not location.',
-					'The layout is one of many possible ones. Its shape depends on the method, though linked networks end up close together in all of them.',
+					'This layout tends to group connected networks together. Other methods can produce different shapes.',
 					'Registration says who holds a number, not who operates the network or what runs over it.'
 				]
 			},

@@ -125,7 +125,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: 'Velocidad', id: 'divide-atlas-speed' },
 			{
-				p: 'Los seis mapas de velocidad son los mismos del recorrido. Muestran los promedios de las pruebas que la gente hizo con la aplicación Speedtest en el tercer trimestre de 2026, según los [datos abiertos de Ookla](source:ookla-open-data-2026q3-fixed). Los países con muy pocas pruebas llevan puntos. Esta publicación no cubre Cuba, Corea del Norte, Irán, Rusia, Bielorrusia ni Siria. Las notas de “Qué tan rápida es internet” explican cómo se calcularon los valores. Los datos se publican bajo la licencia CC BY-NC-SA 4.0.'
+				p: 'Los seis mapas se basan en las pruebas de Speedtest del tercer trimestre de 2026 publicadas en los [datos abiertos de Ookla](source:ookla-open-data-2026q3-fixed). Las velocidades de descarga y subida son promedios. Para la latencia usamos la mediana de las medias de las celdas, ponderada por el número de pruebas de cada una. Los puntos indican que hubo muy pocas pruebas. Esta publicación no cubre Cuba, Corea del Norte, Irán, Rusia, Bielorrusia ni Siria. Las notas sobre velocidad explican cómo se calcularon los valores. La licencia de los datos es CC BY-NC-SA 4.0.'
 			},
 			{ p: '{speedAttribution}' },
 			{ h: 'Direcciones', id: 'divide-atlas-addresses' },

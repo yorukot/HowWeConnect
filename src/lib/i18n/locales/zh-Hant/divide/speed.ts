@@ -15,7 +15,7 @@ export const ui: Catalog['ui'] = {
 	'speed.figure.median': '一半國家的平均速度超過',
 	'speed.figure.median.note': '各國平均值的中位數；每個國家只算一次。',
 	'speed.figure.clock': '下載開始後經過的時間',
-	'speed.figure.clock.note': '理想化：檔案大小除以各個平均速度。',
+	'speed.figure.clock.note': '理想下載時間為檔案大小除以各國平均下載速度。',
 	'speed.info.row': '{speed}，{tests} 次測試：{time}',
 	// Names in the pictures: the country, and under it what was measured there.
 	'divide.speed-twn': '{speedNameTWN}\n{speedFixedTWN}',
@@ -46,21 +46,20 @@ export const ui: Catalog['ui'] = {
 };
 
 export const cues: Catalog['narrative']['cues'] = {
-	'speed.question': '你住的地方，網際網路有多快？',
-	'speed.fixed': '每個國家的顏色，代表 {year} 年 7 至 9 月經由 Wi-Fi 或乙太網路測速的平均下載速度。',
-	'speed.tests': '這些是人們自行選擇在手機或平板上進行的測試，不是每個家庭的速度。',
-	'speed.half': '在測試數足夠的 {count} 個國家中，一半的平均速度超過 {median}。',
-	'speed.mobile': '換成行動數據，又會如何？',
-	'speed.faster':
-		'在 {of} 個國家中，有 {count} 個國家經由行動網路的測試，平均比經由 Wi-Fi 或乙太網路的更快。',
-	'speed.upload': '傳送比接收慢：以中位數國家而言，平均上傳速度是下載的 {share}。',
-	'speed.latency': '而快不等於近。延遲，也就是等待測速伺服器回應的時間，有它自己的地圖。',
+	'speed.question': '你住的地方，網速有多快？',
+	'speed.fixed': '地圖顏色代表各國的平均下載速度，來自 {year} 年 7 至 9 月的 Wi-Fi 或乙太網路測速結果。',
+	'speed.tests': '這些測試由手機或平板的使用者主動發起，無法代表每個家庭的網速。',
+	'speed.half': '在測速次數足夠的 {count} 個國家中，有一半的平均下載速度超過 {median}。',
+	'speed.mobile': '換成行動網路，下載速度會更快嗎？',
+	'speed.faster': '在可比較的 {of} 個國家中，有 {count} 國的行動網路平均下載速度比 Wi-Fi 或乙太網路快。',
+	'speed.upload': '上傳通常比下載慢。各國平均上傳速度與下載速度的比值，中位數為 {share}。',
+	'speed.latency': '下載快，回應也快嗎？這張圖顯示訊號到測速伺服器來回一趟的時間，也就是延遲。',
 	'speed.game': '下載一個 {size} 的遊戲要多久？',
-	'speed.same': '五個國家下載同一個檔案，各以該國測試的平均速度進行。時鐘同時開始計時。',
-	'speed.first': '第一個檔案在 {time} 後完成，其他的仍在下載中。',
-	'speed.last': '以五個平均速度中最慢的來算，這個檔案需要 {time}。',
-	'speed.ideal': '這些時間是理想化的：真實的下載會遇到協定負擔、忙碌的伺服器與 Wi-Fi，花的時間更長。',
-	'speed.pay': '現在想像一下，要為這些數據付費。'
+	'speed.same': '讓五個國家按照各自的平均網速，同時開始下載同一個檔案。',
+	'speed.first': '最快的只花了 {time}，其他四個還在下載。',
+	'speed.last': '按五國中最慢的平均網速計算，下載要花 {time}。',
+	'speed.ideal': '這是理想條件下的估算。實際下載時間會因網速、伺服器負載和網路壅塞而變長或縮短。',
+	'speed.pay': '除了速度，上網還有一個問題。要花多少錢？'
 };
 
 export const scenes: Catalog['narrative']['scenes'] = {
@@ -84,7 +83,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '測量了什麼', id: 'divide-speed-statistic' },
 			{
-				p: '人們在開啟定位的手機或平板上執行 Speedtest 應用程式：這一季經由 Wi-Fi 或乙太網路的測試有 {speedTestsFixed}次，經由行動網路的有 {speedTestsMobile}次。Ookla 把它們公布為邊長約 {speedTile} 的圖磚，每塊附有其中測試的平均值與次數。我們把圖磚對應到國家，並取一國所有測試的平均值（[Ookla，圖磚說明](source:ookla-open-data-readme)）。'
+				p: '這一季，使用者在開啟定位的手機或平板上執行 Speedtest，透過 Wi-Fi 或乙太網路測速 {speedTestsFixed}次，透過行動網路測速 {speedTestsMobile}次。Ookla 把地圖分成許多小方格（圖磚），每格在赤道附近的邊長約為 {speedTile}。每個圖磚都公布了平均測速結果和測試次數。我們依圖磚位置歸入各國，按測試次數加權，算出各國的平均網速（[Ookla，圖磚說明](source:ookla-open-data-readme)）。'
 			},
 			{
 				p: '這裡的「固定」是指手機或平板經由 Wi-Fi 或乙太網路進行的測試。連上 4G 或 5G 路由器 Wi-Fi 的手機也算固定。它不是通到每個家庭的纜線速度：Wi-Fi、裝置與伺服器都可能拖慢測試，而人們付費購買的速度又是另一個數字。'
@@ -104,7 +103,7 @@ export const info: readonly InfoSection[] = [
 			},
 			{ h: '上傳與延遲', id: 'divide-speed-upload' },
 			{
-				p: '在中位數國家，經由 Wi-Fi 或乙太網路的測試上傳速度是下載速度的 {speedUploadShareFixed}，經由行動網路的則是 {speedUploadShareMobile}。在德國，測試平均下載 {speedFixedDEU}，上傳 {speedUploadDEU}。'
+				p: '我們先用各國的平均上傳速度除以平均下載速度，再取各國比值的中位數。Wi-Fi 或乙太網路的結果是 {speedUploadShareFixed}，行動網路則是 {speedUploadShareMobile}。以德國的 Wi-Fi 或乙太網路測試為例，平均下載速度為 {speedFixedDEU}，平均上傳速度為 {speedUploadDEU}。'
 			},
 			{
 				p: '延遲是在沒有傳送其他資料時，到測速伺服器的往返時間，依 Ookla 的測量方式計算；它不是連到任何網站所需的時間。延遲方面，我們取圖磚平均值依測試次數加權的中位數，因為少數非常慢的測試會拉高平均值。它的地圖有自己的顏色，等待越久越深，分界在 {speedLatencyStops} 毫秒，每級加倍。日本的測試平均為 {speedFixedJPN}，延遲 {speedLatencyJPN}；台灣的測試平均為 {speedFixedTWN}，延遲 {speedLatencyTWN}。'
@@ -126,7 +125,7 @@ export const info: readonly InfoSection[] = [
 				]
 			},
 			{
-				p: '這是理想化的模型。它省略了協定的負擔、緩慢的伺服器、Wi-Fi、壅塞，以及其他會拖慢真實下載的一切，而測速也不是遊戲商店。這些時間說明的是以一國測得的平均速度下載這個檔案要多久，而不是在當地實際下載要多久。在同一國家內，測試結果的差異也很大。'
+				p: '圖中的時間只用檔案大小和各國平均測速結果推算。透過 Wi-Fi 測得的速度已經反映當時的無線連線情況。實際下載時，個人網速、遊戲商店的伺服器負載、網路壅塞和傳輸協定所需的額外流量都可能影響結果，因此下載時間可能更長，也可能更短。'
 			},
 			{ h: '與 M-Lab 比較', id: 'divide-speed-mlab' },
 			{
